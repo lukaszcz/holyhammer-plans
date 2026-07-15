@@ -4,9 +4,9 @@
 
 - TASK_01 `JSONPrinter` — done
 - TASK_02 `hhConfig` — done
-- TASK_03 `hhProver` registry/parsers — done
-- TASK_04 `hhProver` runner/probe — unblocked (not started)
-- TASK_05 `hhEval` corpus/journal — unblocked (not started)
+- TASK_03 `hhProver` registry/parsers — unblocked (in progress: required case-matrix recordings are missing)
+- TASK_04 `hhProver` runner/probe — done
+- TASK_05 `hhEval` corpus/journal — blocked (needs 03)
 - TASK_06 `hhEval` driver/workers — blocked (needs 04, 05)
 - TASK_07 `hhEval` reports — blocked (needs 05)
 - TASK_08 Baselines C+A — blocked (needs 06, 07)
@@ -19,10 +19,10 @@
 
 ## 2. Next unblocked task
 
-TASK_04 (also ready: 05, 10, 13, 14).
+TASK_03 (also ready: 10, 13, 14).
 
 ## 3. Completion log
 
 - 2026-07-15 TASK_01 — JSONPrinter implementation and acceptance criteria verified against source, selftests, build, and h4pedant.
 - 2026-07-15 TASK_02 — hhConfig implementation and acceptance criteria verified against source, selftests, build, and h4pedant.
-- 2026-07-15 TASK_03 — hhProver registry, parsers, recordings, selftests, build, and h4pedant acceptance criteria verified against source.
+- 2026-07-15 TASK_04 — runner, discovery, probe, hermetic tests, installed-prover smoke tests, build, and h4pedant acceptance criteria verified against source.
