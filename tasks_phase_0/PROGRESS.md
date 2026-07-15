@@ -2,7 +2,7 @@
 
 ## 1. Task status
 
-- TASK_01 `JSONPrinter` — unblocked (not started)
+- TASK_01 `JSONPrinter` — done
 - TASK_02 `hhConfig` — unblocked (not started)
 - TASK_03 `hhProver` registry/parsers — blocked (needs 02)
 - TASK_04 `hhProver` runner/probe — blocked (needs 03)
@@ -15,16 +15,12 @@
 - TASK_11 Baseline B + exit reports — blocked (needs 08, 09)
 - TASK_12 Smoke suite + CI — blocked (needs 09, 10)
 - TASK_13 HolSmt request — unblocked (not started)
-- TASK_14 Hygiene — unblocked (in progress: eval/ is already ignored; other fixes remain)
+- TASK_14 Hygiene — unblocked (in progress: eval/ is ignored; stale excludes and double-raise remain)
 
 ## 2. Next unblocked task
 
-TASK_01 (also ready: 02, 10, 13, 14).
+TASK_02 (also ready: 10, 13, 14).
 
 ## 3. Completion log
 
-Append exactly ONE line per task as it lands:
-`- YYYY-MM-DD TASK_NN — <one-line outcome>`.  Keep it to one line;
-details belong in the task file or commit message.
-
-(none yet)
+- 2026-07-15 TASK_01 — JSONPrinter implementation and acceptance criteria verified.
