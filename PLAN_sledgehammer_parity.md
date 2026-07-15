@@ -26,6 +26,9 @@ sections citing it) are in `.agent-files/papers/`; see its
 referenced `Tools/ATP` modules, pinned at mirror commit
 `f7e02b7e1f31`, 2026-07-12 — the exact HEAD the §3.2 audit read)
 are archived in `.agent-files/sources/`; see its `README.md`.
+The full research reports that §3 condenses (both source audits
+and the verified literature synthesis) are in
+`.agent-files/research/`.
 
 ---
 
