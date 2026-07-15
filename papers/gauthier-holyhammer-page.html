@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html lang="en">
+<meta charset="utf-8">
+
+<h3> Description of HolyHammer </h3>
+<img src="holyhammer.png" alt="portrait" align="right">
+<p>
+HOLyHammer is a machine learning for theorem proving framework. <br>
+It allows the a user of a proof assistant to call external provers <br> 
+such as E, Vampire and Z3 using a limited number of premises <br> 
+selected by a machine learning algorithm.
+</p>
+
+<h3> Development Timeline </h3>
+<p>
+- 2012-2014: HolyHammer for HOL/Light.<br> 
+  This is the project of J.Urban and C.Kaliszyk.<br> 
+  More <a href=http://cl-informatik.uibk.ac.at/software/hh/>information</a>. <br>
+- 2015: HolyHammer for HOL4 (shared code base with HOL/Light) <br>
+- 2017: Premise selection ported to HOL4 <br>
+- 2018: HOL to FOL translation ported to HOL4 <br>
+- 2019: Translations to many <a href=https://www.tptp.org/>TPTP</a> formats <br>
+</p>
+
+<p>
+The current implementation of HolyHammer for HOL4 is included <br> 
+in the HOL4 <a href="https://hol-theorem-prover.org/">distribution</a>. 
+</p>
+
+<h3> Results re-proving the HOL4 standard library </h3>
+
+ <table style="width:100%">
+  <tr>
+    <th>Date</th>
+    <th>Dataset</th>
+    <th>Parameters</th>
+    <th>Evaluated</th> 
+    <th>Proven</th>
+    <th>Reconstructed (1s)</th>
+  </tr>
+  <tr>
+    <td align="center">27/05/19</td>
+    <td align="center">standard library</td>
+    <td align="center">E prover auto-schedule</td>
+    <td align="center"> 12069 </td>
+    <td align="center"> 3675 (30.4%) </td>
+    <td align="center"> 3430 (28.4%) </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td align="center"> 
+    <p style="font-size:8px">3971206043e478ced916b0f9bfafd03a890441a4</p></td>
+    <td align="center"> 5s, human dep </td>
+    <td></td>
+    <td></td>
+    <td></td>
+  </tr>
+
+
+</html>
