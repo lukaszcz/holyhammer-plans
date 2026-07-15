@@ -15,7 +15,7 @@
 - TASK_11 Baseline B + exit reports — blocked (needs 08, 09)
 - TASK_12 Smoke suite + CI — blocked (needs 09, 10)
 - TASK_13 HolSmt request — unblocked (not started)
-- TASK_14 Hygiene — unblocked (not started)
+- TASK_14 Hygiene — unblocked (in progress: eval/ is already ignored; other fixes remain)
 
 ## 2. Next unblocked task
 
