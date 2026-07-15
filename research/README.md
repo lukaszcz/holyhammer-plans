@@ -21,3 +21,16 @@ module-by-module behavior) that didn't fit the plan.
   findings with confidence levels, verbatim evidence quotes, and
   source URLs.  Evidence base for plan §3.3; the cited PDFs are
   archived in `.agent-files/papers/`.
+
+Added 2026-07-15 for `PLAN_phase_0.md`:
+
+- `prover-versions-and-binaries.md` — verified current stable
+  releases of E/Vampire/Zipperposition (+cvc5/Z3 reference),
+  prebuilt-binary channels per platform, the Isabelle component
+  server inventory and Isabelle's pins, invocation/output drift
+  vs HOL4's old pins (every flag empirically run), and license
+  constraints.  Evidence base for Phase 0 pins, the registry
+  command builders, and `tools/download-provers`.
+- `verit-spass-iprover-install.md` — availability, install
+  actions, and smoke results for the optional provers veriT,
+  SPASS, and iProver on this machine.
