@@ -3,8 +3,8 @@
 ## 1. Task status
 
 - TASK_01 `JSONPrinter` — done
-- TASK_02 `hhConfig` — unblocked (not started)
-- TASK_03 `hhProver` registry/parsers — blocked (needs 02)
+- TASK_02 `hhConfig` — done
+- TASK_03 `hhProver` registry/parsers — unblocked (not started)
 - TASK_04 `hhProver` runner/probe — blocked (needs 03)
 - TASK_05 `hhEval` corpus/journal — blocked (needs 01, 03)
 - TASK_06 `hhEval` driver/workers — blocked (needs 04, 05)
@@ -19,8 +19,9 @@
 
 ## 2. Next unblocked task
 
-TASK_02 (also ready: 10, 13, 14).
+TASK_03 (also ready: 10, 13, 14).
 
 ## 3. Completion log
 
-- 2026-07-15 TASK_01 — JSONPrinter implementation and acceptance criteria verified.
+- 2026-07-15 TASK_01 — JSONPrinter implementation and acceptance criteria verified against source, selftests, build, and h4pedant.
+- 2026-07-15 TASK_02 — hhConfig implementation and acceptance criteria verified against source, selftests, build, and h4pedant.
