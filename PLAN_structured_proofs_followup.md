@@ -13,7 +13,9 @@ Sledgehammer generates a structured **Isar proof** from the TSTP
 derivation — refutation-graph redirection, skolemization repair,
 per-step preplay, compression — recovering a further slice of
 ATP-successful goals and yielding readable proof text
-(`sledgehammer_isar*.ML`, `atp_proof_redirect.ML`).
+(`sledgehammer_isar*.ML`, `atp_proof_redirect.ML`; stable copies
+of these sources are archived in `.agent-files/sources/`, see its
+`README.md` for the pinned commit).
 
 HOL4 target: from a TSTP refutation, generate a **structured HOL4
 tactic script** — nested `‘…’ by (…)` / `‘…’ suffices_by (…)` steps

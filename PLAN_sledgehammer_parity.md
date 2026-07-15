@@ -21,7 +21,11 @@ Related plans:
 Local copies of every paper and manual cited in this plan (PDF +
 agent-readable text, with an index mapping each file to the plan
 sections citing it) are in `.agent-files/papers/`; see its
-`README.md`.
+`README.md`.  The Isabelle `*.ML` sources the plan refers to
+(the complete `src/HOL/Tools/Sledgehammer/` directory plus the
+referenced `Tools/ATP` modules, pinned at mirror commit
+`f7e02b7e1f31`, 2026-07-12 — the exact HEAD the §3.2 audit read)
+are archived in `.agent-files/sources/`; see its `README.md`.
 
 ---
 
