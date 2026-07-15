@@ -7,7 +7,7 @@
 - TASK_03 `hhProver` registry/parsers — done
 - TASK_04 `hhProver` runner/probe — done
 - TASK_05 `hhEval` corpus/journal — done
-- TASK_06 `hhEval` driver/workers — unblocked (not started)
+- TASK_06 `hhEval` driver/workers — done
 - TASK_07 `hhEval` reports — unblocked (not started)
 - TASK_08 Baselines C+A — blocked (needs 06, 07)
 - TASK_09 `holyHammer` rewiring — blocked (needs 04, 08)
@@ -19,7 +19,7 @@
 
 ## 2. Next unblocked task
 
-TASK_06_hheval_driver.md.
+TASK_07_hheval_report.md.
 
 ## 3. Completion log
 
@@ -28,3 +28,4 @@ TASK_06_hheval_driver.md.
 - 2026-07-15 TASK_04 — runner, discovery, probe, hermetic tests, installed-prover smoke tests, build, and h4pedant acceptance criteria verified against source.
 - 2026-07-15 TASK_03 — registry, built-in entries, command builders, parsers, recordings, hermetic tests, build, and h4pedant acceptance criteria verified against source.
 - 2026-07-15 TASK_05 — corpus coverage, journal, run headers, resume, sampling, hermetic selftests, full build, and h4pedant acceptance criteria verified against source.
+- 2026-07-15 TASK_06 — driver, workers, cell execution, reconstruction, resume, integration run, full build, and h4pedant acceptance criteria verified against source.
