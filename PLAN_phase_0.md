@@ -300,7 +300,12 @@ interactive first-success race and is strictly more informative.
 **Corpus** (P0-4): `stdlib_theories : unit -> string list` — parse
 `$HOLDIR/sigobj/SRCFILES`, keep entries matching
 `…/src/**/<thy>Theory`, return theory names.  Workers `load`
-`<thy>Theory` by name.  The run header records the resolved list,
+`<thy>Theory` by name.  Coverage check (part of T4): compare
+against a filesystem scan for `*Theory.dat` under `src/` —
+`SRCFILES` only lists sigobj-installed theories, so any
+`NO_SIGOBJ` directory would silently drop out; a discrepancy is
+either added explicitly or recorded as an exclusion in the run
+header, never silent.  The run header records the resolved list,
 per-theory theorem counts, and each theory's `Dep`-stamp.
 `--sample n` (one-in-n goals, deterministic by goal hash) for
 cheap iteration; full runs at phase exits.
@@ -386,6 +391,14 @@ serialization.  No provers needed.
   reads).  Zipperposition: if `libgmp.so.10` is not resolvable on
   the system, emit a two-line wrapper script that prepends the
   bundled dir to `LD_LIBRARY_PATH`.
+- macOS: downloaded unsigned binaries carry the
+  `com.apple.quarantine` attribute and Gatekeeper may refuse to
+  run them.  After checksum verification the script runs
+  `xattr -d com.apple.quarantine` on installed binaries (ignore
+  errors when `xattr` is absent), and the failure message when a
+  prover won't execute on Darwin names Gatekeeper and the manual
+  approval path.  Untested until macOS hardware is available —
+  same recorded caveat as exit criterion 2.
 - Dest: `--dest DIR` > `$HOL4_HAMMER_DIR/provers` >
   `$HOLDIR/src/holyhammer/provers` if writable else
   `$HOME/.hol4/hammer/provers`.  Options: `--list`, `--only
@@ -438,6 +451,23 @@ Full corpus (no sampling) for the recorded runs.  Outputs:
 + deviations) and `PHASE0_EXIT.md` (exit-criteria evidence),
 following the smt worktree's report workflow.
 
+Compute budget (assumption: this machine, 32 cores / 247 GB, 32
+workers; corpus ~12 k goals per the 2019 denominator; worst case
+= every cell runs to its timeout):
+
+| run | worst-case CPU | worst-case wall (32 workers) |
+|---|---|---|
+| C | 12 k × 5 s ≈ 17 h | ~0.5 h |
+| A | 12 k × 3 × 10 s ≈ 100 h | ~3 h |
+| B | 12 k × 3 × (10+30) s ≈ 400 h | ~13 h |
+
+i.e. the whole campaign is bounded by roughly a day of wall
+clock; the realistic cost is well under half of that because
+proved goals return early (2019 data: successes cluster ≪ 5 s),
+at the price of theory-load overhead per worker.  Journal resume
+makes interruption cheap; `--sample` is for iteration only,
+never for the recorded runs.
+
 ---
 
 ## 6. Testing, CI, style
@@ -448,15 +478,22 @@ following the smt worktree's report workflow.
   `src/holyhammer/test-data/` (kept small: ~5 cases × 3 provers,
   plain text).  Everything runs without prover binaries; tests
   that need a binary probe first and self-skip with a notice.
-- **CI** (P0-5): new workflow `hammer-smoke.yml` — manual
-  dispatch + weekly cron + PR paths filter
-  (`src/holyhammer/**`, `tools/download-provers`).  Job runs in
-  the repo's published `hol-dev` CI container (the docker-ci
-  image; it already demonstrates prover provisioning with
-  Z3/cvc5 build args), executes `tools/download-provers --dest
-  /tmp/provers` (cache keyed on the pin table hash), then a
-  dozen-goal end-to-end smoke driver (`hhEval` on a fixed goal
-  list through export→prove→reconstruct) plus `selftest.exe`.
+- **CI** (P0-5): new workflow `hammer-smoke.yml` — **manual
+  dispatch + weekly cron only** in Phase 0 (no PR gating yet).
+  Mechanics, spelled out because the `hol-dev` CI image is built
+  per push to `develop` and therefore *lags the tested branch*:
+  the job pins an image tag in the workflow file (a recorded
+  `ci-<sha>-stdknl` tag, bumped deliberately), checks out the
+  branch under test inside that container, rebuilds
+  `src/holyhammer` (and its `src/AI` deps if touched) with
+  `Holmake` against the image's built HOL, runs
+  `tools/download-provers --dest /tmp/provers` (cache keyed on
+  the pin-table hash), then the dozen-goal end-to-end smoke
+  driver (`hhEval` on a fixed goal list through
+  export→prove→reconstruct) plus `selftest.exe`.  PR path-gating
+  is added later, once the rebuild-in-container step has proven
+  its cost is acceptable; until then PR coverage comes from the
+  hermetic selftests in the normal build.
 - **Build**: `bin/build -t --seq=tools/sequences/upto-parallel`
   green after every task below; `tools/h4pedant` clean; no tabs,
   no trailing whitespace, < 80 columns.
@@ -470,12 +507,12 @@ following the smt worktree's report workflow.
 | T1 | `JSONPrinter` port + selftests | S | — |
 | T2 | `hhConfig` + selftests | S | — |
 | T3 | `hhProver` registry, runner, parsers; capture `test-data/` recordings from installed pins; selftests | M | T2 |
-| T4 | `hhEval` core: corpus, driver/workers, journal, resume, report; selftests | M | T1, T3 |
+| T4 | `hhEval` core: corpus (+ sigobj-coverage check), driver/workers, journal, resume, report; selftests | M | T1, T3 |
 | T5 | Baseline runs C and A; draft report | M (compute) | T4 |
 | T6 | `holyHammer` rewiring onto registry; delete `provers/*.sh`; README; release-notes entry | M | T3, T5 |
 | T7 | `tools/download-provers` + gitignore updates | S | — |
 | T8 | Baseline run B; `PHASE0_BASELINE.md` + `PHASE0_EXIT.md` | M (compute) | T5, T6 |
-| T9 | Smoke suite + `hammer-smoke.yml` CI | S | T6, T7 |
+| T9 | Smoke suite + `hammer-smoke.yml` CI (cron+manual; pinned container tag; in-container `Holmake` rebuild) | M | T6, T7 |
 | T10 | File the HolSmt coordination request (C1–C5 of parity §6) with the smt project | S | — |
 | T11 | Hygiene: drop stale `tools-poly/rebuild-excludes.txt` hh lines; fix `hhTptp.sml:32` double-`raise`; gitignore `src/holyhammer/eval/` | S | — |
 
@@ -506,10 +543,11 @@ until Phase 1 replaces one-shot launches with slices.
 
 ## 9. Risks
 
-1. **Whole-stdlib compute cost** (runs C/A/B): mitigation —
-   `--sample` for iteration, full runs only for the record;
-   journal resume makes interrupted runs cheap; run B's 30 s row
-   is the only long one.
+1. **Whole-stdlib compute cost** (runs C/A/B): bounded by ~a day
+   of wall clock worst-case on the 32-core machine (§5 budget
+   table); mitigation — `--sample` for iteration, full runs only
+   for the record; journal resume makes interrupted runs cheap;
+   run B's 30 s row is the only long one.
 2. **Prover output drift vs recordings**: parsers are tested
    against recordings of the *pinned* binaries; version probe
    warns on unpinned versions; bumping a pin = re-record
@@ -526,7 +564,15 @@ until Phase 1 replaces one-shot launches with slices.
 5. **Corpus enumeration via SRCFILES**: if a build variant leaves
    SRCFILES stale, the run header's per-theory `Dep`-stamps catch
    it (worker errors on unloadable theory are journaled, never
-   silent).
+   silent); `NO_SIGOBJ` blind spots are excluded by T4's
+   coverage check against a `*Theory.dat` filesystem scan
+   (§3.5).
+6. **CI image lag**: the smoke job tests branch sources rebuilt
+   inside a *pinned* `hol-dev` image, so kernel-level drift
+   between the image and `develop` can mask or fake breakage;
+   the tag is bumped deliberately and recorded in the workflow
+   file, and PR gating stays off until the rebuild step's cost
+   and reliability are proven (§6).
 
 ## 10. Minor plan decisions (recorded, not owner-level)
 
