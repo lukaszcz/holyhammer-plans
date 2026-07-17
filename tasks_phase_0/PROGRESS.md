@@ -10,12 +10,12 @@
 - TASK_06 `hhEval` driver/workers — done
 - TASK_07 `hhEval` reports — done
 - TASK_08 Baselines C+A — done
-- TASK_09 `holyHammer` rewiring — done (reverified; no acceptance criteria missing)
-- TASK_10 `download-provers` — unblocked (in progress: installer landed; fresh-install verification is pending because component downloads are blocked by this environment)
+- TASK_09 `holyHammer` rewiring — done (reverified against current sources; no acceptance criteria missing)
+- TASK_10 `download-provers` — unblocked (in progress: installer landed; `--list` verified; fresh-install verification is pending because component downloads are blocked by this environment)
 - TASK_11 Baseline B + exit reports — unblocked (not started)
 - TASK_12 Smoke suite + CI — blocked (needs 10)
 - TASK_13 HolSmt request — unblocked (not started)
-- TASK_14 Hygiene — unblocked (in progress: eval/ is ignored; stale excludes and double-raise remain)
+- TASK_14 Hygiene — unblocked (in progress: eval/ is ignored; stale excludes and double-raise remain, rechecked)
 
 ## 2. Next unblocked task
 
