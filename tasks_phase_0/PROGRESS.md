@@ -30,4 +30,4 @@ TASK_09_holyhammer_rewire.md.
 - 2026-07-15 TASK_05 — corpus coverage, journal, run headers, resume, sampling, hermetic selftests, full build, and h4pedant acceptance criteria verified against source.
 - 2026-07-15 TASK_06 — driver, workers, cell execution, reconstruction, resume, integration run, full build, and h4pedant acceptance criteria verified against source.
 - 2026-07-15 TASK_07 — report counts, quantiles, portfolio unions, unique solves, per-theory output, partial journals, fixture selftests, build, and h4pedant acceptance criteria verified against source.
-- 2026-07-16 TASK_08 — corrected and tested the baseline harness, integrated the standalone Z3 TPTP frontend, completed and resume-validated full C (24,721 cells) and A (74,163 cells), generated both machine/human reports, and checked in the Phase 0 comparison and provenance evidence.
+- 2026-07-16 TASK_08 — corrected/tested the harness, integrated Z3 TPTP, completed and resume-validated full C (24,721 cells) and A (74,163 cells), and verified reports, provenance, and sample=1 headers against source.
