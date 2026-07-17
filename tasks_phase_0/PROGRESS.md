@@ -10,16 +10,16 @@
 - TASK_06 `hhEval` driver/workers — done
 - TASK_07 `hhEval` reports — done
 - TASK_08 Baselines C+A — done
-- TASK_09 `holyHammer` rewiring — unblocked (not started)
+- TASK_09 `holyHammer` rewiring — done
 - TASK_10 `download-provers` — unblocked (not started)
-- TASK_11 Baseline B + exit reports — blocked (needs 09)
-- TASK_12 Smoke suite + CI — blocked (needs 09, 10)
+- TASK_11 Baseline B + exit reports — unblocked (not started)
+- TASK_12 Smoke suite + CI — blocked (needs 10)
 - TASK_13 HolSmt request — unblocked (not started)
 - TASK_14 Hygiene — unblocked (in progress: eval/ is ignored; stale excludes and double-raise remain)
 
 ## 2. Next unblocked task
 
-TASK_09_holyhammer_rewire.md.
+TASK_10_download_provers.md.
 
 ## 3. Completion log
 
@@ -31,3 +31,4 @@ TASK_09_holyhammer_rewire.md.
 - 2026-07-15 TASK_06 — driver, workers, cell execution, reconstruction, resume, integration run, full build, and h4pedant acceptance criteria verified against source.
 - 2026-07-15 TASK_07 — report counts, quantiles, portfolio unions, unique solves, per-theory output, partial journals, fixture selftests, build, and h4pedant acceptance criteria verified against source.
 - 2026-07-16 TASK_08 — corrected/tested the harness, integrated Z3 TPTP, completed and resume-validated full C (24,721 cells) and A (74,163 cells), and verified reports, provenance, and sample=1 headers against source.
+- 2026-07-17 TASK_09 — registry rewiring, shell-script deletion, used-axiom reconstruction, no-prover UX, TacticToe compatibility, documentation, build, and h4pedant acceptance criteria verified against source.
