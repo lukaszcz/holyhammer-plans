@@ -7,7 +7,7 @@
 - TASK_03 `hhSlice` — done
 - TASK_04 `hhCache` — done
 - TASK_05 `hhSchedule` core — done
-- TASK_06 `hhSchedule` selftests — unblocked (not started)
+- TASK_06 `hhSchedule` selftests — unblocked (in progress; early-stop fixture assertion fails)
 - TASK_07 `holyHammer` rewiring — unblocked (not started)
 - TASK_08 `hhEval` journal v2 — unblocked (not started)
 - TASK_09 `hhEval` Sched worker — blocked (08)
