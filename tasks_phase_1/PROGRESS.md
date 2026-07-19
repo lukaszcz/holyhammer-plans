@@ -2,10 +2,10 @@
 
 ## Task status
 
-- TASK_01 `hhConfig` options layer — unblocked (not started)
+- TASK_01 `hhConfig` options layer — done
 - TASK_02 `hhProver` async runner — unblocked (not started)
-- TASK_03 `hhSlice` — blocked (01)
-- TASK_04 `hhCache` — blocked (01)
+- TASK_03 `hhSlice` — unblocked (not started)
+- TASK_04 `hhCache` — unblocked (not started)
 - TASK_05 `hhSchedule` core — blocked (02, 03, 04)
 - TASK_06 `hhSchedule` selftests — blocked (02, 05)
 - TASK_07 `holyHammer` rewiring — blocked (05)
@@ -17,11 +17,11 @@
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_01_hhconfig_options.md`
+`.agent-files/tasks_phase_1/TASK_02_hhprover_async.md`
 
 ## Completion log
 
 As each task lands, append exactly ONE line here:
 `- YYYY-MM-DD TASK_NN — <one-line outcome>`.
 
-(nothing completed yet)
+- 2026-07-19 TASK_01 — Implemented and verified the runtime options layer; build, selftests, and h4pedant pass.
