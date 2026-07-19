@@ -8,7 +8,7 @@
 - TASK_04 `hhCache` — done
 - TASK_05 `hhSchedule` core — done
 - TASK_06 `hhSchedule` selftests — done
-- TASK_07 `holyHammer` rewiring — in progress (Phase 0 evaluation drivers still reference deleted `e-legacy`/`vampire-legacy` registry names)
+- TASK_07 `holyHammer` rewiring — done
 - TASK_08 `hhEval` journal v2 — unblocked (not started)
 - TASK_09 `hhEval` Sched worker — blocked (08)
 - TASK_10 Preflight — blocked (06, 07, 09)
@@ -17,7 +17,7 @@
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_07_holyhammer_rewiring.md`
+`.agent-files/tasks_phase_1/TASK_08_hheval_journal_v2.md`
 
 ## Completion log
 
@@ -30,4 +30,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_04 — Implemented and verified SHA-1 result caching, JSON round trips, corrupt-entry recovery, and bounded LRU pruning.
 - 2026-07-19 TASK_05 — Implemented and verified the parallel schedule executor, reconstruction consumer, early stopping, cache integration, and progress events.
 - 2026-07-19 TASK_06 — Implemented and verified the hermetic scheduler selftests, including early-stop cleanup, cache zero-spawn, reconstruction failure, budget truncation, event ordering, and stop reasons.
-- 2026-07-19 TASK_07 — Reopened: Phase 0 evaluation drivers still consume deleted `e-legacy`/`vampire-legacy` registry names; scheduler rewiring, diagnostics, docs, build, and pedant otherwise verify.
+- 2026-07-19 TASK_07 — Rewired HolyHammer onto the scheduler and removed the obsolete Phase 0 legacy-registry drivers; build, selftests, and h4pedant pass.
