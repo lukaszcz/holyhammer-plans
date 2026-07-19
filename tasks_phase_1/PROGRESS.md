@@ -3,7 +3,7 @@
 ## Task status
 
 - TASK_01 `hhConfig` options layer — done
-- TASK_02 `hhProver` async runner — unblocked (in progress)
+- TASK_02 `hhProver` async runner — done
 - TASK_03 `hhSlice` — unblocked (not started)
 - TASK_04 `hhCache` — unblocked (not started)
 - TASK_05 `hhSchedule` core — blocked (02, 03, 04)
@@ -25,4 +25,4 @@ As each task lands, append exactly ONE line here:
 `- YYYY-MM-DD TASK_NN — <one-line outcome>`.
 
 - 2026-07-19 TASK_01 — Implemented and verified the runtime options layer; build, selftests, and h4pedant pass.
-- 2026-07-19 TASK_02 — Reopened: the exec-failure path returns an SZS result instead of the required RunFailure.
+- 2026-07-19 TASK_02 — Implemented and verified the async runner, group kill, spawn hook, and RunFailure path; build, selftests, and h4pedant pass.
