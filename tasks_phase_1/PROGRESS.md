@@ -33,4 +33,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_07 — Rewired HolyHammer onto the scheduler and removed the obsolete Phase 0 legacy-registry drivers; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_08 — Added journal schema v2 with Sched conditions, v1 back-compatibility, validation, mixed-journal resume, and round-trip selftests; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_09 — Implemented the Sched worker, report distributions/comparison, and cache-repeat smoke coverage; build, selftests, and h4pedant pass.
-- 2026-07-19 TASK_10 — Completed both preflight engine kinds, fixed duplicate Vampire slice options, and validated load, cleanup, journals, and zero-spawn cache reuse.
+- 2026-07-19 TASK_10 — Verified both preflight engine kinds against the source and report; duplicate Vampire options are fixed, with load, cleanup, journal, and zero-spawn cache evidence.
