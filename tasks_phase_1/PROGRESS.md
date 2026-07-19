@@ -17,7 +17,7 @@
 
 ## Next unblocked task
 
-TASK_01 (TASK_02 and TASK_08 are also unblocked and independent).
+`.agent-files/tasks_phase_1/TASK_01_hhconfig_options.md`
 
 ## Completion log
 
