@@ -10,14 +10,14 @@
 - TASK_06 `hhSchedule` selftests — done
 - TASK_07 `holyHammer` rewiring — done
 - TASK_08 `hhEval` journal v2 — done
-- TASK_09 `hhEval` Sched worker — unblocked (not started)
-- TASK_10 Preflight — blocked (06, 07, 09)
+- TASK_09 `hhEval` Sched worker — done
+- TASK_10 Preflight — unblocked (not started)
 - TASK_11 Gate runs S30/S10 — blocked (10)
 - TASK_12 Runs M/K + reports — blocked (11)
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_09_hheval_sched_worker.md`
+`.agent-files/tasks_phase_1/TASK_10_preflight.md`
 
 ## Completion log
 
@@ -32,3 +32,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_06 — Implemented and verified the hermetic scheduler selftests, including early-stop cleanup, cache zero-spawn, reconstruction failure, budget truncation, event ordering, and stop reasons.
 - 2026-07-19 TASK_07 — Rewired HolyHammer onto the scheduler and removed the obsolete Phase 0 legacy-registry drivers; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_08 — Added journal schema v2 with Sched conditions, v1 back-compatibility, validation, mixed-journal resume, and round-trip selftests; build, selftests, and h4pedant pass.
+- 2026-07-19 TASK_09 — Implemented the Sched worker, report distributions/comparison, and cache-repeat smoke coverage; build, selftests, and h4pedant pass.
