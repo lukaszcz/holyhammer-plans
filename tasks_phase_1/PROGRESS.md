@@ -7,7 +7,7 @@
 - TASK_03 `hhSlice` — done
 - TASK_04 `hhCache` — done
 - TASK_05 `hhSchedule` core — done
-- TASK_06 `hhSchedule` selftests — unblocked (in progress; early-stop fixture assertion fails)
+- TASK_06 `hhSchedule` selftests — done
 - TASK_07 `holyHammer` rewiring — unblocked (not started)
 - TASK_08 `hhEval` journal v2 — unblocked (not started)
 - TASK_09 `hhEval` Sched worker — blocked (08)
@@ -17,7 +17,7 @@
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_06_hhschedule_selftests.md`
+`.agent-files/tasks_phase_1/TASK_07_holyhammer_rewiring.md`
 
 ## Completion log
 
@@ -29,3 +29,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_03 — Implemented and verified slice tables, rotation, schedules, overrides, and budget arithmetic; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_04 — Implemented and verified SHA-1 result caching, JSON round trips, corrupt-entry recovery, and bounded LRU pruning.
 - 2026-07-19 TASK_05 — Implemented and verified the parallel schedule executor, reconstruction consumer, early stopping, cache integration, and progress events.
+- 2026-07-19 TASK_06 — Implemented and verified the hermetic scheduler selftests, including early-stop cleanup, cache zero-spawn, reconstruction failure, budget truncation, event ordering, and stop reasons.
