@@ -11,13 +11,13 @@
 - TASK_07 `holyHammer` rewiring — done
 - TASK_08 `hhEval` journal v2 — done
 - TASK_09 `hhEval` Sched worker — done
-- TASK_10 Preflight — unblocked (not started)
-- TASK_11 Gate runs S30/S10 — blocked (10)
+- TASK_10 Preflight — done
+- TASK_11 Gate runs S30/S10 — unblocked
 - TASK_12 Runs M/K + reports — blocked (11)
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_10_preflight.md`
+`.agent-files/tasks_phase_1/TASK_11_gate_runs.md`
 
 ## Completion log
 
@@ -33,3 +33,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_07 — Rewired HolyHammer onto the scheduler and removed the obsolete Phase 0 legacy-registry drivers; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_08 — Added journal schema v2 with Sched conditions, v1 back-compatibility, validation, mixed-journal resume, and round-trip selftests; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_09 — Implemented the Sched worker, report distributions/comparison, and cache-repeat smoke coverage; build, selftests, and h4pedant pass.
+- 2026-07-19 TASK_10 — Completed both preflight engine kinds, fixed duplicate Vampire slice options, and validated load, cleanup, journals, and zero-spawn cache reuse.
