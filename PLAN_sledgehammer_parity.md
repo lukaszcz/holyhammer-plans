@@ -394,9 +394,15 @@ works on a clean machine; baseline report checked into
   `max_proofs`, `provers`, `max_facts`, `filter`, …), printable
   and settable in one place (`hh_set`/`hh_params` analog).
 
-Exit: FOF-only slice schedule beats the Phase 0 one-shot baseline
-on the harness (portfolio effect realized); cache hit = no
-process spawn.
+Exit: a corrected FOF-only schedule runs exactly eight frozen slices
+on eight cores, including command- and premise-equivalent E/128,
+Vampire/96, and Zipperposition/128 baseline anchors at the full wall
+timeout.  On the harness it must be at least a freshly reproduced
+same-commit B union on both proved and reconstructed counts and is
+also reported against the fixed Phase 0 B thresholds.  Executables
+are pinned by absolute path/version/hash, B and S use isolated fresh
+caches, and any S-vs-B loss is a scheduler regression rather than an
+acceptable gate result.  Cache hit = no process spawn.
 
 ### Phase 2 — Translation portfolio (L)
 

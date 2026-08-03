@@ -19,11 +19,14 @@ task fits a single agent's 200k context window.
 | [TASK_08](TASK_08_hheval_journal_v2.md) | `hhEval` condition/journal v2 | §3.7 (T7a) | S | — |
 | [TASK_09](TASK_09_hheval_sched_worker.md) | `hhEval` Sched worker/report/smoke | §3.7 (T7b) | M | 05, 08 |
 | [TASK_10](TASK_10_preflight.md) | Preflight sample run | §5 (T8a) | S (compute) | 06, 07, 09 |
-| [TASK_11](TASK_11_gate_runs.md) | Gate runs S30 + S10 | §5 (T8b) | M (compute) | 10 |
+| [TASK_11](TASK_11_gate_runs.md) | Corrected gates B30/S30 + B10/S10 | §5 (T8b) | M (compute) | 10 |
 | [TASK_12](TASK_12_aux_runs_reports.md) | Runs M/K + reports + exit check | §5, §8 (T8c) | M (compute) | 11 |
 
 Parallelism: 01, 02 and 08 are independent starting points; 03/04
 fan out after 01; 05 joins 02+03+04; 07 and 09 can proceed in
 parallel after 05 (+08 for 09).  10–12 are sequential compute.
+TASK_11 first reproduces each B baseline, then runs an
+eight-slice/full-time S row; the 10-second pair is conditional on the
+S30-v2 non-regression pass.
 Every task ends with `bin/build -t --seq=tools/sequences/upto-parallel`
 green and `tools/h4pedant` clean.

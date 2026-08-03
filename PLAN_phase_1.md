@@ -1,6 +1,8 @@
 # Plan: Phase 1 — scheduler core (slices, parallel exec, cache, params)
 
-Status: owner decisions recorded 2026-07-19; ready to implement.
+Status: owner decisions recorded 2026-07-19; corrected B30/S30 and
+B10/S10 gates completed 2026-08-02 after the first full-corpus run
+exposed an invalid timeout comparison and mixed executable provenance.
 Owner: Łukasz.  Branch: `holyhammer`.  Parent plan:
 `.agent-files/PLAN_sledgehammer_parity.md` (§7 Phase 1); this plan
 makes that phase directly implementable.  All paths relative to the
@@ -48,10 +50,13 @@ Evidence base (all claims below are verified against these):
   early stop, cache) on the goal, with a per-cell core budget so
   total machine load is controlled; per-slice one-shot cells are
   kept as a second condition kind (the substrate for Phase 8's
-  greedy-set-cover tuning).  The Phase 1 gate is a full-corpus
-  schedule run at 30 s beating the Phase 0 B 30 s portfolio union
-  (9,507 proved = 38.46 %, 8,050 reconstructed = 32.56 %, of
-  24,721 goals) on both counts.
+  greedy-set-cover tuning).  The Phase 1 gate is a full-corpus,
+  equal-wall-time schedule run at 30 s that preserves exact full-time
+  E/128, Vampire/96, and Zipperposition/128 baseline anchors and beats
+  a freshly reproduced current-source-state B30 union on both proved and
+  reconstructed counts.  The historical Phase 0 B30 union (9,507
+  proved = 38.46 %, 8,050 reconstructed = 32.56 %, of 24,721 goals)
+  remains a separately reported fixed threshold.
 - **P1-3 — Interactive semantics: first verified suggestion
   returns.**  The scheduler API takes `max_proofs` and counts
   *reconstruction-verified* suggestions (stricter than
@@ -80,6 +85,21 @@ Evidence base (all claims below are verified against these):
   sufficient and adds zero new code.  `hhEval`'s
   `/usr/bin/sha256sum` subprocess for binary identity in run
   headers is unchanged (once per run, not per lookup).
+- **P1-6 — Corrected gate protocol: eight slices, pinned binaries,
+  fresh B.**  Owner-approved 2026-07-22 after the original TASK_11
+  S30 completed.  Eleven effective slices on eight cores require two
+  budget waves, so the original nominal 30/10-second slices received
+  about 15/5 seconds and were not comparable with full-time B cells.
+  Recovery also mixed an unpinned `/usr/bin/eprover` worker into an
+  experiment whose header named E 3.2.5-ho.  Those S30/S10 artifacts
+  are diagnostic-only.  The corrected gate requests exactly eight
+  frozen slices on eight cores, pins absolute executable
+  path/version/hash triples, uses fresh isolated caches, reproduces B
+  on the same runtime source state, and treats any S-vs-fresh-B loss as
+  a scheduler regression rather than an acceptable measurement
+  outcome.  Literal manifest commits may differ only across recorded
+  documentation-only commits that leave HolyHammer runtime sources
+  identical.
 
 ---
 
@@ -259,8 +279,8 @@ consumes the registry.
 
   | prover | slices (nfacts @ extra_opts) |
   |---|---|
-  | vampire | 96, 512, 32, 1024 (all `--mode portfolio --schedule casc`) |
-  | e | 128 @ `--auto-schedule`, 512 @ `--auto-schedule`, 32 @ `--auto`, 1024 @ `--auto-schedule` |
+  | vampire | 96, 512, 32, 1024 (no slice extras; the base command supplies `--mode portfolio --schedule casc`) |
+  | e | 128, 512, 32 @ `--auto`, 1024 (the base command supplies `--auto-schedule`; do not duplicate it) |
   | zipperposition | 128, 512, 32 |
 
   11 slices total.  Content rationale: nfacts variation is the
@@ -269,7 +289,11 @@ consumes the registry.
   Sledgehammer's tables bracket theirs (16–2048).  These are
   *starting points*: a sampled harness run (§5) may reorder or
   swap entries before the exit run; systematic tuning is
-  Phase 8.  `e-legacy`/`vampire-legacy` registry entries are
+  Phase 8.  Removing options already supplied by a base command
+  is a command-equivalence correction, not slice tuning.  E/128,
+  Vampire/96, and Zipperposition/128 must be effective-command
+  equivalents of the Phase 0 B cells.  `e-legacy`/`vampire-legacy`
+  registry entries are
   deleted (their Phase 0 purpose — baselines C/A — is served);
   `z3` (legacy TPTP) contributes no slices and stays callable
   per parity §5.
@@ -296,11 +320,13 @@ consumes the registry.
   filters, 60+ slices per ATP); Phase 1's 11-slice FOF tables
   would get 2.5 s fragments from a 768-slice request while 21
   of 32 cores idle.  The formulas coincide whenever tables fill
-  the request, which Phase 2/3 restore.  With 11 slices ≤
-  cores, every slice gets the full 30 s concurrently — the
-  schedule strictly subsumes the B-union conditions and adds
-  nfacts variation, which is the portfolio-effect claim the
-  exit run must demonstrate.
+  the request, which Phase 2/3 restore.  The corrected gate takes
+  the first eight frozen slices on eight cores, so
+  `ceil(8 / 8) = 1` and every slice receives the full 30/10-second
+  budget.  The original 11-slice/eight-core protocol had two waves
+  and only 15/5 seconds per slice; its artifacts are diagnostic only.
+  The corrected schedule preserves all three B anchor attempts and
+  adds five fact-count variants in the same wall budget.
 - Selftests: golden schedules for fixture options (provers
   subsets, small `slices`, `max_facts`/`filter` overrides),
   budget arithmetic table, rotation exhaustion, dedup.
@@ -513,40 +539,93 @@ TPTP entry remains callable and schedule-less (parity §5).
 ## 5. Measurement protocol (the Phase 1 exit numbers)
 
 All runs on the harness, full corpus (P0-4: 24,721 goals, 253
-theories), chainy regime, kNN selector, cache enabled, on this
-machine (32 cores).  Recorded in
+theories), chainy regime, kNN selector, reconstruction enabled, on
+this machine (32 cores).  Recorded in
 `.agent-files/reports/PHASE1_SCHEDULE.md` + `PHASE1_EXIT.md`.
 
 | run | conditions | purpose |
 |---|---|---|
-| S30 (gate) | `Sched {provers = e vampire zipperposition, slices = default, cores = 8, max_proofs = 4}`, 30 s | the gate row: beats B 30 s union 9,507 / 8,050 on proved *and* reconstructed |
-| S10 | same engine, 10 s | latency-regime row; comparison with B 10 s union (8,886 / 7,575) |
+| B30-current | exact Phase 0 B E/KNN128, Vampire/KNN96, Zipperposition/KNN128 `Prover` cells, 30 s each, rerun on the gate source state | fresh like-for-like non-regression baseline |
+| S30-v2 (gate) | `Sched {provers = e vampire zipperposition, slices = 8, cores = 8, max_proofs = 4}`, 30 s | preserve all three full-time B anchors and add five variants; must beat B30-current on both counts |
+| B10-current | exact Phase 0 B cells, 10 s each, rerun on the gate source state | fresh latency-regime baseline, run only after S30-v2 passes |
+| S10-v2 | same eight-slice engine, 10 s | must beat B10-current on both counts; also compare with historical B10 8,886 / 7,575 |
 | M (tuning seed) | per-slice `Prover` cells for the 8 table entries not measured by Phase 0's B (30 s) | seeds Phase 8 set-cover tuning; sampled `--sample 4` — recorded as non-gate evidence |
 | K (cache witness) | re-run of a completed S30 theory subset | exit criterion "cache hit = no process spawn": zero spawns, journal manifest unchanged |
 
-Before the recorded S30: one `--sample 500` preflight (≈ 48
-goals × both engines) to validate the tables' sanity and the
-load model; table adjustments from the preflight are recorded
-in the report (systematic tuning stays Phase 8).
+The corrected schedule order is frozen, without post-hoc tuning, as
+Vampire/96, E/128, Zipperposition/128, Vampire/512, E/512,
+Vampire/32, Zipperposition/512, Vampire/1024.  The first three are
+baseline anchors: their effective argv and premise prefixes must equal
+the corresponding B cells.  Eight slices on eight cores form one wave,
+so every slice receives the full condition timeout.
+
+Before B30-current: run a fresh `--sample 500` corrected preflight
+(about 48 goals) with exact binary pins and isolated empty caches.
+Selftests and the preflight must verify schedule order, one-wave budget
+arithmetic, full requested timeouts, anchor argv/premise equivalence,
+manifest provenance, load, journal/report reproduction, and process
+cleanup.  Sample counts are sanity evidence, never tuning input.
+
+Every corrected experiment pins one source commit, the ordered frozen
+corpus, and absolute path/version/SHA-256 triples for E 3.2.5-ho,
+Vampire 5.0.1, and Zipperposition 2.1.  A mismatch aborts before cells
+are accepted.  Each B/S experiment uses its own initially empty cache;
+only same-experiment resume may reuse it.  The original 11-slice S30
+and interrupted S10, including their mixed-E recovery provenance, are
+retained as diagnostic-only artifacts and never seed corrected caches.
 
 Compute budget (worst case = every failing cell runs to
 timeout; ~60 % failure rate expected from B):
 
 | run | drivers | worst-case wall |
 |---|---|---|
-| S30 | 4 workers × 8 cores | 24,721 × 30 s / 4 ≈ 51 h; realistic ≈ 30 h (successes stop early) |
-| S10 | 4 × 8 | ≈ 17 h worst |
+| B30-current | 16 one-shot workers | 24,721 × 3 × 30 s / 16 ≈ 39 h |
+| S30-v2 | 2 schedule cells × 8 cores | 24,721 × 30 s / 2 ≈ 103 h |
+| B10-current | 16 one-shot workers | ≈ 13 h |
+| S10-v2 | 2 schedule cells × 8 cores | ≈ 35 h |
 | M | 32 workers | 24,721/4 × 8 × 30 s / 32 ≈ 13 h worst |
 
-Journal resume makes interruption cheap; the cache makes
-re-runs incremental (parity §9 risk 5 mitigation starts paying
-here).
+Runs are strictly sequential: corrected preflight, B30-current,
+S30-v2, and only after the S30 gate passes, B10-current then S10-v2.
+The service is capped at 32 cores, `MemoryHigh=124G`, `MemoryMax=128G`,
+zero swap, `TasksMax=1280`, and cgroup-wide kill.  Baseline conditions
+use 16 concurrent one-shot workers; corrected schedule runs use two
+eight-core cells.  Per-theory fresh HOL processes plus journal resume
+bound heap growth.  Any per-theory
+process still running after 10 minutes is recycled and resumed from its
+durable journal/private cache, preventing accumulated ML heap from
+reaching the hard cap.  The earlier 30-minute interval reached a
+125.7 GiB peak, leaving too little margin under `MemoryMax=128G`;
+the 15-minute one-cell validation stayed below 33 GiB, providing
+headroom for the two-cell operating point.  S10 later crossed the
+124 GiB high-water mark with two 15-minute workers, so the final
+operating interval is 10 minutes.
+Resumable worker state and transient prover problems live on the
+25 GiB `/run/user/1003` tmpfs rather than the nearly full root
+filesystem; these pages are still accounted against the service's
+memory cap.
+When root headroom fell below 10 GiB during S10, the active S10
+experiment directory and supervisor log were also relocated there
+behind workspace symlinks.  Final gate evidence must be copied back to
+durable storage before acceptance.
+After an S30 `ENOSPC` boundary on 2026-07-31, four affected theory
+journals are quarantined and rerun in full; 22,120 independently
+validated rows are retained.  The completed B30 run keeps its durable
+journal, manifest, and summary on root while its reproducible `pb/` and
+`out/` bulk artifacts are discarded for headroom.
+Monitor hourly unless a resource threshold requires an immediate
+safety check.
 
-Gate interpretation guard: S30 runs 8 concurrent slices per
-goal where the B union effectively ran 3 concurrent provers —
-the comparison is exactly the "portfolio effect realized" claim
-(more, better-diversified attempts in the same 30 s wall), not
-an equal-CPU comparison; the report states this.
+Gate interpretation guard: corrected S runs eight concurrent,
+full-time slices per goal where B contains three full-time provers.
+The comparison is equal-wall-time and deliberately unequal-CPU.  It is
+a valid non-regression gate because the schedule contains exact copies
+of all three baseline attempts at their complete timeout.  S30-v2 must
+be at least B30-current on both proved and reconstructed counts; any
+loss is a scheduler regression to investigate without tuning and stops
+the protocol before B10/S10.  The historical Phase 0 thresholds
+(B30 9,507 / 8,050; B10 8,886 / 7,575) remain separately reported and
+cannot be weakened or replaced by fresh numbers.
 
 ---
 
@@ -576,13 +655,17 @@ an equal-CPU comparison; the report states this.
 | T5 | `hhSchedule` executor (pool, reconstruction thread, early stop, events, cache) + selftests | M | T2, T3, T4 |
 | T6 | `holyHammer` rewiring (options, scheduler, deletions, TacticToe hook, failure path, README, release notes); delete legacy registry entries | M | T5 |
 | T7 | `hhEval` schedule mode (condition/journal v2, worker, report, smoke) + selftests | M | T5 |
-| T8 | Preflight + runs S30/S10/M/K; `PHASE1_SCHEDULE.md` + `PHASE1_EXIT.md` | M (compute) | T6, T7 |
+| T8 | Corrected preflight + B30/S30/B10/S10/M/K; `PHASE1_SCHEDULE.md` + `PHASE1_EXIT.md` | M (compute) | T6, T7 |
 
 ## 8. Exit criteria (must all hold; = parity plan Phase 1 exit)
 
-1. FOF-only slice schedule beats the Phase 0 one-shot baseline
-   on the harness: full-corpus S30 ≥ B 30 s portfolio union on
-   both proved (9,507) and reconstructed (8,050) counts.
+1. The corrected FOF-only eight-slice schedule is non-regressing
+   on the harness: full-corpus S30-v2 is at least the freshly
+   reproduced same-commit B30-current union on both proved and
+   reconstructed counts.  It is also reported against the fixed
+   historical B30 threshold (9,507 / 8,050), without substituting
+   the fresh row for that historical threshold.  B10/S10 are run
+   only after S30-v2 passes and obey the same fresh-baseline rule.
 2. Cache hit = no process spawn: run K re-executes completed
    cells with zero prover spawns; the hermetic selftest asserts
    the same via the spawn counter.
@@ -627,9 +710,12 @@ an equal-CPU comparison; the report states this.
    so binary bumps and option changes miss; the residual risk
    is a changed *export* (encoding fix) with unchanged argv —
    covered because the problem *content* hash is in the key.
-6. **Compute cost of S30** (~30–50 h wall): resumable journal,
-   preflight before the recorded run, and the cache make
-   interruption and re-runs cheap; only S30 is gate-critical.
+6. **Compute cost of corrected baselines and gates** (about 39 h
+   B30 + 103 h S30 worst case under the 16-core safety cap, then
+   about 13 h B10 + 34 h S10 only after an S30 pass): resumable
+   journals and same-experiment caches make interruption cheap.
+   Isolated initially empty caches prevent baseline warming from
+   invalidating equal-wall-time measurements.
 7. **Journal v2 migration**: v1 parsing is kept and tested;
    Phase 0 reports remain reproducible from their journals.
 
@@ -639,7 +725,8 @@ an equal-CPU comparison; the report states this.
   the requested `slices` count (deviation + rationale + revert
   trigger in §3.3/§9.4).
 - Initial slice tables and rotation as in §3.3; `slice_size = 1`
-  throughout Phase 1; preflight may adjust; Phase 8 tunes.
+  throughout Phase 1.  The gate freezes the first eight identities
+  and permits only command-equivalence corrections; Phase 8 tunes.
 - Cache lives in its own `hhCache` module (hermetic tests);
   flat file-per-key layout; timeout results cached; prune to
   90 % of `cache_max_entries` by mtime at schedule start.
