@@ -11,26 +11,24 @@
 - TASK_07 `hhProblemGen` passes 9–11 — done
 - TASK_08 Wiring + `hhTptp` deletion — done
 - TASK_09 `hhEval` journal v3 + HO classifier — done
-- TASK_10 Slice tables + smoke + soundness — unblocked (in progress; soundness smoke omits two of the eight Phase 2 encoding rows)
-- TASK_11 Preflight P — blocked (needs 10)
+- TASK_10 Slice tables + smoke + soundness — done
+- TASK_11 Preflight P — unblocked (not started)
 - TASK_12 S30-v2-fresh baseline — blocked (needs 11)
 - TASK_13 Gate S30-v3 + K + reports — blocked (needs 12)
 
 ## Next unblocked task
 
-TASK_10 (`TASK_10_slices_smoke.md`)
+TASK_11 (`TASK_11_preflight.md`)
 
-## Completion log
+## Completion log (one line per task as each task lands)
 
-- 2026-08-04 TASK_01 — Added the shared TPTP AST/printers, format goldens, and hermetic printer selftests; build and h4pedant pass.
-- 2026-08-04 TASK_02 — Added type-encoding grammar/adjustment, infinity oracle, and monotonicity calculus; hermetic selftests, build, and h4pedant pass.
-- 2026-08-04 TASK_03 — Added all four lambda-translation modes, parser-safe runtime combinators, grammar-pollution regression coverage, selftests, build, and h4pedant pass.
-- 2026-08-04 TASK_04 — Added bounded term-level monomorphization with round/cap/determinism tests; hermetic selftests, build, and h4pedant pass.
-- 2026-08-04 TASK_05 — Added hhProblemGen front passes 1–5, compositional IR, proxy tracking, and hermetic unit tests; build and h4pedant pass.
-- 2026-08-04 TASK_06 — Added firstorderization, app/pp operators, monotonicity scanning, native/mangled/guard encodings, declarations, and hermetic encoding tests; build and h4pedant pass.
-- 2026-08-04 TASK_07 — Completed helper translation through the full pipeline, final-symbol-table naming, eight format/encoding/mode goldens, memoization, and export-linked parse-back coverage; hermetic selftests, build, and h4pedant pass.
-- 2026-08-04 TASK_08 — Threaded format triples through prover, slices, schedule, and config; preserved legacy byte identity, added dispatch/re-key tests, deleted `hhTptp`, and passed build and h4pedant.
-- 2026-08-04 TASK_09 — Added the HO classifier, v3 journal `ho` field with v1/v2 compatibility, mixed-journal resume, HO subset metrics, and slice-contribution reports; selftests, build, and h4pedant pass.
-- 2026-08-04 TASK_10 — Reopened: soundness smoke omits E
-  `tx0-/mono_native_fool/combs_and_lifting` and Vampire
-  `tx0/mono_native_fool/combs`.
+- 2026-08-04 TASK_01 — Added TPTP AST/printers and hermetic goldens; build and h4pedant pass.
+- 2026-08-04 TASK_02 — Added type-encoding grammar, adjustment, and monotonicity; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_03 — Added four lambda modes and parser-safe combinators; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_04 — Added bounded deterministic term monomorphization; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_05 — Added hhProblemGen front passes 1–5; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_06 — Added hhProblemGen encoding passes 6–8; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_07 — Added hhProblemGen emission passes 9–11, goldens, and parse-back; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_08 — Wired format triples and deleted hhTptp; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_09 — Added journal v3, HO metrics, and classifier; tests, build, and h4pedant pass.
+- 2026-08-04 TASK_10 — Added the frozen 16-slice schedule, pinned format/reconstruction smoke, all-row cardinality soundness smoke, substitutions, recordings, replay tests, build, and h4pedant.
