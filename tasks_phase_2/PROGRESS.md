@@ -5,8 +5,8 @@
 - TASK_01 `hhTptpProblem` AST + printers — done
 - TASK_02 `hhTypeEnc` — done
 - TASK_03 `hhLamTrans` — done
-- TASK_04 `hhMonomorph` — unblocked (not started)
-- TASK_05 `hhProblemGen` passes 1–5 — blocked (needs 01–04)
+- TASK_04 `hhMonomorph` — done
+- TASK_05 `hhProblemGen` passes 1–5 — unblocked (not started)
 - TASK_06 `hhProblemGen` passes 6–8 — blocked (needs 05)
 - TASK_07 `hhProblemGen` passes 9–11 — blocked (needs 06)
 - TASK_08 Wiring + `hhTptp` deletion — blocked (needs 07)
@@ -18,10 +18,11 @@
 
 ## Next unblocked task
 
-TASK_04 (`TASK_04_hhmonomorph.md`).
+TASK_05 (`TASK_05_hhproblemgen_front.md`).
 
 ## Completion log
 
 - 2026-08-04 TASK_01 — Added the shared TPTP AST/printers, six format goldens, and hermetic printer selftests; build and h4pedant pass.
 - 2026-08-04 TASK_02 — Added type-encoding grammar/adjustment, infinity oracle, and monotonicity calculus; hermetic selftests, build, and h4pedant pass.
 - 2026-08-04 TASK_03 — Added all four lambda-translation modes, parser-safe runtime combinators, grammar-pollution regression coverage, selftests, build, and h4pedant pass.
+- 2026-08-04 TASK_04 — Added bounded term-level monomorphization with round/cap/determinism tests; hermetic selftests, build, and h4pedant pass.
