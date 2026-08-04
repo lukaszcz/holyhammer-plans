@@ -8,8 +8,8 @@
 - TASK_04 `hhMonomorph` — done
 - TASK_05 `hhProblemGen` passes 1–5 — done
 - TASK_06 `hhProblemGen` passes 6–8 — done
-- TASK_07 `hhProblemGen` passes 9–11 — unblocked (in progress; reopened)
-- TASK_08 Wiring + `hhTptp` deletion — blocked (needs 07)
+- TASK_07 `hhProblemGen` passes 9–11 — done
+- TASK_08 Wiring + `hhTptp` deletion — unblocked (not started)
 - TASK_09 `hhEval` journal v3 + HO classifier — unblocked (not started)
 - TASK_10 Slice tables + smoke + soundness — blocked (needs 08, 09)
 - TASK_11 Preflight P — blocked (needs 10)
@@ -18,7 +18,7 @@
 
 ## Next unblocked task
 
-TASK_07 (`TASK_07_hhproblemgen_emit.md`).
+TASK_08 (`TASK_08_wiring.md`).
 
 ## Completion log
 
@@ -28,4 +28,4 @@ TASK_07 (`TASK_07_hhproblemgen_emit.md`).
 - 2026-08-04 TASK_04 — Added bounded term-level monomorphization with round/cap/determinism tests; hermetic selftests, build, and h4pedant pass.
 - 2026-08-04 TASK_05 — Added hhProblemGen front passes 1–5, compositional IR, proxy tracking, and hermetic unit tests; build and h4pedant pass.
 - 2026-08-04 TASK_06 — Added firstorderization, app/pp operators, monotonicity scanning, native/mangled/guard encodings, declarations, and hermetic encoding tests; build and h4pedant pass.
-- 2026-08-04 TASK_07 — Re-opened: proxy helpers need the full pass pipeline, export-linked round-trip coverage, complete helper-matrix checks, and enforced `asl ⟹ w` conjecture emission.
+- 2026-08-04 TASK_07 — Completed helper translation through the full pipeline, final-symbol-table naming, eight format/encoding/mode goldens, memoization, and export-linked parse-back coverage; hermetic selftests, build, and h4pedant pass.
