@@ -13,11 +13,11 @@
 - TASK_09 `hhEval` Sched worker — done
 - TASK_10 Preflight — done
 - TASK_11 Corrected gates B30/S30/B10/S10 — done
-- TASK_12 Runs M/K + reports — unblocked
+- TASK_12 Runs M/K + reports — done
 
 ## Next unblocked task
 
-`.agent-files/tasks_phase_1/TASK_12_aux_runs_reports.md`
+Phase 1 is complete; there is no remaining Phase 1 task.
 
 ## Completion log
 
@@ -35,3 +35,4 @@ As each task lands, append exactly ONE line here:
 - 2026-07-19 TASK_09 — Implemented the Sched worker, report distributions/comparison, and cache-repeat smoke coverage; build, selftests, and h4pedant pass.
 - 2026-07-19 TASK_10 — Verified both preflight engine kinds against the source and report; duplicate Vampire options are fixed, with load, cleanup, journal, and zero-spawn cache evidence.
 - 2026-08-02 TASK_11 — Corrected full-time eight-slice S30/S10 gates beat fresh B30/B10 unions; bounded recovery, journals, provenance, and regenerated reports pass audit.
+- 2026-08-04 TASK_12 — Completed M/K evidence and Phase 1 reports; final build, selftests, and h4pedant pass.

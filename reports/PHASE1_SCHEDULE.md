@@ -1,7 +1,8 @@
 # Phase 1 schedule measurements
 
-Status: TASK_11 corrected gates complete.  TASK_12 still adds M/K and
-performs the Phase 1 exit check.
+Status: TASK_11 corrected gates and TASK_12 M/K are complete.  The final
+post-M build, selftest target, and style verification pass; Phase 1 exit
+holds.
 
 ## Preflight (TASK_10)
 
@@ -315,18 +316,20 @@ tmpfs source.
 
 ### Reproducibility and digests
 
-The journal digest below is SHA-256 over the lexically ordered
-`sha256sum` rows for all theory JSONL files, evaluated from within the
-journal directory.
+The journal digest below is the final hash from
+`find . -type f -name '*.jsonl' -print0 | sort -z |`
+`xargs -0 sha256sum | sha256sum`, evaluated from within the journal
+directory.  This fixes the relative `./theory.jsonl` representation and
+makes the aggregate reproducible independently of the worktree path.
 
 | experiment | manifest | journal | summary | report |
 |---|---|---|---|---|
-| preflight B30 | `6faa46aca46a5245cb6d0e86f2d44cbee6a2933d83af59e3684032af147fd0fe` | `19546e22c6c280f83ff65ef6a1724f92d4baa8a02b89c165cb84b5fa5e493772` | `e09a318f6f018030b54d16061e93ac483209d777ae50fe89389178edc5f17139` | `7b930df965a40d0406e4ff0d56aab077a0f1f3afdbb007f79282f82aad3d67f7` |
-| preflight S30 | `b8cc41f483b2c37583caaedb129fadd7633399ce3aa650b747e1154f015bd6f7` | `5fe7a8e38771b4dd38d24a408bc671b0b06056434436bf75ea30c0f867b10228` | `d7bcc1039719bc5358fa62ef18243c820c4a4671fdfc6e98ce037171f15984ef` | `fe310c28b419b1c22bbad509975a22d896e08ef01deb4cd65a9185181f6d2ccc` |
-| B30-current | `4434318771db7f84c64c7ec33e6aadd17265734e268ecec4a89f659f8bdd81cc` | `f69d6869dde3ec86be7c8a07b94c3c846925f890d27c5b0fa170e531f6e06734` | `42e883ec79171e700388fce9531d625d335a3ce36041bce2ed72fe3d814e85f6` | `a3f7149d8f2282338b63acb16a4d68d22c58957e285312938afb9c9e58fe90c7` |
-| S30-v2 | `d3938136fd69466ff228297e0d13be468a41fec021f049e519ee8b00fc6eb9ca` | `f9e2bc6e65b5f5db524386d71eed1ac39e233e680b7cb27b570a27258cb64d20` | `b161cf67dadaa7d41cc3642357b2b689f42539e2706c8c8c480e46549edd7080` | `6fded6a37f74a4ce03e8f54b1b9745899470fd0e2eead5410aa6039b727f93a5` |
-| B10-current | `da6bc496c3a992ee72da0acd0b35d4e94e7e00712d1a051df707beaa0d6679ad` | `2af9862668e58263943bcaa8d2f7bd30747a5cf6375f2c72be395ff657805f95` | `390ae2685845fb5e41361d8de28c34d679138f75c357efd37cc2e5f2a5b1f4c4` | `b62b861ca80f4a75fd7b41391f3d8846f8d84cd0d48c922e5db9f5e2d2eb4f65` |
-| S10-v2 | `210324ee803c68148cd175ff74a69f014c6998090e4effa12cf3584c48921714` | `6dcc4ef7b12fc27894ef4d4741c1152a7096836edda9a6dacba983f2ff4e8283` | `f405d2f99e82fad2670e28fea2436ce4d8c44fedbabaeafba27067ee105498a3` | `c9c43279034c4161b5ee513151ed85c4241559af068eea2c3c863867e9e02481` |
+| preflight B30 | `6faa46aca46a5245cb6d0e86f2d44cbee6a2933d83af59e3684032af147fd0fe` | `ce90f7edc54cb4471a2e532b4016a6d9d591205088a2eca7cc3aa7cece5a0493` | `e09a318f6f018030b54d16061e93ac483209d777ae50fe89389178edc5f17139` | `7b930df965a40d0406e4ff0d56aab077a0f1f3afdbb007f79282f82aad3d67f7` |
+| preflight S30 | `b8cc41f483b2c37583caaedb129fadd7633399ce3aa650b747e1154f015bd6f7` | `4f27822a921609923f1c2d74fd64de027a22c719fefd24288295d1c1d6755361` | `d7bcc1039719bc5358fa62ef18243c820c4a4671fdfc6e98ce037171f15984ef` | `fe310c28b419b1c22bbad509975a22d896e08ef01deb4cd65a9185181f6d2ccc` |
+| B30-current | `4434318771db7f84c64c7ec33e6aadd17265734e268ecec4a89f659f8bdd81cc` | `0a3d3a7bcfa4be7bcaaf760de5506f9175746fdf3da14df5ae486dc193298081` | `42e883ec79171e700388fce9531d625d335a3ce36041bce2ed72fe3d814e85f6` | `a3f7149d8f2282338b63acb16a4d68d22c58957e285312938afb9c9e58fe90c7` |
+| S30-v2 | `d3938136fd69466ff228297e0d13be468a41fec021f049e519ee8b00fc6eb9ca` | `316e67952f7f9187f7b4d0024589e431627434c99872a2bce3d9fd0a6ada6ca9` | `b161cf67dadaa7d41cc3642357b2b689f42539e2706c8c8c480e46549edd7080` | `6fded6a37f74a4ce03e8f54b1b9745899470fd0e2eead5410aa6039b727f93a5` |
+| B10-current | `da6bc496c3a992ee72da0acd0b35d4e94e7e00712d1a051df707beaa0d6679ad` | `185d9d2a51dbaa6968bd2196b0a27b996ce8012cdfa2e246866fafc4f688fd1f` | `390ae2685845fb5e41361d8de28c34d679138f75c357efd37cc2e5f2a5b1f4c4` | `b62b861ca80f4a75fd7b41391f3d8846f8d84cd0d48c922e5db9f5e2d2eb4f65` |
+| S10-v2 | `210324ee803c68148cd175ff74a69f014c6998090e4effa12cf3584c48921714` | `6fab6f396a8242f8d62913b4d6027466cf2778bf9b8d1c74805f3df3479dcf5d` | `f405d2f99e82fad2670e28fea2436ce4d8c44fedbabaeafba27067ee105498a3` | `c9c43279034c4161b5ee513151ed85c4241559af068eea2c3c863867e9e02481` |
 
 All corrected journals parse and contain zero `RunFailure`,
 `LoadFailure`, or `Error` records.  Regenerating each full report from
@@ -334,3 +337,142 @@ its journals produced the same summary and report hashes shown above.
 The final supervisor replay reused the accepted artifacts and repeated
 the two gate comparisons without launching provers.  Final process
 checks found no E, Vampire, Zipperposition, or gate HOL workers.
+
+## M: Phase 8 tuning seed (TASK_12)
+
+Status: complete.  M is non-gate evidence and does not alter any Phase 1
+comparison.  It used the frozen 253-theory / 24,721-goal corpus,
+deterministic `sample = 4` selection, chainy kNN, reconstruction, 30
+seconds per `Prover` cell, and 32 workers.  Applying the harness's
+frozen sampling hash to the corpus selects 6,309 goals, so completion
+requires 50,472 unique rows across these eight non-anchor table entries:
+
+| condition | prover | kNN facts |
+|---|---|---:|
+| `m-e-512` | E | 512 |
+| `m-e-32` | E | 32 |
+| `m-e-1024` | E | 1,024 |
+| `m-vampire-512` | Vampire | 512 |
+| `m-vampire-32` | Vampire | 32 |
+| `m-vampire-1024` | Vampire | 1,024 |
+| `m-zipperposition-512` | Zipperposition | 512 |
+| `m-zipperposition-32` | Zipperposition | 32 |
+
+Every condition completed exactly 6,309 unique sampled goals.  The
+independent journal audit found 50,472 unique `(goal, condition)` pairs,
+no duplicates, and zero `RunFailure`, `LoadFailure`, or `Error` rows.
+The measured results are:
+
+| condition | goals | proved | reconstructed | p50 (s) | p90 (s) | max (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| E / 1,024 | 6,309 | 1,093 (17.32%) | 772 (12.24%) | 3.55 | 20.02 | 32.13 |
+| E / 32 | 6,309 | 1,218 (19.31%) | 850 (13.47%) | 0.34 | 3.27 | 30.59 |
+| E / 512 | 6,309 | 1,064 (16.86%) | 750 (11.89%) | 1.79 | 22.01 | 32.94 |
+| Vampire / 1,024 | 6,309 | 2,660 (42.16%) | 1,925 (30.51%) | 1.48 | 15.09 | 31.40 |
+| Vampire / 32 | 6,309 | 1,465 (23.22%) | 995 (15.77%) | 0.34 | 2.27 | 29.92 |
+| Vampire / 512 | 6,309 | 2,748 (43.56%) | 1,963 (31.11%) | 1.07 | 12.76 | 30.12 |
+| Zipperposition / 32 | 6,309 | 905 (14.34%) | 655 (10.38%) | 1.13 | 13.28 | 30.33 |
+| Zipperposition / 512 | 6,309 | 462 (7.32%) | 334 (5.29%) | 8.47 | 24.04 | 30.69 |
+| **eight-condition union** | **6,309** | **3,019 (47.85%)** | **2,184 (34.62%)** | **1.06** | **15.28** | **32.94** |
+
+The aggregate status distribution is 11,615 `Theorem`, 27,863
+`Timeout`, 10,731 `ResourceOut`, and 263 `GaveUp`.  These are ordinary
+prover outcomes, not harness failures.  The raw artifact digests are:
+
+- run manifest:
+  `02688ef21c473374d1622a2fc2f35f99ef9244c67ade3e2a4c8e8d4773c9c5f4`;
+- canonical 201-file journal manifest:
+  `9c4c86a03f9450c66e2347fbdd37daed99cd4e1f487a3a1dacb562001cd202f5`;
+- summary:
+  `e3220b86b58ee43db821601a9bd473f6da9cd2d515aecfadefe48edc4bf46c5f`;
+- report:
+  `2dbca3e923351f8d7c0a2afeae92a0ac9131cb439c2a886738c51329cfb12d5a`.
+
+All per-file journal hashes and the three artifact hashes reproduce from
+the retained files.  The service's recorded peak was 61.7 GB with zero
+swap.  At scheduled checkpoints, guarded cleanup reduced only completed,
+journaled problem exports; after final verification `pb/` contains no
+remaining cell export.
+
+The run pins commit
+`976e2845cd637a9e24d3e08265f8587666d0c271` and the same three
+path/version/SHA-256 triples shown above.  It uses the initially empty,
+private state root `/tmp/holyhammer-task12-m-state`; no B, S, invalid,
+or preflight cache seeded it.  The service uses 32 one-shot workers and
+the same 32-core, 124/128 GB, zero-swap, 1,280-task cgroup bounds as the
+recorded gates.
+
+Root-filesystem headroom was protected at the scheduled checkpoints by
+removing only transient `pb/<theory>/<theorem-condition>/atp_in`
+directories whose completed cell had already been flushed and closed in
+the JSONL journal.  The guarded cleanup preserves every in-flight
+problem, run manifest, journal, prover output, cache, log, summary, and
+report; the exports are deterministic and reproducible from those inputs.
+
+As in TASK_10, a `Prover` condition accepts a prover name and premise
+count but no slice `extra_opts`.  Thus `m-e-32` exercises E's ordinary
+one-shot `--auto-schedule` command, not the table row's additional
+`--auto`; the scheduled journals remain authoritative for that exact
+extra option.  All other M rows have the same effective extra-option
+list as their table entry.  The fact-count measurements remain useful
+only as a Phase 8 set-cover tuning seed.
+
+After the final cell, the long-lived Bash wrapper encountered a syntax
+error because this ignored helper script had been edited while Bash was
+still reading it.  The prover phase itself had already produced all
+50,472 validated rows.  Recovery added an exact-row resume guard, skipped
+`m-all`, generated the report from the completed journals, and ran the
+full verifier.  No prover cell was repeated by this recovery.
+
+## K: cache witness (TASK_12)
+
+K re-ran the completed `addDB`, `divides`, and `path` theory subset of
+the valid S30-v2 experiment: 210 completed schedule cells in total.  The
+driver reset `hhProver`'s successful-fork counter immediately before
+calling `hhEval.run_eval` and asserted the value immediately afterwards.
+It printed `TASK12_K_PROVER_SPAWNS=0`; therefore this is a direct runner
+counter assertion, not an inference from elapsed time or a process-table
+sample.
+
+The replay used the private state directory
+`/tmp/holyhammer-task12-k-state`, separate from every gate and tuning
+experiment.  Its result-cache state could not mask a missing completed
+cell: such a cell would have reached the runner and incremented the
+counter.  The durable witness files are under
+`src/holyhammer/eval/phase1-k-cache-witness/`.
+
+Before and after the re-run, the wrapper recorded SHA-256 for every one
+of the 229 S30-v2 theory journals.  The complete sorted journal manifest
+was byte-for-byte unchanged; its own SHA-256 is
+`316e67952f7f9187f7b4d0024589e431627434c99872a2bce3d9fd0a6ada6ca9`.
+The S30-v2 `run.json` was also unchanged at
+`d3938136fd69466ff228297e0d13be468a41fec021f049e519ee8b00fc6eb9ca`.
+The witness log SHA-256 is
+`d3807adce895b249e8b923c78f8e9b790091b53ab30cec45aeeb34229faa7b20`.
+
+## Interpretation guard and recorded deviations
+
+The corrected B/S comparisons are equal-wall-time and deliberately
+unequal-CPU.  Each B comparison provides three full-time one-shot
+attempts per goal; each S cell launches eight full-time slices
+concurrently.  The gate is
+sound as a scheduler non-regression check because the corrected schedule
+contains command-equivalent copies of all three B anchors at their full
+timeout.  It is not evidence that S uses equal computation.
+
+Three owner-approved deviations remain explicit:
+
+- P1-5 keys result-cache entries with the in-tree portable SHA-1 rather
+  than the parity plan's proposed SHA-256.  Binary provenance in run
+  manifests still uses SHA-256.  Cache keys are non-adversarial and bind
+  the prover name/version, effective argv, timeout, and problem content.
+- The slice budget uses the actual constructed schedule length rather
+  than the requested slice count.  This prevents the deliberately shallow
+  Phase 1 tables from receiving tiny budgets while cores sit idle; the
+  formulas coincide when later tables fill the request.  Phase 8 may
+  revert this one function if tuning favors requested-count semantics.
+- P1-3 counts reconstruction-verified suggestions toward `max_proofs`,
+  whereas Sledgehammer counts ATP successes before preplay.  Failed
+  reconstruction therefore does not stop HolyHammer's schedule.  The
+  interactive path remains pinned to one verified suggestion in Phase 1;
+  the harness exercises `max_proofs = 4`.
