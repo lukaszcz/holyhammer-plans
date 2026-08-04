@@ -7,8 +7,8 @@
 - TASK_03 `hhLamTrans` — done
 - TASK_04 `hhMonomorph` — done
 - TASK_05 `hhProblemGen` passes 1–5 — done
-- TASK_06 `hhProblemGen` passes 6–8 — unblocked (not started)
-- TASK_07 `hhProblemGen` passes 9–11 — blocked (needs 06)
+- TASK_06 `hhProblemGen` passes 6–8 — done
+- TASK_07 `hhProblemGen` passes 9–11 — unblocked (not started)
 - TASK_08 Wiring + `hhTptp` deletion — blocked (needs 07)
 - TASK_09 `hhEval` journal v3 + HO classifier — unblocked (not started)
 - TASK_10 Slice tables + smoke + soundness — blocked (needs 08, 09)
@@ -18,7 +18,7 @@
 
 ## Next unblocked task
 
-TASK_06 (`TASK_06_hhproblemgen_encode.md`).
+TASK_07 (`TASK_07_hhproblemgen_emit.md`).
 
 ## Completion log
 
@@ -27,3 +27,4 @@ TASK_06 (`TASK_06_hhproblemgen_encode.md`).
 - 2026-08-04 TASK_03 — Added all four lambda-translation modes, parser-safe runtime combinators, grammar-pollution regression coverage, selftests, build, and h4pedant pass.
 - 2026-08-04 TASK_04 — Added bounded term-level monomorphization with round/cap/determinism tests; hermetic selftests, build, and h4pedant pass.
 - 2026-08-04 TASK_05 — Added hhProblemGen front passes 1–5, compositional IR, proxy tracking, and hermetic unit tests; build and h4pedant pass.
+- 2026-08-04 TASK_06 — Added firstorderization, app/pp operators, monotonicity scanning, native/mangled/guard encodings, declarations, and hermetic encoding tests; build and h4pedant pass.
