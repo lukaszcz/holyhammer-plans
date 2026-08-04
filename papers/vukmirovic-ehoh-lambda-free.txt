@@ -1,0 +1,1390 @@
+Noname manuscript No.
+(will be inserted by the editor)
+
+
+
+
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic
+Petar Vukmirović · Jasmin Blanchette · Simon Cruanes · Stephan Schulz
+
+
+
+
+Received: date / Accepted: date
+
+
+Abstract Decades of work have gone into developing effi-           higher-order theorem provers (e.g., Leo-III [46], Satallax
+cient proof calculi, data structures, algorithms, and heuris-      [18]), and one-click “hammers” in proof assistants (e.g.,
+tics for first-order automatic theorem proving. Higher-order       HOLyHammer in HOL Light [25], Sledgehammer in Isa-
+provers lag behind in terms of efficiency. Instead of develop-     belle [36]). Decades of research have gone into refining cal-
+ing a new higher-order prover from the ground up, we pro-          culi, devising efficient data structures and algorithms, and
+pose to start with the state-of-the-art superposition prover E     developing heuristics to guide proof search [44]. This work
+and gradually enrich it with higher-order features. We ex-         has mostly focused on first-order logic with equality.
+plain how to extend the prover’s data structures, algorithms,           Research on higher-order automatic provers has resulted
+and heuristics to λ-free higher-order logic, a formalism that      in systems such as LEO [11], L EO-II [13], and Leo-III [46],
+supports partial application and applied variables. Our ex-        based on resolution and paramodulation, and Satallax [18],
+tension outperforms the traditional encoding and appears           based on tableaux and SAT solving. They feature a “cooper-
+promising as a stepping stone toward full higher-order logic.      ative” architecture, pioneered by LEO: They are full-fledged
+Keywords Automatic theorem provers · Higher-order                  higher-order provers that regularly invoke an external first-
+logic · First-order logic                                          order prover with a low time limit as a terminal procedure,
+                                                                   in an attempt to finish the proof quickly using only first-
+                                                                   order reasoning. However, the first-order backend will suc-
+1 Introduction                                                     ceed only if all the necessary higher-order reasoning has
+                                                                   been performed, meaning that much of the first-order rea-
+Superposition provers such as E [45], SPASS [57], and Vam-         soning is carried out by the slower higher-order prover. As a
+pire [27] are among the most successful first-order reason-        result, this architecture leads to suboptimal performance on
+ing systems. They serve as backends in various frameworks,         largely first-order problems, such as those that often arise
+including software verifiers (e.g., Why3 [23]), automatic          in interactive verification [48]. For example, at the 2017 in-
+                                                                   stallment of the CADE ATP System Competition (CASC)
+Petar Vukmirović
+Vrije Universiteit Amsterdam, Amsterdam, the Netherlands           [50], Leo-III, which uses E as a backend, proved 652 out
+E-mail: p.vukmirovic@vu.nl                                         of 2000 first-order problems in the Sledgehammer division,
+Jasmin Blanchette                                                  compared with 1185 for E on its own and 1433 for Vampire.
+Vrije Universiteit Amsterdam, Amsterdam, the Netherlands                To obtain better performance, we propose to start with
+Max-Planck-Institut für Informatik, Saarland Informatics Campus,   a competitive first-order prover and extend it to full higher-
+Saarbrücken, Germany
+                                                                   order logic one feature at a time. Our goal is a graceful ex-
+Université de Lorraine, CNRS, Inria, LORIA, Nancy, France
+E-mail: j.c.blanchette@vu.nl                                       tension, so that the system behaves as before on first-order
+                                                                   problems, performs mostly like a first-order prover on typi-
+Simon Cruanes
+Aesthetic Integration, Austin, Texas, USA                          cal, mildly higher-order problems, and scales up to arbitrary
+E-mail: simon@aestheticintegration.com                             higher-order problems, in keeping with the zero-overhead
+Stephan Schulz                                                     principle: What you don’t use, you don’t pay for.
+DHBW Stuttgart, Stuttgart, Germany                                      As a stepping stone toward full higher-order logic, we
+E-mail: schulz@eprover.org                                         initially restrict our focus to a higher-order logic without
+2                                                                                                                  Petar Vukmirović et al.
+
+
+λ-expressions (Sect. 2). Compared with first-order logic, its             A type is either an atomic type ι or a function type τ → υ,
+distinguishing features are partial application and applied         where τ and υ are types. Terms, ranged over by s, t, u, v,
+variables. It is rich enough to express the recursive equations     are either variables x, y, z, . . . , (function) symbols a, b, c, d, f,
+of higher-order combinators, such as map on lists:                  g, . . . (often called “constants” in the higher-order literature),
+                                                                    binary applications s t, or Boolean terms > , ⊥ , ¬ s, s ∧ t,
+map f nil ≈ nil    map f (cons x xs) ≈ cons ( f x) (map f xs)       s ∨ t, s → t, s ↔ t, ∀ x. s, ∃ x. s, s ≈ t. Boolean terms are also
+                                                                    called formulas, and function symbols returning a Boolean
+     Our vehicle is E [41, 45], a prover developed primarily        value are also called predicate symbols. The typing rules are
+by Schulz. It is written in C and offers good performance,          as for the simply typed λ-calculus. A term’s arity is the num-
+with more emphasis on “brainiac” heuristics than on raw             ber of extra arguments it can take. If f has type ι → ι → ι and
+speed. E regularly scores among the top systems at CASC             a has type ι, then f is binary, f a is unary, and f a a is nullary.
+and is usually the strongest open-source prover in the rel-         Subterms are defined in the usual way; for example, s t has
+evant divisions. It also serves as a backend for competitive        all subterms of s and t as subterms, in addition to s t itself.
+higher-order provers. We refer to our extended version of                 Non-Boolean terms have a unique flattened decompo-
+E as Ehoh. It corresponds to a prerelease version of E 2.5          sition of the form ζ s1 . . . sm , where ζ, the head, is a vari-
+configured with the option --enable-ho.1                            able or symbol, and s1 , . . . , sm , the arguments, are arbitrary
+     The main challenges we faced concerned the representa-         terms. We abbreviate tuples (a1 , . . . , am ) to am or a. Abus-
+tion of types and terms (Sect. 3), the unification and match-       ing notation, we write ζ sm for ζ s1 . . . sm . An equation s ≈ t
+ing algorithms (Sect. 4), and the indexing data structures          corresponds to an unordered pair of terms. A literal L is an
+(Sect. 5). We also adapted the inference rules (Sect. 6), the       equation s ≈ t, where s and t have the same type, or its nega-
+heuristics (Sect. 7), and the preprocessor (Sect. 8).               tion s 6≈ t. Clauses C, D are finite multisets of literals, written
+     A central aspect of our work is a set of techniques we         L1 ∨ · · · ∨ Ln . E and Ehoh clausify the input as a preprocess-
+call prefix optimization. Higher-order terms contain twice          ing step, producing a clause set in which the only proper
+as many proper subterms as first-order terms; for example,          Boolean subterms are variables, > , and ⊥ .
+f (g a) b contains not only the “argument” subterms g a, a, b             Substitutions σ are partial functions of finite domain
+but also the “prefix” subterms f, f (g a), g. Many operations,      from variables to terms, written {x1 7→ s1 , . . . , xm 7→ sm },
+including superposition and rewriting, require traversing all       where each si has the same type as xi . The substitution
+subterms of a term. Using the optimization, the prover tra-         σ[x 7→ s] maps x to s and otherwise coincides with σ. Ap-
+verses subterms recursively in a first-order fashion, consid-       plying σ to a variable beyond σ’s domain is the identity.
+ering all the prefixes of a given subterm together. Our experi-     Composition (σ0 ◦ σ)(t) is defined as σ0 (σ(t)).
+ments (Sect. 9) show that Ehoh is almost as fast as E on first-           A well-known technique to support λfHOL is to use the
+order problems and can also prove higher-order problems             applicative encoding: Every n-ary symbol is mapped to a
+that do not require synthesizing λ-terms. As next steps, we         nullary symbol, and application is represented by a distin-
+plan to add support for λ-terms and higher-order unification.       guished binary symbol @. Thus, the λfHOL term f (x a) b is
+     An earlier version of this article was presented at TACAS      encoded as the first-order term @(@(f, @(x, a)), b). How-
+2019 [55]. This article extends the conference paper with de-       ever, this representation is not graceful, since it also intro-
+tailed explanations, pseudocode, and correctness proofs. We         duces @’s for terms within λfHOL’s first-order fragment.
+have also extended E’s preprocessor to eliminate Boolean            By doubling the size and depth of terms, the encoding clut-
+subterms, updated the empirical evaluation, and broadened           ters data structures and slows down term traversals. In our
+the treatment of related work.                                      empirical evaluation, we find that the applicative encoding
+                                                                    can decrease the success rate by up to 15% (Sect. 9). For
+                                                                    these and further reasons, it is not ideal (Sect. 10).
+2 Logic
+
+Our logic is a variant of the intensional λ-free Boolean-           3 Types and Terms
+free higher-order logic (λfHOL) described by Bentkamp et
+al. [10, Sect. 2], which could also be called “applicative first-   The term representation is a central concern when building a
+order logic.” In the spirit of FOOL [26], we extend the syn-        theorem prover. Delicate changes to E’s representation were
+tax of this logic by erasing the distinction between terms and      needed to support partial application and especially applied
+formulas, and its semantics by interpreting the Boolean type        variables. In contrast, the introduction of a higher-order type
+o as a domain of cardinality 2. Functional extensionality can       system had a less dramatic impact on the prover’s code.
+be obtained by adding suitable axioms [10, Sect. 3.1].
+                                                                    Types For most of its history, E supported only untyped
+    1   https://github.com/eprover/eprover/commit/80946ac           first-order logic. Cruanes implemented support for atomic
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                        3
+
+
+types for E 2.0 [19, p. 117]. Symbols are declared with a              x(s) whenever a variable x is bound, but this would be inef-
+type signature: f : τ1 × · · · × τm → τ. Atomic types are rep-         ficient and inelegant. Instead, we implemented a hybrid ap-
+resented by integers, leading to efficient type comparisons.           proach: Variables are applied by an explicit application oper-
+    In λfHOL, a type signature is simply a type τ, in which            ator @, to ensure that they are always perfectly shared. Thus,
+the type constructor → can be nested—e.g., (ι → ι) → ι. A              x b c is represented by the cell @(x, b, c), where x is a shared
+natural way to represent such types is to mimic their recur-           subcell. This is graceful, since variables never occur applied
+sive structure using a tagged union. However, this leads to            in first-order terms. The main drawback is that some normal-
+memory fragmentation; a simple operation such as querying              ization is necessary after substitution: Whenever a variable
+the type of a function’s ith argument would require deref-             is instantiated by a symbol-headed term, the @ symbol must
+erencing i pointers. We prefer a flattened representation, in          be eliminated. Applying the substitution {x 7→ f a} to the
+which a type τ1 → · · · → τn → ι is represented by a single            cell @(x, b, c) must produce f(a, b, c) and not @(f(a), b, c),
+node labeled with → and pointing to the array (τ1 , . . . , τn , ι).   for consistency with other occurrences of f a b c.
+    Ehoh stores all types in a shared bank and implements                   There is one more complication related to the binding
+perfect sharing, ensuring that types that are structurally the         field. In E, it is easy and useful to traverse a term as if a
+same are represented by the same object in memory. Type                substitution has been applied, by following all set binding
+equality can then be implemented as a pointer comparison.              fields. In Ehoh, this is not enough, because cells must also
+                                                                       be normalized. To avoid repeatedly creating the same nor-
+Terms In E, terms are stored as perfectly shared directed              malized cells, we introduced a binding_cache field that
+acyclic graphs [30]. Each node, or cell, contains 11 fields,           connects a @(x, s) cell with its substitution. However, this
+including f_code, an integer that identifies the term’s head           cache can easily become stale when x’s binding pointer is
+symbol (if ≥ 0) or variable (if < 0); arity, an integer cor-           updated. To detect this situation, we store x’s binding value
+responding to the number of arguments passed to the head;              in the @(x, s) cell’s binding field (which is otherwise un-
+args, an array of size arity consisting of pointers to argu-           used). To find out whether the cache is valid, it suffices to
+ments; and binding, which may store a substitution for a               check that the binding fields of x and @(x, s) are equal.
+variable (if f_code < 0), used for unification and matching.           Term Orders Superposition provers rely on term orders
+     In first-order logic, the arity of a variable is always 0,        to prune the search space. The order must be a simplifica-
+and the arity of a symbol is given by its type signature. In           tion order that is total on variable-free terms. E implements
+higher-order logic, variables may have function type and               both the Knuth–Bendix order (KBO) and the lexicographic
+be applied, and symbols can be applied to fewer arguments              path order (LPO). KBO is widely regarded as the more ro-
+than specified by their type signatures. A natural represen-           bust option for superposition. In earlier work, Blanchette
+tation of λfHOL terms as tagged unions would distinguish               and colleagues have shown that only KBO can be gener-
+between variables x, symbols f, and binary applications s t.           alized gracefully while preserving the necessary properties
+However, this scheme suffers from memory fragmentation                 for superposition [7, 16]. For this reason, we focus on KBO.
+and linear-time access, as with the representation of types,               E implements Löchner’s linear-time algorithm for KBO
+affecting performance on purely or mostly first-order prob-            [29], which relies on the tupling method to store interme-
+lems. Instead, we propose a flattened representation, as a             diate results. It is straightforward to generalize the algo-
+generalization of E’s existing data structures: Allow argu-            rithm to compute the graceful λfHOL version of KBO [7].
+ments to variables, for symbols let arity be the number of             The main difference is that when comparing two terms f sm
+actual arguments, and rename the field num_args. This rep-             and f tn , because of partial application we may now have
+resentation, often called “spine notation,” is isomorphic to           m 6= n; this required changing the implementation to perform
+the standard definition of higher-order terms with binary ap-          a length-lexicographic comparison of the tuples sm and tn .
+plication. It is employed in various higher-order reasoning
+systems, including Leo-III [46] and Zipperposition [9].                Input and Output Syntax E implements the TPTP [51]
+     A side effect of the flattened representation is that pre-        formats FOF and TF0, corresponding to untyped and mono-
+fix subterms are not shared. For example, the terms f a and            morphic first-order logic, for both input and output. In Ehoh,
+f a b correspond to the flattened cells f(a) and f(a, b). The          we added support for the λfHOL fragment of TPTP TH0,
+argument subterm a is shared, but not the prefix f a. Sim-             which provides monomorphic higher-order logic. Thanks to
+ilarly, x and x b are represented by two distinct cells, x()           the use of a standard format, Ehoh’s proofs can immediately
+and x(b), and there is no connection between the two oc-               be parsed by Sledgehammer [36], which reconstructs them
+currences of x. In particular, despite perfect sharing, their          using a variety of techniques. There is ongoing work on in-
+binding fields are unconnected, leading to inconsistencies.            creasing the level of detail of E’s proofs, to facilitate proof
+     A potential solution would be to systematically traverse          interchange and independent proof checking [38]; this will
+a clause and set the binding fields of all cells of the form           also benefit Ehoh.
+4                                                                                                                Petar Vukmirović et al.
+
+                                                                                              ?
+4 Unification and Matching                                            Clash           {f s = g t} ] S =⇒ ⊥ if f 6= g
+                                                                                                  ?
+                                                                      ClashTypeX {x sm = u tm } ] S =⇒ ⊥
+Syntactic unification of (Boolean-free) λfHOL terms has a                        if x and u have different types
+first-order flavor. It is decidable, and most general unifiers
+                                                                      ClashLenXF {x sm = f tn } ] S =⇒ ⊥ if m > n
+                                                                                        ?
+(MGUs) are unique up to variable renaming. For example,                                   ?
+                                   ?
+the unification constraint f (y a) = y (f a) has the MGU {y 7→        OccursCheck {x = t} ] S =⇒ ⊥ if x ∈ V ar(t) and x 6= t
+f}, whereas in full higher-order logic infinitely many inde-          Clash and OccursCheck are essentially as in Baader and
+pendent solutions of the form {y 7→ λx. f (f (· · · (f x) · · · ))}   Nipkow. ClashTypeX and ClashLenXF are variants of Clash
+exist. Matching is a special case of unification where only           for applied variables.
+the variables on the left-hand side can be instantiated.                  The derivation below demonstrates the computation of
+                                                                                                                  ?
+     An easy but inefficient way to implement unification and         MGUs for the unification problem {x (z b c) = g a (y c)}:
+matching for λfHOL is to apply the applicative encoding                                               ?
+                                                                                   {x (z b c) = g a (y c)}
+(Sect. 2), perform first-order unification or matching, and                            ?            ?
+                                                                      =⇒DecomposeX {x = g a, z b c = y c}
+decode the resulting substitution. To avoid the overhead, we                           ?          ?
+                                                                      =⇒OrientXY {x = g a, y c = z b c}
+generalize the first-order unification and matching proce-                             ?        ?        ?
+                                                                      =⇒DecomposeX {x = g a, y = z b, c = c}
+dures to operate directly on λfHOL terms.                                              ?        ?
+                                                                      =⇒Delete     {x = g a, y = z b}
+Unification We present our unification procedure as a non-                 E stores open constraints in a double-ended queue. Con-
+deterministic transition system that generalizes Baader and           straints are processed from the front. New constraints are
+Nipkow [5]. A unification problem consists of a finite set S          added at the front if they involve complex terms that can be
+                                    ?
+of unification constraints si = ti , where si and ti are of the       dealt with swiftly by Decompose or Clash, or to the back if
+same type. A problem is in solved form if it has the form             one side is a variable. This delays instantiation of variables
+{x1 = t1 , . . . , xn = tn }, where the xi ’s are distinct and do
+         ?            ?
+                                                                      and allows E to detect structural clashes early.
+not occur in the t j ’s. The corresponding unifier is {x1 7→ t1 ,          During proof search, E repeatedly needs to test a term s
+. . . , xn 7→ tn }. The transition rules attempt to bring the input   for unifiability not only with some other term t but also with
+constraints into solved form. They can be applied in any or-          t’s subterms. Prefix optimization speeds up this test: The
+der and eventually reach a normal form, which is either an            subterms of t are traversed in a first-order fashion; for each
+idempotent MGU expressed in solved form or the special                such subterm ζ tn , at most one prefix ζ tk , with k ≤ n, is
+value ⊥, denoting unsatisfiability of the constraints.                possibly unifiable with s, by virtue of their having the same
+        The first group of rules—the positive rules—consists of       arity. For first-order problems, we can only have k = n, since
+operations that focus on a single constraint and replace it           all functions are fully applied. Using this technique, Ehoh is
+with a new (possibly empty) set of constraints:                       virtually as efficient as E on first-order terms.
+                    ?                                                      The transition system introduced above always termi-
+Delete          {t = t} ] S =⇒ S
+                            ?
+                                                                      nates with a correct answer. Our proofs follow the lines of
+Decompose       {f sm = f tm } ] S =⇒                                 Baader and Nipkow. The metavariable R is used to range
+                S ∪ {s1 = t1 , . . . , sm = tm }
+                        ?                 ?
+                                                                      over constraint sets S and the special value ⊥. The set of
+                            ?
+DecomposeX {x sm = u tm } ] S =⇒                                      all unifiers of S is denoted by U (S). Note that U (S ∪ S0 ) =
+           S ∪ {x = u, s1 = t1 , . . . , sm = tm }
+                   ?      ?                 ?
+                                                                      U (S)∩ U (S0 ). We let U (⊥) = 0. / The notation S =⇒! S0 indi-
+                                                                                        ∗  0      0
+           if x and u have the same type and m > 0                    cates that S =⇒ S and S is a normal form (i.e., there exists
+Orient
+                        ?
+                {f s = x t} ] S =⇒ S ∪ {x t = f s}
+                                                   ?                  no S00 such that S0 =⇒ S00 ). A variable x is solved in S if it
+                                                                                                                               ?
+                            ?                          ?              occurs exactly once in S, in a constraint of the form x = t.
+OrientXY        {x sm = y tn } ] S =⇒ S ∪ {y tn = x sm }
+                if m > n                                              Lemma 1 If S =⇒ R , then U (S) = U (R ).
+                    ?                    ?
+Eliminate       {x = t} ] S =⇒ {x = t} ∪ {x 7→ t}(S)                  Proof The rules Delete, Decompose, Orient, and Eliminate
+                if x ∈ V ar(S) \ V ar(t)                              are proved as in Baader and Nipkow. OrientXY trivially pre-
+The Delete, Decompose, and Eliminate rules are essentially            serves unifiers. For DecomposeX, the core of the argument
+as for first-order terms. The Orient rule is generalized to al-       is as follows:
+low applied variables and complemented by a new Orient-                     σ ∈ U ({x sm = u tm })
+                                                                                              ?
+
+XY rule. DecomposeX, also a new rule, can be seen as a                iff   σ(x sm ) = σ(u tm )
+variant of Decompose that analyzes applied variables; the
+                                                                      iff   σ(x) σ(s1 ) . . . σ(sm ) = σ(u) σ(t1 ) . . . σ(tm )
+term u may be an application.
+                                                                      iff   σ(x) = σ(u), σ(s1 ) = σ(t1 ), . . . , and σ(sm ) = σ(tm )
+    The rules belonging to the second group—the negative
+                                                                            σ ∈ U ({x = u, s1 = t1 , . . . , sm = tm })
+                                                                                       ?         ?              ?
+rules—detect unsolvable constraints:                                  iff
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                5
+
+
+    The proof of the problem’s unsolvability if rule Clash      Proof We define an auxiliary notion of weight: W (ζ sm ) =
+or OccursCheck is applicable carries over from Baader and       m + 1 + ∑mi=1 W (si ). Well-foundedness is proved by exhibit-
+Nipkow. For ClashTypeX, the justification is that σ(x sm ) =    ing a measure function from constraint sets to quadruples of
+σ(u tm ) is possible only if σ(x) = σ(u), which requires x      natural numbers (n1 , n2 , n3 , n4 ), where n1 is the number of
+and u to have the same type. Similarly, for ClashLenXF, if      unsolved variables in S; n2 is the sum of all term weights,
+σ(x sm ) = σ(f tn ) with m > n, we must have σ(x sm−n ) =          ?
+                                                                ∑ s=t∈S W (s) + W (t); n3 is the number of right-hand sides
+σ(x) σ(s1 ) . . . σ(sm−n ) = f, which is impossible.
+                                                                                           ?
+                                                           t
+                                                           u    with variable heads, |{s = x t ∈ S}|; and n4 is the number of
+                                                                arguments to left-hand side variable heads, ∑ x sm =t∈S
+                                                                                                                      ?  m.
+Lemma 2 If S is a normal form, then S is in solved form.             The following table shows that the application of each
+                                                           ?    positive rule lexicographically decreases the quadruple:
+Proof Consider an arbitrary unification constraint s = t ∈
+S. We show that in all but one cases, a rule is applicable,                                    n1    n2   n3   n4
+contradicting the hypothesis that S is a normal form. In the                Delete             ≥     >
+remaining case, s is a solved variable in S.                                Decompose          ≥     >
+C ASE s = x:                                                                DecomposeX         ≥     >
+                                                                            Orient             ≥     =    >
+ – S UBCASE t = x: Delete is applicable.                                    OrientXY           ≥     =    =    >
+ – S UBCASE t 6= x and x ∈ V ar(t): OccursCheck is appli-                   Eliminate          >
+   cable.
+                                                      ?
+ – S UBCASE t 6= x, x 6∈ V ar(t), and x ∈ V ar(S \ {s = t}):    The negative rules, which produce the special value ⊥, can-
+   Eliminate is applicable.                                     not contribute to an infinite =⇒ chain.                  t
+                                                                                                                         u
+                                        / V ar(S \ {s = t}):
+                                                      ?
+ – S UBCASE t 6= x, x 6∈ V ar(t), and x ∈
+   The variable x is solved in S.                                   A unification algorithm for λfHOL can be derived from
+                                                                the above transition system, by committing to a strategy for
+C ASE s = x sm for m > 0:                                       applying the rules. This algorithm closely follows the Ehoh
+ – S UBCASE t = η tn for n ≥ m: DecomposeX or Clash-            implementation, abstracting away from complications such
+   TypeX is applicable, depending on whether x and η tn−m       as prefix optimization. We assume a flattened representation
+   have the same type.                                          of terms; as in Ehoh, each variable stores the term it is bound
+ – S UBCASE t = y tn for n < m: OrientXY is applicable.         to in its binding field (Sect. 3). We also rely on a A PPLY-
+ – S UBCASE t = f tn for n < m: ClashLenXF is applicable.       S UBST function, which applies the binding to the top-level
+                                                                variable. The algorithm assumes that the terms to be unified
+C ASE s = f sm :                                                have the same type. The pseudocode is as follows:
+ – S UBCASE t = x tn : Orient is applicable.                       function S WAP N EEDED(Term s, Term t) is
+ – S UBCASE t = f tn : Due to well-typedness, m = n. De-             return t.head.isVar()
+   compose is applicable.                                                   ∧ (¬ s.head.isVar()
+ – S UBCASE t = g tn : Clash is applicable.                                    ∨ s.num_args > t.num_args)
+                                          ?
+Since each constraint is of the form x = t where x is solved       function D EREF(Term s) is
+in S, the problem S is in solved form.                     t
+                                                           u         while s.head.isVar() ∧ s.head.binding 6= Null do
+                                                                        s ← A PPLY S UBST(s, s.head.binding)
+Lemma 3 If the constraint set S is in solved form, then the          return s
+associated substitution is an idempotent MGU of S.
+                                                                   function G OBBLE P REFIX(Term x, Term t) is
+Proof This lemma corresponds to Lemma 4.6.3 of Baader                res ← Null
+and Nipkow. Their proof carries over to λfHOL.     t
+                                                   u                 if x.type.args is suffix of t.head.type.args then
+                                                                        pref _len ← t.head.type.arity − x.type.arity
+Theorem 4 (Partial Correctness) If S =⇒! ⊥, then S has                  if pref _len ≤ t.num_args then
+no solutions. If S =⇒! S0, then S0 is in solved form and the               res ← T ERM(t.head, t.args[1 . . pref _len])
+associated substitution is an idempotent MGU of S.                   return res
+                                                                   function U NIFY(Term s, Term t) is
+Proof The first part follows from Lemma 1. The second part
+                                                                     constraints ← D OUBLE E NDED Q UEUE()
+follows from Lemma 1 and Lemmas 2 and 3.                t
+                                                        u
+                                                                     constraints.prepend(s)
+Theorem 5 (Termination) The relation =⇒ is well                      constraints.prepend(t)
+founded.                                                              while ¬ constraints.isEmpty() do
+6                                                                                                           Petar Vukmirović et al.
+
+
+          t ← D EREF(constraints.dequeue())                      5 Indexing Data Structures
+          s ← D EREF(constraints.dequeue())
+          if s 6= t then                                         Superposition provers like E work by saturation. Their main
+             if S WAP N EEDED(s, t) then                         loop heuristically selects a clause and searches for poten-
+                 (t, s) ← (s, t)                                 tial inference partners among a possibly large set of other
+                                                                 clauses. Mechanisms such as simplification and subsump-
+            if s.head.isVar() then
+                                                                 tion also require locating terms in a large clause set. For
+               x ← s.head
+                                                                 example, when E derives a new equation s ≈ t, if s is larger
+               prefix ← G OBBLE P REFIX(x, t)
+                                                                 than t according to the term order, it will rewrite all instances
+               if prefix 6= Null then
+                                                                 σ(s) of s to σ(t) in existing clauses.
+                  start_idx ← prefix.num_args + 1
+                                                                      To avoid iterating over all terms (including subterms) in
+                  if x occurs in prefix then
+                                                                 large clause sets, superposition provers store the potential
+                     return False
+                                                                 inference partners in indexing data structures. A term index
+                  else
+                                                                 stores a set of terms S. Given a query term t, a query re-
+                     x.binding ← prefix
+                                                                 turns all terms s ∈ S that satisfy a given retrieval condition:
+               else
+                                                                 σ(s) = σ(t) (s and t are unifiable), σ(s) = t (s generalizes t),
+                  return False
+                                                                 or s = σ(t) (s is an instance of t), for some substitution σ.
+            else if s.head = t.head then
+                                                                 Perfect indices return exactly the subset of terms satisfying
+               start_idx ← 1
+                                                                 the retrieval condition. In contrast, imperfect indices return
+            else
+                                                                 a superset of eligible terms, and the retrieval condition needs
+               return False
+                                                                 to be checked for each candidate.
+            for i ← start_idx to t.num_args do                        E relies on two term indexing data structures, perfect
+              s_arg ← s.args[i − start_idx + 1]                  discrimination trees [32] and fingerprint indices [42], that
+              t_arg ← t.args[i]                                  needed to be generalized to λfHOL. It also uses feature vec-
+              if (s_arg.head.isVar()                             tor indices [43] to speed up subsumption and related tech-
+                  ∨ t_arg.head.isVar()) then                     niques, but these require no changes to work with λfHOL.
+                  constraints.append(t_arg)
+                  constraints.append(s_arg)                      Discrimination Trees Discrimination trees [32] are tries in
+              else                                               which every node is labeled with a symbol or a variable. A
+                  constraints.prepend(s_arg)                     path from the root to a leaf node corresponds to a “serialized
+                  constraints.prepend(t_arg)                     term”—a term expressed without parentheses and commas.
+      return True                                                Consider the following discrimination trees D1 and D2 :
+
+Matching Given s and t, the matching problem consists of
+finding a substitution σ such that σ(s) = t. We then write
+that “t is an instance of s” or “s generalizes t.” We are in-     f             g                f             g           x
+terested in most general generalizations (MGGs). Matching
+                                                                  a      a          b            x      a          y
+can be reduced to unification by treating variables in t as
+nullary symbols [5], but E implements it separately.                     a      a                       a      a       x
+                                                                                        b
+    Matching can be specified abstractly as a transition sys-
+tem on matching constraints si .? ti consisting of the unifi-
+                                                                 Assuming a, b, x, y : ι, f : ι → ι, and g : ι2 → ι, D1 repre-
+cation rules Decompose, DecomposeX, Clash, ClashTypeX,
+                                  ?                              sents the term set {f(a), g(a, a), g(b, a), g(b, b)}, and D2
+ClashLenXF (with .? instead of =) and augmented with
+                                                                 represents the term set {f(x), g(a, a), g(y, a), g(y, x), x}. E
+Double          {x .? t, x .? t0 } ] S =⇒ ⊥ if t 6= t0           uses perfect discrimination trees for finding generalizations
+ClashLenXY {x sm .? y tn } ] S =⇒ ⊥                              of query terms. Thus, if the query term is g(a, a), it would
+   if x 6= y and m > n                                           follow the path g.a.a in D1 and return {g(a, a)}. For D2 ,
+                                                                 it would also explore paths labeled with variables, binding
+ClashFX         {f s .? x t} ] S =⇒ ⊥
+                                                                 them as it proceeds, and return {g(a, a), g(y, a), g(y, x), x}.
+The matching relation is sound, complete, and well founded.          It is crucial for this data structure that distinct terms al-
+Interestingly, a Delete rule would be unsound for matching.      ways give rise to distinct serialized terms. Conveniently, this
+Consider the problem {x .? x, x .? g x}. Applying Delete to      property also holds for λfHOL terms. Suppose that two dis-
+the first constraint would yield the solution {x .? g x}, even   tinct λfHOL terms yield the same serialization. Clearly, they
+though the original problem is clearly unsolvable.               must disagree on parentheses; one will have the subterm s t u
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                             7
+
+
+where the other has s (t u). However, these two subterms            type. Backtracking works analogously: Given the arity n of
+cannot both be well typed.                                          the node label ζ and the arity k of the term t popped from P,
+    When generalizing the data structure to λfHOL, we face          we discard the topmost n − k items u from P.
+a complication due to partial application. First-order terms            To illustrate the procedure, we consider the tree D2 but
+can only be stored in leaf nodes, but in Ehoh we must also be       change y’s type to ι → ι. This tree stores {f x, g a a, g (y a),
+able to represent partially applied terms, such as f, g, or g a     g (y x), x}. Let g (g a b) be the query term. We have the
+(assuming, as above, that f is unary and g is binary). Concep-      following sequence of substitutions σ and stacks T, P:
+tually, this can be solved by storing a Boolean on each node
+indicating whether it is an accepting state. In the implemen-                    g             g.y                  g.y.x
+tation, the change is more subtle, because several parts of E’s     0/            0/            {y 7→ g a}           {y 7→ g a, x 7→ b}
+code implicitly assume that only leaf nodes are accepting.          [g (g a b)]   [g a b]       [b]                  []
+    The main difficulty specific to λfHOL concerns applied          []            [g (g a b)]   [g a b, g (g a b)]   [b, g a b, g (g a b)]
+variables. To enumerate all generalizing terms, E needs to
+                                                                    When backtracking from g.y to g, by comparing y’s arity of
+backtrack from child to parent nodes. This is achieved using
+                                                                    n = 1 with g a b’s arity of k = 0, we determine that one item
+two stacks that store subterms of the query term: T stores
+                                                                    must be discarded from T . Finally, to avoid traversing twice
+the terms that must be matched in turn against the current
+                                                                    as many subterms as in the first-order case, we can optimize
+subtree, and P stores, for each node from the root to the
+                                                                    prefixes: Given a query term ζ tn , we can also match prefixes
+current subtree, the corresponding processed term.
+                                                                    ζ tk , where k < n, by allowing T to be nonempty when we
+    Let [a1 , . . . , an ] denote an n-item stack with a1 on top.
+                                                                    reach an accepting node.
+Given a query term t, the matching procedure starts at the
+                                                                         Similarly to matching, we present finding generaliza-
+root with σ = 0,   / T = [t], and P = []. The procedure advances
+                                                                    tions in a perfect discrimination tree as a transition system.
+by repeatedly moving to a suitable child node:
+                                                                    States are quadruples Q = (t, b, D, σ), where t is a list of
+A. If the node is labeled with a symbol f and the top item          terms, b is a list of tuples storing backtracking information,
+   t of T is of the form f(tn ), replace t by n new items           D is a discrimination (sub)tree, and σ is a substitution.
+   t1 , . . . , tn , and push t onto P.                                  Let D be a perfect discrimination tree. T erm(D) denotes
+B. If the node is labeled with a variable x, there are two          the set of terms stored in D. The function D|ζ returns the
+   subcases. If x is already bound, check that σ(x) = t; oth-       child of D labeled with ζ, if it exists. Child nodes are them-
+   erwise, extend σ so that σ(x) = t. Next, pop the term t          selves perfect discrimination (sub)trees. Given any node D,
+   from T and push it onto P.                                       if the node is accepting, then the value stored on that node is
+                                                                    defined as val(D) = (s, d), where s is the accepted term and
+The goal is to reach an accepting node. If the query term and       d is some arbitrary data; otherwise, val(D) is undefined.
+all the terms stored in the tree are first-order, T will then be         Starting from an initial state ([t], [ ], D, 0),
+                                                                                                                      / where t is the
+empty, and the entire query term will have been matched.            query term and D is an entire discrimination tree, the fol-
+Backtracking works in reverse: Pop a term t from P; if the          lowing transitions are possible:
+current node is labeled with an n-ary symbol, discard T ’s
+topmost n items; push t onto T . Undo any variable bindings.        AdvanceF (f sm · t, b, D, σ)        (sm · t, (f sm , D, σ) · b, D|f , σ)
+     As an example, looking up g(b, a) in the tree D1 would            if D|f is defined
+result in the following succession of stack states, starting        AdvanceX (s sm · t, b, D, σ)
+from the root  along the path g.b.a:                                  (sm · t, (s sm , D, σ) · b, D| x , σ[x 7→ s])
+                                                                       if D| x is defined, x and s have the same type, and σ(x)
+                 g           g.b            g.b.a
+                                                                       is either undefined or equal to s
+σ:    0/          0/          0/             0/
+T:    [g(b, a)]   [b, a]      [a]            []                     Backtrack (sm · t, (s, D0 , σ0 ) · b, D, σ) (s · t, b, D0 , σ0 )
+P:    []          [g(b, a)]   [b, g(b, a)]   [a, b, g(b, a)]           if D0 |ζ = D and m = arity(ζ) − arity(s)
+                                                                    Success ([ ], b, D, σ)          (val(D), σ)
+Backtracking amounts to moving leftward: To get back from              if val(D) is defined
+g to the root, we pop g(b, a) from P, we discard two items
+from T , and we push g(b, a) onto T .                               Above, · denotes prepending an element or a list to a list. In-
+    To adapt the procedure to λfHOL, the key idea is that an        tuitively, AdvanceF and AdvanceX move deeper in the tree,
+applied variable is not very different from an applied sym-         generalizing cases A and B above to λfHOL terms. Back-
+bol. A node labeled with an n-ary head ζ matches a prefix t0        track can be used to return to a previous state. Success ex-
+of the k-ary term t popped from T and leaves n − k argu-            tracts the term t and data d stored in an accepting node.
+ments u to be pushed back, with t = t0 u. If ζ is a variable, it         The following derivation illustrates how to locate a gen-
+must be bound to the prefix t0 assuming ζ and t0 are of same        eralization of g (g a b) in the tree D2 :
+8                                                                                                                          Petar Vukmirović et al.
+
+
+             ([g (g a b)], [ ], D, 0) /                                      tree stores a generalization of a query term, this generaliza-
+    AdvanceF ([g  a  b], [(g (g  a  b),     / D|g , 0)
+                                        D, 0)],         /                    tion can be found. To express the refinement, we introduce
+    AdvanceX ([b], [(g a b, D|g , 0),/ . . .], D|g.y , {y 7→ g a})           an intermediate transition system, ,−→, that focuses on a
+    AdvanceX ([ ], [(b, D|g.y , {y 7→ g a}), . . .], D|g.y.x ,               single pair of terms (like =⇒) but that solves the constraints
+              {y 7→ g a, x 7→ b})                                            in a depth-first, left-to-right fashion and builds the substitu-
+    Success ((g (y x), d), {y 7→ g a, x 7→ b})                               tion incrementally (like ). Its initial states are of the form
+                                                                             ([s .? t], 0).
+                                                                                        / Its transitions are as follows:
+   Let Advance = AdvanceF ∪ AdvanceX . It is easy to
+show that Backtrack undoes an Advance transition:                            Decompose (f sm .? f tm · c, σ) ,−→
+                                                                                ((s1 .? t1 , . . . , sm .? tm ) · c, σ)
+Lemma 6 If Q                    0         0
+                       Advance Q , then Q          Backtrack Q .
+                                                                             DecomposeX (x sm .? u tm · c, σ) ,−→
+Proof For both Advance steps, we show that Backtrack re-                        ((s1 .? t1 , . . . , sm .? tm ) · c, σ[x 7→ u])
+stores the state properly. If AdvanceF was applied, we have                     if x and u have the same type and either σ(x) is
+                                                                                undefined or σ(x) = u
+(f sm · t, b, D, σ)      AdvanceF (sm · t, (f sm , D, σ) · b, D|f , σ)       Success          ([ ], σ) ,−→ σ
+                         Backtrack (t , b, D, σ)
+                                     0
+                                                                             Clash            (f sm .? g tn · c, σ) ,−→ ⊥
+We must show that t0 = f sm · t. Let k = arity(f) and l =                    ClashTypeX (x sm .? u tm · c, σ) ,−→ ⊥
+arity(f sm ). By definition of k, we have m = k −l, as in Back-                 if x and u have different types
+track’s side condition. Thus, t0 = f sm · t. The other case is               ClashLenXF (x sm .? f tn · c, σ) ,−→ ⊥ if m > n
+(s sm · t, b, D, σ)                                                   0
+                         AdvanceX (sm · t, (s sm , D, σ) · b, D| x , σ )     ClashLenXY (x sm .? y tn · c, σ) ,−→ ⊥
+                         Backtrack (t , b, D, σ)
+                                     0                                          if x 6= y and m > n
+                                                                             ClashFX          (f s .? x t · c, σ) ,−→ ⊥
+where σ0 = σ[x 7→ s]. Again, we must show that t0 = s sm · t.
+                                                                             Double         (x sm .? u tm · c, σ) ,−→ ⊥
+Terms x and s must have the same type for AdvanceX to
+                                                                                if x and u have the same type, σ(x) is defined, and
+be applicable; therefore, they have the same arity. Then, we
+                                                                                σ(x) 6= u
+conclude m = arity(s)−arity(s sm ) = arity(x)−arity(s sm ),
+as in Backtrack’s side condition. Thus, t0 = s sm · t.     t
+                                                           u                    We need an auxiliary function to convert ,−→ states to
+                                   0                  00 , then Q 00 = Q .
+                                                                             =⇒ states. Let α({x1 7→ s1 , . . . , xm 7→ sm }) = {x1 .? s1 , . . . ,
+Lemma 7 If Q           Advance Q        Backtrack Q                          xm .? sm }, α(c, σ) = {c | c ∈ c} ∪ α(σ), and α(⊥) = ⊥.
+Proof By Lemma 6, Q 0 Backtrack Q . Furthermore, Back-                       Moreover, let S range over states of the form (c, σ) and R
+track is clearly functional. Thus, Q 00 = Q .       t
+                                                    u                        additionally range over special states of the form σ or ⊥.
+
+Lemma 8 Let Q = ([t], [ ], D, 0).
+                              /   If Q                     ∗   Q 0 , then    Lemma 10 If S ,−→ R , then α(S ) =⇒∗ α(R ).
+Q ∗Advance Q 0 .                                                             Proof By case distinction on R . Let S = (c, σ).
+Proof Let Q = Q 0          ···    Qn        = Q 0 . Let i be the in-         C ASE R = (c0 , σ0 ): Only ,−→Decompose and ,−→DecomposeX
+dex of the first transition of the form Q i Backtrack Q i+1 .                are possible. If ,−→Decompose is applied, then =⇒Decompose
+Since Q 0 ’s backtracking stack is empty, we must have i 6= 0.               is applicable and results in α(R ). If ,−→DecomposeX is ap-
+Hence, we have Q i−1 Advance Q i Backtrack Q i+1 . By                        plied, we have either m > 0, and =⇒DecomposeX is applica-
+Lemma 7, Q i−1 = Q i+1 . Thus, we can shorten the deriva-                    ble, or m = 0, and α(c0 , σ0 ) = α(S ), which implies that the
+tion to Q 0      ···    Q i−1 = Q i+1 · · · Q n , thereby                    two states are connected by an idle transition of =⇒∗ .
+eliminating one Backtrack transition. By repeating this pro-
+                                                                             C ASE R = ⊥: All the ,−→ rules resulting in ⊥ except for
+cess, we can eliminate all applications of Backtrack.       t
+                                                            u
+                                                                             Double have the same side conditions as the corresponding
+Lemma 9 There exist no infinite chains of the form                           =⇒ rules. ,−→Double corresponds to =⇒Double if m = 0. If
+Q 0 Advance Q 1 Advance · · · .                                              m 6= 0, we need an intermediate =⇒DecomposeX step before
+                                                                             =⇒Double can be applied to derive ⊥. Since ,−→Double is
+Proof With each Advance transition, the height of the dis-                   applicable, σ(x) = u0 6= u. Hence, x .? u0 must be present
+crimination tree decreases by at least one.             t
+                                                        u                    in α(c, σ). =⇒DecomposeX will augment this set with x .? u,
+                                                                             enabling =⇒Double .
+    Perfect discrimination trees match a single term against
+a set of terms. To prove them correct, we will connect them                  C ASE R = σ: The only possible rule is ,−→Success , with
+to the transition system =⇒ for matching (Sect. 4). This                     c = [ ]. Since α(S ) = α(σ), this transition corresponds to an
+connection will help us show that whenever a discrimination                  idle transition of =⇒∗ .                                     t
+                                                                                                                                          u
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                              9
+
+
+Lemma 11 If S ,−→! R , then R is either some substitution              Di , σi ) for each i. We define ti , bi , and Di as follows, for
+σ0 or ⊥. If S ,−→! σ0 , then σ0 is the MGG of α(S ). If S ,−→!         i > 0. The list ti consists of the right-hand sides of the con-
+⊥, then α(S ) has no solutions.                                        straints ci , in the same order. Let hd be the function that ex-
+                                                                       tracts the head of a list. We set bi = (hd(ti−1 ), Di−1 , σi−1 ).
+Proof First, we show that states S 0 = (c0 , σ0 ) cannot be nor-       We know that ci−1 is nonempty, since there exists a transi-
+mal forms, by exhibiting transitions from such states. If c0 =         tion (ci−1 , σi−1 ) ,−→ (ci , σi ); thus, ti−1 is nonempty. If an
+[ ], the ,−→Success rule would apply. Otherwise, let c0 = c1 ·         accepting node storing s was reached in n steps, the serial-
+c00 and consider the matching problem {c1 } ∪ α(σ0 ). If this          ization of s must be of the form ζ1 . · · · .ζn . Take Di = Di−1 |ζi .
+problem is in solved form, c1 is a constraint corresponding                 The sequence of states Q i forms a derivation: If (ci , σi )
+to a solved variable, and we can apply ,−→DecomposeX to                ,−→Decompose (ci+1 , σi+1 ), then Q i AdvanceF Q i+1 . If (ci ,
+move the constraint into the substitution. Otherwise, some             σi ) ,−→DecomposeX (ci+1 , σi+1 ), then Q i AdvanceX Q i+1 .
+=⇒ rule can be applied. It necessarily focuses on c1 , since           If (cn , σn ) ,−→Success σ, then Q n Success ((s, d), σ).          t
+                                                                                                                                          u
+the constraints from α(σ0 ) correspond to solved variables.
+                                                                                                         + ((s, d), σ), then s ∈ T erm(D)
+In all cases except for =⇒DecomposeX , a homologous ,−→                Lemma 15 If ([t], [ ], D, 0)
+                                                                                                 /
+rule can be applied to S 0 . If =⇒DecomposeX would make                and σ is the MGG of s .? t.
+=⇒Double applicable, then we can apply ,−→Double to S 0 ;                                      / = Q 0 · · · Q n ((s, d), σ) be a
+                                                                       Proof Let ([t], [ ], D, 0)
+otherwise, ,−→DecomposeX is applicable.                                derivation, where Q i = (ti , bi , Di , σi ) for each i. Without loss
+      Second, by Lemma 10, if S ,−→! σ0 , then α(S ) =⇒∗               of generality, by Lemma 8, we can assume that the deriva-
+α(σ0 ). By construction, α(σ0 ) is in solved form. Therefore,          tion contains no Backtrack transitions.
+α(S ) =⇒! α(σ0 ). By completeness of =⇒, the substitution                   The first conjunct, s ∈ T erm(D), clearly holds for any
+corresponding to α(σ0 )—that is, σ0 —is the MGG of α(S ).              term found from an initial state. To prove the second con-
+      Third, by Lemma 10, if S ,−→! ⊥, then α(S ) =⇒! ⊥. By            junct, we first introduce a function preord that defines the
+soundness of =⇒, α(S ) has no solutions.                      t
+                                                              u        preorder decomposition of a list of terms: preord([ ]) = [ ]
+Lemma 12 The relation ,−→ is well founded.                             and preord(ζ sn · xs) = (ζ, sn · xs) · preord(sn · xs). Given
+                                                                       a term s, preord([s]) gives a sequence (ζ1 , u1 ), . . . , (ζn , un ).
+Proof By Lemma 10, every ,−→ transition corresponds to                 Since s ∈ T erm(D), the sequence D0 , . . . , Dn follows the pre-
+zero or more =⇒ transitions. Since =⇒ is well founded, the             order serialization of s: Di = Di−1 |ζi for i > 0.
+only transitions that can violate well-foundedness of ,−→                   Next, we show that there exists a derivation of the form
+are the ones that take idle =⇒∗ transitions: ,−→DecomposeX                        / = S0 ,−→ · · · ,−→ Sn ,−→ σ, where Si = (ci , σi ).
+                                                                       ([s .? t], 0)
+for m = 0 and ,−→Success . The latter is terminal, so it can-          We define ci , for i > 0, as the list of constraints whose left-
+not contribute to infinite chains. As for ,−→DecomposeX , with         hand sides are the elements of ui and right-hand sides are
+m = 0, it decreases the following measure µ, which the other           the elements of ti , in the order they appear in the respective
+rules nonstrictly decrease, with respect to the multiset exten-        lists. By inspecting the definition of preord and the changes
+sion of < on natural numbers: µ([s1 .? t1 , . . . , sm .? tm ], σ) =   each Advance step makes to the head of ti , we can see that ui
+{|s1 | , . . . |sm |}, where |s| denotes the syntactic size of s. tu   and ti have the same length. The sequence of states Si forms
+                                                                       a derivation: If Q i AdvanceF Q i+1 , then Si ,−→Decompose
+                                                  / ,−→! σ,
+Lemma 13 If term s generalizes t, then ([s .? t], 0)
+                                                                       Si+1 . If Q i AdvanceX Q i+1 , then Si ,−→DecomposeX Si+1 . If
+where σ is the MGG of s . t.
+                         ?
+                                                                       Q n Success σ, then Sn ,−→Success σ.                               t
+                                                                                                                                          u
+Proof By Lemma 12, there exists a normal form R starting               Theorem 16 (Total Correctness) Let D be a perfect dis-
+from S = ([s .? t], 0).
+                    / Since s .? t is solvable, by Lemma 11,           crimination tree and t be a term. The sets {s ∈ T erm(D) |
+and soundness of ,−→ (a consequence of Lemma 10 and                    ∃σ. σ(s) = t} and {s | ∃d, σ. ([t], [ ], D, 0)
+                                                                                                                   /  ! ((s, d), σ)} are
+soundness of =⇒), R must be the MGG for s and t.          t
+                                                          u            equal.
+Lemma 14 If there exists a term s ∈ T erm(D) that general-             Proof This follows from Lemmas 14 and 15.                           t
+                                                                                                                                           u
+izes the query term t, then there exists a derivation ([t], [ ], D,
+0)
+/     ! ((s, d), σ).                                                        The theorem tells us that given a term t, all general-
+                                                                       izations s stored in the perfect discrimination tree can be
+Proof By Lemma 13, we know that (s .? t, 0)         / ,−→! σ for       found, but it does not exclude nondeterminism. Often, both
+each s ∈ T erm(D) generalizing t. This means that there ex-            AdvanceF and AdvanceX are applicable. To find all gener-
+                             / = (c0 , σ0 ) ,−→ · · · ,−→ (cn , σn )
+ists a derivation ([s .? t], 0)                                        alizations, we need to follow both transitions. But for some
+,−→ σ. The n first transitions must be Decompose or De-                applications, it is enough to find a single generalization.
+composeX, and the last transition must be Success.                          To cater for both types of applications, E provides itera-
+     We show that there exists a derivation of the form ([t], [ ],     tors that store the state of a traversal. After an iterator is ini-
+    / =Q 0
+D, 0)            ···    Q n ((s, d), σ), where Q i = (ti , bi ,        tialized with the root node D and the query term t, each call
+10                                                                                                                Petar Vukmirović et al.
+
+
+to F IND N EXT VAL will move the iterator to the next node                            s ← G OBBLE P REFIX(x, t)
+that generalizes the query term and stores a value, indicating                        if s 6= Null ∧
+an accepting node. After all such nodes have been traversed,                                 (x.binding = Null ∨ x.binding = s) then
+the iterator is set to point to Null.                                                    i.t_stack.pop()
+    The following definitions constitute the high-level inter-                           for j ← t.num_args
+face for iterating through values incrementally or for obtain-                                  downto s.num_args + 1 do
+ing all values of nodes that store generalizations of the query                              i.t_stack.push(t.args[ j])
+term in D.                                                                               if x.binding = Null then
+                                                                                             x.binding ← s
+     function I NIT I TER(PDTNode D, Term t) is                                              i.t_proc.push((t, i.node, i.c_iter, True))
+       i ← I TERATOR()                                                                   else
+       (i.node, i.t_stack, i.t_proc, i.c_iter) ← (D, [t], [ ], Start)                        i.t_proc.push((t, i.node, i.c_iter, False))
+       return i
+                                                                                         i.node ← i.node.child(x)
+     procedure F IND N EXT VAL(Iterator i) is                                            advanced ← True
+       do                                                                        t ← i.t_stack.top()
+         F IND N EXT N ODE(i)                                                    if i.c_iter = End ∧ ¬ t.head.isVar()
+       while i.node 6= Null ∧                                                         ∧ D.child(t.head) 6= Null then
+            (¬ i.t_stack.isEmpty() ∨ ¬ i.node.has_val())                             i.t_stack.pop()
+     function A LLVALS(PDTNode D, Term t) is                                         for j ← t.num_args downto 1 do
+       i ← I NIT I TER(D, t)                                                            i.t_stack.push(t.args[ j])
+       F IND N EXT VAL(i)                                                           i.t_proc.push((t, i.node, End, False))
+       res ← 0/                                                                     i.node ← i.node.child(t.head)
+       while i.node 6= Null do                                                       advanced ← True
+          res ← res ∪ {i.node.val()}                                             if ¬ advanced then
+          F IND N EXT VAL(i)                                                        BACKTRACK T OVAR(i)
+       return res                                                                else
+                                                                                    i.c_iter ← Start
+     The core functionality is implemented in F IND N EXT -
+N ODE, presented below. This procedure moves the iterator                  procedure BACKTRACK T OVAR(Iterator i) is
+to the next node that has not been explored in the search for                forever do
+generalization, or Null if the entire tree has been traversed. It              if i.t_proc.isEmpty() then
+first goes through all child nodes labeled with a variable be-                    i.node ← Null
+fore possibly visiting the child node labeled with a function                      return
+symbol. We assume that we can iterate through the children                     else
+of a node using a function N EXT VAR C HILD that, given a                          (t, D, c_iter, var_unbound) ← i.t_proc.pop()
+tree node and iterator through children, advances the itera-                       label_arity ← i.node.label.type.arity
+tor to the child representing the next variable. Furthermore,                      t_arity ← t.type.arity
+we assume that the iterator can also be in the distinguished                       for i ← 1 to label_arity − t_arity do
+states Start and End. Start indicates that no child has been                         i.t_stack.pop()
+visited yet; End indicates that we have visited all children.                      i.t_stack.push(t)
+Finally, the expression n.child(ζ) returns a child of the node                     i.node ← D
+n labeled ζ if such a child exists or Null otherwise.                              i.c_iter ← c_iter
+     procedure F IND N EXT N ODE(Iterator i) is                                    if var_unbound then
+       if i.t_stack.isEmpty() then                                                    i.node.label.binding ← Null
+           BACKTRACK T OVAR(i)                                                     if c_iter 6= End then
+       advanced ← False                                                               return
+       while i.node 6= Null ∧ ¬ advanced do                                 The pseudocode uses a slightly different representation
+         while i.c_iter 6= End ∧ ¬ advanced do                          of backtracking tuples than . In the AdvanceX rule, σ
+           i.c_iter ← N EXT VAR C HILD(i.node, i.c_iter)                changes only if the variable x was previously not bound. In-
+           if i.c_iter 6= End then                                      stead of creating and storing substitutions explicitly, we sim-
+               x ← i.c_iter.var()                                       ply remember whether the variable was bound in this step or
+               t ← i.t_stack.top()                                      not, in the var_unbound tuple component. Then we rely on
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                                   11
+
+
+the label x of the current node and its binding field to carry                  When adapting this data structure to λfHOL, we must
+the substitutions. Similarly, since our strategy is to traverse            first choose a suitable notion of position in a term. Conven-
+the tree by first visiting the variable-labeled child nodes, we            tionally, higher-order positions are strings over {1, 2}, but
+need to remember how far we have come with this traversal.                 this is not graceful. Instead, it is preferable to generalize the
+We store this information in the c_iter tuple component.                   first-order notion to flattened λfHOL terms—e.g., x a b|1 = a
+                                                                           and x a b|2 = b. However, this approach fails on applied vari-
+Fingerprint Indices Fingerprint indices [42] trade perfect                 ables. For example, although xb and f ab are unifiable (using
+indexing for a compact memory representation and more                      {x 7→ f a}), sampling position 1 would yield a clash between
+flexible retrieval conditions. The basic idea is to compare                b and a. To ensure that positions remain stable under substi-
+terms by looking only at a few predefined sample positions.                tution, we propose to number arguments in reverse: t | = t
+If we know that term s has symbol f at the head of the sub-                and ζ tn . . . t1 |i.p = ti | p if 1 ≤ i ≤ n. We use a nonstandard
+term at 2.1 and term t has g at the same position, we can                  notation, t| p , for this nonstandard notion. The operation is
+immediately conclude that s and t are not unifiable.                       undefined for out-of-bound indices.
+    Let A (“at a variable”), B (“below a variable”), and N
+(“nonexistent”) be distinguished symbols not present in the                Lemma 17 Let s and t be unifiable terms, and let p be a
+signature, and let q < p denote that position q is a proper                position such that the subterms s| p and t| p are defined. Then
+prefix of p (e.g.,  < 2 < 2.1). Given a term t and a position p,          s| p and t| p are unifiable.
+the fingerprint function G fpf is defined as
+                                                                          Proof By structural induction on p. The case p =  is trivial.
+                f if t| p has a symbol head f
+                                                                           C ASE p = q.i: Let s|q = ζ sm . . . s1 and t|q = η tn . . . t1 . Since
+               
+                 A if t| p is a variable
+               
+G fpf (t, p) =
+               B if t|q is a variable for some q < p
+                                                                          p is defined in both s and t, we have s| p = si and t| p = ti . By
+                 N otherwise                                               the induction hypothesis, s|q and t|q are unifiable, meaning
+               
+                                                                           that there exists a substitution σ such that σ(ζ sm . . . s1 ) =
+    Based on a fixed tuple of positions pn , the fingerprint of            σ(η tn . . . t1 ). Hence, σ(s1 ) = σ(t1 ), . . . , σ(si ) = σ(ti )—i.e.,
+a term t is defined as F p(t) = G fpf (t, p1 ), . . . , G fpf (t, pn ) .
+                                                                      
+                                                                           σ(s| p ) = σ(t| p ).                                                  t
+                                                                                                                                                 u
+To compare two terms s and t, it suffices to check that their
+fingerprints are componentwise compatible using the fol-                       Let th p denote the subterm t|q such that q is the longest
+lowing unification and matching matrices, respectively:                    prefix of p for which t|q is defined. The λfHOL version of
+      f1   f2    A     B     N            f1   f2    A     B     N         the fingerprint function is defined as follows:
+f1         7                 7      f1         7     7     7     7                          
+f2    7                      7      f2    7          7     7     7                          
+                                                                                            
+                                                                                            f     if t| p has a symbol head f
+                                                                                                   if t| p has a variable head
+                                                                                            
+A                            7      A                      7     7                          A
+                                                                                            
+                                                                                            
+                                                                                0
+B                                   B                                      G fpf (t, p) =    B if t| p is undefined
+N     7     7     7                 N     7     7     7    7                                   but th p has a variable head
+                                                                                            
+                                                                                            
+                                                                                            
+                                                                                            
+                                                                                            
+                                                                                            
+                                                                                            N otherwise
+The rows and columns correspond to s and t, respectively.
+The metavariables f1 and f2 represent arbitrary distinct sym-
+bols. Incompatibility is indicated by 7.                                   Except for the reversed numbering scheme, G fpf 0 coincides
+    As an example, let (, 1, 2, 1.1, 1.2, 2.1, 2.2) be the sam-           with G fpf on first-order terms. The fingerprint F p0 (t) of a
+ple positions, and let s = f(a, x) and t = f(g(x), g(a)) be the            term t is defined analogously as before, and the same com-
+terms to unify. Their fingerprints are F p(s) = (f, a, A, N, N,            patibility matrices can be used.
+B, B) and F p(t) = (f, g, g, A, N, a, N). Using the left matrix,               The key difference between G fpf and G fpf 0 concerns ap-
+we compute the compatibility vector (–, 7, –, 7, –, –, –). The             plied variable. Given the sample positions (, 2, 1), the fin-
+mismatches at positions 1 and 1.1 indicate that s and t are                gerprint of x is (A, B, B) as before, whereas the fingerprint
+not unifiable.                                                             of x c is (A, B, c). As another example, let (, 2, 1, 2.2, 2.1,
+    A fingerprint index is a trie that stores a term set T keyed           1.2, 1.1) be the sample positions, and let s = x (f b c) and t =
+by fingerprint. The term f(g(x), g(a)) above would be stored               g a (y d). Their fingerprints are F p0 (s) = (A, B, f, B, B, b, c)
+in the node addressed by f.g.g.A.N.a.N, together with other                and F p0 (t) = (g, a, A, N, N, B, d). The terms are not unifiable
+terms that share the same fingerprint. This scheme makes                   due to the incompatibility at position 1.1 (c vs. d).
+it possible to unify or match a query term s against all the                   We can easily support prefix optimization for both terms
+terms T in one traversal. Once a node storing the terms U ⊆                s and t being compared: We simply add enough fresh vari-
+T has been reached, due to overapproximation we must ap-                   ables as arguments to ensure that s and t are fully applied
+ply unification or matching on s and each u ∈ U.                           before computing their fingerprints.
+12                                                                                                              Petar Vukmirović et al.
+
+
+Lemma 18 If terms s and t are unifiable, then G fpf 0 (s, p)         two disjoint subsets of clauses, the set of processed clauses
+and G fpf 0 (t, p) are compatible according to the unification       P and the set of unprocessed clauses U. Initially, all clauses
+matrix. If s generalizes t, then G fpf 0 (s, p) and G fpf 0 (t, p)   are unprocessed. At each iteration of the loop, the prover
+are compatible according to the matching matrix.                     heuristically selects a given clause from U, adds it to P,
+                                                                     and performs all generating inferences between this clause
+Proof We focus on the case of unification. By contraposi-
+                                                                     and all clauses in P. Resulting new clauses are added to U.
+tion, it suffices to consider the eight blank cells in the unifi-
+                                                                     This maintains the invariant that all direct consequences be-
+cation matrix, where the rows correspond to G fpf 0 (s, p) and
+                                                                     tween clauses in P have been performed. Simplification is
+the columns correspond to G fpf 0 (t, p). Since unifiability is a
+                                                                     performed on the given clause (using clauses in P as side
+symmetric relation, we can rule out four cases.
+                                                                     premises), on clauses in P (using the given clause), and on
+C ASE f1 –f2 : By definition of G fpf 0 , s| p and t| p must be of   newly generated clauses (again, using P).
+the forms f1 s and f2 t, respectively. Clearly, s| p and t| p are        Ehoh is based on the same logical calculus as E, except
+not unifiable. By Lemma 17, s and t are not unifiable.               that it is generalized to λfHOL terms. The standard inference
+C ASE f1 –N, f2 –N, OR A–N: From G fpf 0 (t, p) = N, we de-          rules and completeness proof of superposition with respect
+duce that p 6= . Let p = q.i.r, where q is the longest pre-         to intensional Boolean-free λfHOL fragment of our logic
+fix such that G fpf 0 (t, q) 6= N. Since G fpf 0 (t, q.i) = N, the   can be reused verbatim; the only changes concern the basic
+head of t|q must be some symbol g. (For a variable head,             definitions of terms and substitutions [10, Sect. 1]. Refuta-
+we would have G fpf 0 (t, q.i) = B.) Hence, t|q has the form         tional completeness of superposition for λfHOL terms has
+g tn . . . t1 , for n < i. Since q.i is a legal position in s, s|q   been formally proved by Peltier [37] using Isabelle. We in-
+has the form ζ sm . . . s1 , with i ≤ m. A necessary condition       troduced support for first-class Boolean terms in Ehoh by
+for σ(s|q ) = σ(t|q ) is that σ(ζ sm . . . sn+1 ) = σ(g), but this   extending the preprocessor, as explained in Sect. 8.
+is impossible because the left-hand side is an application
+(since n < m), whereas the right-hand side is the symbol g.          The Generating Rules The superposition calculus consists
+By Lemma 17, s and t are not unifiable.                          t
+                                                                 u   of the following four core generating rules, whose conclu-
+Corollary 19 (Overapproximation) If s and t are unifi-               sions are added to the proof state:
+able terms, then F p0 (s) and F p0 (t) are compatible according      s≈t ∨ C        u[s0 ] 6≈ v ∨ D        s 6≈ s0 ∨ C
+to the unification matrix. If s generalizes t, then F p0 (s) and                                      SN                 ER
+F p0 (t) are compatible according to the matching matrix.                σ(u[t] 6≈ v ∨ C ∨ D)                σ(C)
+                                                                     s≈t ∨ C        u[s0 ] ≈ v ∨ D          s ≈ t ∨ s0 ≈ u ∨ C
+Feature Vector Indices A clause C subsumes a clause D                                                 SP                           EF
+if there exists a substitution σ such that σ(C) ⊆ D. Sub-                σ(u[t] ≈ v ∨ C ∨ D)               σ(t 6≈ u ∨ s ≈ u ∨ C)
+sumption is a crucial operation to prune the search space.
+                                                                     In each rule, σ denotes the MGU of s and s0. Not shown are
+Feature-vector indices [43] are an imperfect indexing data
+                                                                     various side conditions that restrict the rules’ applicability.
+structure that can be used to retrieve clauses that subsume
+                                                                          Equality resolution (ER) and equality factoring (EF) are
+a query clause or that are subsumed by the query clause.
+                                                                     single-premise rules that work on the entire left- or right-
+Unlike for discrimination trees and fingerprint indices, no
+                                                                     hand side of a literal of the given clause. To generalize them,
+changes were necessary to adapt feature vectors indices to
+                                                                     it suffices to disable prefix optimization for unification.
+λfHOL. All the predefined features make sense in λfHOL.
+                                                                          The rules for superposition into negative and positive lit-
+                                                                     erals (SN and SP) are more complex. As two-premise rules,
+6 Inference Rules                                                    they require the prover to find a partner for the given clause.
+                                                                     There are two cases to consider, depending on whether the
+Saturating provers show the unsatisfiability of a clause set         given clause acts as the first or second premise in an infer-
+by systematically adding logical consequences, eventually            ence. Moreover, since the rules operate on subterms s0 of a
+deriving the empty clause as a witness of unsatisfiability.          clause, the prover must be able to efficiently locate all rele-
+They implement two kinds of inference rules: Generating              vant subterms, including λfHOL prefix subterms. To cover
+rules produce new clauses and are needed for completeness,           the case where the given clause acts as the left premise,
+whereas simplification rules delete existing clauses or re-          the prover relies on a fingerprint index to compute a set of
+place them by simpler clauses. This simplification is crucial        clauses containing terms possibly unifiable with a side s of a
+for success, and most modern provers spend a large part of           positive literal of the given clause. Thanks to our generaliza-
+their time on simplification.                                        tion of fingerprints, in Ehoh this candidate set is guaranteed
+    E’s main loop, which applies the rules, implements the           to overapproximate the set of all possible inference partners.
+given clause procedure [4]. The proof state is represented by        The unification algorithm is then applied to filter out unsuit-
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                            13
+
+
+able candidates. Thanks to prefix optimization, we can avoid         Sect. 3.1]. The evaluation by Bentkamp et al. of such an
+polluting the index with all prefix subterms.                        approach was discouraging [10, Sect. 6], so we decided to
+    When the given clause is the right premise, the prover           support extensionality via inference rules in Ehoh. We im-
+traverses its subterms s0 looking for inference partners in an-      plemented two well-known incomplete rules we had experi-
+other fingerprint index, which contains only entire left- and        mented with in the context of Zipperposition.
+right-hand sides of equalities. Like E, Ehoh traverses sub-              The negative and positive extensionality (NE and PE)
+terms in a first-order fashion. If prefix unification succeeds,      rules are defined as
+Ehoh determines the unified prefix and applies the appropri-
+                                                                             s 6≈ t ∨ C                     s x≈t x∨C
+ate inference instance.                                                                             NE                       PE
+                                                                      s (sk x) 6≈ t (sk x) ∨ C                s≈t∨C
+The Simplifying Rules Unlike generating rules, simplify-
+ing rules do not necessarily add conclusions to the proof            For NE, x contains all the variables occurring in s and t, the
+state—they can also remove premises. E implements over               terms s and t are of function type, sk is a fresh Skolem sym-
+a dozen simplifying rules, with unconditional rewriting and          bol, and the literal s 6≈ t is eligible for resolution [9, Sect. 5].
+clause subsumption as the most significant examples. Here,           For PE, variable x does not occur in any of the s, t, or C, no
+we restrict our attention to a single rule, which best illus-        literals are selected in C, and s x ≈ t x is a maximal literal.
+trates the challenges of supporting λfHOL:                                Finally, we introduced an injectivity recognition (IR)
+                                                                     rule, which detects injectivity axioms and asserts the exis-
+s≈t        u[σ(s)] ≈ u[σ(t)] ∨ C                                     tence of the inverse function for injective function symbols:
+                                     ES
+               s≈t                                                   f xn 6≈ f yn ∨ xi ≈ yi
+                                                                                               IR
+Given an equation s ≈ t, equality subsumption (ES) removes             sk (f xn ) x J ≈ xi
+a clause containing a literal whose two sides are equal except
+that an instance of s appears on one side where the corre-           where sk is a fresh Skolem symbol, J is the largest subset
+sponding instance of t appears on the other side.                    of {1, . . . , n} such that x j = y j for every j ∈ J. We denote
+     E maintains a perfect discrimination tree storing clauses       the subsequence of xn indexed by J by x J . Moreover, we
+of the form s ≈ t indexed by s and t. When applying ES,              require that xi 6= yi , all variables in xK ·yK are distinct, where
+E considers each positive literal u ≈ v of the given clause in       K = {1, . . . , n} \ J, and neither xK nor yK shares variables
+turn. It starts by taking the left-hand side u as a query term. If   with x J . For example, given add a b 6≈ add a b0 ∨ a ≈ b0 , IR
+an equation s ≈ t (or t ≈ s) is found in the tree, with σ(s) =       can derive the existence of the inverse sk1 characterized by
+u, the prover checks whether σ0 (t) = v for some (possibly           sk1 (add a b) a ≈ b.
+nonstrict) extension σ0 of σ. If so, ES is applicable, with a
+second premise of the form σ(s) ≈ σ(t) ∨ C.
+     To consider nonempty contexts, the prover traverses the         7 Heuristics
+subterms u0 and v0 of u and v in lockstep, as long as they
+appear under identical contexts. Thanks to prefix optimiza-          E’s heuristics are largely independent of the logic used and
+tion, when Ehoh is given a subterm u0 , it can find an equa-         work unchanged for Ehoh. Yet, in preliminary experiments,
+tion s ≈ t in the tree such that σ(s) is equal to some prefix of     we noticed that E proved some λfHOL benchmarks quickly
+u0 , with some arguments u remaining as unmatched. Check-            using the applicative encoding (Sect. 1), whereas Ehoh
+ing for equality subsumption then amounts to checking that           timed out. There were enough such problems to prompt us to
+v0 = σ0 (t) u, for some extension σ0 of σ.                           take a closer look. Based on these observations, we extended
+     For example, let f (g a b) ≈ f (h g b) be the given clause,     the heuristics to exploit λfHOL-specific features.
+and suppose that x a ≈ h x is indexed. Under context f [ ],
+Ehoh considers the subterms g a b and h x b. It finds the            Term Order Generation The superposition calculus is pa-
+prefix g a of g a b in the tree, with σ = {x 7→ g}. The prefix       rameterized by a term order—typically an instance of KBO
+h g of h g b matches the indexed equation’s right-hand side          or LPO (Sect. 3). E can generate a symbol weight function
+h x using the same substitution, and the remaining argument          (for KBO) and a symbol precedence (for KBO and LPO)
+in both subterms, b, is identical. Ehoh concludes that the           based on criteria such as the symbols’ frequencies, their ar-
+given clause is redundant.                                           ities, and whether they appear in the conjecture.
+                                                                          In preliminary experiments, we discovered that the pres-
+Pragmatic Extensions Since Ehoh is based on a mono-                  ence of an explicit application operator @ can be beneficial
+morphic logic, the only way to support extensionality with-          for some problems. Let a : ι1 , b : ι2 , c : ι3 , f : ι1 → ι2 → ι3 ,
+out changing the calculus is to add a set of extensionality ax-      x : ι2 → ι3 , y : ι2 , and z : ι3 , and consider the clauses f a y 6≈ c
+ioms for every function type occurring in the problem [10,           and x b ≈ z, where the first one is the negated conjecture.
+14                                                                                                                Petar Vukmirović et al.
+
+
+Their applicative encoding is @ι2 ,ι3 (@ι1 ,ι2 →ι3 (f, a), y) 6≈ c       Intuitively, applied variables can potentially be unified
+and @ι2 ,ι3 (x, b) ≈ z, where @τ,υ is a type-indexed family of       with more terms than terms with rigid heads. This makes
+symbols representing the application of a function of type           them prolific in terms of possible inference partners, a be-
+τ → υ. With the applicative encoding, generation schemes             havior we might want to avoid. On the other hand, shorter
+can take the symbols @τ,υ into account, thereby exploiting           proofs might be found if we prefer selecting applied vari-
+the type information carried by such symbols. Since @ι2 ,ι3 is       ables. To cover both scenarios, we implemented selection
+a conjecture symbol, some weight generation scheme could             functions that prefer or defer selecting applied variables.
+give it a low weight, which would also impact the second                 Let max(L) = 1 if L is a maximal literal of the clause
+clause. By contrast, the native λfHOL clauses share no sym-          it appears in; otherwise, max(L) = 0. Let appvar(L) = 1 if
+bols; the connection between them is hidden in the types of          L is a literal where either side is an applied variable; oth-
+variables and symbols, which are ignored by the heuristics.          erwise, appvar(L) = 0. Based on these definitions, we de-
+    To simulate the behavior observed on applicative prob-           vised the following selection functions, both of which rely
+lems, we introduced four generation schemes that extend              on SelectMLCAPP to break ties:
+E’s existing symbol-frequency-based schemes by partition-             – SelectMLCAPPAvoidAppVar selects a negative literal
+ing the symbols by type. To each symbol, the new schemes                L with the maximal value of (max(L), 1 − appvar(L))
+assign a frequency equal to the sum of all symbol frequen-              according to the lexicographic order.
+cies for its class. Each new scheme is inspired by a similarly
+                                                                      – SelectMLCAPPPreferAppVar selects a negative literal
+named type-agnostic scheme in E, without type in its name:
+                                                                        L with the maximal value of (max(L), appvar(L)) ac-
+ – typefreqcount assigns as each symbol’s weight the                    cording to the lexicographic order.
+   number of occurrences of symbols of the same type.
+ – typefreqrank sorts the frequencies calculated by the              Clause Selection Selection of the given clause is a critical
+   function typefreqcount in increasing order and as-                choice point. E heuristically assigns clause priorities and
+   signs each symbol a weight corresponding to its rank.             clause weights to the candidates. The priorities provide a
+                                                                     crude partition, whereas the weights order the clauses within
+ – invtypefreqcount is typefreqcount’s inverse. If
+                                                                     a partition. E’s main loop visits, in round-robin fashion, a set
+   typefreqcount would assign a weight w to a symbol,
+                                                                     of priority queues. From a given queue, the clause with the
+   it assigns M − w + 1, where M is the maximum symbol
+                                                                     highest priority and the smallest weight is selected. Typi-
+   weight according to typefreqcount.
+                                                                     cally, one of the queues will use the clauses’ age as priority,
+ – invtypefreqrank is typefreqrank’s inverse. It sorts               to ensure fairness.
+   the frequencies in decreasing order.                                   E provides template weight functions that allow users
+    We designed four more schemes (whose names begin                 to fine-tune parameters such as weights assigned to vari-
+with comb instead of type) that combine E’s type-agnostic            ables or function symbols. The most widely used template
+and Ehoh’s type-aware approaches using a linear equation.            is ConjectureRelativeSymbolWeight, which we abbre-
+    To generate symbol precedences, E can sort symbols by            viate to CRSWeight. It computes term and clause weights
+weight and use the symbol’s position in the sorted array as          according to eight parameters, notably conj_mul, a multi-
+the basis for precedence. To reflect the type information in-        plier applied to the weight of conjecture symbols. This tem-
+troduced by the applicative encoding, we implemented four            plate works well for some applicatively encoded problems.
+type-aware precedence generation schemes. Ties are broken            Let a : ι, f : ι → ι, x : ι, and y : ι → ι, and consider the clauses
+by comparing the symbols’ number of occurrences and, if              y x 6≈ x and f a ≈ a, where the first one is the negated conjec-
+necessary, the position of their first occurrence in the input.      ture. Their encoding is @ι,ι (y, x) 6≈ x and @ι,ι (f, a) ≈ a. The
+                                                                     encoded clauses share @ι,ι , whose weight will be multiplied
+Literal Selection The side conditions of the superposition           by conj_mul—usually a factor in the interval (0, 1). By con-
+rules SN and SP (Sect. 6) rely on a literal selection function       trast, the native λfHOL clauses share no symbols, and the
+to restrict the set of inference literals, thereby reducing the      heuristic would fail to notice that f and y have the same type,
+search space. Given a clause, a literal selection function re-       giving a higher weight to the second clause. To mitigate this,
+turns a (possibly empty) subset of its literals. For complete-       we coded a new type-aware template, CRSTypeWeight, that
+ness, any nonempty subset selected must contain at least one         applies the conj_mul multiplier to all symbols whose type
+negative literal. If no literal is selected, all maximal literals    occurs in the conjecture. For the example above, since ι → ι
+become inference literals. The most widely used function is          appears in the conjecture, it would notice the relation be-
+probably SelectMaxLComplexAvoidPosPred, which we                     tween the conjecture variable y and the symbol f and multi-
+abbreviate to SelectMLCAPP. It selects at most one negative          ply f’s weight by conj_mul.
+literal, based on size, absence of variables, and maximality              Natively supporting λfHOL allows the prover to recog-
+of the literal in the clause.                                        nize applied variables. It may make sense to extend clause
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                     15
+
+
+weight templates to either penalize or promote clauses with            For first-order logic, skolemization preserves both sat-
+such variables. To support this extension, we added the fol-      isfiability (unprovability) and unsatisfiability (provability).
+lowing parameter to CRSTypeWeight, as well as to some             In contrast, for higher-order logics without the axiom of
+other E’s weight function templates: appv_mul is a multi-         choice, naive skolemization is unsound, because it intro-
+plier applied to terms s = x tn , where s is either side of the   duces symbols that can be used to instantiate higher-order
+literal and n > 0. In addition, we implemented a new clause       variables. One solution proposed by Miller [34, Sect. 6] is
+priority scheme, ByAppVarNum, that separates the clauses          to ensure that Skolem symbols are always applied to a mini-
+by the number of top-level applied variables occurring in         mum number of arguments. However, to keep the implemen-
+the clause, favoring those containing fewer such variables.       tation simple, we have decided to ignore this issue and con-
+                                                                  sider all arguments as optional, including those to Skolem
+Configurations and Modes A combination of parameters,             symbols. We plan to extend Ehoh’s logic to full higher-order
+including term order, literal selection, and clause selection,    logic with the axiom of choice, which will address the issue.
+is called a configuration. For years, E has provided an auto           There is another transformation performed by prepro-
+mode that analyzes the input problem and chooses a config-        cessing that is problematic, but for a different reason. Defi-
+uration known to perform well on similar problems. More           nition unfolding is the process of replacing equationally de-
+recently, E has been extended with an autoschedule mode           fined symbols with their definitions and removing the defin-
+that applies a portfolio of configurations in sequence on the     ing equations. A definition is a clause of the form f xm ≈ t,
+given problem, restarting the prover for each configuration.      where the variables xm are distinct, f does not occur in the
+    Configurations that are suitable for a wide range of prob-    right-hand side t, and V ar(t) ⊆ {x1 , . . . , xm }. This transfor-
+lems have emerged over time. One of them is the configura-        mation preserves unsatisfiability (provability) for first- and
+tion that is most often chosen by E’s auto mode. We call it       higher-order logic, but not for λfHOL, making Ehoh incom-
+boa (“best of auto”):                                             plete. The reason is that by removing the definitional clause,
+Term order:            KBO                                        we also remove a symbol f that otherwise could be used to
+Weight generation:     invfreqrank                                instantiate a higher-order quantifier. For example, the clause
+Precedence generation: invfreq                                    set {f x ≈ x, f (y a) 6≈ a} is unsatisfiable, whereas {y a 6≈ a} is
+Literal selection:     SelectMLCAPP                               satisfiable in λfHOL. (In full higher-order logic, the second
+Clause selection:                                                 clause set would be unsatisfiable thanks to the {y 7→ λx. x}
+    1.CRSWeight(SimulateSOS,                                      instance and β-conversion.) For the moment, we have sim-
+       0.5, 100, 100, 100, 100, 1.5, 1.5, 1),                     ply disabled definition unfolding in Ehoh. We will enable it
+    4.CRSWeight(ConstPrio,                                        again once we have added support for λ-terms.
+       0.1, 100, 100, 100, 100, 1.5, 1.5, 1.5),                        Higher-order logic treats formulas as terms of Boolean
+    1.FIFOWeight(PreferProcessed),                                type, erasing the distinction between terms and formulas.
+    1.CRSWeight(PreferNonGoals,                                   As a consequence, formulas might appear as arguments not
+       0.5, 100, 100, 100, 100, 1.5, 1.5, 1),                     only to logical connectives but also to function symbols or
+    4.Refinedweight(SimulateSOS,                                  applied variables—e.g., p (a ∧ b), y (¬   ¬ a). We call such for-
+       3, 2, 2, 1.5, 2)                                           mulas nested. Kotelnikov et al. [26] describe a modification
+                                                                  to Vampire’s clausification algorithm to support nested for-
+The clause selection scheme consists of five queues, each of
+                                                                  mulas. We adapt their approach to the clausification algo-
+which is specified by a weight function template. The pre-
+                                                                  rithm [35] used by E. Given a formula ϕ to clausify, the fol-
+fixes n. next to the template names indicate that the queue
+                                                                  lowing procedure removes nested formulas:
+will be visited n times in the round-robin scheme before
+moving to the next one. The first argument to each template       1. Let χ = ϕ| p be the leftmost outermost nested formula
+is the clause priority scheme.                                       that is different from > , ⊥ , or a variable x, if one ex-
+                                                                     ists; otherwise, skip to step 2. Let p = q.r where q is the
+                                                                     longest strict prefix of p such that ψ = ϕ|q is a formula.
+8 Preprocessing
+                                                                     Let ψ0 = (χ → ψ[>   >]r ) ∧ (¬¬χ → ψ[⊥ ⊥]r ). Replace ϕ by
+E’s preprocessor transforms first-order formulas into clausal        ϕ[ψ0 ]q and repeat this step.
+normal form, before the main loop is started. Since literals      2. Apply all the steps of E’s clausification algorithm up to
+of clauses are (dis)equations, E encodes nonequational liter-        and including skolemization.
+als such as even(n) as equations even(n) ≈ > . Beyond turn-
+                                                                  3. Skolemization might replace Boolean variables by new
+ing the problem into a conjunction of disjunctive clauses,
+                                                                     terms with predicate symbol heads. To remove them, fol-
+the preprocessor eliminates quantifiers, introducing Skolem
+                                                                     low step 1.
+symbols for essentially existential quantifiers.
+16                                                                                                             Petar Vukmirović et al.
+
+
+4. Perform the remaining steps of E’s clausification algo-                             f     if    tf    itf   cmf icmf
+   rithm, resulting in a set of clauses.                                    fcn       2294 2288 2287 2297 2290 2287
+                                                                            ifcn      2371 2373 2374 2370 2369 2377
+5. Let C be a clause that contains a literal L of the form                  fr        2326 2317 2323 2329 2322 2318
+   x ≈ > or x 6≈ > , where x is a Boolean variable, if one ex-              ifr       2383 2379 2376 2380 2381 2381
+   ists; otherwise, terminate. Delete C if it also contains the             tfcn      2305 2314 2301 2306 2302 2311
+   complement of L. Otherwise, replace C with the clause                    itfcn     2386 2381 2389 2388 2384 2379
+                                                                            tfr       2326 2334 2322 2334 2321 2336
+   C[x 7→ ⊥ ] if L is of the form x ≈ > and else C[x 7→ > ].                itfr      2390 2382 2390 2394 2387 2386
+   Trivial literals ⊥ ≈ > and > 6≈ > are removed from the                   cmfcn     2273 2281 2271 2285 2269 2280
+   resulting clause. Repeat this step.                                      icmfcn    2380 2375 2382 2379 2380 2375
+                                                                            cmfr      2321 2313 2319 2321 2318 2312
+    As an example, consider the formula f x ≈ x → p (a∧ ∧ b).               icmfr     2368 2378 2371 2378 2368 2380
+Step 1 moves the subterm a ∧ b outward, yielding f x ≈ x →
+                                                                  Fig. 1 Evaluation of weight and precedence generation schemes
+((a ∧ b) → p > ) ∧ (¬ ¬ (a ∧ b) → p ⊥ ). This formula can be
+clausified further as usual.
+Theorem 20 (Total Correctness) The above procedure al-            the applicative encoding, and compared with other provers?
+ways terminates and produces a set of clauses that is equi-       To answer the first question, we evaluated each new param-
+satisfiable with the original formula ϕ in λfHOL with inter-      eter independently. From the empirical results, we derived
+preted Booleans and that contains no nested formulas other        a new configuration optimized for λfHOL. For the second
+than > , ⊥ , and variables.                                       question, we compared Ehoh’s success rate and speed on
+                                                                  λfHOL problems with native higher-order provers and on
+Proof It is easy to see that steps 1, 3, and 5 produce equiva-    applicatively encoded problems with E. We also included
+lent formulas or clauses. Moreover, steps 1 and 3 remove all      first-order benchmarks to measure Ehoh’s overhead.
+offending nested formulas (i.e., other than > , ⊥ , and vari-          We set a CPU time limit of 60 s per problem. This is
+ables). In conjunction with the standard clausification algo-     more than allotted by interactive proof tools such as Sledge-
+rithm, which preserves and reflects satisfiability, our proce-    hammer, or by cooperative provers such as Leo-III and Sat-
+dure gives correct results when it terminates.                    allax, but less than the 300 s of CASC [50]. The experiments
+    To prove termination, we will use a measure function W        were performed on StarExec [47] nodes equipped with Intel
+to natural numbers that decreases with each application of        Xeon E5-2609 0 CPUs clocked at 2.40 GHz.
+step 1 or 3. Steps 2 and 4 rely on a terminating algorithm,
+whereas each application of step 5 decreases the size of a
+clause. We define W by W (∀x. s) = W (∃x. s) = W (s);             Heuristics Tuning We used the boa configuration as the
+W (ζ sn ) = ∑ni=1 W (si ) if ζ is a logical connective (includ-   basis to evaluate the new heuristic schemes. For each heuris-
+ing > and ⊥ ); and W (ζ sn ) = 3k (1 + ∑ni=1 W (si )) other-      tic parameter we tuned, we changed only its value while
+wise, where k is the number of offending outermost nested         keeping the other parameters the same as for boa. This gives
+formulas in ζ sn . We must show W (ψ) > W (ψ0 ). By defi-         an idea of how each parameter affects overall performance.
+nition, ψ is of the form ζ sn , where ζ is not a logical con-     All heuristic parameters were tested on a 5012 problem suite
+nective. Thus W (ψ) = 3k (1 + ∑ni=1 W (si )). Steps 1 and 3       generated using Sledgehammer, consisting of four variants
+substitute > or ⊥ , of measure 0, for a nested formula χ (in-     of the Judgment Day [17] suite. The problems were given
+cluding χ’s own nested formulas) in ψ. Clearly, the longer        in native λfHOL syntax. The experiments described in this
+r is, the more W (ψ0 ) decreases. Taking |r| = 1, we get the      subsection were carried out using an earlier E version (2.3).
+upper bound 2W (χ) + 2 · 3k−1 (1 + ∑ni=1 W (si ) − W (χ)) for         Evaluating the new weight and precedence generation
+W (ψ0 ), which is less than W (ψ) = 3k (1 + ∑ni=1 W (si )). tu    heuristics amounted to testing each possible combination
+                                                                  of frequency-based schemes, including E’s original type-
+    The output may contain > , ⊥ , or Boolean variables as
+                                                                  agnostic schemes. Figure 1 shows the number of solved (i.e.,
+nested formulas. Since E was first developed as an untyped
+                                                                  proved or disproved) problems for each combination. In this
+prover, unification of a variable with a Boolean constant was
+                                                                  and the following figures, the underlined number is for boa,
+disallowed to avoid unsoundness. We needed to undo this
+                                                                  whereas bold singles out the best value. In the names of the
+in Ehoh. Ehoh must also remove trivial literals ⊥ ≈ > and
+                                                                  generation schemes, we abbreviated inv to i, type to t,
+> 6≈ > that emerge during proof search.
+                                                                  freq to f, comb to cm, count to cn, and rank to r.
+                                                                      Figure 1 indicates that including type information in the
+9 Evaluation                                                      generation schemes results in a somewhat higher number of
+                                                                  solved problems compared with E’s type-agnostic schemes.
+How useful are Ehoh’s new heuristics? And how does Ehoh           Against our expectations, Ehoh’s combined schemes appear
+perform compared with E, used directly or in tandem with          to be less efficient than the type-aware schemes.
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                   17
+
+      0.25   0.35   0.5    0.7      1    1.41    2      2.82     4   tions that solve 2397 problems, we selected the “New Old
+ W    2311 2341 2363 2374 2379 2376 2377 2376 2377                   New” combination as our suggested “higher-order best of
+ TW   2331 2331 2360 2371 2372 2374 2373 2373 2372                   auto,” or hoboa, configuration.
+Fig. 2 Evaluation of weight function and appv_mult factor
+                                                                     Main Evaluation We now present a more detailed evalua-
+      Term order    Literal selection   Clause weight   Solved       tion of hoboa, along with other configurations, on a larger
+      Old           Old                 Old              2379        benchmark suite. Our raw data are publicly available.2
+      Old           Old                 New              2374            The benchmarks are divided into four sets: (1) 1147 first-
+      Old           New                 Old              2379
+      Old           New                 New              2373        order TPTP [51] problems belonging to the FOF (untyped)
+      New           Old                 Old              2394        and TF0 (monomorphic) categories, excluding arithmetic;
+      New           Old                 New              2397        (2) 5012 Sledgehammer-generated problems from the Judg-
+      New           New                 Old              2395        ment Day [17] suite, targeting the monomorphic first-order
+      New           New                 New              2397
+                                                                     logic embodied by TPTP TF0; (3) all 955 monomorphic
+Fig. 3 Evaluation of combinations of new parameters                  higher-order problems from the TH0 category of the TPTP
+                                                                     belonging to our extension of λfHOL; (4) 5012 Judgment
+                                                                     Day problems targeting the λfHOL fragment of TPTP TH0.
+       The literal selection function has little impact on per-
+                                                                         The TPTP includes benchmarks from various areas of
+formance: Ehoh solves 2379 problems with SelectMLCAPP
+                                                                     computer science and mathematics. It is the de facto stan-
+or SelectMLCAPPAvoidAppVar, and 2378 problems with
+                                                                     dard for evaluating automatic provers, but it has few higher-
+SelectMLCAPPPreferAppVar.
+                                                                     order problems. For the first group of benchmarks, we ran-
+       Clause selection is the heuristic component that we ex-
+                                                                     domly selected 1000 FOF problems (out of 8172) and all
+tended the most. We must assess the effect of a new heuristic
+                                                                     monomorphic TFF problems that are parsable by E within
+weight function, a multiplier for the occurrence of top-level
+                                                                     60 s (amounting to 147 out of 231 monomorphic TFF prob-
+applied variables, and clause priority based on the number
+                                                                     lems). Both groups of Sledgehammer problems include two
+of top-level applied variables.
+                                                                     subgroups of 2506 problems, generated to include 32 or 512
+       To test the effect of the new type-based weight function,
+                                                                     Isabelle lemmas (SH32 and SH512), to represent both small
+we replaced boa’s queue, which uses 4.CRSWeight(. . . ),
+                                                                     and large problems. Each subgroup consists of two sub-sub-
+with the queue ordered by 4.CRSTypeWeight(. . . ). We call
+                                                                     groups of 1253 problems, generated by using either λ-lifting
+the original heuristic W and the type-aware alternative TW. We
+                                                                     or SK-style combinators to encode λ-expressions.
+chose nine values for testing the effect of the applied vari-
+                                                                         To ascertain the effectiveness of our approach, we evalu-
+able multiplier appv_mult. Figure 2 summarizes the results
+                                                                     ated Ehoh against E used on applicative encodings of prob-
+of combining W or TW with the different appv_mult values.
+                                                                     lems (denoted by @+E). For reference, we also evaluated
+Applying a multiplier smaller than 1, which corresponds
+                                                                     the latest versions of higher-order provers that competed in
+to preferring literals containing applied variables, can lose
+                                                                     the THF division of the 2019 edition of CASC [52]: CVC4
+dozens of solutions. Overall, using the type-aware heuristic
+                                                                     1.8 prerelease [6], Leo-III 1.4 [46], Satallax 3.4 [18], Vam-
+seems slightly detrimental.
+                                                                     pire 4.4 [14], and Zipperposition 1.6 [9]. Like at CASC,
+       Finally, we evaluated the new clause priority function
+                                                                     we used different versions of Vampire for first-order and
+ByAppVarNum, by replacing 4.CRSWeight(ConstPrio,
+                                                                     higher-order problems. Similarly, Zipperposition does not
+. . . ) with 4.CRSWeight(ByAppVarNum,. . . ) in boa’s spec-
+                                                                     use E as backend when it is run on first-order problems and
+ification. ConstPrio assigns each clause the same priority.
+                                                                     uses different heuristics on first- and higher-order problems.
+The results are inconclusive.
+                                                                     The genuine higher-order provers have the unfair advantage
+       The results presented above give an idea of how each
+                                                                     that they can instantiate higher-order variables with λ-terms.
+parameter influences performance. We also evaluated their
+                                                                     Thus, some formulas that are provable by these systems may
+performance in combination, to derive an alternative to boa
+                                                                     be nontheorems for @+E and Ehoh, or they may require te-
+for λfHOL. For each category of parameters, we chose ei-
+                                                                     dious reasoning about λ-lifted functions or SK-style combi-
+ther boa’s value of the parameter in boa (“Old”) or the best
+                                                                     nators. An example is the conjecture ∃ f. ∀x y. f x y ≈ g y x,
+performing newly implemented parameter (“New”). Based
+                                                                     whose proof requires taking λx y. g y x as the witness for f .
+on the results above, for term orders, we chose the combi-
+                                                                         We ran all provers except Satallax (which only supports
+nation of invtypefreqrank and invtypefreq; for clause
+                                                                     THF) on first-order benchmarks to measure the overhead in-
+selection, we chose CRSTypeWeight with ConstPrio pri-
+                                                                     troduced by our extensions, as well as that entailed by the
+ority and an appv_mult factor of 1.41; for literal selection,
+                                                                     applicative encoding. Figure 4 gives the number of prob-
+we chose SelectMLCAPPAvoidAppVar.
+                                                                     lems each system proved. In each column, bold highlights
+       Figure 3 shows the number of solved problems for all
+combinations of these parameters. From the two configura-             2   https://doi.org/10.5281/zenodo.4045452
+18                                                                                                            Petar Vukmirović et al.
+
+                         First-order          Higher-order                                 First-order           Higher-order
+                 TPTP      SH32 SH512     TPTP SH32 SH512                          TPTP      SH32 SH512      TPTP SH32 SH512
+Ea                 624     938     1237                          Ea                 0.22     0.15    0.54
+E as               665     957     1298                          E as               0.38     0.20    0.74
+Eb                 550     943     1242                          Eb                 0.43     0.07    0.56
+@+E a              531     932     1111    686   952     1125    @+E a              0.61     0.18    0.38     0.03     0.21     0.32
+@+E as             571     949     1148    692   969     1164    @+E as             0.91     0.18    0.39     0.06     0.25     0.33
+@+E b              536     943     1227    690   959     1267    @+E b              0.53     0.12    0.81     0.09     0.20     0.54
+Ehoh a             624     939     1236    694   966     1235    Ehoh a             0.21     0.15    0.54     0.03     0.08     0.51
+Ehoh as            665     957     1296    699   988     1309    Ehoh as            0.38     0.20    0.73     0.07     0.14     0.60
+Ehoh b             550     943     1242    697   967     1262    Ehoh b             0.42     0.07    0.58     0.02     0.07     0.37
+Ehoh hb            504     947     1231    693   975     1267    Ehoh hb            0.69     0.12    1.06     0.10     0.13     0.56
+CVC4               567     956     1361    745   973     1351    CVC4               3.02     1.58    1.75     1.22     2.44     1.65
+Leo-III            548     960     1239    834   967     1266    Leo-III            1.33     0.52    5.63     0.49     0.89     6.54
+Vampire            728     968     1401    805   979     1214    Vampire            0.67     0.43    1.50     0.76     1.89     4.84
+Satallax                                   827   871     1019    Satallax                                     2.45     5.22    10.12
+Zipperposition     496     933     1187    815   976     1069    Zipperposition     3.81     1.60    5.09     0.76     2.21     6.31
+
+Fig. 4 Number of proved problems                                 Fig. 5 Average running times on the problems proved by all systems
+
+
+the best E value and the best value overall. We considered       theoretical side, we are investigating higher-order extensions
+the E modes auto (a) and autoschedule (as) and the configu-      of superposition [9, 10, 56]; on the practical side, we are im-
+rations boa (b) and hoboa (hb).                                  plementing such extensions in a state-of-the-art prover.
+    We observe the following. First, comparing the Ehoh
+                                                                      The work described in this article required modifying
+row with the E row, we see that Ehoh’s overhead is barely
+                                                                 many parts of the E prover. The invariant that variables can-
+noticeable—the difference is at most two problems. Second,
+                                                                 not be applied and that symbols are always passed the same
+Ehoh outperforms the applicative encoding on both first-
+                                                                 number of arguments were entrenched in E’s code, requir-
+order and higher-order problems. Nevertheless, the raw eval-
+                                                                 ing hundreds of modifications. Nonetheless, we found the
+uation data reveal that there are quite a few higher-order
+                                                                 generalization manageable and are now in a position to add
+problems that @+E proves faster than Ehoh. Third, it is ad-
+                                                                 support for λ-terms and higher-order unification.
+vantageous to use the higher-order versions of the Sledge-
+hammer problems, although the difference in success rate is           Traditionally, most higher-order provers were designed
+small, especially for SH512. Fourth, the new hoboa outper-       from the ground up to target higher-order logic. Two excep-
+forms boa on higher-order problems, suggesting that it could     tions are Otter-λ by Beeson [8] and Zipperposition by Cru-
+be worthwhile to re-train auto and autoschedule based on         anes et al. [9, 20]. Otter-λ adds λ-terms and second-order
+λfHOL benchmarks and to design further heuristics. Fifth,        unification to the superposition prover Otter [31]. Zipperpo-
+Ehoh cannot compete against the best higher-order systems,       sition, also based on superposition, was extended to Bool-
+but this is no surprise given that it does not yet support λ-    ean-free higher-order logic by Bentkamp et al. [9]. Its per-
+expressions and higher-order unification.                        formance is a far cry from E’s, but it is easier to modify.
+    Next to the success rate, the time in which a prover gives   Vukmirović et al. also used it to test and evaluate higher-
+an answer is also an important consideration. Figure 5 com-      order unification procedures [54] and Boolean reasoning
+pares the average running times, in seconds, of the various      [56]. Zipperposition now includes Ehoh as a backend in a
+systems on the problems that all of the applicable systems       cooperative architecture. Finally, there is recent work by the
+proved. Clearly, Ehoh incurs little overhead on first-order      developers of Vampire [14] and of the SMT (satisfiability
+problems. The raw evaluation data reveal that for boa, it        modulo theories) solvers CVC4 and veriT [6] to extend their
+takes Ehoh 2747 s to prove all first-order problems that E,      provers to higher-order logic.
+@+E, and Ehoh can all prove using this configuration, com-            Native higher-order reasoning was pioneered by Rob-
+pared with 2728 s for E, amounting to a 0.7% overhead. For       inson [39], Andrews [1], and Huet [24]. Andrews [2] and
+comparison, @+E needs 3939 s—a 44% overhead.                     Benzmüller and Miller [12] provide excellent surveys. TPS,
+                                                                 by Andrews et al. [3], was based on expansion proofs and
+                                                                 lets users specify proof outlines. The Leo family of systems,
+10 Discussion and Related Work                                   developed by Benzmüller and his colleagues, is based on
+                                                                 resolution and paramodulation. LEO [11] supported exten-
+Our working hypothesis is that it is possible to extend first-   sionality on the calculus level and introduced the coopera-
+order provers to higher-order logic without slowing them         tive paradigm to integrate first-order provers. Leo-III [46]
+down unduly. Our research program is two-pronged: On the         expands the cooperation with SMT solvers and introduces
+Extending a Brainiac Prover to Lambda-Free Higher-Order Logic                                                                         19
+
+
+term orders in a pragmatic, incomplete way. Brown’s Sat-          large but only mildly higher-order [48]. The next steps will
+allax [18] is based on a complete higher-order tableau cal-       be to extend Ehoh’s data structures with λ-expressions and
+culus, guided by a SAT solver; later versions also cooperate      implement the higher-order unification procedure by Vuk-
+with E and Ehoh. Another noteworthy system is Lindblad’s          mirović et al. [54]. These techniques are cornerstones of our
+agsyHOL [28]. It is based on a focused sequent calculus           prototype Zipperposition, which dominated the higher-order
+driven by a generic narrowing engine.                             proving division of the 2020 edition of CASC.
+     An alternative to all of the above is to reduce higher-
+order logic to first-order logic via a translation. Robinson      Acknowledgments We are grateful to the maintainers of StarExec for
+[40] outlined this approach decades before tools such as          letting us use their service. We thank Ahmed Bhayat, Alexander Ben-
+MizAR [53], Sledgehammer [36], HOLyHammer [25], and               tkamp, Daniel El Ouraoui, Michael Färber, Pascal Fontaine, Predrag
+                                                                  Janičić, Robert Lewis, Tomer Libal, Giles Reger, Hans-Jörg Schurr,
+CoqHammer [22] popularized it in proof assistants. In addi-       Alexander Steen, Mark Summerfield, Dmitriy Traytel, and the anony-
+tion to performing an applicative encoding, such translations     mous reviewers for suggesting many improvements to this text. We
+must eliminate the λ-expressions [21, 33] and encode the          also want to thank the other members of the Matryoshka team, includ-
+type information [15]. In practice, on problems with a large      ing Sophie Tourret and Uwe Waldmann, as well as Christoph Benz-
+                                                                  müller, Andrei Voronkov, Daniel Wand, and Christoph Weidenbach,
+first-order component, translations perform very well com-        for many stimulating discussions. Finally, we thank the TACAS 2019
+pared with the existing native provers [48]. Largely thanks       chairs and editors of this special issue, Tomáš Vojnar and Lijun Zhang,
+to Sledgehammer, Isabelle often came in close second at           for their patience with us.
+CASC, even defeating Satallax in 2012 [49].
+     By removing the need for the applicative encoding, our       Funding Vukmirović and Blanchette’s research has received fund-
+work reduces the translation gap. The encoding buries the         ing from the European Research Council (ERC) under the European
+λfHOL terms’ heads under layers of @ symbols. Terms dou-          Union’s Horizon 2020 research and innovation program (grant agree-
+                                                                  ment No. 713999, Matryoshka). Blanchette has received funding from
+ble in size, cluttering the data structures, and twice as many    the Netherlands Organization for Scientific Research (NWO) under the
+subterm positions must be considered for inferences. More-        Vidi program (project No. 016.Vidi.189.037, Lean Forward). He also
+over, the encoding is incompatible with interpreted opera-        benefited from the NWO Incidental Financial Support scheme.
+tors, notably for arithmetic. A common remedy is to in-
+troduce proxies to connect an uninterpreted nullary sym-
+                                                                  References
+bol with its interpreted counterpart (e.g., @(@(add, x), y) ≈
+x + y), but this is clumsy. A further complication is that in a    1. Andrews, P.B.: Resolution in type theory. J. Symb. Log. 36(3),
+monomorphic logic, @ is not a single symbol but a family of           414–432 (1971)
+symbols @τ,υ , which must be correctly introduced and rec-         2. Andrews, P.B.: Classical type theory.         In: J.A. Robinson,
+                                                                      A. Voronkov (eds.) Handbook of Automated Reasoning, vol. 2,
+ognized. Finally, the encoding must be undone in the proofs.          pp. 965–1007. Elsevier and MIT Press (2001)
+While it should be possible to base a higher-order prover on       3. Andrews, P.B., Bishop, M., Issar, S., Nesmith, D., Pfenning, F.,
+such an encoding, the prospect is aesthetically and techni-           Xi, H.: TPS: A theorem-proving system for classical type theory.
+cally unappealing, and performance would likely suffer.               J. Autom. Reason. 16(3), 321–353 (1996)
+                                                                   4. Avenhaus, J., Denzinger, J., Fuchs, M.: DISCOUNT: A system
+                                                                      for distributed equational deduction. In: J. Hsiang (ed.) RTA-95,
+                                                                      LNCS, vol. 914, pp. 397–402. Springer (1995)
+11 Conclusion                                                      5. Baader, F., Nipkow, T.: Term Rewriting and All That. Cambridge
+                                                                      University Press (1998)
+Despite considerable progress since the 1970s, higher-order        6. Barbosa, H., Reynolds, A., Ouraoui, D.E., Tinelli, C., Bar-
+automated reasoning has not yet assimilated some of the               rett, C.W.: Extending SMT solvers to higher-order logic. In:
+                                                                      P. Fontaine (ed.) CADE-27, LNCS, vol. 11716, pp. 35–54.
+most successful methods for first-order logic with equality,          Springer (2019)
+such as superposition. We presented a graceful extension of        7. Becker, H., Blanchette, J.C., Waldmann, U., Wand, D.: A transfi-
+a state-of-the-art first-order theorem prover to a fragment of        nite Knuth–Bendix order for lambda-free higher-order terms. In:
+higher-order logic devoid of λ-terms. Our work covers both            L. de Moura (ed.) CADE-26, LNCS, vol. 10395, pp. 432–453.
+                                                                      Springer (2017)
+theoretical and practical aspects. Experiments show promis-        8. Beeson, M.: Lambda logic. In: D.A. Basin, M. Rusinowitch (eds.)
+ing results on λ-free higher-order problems and very little           IJCAR 2004, LNCS, vol. 3097, pp. 460–474. Springer (2004)
+overhead for first-order problems, as we would expect from         9. Bentkamp, A., Blanchette, J., Tourret, S., Vukmirović, P., Wald-
+a graceful generalization.                                            mann, U.: Superposition with lambdas. In: P. Fontaine (ed.)
+                                                                      CADE-27, LNCS, vol. 11716, pp. 55–73. Springer (2019)
+    Despite its lack of support for λ-terms, Ehoh is already      10. Bentkamp, A., Blanchette, J.C., Cruanes, S., Waldmann,
+deployed as a backend in the leading higher-order provers             U.: Superposition for lambda-free higher-order logic.         In:
+Satallax and Zipperposition. Ehoh will also form the basis            D. Galmiche, S. Schulz, R. Sebastiani (eds.) IJCAR 2018, LNCS,
+                                                                      vol. 10900, pp. 28–46. Springer (2018)
+of our work toward stronger higher-order automation. Our
+                                                                  11. Benzmüller, C., Kohlhase, M.: System description: LEO—a
+aim is to turn it into a prover that excels on proof obli-            higher-order theorem prover. In: C. Kirchner, H. Kirchner (eds.)
+gations arising in interactive verification, which tend to be         CADE-15, LNCS, vol. 1421, pp. 139–144. Springer (1998)
+20                                                                                                                         Petar Vukmirović et al.
+
+
+12. Benzmüller, C., Miller, D.: Automation of higher-order logic. In:     36. Paulson, L.C., Blanchette, J.C.: Three years of experience with
+    J.H. Siekmann (ed.) Computational Logic, Handbook of the His-             Sledgehammer, a practical link between automatic and interactive
+    tory of Logic, vol. 9, pp. 215–254. Elsevier (2014)                       theorem provers. In: G. Sutcliffe, S. Schulz, E. Ternovska (eds.)
+13. Benzmüller, C., Sultana, N., Paulson, L.C., Theiss, F.: The higher-       IWIL-2010, EPiC, vol. 2, pp. 1–11. EasyChair (2012)
+    order prover L EO-II. J. Autom. Reason. 55(4), 389–404 (2015)         37. Peltier, N.: A variant of the superposition calculus. Archive of
+14. Bhayat, A., Reger, G.: Restricted combinatory unification. In:            Formal Proofs (2016). https://www.isa-afp.org/
+    P. Fontaine (ed.) CADE-27, LNCS, vol. 11716, pp. 74–93.               38. Reger, G., Suda, M.: Checkable proofs for first-order theorem
+    Springer (2019)                                                           proving. In: G. Reger, D. Traytel (eds.) ARCADE 2017, EPiC
+15. Blanchette, J.C., Böhme, S., Popescu, A., Smallbone, N.: Encod-           Series in Computing, vol. 51, pp. 55–63. EasyChair (2017)
+    ing monomorphic and polymorphic types. Log. Meth. Comput.             39. Robinson, J.: Mechanizing higher order logic. In: B. Meltzer,
+    Sci. 12(4), 13:1–13:52 (2016)                                             D. Michie (eds.) Machine Intelligence, vol. 4, pp. 151–170. Ed-
+16. Blanchette, J.C., Waldmann, U., Wand, D.: A lambda-free higher-           inburgh University Press (1969)
+    order recursive path order. In: J. Esparza, A.S. Murawski (eds.)      40. Robinson, J.: A note on mechanizing higher order logic. In:
+    FoSSaCS 2017, LNCS, vol. 10203, pp. 461–479. Springer (2017)              B. Meltzer, D. Michie (eds.) Machine Intelligence, vol. 5, pp. 121–
+17. Böhme, S., Nipkow, T.: Sledgehammer: Judgement Day. In:                   135. Edinburgh University Press (1970)
+    J. Giesl, R. Hähnle (eds.) IJCAR 2010, LNCS, vol. 6173, pp. 107–      41. Schulz, S.: E—a brainiac theorem prover. AI Commun. 15(2–3),
+    121. Springer (2010)                                                      111–126 (2002)
+                                                                          42. Schulz, S.: Fingerprint indexing for paramodulation and rewriting.
+18. Brown, C.E.: Satallax: An automatic higher-order prover. In:
+                                                                              In: B. Gramlich, D. Miller, U. Sattler (eds.) IJCAR 2012, LNCS,
+    B. Gramlich, D. Miller, U. Sattler (eds.) IJCAR 2012, LNCS, vol.
+                                                                              vol. 7364, pp. 477–483. Springer (2012)
+    7364, pp. 111–117. Springer (2012)
+                                                                          43. Schulz, S.: Simple and efficient clause subsumption with feature
+19. Cruanes, S.: Extending superposition with integer arithmetic,
+                                                                              vector indexing. In: M.P. Bonacina, M.E. Stickel (eds.) Automated
+    structural induction, and beyond. PhD thesis, École polytechnique
+                                                                              Reasoning and Mathematics—Essays in Memory of William W.
+    (2015)
+                                                                              McCune, LNCS, vol. 7788, pp. 45–67. Springer (2013)
+20. Cruanes, S.: Superposition with structural induction. In: C. Dixon,
+                                                                          44. Schulz, S.: We know (nearly) nothing! But can we learn? In:
+    M. Finger (eds.) FroCoS 2017, LNCS, vol. 10483, pp. 172–188.
+                                                                              G. Reger, D. Traytel (eds.) ARCADE 2017, EPiC Series in Com-
+    Springer (2017)
+                                                                              puting, vol. 51, pp. 29–32. EasyChair (2017)
+21. Czajka, Ł.: Improving automation in interactive theorem provers       45. Schulz, S., Cruanes, S., Vukmirović, P.: Faster, higher, stronger: E
+    by efficient encoding of lambda-abstractions. In: J. Avigad,              2.3. In: P. Fontaine (ed.) CADE-27, LNCS, vol. 11716, pp. 495–
+    A. Chlipala (eds.) CPP 2016, pp. 49–57. ACM (2016)                        507. Springer (2019)
+22. Czajka, Ł., Kaliszyk, C.: Hammer for Coq: Automation for depen-       46. Steen, A., Benzmüller, C.: The higher-order prover Leo-III. In:
+    dent type theory (2018)                                                   D. Galmiche, S. Schulz, R. Sebastiani (eds.) IJCAR 2018, LNCS,
+23. Filliâtre, J.-C., Paskevich, A.: Why3—where programs meet                 vol. 10900, pp. 108–116. Springer (2018)
+    provers. In: M. Felleisen, P. Gardner (eds.) ESOP 2013, LNCS,         47. Stump, A., Sutcliffe, G., Tinelli, C.: StarExec: A cross-community
+    vol. 7792, pp. 125–128. Springer (2013)                                   infrastructure for logic solving. In: S. Demri, D. Kapur, C. Wei-
+24. Huet, G.P.: A mechanization of type theory. In: N.J. Nilsson (ed.)        denbach (eds.) IJCAR 2014, LNCS, vol. 8562, pp. 367–373.
+    IJCAI-73, pp. 139–146. William Kaufmann (1973)                            Springer (2014)
+25. Kaliszyk, C., Urban, J.: HOL(y)Hammer: Online ATP service for         48. Sultana, N., Blanchette, J.C., Paulson, L.C.: LEO-II and Satallax
+    HOL Light. Math. Comput. Sci. 9(1), 5–22 (2015)                           on the Sledgehammer test bench. J. Appl. Log. 11(1), 91–102
+26. Kotelnikov, E., Kovács, L., Suda, M., Voronkov, A.: A clausal nor-        (2013)
+    mal form translation for FOOL. In: C. Benzmüller, G. Sutcliffe,       49. Sutcliffe, G.: The 6th IJCAR automated theorem proving system
+    R. Rojas (eds.) GCAI 2016, EPiC Series in Computing, vol. 41,             competition—CASC-J6. AI Comm. 26(2), 211–223 (2013)
+    pp. 53–71. EasyChair (2016)                                           50. Sutcliffe, G.: The CADE-26 automated theorem proving system
+27. Kovács, L., Voronkov, A.: First-order theorem proving and Vam-            competition—CASC-26. AI Commun. 30(6), 419–432 (2017)
+    pire. In: N. Sharygina, H. Veith (eds.) CAV 2013, LNCS, vol.          51. Sutcliffe, G.: The TPTP Problem Library and Associated Infras-
+    8044, pp. 1–35. Springer (2013)                                           tructure. From CNF to TH0, TPTP v6.4.0. J. Autom. Reason.
+28. Lindblad, F.: A focused sequent calculus for higher-order logic.          59(4), 483–502 (2017)
+    In: S. Demri, D. Kapur, C. Weidenbach (eds.) IJCAR 2014, LNCS,        52. Sutcliffe, G.: The CADE-27 automated theorem proving system
+    vol. 8562, pp. 61–75. Springer (2014)                                     competition—CASC-27. AI Commun. 32(5-6), 373–389 (2019)
+29. Löchner, B.: Things to know when implementing KBO. J. Autom.          53. Urban, J., Rudnicki, P., Sutcliffe, G.: ATP and presentation ser-
+    Reason. 36(4), 289–310 (2006)                                             vice for Mizar formalizations. J. Autom. Reason. 50(2), 229–241
+30. Löchner, B., Schulz, S.: An evaluation of shared rewriting. In:           (2013)
+    H. de Nivelle, S. Schulz (eds.) IWIL-2001, pp. 33–48. Max-            54. Vukmirović, P., Bentkamp, A., Nummelin, V.: Efficient full
+    Planck-Institut für Informatik (2001)                                     higher-order unification. In: Z.M. Ariola (ed.) FSCD 2020, LIPIcs,
+31. McCune, W.: OTTER 2.0. In: M.E. Stickel (ed.) CADE-10, LNCS,              vol. 167, pp. 5:1–5:17. Schloss Dagstuhl (2020)
+    vol. 449, pp. 663–664. Springer (1990)                                55. Vukmirović, P., Blanchette, J.C., Cruanes, S., Schulz, S.: Extend-
+32. McCune, W.: Experiments with discrimination-tree indexing and             ing a brainiac prover to lambda-free higher-order logic. In: T. Voj-
+    path indexing for term retrieval. J. Autom. Reason. 9(2), 147–167         nar, L. Zhang (eds.) TACAS 2019, LNCS, vol. 11427, pp. 192–
+    (1992)                                                                    210. Springer (2019)
+                                                                          56. Vukmirović, P., Nummelin, V.: Boolean reasoning in a higher-
+33. Meng, J., Paulson, L.C.: Translating higher-order clauses to first-
+                                                                              order superposition prover. In: P. Fontaine, K. Korovin, I.S.
+    order clauses. J. Autom. Reason. 40(1), 35–60 (2008)
+                                                                              Kotsireas, P. Rümmer, S. Tourret (eds.) PAAR+SC-Square 2020,
+34. Miller, D.A.: A compact representation of proofs. Stud. Log.
+                                                                              CEUR Workshop Proceedings, vol. 2752, pp. 148–166. CEUR-
+    46(4), 347–370 (1987)
+                                                                              WS.org (2020)
+35. Nonnengart, A., Weidenbach, C.: Computing small clause normal
+                                                                          57. Weidenbach, C., Dimova, D., Fietzke, A., Kumar, R., Suda, M.,
+    forms. In: J.A. Robinson, A. Voronkov (eds.) Handbook of Auto-
+                                                                              Wischnewski, P.: SPASS version 3.5. In: R.A. Schmidt (ed.)
+    mated Reasoning (in 2 volumes), pp. 335–367. Elsevier and MIT
+                                                                              CADE-22, LNCS, vol. 5663, pp. 140–145. Springer (2009)
+    Press (2001)
+

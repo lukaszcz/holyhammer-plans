@@ -22,6 +22,11 @@ Contents:
 - From `src/HOL/Tools/ATP/`: `atp_proof_reconstruct.ML` and
   `atp_proof_redirect.ML` (referenced by
   `PLAN_structured_proofs_followup.md`).
+- Added 2026-08-04 for `PLAN_phase_2.md` (same pinned commit):
+  `atp_problem.ML`, `atp_problem_generate.ML`, `atp_util.ML`
+  (from `src/HOL/Tools/ATP/`) and `monomorph.ML`
+  (from `src/HOL/Tools/`) — the translation core: TPTP problem
+  datatypes, type encodings, lambda handling, monomorphization.
 
 Not mirrored here: the rest of `src/HOL/Tools/ATP/` and
 `src/HOL/Tools/SMT/` — fetch from the pinned commit above if

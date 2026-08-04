@@ -34,3 +34,27 @@ Added 2026-07-15 for `PLAN_phase_0.md`:
 - `verit-spass-iprover-install.md` — availability, install
   actions, and smoke results for the optional provers veriT,
   SPASS, and iProver on this machine.
+
+Added 2026-08-04 for `PLAN_phase_2.md`:
+
+- `hol4-translation-audit.md` — exhaustive audit of the
+  translation/export layer on this branch at HEAD `976e2845c`
+  (byte-identical to the pre-project code except one typo fix):
+  `hhTranslate` pipeline and the k-14 fix, exporter-by-exporter
+  encodings and naming, parse-back contract, live wiring after
+  Phases 0–1, monomorphization absence, test coverage gaps, build
+  constraints.  Evidence base for Phase 2 plan §2/§3.
+- `isabelle-translation-deep-read.md` — full read of the
+  translation core at the pinned mirror commit (`atp_problem.ML`,
+  `atp_problem_generate.ML`, `monomorph.ML`, `atp_util.ML`, plus
+  the prover/slice plumbing): AST, complete type-encoding grammar
+  and semantics, monotonicity calculus, lambda modes,
+  monomorphization algorithm and constants, helpers/proxies,
+  assembly order, per-prover format matrix.  Evidence base for the
+  Phase 2 module designs.
+- `type-encodings-literature.md` — verified literature survey
+  (LMCS 2016 encodings, Meng–Paulson JAR 2008, lambda-translation
+  evaluations, CADE 2011 monotonicity, ITP 2012 More SPASS,
+  HOL(y)Hammer, Ehoh/λ-superposition) with verbatim quotes and
+  archived PDFs; synthesis E1–E7 behind the Phase 2 owner
+  decisions.
