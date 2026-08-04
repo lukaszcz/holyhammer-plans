@@ -2,8 +2,8 @@
 
 ## Task status
 
-- TASK_01 `hhTptpProblem` AST + printers — done (goldens, hermetic selftests, build, and h4pedant pass)
-- TASK_02 `hhTypeEnc` — unblocked (not started; module absent)
+- TASK_01 `hhTptpProblem` AST + printers — done
+- TASK_02 `hhTypeEnc` — done
 - TASK_03 `hhLamTrans` — unblocked (not started; module absent)
 - TASK_04 `hhMonomorph` — unblocked (not started; module absent)
 - TASK_05 `hhProblemGen` passes 1–5 — blocked (needs 01–04; module absent)
@@ -18,8 +18,9 @@
 
 ## Next unblocked task
 
-TASK_02 (`TASK_02_hhtypeenc.md`).
+TASK_03 (`TASK_03_hhlamtrans.md`).
 
 ## Completion log
 
 - 2026-08-04 TASK_01 — Added the shared TPTP AST/printers, six format goldens, and hermetic printer selftests; build and h4pedant pass.
+- 2026-08-04 TASK_02 — Added type-encoding grammar/adjustment, infinity oracle, and monotonicity calculus; hermetic selftests, build, and h4pedant pass.
