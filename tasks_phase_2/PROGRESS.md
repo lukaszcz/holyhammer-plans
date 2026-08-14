@@ -12,13 +12,13 @@
 - TASK_08 Wiring + `hhTptp` deletion — done
 - TASK_09 `hhEval` journal v3 + HO classifier — done
 - TASK_10 Slice tables + smoke + soundness — done
-- TASK_11 Preflight P — unblocked (not started)
-- TASK_12 S30-v2-fresh baseline — blocked (needs 11)
-- TASK_13 Gate S30-v3 + K + reports — blocked (needs 12)
+- TASK_11 Preflight P — done
+- TASK_12 S30-v2-fresh baseline — done
+- TASK_13 Gate S30-v3 + K + reports — unblocked
 
 ## Next unblocked task
 
-TASK_11 (`TASK_11_preflight.md`)
+TASK_13 (`TASK_13_gate_runs_reports.md`)
 
 ## Completion log (one line per task as each task lands)
 
@@ -32,3 +32,9 @@ TASK_11 (`TASK_11_preflight.md`)
 - 2026-08-04 TASK_08 — Wired format triples and deleted hhTptp; tests, build, and h4pedant pass.
 - 2026-08-04 TASK_09 — Added journal v3, HO metrics, and classifier; tests, build, and h4pedant pass.
 - 2026-08-04 TASK_10 — Added the frozen 16-slice schedule, pinned format/reconstruction smoke, all-row cardinality soundness smoke, substitutions, recordings, replay tests, build, and h4pedant.
+- 2026-08-05 TASK_11 — Completed the pinned v2/v3 sample-500
+  preflight, verified all eight anchors, and added the Phase 2 schedule report;
+  selftests, build, and h4pedant pass.
+- 2026-08-07 TASK_12 — Completed the 24,721-goal S30-v2-fresh baseline,
+  verified the all-goal Phase 1 anchor and durable copy, and recorded total
+  and journal-v3 HO counts in the Phase 2 schedule report.
