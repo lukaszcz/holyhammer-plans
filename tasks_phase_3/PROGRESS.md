@@ -3,8 +3,8 @@
 ## 1. Task status
 
 - TASK_01 hhStature — done
-- TASK_02 hhMePo pconsts — unblocked (not started)
-- TASK_03 hhMePo loop — blocked (needs 02)
+- TASK_02 hhMePo pconsts — done
+- TASK_03 hhMePo loop — unblocked (not started)
 - TASK_04 hhLearn NB — unblocked (not started)
 - TASK_05 hhLearn mesh/dispatch — blocked (needs 03, 04)
 - TASK_06 config/slice wiring — unblocked (not started)
@@ -18,8 +18,9 @@
 
 ## 2. Next unblocked task
 
-TASK_02 (TASK_04 and TASK_06 are also unblocked).
+TASK_03 (TASK_04 and TASK_06 are also unblocked).
 
 ## 3. Completion log
 
 - 2026-08-25 TASK_01 — added ancestry-aware theorem stature flags and hermetic tests (`cdf623a05`).
+- 2026-08-25 TASK_02 — added MePo pconst extraction, matching, frequency tables, and centralized constants (`d2882421a`).
