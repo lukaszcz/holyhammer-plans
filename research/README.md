@@ -58,3 +58,34 @@ Added 2026-08-04 for `PLAN_phase_2.md`:
   HOL(y)Hammer, Ehoh/λ-superposition) with verbatim quotes and
   archived PDFs; synthesis E1–E7 behind the Phase 2 owner
   decisions.
+
+Added 2026-08-25 for `PLAN_phase_3.md`:
+
+- `mepo-deep-read.md` — complete read of `sledgehammer_mepo.ML`
+  and `sledgehammer_fact.ML` at the pinned mirror commit: pconst
+  representation and matching directions, every fudge constant,
+  the iteration structure, special heuristics (set constants,
+  ext, theory constants, index-45 insertion), stature computation
+  (which statuses MePo actually uses; Elim is dead), the
+  mesh/mepo/mash dispatch, per-slice filter triplication, and
+  induction-rule handling.  Evidence base for Phase 3 §4.2.
+- `mash-deep-read.md` — complete read of `sledgehammer_mash.ML`:
+  the sparse NB and kNN algorithms with all constants, feature
+  extraction and query-side weights, `mesh_facts` semantics, the
+  chained/proximity/learner channel mix, dispatch and defaults,
+  the in-memory model shape, and engine selection (`nb_knn`).
+  Includes a full constants index.  Evidence base for Phase 3
+  §4.3.
+- `mash2-paper-notes.md` — verified notes on the JAR 2016 MaSh
+  paper (published formulas and constants, evaluation
+  methodology, headline numbers, MePo-vs-learner qualitative
+  shape) plus IWIL 2010 addenda; confirms the paper describes the
+  archived SML implementation.  Evidence base for the Phase 3
+  owner decisions and the §6 shape criteria.
+- `phase3-hol4-current-state.md` — audit of the post-Phase-2
+  branch state Phase 3 touches: mlFeature/mlNearestNeighbor/
+  mlThmData internals, the live and eval selection paths, the
+  per-slice-filter plumbing gaps (line-cited), HOL4 stature
+  sources (ThmSetData "simp", DefnBase, DB class, TypeBase),
+  TacticToe surface, and test conventions.  Evidence base for
+  Phase 3 §2/§4.
