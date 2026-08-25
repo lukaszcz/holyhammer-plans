@@ -2,10 +2,10 @@
 
 ## 1. Task status
 
-- TASK_01 hhStature — unblocked (not started)
+- TASK_01 hhStature — done
 - TASK_02 hhMePo pconsts — unblocked (not started)
-- TASK_03 hhMePo loop — blocked (needs 01, 02)
-- TASK_04 hhLearn NB — blocked (needs 01)
+- TASK_03 hhMePo loop — blocked (needs 02)
+- TASK_04 hhLearn NB — unblocked (not started)
 - TASK_05 hhLearn mesh/dispatch — blocked (needs 03, 04)
 - TASK_06 config/slice wiring — unblocked (not started)
 - TASK_07 schedule/holyHammer wiring — blocked (needs 05, 06)
@@ -18,11 +18,8 @@
 
 ## 2. Next unblocked task
 
-TASK_01 (TASK_02 and TASK_06 are also unblocked and parallelizable).
+TASK_02 (TASK_04 and TASK_06 are also unblocked).
 
 ## 3. Completion log
 
-As each task lands, append exactly ONE line here:
-`- YYYY-MM-DD TASK_NN — <one-clause result>`.
-
-(none yet)
+- 2026-08-25 TASK_01 — added ancestry-aware theorem stature flags and hermetic tests (`cdf623a05`).
