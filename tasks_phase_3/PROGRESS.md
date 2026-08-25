@@ -8,8 +8,8 @@
 - TASK_04 hhLearn NB — done
 - TASK_05 hhLearn mesh/dispatch — done
 - TASK_06 config/slice wiring — done
-- TASK_07 schedule/holyHammer wiring — unblocked (not started)
-- TASK_08 hhEval selectors/journal — blocked (needs 07)
+- TASK_07 schedule/holyHammer wiring — done
+- TASK_08 hhEval selectors/journal — unblocked (not started)
 - TASK_09 hhEval fix/derivation/smoke — blocked (needs 08)
 - TASK_10 runs P + A — blocked (needs 09)
 - TASK_11 run F30 — blocked (needs 10)
@@ -18,7 +18,7 @@
 
 ## 2. Next unblocked task
 
-TASK_07.
+TASK_08.
 
 ## 3. Completion log
 
@@ -28,3 +28,4 @@ TASK_07.
 - 2026-08-25 TASK_04 — added plain IDF and sparse Naive Bayes training and query (`40a06af78`).
 - 2026-08-25 TASK_05 — completed learner meshing, dependency expansion, five-filter dispatch, caching, and induction exclusion (`950158fd1`).
 - 2026-08-25 TASK_06 — wired filter configuration, override validation, and the exact 24-slice schedule (`3ae094f70`).
+- 2026-08-25 TASK_07 — routed per-filter learner rankings through schedules and `holyHammer` (`0f03c4d8a`).
