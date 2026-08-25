@@ -7,8 +7,8 @@
 - TASK_03 hhMePo loop — done
 - TASK_04 hhLearn NB — done
 - TASK_05 hhLearn mesh/dispatch — done
-- TASK_06 config/slice wiring — unblocked (not started)
-- TASK_07 schedule/holyHammer wiring — blocked (needs 05, 06)
+- TASK_06 config/slice wiring — done
+- TASK_07 schedule/holyHammer wiring — unblocked (not started)
 - TASK_08 hhEval selectors/journal — blocked (needs 07)
 - TASK_09 hhEval fix/derivation/smoke — blocked (needs 08)
 - TASK_10 runs P + A — blocked (needs 09)
@@ -18,7 +18,7 @@
 
 ## 2. Next unblocked task
 
-TASK_06.
+TASK_07.
 
 ## 3. Completion log
 
@@ -27,3 +27,4 @@ TASK_06.
 - 2026-08-25 TASK_03 — completed MePo scoring, iteration, special insertion, and cached ranking (`c4f1adb79`).
 - 2026-08-25 TASK_04 — added plain IDF and sparse Naive Bayes training and query (`40a06af78`).
 - 2026-08-25 TASK_05 — completed learner meshing, dependency expansion, five-filter dispatch, caching, and induction exclusion (`950158fd1`).
+- 2026-08-25 TASK_06 — wired filter configuration, override validation, and the exact 24-slice schedule (`3ae094f70`).
