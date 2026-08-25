@@ -5,8 +5,8 @@
 - TASK_01 hhStature — done
 - TASK_02 hhMePo pconsts — done
 - TASK_03 hhMePo loop — done
-- TASK_04 hhLearn NB — unblocked (not started)
-- TASK_05 hhLearn mesh/dispatch — blocked (needs 04)
+- TASK_04 hhLearn NB — done
+- TASK_05 hhLearn mesh/dispatch — unblocked (not started)
 - TASK_06 config/slice wiring — unblocked (not started)
 - TASK_07 schedule/holyHammer wiring — blocked (needs 05, 06)
 - TASK_08 hhEval selectors/journal — blocked (needs 07)
@@ -18,10 +18,11 @@
 
 ## 2. Next unblocked task
 
-TASK_04 (TASK_06 is also unblocked).
+TASK_05 (TASK_06 is also unblocked).
 
 ## 3. Completion log
 
 - 2026-08-25 TASK_01 — added ancestry-aware theorem stature flags and hermetic tests (`cdf623a05`).
 - 2026-08-25 TASK_02 — added MePo pconst extraction, matching, frequency tables, and centralized constants (`d2882421a`).
 - 2026-08-25 TASK_03 — completed MePo scoring, iteration, special insertion, and cached ranking (`c4f1adb79`).
+- 2026-08-25 TASK_04 — added plain IDF and sparse Naive Bayes training and query (`40a06af78`).
