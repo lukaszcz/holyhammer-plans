@@ -9,8 +9,8 @@
 - TASK_05 hhLearn mesh/dispatch — done
 - TASK_06 config/slice wiring — done
 - TASK_07 schedule/holyHammer wiring — done
-- TASK_08 hhEval selectors/journal — unblocked (not started)
-- TASK_09 hhEval fix/derivation/smoke — blocked (needs 08)
+- TASK_08 hhEval selectors/journal — done
+- TASK_09 hhEval fix/derivation/smoke — unblocked (not started)
 - TASK_10 runs P + A — blocked (needs 09)
 - TASK_11 run F30 — blocked (needs 10)
 - TASK_12 runs S30-v5 + K — blocked (needs 11)
@@ -18,7 +18,7 @@
 
 ## 2. Next unblocked task
 
-TASK_08.
+TASK_09.
 
 ## 3. Completion log
 
@@ -29,3 +29,4 @@ TASK_08.
 - 2026-08-25 TASK_05 — completed learner meshing, dependency expansion, five-filter dispatch, caching, and induction exclusion (`950158fd1`).
 - 2026-08-25 TASK_06 — wired filter configuration, override validation, and the exact 24-slice schedule (`3ae094f70`).
 - 2026-08-25 TASK_07 — routed per-filter learner rankings through schedules and `holyHammer` (`0f03c4d8a`).
+- 2026-08-25 TASK_08 — added learner selectors, journal v4 freshness, legacy resume, and filter-aware reports (`a5b562fdb`).
