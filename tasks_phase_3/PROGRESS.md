@@ -10,15 +10,15 @@
 - TASK_06 config/slice wiring — done
 - TASK_07 schedule/holyHammer wiring — done
 - TASK_08 hhEval selectors/journal — done
-- TASK_09 hhEval fix/derivation/smoke — unblocked (not started)
-- TASK_10 runs P + A — blocked (needs 09)
+- TASK_09 hhEval fix/derivation/smoke — done
+- TASK_10 runs P + A — unblocked (not started)
 - TASK_11 run F30 — blocked (needs 10)
 - TASK_12 runs S30-v5 + K — blocked (needs 11)
 - TASK_13 exit report/docs — blocked (needs 12)
 
 ## 2. Next unblocked task
 
-TASK_09.
+TASK_10.
 
 ## 3. Completion log
 
@@ -30,3 +30,4 @@ TASK_09.
 - 2026-08-25 TASK_06 — wired filter configuration, override validation, and the exact 24-slice schedule (`3ae094f70`).
 - 2026-08-25 TASK_07 — routed per-filter learner rankings through schedules and `holyHammer` (`0f03c4d8a`).
 - 2026-08-25 TASK_08 — added learner selectors, journal v4 freshness, legacy resume, and filter-aware reports (`a5b562fdb`).
+- 2026-08-26 TASK_09 — added set-based pool restriction, reproducible prover-free anchor derivation, and learner smoke coverage (`aa669532a`).
