@@ -11,14 +11,14 @@
 - TASK_07 schedule/holyHammer wiring — done
 - TASK_08 hhEval selectors/journal — done
 - TASK_09 hhEval fix/derivation/smoke — done
-- TASK_10 runs P + A — unblocked (not started)
-- TASK_11 run F30 — blocked (needs 10)
+- TASK_10 runs P + A — done
+- TASK_11 run F30 — unblocked (not started)
 - TASK_12 runs S30-v5 + K — blocked (needs 11)
 - TASK_13 exit report/docs — blocked (needs 12)
 
 ## 2. Next unblocked task
 
-TASK_10.
+TASK_11.
 
 ## 3. Completion log
 
@@ -31,3 +31,4 @@ TASK_10.
 - 2026-08-25 TASK_07 — routed per-filter learner rankings through schedules and `holyHammer` (`0f03c4d8a`).
 - 2026-08-25 TASK_08 — added learner selectors, journal v4 freshness, legacy resume, and filter-aware reports (`a5b562fdb`).
 - 2026-08-26 TASK_09 — added set-based pool restriction, reproducible prover-free anchor derivation, and learner smoke coverage (`aa669532a`).
+- 2026-09-01 TASK_10 — sealed and validated the exact P-v12 preflight and A-v12 derivation runs with reproducible acceptance evidence (`1ba9e564f`).
