@@ -12,13 +12,13 @@
 - TASK_08 hhEval selectors/journal — done
 - TASK_09 hhEval fix/derivation/smoke — done
 - TASK_10 runs P + A — done
-- TASK_11 run F30 — unblocked (not started)
-- TASK_12 runs S30-v5 + K — blocked (needs 11)
+- TASK_11 run F30 — done
+- TASK_12 runs S30-v5 + K — unblocked (not started)
 - TASK_13 exit report/docs — blocked (needs 12)
 
 ## 2. Next unblocked task
 
-TASK_11.
+TASK_12.
 
 ## 3. Completion log
 
@@ -32,3 +32,4 @@ TASK_11.
 - 2026-08-25 TASK_08 — added learner selectors, journal v4 freshness, legacy resume, and filter-aware reports (`a5b562fdb`).
 - 2026-08-26 TASK_09 — added set-based pool restriction, reproducible prover-free anchor derivation, and learner smoke coverage (`aa669532a`).
 - 2026-09-01 TASK_10 — sealed and validated the exact P-v12 preflight and A-v12 derivation runs with reproducible acceptance evidence (`1ba9e564f`).
+- 2026-09-04 TASK_11 — ran and certified full-corpus F30; MeSh passed both-prover count gates while the Vampire seen-shape failure was documented without tuning (`c5db8bb9c`).

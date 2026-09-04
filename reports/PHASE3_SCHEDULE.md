@@ -375,3 +375,145 @@ On the final accepted source:
 TASK_10's P and A acceptance criteria are therefore evidenced. The sampled
 preflight deliberately makes no claim about the later full Phase 3
 performance gate.
+
+## Run F30-v6 full-corpus ensemble gate
+
+F30-v6 is the accepted TASK_11 measurement. It ran from
+2026-09-02T07:16:27Z until the original fold stopped at
+2026-09-04T07:06:27Z (172,200 wall seconds). The run used the TASK_10
+envelope: 32 workers, 30-second prover cells, 600-second worker recycling,
+124 GiB `MemoryHigh`, 128 GiB `MemoryMax`, and zero swap. Systemd reported a
+107.3G peak and zero swap. Its journal contains 26 OOM-killer notifications,
+while the captured terminal cgroup `oom_kill` counter is 19; these are kept as
+distinct runtime observations. The 3,212 atoms made 10,649 attempts: 7,411
+status-124 and 26 status-137 bounded recycles, then all atoms completed.
+
+The sealed input inventory is
+`acd7541e9efa02b114cb0829093ddc6b2caa4e82e61852f9d0c3fa5e9ddd0ea8`;
+run-header SHA-256 is
+`a9b977d457428440072d65826561c267e3697b26ddffb337bfa2c39fdd78df95`.
+The measurement source was main commit
+`1ba9e564f4856b3159361d41da90652ad8387b4b` plus tracked
+`src/holyhammer` diff
+`b4262e2ff6d59da9924577ee3de75fd2c842ae7edb599d08007deac9e842c333`.
+E 3.2.5-ho and Vampire 5.0.1 were the pinned binaries recorded above.
+
+### Exact corpus boundary and recovery
+
+The first fold correctly rejected 198,648 rows because five loaded theorem
+databases contained 110 post-corpus theorems. There were no missing canonical
+goals and no duplicated goal-condition cells. The strict superset consisted
+of 2 `finite_map`, 4 `pred_set`, 9 `bisimulation`, 34 `relation`, and 61
+`cv_string_fmap` goals, each complete over all eight conditions.
+
+The corrected fold does not infer membership from current `DB.theorems`.
+It consumes the exact 24,721-goal inventory extracted from TASK_10 A's
+accepted byte-identical baseline/current rows. Its inventory and certificate
+SHA-256 values are
+`ea11197c9334dc4a3358e914cf815d59ca23d1e5d8df598d3243cfe333ca2c56`
+and
+`8cbfff0962b4ff8e2456c6f4d72efa8756fa2e8aaecf34ac9206a2b4cd6c5e54`.
+The latter binds TASK_10's final acceptance, final certificate, independent
+fold, and canonical sorted body
+`424c40478df3fe96dfca9afc0d5db016a9c0c5126b37e2ecf98f93af0213982d`.
+Every canonical goal has exactly one row for every condition. No prover cell
+was rerun, discarded within the canonical set, or tuned.
+
+The raw 3,212-file journal inventory SHA-256 is
+`30aa649a1da76d899a8e65ce9d69dc0b2157e76e66f0986e70a92c28cb681d67`;
+the excluded-goal inventory is
+`18d076852ee08e6f97132758f9fb3392cdec50b7ce405e52c53e94c3acddf3c7`.
+The correction, result, shape investigation, and final certificate are:
+
+- `43a98b591568c8967fb13301563874aafac526f71501ccac72bc90f8ad00225e`
+- `4e8756211c4fdf8e33fa165c215460cbacaff7d38f25f97445b5e85d21dd719d`
+- `295c62f316c154b7c83f5053d5cf14ba3a3ce016b4ff34d648defc8f0a9bd37a`
+- `e8bc88e1a2dd6697d33807b34ccf00ead8d747083776c11aa240822051c6f531`
+
+### Full-corpus counts and ensemble gate
+
+| condition | goals | proved | reconstructed |
+|---|---:|---:|---:|
+| Vampire knn96 | 24,721 | 8,748 | 8,097 |
+| Vampire mepo96 | 24,721 | 10,400 | 9,595 |
+| Vampire mash96 | 24,721 | 9,599 | 8,902 |
+| Vampire mesh96 | 24,721 | 10,870 | 10,083 |
+| E knn128 | 24,721 | 7,133 | 6,707 |
+| E mepo128 | 24,721 | 7,666 | 7,349 |
+| E mash128 | 24,721 | 7,790 | 7,332 |
+| E mesh128 | 24,721 | 8,332 | 7,917 |
+
+The P3-5 ensemble gate passes. For Vampire/96, MeSh exceeds each of kNN,
+MePo, and MaSh on proved and reconstructed counts. It does the same for
+E/128. These values are gate evidence only and were not used to change any
+slice identity, fact count, timeout, or ranking constant.
+
+### Seen/fresh shape
+
+The exact subset partition is 4,558 seen and 20,163 fresh goals.
+
+| prover/filter | seen P/R | fresh P/R |
+|---|---:|---:|
+| Vampire knn96 | 2,569 / 2,354 | 6,179 / 5,743 |
+| Vampire mepo96 | 2,834 / 2,624 | 7,566 / 6,971 |
+| Vampire mash96 | 2,726 / 2,513 | 6,873 / 6,389 |
+| Vampire mesh96 | 2,961 / 2,722 | 7,909 / 7,361 |
+| E knn128 | 2,374 / 2,163 | 4,759 / 4,544 |
+| E mepo128 | 2,430 / 2,297 | 5,236 / 5,052 |
+| E mash128 | 2,548 / 2,317 | 5,242 / 5,015 |
+| E mesh128 | 2,612 / 2,396 | 5,720 / 5,521 |
+
+Hard criterion (a) passes for E (`2,548 >= 2,430`) but fails for Vampire
+(`2,726 < 2,834`). On the 4,558 paired seen goals, Vampire MePo and MaSh
+both prove 2,417, MePo alone proves 417, MaSh alone proves 309, and neither
+proves 1,415. Thus the 108-goal deficit is not a coverage, pairing, or fold
+artifact. It realizes the plan's recorded Judgment-Day risk that the learner
+can lose to MePo for an individual prover. The failure is escalated without
+retuning; MeSh still exceeds both single filters.
+
+Direction check (b) passes for both provers. Vampire's MePo/MaSh proved
+ratio is `7,566/6,873` on fresh versus `2,834/2,726` on seen; E's is
+`5,236/5,242` versus `2,430/2,548`.
+The independently regenerated criterion-(b) investigation is SHA-256
+`ed0960623f25a846d35a4a3ed7b6cc6f92fa589e8a8ea5ccad0b3d712ce1c3d1`.
+
+### Verification and disk hygiene
+
+Before compaction, the independent verifier rehashed every original atom
+tree and matched all journal and atom certificates. The current compaction
+certificate
+`0a6b2ccbdf347dac2606dfbebb1d1f3483ef3645c98a71f8edf043f043667696`
+then removed 3,212 redundant artifact directories, 400,609 files, and
+30,875,432,064 bytes, plus 3,212 logs. Canonical journals, atom certificates,
+the sealed input tuple, final result, and a self-contained frozen verifier
+remain. Its verifier inventory is
+`e0a3709335e8316ec07973020f1dcb3dc12d76f63162aeed412909c2776107dc`.
+The immutable v3 predecessor lineage is bound by inventory
+`cffc56fc60085e9f3c7c5396a506b2fe37119c9afdbebb59f9e7b4ab4e5732ec`.
+The compact evidence is 114 MiB.
+
+Durable-only resume certificate
+`6ff11bcba285b3c93691d7ef60449daf05f3067938fc6e143e5f0549e0807e8c`
+proves the retained 6,463-file, 98,820,416-byte run tree was byte-identical
+before and after an independent refold and re-verification, with the tmpfs
+state absent throughout.
+
+The completed envelope is
+`3ad295ecac4068210f03f6afbfd76fd7b1c74b0a0f18455279a055d9af55ebb0`.
+It binds the original running envelope, the result, and terminal service
+certificate/log hashes
+`3fbfc0174687c4162ddc3b409750689e5481e35bca3198b7b53a8b8e4fb28a38`
+and
+`047c095eecc9f96c69a9f60c97f77b817f9450d333fc1be31c821ed7e9f05321`.
+
+The maintained harness passes its hermetic fold, duplicate-cell rejection,
+sealed-input tamper rejection, atomic pending-artifact recovery,
+mutation-free replay, excluded-cell field rejection, and corrupt-certificate
+rejection tests. The actual frozen verifier also passes from an arbitrary
+mutated working directory without changing the accepted tree, and rejects a
+missing or modified frozen dependency. A freshly
+sealed disposable tuple verified itself and passed the same harness tests.
+The focused HolyHammer selftest, `tools/h4pedant/h4pedant src/holyhammer`,
+`git diff --check`, and
+`bin/build -t --seq=tools/sequences/upto-parallel` pass. The diff under
+`src/AI/machine_learning/` is empty.
