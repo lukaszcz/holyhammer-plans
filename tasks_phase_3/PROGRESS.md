@@ -14,11 +14,11 @@
 - TASK_10 runs P + A — done
 - TASK_11 run F30 — done
 - TASK_12 paired S30-v5 sample + K — done
-- TASK_13 exit report/docs — unblocked (not started)
+- TASK_13 exit report/docs — done
 
 ## 2. Next unblocked task
 
-TASK_13.
+None — Phase 3 complete.
 
 ## 3. Completion log
 
@@ -34,3 +34,4 @@ TASK_13.
 - 2026-09-01 TASK_10 — sealed and validated the exact P-v12 preflight and A-v12 derivation runs with reproducible acceptance evidence (`1ba9e564f`).
 - 2026-09-04 TASK_11 — ran and certified full-corpus F30; MeSh passed both-prover count gates while the Vampire seen-shape failure was documented without tuning (`c5db8bb9c`).
 - 2026-09-06 TASK_12 — certified the 3,000-goal paired S30-v5 sample, 26h53m endurance prefix, keyed slice contributions, and fresh 128-goal zero-spawn cache witness (`8d3a06346`).
+- 2026-09-06 TASK_13 — published the Phase 3 exit audit, user-facing filter documentation, and release notes (`db64f8abc`).

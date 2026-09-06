@@ -454,14 +454,23 @@ plus targeted unsound-encoding tests asserting *failure*).
   kNN kept and driven through the same interface.
 - MeSh rank-merge (normalized-rank average, 0.5/0.5 start);
   chained-facts and proximity channels as in `find_mash_suggestions`.
-- Filter becomes a slice parameter, rotated mesh → learner → mepo
-  when unspecified (so no single filter's blind spot loses a
-  goal); `max_facts` per slice from the slice tables (up to
-  1024+ for E/Vampire-class provers).
+- Filter is a live slice parameter.  The empty default uses the
+  frozen 24-slice table: 16 Phase 2 kNN anchors followed by eight
+  `mesh`/`mepo`/`mash` ensemble slices.  `max_facts` comes from
+  the slice table (up to 1024 for E/Vampire-class provers).
 
-Exit: harness shows ensemble ≥ every single filter on stdlib
-runs, with the expected qualitative shape (learner strong on
-seen-theory goals, MePo strong on fresh symbols, MeSh ≥ both).
+Exit: the full-corpus F30 gate has MeSh at least as high as every
+single filter on proved and reconstructed counts for Vampire/96
+and E/128.  The owner accepts, without tuning, the investigated
+Vampire seen-shape failure (`2,726 < 2,834`); it remains visible.
+On the lowest 3,000 SHA-256 goal IDs in the sealed 3,119-goal
+endurance frame, paired S30-v5 versus S30-v3 proved and
+reconstructed deltas are +4.167% (95% CI +3.428% to +4.905%) and
++16.433% (95% CI +15.094% to +17.772%).  Both intervals are wholly
+above zero, so there is no statistically credible sampled
+regression.  Fixed 128-goal K has 3,072/3,072 cached results and
+zero measured post-reset prover spawns on both prime and replay.
+Full-corpus S30-v5 totals were not measured and cannot be claimed.
 
 ### Phase 4 — Persistent learning (M)
 
