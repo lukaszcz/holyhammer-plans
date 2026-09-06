@@ -41,7 +41,12 @@ live theorem-database supersets must never enter a fold.
   must fail even when all downstream files are coherently resealed.
 - Report sampled winner, reconstructed-winner, success, and anchor-exclusive
   counts for each of the eight new slices and aggregate them by filter for
-  Phase 8.  These are sampled contributions, never corpus totals.
+  Phase 8.  Classify anchors and appended slices by each slice's exact full
+  schedule key, never by journal-array or completion position; folding must be
+  invariant under arbitrary permutations of each goal's slice rows.  Counts
+  are slice-attributed and may overlap when several appended slices succeed on
+  one anchor-failed goal.  These are sampled contributions, never corpus
+  totals.
 - Run K on the fixed first 128 goals of the sealed sample hash order. Seed an
   initially empty cache with the exact 24-slice condition. In each fresh HOL
   process explicitly resolve all three prover versions before resetting the
@@ -95,7 +100,12 @@ live theorem-database supersets must never enter a fold.
    verdict show no statistically credible regression.  Every sampled loss is
    individually retained and investigated; no tuning occurred.
 3. Each of the eight new slices has explicit sampled contribution evidence,
-   including filter and anchor-exclusive counts.
+   including filter and anchor-exclusive counts.  Exact-full-key
+   classification reports appended-slice exclusive P/R as 77/65, 30/29, 4/4,
+   19/1, 9/9, 60/51, 5/3, and 42/38; the slice-attributed filter sums are mesh
+   130/99, mepo 69/60, and mash 47/41.  A whole-journal slice-order
+   permutation produces an identical fold, while wrong, duplicate, and
+   missing full keys fail closed.
 4. K uses genuinely fresh, fail-if-existing prime and replay roots for exactly
    128 fixed cached goals. Each process retains the three explicit version
    probes before its reset; both post-reset passes observe all 3,072 slice
@@ -110,7 +120,8 @@ live theorem-database supersets must never enter a fold.
    totals were not measured and cannot be claimed.
 7. Frozen-verifier, harness, build, focused selftests, style, nonmutation,
    tamper, resume, atomic-copyback, and cleanup checks all pass; no
-   superseded bulk or temporary directory remains.
+   superseded bulk, temporary directory, or matching task-owned direct
+   `/tmp` entry remains.
 8. Atom-segment and structured-terminal provenance, both state-root cleanup
    proofs, destructive-safety negatives, and the replayable runtime bundle
    are cryptographically sealed and independently verified.  Altered target

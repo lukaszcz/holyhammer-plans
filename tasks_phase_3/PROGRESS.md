@@ -33,4 +33,4 @@ TASK_13.
 - 2026-08-26 TASK_09 — added set-based pool restriction, reproducible prover-free anchor derivation, and learner smoke coverage (`aa669532a`).
 - 2026-09-01 TASK_10 — sealed and validated the exact P-v12 preflight and A-v12 derivation runs with reproducible acceptance evidence (`1ba9e564f`).
 - 2026-09-04 TASK_11 — ran and certified full-corpus F30; MeSh passed both-prover count gates while the Vampire seen-shape failure was documented without tuning (`c5db8bb9c`).
-- 2026-09-06 TASK_12 — certified the 3,000-goal paired S30-v5 sample, 26h53m endurance prefix, and fresh 128-goal zero-spawn cache witness (`b5e61d47d`).
+- 2026-09-06 TASK_12 — certified the 3,000-goal paired S30-v5 sample, 26h53m endurance prefix, keyed slice contributions, and fresh 128-goal zero-spawn cache witness (`8d3a06346`).

@@ -655,7 +655,13 @@ historical S30-v3 13,198 / 11,155 and S30-v2 12,531 / 10,797 values
 remain historical full-corpus context, not thresholds applied to the
 sample.  The ensemble's core full-corpus test is F30.  S30-v5 reports
 the eight new slices' winner and anchor-exclusive contributions only
-on the sealed sample as Phase 8 seed data.
+on the sealed sample as Phase 8 seed data.  Anchor/new attribution is by each
+slice's exact full schedule key, never its journal-array or completion
+position, and the fold must be invariant to arbitrary per-goal slice-row
+permutations.  The reported per-slice and per-filter exclusive counts are
+slice-attributed sums: the same anchor-failed goal may contribute to multiple
+new slices (including slices from different filters), so these sums are not
+counts of distinct goals.
 
 ---
 

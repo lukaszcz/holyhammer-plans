@@ -89,6 +89,9 @@ This task is done when its own Acceptance section holds.
    post-reset prime and replay passes, both cleaned state roots, actual worker
    order with exact partition-set validation, output-local atomic certificate
    publication, and the executable equivalent-runtime provenance disclaimer.
+   Sampled appended-slice contribution citations use exact full schedule keys,
+   are invariant to journal slice-row order, and explain that per-slice/filter
+   exclusive counts overlap rather than representing distinct goals.
    It cites the commit/allowed-diff, target-theory, compiled dependency, heap,
    prover, and host-runtime closure. Superseded TASK12 certificate hashes must
    not remain.

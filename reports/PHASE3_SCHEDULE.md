@@ -552,6 +552,9 @@ and `2f729aaed8b1c8055bfcb8ddf94e74d290b3b7fbf9cc88fa52c25a36359fbd34`.
 
 The intervals use sample variance of paired binary differences and are wholly
 above zero, so neither endpoint has a statistically credible regression.
+The exact-full-key paired result and revised sample certificate SHA-256 values
+are `f07711939e9f2003804d1a492085cd62f41462b8f1a6a986ff758ae9db23b875`
+and `efd116c96f4eec9b2bc78fcccd2f9923b089e3a7948a21d17e4e624823dac38e`.
 Every distinct sampled loss was inspected and retained:
 
 | goal | P loss | R loss | S30-v5 observation |
@@ -571,19 +574,22 @@ No constant, slice, subset, timeout, or schedule was tuned.
 
 | # | prover/filter/format/facts | winner P/R | successes | exclusive P/R |
 |---:|---|---:|---:|---:|
-| 17 | Vampire mesh FOF 96 | 247 / 232 | 1,519 | 0 / 0 |
-| 18 | E mesh FOF 128 | 86 / 84 | 1,198 | 0 / 0 |
-| 19 | Zipperposition mesh TH1 128 | 24 / 22 | 466 | 0 / 0 |
-| 20 | Vampire mesh TX0 512 | 34 / 16 | 353 | 0 / 0 |
-| 21 | E mepo FOF 512 | 37 / 35 | 811 | 0 / 0 |
-| 22 | Vampire mepo FOF 1024 | 194 / 181 | 1,459 | 0 / 0 |
-| 23 | E mash TX0- 128 | 23 / 19 | 364 | 0 / 0 |
-| 24 | Vampire mash FOF 256 | 194 / 184 | 1,456 | 0 / 0 |
+| 17 | Vampire mesh FOF 96 | 247 / 232 | 1,519 | 77 / 65 |
+| 18 | E mesh FOF 128 | 86 / 84 | 1,198 | 30 / 29 |
+| 19 | Zipperposition mesh TH1 128 | 24 / 22 | 466 | 4 / 4 |
+| 20 | Vampire mesh TX0 512 | 34 / 16 | 353 | 19 / 1 |
+| 21 | E mepo FOF 512 | 37 / 35 | 811 | 9 / 9 |
+| 22 | Vampire mepo FOF 1024 | 194 / 181 | 1,459 | 60 / 51 |
+| 23 | E mash TX0- 128 | 23 / 19 | 364 | 5 / 3 |
+| 24 | Vampire mash FOF 256 | 194 / 184 | 1,456 | 42 / 38 |
 
 By filter, mesh supplied 391/354 winner P/R rows, mepo 231/216, and mash
-217/203; overlapping success totals were 3,536, 2,270, and 1,820. No new
-slice was the sole successful slice on a sampled goal, so every
-anchor-exclusive value is zero. These are sampled Phase 8 seeds only.
+217/203; overlapping success totals were 3,536, 2,270, and 1,820. Exact-full-
+key anchor-exclusive slice sums are mesh 130/99, mepo 69/60, and mash 47/41.
+They are slice-attributed: one anchor-failed goal may be counted for multiple
+new slices and filters, so neither slice nor filter sums count distinct goals.
+Classification is invariant to journal slice-row completion order. These are
+sampled Phase 8 seeds only.
 
 ### K and terminal evidence
 
@@ -615,11 +621,11 @@ The single producing service invocation
 60,462,719,148,000 CPU nanoseconds, peaked at 24,904,933,376 bytes, and used
 zero swap. Its complete two-record journal contains no failure record. K and
 terminal certificate SHA-256 values are
-`8effa531ad5aef62e6b8f56bbd0504c4b8407e12befebae3f0fa793205093800`
-and `137259d9878b472c814eb9cc40ba68a8d25d64e67b71b294c07a82163537ae67`.
+`2ee1c97097e654caf4511b775ef86e121d90979c118c5a73ebfe68615d86923b`
+and `ecee3f43e8d38810a96e40b5bf7e05b049c288e158c38d92c6ce00f461785e02`.
 
 The frozen-verifier inventory is
-`36d8c2676705796bf25553efeb595ee618bb249f7c8976581d1a8d3ab8021bdb`.
+`cb92e615e9c7b4cb3a75abe60414e62a478d649dc4e66121552c8d9960abcb19`.
 The structured endurance journal and terminal certificate are
 `5e35c5ebd09c7bd9f484822ba0d172d8dac0434c173933deb987dbf2a4b5d7d5`
 and `186a7477550eb0699b11931aa7d680aa97be269b0f0b2356c376370eafa88482`.
@@ -628,7 +634,9 @@ partition semantics, deterministic atom splitting,
 unrelated-directory nonmutation, coherently resealed result/row/schedule/
 atom tamper rejection, destructive-path and symlink-escape rejection,
 missing-dependency rejection, atomic-copyback, exact resume, and tmpfs
-cleanup tests pass. The maintained extraction reproduces the hard-bound
+cleanup tests pass. Whole-journal slice-row permutation is accepted with an
+identical result, while wrong, duplicate, and missing full schedule keys fail
+closed. The maintained extraction reproduces the hard-bound
 Phase 2 sample, and clean fold/certification reproduction is byte-identical
 to the final sample and evidence tree. The original untracked runner bytes
 were compacted and are not falsely claimed. The sealed equivalent bundle
@@ -642,7 +650,7 @@ artifacts for each of 229 target theories, and 42 host runtime/tool
 dependencies. Its shuffled-order bounded fixture passes restart,
 set-membership, atomic-copyback, and cleanup checks.
 The equivalent-runtime provenance and dependency-certificate SHA-256 values
-are `b47fe45f96854e7f1ae838208207e5184891b85175325d41bec085c59b99566e`
+are `76c0cb9b2b2f5d9ec3909e0c6e8819c5ff7efa64493fafbb8e1e11db540e1702`
 and `b57f8e0bfb1c1f95d976a95aebd072af3e4388493f7c8ea6aff56d6e60a3a200`.
 Superseded bulk, stale TASK10/TASK11 runtime roots (including all four
 `phase3-task10-{anchorcheck,anchorcheck2,anchorcheck3,currentcheck}` roots),
@@ -650,8 +658,23 @@ failed TASK12 transient units, and all TASK12 tmpfs children were removed.
 After verifying their accepted hashes were preserved in compact certificates
 or TASK11's sealed copies, three superseded TASK10 trees totalling about
 35.5 GiB were also removed. Compact TASK12 evidence is approximately 58 MB;
-the final cleanup certificate is
-`91664d1bf05147f9704f2fc47d024414d9e39e364f9ca37416886e6d37d94ef2`.
+an additional exact 224-root `/tmp` manifest (10,255,043,655 apparent bytes)
+was proved unreferenced by accepted TASK10--12 evidence and removed, increasing
+filesystem free space by 5,532,090,368 bytes after reflink/sparse accounting.
+The remaining 551 matching user-owned direct `/tmp` entries were then
+classified individually in an exact path/type/size/SHA-256 manifest: 521
+regular files and 30 empty regular files, totalling 225,429,428 bytes. The
+repository scan found only three references, all in one historical loop log
+and none an accepted evidence dependency. Therefore all 551 were deleted;
+zero were retained, including `/tmp/task12-keyed-result.json` and the
+158,805,751-byte `/tmp/task10-review-repo-basenames.tsv`. A fresh scan finds
+no matching entry of any type. Unrelated `/tmp` entries were outside both
+explicit manifests and preserved. The direct-file manifest is
+`bc7f63b41366adfc9af1f90f30bd62852814ac64d983c2fdd77eca7d281183dd`.
+The final cleanup certificate is
+`db4f7a3c86aca05a4a27e7e8740290257939af202cc0dec604542f2ce55ef006`;
+the combined `/tmp` cleanup certificate is
+`729a8fe5c8b8bb94b26f49573d6cd3d58e51e368196abecc8729083376ff98b8`.
 
 Full-corpus S30-v5 totals were not measured and cannot be inferred or
 claimed. Historical S30-v3 13,198/11,155 and S30-v2 12,531/10,797 totals are
