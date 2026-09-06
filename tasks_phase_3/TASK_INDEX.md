@@ -19,10 +19,16 @@ Progress tracking: `PROGRESS.md` (same directory).
 | 09 | `TASK_09_hheval_derivation.md` | T5b (§4.5 fix/derivation/smoke) | 08 |
 | 10 | `TASK_10_runs_preflight_derivation.md` | T6 runs P + A (§6) | 09 |
 | 11 | `TASK_11_run_f30.md` | T6 run F30 (§6, P3-5) | 10 |
-| 12 | `TASK_12_run_s30v5.md` | T6 runs S30-v5 + K (§6, P3-4) | 11 |
+| 12 | `TASK_12_run_s30v5.md` | T6 certifies S30-v5 endurance, paired sample + K (§6, revised P3-4) | 11 |
 | 13 | `TASK_13_exit_docs.md` | T6 reports/docs (§9) | 12 |
 
 Parallelism: 01/02/06 can start immediately; 03 and 04 after their
 deps; everything from 07 on is a chain (07 -> 08 -> 09 -> 10 -> 11 ->
-12 -> 13).  Runs 10-12 are long (up to ~206 h wall) and resumable
-across sessions.
+12 -> 13).  Runs 10-11 are complete and represented by their accepted compact
+certificates; superseded bulk runtime trees have been removed.  The stopped
+TASK12 prefix retains exact restart/resume and atomic-continuity evidence;
+their causes and statuses are unknown. Revised TASK12 uses a bounded paired
+fold, exact worker-set/order validation, exhaustive runtime dependency closure,
+and a 128-goal K with explicit pre-reset version resolution, fresh
+fail-if-existing prime/replay roots, zero spawns in both post-reset passes,
+and retained equal pre-prime/post-replay real-cache manifests.

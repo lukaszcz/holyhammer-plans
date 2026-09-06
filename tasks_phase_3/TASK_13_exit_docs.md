@@ -21,11 +21,12 @@ whole Phase 3 plan:
   `hhConfig`/`hhSlice`/`hhSchedule`/`holyHammer`/`hhEval`, with a
   24-slice schedule = the 16 frozen Phase 2 anchor slices + 8 new
   ensemble slices (§4.7).
-- Pass the measurement gates (§6): F30 — mesh ≥ each single filter on
-  proved and reconstructed counts for both Vampire/96 and E/128 — and
-  S30-v5 ≥ Phase 2 S30-v3 (13,198 proved / 11,155 reconstructed),
-  with the 16-anchor prefix proved premise- and command-equivalent to
-  Phase 2 by a prover-free paired derivation.
+- Report the measurement evidence (§6): the full-corpus F30 core gate
+  passes for both Vampire/96 and E/128; the owner accepts the investigated
+  Vampire seen-shape criterion (a) failure.  S30-v5 is an exact paired
+  3,000-goal sample with uncertainty, not a full-corpus measurement.  The
+  16-anchor prefix remains premise- and command-equivalent to Phase 2 by a
+  prover-free full-corpus derivation.
 - Invariants: zero edits under `src/AI/machine_learning/`; the `knn`
   filter and all 16 anchor slices byte-/premise-equivalent to
   Phase 2; TacticToe's `main_hh_lemmas` contract unchanged; hermetic
@@ -47,10 +48,14 @@ This task is done when its own Acceptance section holds.
 ## Scope
 
 - Write `.agent-files/reports/PHASE3_EXIT.md`: gate numbers and
-  digests (A, F30, S30-v5, K), seen/fresh shape discussion incl.
-  any (b)-violation investigation, recorded deltas vs Isabelle
-  (P3-1..P3-3, §4.2/§4.6 exclusions), per-slice contribution
-  table, open Phase 8 seeds.
+  digests (A, F30, sampled S30-v5, K), seen/fresh shape discussion,
+  and the explicit owner-accepted Vampire criterion (a) failure
+  (`2,726 < 2,834`) alongside the passing core F30 gate.  Include the
+  paired S30 deltas and confidence intervals, uncertainty and frame
+  limits, every loss investigation, sampled per-slice contribution
+  table, recorded deltas vs Isabelle (P3-1..P3-3, §4.2/§4.6
+  exclusions), and open Phase 8 seeds.  State that full-corpus
+  S30-v5 totals were not measured and cannot be claimed.
 - Update user-facing docs: `src/holyhammer` README/help text for
   the new `filter` vocabulary and defaults; release notes entry.
   Do NOT reference `.agent-files/` paths in committed docs — fold
@@ -71,3 +76,19 @@ This task is done when its own Acceptance section holds.
    concrete evidence; any unmet item explicitly flagged for the
    owner rather than glossed.
 4. Final build + selftests green; h4pedant clean.
+5. The exit conclusion distinguishes the passing full-corpus F30 core
+   gate, the owner-accepted Vampire seen-shape failure, and sampled S30-v5
+   uncertainty.  It contains no S30-v5 full-corpus total or extrapolation.
+6. TASK12 citations use the remediated semantic verifier and terminal
+   certificates: deterministic atom-to-journal bindings, full systemd
+   invocation/resource records, the two exact restart/resume events and
+   atomic continuity (with causes and statuses stated as unknown), exact
+   K cache decomposition, retained producing scripts, genuinely fresh
+   fail-if-existing prime/replay roots, explicit pre-reset version resolution,
+   equal canonical pre-prime/post-replay cache snapshots and zero-spawn
+   post-reset prime and replay passes, both cleaned state roots, actual worker
+   order with exact partition-set validation, output-local atomic certificate
+   publication, and the executable equivalent-runtime provenance disclaimer.
+   It cites the commit/allowed-diff, target-theory, compiled dependency, heap,
+   prover, and host-runtime closure. Superseded TASK12 certificate hashes must
+   not remain.

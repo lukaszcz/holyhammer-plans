@@ -1,6 +1,7 @@
 # Plan: Phase 3 — premise-selection ensemble (MePo, NB, MeSh, rotation)
 
-Status: owner decisions recorded 2026-08-25.
+Status: owner decisions recorded 2026-08-25; P3-4 acceptance revised
+2026-09-05.
 Owner: Łukasz.  Branch: `holyhammer`.  Parent plan:
 `.agent-files/PLAN_sledgehammer_parity.md` (§7 Phase 3); this plan
 makes that phase directly implementable.  All paths relative to the
@@ -62,16 +63,21 @@ Evidence base (all claims below are verified against these):
   untouched so every frozen anchor stays premise-equivalent.
   Filter-dependent semantics recorded; unification (including
   possible per-format inclusion for HO slices) is Phase 8.
-- **P3-4 — Gate: S30-v5 = 16 frozen + 8 ensemble slices, derived
-  baseline.**  The gate schedule is the 16 frozen Phase 2 slices
-  (all `knn`) as an exact prefix plus 8 appended ensemble slices
-  (§4.7), run full-corpus as one 24-core cell in one wave (every
-  slice at the full 30 s).  Baseline = the Phase 2 S30-v3 gate
-  journal, validated by a full-corpus paired anchor derivation
-  (zero prover spawns) proving the 16-slice prefix is command- and
-  premise-equivalent on the gate source state; no separate fresh
-  16-slice rerun.  Gate: S30-v5 ≥ S30-v3 (13,198 / 11,155) on both
-  counts.
+- **P3-4 — Revised gate: paired S30-v5 sample, derived baseline.**
+  The schedule remains the 16 frozen Phase 2 slices (all `knn`) as
+  an exact prefix plus 8 appended ensemble slices (§4.7), one
+  24-core wave per goal with every slice at 30 s.  The owner stopped
+  the original full-corpus attempt at the next atomic checkpoint
+  after 26+ hours; its 3,119-goal fixed-order completed frame is
+  endurance/resume evidence.  TASK12 selects the lowest 3,000
+  bytewise `SHA-256(goal_id)` values from that frame before the
+  outcome join and performs an exact per-goal comparison to the
+  Phase 2 S30-v3 journal, with paired 95% confidence intervals and
+  investigation of every loss.  Exit requires no statistically
+  credible sampled regression.  Full-corpus S30-v5 totals were not
+  measured and must not be claimed.  The full-corpus prover-free
+  anchor derivation remains valid historical equivalence evidence;
+  no separate fresh 16-slice rerun or tuning is permitted.
 - **P3-5 — Ensemble evidence: 2 provers × 4 filters, full
   corpus.**  Matched one-shot prover cells: Vampire at nfacts 96
   and E at nfacts 128, each with filter ∈ {knn, mepo, mash, mesh}
@@ -550,11 +556,13 @@ and schedule-less (parity §5).
 
 ## 6. Measurement protocol (the Phase 3 exit numbers)
 
-All runs on the harness, full frozen corpus (24,721 goals, 253
-theories), chainy regime, reconstruction enabled, 32-core
-machine, pinned binaries (absolute path/version/SHA-256 verified
-per run header), isolated initially-empty caches per experiment,
-resumable journals, the Phase 1/2 operating envelope
+P, A, and F30 used the full frozen corpus (24,721 goals, 253
+theories).  The revised S30-v5 conclusion is instead limited to a
+sealed deterministic sample as specified below.  All prover runs use
+the chainy regime, reconstruction enabled, the 32-core machine,
+pinned binaries (absolute path/version/SHA-256 verified per run
+header), isolated initially-empty caches per experiment, resumable
+journals, and the Phase 1/2 operating envelope
 (`MemoryHigh=124G`, 10-minute worker recycling, tmpfs scratch,
 durable copy-back).  Recorded in
 `.agent-files/reports/PHASE3_SCHEDULE.md` + `PHASE3_EXIT.md`.
@@ -564,25 +572,69 @@ durable copy-back).  Recorded in
 | P (preflight) | `--sample 500` of F30 and S30-v5 + timing probes | schedule order, one-wave budget, filter-keyed export, per-goal ranking cost (all four filters), NB context-build cost, load/cleanup |
 | A (derivation) | full-corpus paired anchor derivation (§4.5), prover-free | proves the 16-slice prefix command- and premise-equivalent to the Phase 2 gate journal on the gate source state; zero spawns |
 | F30 (ensemble gate) | `Prover` cells: vampire × {Knn 96, Mepo 96, Mash 96, Mesh 96}, e × {Knn 128, Mepo 128, Mash 128, Mesh 128}, 30 s | P3-5: mesh ≥ each single filter, both counts, both provers; seen/fresh shape table |
-| S30-v5 (schedule gate) | `Sched {24 slices, 24 cores, max_proofs 4, PerSlice}`, 30 s, one cell | P3-4: ≥ Phase 2 S30-v3 (13,198 / 11,155) on both counts |
-| K (cache witness) | re-run of a completed S30-v5 subset | cache hit = zero spawns for filter-keyed problems too |
+| S30-v5 (paired sample gate) | lowest 3,000 SHA-256 goal IDs in the sealed 3,119-goal completed atomic endurance frame; `Sched {24 slices, 24 cores, max_proofs 4, PerSlice}`, 30 s | exact per-goal S30-v5 vs Phase 2 S30-v3 deltas and paired 95% intervals; no statistically credible regression; every loss investigated |
+| K (cache witness) | fixed first 128 goals of the sealed sample hash order; empty-cache seed, then fresh fail-if-existing prime and replay roots on the identical real cache | all 3,072 cells cached in each post-reset pass and zero post-reset prover spawns; all three versions explicitly resolved first in every HOL process; exact producing scripts, fresh-root/non-resume proof, journals, and equal canonical pre-prime/post-replay cache manifests retained and bound |
 
-Strictly sequential: P, A, F30, S30-v5, K.  F30 runs before the
-schedule gate because it carries the phase's core claim; its
-results are gate evidence, never slice-table tuning input (the
+Strictly sequential: P, A, F30, S30-v5 sample fold, K.  The
+full-corpus attempt was stopped at an atomic boundary and is not an
+exit-number run.  F30 carries the phase's core performance claim;
+its results are gate evidence, never slice-table tuning input (the
 §4.7 identities are frozen at plan time).
+
+The S30-v5 sample frame consists only of whole atoms completed in the
+run's predeclared fixed order.  Selection hashes goal identity only,
+before reading or joining outcome/timing fields, so neither a fast
+goal nor a partially completed atom can enter preferentially.  The
+comparison uses the exact same goal IDs from the accepted Phase 2
+S30-v3 journal.  For proved and reconstructed outcomes it records
+paired wins/losses/ties, risk difference, and a paired
+binary-difference normal 95% interval using sample variance.  A
+regression is statistically credible only if the interval lies below
+zero.  All individual Phase 2 successes lost by S30-v5 remain in the
+sealed investigation evidence.  This design supports inference only
+for the completed frame, not the full corpus.
+
+The TASK12 verifier independently recomputes the complete semantic fold from
+sealed journals: source/sample linkage, every paired count and interval,
+loss-row contents, new-slice/filter aggregates, and K row/schedule/cache
+decomposition. For K it also verifies that the prime and replay roots were
+absent and non-resumable, all three prover versions were resolved in every
+HOL process before the counter resets, both post-reset journals contain the
+exact subset with every cell cached, both measured spawn totals are zero, and
+the same real cache manifest is byte-identical before and after. The Phase 2
+side is hard-bound to the pre-existing accepted
+full-journal manifest, TASK10 A certificate, and exact maintained extraction
+digest, so a compensated baseline swap fails.  It derives each atom's exact
+goal set using the real `hhEval.sample_hash`/`goal_partition` semantics over
+the sealed canonical inventory and fixed atom plan, and binds the resulting
+set plus the actual deterministic worker row order to its atom certificate;
+canonical-inventory order is not imposed on the target database.  Certificates
+use output-local partial files and atomic rename.  Full
+structured systemd terminal records bind invocation IDs, start/stop times,
+numeric resources, the two exact restart/resume events and atomic continuity,
+envelope, and last atomic copyback.  Their causes and statuses were not
+retained and are unknown; no numeric status is asserted.
+Cleanup accepts only canonical direct TASK12-owned children under
+`/run/user/<uid>/holyhammer-phase3-task12` and rejects broad targets and
+symlink escapes.  Because the original untracked runner bytes were compacted,
+the evidence explicitly makes no bit-identity claim and instead seals a
+self-contained executable equivalent controller/HOL-worker closure with
+the accepted source commit and allowed-diff manifest, hash-checked heap,
+binaries, host runtime, configuration, all target theory artifacts, an
+exhaustive compiled dependency manifest, a shuffled-order bounded fixture,
+and a clean end-to-end reproduction of the sample and final certificate.
 
 Subset definitions (computed from journal v4, identical for all
 conditions): *fresh* = the goal's statement mentions a constant
 declared in the goal's own theory; *seen* = the complement.
-Shape evidence: (a) hard — on the seen subset, mash ≥ mepo on
-proved count for each prover; (b) reported — mepo's
-proved-count ratio vs mash is higher on the fresh subset than on
-the seen subset (direction check).  A violation of (b) is
-investigated and recorded in `PHASE3_EXIT.md`, not silently
-accepted (JAR's Judgment-Day caveat makes (b) genuinely
-uncertain; the chainy regime is learner-favorable, which is why
-(a) is hard).
+Shape evidence was defined as (a) on the seen subset, mash ≥ mepo
+on proved count for each prover, and (b) mepo's proved-count ratio
+vs mash is higher on the fresh subset than on the seen subset.  F30
+showed (a) for E but not Vampire (`2,726 < 2,834`), while (b) held
+for both.  The discrepancy was exhaustively paired and is the
+recorded Judgment-Day risk, not a coverage or fold artifact.  The
+owner accepts this visible criterion-(a) failure without tuning
+because the core full-corpus MeSh gate passes for both provers.
 
 Compute budget (worst case = every failing cell runs to
 timeout):
@@ -592,17 +644,18 @@ timeout):
 | P | sample | ≈ 2 h |
 | A | 16 prover-free HOL workers | ≈ hours (Phase 2 precedent) |
 | F30 | 32 one-shot workers | 8 × 24,721 × 30 s / 32 ≈ 52 h |
-| S30-v5 | 1 schedule cell × 24 cores | 24,721 × 30 s ≈ 206 h |
-| K | 1 cell | ≈ 2 h |
+| S30-v5 endurance | 1 schedule cell × 24 cores | stopped after 26+ h at the next atomic certificate; no full-corpus continuation |
+| S30-v5 paired fold | 3,000 completed goals | prover-free; minutes |
+| K | fixed 128-goal seed + cache replay | bounded; approximately 2 h |
 
 Gate interpretation guard: S30-v5 contains the 16 Phase 2 slices
-as exact full-time copies (A proves it), so v5 ≥ v3 is a valid
-containment non-regression gate; the historical thresholds
-(S30-v3 13,198 / 11,155; S30-v2 12,531 / 10,797) are reported as
-fixed thresholds and cannot be weakened.  The ensemble's real
-test is F30; the schedule gate additionally reports the 8 new
-slices' unique contributions (which slice won, per filter) as
-Phase 8 seed data.
+as exact full-time copies (A proves it), but the revised gate is a
+paired sample and cannot establish or imply full-corpus totals.  The
+historical S30-v3 13,198 / 11,155 and S30-v2 12,531 / 10,797 values
+remain historical full-corpus context, not thresholds applied to the
+sample.  The ensemble's core full-corpus test is F30.  S30-v5 reports
+the eight new slices' winner and anchor-exclusive contributions only
+on the sealed sample as Phase 8 seed data.
 
 ---
 
@@ -660,7 +713,7 @@ Phase 8 seed data.
 | T3 | `hhLearn` (IDF, NB, curves, mesh_facts, channels, mash leg, dispatch, exclusion, context cache) + tests | M | T1 |
 | T4 | Wiring: `hhConfig` vocabulary, `hhSlice` overridden filter + tables/rotation, `hhSchedule` rankings/problem keys, `holyHammer` per-filter rankings + context | M | T2, T3 |
 | T5 | `hhEval`: selectors, `PerSlice`, journal v4 + fresh flag, report subsets, pool-restriction fix, derivation mode, smoke | M | T4 |
-| T6 | Runs P, A, F30, S30-v5, K; `PHASE3_SCHEDULE.md` + `PHASE3_EXIT.md`; README + release notes | M (compute) | T5 |
+| T6 | Runs P, A, F30; certifies the stopped S30-v5 endurance prefix, paired sample, and K; `PHASE3_SCHEDULE.md` + `PHASE3_EXIT.md`; README + release notes | M (compute) | T5 |
 
 T2 and T3 are parallelizable after T1.
 
@@ -670,14 +723,23 @@ T2 and T3 are parallelizable after T1.
    end-to-end with per-slice filters validated, journalled,
    problem-keyed, and cache-correct; the global `filter` option
    overrides; `""` defaults to table values.
-2. F30 ensemble gate: mesh ≥ each of knn/mepo/mash on both proved
-   and reconstructed counts, for both Vampire/96 and E/128;
-   seen-subset shape criterion (a) holds; direction check (b)
-   reported with investigation if violated (§6).
-3. S30-v5 ≥ Phase 2 S30-v3 (13,198 proved / 11,155 reconstructed)
-   on both counts; the paired derivation shows zero mismatches
-   and zero prover spawns for the 16-anchor prefix against the
-   Phase 2 gate journal; historical thresholds reported unweakened.
+2. F30 ensemble core gate: mesh ≥ each of knn/mepo/mash on both proved
+   and reconstructed counts, for both Vampire/96 and E/128.  The owner
+   accepts the fully investigated seen-shape criterion (a) failure for
+   Vampire (`2,726 < 2,834`); E passes (`2,548 >= 2,430`), direction
+   check (b) passes for both, and the failure remains visible without
+   tuning (§6).
+3. On the sealed 3,000-goal hash sample, the exact paired S30-v5 versus
+   Phase 2 S30-v3 proved and reconstructed intervals show no
+   statistically credible regression; every sampled loss is retained
+   and investigated. K runs fresh prime and replay journals over the fixed
+   128-goal subset, with all 3,072 cells cached and zero post-reset prover
+   spawns in both passes after explicit per-process version resolution. Its
+   exact producing scripts, fresh-root proof, and equal real-cache manifests
+   are retained. The paired derivation
+   still shows zero mismatches and zero prover spawns for the 16-anchor
+   prefix.  Full-corpus S30-v5 totals were not measured and are not an
+   exit criterion or permissible claim.
 4. Induction exclusion active in mepo/mash/mesh with the 51/50
    slack (selftested); `knn` and all anchors byte-equivalent to
    Phase 2 (derivation + `knn`-leg equality selftest).
@@ -708,23 +770,26 @@ T2 and T3 are parallelizable after T1.
    feature work is goal-independent and cached.
 3. **Shape may not materialize** (JAR's Judgment-Day caveat:
    MaSh lost to MePo for E and Vampire on goal-level
-   benchmarks).  Bounded: chainy is the learner-favorable
-   sequential regime; only the seen-subset criterion is hard;
-   the direction check is investigate-and-record.
+   benchmarks).  This occurred for Vampire's seen subset and was
+   fully investigated.  The owner accepts the visible shape failure
+   without tuning because the core MeSh gate passes; Phase 8 retains
+   it as evidence rather than rewriting the criterion.
 4. **Per-goal multi-filter ranking cost** in `PerSlice` cells
    (up to four rankings per goal).  Mitigation: rankings only for
    filters present in the schedule; MePo per-goal work is table
    folds over cached pconsts (Isabelle runs the same per
    invocation at comparable scale); measured in P.
-5. **Compute** (~260 h worst case, dominated by the single-cell
-   S30-v5): resumable journals, per-experiment caches, strict
-   sequencing, the established envelope; the containment gate
-   cannot force a rerun by noise (F30 carries the falsifiable
-   claim at a fifth of the cost).
-6. **Containment gate weakness**: S30-v5 ≥ S30-v3 is nearly
-   assured by construction.  Accepted deliberately (P3-4): the
-   ensemble's evidential weight rests on F30, and the schedule
-   run's per-slice contribution table feeds Phase 8.
+5. **Compute**: the owner stopped the projected 206-hour S30-v5 run
+   after 26+ hours at an atomic checkpoint.  The completed prefix is
+   retained as endurance/resume evidence; the revised paired sample
+   and fixed 128-goal K witness bound remaining work.  F30 carries the
+   full-corpus falsifiable claim.
+6. **Sample scope and containment**: the S30-v5 comparison is
+   deliberately limited to the fixed completed frame.  Identity-only
+   hash selection prevents outcome and within-atom speed selection,
+   while paired intervals express sampling uncertainty.  Reports must
+   not extrapolate full-corpus totals.  The sampled per-slice table
+   feeds Phase 8.
 7. **Filter-keyed export growth**: up to 4× problem exports per
    goal in mixed schedules.  Bounded: memoized per
    (filter, nfacts); distinct-problem dedup keeps identical

@@ -1,6 +1,6 @@
 # Phase 3 preflight and anchor derivation
 
-Status date: 2026-09-01. Run P-v12 and Run A-v12 are the only accepted
+Status date: 2026-09-06. Run P-v12 and Run A-v12 are the only accepted
 TASK_10 evidence. Every predecessor is superseded and contributes no row,
 result, model, cache, premise list, or mutable support file to these
 fresh-empty runs.
@@ -149,8 +149,8 @@ result, copy-back, volume-result, and cleanup hashes are:
 | Vampire mesh96 | 18 | 15 | 0.178 / 3.113 / 17.184 |
 
 MeSh meets or exceeds every single filter on proved and reconstructed counts
-for E/128 and Vampire/96. This is the preflight gate, not the later full
-Phase 3 performance gate.
+for E/128 and Vampire/96. This is preflight evidence, not the later F30
+full-corpus core gate or the revised paired S30-v5 sample.
 
 S30-v5 completed all 48 sampled goals and all 24 requested slices per goal
 in 2,601 seconds. It proved 26 and reconstructed 22; bounded no-proof and
@@ -386,7 +386,8 @@ envelope: 32 workers, 30-second prover cells, 600-second worker recycling,
 107.3G peak and zero swap. Its journal contains 26 OOM-killer notifications,
 while the captured terminal cgroup `oom_kill` counter is 19; these are kept as
 distinct runtime observations. The 3,212 atoms made 10,649 attempts: 7,411
-status-124 and 26 status-137 bounded recycles, then all atoms completed.
+bounded timeout recycles and 26 bounded OOM-related recycles, then all atoms
+completed.
 
 The sealed input inventory is
 `acd7541e9efa02b114cb0829093ddc6b2caa4e82e61852f9d0c3fa5e9ddd0ea8`;
@@ -468,8 +469,10 @@ Hard criterion (a) passes for E (`2,548 >= 2,430`) but fails for Vampire
 both prove 2,417, MePo alone proves 417, MaSh alone proves 309, and neither
 proves 1,415. Thus the 108-goal deficit is not a coverage, pairing, or fold
 artifact. It realizes the plan's recorded Judgment-Day risk that the learner
-can lose to MePo for an individual prover. The failure is escalated without
-retuning; MeSh still exceeds both single filters.
+can lose to MePo for an individual prover. The failure was escalated without
+retuning; MeSh still exceeds both single filters. On 2026-09-05 the owner
+accepted this explicitly retained criterion-(a) failure because the core F30
+MeSh gate passes for both provers; it is not reclassified as a pass.
 
 Direction check (b) passes for both provers. Vampire's MePo/MaSh proved
 ratio is `7,566/6,873` on fresh versus `2,834/2,726` on seen; E's is
@@ -517,3 +520,139 @@ The focused HolyHammer selftest, `tools/h4pedant/h4pedant src/holyhammer`,
 `git diff --check`, and
 `bin/build -t --seq=tools/sequences/upto-parallel` pass. The diff under
 `src/AI/machine_learning/` is empty.
+
+## Revised S30-v5 paired sample and K
+
+On 2026-09-05 the owner replaced the projected full-corpus S30-v5 gate with
+a bounded paired-sample decision. The service stopped at its next atomic
+certificate after about 96,805 seconds; structured systemd records span
+96,806.352413 seconds (2026-09-04 16:31:43.796484Z through
+2026-09-05 19:25:10.148897Z): 408 fixed-order shards, 3,119 goals, two valid empty
+shards, and 410 attempts. `borel-4-of-27` and `borel-14-of-27` each have one
+exact restart/resume event with atomic journal continuity. Their causes and
+statuses were not retained and are unknown. Systemd
+reported 79.2G peak memory, 0B swap, and 2w 19h 21min 38.591s CPU. Journal
+and atom-inventory SHA-256 values are `d7715a892b0ccb06e2123855ad57371e3432b0b9d7d13dee05388e66e54ef921`
+and `49610a1da885c0c6e842abde204416b714e1031f03ff81044ab931cb2a2a6c44`.
+
+The sample is the 3,000 lowest bytewise `SHA-256(goal_id)` values in that
+complete frame. Atom order was fixed at run start; only whole certified atoms
+enter the frame; selection reads identity, not outcome or timing, and was
+sealed before the Phase 2 join. Thus no fast goal or partial atom can enter
+preferentially. Inference is limited to the 3,119-goal frame. Selection,
+S30-v3 sample, and S30-v5 sample SHA-256 values are
+`9d0783edf3ce42e993b3eba1e0b206475a31cca57f8b89024f23c8076b0530d3`,
+`4c0da14d6a7e5054fe6976ba26cdce76244b0e4b28ff990768f55344a3b322a2`,
+and `2f729aaed8b1c8055bfcb8ddf94e74d290b3b7fbf9cc88fa52c25a36359fbd34`.
+
+| outcome | S30-v3 | S30-v5 | wins / losses / ties | delta | paired 95% CI |
+|---|---:|---:|---:|---:|---:|
+| proved | 1,731 | 1,856 | 129 / 4 / 2,867 | +125 (+4.167%) | +3.428% to +4.905% |
+| reconstructed | 1,221 | 1,714 | 497 / 4 / 2,499 | +493 (+16.433%) | +15.094% to +17.772% |
+
+The intervals use sample variance of paired binary differences and are wholly
+above zero, so neither endpoint has a statistically credible regression.
+Every distinct sampled loss was inspected and retained:
+
+| goal | P loss | R loss | S30-v5 observation |
+|---|---|---|---|
+| `HolSmt.r128` | no | yes | theorem; Metis reconstruction failed |
+| `alist.alookup_distinct_reverse` | no | yes | theorem; Metis reconstruction failed |
+| `bag.SUB_BAG_UNION_eliminate` | yes | yes | `GaveUp` |
+| `bar260.foo_component_equality` | yes | no | `ContradictoryAxioms` |
+| `bar260.foo_fupdfupds_comp` | yes | no | `ContradictoryAxioms` |
+| `binary_ieee.flags_nchotomy` | no | yes | theorem; Metis reconstruction failed |
+| `bitstring.el_field` | yes | no | `ContradictoryAxioms` |
+
+The loss evidence SHA-256 is `6b065371b80406d5c874acd7d1d041dc5a8c791ecb41c0c463c2fa920fd7dfbd`.
+No constant, slice, subset, timeout, or schedule was tuned.
+
+### Eight appended slices (sample only)
+
+| # | prover/filter/format/facts | winner P/R | successes | exclusive P/R |
+|---:|---|---:|---:|---:|
+| 17 | Vampire mesh FOF 96 | 247 / 232 | 1,519 | 0 / 0 |
+| 18 | E mesh FOF 128 | 86 / 84 | 1,198 | 0 / 0 |
+| 19 | Zipperposition mesh TH1 128 | 24 / 22 | 466 | 0 / 0 |
+| 20 | Vampire mesh TX0 512 | 34 / 16 | 353 | 0 / 0 |
+| 21 | E mepo FOF 512 | 37 / 35 | 811 | 0 / 0 |
+| 22 | Vampire mepo FOF 1024 | 194 / 181 | 1,459 | 0 / 0 |
+| 23 | E mash TX0- 128 | 23 / 19 | 364 | 0 / 0 |
+| 24 | Vampire mash FOF 256 | 194 / 184 | 1,456 | 0 / 0 |
+
+By filter, mesh supplied 391/354 winner P/R rows, mepo 231/216, and mash
+217/203; overlapping success totals were 3,536, 2,270, and 1,820. No new
+slice was the sole successful slice on a sampled goal, so every
+anchor-exclusive value is zero. These are sampled Phase 8 seeds only.
+
+### K and terminal evidence
+
+K used the first 128 goals of the sealed hash order, subset SHA-256
+`a385552c273b1a29e9014f55d199f849ad64c1b9b2a3883874677f0d928aaf79`.
+The accepted witness was produced from a genuinely fresh state root. Its
+empty-cache seed counted 3,153 spawns: 3,072 slice launches plus three version
+queries in each of 27 theory workers. Before either post-seed pass, the
+producer proved that the fail-if-existing prime and replay roots were absent;
+the state contained only `hammer` and `seed`. In every fresh paired HOL
+process it explicitly resolved E, Vampire, and Zipperposition, recorded the
+expected 81 version-probe spawns, and only then reset the counter.
+
+The prime cache-check and replay use distinct new journal roots. Each has the
+exact same 128 unique goals and all 3,072 slice rows `cached=true` across all
+four filters, with measured post-reset spawn totals 0 and 0. The 3,048-file,
+296,594-byte real cache was bytewise unchanged; the canonical manifest
+captured immediately before prime and after replay has SHA-256
+`27bffb4224f2d8821c1b70b71b8545ee0a5d4744bdbab9fd7986ceef2ddc582d`.
+Seed, prime, and replay journal SHA-256 values are
+`c498ad79576cac1b3d11270348b75f3bf7096a7b281a9f0686dfb3546815a723`,
+`e29e9fd51dafaf66768f0cb8687fa550d2b9f72993c748729a8714017752867e`,
+and `dd6c3bf9a8a13bfb846f40d0751cca09dbbc9edf36cde0015e11b6349e76f531`.
+The fresh-root proof is
+`6effd75e9540ac7fd24498bd862c3c00cd76e79582fe12da1003e85c10dff1f8`.
+
+The single producing service invocation
+`1d3f9b504d46431fb6ec1b8ff9ad13f0` ran for 6,514.723355 seconds, used
+60,462,719,148,000 CPU nanoseconds, peaked at 24,904,933,376 bytes, and used
+zero swap. Its complete two-record journal contains no failure record. K and
+terminal certificate SHA-256 values are
+`8effa531ad5aef62e6b8f56bbd0504c4b8407e12befebae3f0fa793205093800`
+and `137259d9878b472c814eb9cc40ba68a8d25d64e67b71b294c07a82163537ae67`.
+
+The frozen-verifier inventory is
+`36d8c2676705796bf25553efeb595ee618bb249f7c8976581d1a8d3ab8021bdb`.
+The structured endurance journal and terminal certificate are
+`5e35c5ebd09c7bd9f484822ba0d172d8dac0434c173933deb987dbf2a4b5d7d5`
+and `186a7477550eb0699b11931aa7d680aa97be269b0f0b2356c376370eafa88482`.
+Independent semantic recomputation using the real `hhEval.sample_hash`
+partition semantics, deterministic atom splitting,
+unrelated-directory nonmutation, coherently resealed result/row/schedule/
+atom tamper rejection, destructive-path and symlink-escape rejection,
+missing-dependency rejection, atomic-copyback, exact resume, and tmpfs
+cleanup tests pass. The maintained extraction reproduces the hard-bound
+Phase 2 sample, and clean fold/certification reproduction is byte-identical
+to the final sample and evidence tree. The original untracked runner bytes
+were compacted and are not falsely claimed. The sealed equivalent bundle
+includes an executable reference controller and real HOL worker adapter. It
+accepts the target database's deterministic worker order only after checking
+exact partition-set equality, binds that order, and atomically publishes
+journals and certificates from output-local partials. The dependency closure
+checks the exact source commit and explicit empty allowed-diff manifest, HOL
+heap and executable, three provers, all 3,023 compiled runtime artifacts, six
+artifacts for each of 229 target theories, and 42 host runtime/tool
+dependencies. Its shuffled-order bounded fixture passes restart,
+set-membership, atomic-copyback, and cleanup checks.
+The equivalent-runtime provenance and dependency-certificate SHA-256 values
+are `b47fe45f96854e7f1ae838208207e5184891b85175325d41bec085c59b99566e`
+and `b57f8e0bfb1c1f95d976a95aebd072af3e4388493f7c8ea6aff56d6e60a3a200`.
+Superseded bulk, stale TASK10/TASK11 runtime roots (including all four
+`phase3-task10-{anchorcheck,anchorcheck2,anchorcheck3,currentcheck}` roots),
+failed TASK12 transient units, and all TASK12 tmpfs children were removed.
+After verifying their accepted hashes were preserved in compact certificates
+or TASK11's sealed copies, three superseded TASK10 trees totalling about
+35.5 GiB were also removed. Compact TASK12 evidence is approximately 58 MB;
+the final cleanup certificate is
+`91664d1bf05147f9704f2fc47d024414d9e39e364f9ca37416886e6d37d94ef2`.
+
+Full-corpus S30-v5 totals were not measured and cannot be inferred or
+claimed. Historical S30-v3 13,198/11,155 and S30-v2 12,531/10,797 totals are
+context only, not sample gates.

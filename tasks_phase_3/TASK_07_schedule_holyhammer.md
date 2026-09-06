@@ -23,11 +23,10 @@ whole Phase 3 plan:
   `hhConfig`/`hhSlice`/`hhSchedule`/`holyHammer`/`hhEval`, with a
   24-slice schedule = the 16 frozen Phase 2 anchor slices + 8 new
   ensemble slices (§4.7).
-- Pass the measurement gates (§6): F30 — mesh ≥ each single filter on
-  proved and reconstructed counts for both Vampire/96 and E/128 — and
-  S30-v5 ≥ Phase 2 S30-v3 (13,198 proved / 11,155 reconstructed),
-  with the 16-anchor prefix proved premise- and command-equivalent to
-  Phase 2 by a prover-free paired derivation.
+- Report the revised §6 evidence: the full-corpus F30 core gate passes;
+  the owner accepts the investigated Vampire shape failure; S30-v5 is a
+  paired deterministic sample with uncertainty and no full-corpus claim.
+  The 16-anchor prefix remains equivalent by prover-free derivation.
 - Invariants: zero edits under `src/AI/machine_learning/`; the `knn`
   filter and all 16 anchor slices byte-/premise-equivalent to
   Phase 2; TacticToe's `main_hh_lemmas` contract unchanged; hermetic
