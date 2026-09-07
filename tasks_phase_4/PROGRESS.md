@@ -1,0 +1,46 @@
+## 1. Task status
+
+- TASK_01 — done
+- TASK_02 — unblocked (not started)
+- TASK_03 — blocked (needs TASK_02)
+- TASK_04 — blocked (needs TASK_03)
+- TASK_05 — blocked (needs TASK_04)
+- TASK_06 — blocked (needs TASK_05)
+- TASK_07 — blocked (needs TASK_06)
+- TASK_08 — blocked (needs TASK_05)
+- TASK_09 — blocked (needs TASK_08)
+- TASK_10 — blocked (needs TASK_09)
+- TASK_11 — blocked (needs TASK_05)
+- TASK_12 — blocked (needs TASK_11)
+- TASK_13 — blocked (needs TASK_12)
+- TASK_14 — blocked (needs TASK_07, TASK_10, TASK_13)
+- TASK_15 — blocked (needs TASK_14)
+- TASK_16 — unblocked (not started)
+- TASK_17 — blocked (needs TASK_15, TASK_16)
+- TASK_18 — blocked (needs TASK_17)
+- TASK_19 — blocked (needs TASK_18)
+- TASK_20 — unblocked (not started)
+- TASK_21 — blocked (needs TASK_19, TASK_20)
+- TASK_22 — blocked (needs TASK_17)
+- TASK_23 — blocked (needs TASK_21, TASK_22)
+- TASK_24 — blocked (needs TASK_23)
+- TASK_25 — blocked (needs TASK_14)
+- TASK_26 — blocked (needs TASK_24, TASK_25)
+- TASK_27 — blocked (needs TASK_26)
+- TASK_28 — blocked (needs TASK_27)
+- TASK_29 — blocked (needs TASK_23, TASK_25)
+- TASK_30 — blocked (needs TASK_28, TASK_29)
+- TASK_31 — blocked (needs TASK_30)
+- TASK_32 — blocked (needs TASK_30)
+- TASK_33 — blocked (needs TASK_32)
+- TASK_34 — blocked (needs TASK_31, TASK_33)
+
+## 2. Next unblocked task
+
+[TASK_02 — Kernel-neutral explicit binder opening](TASK_02_binder_opener.md).
+
+## 3. Completion log
+
+Exactly ONE line per task as it lands: date, task ID, result, and commit/evidence.
+
+- 2026-09-07 TASK_01 — snapshot readers and dual-kernel tests; main 68bd59d1f; HANDOFF_01.md, REVIEW_01.md (R1/R2 resolved).

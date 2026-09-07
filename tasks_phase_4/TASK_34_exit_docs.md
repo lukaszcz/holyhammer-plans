@@ -1,0 +1,83 @@
+# TASK_34 — User documentation and evidence-backed phase closure
+
+Plan package: W12. Plan sections: §§1–2, 12–14.
+Depends on: [TASK_31](TASK_31_readiness_gate.md),
+[TASK_33](TASK_33_restart_comparison.md)
+Unblocks: Phase 4 closure.
+
+## Context
+
+Phase 4 makes HolyHammer learning reusable across sessions: generated
+per-theory base evidence plus a revision-compatible user journal feed
+immutable models and disposable integer/model caches. The whole plan
+adds incremental human-proof learning, asynchronous learn/reset/relearn
+controls, a checked minimized-proof consumer for Phase 5, and isolated
+chronological evaluation with measured whole-stdlib readiness.
+Every distinct eligible proof counts once; canonical strings and exact
+identities preserve evidence across cache changes. Live hammer-proof
+production remains Phase 5 work, and selector constants stay unchanged.
+
+All work in this task must advance those goals. The ultimate plan goals
+are **not this task's acceptance criteria**; use the Acceptance section
+below. Source: [Phase 4 plan](../PLAN_phase_4.md).
+
+## Read first
+
+Read the plan's §§1–4 and this task's sections above; then:
+
+- TASK_30 preflight, TASK_31 readiness, TASK_33 comparison reports.
+- `src/holyhammer/README`, build help, release-notes/next-release.md.
+- `.agent-files/PLAN_sledgehammer_parity.md` Phase 4 and D4–D5.
+
+## Scope
+
+- Document state paths, base generation/coverage/resume, stale fallback,
+  read-only behavior, schema recovery/migration, async controls and
+  completion, reset semantics, shutdown/heap wrappers, and generated
+  data handling. Verify documented commands against landed interfaces.
+- Publish .agent-files/reports/PHASE4_EXIT.md with exact code/toolchain/
+  theory/base/runtime/policy hashes, correctness/build/platform/recovery
+  outcomes, readiness raw-observation links and boundaries, held-out
+  chronology/manifests, paired deltas, generation certificates, and losses.
+- Include fresh-process user-theory persistence and checked-consumer
+  evidence; explicitly defer the live Phase 5 producer.
+- Update parent Phase 4 description for structural identity, distinct
+  eligible proofs, canonical strings/derived caches, actual Theory.hash
+  stamp and measured readiness. Preserve historical Phase 3 evidence
+  and later-phase status.
+- Link sealed ignored runtime artifacts by manifest/digest; do not commit
+  generated journals/base/caches. Update README/release notes and final
+  progress without overstating unverified evidence.
+
+## Acceptance
+
+1. User-facing docs describe implemented and tested behavior, and the
+   exit report lets a reviewer trace every Phase 4 gate to evidence.
+2. Closure requires passing preflight/recovery/restart checks, durable
+   user-theory evidence, completed held-out comparison, and measured
+   readiness budgets. Missing evidence is a blocker, not a completion.
+3. Parent history is preserved; no Phase 5 live-learning or literal mmap
+   claim appears. Documentation links, whitespace, and task progress
+   are consistent with actual landed results.
+
+## Execution and handoff
+
+- Use the Phase 0–3 interfaces at the plan's baseline
+  `ff9c30e5196532918da5edd54745f6244dda3717`. Branch implementation
+  work from `origin/develop`, incorporate required predecessors, and
+  target `develop`. Do not change HolSmt or inference/serialization rules.
+- Give new modules signatures and required build dependencies. Land
+  meaningful tests with the implementation, through directory
+  `selftest.sml` harnesses, not SML piped into `bin/hol`.
+- After compiled-source edits, run affected harnesses with the correct
+  heap band and `bin/build -t --seq=tools/sequences/upto-parallel`.
+  Also run HolyHammer tests when affected; apply §12.3's additional
+  kernel/platform checks where relevant. Check h4pedant/whitespace.
+- Work within one 200k context: read the listed contracts and relevant
+  source regions; keep bulky logs and resumable run state on disk.
+  Implement only this scope. Record interfaces, commands, results, and
+  outstanding blockers in a compact handoff; do not absorb later tasks.
+- Update [PROGRESS.md](PROGRESS.md) when status changes. On landing,
+  add exactly one completion-log line for this task with commit or
+  evidence reference, then recompute dependency statuses and next task.
+
