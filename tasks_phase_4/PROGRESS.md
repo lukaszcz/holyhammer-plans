@@ -4,13 +4,13 @@
 - TASK_02 — done
 - TASK_03 — done
 - TASK_04 — done
-- TASK_05 — unblocked (not started)
-- TASK_06 — blocked (needs TASK_05)
+- TASK_05 — done
+- TASK_06 — unblocked (not started)
 - TASK_07 — blocked (needs TASK_06)
-- TASK_08 — blocked (needs TASK_05)
+- TASK_08 — unblocked (not started)
 - TASK_09 — blocked (needs TASK_08)
 - TASK_10 — blocked (needs TASK_09)
-- TASK_11 — blocked (needs TASK_05)
+- TASK_11 — unblocked (not started)
 - TASK_12 — blocked (needs TASK_11)
 - TASK_13 — blocked (needs TASK_12)
 - TASK_14 — blocked (needs TASK_07, TASK_10, TASK_13)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_05 — Evidence records, exact merge, and versioned codecs](TASK_05_data_records_codecs.md).
+[TASK_06 — Pure candidates/documents/observations NB rebuild](TASK_06_nb_materialization.md).
 
 ## 3. Completion log
 
@@ -47,3 +47,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-07 TASK_02 — explicit binder opener and dual-kernel tests; main 7e7b701cf; HANDOFF_02.md, REVIEW_02.md (approved).
 - 2026-09-07 TASK_03 — captured features, complete witnesses, exact fingerprints; main 09cd5ceb2; HANDOFF_03.md, REVIEW_03.md (approved).
 - 2026-09-07 TASK_04 — canonical identities and validated revision scopes; main b213cdcfd; HANDOFF_04.md, REVIEW_04.md (approved).
+- 2026-09-07 TASK_05 — exact evidence records, revision-aware merge, strict codecs; main 108b69319; HANDOFF_05.md, REVIEW_05.md, FIXES_05.md (R1–R6 resolved).
