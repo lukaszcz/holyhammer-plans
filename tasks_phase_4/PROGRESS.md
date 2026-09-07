@@ -8,8 +8,8 @@
 - TASK_06 — done
 - TASK_07 — done
 - TASK_08 — done
-- TASK_09 — unblocked (not started)
-- TASK_10 — blocked (needs TASK_09)
+- TASK_09 — done
+- TASK_10 — unblocked (not started)
 - TASK_11 — unblocked (not started)
 - TASK_12 — blocked (needs TASK_11)
 - TASK_13 — blocked (needs TASK_12)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_09 — Canonical per-theory base generation and resume](TASK_09_base_generation.md).
+[TASK_10 — Validated base reader, merge, and captured live fallback](TASK_10_base_loading.md).
 
 ## 3. Completion log
 
@@ -51,3 +51,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-07 TASK_06 — pure C/D/O/V model, exact counts and legacy ranking parity; main 7621ec169; HANDOFF_06.md, REVIEW_06.md, FIXES_06.md (R1–R7 resolved).
 - 2026-09-07 TASK_07 — immutable incremental NB updates, exact retractions and rebuild parity; main b8121f96d; HANDOFF_07.md, REVIEW_07.md, FIXES_07.md (P1/P2 resolved).
 - 2026-09-07 TASK_08 — shared validated inventory, selected artifact loading and preserved evaluation discovery; main f13ffb8f2; HANDOFF_08.md, REVIEW_08.md, FIXES_08.md (all findings resolved).
+- 2026-09-07 TASK_09 — canonical captured bases, validated resume and concurrent immutable publication; main 460b66e9d; HANDOFF_09.md, REVIEW_09.md, FIXES_09.md (R1–R6/P7 resolved).
