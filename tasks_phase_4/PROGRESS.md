@@ -1,8 +1,8 @@
 ## 1. Task status
 
 - TASK_01 — done
-- TASK_02 — unblocked (not started)
-- TASK_03 — blocked (needs TASK_02)
+- TASK_02 — done
+- TASK_03 — unblocked (not started)
 - TASK_04 — blocked (needs TASK_03)
 - TASK_05 — blocked (needs TASK_04)
 - TASK_06 — blocked (needs TASK_05)
@@ -37,10 +37,11 @@
 
 ## 2. Next unblocked task
 
-[TASK_02 — Kernel-neutral explicit binder opening](TASK_02_binder_opener.md).
+[TASK_03 — Captured feature extraction and complete witnesses](TASK_03_captured_features.md).
 
 ## 3. Completion log
 
 Exactly ONE line per task as it lands: date, task ID, result, and commit/evidence.
 
 - 2026-09-07 TASK_01 — snapshot readers and dual-kernel tests; main 68bd59d1f; HANDOFF_01.md, REVIEW_01.md (R1/R2 resolved).
+- 2026-09-07 TASK_02 — explicit binder opener and dual-kernel tests; main 7e7b701cf; HANDOFF_02.md, REVIEW_02.md (approved).
