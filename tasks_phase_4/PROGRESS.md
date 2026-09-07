@@ -6,14 +6,14 @@
 - TASK_04 — done
 - TASK_05 — done
 - TASK_06 — done
-- TASK_07 — unblocked (not started)
+- TASK_07 — done
 - TASK_08 — unblocked (not started)
 - TASK_09 — blocked (needs TASK_08)
 - TASK_10 — blocked (needs TASK_09)
 - TASK_11 — unblocked (not started)
 - TASK_12 — blocked (needs TASK_11)
 - TASK_13 — blocked (needs TASK_12)
-- TASK_14 — blocked (needs TASK_07, TASK_10, TASK_13)
+- TASK_14 — blocked (needs TASK_10, TASK_13)
 - TASK_15 — blocked (needs TASK_14)
 - TASK_16 — unblocked (not started)
 - TASK_17 — blocked (needs TASK_15, TASK_16)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_07 — Pure incremental updates and exact retractions](TASK_07_nb_incremental.md).
+[TASK_08 — Shared validated built and runtime theory inventory](TASK_08_theory_inventory.md).
 
 ## 3. Completion log
 
@@ -49,3 +49,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-07 TASK_04 — canonical identities and validated revision scopes; main b213cdcfd; HANDOFF_04.md, REVIEW_04.md (approved).
 - 2026-09-07 TASK_05 — exact evidence records, revision-aware merge, strict codecs; main 108b69319; HANDOFF_05.md, REVIEW_05.md, FIXES_05.md (R1–R6 resolved).
 - 2026-09-07 TASK_06 — pure C/D/O/V model, exact counts and legacy ranking parity; main 7621ec169; HANDOFF_06.md, REVIEW_06.md, FIXES_06.md (R1–R7 resolved).
+- 2026-09-07 TASK_07 — immutable incremental NB updates, exact retractions and rebuild parity; main b8121f96d; HANDOFF_07.md, REVIEW_07.md, FIXES_07.md (P1/P2 resolved).
