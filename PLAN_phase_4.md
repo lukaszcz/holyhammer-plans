@@ -1,7 +1,9 @@
 # Phase 4 implementation plan: persistent learning
 
-Status: implementation specification; owner decisions recorded
-2026-09-07. Implementation and performance measurements have not started.
+Status: implementation in progress; owner decisions recorded 2026-09-07.
+Task acceptance and landing evidence are tracked in
+[PROGRESS.md](tasks_phase_4/PROGRESS.md). Performance measurements have
+not started.
 Owner: Łukasz. Parent: [Sledgehammer parity plan](PLAN_sledgehammer_parity.md),
 section 7 Phase 4, and decisions D4–D5.
 
