@@ -14,9 +14,9 @@
 - TASK_12 — done
 - TASK_13 — done
 - TASK_14 — done
-- TASK_15 — unblocked (not started)
+- TASK_15 — done
 - TASK_16 — unblocked (not started)
-- TASK_17 — blocked (needs TASK_15, TASK_16)
+- TASK_17 — blocked (needs TASK_16)
 - TASK_18 — blocked (needs TASK_17)
 - TASK_19 — blocked (needs TASK_18)
 - TASK_20 — unblocked (not started)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_15 — Validated base/delta composition and assembled model caches](TASK_15_assembled_cache.md).
+[TASK_16 — Separate immutable learning configuration](TASK_16_learning_config.md).
 
 ## 3. Completion log
 
@@ -57,3 +57,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-08 TASK_12 — synchronized interprocess commits, preserved repair and cancellation; main 0682ef5a6; HANDOFF_12.md, REVIEW_12.md, FIXES_12.md (all findings resolved).
 - 2026-09-08 TASK_13 — durable reset, retained-history compaction and lossless migration; main 4050531a6; HANDOFF_13.md, REVIEW_13.md, FIXES_13.md (R1–R8 resolved).
 - 2026-09-08 TASK_14 — portable integer features, sparse contributions and validated resumable caches; main 3de8f6a80; HANDOFF_14.md, REVIEW_14.md, FIXES_14.md (R1–R6/C1 resolved).
+- 2026-09-08 TASK_15 — validated source composition, exact restored models and atomic assembled caches; main d54614864; HANDOFF_15.md, REVIEW_15.md, FIXES_15.md (R1–R8 resolved).
