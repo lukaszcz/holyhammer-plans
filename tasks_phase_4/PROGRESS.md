@@ -10,8 +10,8 @@
 - TASK_08 — done
 - TASK_09 — done
 - TASK_10 — done
-- TASK_11 — unblocked (not started)
-- TASK_12 — blocked (needs TASK_11)
+- TASK_11 — done
+- TASK_12 — unblocked (not started)
 - TASK_13 — blocked (needs TASK_12)
 - TASK_14 — blocked (needs TASK_13)
 - TASK_15 — blocked (needs TASK_14)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_11 — Framed journal codec and valid-prefix replay](TASK_11_journal_replay.md).
+[TASK_12 — Interprocess locking, synchronized commits, and repair](TASK_12_journal_commit.md).
 
 ## 3. Completion log
 
@@ -53,3 +53,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-07 TASK_08 — shared validated inventory, selected artifact loading and preserved evaluation discovery; main f13ffb8f2; HANDOFF_08.md, REVIEW_08.md, FIXES_08.md (all findings resolved).
 - 2026-09-07 TASK_09 — canonical captured bases, validated resume and concurrent immutable publication; main 460b66e9d; HANDOFF_09.md, REVIEW_09.md, FIXES_09.md (R1–R6/P7 resolved).
 - 2026-09-08 TASK_10 — validated captured base loading, exact delta admission and read-only fallback; main 7f5ee6b99; HANDOFF_10.md, REVIEW_10.md, FIXES_10.md (R1–R3 resolved).
+- 2026-09-08 TASK_11 — framed canonical journal, atomic valid-prefix replay and exact reset/retry semantics; main 0d937a6a7; HANDOFF_11.md, REVIEW_11.md, FIXES_11.md (R11-1–R11-3 resolved).
