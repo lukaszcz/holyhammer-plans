@@ -16,12 +16,12 @@
 - TASK_14 — done
 - TASK_15 — done
 - TASK_16 — done
-- TASK_17 — unblocked (not started)
-- TASK_18 — blocked (needs TASK_17)
+- TASK_17 — done
+- TASK_18 — unblocked (not started)
 - TASK_19 — blocked (needs TASK_18)
 - TASK_20 — unblocked (not started)
 - TASK_21 — blocked (needs TASK_19, TASK_20)
-- TASK_22 — blocked (needs TASK_17)
+- TASK_22 — unblocked (not started)
 - TASK_23 — blocked (needs TASK_21, TASK_22)
 - TASK_24 — blocked (needs TASK_23)
 - TASK_25 — unblocked (not started)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_17 — Captured session views, hooks, and provisional promotion](TASK_17_session_capture.md).
+[TASK_18 — Coalescing worker and immutable model publication](TASK_18_session_worker.md).
 
 ## 3. Completion log
 
@@ -59,3 +59,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-08 TASK_14 — portable integer features, sparse contributions and validated resumable caches; main 3de8f6a80; HANDOFF_14.md, REVIEW_14.md, FIXES_14.md (R1–R6/C1 resolved).
 - 2026-09-08 TASK_15 — validated source composition, exact restored models and atomic assembled caches; main d54614864; HANDOFF_15.md, REVIEW_15.md, FIXES_15.md (R1–R8 resolved).
 - 2026-09-08 TASK_16 — separate immutable learning configuration and isolated defaults; main e2db3d77f; HANDOFF_16.md, REVIEW_16.md, FIXES_16.md (all findings resolved).
+- 2026-09-08 TASK_17 — captured session views, bounded hooks and exact sealed promotion; main ebe5e8461; HANDOFF_17.md, REVIEW_17.md, FIXES_17.md (all findings resolved).
