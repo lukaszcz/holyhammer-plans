@@ -13,8 +13,8 @@
 - TASK_11 — done
 - TASK_12 — done
 - TASK_13 — done
-- TASK_14 — unblocked (not started)
-- TASK_15 — blocked (needs TASK_14)
+- TASK_14 — done
+- TASK_15 — unblocked (not started)
 - TASK_16 — unblocked (not started)
 - TASK_17 — blocked (needs TASK_15, TASK_16)
 - TASK_18 — blocked (needs TASK_17)
@@ -24,7 +24,7 @@
 - TASK_22 — blocked (needs TASK_17)
 - TASK_23 — blocked (needs TASK_21, TASK_22)
 - TASK_24 — blocked (needs TASK_23)
-- TASK_25 — blocked (needs TASK_14)
+- TASK_25 — unblocked (not started)
 - TASK_26 — blocked (needs TASK_24, TASK_25)
 - TASK_27 — blocked (needs TASK_26)
 - TASK_28 — blocked (needs TASK_27)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_14 — Portable per-theory integer features and contributions](TASK_14_integer_caches.md).
+[TASK_15 — Validated base/delta composition and assembled model caches](TASK_15_assembled_cache.md).
 
 ## 3. Completion log
 
@@ -56,3 +56,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-08 TASK_11 — framed canonical journal, atomic valid-prefix replay and exact reset/retry semantics; main 0d937a6a7; HANDOFF_11.md, REVIEW_11.md, FIXES_11.md (R11-1–R11-3 resolved).
 - 2026-09-08 TASK_12 — synchronized interprocess commits, preserved repair and cancellation; main 0682ef5a6; HANDOFF_12.md, REVIEW_12.md, FIXES_12.md (all findings resolved).
 - 2026-09-08 TASK_13 — durable reset, retained-history compaction and lossless migration; main 4050531a6; HANDOFF_13.md, REVIEW_13.md, FIXES_13.md (R1–R8 resolved).
+- 2026-09-08 TASK_14 — portable integer features, sparse contributions and validated resumable caches; main 3de8f6a80; HANDOFF_14.md, REVIEW_14.md, FIXES_14.md (R1–R6/C1 resolved).
