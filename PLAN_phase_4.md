@@ -692,8 +692,9 @@ Use POSIX `setlk`/`fsync` through a small platform adapter. The
 [Standard ML Basis specification](https://smlfamily.github.io/Basis/posix-io.html)
 documents immediate lock failure, partial writes, and file synchronization.
 The installed Poly/ML APIs were type-probed during research. Verify the
-adapter on supported Linux and macOS targets; never silently fall back
-to unlocked writes when locking is unavailable.
+adapter on supported Linux targets; never silently fall back to unlocked
+writes when locking is unavailable. Per the owner's 2026-09-16 decision,
+macOS persistence validation is outside Phase 4.
 
 Queued, materialized-in-memory, and committed are separate statuses.
 An I/O failure retains pending work and reports the persistence error;
@@ -1103,8 +1104,8 @@ claim unmeasured performance to close the phase.
 - Check style with `tools/h4pedant` and the repository whitespace checks.
   Follow existing Makefile recipe-tab conventions; source files contain
   no tabs or trailing whitespace and normally stay below 80 columns.
-- Exercise the persistence lock/rename adapter on supported Linux/macOS
-  runners. Report any unavailable platform as unverified, not passed.
+- Exercise the persistence lock/rename adapter on supported Linux runners.
+  macOS persistence validation is outside Phase 4 by owner decision.
 
 Phase 4 exits only when these checks pass, recovery and restart invariants
 hold, user-theory evidence survives a new process, the held-out comparison

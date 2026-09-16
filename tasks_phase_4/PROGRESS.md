@@ -19,8 +19,8 @@
 - TASK_17 — done
 - TASK_18 — done
 - TASK_19 — done
-- TASK_20 — unblocked (not started)
-- TASK_21 — blocked (needs TASK_20)
+- TASK_20 — done
+- TASK_21 — unblocked (not started)
 - TASK_22 — unblocked (not started)
 - TASK_23 — blocked (needs TASK_21, TASK_22)
 - TASK_24 — blocked (needs TASK_23)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_20 — Portable heap lifecycle registration and wrappers](TASK_20_heap_runtime.md).
+[TASK_21 — Learning-service quiescence and real heap restart](TASK_21_heap_session.md).
 
 ## 3. Completion log
 
@@ -62,3 +62,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-08 TASK_17 — captured session views, bounded hooks and exact sealed promotion; main ebe5e8461; HANDOFF_17.md, REVIEW_17.md, FIXES_17.md (all findings resolved).
 - 2026-09-11 TASK_18 — coalescing worker, bounded cancellation and immutable durable publication; main 286ebd3e4; HANDOFF_18.md, REVIEW_18.md, FIXES_18.md (all findings resolved).
 - 2026-09-16 TASK_19 — asynchronous learning controls, reset fencing, durable restart and bounded process cleanup; main a12e95072; HANDOFF_19.md, REVIEW_19.md, FIXES_19.md (all findings resolved).
+- 2026-09-16 TASK_20 — portable heap lifecycle, wrapped checkpoint callers and fresh-process restart; main 5ec687a71; HANDOFF_20.md, REVIEW_20.md, FIXES_20.md (R20-1 resolved).

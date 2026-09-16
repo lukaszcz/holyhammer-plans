@@ -35,10 +35,11 @@ Read the plan's §§1–4 and this task's sections above; then:
   harnesses, HolyHammer hermetic tests, pinned-prover smoke, and
   bin/build -t --seq=tools/sequences/upto-parallel. Verify both kernel
   implementations and standalone/full/partial build-target behavior.
-- Exercise lock/rename adapter on supported Linux/macOS runners; retain
-  actual process/crash evidence. Missing platform coverage is unverified,
-  never passed. Fix only localized integration defects here; assign a
-  bounded follow-up for larger failures without waiving the gate.
+- Exercise the lock/rename adapter on supported Linux runners and retain
+  actual process/crash evidence. macOS persistence validation was removed
+  from Phase 4 by owner decision on 2026-09-16. Fix only localized
+  integration defects here; assign a bounded follow-up for larger failures
+  without waiving the gate.
 - Build/seal full current corpus, runtime/toolchain/prover hashes, exact
   base/theory coverage and environment. Seal deterministic held-out
   episodes, update streams/measured subsets, control/smoke sample, restart
