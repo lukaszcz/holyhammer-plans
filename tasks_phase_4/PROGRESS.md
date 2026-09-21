@@ -20,9 +20,9 @@
 - TASK_18 — done
 - TASK_19 — done
 - TASK_20 — done
-- TASK_21 — unblocked (not started)
+- TASK_21 — done
 - TASK_22 — unblocked (not started)
-- TASK_23 — blocked (needs TASK_21, TASK_22)
+- TASK_23 — blocked (needs TASK_22)
 - TASK_24 — blocked (needs TASK_23)
 - TASK_25 — unblocked (not started)
 - TASK_26 — blocked (needs TASK_24, TASK_25)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_21 — Learning-service quiescence and real heap restart](TASK_21_heap_session.md).
+[TASK_22 — Explicit captured selector constructors and lazy MePo](TASK_22_captured_selectors.md).
 
 ## 3. Completion log
 
@@ -63,3 +63,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-11 TASK_18 — coalescing worker, bounded cancellation and immutable durable publication; main 286ebd3e4; HANDOFF_18.md, REVIEW_18.md, FIXES_18.md (all findings resolved).
 - 2026-09-16 TASK_19 — asynchronous learning controls, reset fencing, durable restart and bounded process cleanup; main a12e95072; HANDOFF_19.md, REVIEW_19.md, FIXES_19.md (all findings resolved).
 - 2026-09-16 TASK_20 — portable heap lifecycle, wrapped checkpoint callers and fresh-process restart; main 5ec687a71; HANDOFF_20.md, REVIEW_20.md, FIXES_20.md (R20-1 resolved).
+- 2026-09-21 TASK_21 — learning-service quiescence, durable writer restart, failed-export recovery, and Linux persistence evidence; main 3210c3992; HANDOFF_21.md, REVIEW_21.md, FIXES_21.md (R21-1 resolved).
