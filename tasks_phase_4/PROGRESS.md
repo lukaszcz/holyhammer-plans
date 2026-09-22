@@ -22,13 +22,13 @@
 - TASK_20 — done
 - TASK_21 — done
 - TASK_22 — done
-- TASK_23 — unblocked (not started)
-- TASK_24 — blocked (needs TASK_23)
+- TASK_23 — done
+- TASK_24 — unblocked (not started)
 - TASK_25 — unblocked (not started)
 - TASK_26 — blocked (needs TASK_24, TASK_25)
 - TASK_27 — blocked (needs TASK_26)
 - TASK_28 — blocked (needs TASK_27)
-- TASK_29 — blocked (needs TASK_23, TASK_25)
+- TASK_29 — blocked (needs TASK_25)
 - TASK_30 — blocked (needs TASK_28, TASK_29)
 - TASK_31 — blocked (needs TASK_30)
 - TASK_32 — blocked (needs TASK_30)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_23 — Public hammer integration](TASK_23_public_hammer.md).
+[TASK_24 — Checked evidence](TASK_24_checked_evidence.md).
 
 ## 3. Completion log
 
@@ -65,3 +65,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-16 TASK_20 — portable heap lifecycle, wrapped checkpoint callers and fresh-process restart; main 5ec687a71; HANDOFF_20.md, REVIEW_20.md, FIXES_20.md (R20-1 resolved).
 - 2026-09-21 TASK_21 — learning-service quiescence, durable writer restart, failed-export recovery, and Linux persistence evidence; main 3210c3992; HANDOFF_21.md, REVIEW_21.md, FIXES_21.md (R21-1 resolved).
 - 2026-09-21 TASK_22 — captured selector constructors, lazy MePo, metadata-aware caching, and explicit candidate pools; main 28252583c; HANDOFF_22.md, REVIEW_22.md, FIXES_22.md (R22-1–R22-3 resolved).
+- 2026-09-22 TASK_23 — captured public hammer integration, freshness fencing, public learning forwarding, and unchanged TacticToe surface; main 531352966; HANDOFF_23.md, REVIEW_23.md, FIXES_23.md (all review findings resolved; Linux sanity build passed).
