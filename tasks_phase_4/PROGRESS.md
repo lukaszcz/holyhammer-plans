@@ -23,9 +23,9 @@
 - TASK_21 — done
 - TASK_22 — done
 - TASK_23 — done
-- TASK_24 — unblocked (not started)
+- TASK_24 — done
 - TASK_25 — unblocked (not started)
-- TASK_26 — blocked (needs TASK_24, TASK_25)
+- TASK_26 — blocked (needs TASK_25)
 - TASK_27 — blocked (needs TASK_26)
 - TASK_28 — blocked (needs TASK_27)
 - TASK_29 — blocked (needs TASK_25)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_24 — Checked evidence](TASK_24_checked_evidence.md).
+[TASK_25 — Build command](TASK_25_build_command.md).
 
 ## 3. Completion log
 
@@ -66,3 +66,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-21 TASK_21 — learning-service quiescence, durable writer restart, failed-export recovery, and Linux persistence evidence; main 3210c3992; HANDOFF_21.md, REVIEW_21.md, FIXES_21.md (R21-1 resolved).
 - 2026-09-21 TASK_22 — captured selector constructors, lazy MePo, metadata-aware caching, and explicit candidate pools; main 28252583c; HANDOFF_22.md, REVIEW_22.md, FIXES_22.md (R22-1–R22-3 resolved).
 - 2026-09-22 TASK_23 — captured public hammer integration, freshness fencing, public learning forwarding, and unchanged TacticToe surface; main 531352966; HANDOFF_23.md, REVIEW_23.md, FIXES_23.md (all review findings resolved; Linux sanity build passed).
+- 2026-09-22 TASK_24 — checked minimized-proof receipts, exact replay admission, source fencing, and supplied-premise evidence; main 0a93d1d5d; HANDOFF_24.md, REVIEW_24.md, FIXES_24.md (all review findings resolved; Linux sanity build passed).
