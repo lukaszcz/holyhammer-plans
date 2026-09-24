@@ -24,11 +24,11 @@
 - TASK_22 — done
 - TASK_23 — done
 - TASK_24 — done
-- TASK_25 — unblocked (not started)
-- TASK_26 — blocked (needs TASK_25)
+- TASK_25 — done
+- TASK_26 — unblocked (not started)
 - TASK_27 — blocked (needs TASK_26)
 - TASK_28 — blocked (needs TASK_27)
-- TASK_29 — blocked (needs TASK_25)
+- TASK_29 — unblocked (not started)
 - TASK_30 — blocked (needs TASK_28, TASK_29)
 - TASK_31 — blocked (needs TASK_30)
 - TASK_32 — blocked (needs TASK_30)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_25 — Build command](TASK_25_build_command.md).
+[TASK_26 — Training and ranking evaluation](TASK_26_eval_training_views.md).
 
 ## 3. Completion log
 
@@ -67,3 +67,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-21 TASK_22 — captured selector constructors, lazy MePo, metadata-aware caching, and explicit candidate pools; main 28252583c; HANDOFF_22.md, REVIEW_22.md, FIXES_22.md (R22-1–R22-3 resolved).
 - 2026-09-22 TASK_23 — captured public hammer integration, freshness fencing, public learning forwarding, and unchanged TacticToe surface; main 531352966; HANDOFF_23.md, REVIEW_23.md, FIXES_23.md (all review findings resolved; Linux sanity build passed).
 - 2026-09-22 TASK_24 — checked minimized-proof receipts, exact replay admission, source fencing, and supplied-premise evidence; main 0a93d1d5d; HANDOFF_24.md, REVIEW_24.md, FIXES_24.md (all review findings resolved; Linux sanity build passed).
+- 2026-09-24 TASK_25 — standalone learning-base command, shared build targets, validated fresh workers, and bounded heap retries; main eb706d7ed; HANDOFF_25.md, REVIEW_25.md, FIXES_25.md (approved; Linux sanity and 279-theory partial target passed).
