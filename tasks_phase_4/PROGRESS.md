@@ -27,9 +27,9 @@
 - TASK_25 — done
 - TASK_26 — done
 - TASK_27 — done
-- TASK_28 — unblocked (not started)
-- TASK_29 — unblocked (not started)
-- TASK_30 — blocked (needs TASK_28, TASK_29)
+- TASK_28 — done
+- TASK_29 — unblocked (in progress)
+- TASK_30 — blocked (needs TASK_29)
 - TASK_31 — blocked (needs TASK_30)
 - TASK_32 — blocked (needs TASK_30)
 - TASK_33 — blocked (needs TASK_32)
@@ -37,7 +37,7 @@
 
 ## 2. Next unblocked task
 
-[TASK_28 — Crash checkpoints and fresh-process resume](TASK_28_eval_checkpoint.md).
+[TASK_29 — Readiness harness](TASK_29_readiness_harness.md).
 
 ## 3. Completion log
 
@@ -70,3 +70,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-24 TASK_25 — standalone learning-base command, shared build targets, validated fresh workers, and bounded heap retries; main eb706d7ed; HANDOFF_25.md, REVIEW_25.md, FIXES_25.md (approved; Linux sanity and 279-theory partial target passed).
 - 2026-09-24 TASK_26 — explicit isolated C/D/O evaluation views, matched paired v5 journal, and strict durable resume; main 259103fc1; HANDOFF_26.md, REVIEW_26.md, FIXES_26.md (all findings resolved; Linux sanity build passed).
 - 2026-09-25 TASK_27 — deterministic held-out suite, paired chronological runner, and captured production execution; main 28cd8767a; HANDOFF_27.md, REVIEW_27.md, FIXES_27.md (all findings resolved; Linux sanity build passed; macOS persistence tests dropped by user decision).
+- 2026-10-06 TASK_28 — durable paired checkpoints and fresh-process resume; all three criteria passed, owner/capture/strict exit0; main 2d90062be; HANDOFF_28.md, REVIEW_28.md, FIXES_28.md; ROOT-ORACLE-VALIDATOR-R1-TASK28-ACCEPTANCE-AUDIT-20261006.json (cb99f9d1); ROOT-TASK28-MAIN-COMMIT-ACTUAL-API-20261006.json (91d0b22b); only macOS persistence dropped.
