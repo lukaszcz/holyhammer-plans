@@ -65,10 +65,12 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Give new modules signatures and required build dependencies. Land
   meaningful tests with the implementation, through directory
   `selftest.sml` harnesses, not SML piped into `bin/hol`.
-- After compiled-source edits, run affected harnesses with the correct
-  heap band and `bin/build -t --seq=tools/sequences/upto-parallel`.
-  Also run HolyHammer tests when affected; apply §12.3's additional
-  kernel/platform checks where relevant. Check h4pedant/whitespace.
+- Follow the change and milestone policy in plan §§12.0 and 12.3.
+  Batch related edits, then run narrow harnesses for changed behavior
+  with the correct heap band. Keep source/tests frozen during execution.
+  Retain passing evidence for unchanged dependencies; repeat broad or
+  expensive checks only when a change or failure invalidates it, or
+  required coverage is missing. Check changed-file style/whitespace.
 - Work within one 200k context: read the listed contracts and relevant
   source regions; keep bulky logs and resumable run state on disk.
   Implement only this scope. Record interfaces, commands, results, and

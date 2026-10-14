@@ -31,6 +31,13 @@ Read the plan's §§1–4 and this task's sections above; then:
 
 ## Scope
 
+- Audit every task and plan acceptance criterion against applicable
+  evidence, including the TASK_30 seal and TASK_31–33 measurements.
+  Reuse valid earlier kernel, platform, prover and integration results.
+  Repeat expensive checks only when a relevant change or failure
+  invalidates evidence, or required coverage is missing; record why.
+  Closure is an evidence audit and final user-workflow milestone, not a
+  blanket rerun of TASK_01–33.
 - Document state paths, base generation/coverage/resume, stale fallback,
   read-only behavior, schema recovery/migration, async controls and
   completion, reset semantics, shutdown/heap wrappers, and generated
@@ -39,8 +46,11 @@ Read the plan's §§1–4 and this task's sections above; then:
   theory/base/runtime/policy hashes, correctness/build/platform/recovery
   outcomes, readiness raw-observation links and boundaries, held-out
   chronology/manifests, paired deltas, generation certificates, and losses.
-- Include fresh-process user-theory persistence and checked-consumer
-  evidence; explicitly defer the live Phase 5 producer.
+- Exercise the final documented user workflow against landed interfaces:
+  generate/load a base, learn a user-theory proof, persist it across a
+  fresh process, recover/restart, and use the checked-consumer fixture.
+  Retain command/results and check generated-file handling. Include this
+  final workflow evidence; explicitly defer the live Phase 5 producer.
 - Update parent Phase 4 description for structural identity, distinct
   eligible proofs, canonical strings/derived caches, actual Theory.hash
   stamp and measured readiness. Preserve historical Phase 3 evidence
@@ -53,9 +63,11 @@ Read the plan's §§1–4 and this task's sections above; then:
 
 1. User-facing docs describe implemented and tested behavior, and the
    exit report lets a reviewer trace every Phase 4 gate to evidence.
-2. Closure requires passing preflight/recovery/restart checks, durable
-   user-theory evidence, completed held-out comparison, and measured
-   readiness budgets. Missing evidence is a blocker, not a completion.
+2. Closure requires valid passing preflight/recovery/restart evidence,
+   an exercised final fresh-process user workflow, completed held-out
+   comparison, and measured readiness budgets. Missing or invalidated
+   evidence is a blocker, not a completion; valid earlier results need
+   not be rerun.
 3. Parent history is preserved; no Phase 5 live-learning or literal mmap
    claim appears. Documentation links, whitespace, and task progress
    are consistent with actual landed results.
@@ -69,10 +81,12 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Give new modules signatures and required build dependencies. Land
   meaningful tests with the implementation, through directory
   `selftest.sml` harnesses, not SML piped into `bin/hol`.
-- After compiled-source edits, run affected harnesses with the correct
-  heap band and `bin/build -t --seq=tools/sequences/upto-parallel`.
-  Also run HolyHammer tests when affected; apply §12.3's additional
-  kernel/platform checks where relevant. Check h4pedant/whitespace.
+- Follow the change and milestone policy in plan §§12.0 and 12.3.
+  Batch related edits, then run narrow harnesses for changed behavior
+  with the correct heap band. Keep source/tests frozen during execution.
+  Retain passing evidence for unchanged dependencies; repeat broad or
+  expensive checks only when a change or failure invalidates it, or
+  required coverage is missing. Check changed-file style/whitespace.
 - Work within one 200k context: read the listed contracts and relevant
   source regions; keep bulky logs and resumable run state on disk.
   Implement only this scope. Record interfaces, commands, results, and

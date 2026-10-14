@@ -121,7 +121,7 @@ neither may temporarily replace advisory locking with unlocked writes.
 | Lifecycle, restore, hooks, workers, shutdown, heap restart | 17–21 |
 | Checked reconstruction/minimization boundary | 24 |
 | Evaluation leakage, isolation, chronology, resume | 26–28, 32–33 |
-| Correctness/build/platform checks (§12.3) | Each affected task; consolidated 30 |
+| Correctness/build/platform checks (§§12.0, 12.3) | Narrow affected tasks; evidence/integration milestone 30; audit 34 |
 | Readiness instrumentation and measured budget (§12.2) | 29, 31 |
 | Held-out paired evidence and loss investigation (§11) | 27–28, 32–33 |
 | Documentation and closure artifacts (§14) | 25, 34 |
@@ -133,9 +133,24 @@ Run directory harnesses through Holmake with the repository heap bands:
 portableML through src/1 use --poly_not_hol; other directories before
 src/boss use --holstate=<repo-root>/bin/hol.state0; src/boss onward use
 ordinary Holmake. Honor the configured build sequence and both-kernel
-requirements. Compiled edits also require
-`bin/build -t --seq=tools/sequences/upto-parallel`, which does not replace
-HolyHammer's own tests. Full builds use `-F` explicitly.
+requirements. Follow the plan's §12.0 validation policy: batch edits,
+freeze source/tests/runtime during execution, and run narrow checks for
+changed behavior. At the affected compiled integration/dependency
+milestone, use `bin/build -t --seq=tools/sequences/upto-parallel` when no
+applicable passing result exists; it does not replace HolyHammer's
+affected tests. Full builds use `-F` explicitly.
+
+Retain passing results with their command, scope and relevant identities.
+TASK_30 reuses earlier kernel, platform, prover and unchanged-component
+evidence, checks changed integration, and completes one successful
+full-corpus preparation and verified seal. That preparation produces the
+fixed, outcome-independent inputs and resumable stores for TASK_31–33;
+do not duplicate it or its integrated dry-run for another receipt.
+TASK_34 audits acceptance evidence, exercises the final user workflow,
+and checks documentation. Broad/expensive repeats require a relevant
+change or failure that invalidates evidence, or missing required coverage.
+Record the reason and rerun only affected checks/measurements; a new task
+or documentation-only edit does not itself invalidate passing evidence.
 
 Readiness is full requested context and ranking completion. TASK_31
 requires 20 fresh processes per condition and p95 <=10 seconds for

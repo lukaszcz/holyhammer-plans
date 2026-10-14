@@ -1027,9 +1027,55 @@ training-state certificate.
 
 ## 12. Validation and measurable exit criteria
 
+### 12.0 Validation follows changes and dependency milestones
+
+All acceptance requirements below remain mandatory. Validation is staged
+so defects are found before dependent measurements, while valid passing
+evidence for unchanged components is retained.
+
+| Stage | Required validation |
+|---|---|
+| Implementation, TASK_01–29 and later fixes | Batch related edits; run narrow tests for changed behavior and affected dependencies. Add meaningful regressions with the implementation. Run broader checks when the changed contract requires them, such as both kernels for a new shared kernel API. |
+| Before experiments, TASK_30 | Audit retained correctness/build/kernel/platform/prover evidence, fill missing or invalidated coverage, check changed integration paths, and complete one successful full-corpus preparation and seal before outcomes. |
+| Experiments, TASK_31–33 | Consume TASK_30's fixed inputs and resumable stores; perform the required readiness, paired, and restart measurements. Changes invalidate only the evidence and measurements that depend on them. |
+| Closure, TASK_34 | Audit every acceptance requirement against valid evidence, exercise the final documented user workflow in fresh processes, and check documentation. Repeat expensive checks only if a relevant change or failure invalidated them, or required evidence is missing. |
+
+Retained evidence must identify its command, result, source/dependency and
+runtime identities, kernel/platform/prover configuration where relevant,
+and the contract it covers. A different commit alone does not invalidate
+unchanged components. Explain why reused evidence still applies; a changed
+implementation, dependency, sealed input, environment assumption, or a
+failure contradicting that result requires affected checks to be repeated.
+Missing, failed, or out-of-scope evidence never counts as passing coverage.
+Record the specific invalidation reason before an expensive rerun. Do not
+repeat checks merely to refresh a receipt, after a documentation-only
+change, or because another task starts.
+
+Freeze source, test files and runtime outputs before a harness consumes
+them, including tests loaded at execution time. Use its declared working
+directory, heap, and dependencies; batch fixes before rebuilding. A
+passing gate on that frozen candidate is reusable until invalidated.
+
+TASK_30 preparation produces the full experiment inputs: the corpus,
+separate stores, deterministic manifests and seals. It is required work,
+not an optional extra test. Verify outcome-independent selection, exact
+coverage, episode/condition isolation and working restart behavior before
+TASK_31–33 consume it. Its successful integrated preparation/dry-run is
+reused; do not launch another whole-corpus preparation or duplicate dry-run
+solely for a certificate. Failed preparation still requires a successful
+replacement after targeted fixes; reuse unaffected inputs and evidence.
+
+If a later fix changes sealed inputs or execution semantics, validate the
+changed integration path, produce a compatible seal and repeat affected
+measurements; never combine incompatible observations. Documentation-only
+changes do not trigger new corpus production or measurement runs. Keep
+bulk preparation and validation separate from timed readiness trials.
+
 ### 12.1 Correctness tests
 
-Add meaningful selftests grouped by contract:
+Add meaningful selftests grouped by contract. Use §12.0 to schedule
+execution and reuse passing evidence; this matrix is not a requirement
+to rerun all groups at every task or milestone.
 
 | Group | Required cases |
 |---|---|
@@ -1091,21 +1137,36 @@ claim unmeasured performance to close the phase.
 
 ### 12.3 Build and integration checks
 
-- Run the affected directories' `selftest.sml` harnesses through Holmake
-  with the correct heap band. New kernel APIs require standard and
-  experimental-kernel build coverage; the shared signature must compile
-  under both implementations.
-- Run `bin/build -t --seq=tools/sequences/upto-parallel` after changes to
-  compiled sources. This is the repository's kernel/library sanity pass,
-  not a substitute for HolyHammer's own directory tests.
-- Run HolyHammer's hermetic selftests and the pinned-prover smoke suite.
-  Test the standalone generator and optional build target, including a
-  partial sequence and missing prerequisites.
-- Check style with `tools/h4pedant` and the repository whitespace checks.
-  Follow existing Makefile recipe-tab conventions; source files contain
-  no tabs or trailing whitespace and normally stay below 80 columns.
-- Exercise the persistence lock/rename adapter on supported Linux runners.
-  macOS persistence validation is outside Phase 4 by owner decision.
+Apply §12.0's change and milestone policy to these required contracts.
+TASK_30 consolidates their passing evidence before experiments; TASK_34
+checks that it remains valid. Neither milestone automatically reruns all
+checks from earlier tasks.
+
+- After a batch of compiled-source edits, run the affected directories'
+  `selftest.sml` harnesses through Holmake with the correct heap band.
+  New or changed shared kernel APIs require standard and experimental
+  kernel coverage; retain those results while the relevant code and
+  dependencies remain unchanged.
+- `bin/build -t --seq=tools/sequences/upto-parallel` is the repository's
+  kernel/library sanity pass. Run it after a batched compiled change at
+  the affected integration/dependency milestone when no applicable pass
+  exists. Reuse a valid pass rather than rebuilding for every edit,
+  fixer, task transition, or report. It does not replace affected
+  HolyHammer directory tests. Full builds use `-F` explicitly.
+- Run HolyHammer's affected hermetic tests for changed integration paths.
+  Reuse pinned-prover smoke results when executable bytes, configuration,
+  and relevant execution paths are unchanged. Retain standalone/full/
+  partial build-target and missing-prerequisite evidence; repeat only
+  affected cases when build behavior changes or coverage is missing.
+- Check changed-file style with `tools/h4pedant` and repository whitespace
+  checks. Follow existing Makefile recipe-tab conventions; source files
+  contain no tabs or trailing whitespace and normally stay below 80
+  columns. Documentation-only edits need documentation checks, not builds.
+- Persistence lock/rename and crash/restart contracts require real Linux
+  process evidence. Reuse it while the adapter, lifecycle dependencies,
+  and platform assumptions remain valid; changed integration still needs
+  targeted restart coverage. macOS persistence validation is outside
+  Phase 4 by owner decision.
 
 Phase 4 exits only when these checks pass, recovery and restart invariants
 hold, user-theory evidence survives a new process, the held-out comparison
@@ -1129,8 +1190,8 @@ are technical dependencies, not permission checkpoints.
 | W8 | Wire public hammer entry points and explicit-data TacticToe hook; add lazy captured selector constructors and Phase 5 consumer contract. | W7 | Existing API smoke tests, pool enforcement, checked proof fixtures, no premature live producer. |
 | W9 | Add standalone wrapper and optional build target to both drivers; document generated data handling. | W4, W6 | Full/partial target behavior, non-target build unchanged, read-only installation path tested. |
 | W10 | Add explicit training views, journal version/provenance, paired chronological runner, and resumable state transitions to `hhEval`. | W3, W5, W7, W8 | Leakage sentinels, isolated stores, restart equality, rejected incompatible resume. |
-| W11 | Run correctness/build/platform checks, readiness benchmark, and bounded held-out suite; profile/fix contract failures. | W8–W10 | Section 12 gates with complete, independently checkable evidence. |
-| W12 | Update documentation, release notes, and phase closure report. | W11 | Owner decisions and measured limits accurately documented; no claims for deferred Phase 5 features. |
+| W11 | Consolidate valid correctness/build/platform evidence, check changed integration, prepare and seal experiment inputs, then run readiness and bounded held-out measurements; profile/fix contract failures. | W8–W10 | Section 12 gates with complete, independently checkable evidence. |
+| W12 | Audit acceptance evidence, exercise the final user workflow, and update documentation, release notes, and the phase closure report. | W11 | Owner decisions and measured limits accurately documented; no claims for deferred Phase 5 features. |
 
 W3, W4, and W5 can proceed independently once their shared data contract
 is fixed. W6 and W7 must not precede that contract with temporary formats
@@ -1144,6 +1205,14 @@ Update `src/holyhammer/README`, build help, and
 commands, read-only behavior, and the Phase 5 handoff. Update ignore/clean
 rules so generated base/cache files are never committed and normal clean
 operations do not erase the user's journal.
+
+At TASK_34, audit all acceptance evidence under §12.0 and exercise the
+final documented workflow: generate/load base data, learn a user-theory
+proof, persist it across a fresh process, recover/restart, and use the
+checked-consumer fixture. Check actual user-facing commands and generated
+file handling. Reuse valid earlier kernel, platform, prover, preparation
+and measurement evidence; repeat expensive checks only for invalidated or
+missing coverage. Do not claim closure from an evidence inventory alone.
 
 Write `.agent-files/reports/PHASE4_EXIT.md` containing:
 

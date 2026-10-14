@@ -31,31 +31,47 @@ Read the plan's §§1–4 and this task's sections above; then:
 
 ## Scope
 
-- Audit all §12.1 contract groups against landed tests; run affected
-  harnesses, HolyHammer hermetic tests, pinned-prover smoke, and
-  bin/build -t --seq=tools/sequences/upto-parallel. Verify both kernel
-  implementations and standalone/full/partial build-target behavior.
-- Exercise the lock/rename adapter on supported Linux runners and retain
-  actual process/crash evidence. macOS persistence validation was removed
+- Audit all §12.1 contract groups against retained passing evidence from
+  TASK_01–29. Reuse valid kernel, platform, prover, hermetic-test and
+  standalone/full/partial build-target results under plan §12.0; this
+  milestone does not require proving every earlier task again.
+- Check changed integration paths with narrow affected harnesses,
+  including corpus loading, store isolation, canonical assembly,
+  manifest/seal validation and restart behavior. Run the kernel/library
+  sanity pass only if a compiled change invalidates its evidence or
+  required coverage is missing; batch edits before rebuilding.
+- Retain actual Linux lock/rename/process/crash evidence; repeat affected
+  cases only if relevant changes or failures invalidate it, or coverage
+  is missing. macOS persistence validation was removed
   from Phase 4 by owner decision on 2026-09-16. Fix only localized
   integration defects here; assign a bounded follow-up for larger failures
   without waiving the gate.
-- Build/seal full current corpus, runtime/toolchain/prover hashes, exact
-  base/theory coverage and environment. Seal deterministic held-out
-  episodes, update streams/measured subsets, control/smoke sample, restart
-  checkpoints, and whole-stdlib readiness profile before outcomes.
+- Complete one successful full-corpus preparation and seal. Preparation
+  produces the inputs for TASK_31–33; it is required experiment setup,
+  not an extra test. Bind the current corpus, runtime/toolchain/prover
+  hashes, exact base/theory coverage and environment. Seal deterministic
+  held-out episodes, update streams/measured subsets, control/smoke sample,
+  restart checkpoints, and whole-stdlib readiness profile before outcomes.
 - Validate stores/cache directories isolated by episode AND condition;
-  dry-run paired resume and readiness setup. Check style/ignore/clean.
+  dry-run paired resume and readiness setup. Reuse the successful
+  integrated preparation/dry-run and perform final seal verification;
+  do not repeat whole-corpus work solely for a report or receipt.
+  Failed preparation requires a successful replacement after targeted
+  fixes, preserving unaffected inputs/evidence. Check style/ignore/clean.
 - Write a compact preflight certificate linking commands, results,
   manifests/digests, and any blockers in ignored artifact roots.
 
 ## Acceptance
 
-1. Every §12.1 group has executable coverage and passing evidence;
-   shared kernel/build/platform contracts and pinned smoke are verified.
+1. Every §12.1 group has executable coverage and applicable passing
+   evidence, with reused and newly run checks identified. Shared kernel/
+   build/platform contracts and pinned smoke are verified by valid
+   retained results or necessary affected checks under plan §12.0.
    Unavailable required coverage keeps this task blocked.
-2. Manifests are complete, deterministic, outcome-independent, and sealed;
-   no ambient journal or outcome-selected sampling enters measured runs.
+2. Successful full-corpus preparation produces complete, deterministic,
+   outcome-independent manifests and a verified seal. Stores are isolated
+   and restart/setup checks pass before measurement. No ambient journal
+   or outcome-selected sampling enters measured runs.
 3. TASK_31–33 can consume documented commands and resumable state without
    rediscovery. No readiness or effectiveness result is claimed yet.
 
@@ -68,10 +84,12 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Give new modules signatures and required build dependencies. Land
   meaningful tests with the implementation, through directory
   `selftest.sml` harnesses, not SML piped into `bin/hol`.
-- After compiled-source edits, run affected harnesses with the correct
-  heap band and `bin/build -t --seq=tools/sequences/upto-parallel`.
-  Also run HolyHammer tests when affected; apply §12.3's additional
-  kernel/platform checks where relevant. Check h4pedant/whitespace.
+- Follow the change and milestone policy in plan §§12.0 and 12.3.
+  Batch related edits, then run narrow harnesses for changed behavior
+  with the correct heap band. Keep source/tests frozen during execution.
+  Retain passing evidence for unchanged dependencies; repeat broad or
+  expensive checks only when a change or failure invalidates it, or
+  required coverage is missing. Check changed-file style/whitespace.
 - Work within one 200k context: read the listed contracts and relevant
   source regions; keep bulky logs and resumable run state on disk.
   Implement only this scope. Record interfaces, commands, results, and

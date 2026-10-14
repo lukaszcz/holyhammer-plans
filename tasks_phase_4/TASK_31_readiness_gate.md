@@ -29,6 +29,9 @@ Read the plan's §§1–4 and this task's sections above; then:
 
 ## Scope
 
+- Consume TASK_30's verified seal, corpus and stores. Reuse its applicable
+  correctness/build/kernel/platform/prover evidence; no new full-corpus
+  preparation is required merely because measurement starts.
 - Run 20 fresh processes for each of the four sealed conditions.
   Preserve every observation and report median, nearest-rank p95,
   peak RSS, bytes read/written, extraction counts and component timings.
@@ -41,7 +44,10 @@ Read the plan's §§1–4 and this task's sections above; then:
 - On budget failure profile extraction, conversion, sparse counts, MePo,
   and I/O. Make bounded contract-preserving fixes or create a separately
   scoped follow-up tied to this blocked gate; do not relax thresholds.
-  If executable/artifacts change, reseal and rerun affected measurements.
+  If executable/artifacts change, validate affected integration paths,
+  reseal and rerun affected measurements with the invalidation reason
+  recorded. Do not combine observations from incompatible sealed inputs
+  or repeat unrelated expensive checks. Isolate timed trials from bulk work.
 - Store raw output on disk and emit a compact reproducible readiness
   report with digests. Large logs need not enter agent context.
 
@@ -63,10 +69,12 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Give new modules signatures and required build dependencies. Land
   meaningful tests with the implementation, through directory
   `selftest.sml` harnesses, not SML piped into `bin/hol`.
-- After compiled-source edits, run affected harnesses with the correct
-  heap band and `bin/build -t --seq=tools/sequences/upto-parallel`.
-  Also run HolyHammer tests when affected; apply §12.3's additional
-  kernel/platform checks where relevant. Check h4pedant/whitespace.
+- Follow the change and milestone policy in plan §§12.0 and 12.3.
+  Batch related edits, then run narrow harnesses for changed behavior
+  with the correct heap band. Keep source/tests frozen during execution.
+  Retain passing evidence for unchanged dependencies; repeat broad or
+  expensive checks only when a change or failure invalidates it, or
+  required coverage is missing. Check changed-file style/whitespace.
 - Work within one 200k context: read the listed contracts and relevant
   source regions; keep bulky logs and resumable run state on disk.
   Implement only this scope. Record interfaces, commands, results, and
