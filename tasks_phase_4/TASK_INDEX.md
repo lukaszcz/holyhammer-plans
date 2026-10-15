@@ -12,9 +12,10 @@ focused reading, explicit scope, tests/acceptance, and handoff rules.
 Whole-plan goals guide each task but are not its acceptance criteria.
 Track execution in [PROGRESS.md](PROGRESS.md).
 
-Execution override for this run: the user requires work in the existing
-`holyhammer` checkout. Do not create branches or worktrees. This overrides
-the branching boilerplate in the plan and task files.
+Implementation lands in the existing `holyhammer` checkout. Keep sealed
+runtime checkouts frozen; use isolated worktrees for review fixes or when
+source changes would affect running consumers. Branch new work from
+`origin/develop`, incorporating required predecessors before implementation.
 
 ## Tasks and dependencies
 

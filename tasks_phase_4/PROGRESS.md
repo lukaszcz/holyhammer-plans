@@ -29,15 +29,15 @@
 - TASK_27 — done
 - TASK_28 — done
 - TASK_29 — done
-- TASK_30 — unblocked (in progress)
-- TASK_31 — blocked (needs TASK_30)
-- TASK_32 — blocked (needs TASK_30)
+- TASK_30 — done
+- TASK_31 — unblocked (not started)
+- TASK_32 — unblocked (not started)
 - TASK_33 — blocked (needs TASK_32)
 - TASK_34 — blocked (needs TASK_31, TASK_33)
 
 ## 2. Next unblocked task
 
-[TASK_30 — Integrated validation and preflight](TASK_30_validation_preflight.md).
+[TASK_31 — Whole-stdlib readiness budget](TASK_31_readiness_gate.md).
 
 ## 3. Completion log
 
@@ -72,3 +72,4 @@ Exactly ONE line per task as it lands: date, task ID, result, and commit/evidenc
 - 2026-09-25 TASK_27 — deterministic held-out suite, paired chronological runner, and captured production execution; main 28cd8767a; HANDOFF_27.md, REVIEW_27.md, FIXES_27.md (all findings resolved; Linux sanity build passed; macOS persistence tests dropped by user decision).
 - 2026-10-06 TASK_28 — durable paired checkpoints and fresh-process resume; all three criteria passed, owner/capture/strict exit0; main 2d90062be; HANDOFF_28.md, REVIEW_28.md, FIXES_28.md; ROOT-ORACLE-VALIDATOR-R1-TASK28-ACCEPTANCE-AUDIT-20261006.json (cb99f9d1); ROOT-TASK28-MAIN-COMMIT-ACTUAL-API-20261006.json (91d0b22b); only macOS persistence dropped.
 - 2026-10-09 TASK_29 — reproducible fresh-process readiness harness; all three criteria passed; main c229d043e; HANDOFF_29.md, REVIEW_29.md, FIXES_29.md; extended-selftest exit0 (ad50d9), all five partitions complete.
+- 2026-10-15 TASK_30 — full279 sealed preparation, independent store/restart setup and final verification passed; main 5652a314a; HANDOFF_30.md, REVIEW_30.md, FIXES_30.md; both review findings resolved, no measurement claims.
