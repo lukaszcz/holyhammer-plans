@@ -30,7 +30,7 @@
 - TASK_28 — done
 - TASK_29 — done
 - TASK_30 — done
-- TASK_31 — unblocked (not started)
+- TASK_31 — unblocked (in progress)
 - TASK_32 — unblocked (not started)
 - TASK_33 — blocked (needs TASK_32)
 - TASK_34 — blocked (needs TASK_31, TASK_33)
