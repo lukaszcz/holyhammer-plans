@@ -30,14 +30,15 @@
 - TASK_28 — done
 - TASK_29 — done
 - TASK_30 — done
-- TASK_31 — unblocked (in progress)
+- TASK_31 — blocked (10s readiness gate unmet; runner details pending)
 - TASK_32 — unblocked (not started)
 - TASK_33 — blocked (needs TASK_32)
 - TASK_34 — blocked (needs TASK_31, TASK_33)
 
 ## 2. Next unblocked task
 
-[TASK_31 — Whole-stdlib readiness budget](TASK_31_readiness_gate.md).
+[TASK_32 — Static/incremental held-out measurements](TASK_32_heldout_paired_runs.md).
+TASK_31 remains incomplete; see [its handoff](HANDOFF_31.md).
 
 ## 3. Completion log
 
