@@ -28,10 +28,22 @@ session38509 is agent-local and cannot be resumed by Root. An observation
 timeout is not a reason to restart. Terminal wrapper receipt is
 `/tmp/holyhammer-task32-evidence-20261016/paired.exit`.
 
+The offline reporter is ready in
+`/tmp/holyhammer-task32-reporting-20261016`, authored commit `7f1a220b5`.
+Four affected/legacy fixtures passed in 1.714s. Distinct review found no
+issues: `/tmp/holyhammer-task32-evidence-20261016/REPORT-REVIEW.md`.
+Relevant native producer sources exactly match the sealed runtime's
+sources. No live journals were read. The reporter reuses native semantic
+validation and checks coverage and certificate bindings without another
+native run, corpus hash inventory or store replay. The exact post-join
+command and evidence boundaries are in `REPORT-HANDOFF.md` in the same
+evidence directory. Run it only after the original command joins with
+exit0, writing a new `paired-report` directory there.
+
 No complete outcomes or acceptance report is claimed. Required next work:
-finish the run, audit exact keyed coverage and matched timelines, retain
-transition/checkpoint certificates, summarize controls and schedule, and
-enumerate every loss for Task 33. Offline reporting work can proceed in
-a separate worktree using static formats and fixtures, without touching
-the frozen coordinator/runtime or observing live journals. Keep other
-heavy jobs and Task 31 timed trials off this runner while bulk work runs.
+finish the run, execute the reviewed reporter, inspect complete keyed
+coverage and matched timelines, retain transition/checkpoint certificates,
+summarize controls and schedule, and enumerate every loss for Task 33.
+After acceptance, land only the two coordinator leaves and reporting leaf
+in Main, then commit completion documentation separately. Keep other heavy
+jobs and Task 31 timed trials off this runner while bulk work runs.
