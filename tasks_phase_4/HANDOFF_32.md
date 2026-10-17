@@ -64,8 +64,13 @@ passed: 1,368,874,569 bytes, exact legacy SHA1
 `f17652eb5d894ff4c38832e15057550efbfdb0b6`, read/decode51.16s,
 streamed full digest8.79s, exactly two native chunk hashes. Evidence is
 `consumer-model-oracle.*` in the evidence directory. All owned test
-scratch/state directories were removed. Distinct review is still
-required before a new experiment launch.
+scratch/state directories were removed. Distinct review of authored
+commit `7434583479dc8a05b66849ca5ce0c10c25732680` found no issues:
+`CONSUMER-REVIEW.md` in the evidence directory. The execution author is
+authorized to create `/tmp/holyhammer-task32-consumer-run-20261017`
+and run the complete paired arm under its fixed consumer envelope.
+Wait for its original command completion/launch receipts; do not poll
+or repeat creation. No experiment acceptance is claimed yet.
 
 Delete owned temporary files and directories as soon as their active,
 recovery or validation purpose ends. Remove test scratch/state copies
@@ -82,6 +87,20 @@ inputs/state remain intact; original seal/completion metadata hashes
 were unchanged. Receipt: `obsolete-old-assembled-caches-cleanup.json` in
 the evidence directory. The single post-cleanup space measurement was
 42,090,176,512 available bytes. Do not try to rerun the removed oracle.
+
+Further cleanup removed five obsolete worktrees: Task30 canonical-speed,
+preparation-speed and complete-review, early Task31 implementation dated
+20261009, and Task32 reporting dated20261016. Their commits/branches
+remain in Git. Small evidence/log directories were moved under
+`retired-checkouts` in the evidence directory; original-to-retained path
+mapping and exact removed paths/commits are in
+`obsolete-checkouts-cleanup-20261017.json`. The actual current retained
+runtime closure had no dependency on those checkouts. This reclaimed
+another approximately8.3GB; available space measured50,402,168,832 bytes.
+Keep W1's canonical base, W4's original sealed inputs/runtime, current
+Task31 checkout/readiness inputs, C4, detached runtime, C2's failed-policy
+source and active consumer run. Separate Alan R2 `/tmp/hh-r2-runs-*`
+directories are outside this work and were left untouched.
 
 ## Retained implementation and reporting
 
@@ -109,8 +128,8 @@ observations. The author's unified session38509 was agent-local. An
 observation timeout was never treated as a reason to restart. Receipt is
 `/tmp/holyhammer-task32-evidence-20261016/paired.exit`.
 
-The offline reporter is ready in
-`/tmp/holyhammer-task32-reporting-20261016`, authored commit `7f1a220b5`.
+The offline reporter's earlier authored commit is `7f1a220b5`; its old
+reporting checkout has been removed after incorporation into C4 above.
 Four affected/legacy fixtures passed in 1.714s. Distinct review found no
 issues: `/tmp/holyhammer-task32-evidence-20261016/REPORT-REVIEW.md`.
 Relevant native producer sources exactly match the sealed runtime's
