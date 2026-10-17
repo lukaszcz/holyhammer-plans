@@ -3,6 +3,43 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
+## Latest: original command failed; diagnose before resuming
+
+The original paired command joined with exit1 after 12:43:35. Cause:
+ENOSPC writing a disposable assembled-model cache. Root's completion
+waiter cell2006 joined; it is no longer a live handle. No experiment is
+currently running. Preserve `paired.exit`, driver/native logs and timing.
+
+The saved prefix has eight completed source units and twelve paired
+records (24 queries), all in integral. HEAD/PENDING agree at ordinal7,
+generation8. Store generation9 is durable; existing native recovery
+explicitly supports checkpoint+1 and retries that transition without
+resetting the store. No other episode has measured checkpoints.
+
+The failure exposed the main cost: every projection repeats canonical
+merge/encoding/hash work, and every source transition writes another
+approximately1.37GB assembled model and encodes the model again for its
+certificate. Recorded query extraction/ranking totals about5.13h; ATP
+time totals394s. Simply freeing disk and repeating the same run would
+not be sufficient. The implementation author is diagnosing scoped
+immutable projection reuse, streamed exact certificate digests and a
+nonpublishing or bounded assembled-cache policy. No native edits, build,
+tests or restart are authorized until that design is reviewed.
+
+Original input seal/native and execution identity remain immutable. A
+changed consumer needs a separate fixed execution identity and explicit
+compatibility evidence; never mix it silently under the original policy.
+Preserve the failed prefix even if a new fixed consumer invalidates its
+24 queries and requires those affected measurements to be repeated.
+
+Root removed only a15GB disposable base copy from an earlier failed
+readiness trial, retaining its original sealed inputs, observation and
+worker log. Cleanup receipt is
+`/tmp/holyhammer-task32-evidence-20261016/obsolete-failed-readiness-copy-cleanup.json`.
+The failed new cache temporary had already been removed by native cleanup.
+
+## Retained implementation and reporting
+
 The frozen experiment coordinator is in
 `/tmp/holyhammer-task32-implementation-20261016`, authored commits
 `249aa2423` and `dbda3c177`. Only these authored changes may eventually
@@ -21,11 +58,10 @@ Full commands, identities and resume instructions are in
 `/tmp/holyhammer-task32-evidence-20261016/HANDOFF.md` and
 `paired-launch.json` in that directory. Keep these inputs and runtimes.
 
-Root owns completion observation through a blocking pidfd wait on the
-recorded original owner PID/start identity, functions cell **2006**.
-There is no periodic process/log/resource observer. The author's unified
-session38509 is agent-local and cannot be resumed by Root. An observation
-timeout is not a reason to restart. Terminal wrapper receipt is
+Root observed completion through a blocking pidfd wait on the recorded
+original owner PID/start identity, cell2006, without periodic process/log
+observations. The author's unified session38509 was agent-local. An
+observation timeout was never treated as a reason to restart. Receipt is
 `/tmp/holyhammer-task32-evidence-20261016/paired.exit`.
 
 The offline reporter is ready in
@@ -41,7 +77,8 @@ evidence directory. Run it only after the original command joins with
 exit0, writing a new `paired-report` directory there.
 
 No complete outcomes or acceptance report is claimed. Required next work:
-finish the run, execute the reviewed reporter, inspect complete keyed
+resolve the failure and runtime bottleneck, finish measurements, execute
+the reviewed reporter, inspect complete keyed
 coverage and matched timelines, retain transition/checkpoint certificates,
 summarize controls and schedule, and enumerate every loss for Task 33.
 After acceptance, land only the two coordinator leaves and reporting leaf
