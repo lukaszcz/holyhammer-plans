@@ -3,12 +3,33 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
-## Latest: original command failed; diagnose before resuming
+## Latest: reviewed replacement paired command is running
+
+Fresh consumer creation joined exit0. Replacement paired started
+2026-10-17 10:57:48 UTC, all638 goals/seven profiles/1412 transitions,
+interval0, with no subset. Root inspected the actual durable launch
+receipt `consumer-paired-launch.json` in the evidence directory.
+Consumer root: `/tmp/holyhammer-task32-consumer-run-20261017`.
+Fixed execution identity:
+`e6807c5fcc50088f421dd0f25bf1ce02527fb4c449a3e2ed871bcb1704aaf8d2`.
+Native SHA256:
+`412055746b1e3864d4f9c5a4b0ad6e985dd59f3fdb798a7b032023f92e160627`.
+Actual detached HOLDIR, explicit libcrypto and GC2/maxheap24576 agree
+with the reviewed bindings. Original preparation seal is unchanged.
+Author owns unified session50446 (agent-local); owner PID344836,
+startticks470913435; GNUtime PID344838/startticks470913443.
+Wait for completion notifications, not routine status/log/resource polls.
+Do not start another command because an observation timeout occurs.
+The owning script records `consumer-paired.exit`, then only on exit0
+runs the frozen reporter once into `consumer-paired-report`. Both have
+durable command/exit/timing receipts. No Task32 acceptance is claimed.
+
+## Original command failure and replacement qualification
 
 The original paired command joined with exit1 after 12:43:35. Cause:
 ENOSPC writing a disposable assembled-model cache. Root's completion
-waiter cell2006 joined; it is no longer a live handle. No experiment is
-currently running. Preserve `paired.exit`, driver/native logs and timing.
+waiter cell2006 joined; it is no longer a live handle. Its replacement is
+running as recorded above. Preserve `paired.exit`, driver/native logs and timing.
 
 The saved prefix has eight completed source units and twelve paired
 records (24 queries), all in integral. HEAD/PENDING agree at ordinal7,
@@ -67,10 +88,8 @@ streamed full digest8.79s, exactly two native chunk hashes. Evidence is
 scratch/state directories were removed. Distinct review of authored
 commit `7434583479dc8a05b66849ca5ce0c10c25732680` found no issues:
 `CONSUMER-REVIEW.md` in the evidence directory. The execution author is
-authorized to create `/tmp/holyhammer-task32-consumer-run-20261017`
-and run the complete paired arm under its fixed consumer envelope.
-Wait for its original command completion/launch receipts; do not poll
-or repeat creation. No experiment acceptance is claimed yet.
+running the complete paired arm under the fixed consumer envelope above.
+Do not repeat creation. No experiment acceptance is claimed yet.
 
 Delete owned temporary files and directories as soon as their active,
 recovery or validation purpose ends. Remove test scratch/state copies
