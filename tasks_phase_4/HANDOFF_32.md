@@ -45,6 +45,25 @@ worker log. Cleanup receipt is
 `/tmp/holyhammer-task32-evidence-20261016/obsolete-failed-readiness-copy-cleanup.json`.
 The failed new cache temporary had already been removed by native cleanup.
 
+The consumer draft is in `/tmp/holyhammer-task32-consumer-20261017`.
+Its detached runtime will be
+`/tmp/holyhammer-task32-consumer-runtime-20261017`; build only HolyHammer
+against regular copies of W4 outputs, never the checkout's merged kernel.
+Draft commands and materialization/cohort scripts are in the evidence
+directory as `consumer-draft-plan.md`, `consumer-materialize-draft.py`
+and `consumer-cohort-draft.py`. No checks or build have started yet.
+Root's remaining static concern is classifying sigobj aliases by their
+resolved original source: rebuilt HolyHammer loaders must not be bound
+as unchanged kernel dependencies or shadowed by copied old loaders.
+
+Delete owned temporary files and directories as soon as their active,
+recovery or validation purpose ends. Remove test scratch/state copies
+after checks, retaining compact receipts and referenced evidence. Keep
+the old model oracle until replacement streaming qualification passes;
+then reclaim obsolete unsealed cache copies before further disk-heavy
+work. Preserve sealed inputs and failed-run stores/journals/checkpoints.
+Do not run a broad /tmp census or delete unrelated worktrees.
+
 ## Retained implementation and reporting
 
 The frozen experiment coordinator is in
@@ -88,6 +107,7 @@ resolve the failure and runtime bottleneck, finish measurements, execute
 the reviewed reporter, inspect complete keyed
 coverage and matched timelines, retain transition/checkpoint certificates,
 summarize controls and schedule, and enumerate every loss for Task 33.
-After acceptance, land only the two coordinator leaves and reporting leaf
-in Main, then commit completion documentation separately. Keep other heavy
+After acceptance, land the authored coordinator, reporting and consumer
+leaves in Main, excluding prerequisite merges and the C4 baseline
+restoration, then commit completion documentation separately. Keep other heavy
 jobs and Task 31 timed trials off this runner while bulk work runs.
