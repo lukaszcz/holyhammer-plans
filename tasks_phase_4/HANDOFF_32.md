@@ -51,10 +51,14 @@ Its detached runtime will be
 against regular copies of W4 outputs, never the checkout's merged kernel.
 Draft commands and materialization/cohort scripts are in the evidence
 directory as `consumer-draft-plan.md`, `consumer-materialize-draft.py`
-and `consumer-cohort-draft.py`. No checks or build have started yet.
-Root's remaining static concern is classifying sigobj aliases by their
-resolved original source: rebuilt HolyHammer loaders must not be bound
-as unchanged kernel dependencies or shadowed by copied old loaders.
+and `consumer-cohort-draft.py`. Root approved the frozen draft and its
+narrow checks/build after fixing recovery projection typing, retained
+kernel bindings, generic creation reasons and stale sigobj aliases.
+The latter are classified by resolved original source, removed before
+build and recreated from final detached HolyHammer outputs. Run only
+the six affected Python fixtures, narrow HolyHammer build, registered
+stream/cache/chronology cases and one retained full-size model oracle.
+Distinct review is still required before a new experiment launch.
 
 Delete owned temporary files and directories as soon as their active,
 recovery or validation purpose ends. Remove test scratch/state copies
