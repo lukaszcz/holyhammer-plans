@@ -21,10 +21,17 @@ merge/encoding/hash work, and every source transition writes another
 approximately1.37GB assembled model and encodes the model again for its
 certificate. Recorded query extraction/ranking totals about5.13h; ATP
 time totals394s. Simply freeing disk and repeating the same run would
-not be sufficient. The implementation author is diagnosing scoped
-immutable projection reuse, streamed exact certificate digests and a
-nonpublishing or bounded assembled-cache policy. No native edits, build,
-tests or restart are authorized until that design is reviewed.
+not be sufficient. Root approved scoped immutable projection reuse,
+native streaming of exact legacy certificate bytes/digests, and a
+chronology-only nonpublishing transient cache policy. The author is
+implementing that batch in a new isolated checkout against the retained
+W4 kernel/theory outputs. Model/store/checkpoint validation and default
+live-service cache behavior stay intact. Review the draft and focused
+commands before builds/tests; actual launch also needs passing affected
+checks and distinct review. Bind the actual native hash library/ABI and
+verify its production fast path before another long run. A narrow
+consumer-only native hook can also speed the base's existing64-byte hash
+reader without changing its callback schedule, format or normalization.
 
 Original input seal/native and execution identity remain immutable. A
 changed consumer needs a separate fixed execution identity and explicit
