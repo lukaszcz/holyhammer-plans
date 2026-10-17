@@ -45,8 +45,8 @@ worker log. Cleanup receipt is
 `/tmp/holyhammer-task32-evidence-20261016/obsolete-failed-readiness-copy-cleanup.json`.
 The failed new cache temporary had already been removed by native cleanup.
 
-The consumer draft is in `/tmp/holyhammer-task32-consumer-20261017`.
-Its detached runtime will be
+The consumer implementation is in `/tmp/holyhammer-task32-consumer-20261017`.
+Its detached runtime is
 `/tmp/holyhammer-task32-consumer-runtime-20261017`; build only HolyHammer
 against regular copies of W4 outputs, never the checkout's merged kernel.
 Draft commands and materialization/cohort scripts are in the evidence
@@ -58,7 +58,14 @@ The latter are classified by resolved original source, removed before
 build and recreated from final detached HolyHammer outputs. Run only
 the six affected Python fixtures, narrow HolyHammer build, registered
 stream/cache/chronology cases and one retained full-size model oracle.
-Distinct review is still required before a new experiment launch.
+Six affected Python fixtures, the narrow build and all four small native
+checks passed. The single retained full-size assembled-file oracle also
+passed: 1,368,874,569 bytes, exact legacy SHA1
+`f17652eb5d894ff4c38832e15057550efbfdb0b6`, read/decode51.16s,
+streamed full digest8.79s, exactly two native chunk hashes. Evidence is
+`consumer-model-oracle.*` in the evidence directory. All owned test
+scratch/state directories were removed. Distinct review is still
+required before a new experiment launch.
 
 Delete owned temporary files and directories as soon as their active,
 recovery or validation purpose ends. Remove test scratch/state copies
@@ -67,6 +74,14 @@ the old model oracle until replacement streaming qualification passes;
 then reclaim obsolete unsealed cache copies before further disk-heavy
 work. Preserve sealed inputs and failed-run stores/journals/checkpoints.
 Do not run a broad /tmp census or delete unrelated worktrees.
+
+After oracle qualification, Root removed all22 obsolete assembled-model
+cache files under the old evaluation arms, including that oracle, for
+20,959,584,081 bytes reclaimed. Source integer caches and all protected
+inputs/state remain intact; original seal/completion metadata hashes
+were unchanged. Receipt: `obsolete-old-assembled-caches-cleanup.json` in
+the evidence directory. The single post-cleanup space measurement was
+42,090,176,512 available bytes. Do not try to rerun the removed oracle.
 
 ## Retained implementation and reporting
 
