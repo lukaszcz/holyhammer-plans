@@ -35,10 +35,20 @@ inotify on attempt log and the frozen C5 checkpoint decoder, no periodic
 reads. It retains actual ordinals75/76 and generation/query timings in
 `rollback-paired-first-units.json`. Root completion evidence:
 `rollback-paired.root-adoption.json` then `.root-completion.json`.
-Receiver cell2204 forwards event/output and terminal notifications for
-both sessions. It blocks on their output pipes; do not create competing
-readers or repeat process/log checks. Functions store keys are
+First-unit observer completed both ordinals75/76 at21:04:42/21:19:02UTC,
+retaining `rollback-paired-first-units.json`. Multiplexed receiver2204 did not
+deliver those events to Root; it was terminated without touching the experiment.
+Its first-unit session67320 is now missing; use the durable receipt and do not
+wait or restart it. Replacement completion-only receiver cell2324 reads the
+SAME live completion session27516, retaining output until terminal. Do not create
+competing readers or repeat process/log checks. Functions store keys are
 `task32RollbackCompletionWatcher` and `task32RollbackFirstUnitsWatcher`.
+Root adopted the two-unit receipt and took one diagnostic log snapshot at
+22:23UTC: checkpoint86, generation87 assembly205.994s, active query projection.
+`rollback-paired-notification-repair-20261018.json` records the observation and
+reader repair. Unit76 took about860s; a sole source-only analysis now compares
+fixed prover budgets/removable overhead and combinedC reuse before any new
+optimization or scheduling decision. No bulk stop or heavy launch is authorized.
 The author ended its launch turn; do not wait its old qualification handles.
 Task31's genuine normal-root runtime and six focused checks have now passed;
 the checked review cleared its cohort and focused corrections. Its next
