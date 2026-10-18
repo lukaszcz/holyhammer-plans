@@ -5,6 +5,22 @@ Task 31; Task 31's readiness gate remains unmet.
 
 ## Latest: full paired continuation running under qualified C7
 
+Root authorized ONE controlled checkpoint stop to schedule Task31's isolated
+qualification and batch justified readiness work before resuming the SAME C7
+epoch. Reviewed controller v2 freeze
+`616d13bcd67d0ac935c17719424c2ad59f9533fa3ef47433a8fb01d2f4e08aad`;
+`ROLLBACK-CHECKPOINT-STOP-REVIEW.md` found a matcher suffix defect, resolved in
+`ROLLBACK-CHECKPOINT-STOP-CORRECTION-REVIEW.md`. Controller409186/start483816985
+is armed on exact native391564/start482185900; actual controller-wait owner is
+409184/start483816980, unified session20326 owned by the sole author. Do not
+read that session. Actual launch/owner/log are `rollback-checkpoint-stop-actual.*`.
+No signal/stop completion is yet claimed. Completion receiver2324/session27516
+remains Root's sole CLI/runner reader. A controller native-terminal observation
+alone is joined:false; require actual CLI WorkerOwner/runner waits before any
+heavy launch. HELD means no automatic resume/heavy launch until Root resolves it.
+Same-epoch resume needs no create/qualification/preparation/reset. Preserve all
+completed outcomes, raw attempts, checkpoints and stores.
+
 The C7 qualification joined exit0 at2026-10-18T18:09:30.653Z,6090.545s,
 peak RSS27309268KiB. Exact saved parity passed. Generation assembly minus
 separately logged bank acquisition is205.998s vsC5243.944s; canonical
