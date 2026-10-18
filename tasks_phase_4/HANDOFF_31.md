@@ -4,7 +4,32 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32's full paired continuation runs
 independently. Timed readiness trials must not overlap that bulk work.
 
-## Current runtime setup decision
+## Current checked integration
+
+The genuine normal runtime and all six focused checks passed. Private authored
+leaf `d1663b97953e778045e72961bff22f91c798e2d7`, tree
+`16c37f6f1e5250a91154e8c0b5f30432c2c33a71`, excludes restoration parent
+`cda24f01c41791c98f478a73f07c0b6eb51dd67e`. Source/runtime root is
+`/tmp/holyhammer-task31-shared-integration-20261018`; it is clean.
+`SHARED-NORMAL-CHECKED-HANDOFF.md` and `shared-normal-checked-summary.json`
+bind actual commands, joined results, fixes and cleanup. Cohort SHA256
+`d55812a2e92aef0a3506be1d74d2ab07cca6906a9cec9ceaaca86ec51c45b4c8`
+seals 4858 files; final freeze SHA256
+`e891839d67cc573fe0130273068ae1c2150a24c4c12c0f2dde75051936fdc74b`.
+
+Construct, reuse, selector reuse, native SMALL, Task32 reuse and stream passed.
+Normal configure and three stock heaps passed; all actual exports and aliases
+are bound. Focused fixture/setup corrections and a parentheses-only source
+correction preserved passing evidence; only failed or invalidated steps were
+repeated. All owned scratch was removed. The distinct checked reviewer now
+audits these deltas and actual evidence without rerunning checks.
+
+No full-size readiness qualification or final trial is authorized during the
+Task32 bulk experiment. All 80 trials and the 10s gate remain unproven. No
+main commit or task completion is claimed. Preserve the genuine runtime,
+original qualified inputs and the frozen Task32 experiment.
+
+## Superseded runtime setup history
 
 The shared four-target build passed after correcting retained AI/HFS loader
 closure (16.620s,860008KiB), but its first construct fixture failed before the
@@ -26,21 +51,22 @@ configuration bindings passed focused independent source review in
 the 15 sequential owned steps in `shared-normal-execution-plan.json`, bound by
 `shared-normal-setup-freeze.json` SHA256
 `38dade7aef401adba091835a9f5ea1e3c9d04ce2c09b7bc4aa2dbdba2b596f21`.
-The sole author now executes genuine configure, three stock heaps, four targets,
-six narrow selectors and one cohort, stopping on failure. The configuration
-explicitly preserves stdknl and the qualified Poly/ML/linker settings. No
-successful runtime/cohort or readiness measurement is yet claimed.
+That initial freeze was superseded by the recorded focused corrections and
+successful final cohort above. The configuration explicitly preserves stdknl
+and the qualified Poly/ML/linker settings.
 
 The abandoned detached runtime
 `/tmp/holyhammer-task31-shared-runtime-20261018` was removed after establishing
 new-helper/input independence; its historical manifests/logs/export hashes and
 `shared-normal-obsolete-runtime-cleanup.json` retain the evidence. The actual
 runtime-binding decision is `shared-integration-runtime-binding-decision.json`.
-Preserve
-original W4/C31/P31/C7/T7/R2 and reviewed source. Six narrow selectors remain
-required once the coherent runtime is ready; no new measurement is authorized.
+Preserve original W4/C31/P31/C7/T7/R2 and reviewed source. The six selectors
+subsequently passed in the genuine runtime; no new measurement is authorized.
 
-## Current source-only architecture batch
+## Reviewed architecture and setup history
+
+The following records the source-only and initial setup decisions preceding
+the successful checked integration above.
 
 Read-only analysis is retained at
 `/tmp/holyhammer-task31-readiness-20261015/evidence/next-substantial-design-20261018.md`.
