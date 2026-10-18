@@ -22,10 +22,31 @@ Do not present its shorter cold command as a recurring speedup.
 Root directed the sole fixer to prepare isolated C7 source only: restore
 the membership-validation block to EXACT qualified C5 code, retain C6's
 proven structural-size gain and split timing, no speculative replacement
-algorithm. C5/C6 qualified source/runtimes/epochs remain frozen. No
-checks/build/qualification/continuation authorized before the focused
-rollback draft is inspected. Later control tools remain pinned C5, with
-the selected C6 epoch as explicit predecessor.
+algorithm. C5/C6 qualified source/runtimes/epochs remain frozen.
+The C7 exact rollback passed distinct source review, detached three-target
+build and ONE task32-reuse fixture (18.466s,742948KiB), then final cohort
+verification. Checked review has no findings. Authored leaf:
+`01a60ce51c69456f8679e40995e94961adb9a7a6`; exclude restoration1997061e.
+`ENCODING-ROLLBACK-CHECKED-HANDOFF.md` and
+`encoding-rollback-validation-summary.json` retain actual evidence.
+T7: `/tmp/holyhammer-task32-encoding-rollback-runtime-20261018`.
+`encoding-rollback-cohort.json` SHA256:
+`c17544d37c51d9e1390b2831d84808db07ade28937d4ff7eda5f4c5c5f89474e`.
+Consumer SHA256:
+`0802972788c486437548e98c798e1c3ff64e5a7d2ba922676e50179b4a1a25e4`.
+Root authorized ONE saved-boundary qualification/epoch create using
+pinned C5 tools and selected C6 predecessor. The sole fixer owns the
+command/wait; receipts use `rollback-epoch-create.*`. No actual paired
+continuation is authorized until actual parity/cost/headroom are inspected.
+All owned fixture scratch is cleaned; prior passing evidence is reused.
+
+Root prepared, syntax-checked but did NOT launch the read-only
+`encoding-first-units-observer.py` in the evidence root. It uses blocking
+inotify/pidfd events and the frozen checkpoint decoder to notify only the
+first two new completed integral units (ordinals75/76), retaining exact
+checkpoint IDs and generation/query timings. Attach it only to the later
+actual paired owner/log, not a qualification. It owns no native worker
+and must never turn an observation timeout into a stop/restart.
 
 ## Earlier C5 qualification and C6 implementation
 
