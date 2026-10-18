@@ -38,7 +38,8 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-One full279 integration qualification is authorized in isolation. TASK_32 is
+Full279 integration passed at22.251s; the10s/final80 gate remains unmet.
+Next: source-backed optimization of measured serial stages. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
 

@@ -6,7 +6,7 @@ stopped with actual owner joins so readiness qualification can run in isolation.
 
 ## Current checked integration
 
-Latest: the first full279 qualification failed before the theory-load timing
+The first full279 qualification failed before the theory-load timing
 boundary because the normal runtime omitted a selected theory's declared
 MLdepLib dependency. The invalid raw result and old consumer/seal are retained;
 no readiness/parity/work-count result came from that attempt.
@@ -15,8 +15,7 @@ The complete selected-theory/parent loader closure has now been repaired:
 4100 files,2520 loader nodes,154 qualified ui/uo additions totaling43335 bytes,
 zero unresolved declarations. Original R1 object_stems, all570 input values,
 current source, heaps, exports and provider remain unchanged. No theory proof,
-preparation, build or six-selector rerun was needed. `SHARED-NORMAL-SELECTED-
-CLOSURE-HANDOFF.md` and its checked JSON retain actual joined repair/reseal
+preparation, build or six-selector rerun was needed. `SHARED-NORMAL-SELECTED-CLOSURE-HANDOFF.md` and its checked JSON retain actual joined repair/reseal
 receipts and cleanup. New actual cohort SHA256:
 `aed68ce519c4e37bb0d057436bd78166fbf850da4695cd881ab7c53e02b1bfdf`.
 `SHARED-NORMAL-SELECTED-CLOSURE-REVIEW.md` accepted the repair but caught one
@@ -32,8 +31,26 @@ Current plan freeze SHA256:
 Root authorized ONLY remaining observe/extract steps of
 `shared-normal-full279-closure-plan.json`: one full279 TRACE1 qualification,
 original timing/GC/provider/all11 parity/counters/monitor joins. Do not repeat
-reseal or closure checks. Await actual joined result before deciding final80.
-Task32 stays checkpoint-stopped in its same epoch. No gate completion claimed.
+reseal or closure checks. This qualification subsequently PASSED; the actual
+result and independent review are `SHARED-NORMAL-FULL279-CLOSURE-RESULT.md`,
+`shared-normal-full279-closure-result-handoff.json` and its result review.
+
+Actual readiness22.251461s versus retained32.822976s (single TRACE1 diagnostic,
+32.2% lower); all11 exact parity fields,280hits/zero miss or re-extraction,
+32current goal rows/rankings,28281pool, actual native/monitor/outer joins pass.
+Peak RSS11997401088B; native process60.058590s, theory load14.890218s. No
+performance acceptance follows: final80 remains0/80 and the10s gate unmet.
+Retired scratch was cleaned; required inputs/Base/state/raw evidence remain.
+
+Measured wall stages: catalog5.486s, validation tail2.489s, merge1.228s,
+query context1.131s, assembly5.742s, selector2.080s, final rankings1.019s.
+Planned MePo0.648s entirely overlaps assembly. Concurrent component sums are
+not additional wall time. Root accepted the reviewed result and requested a
+source-only substantial next design targeting those measured serial stages;
+no new native/profile/build/preparation or final80 trial is authorized yet.
+Preserve this passing source/runtime/cohort/consumer. Any next implementation
+uses a new isolated worktree. Task32 stays checkpoint-stopped in its same epoch.
+No gate completion or main source commit is claimed.
 
 The following records the preceding normal integration and first consumer.
 
