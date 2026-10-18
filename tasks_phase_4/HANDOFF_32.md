@@ -5,6 +5,30 @@ Task 31; Task 31's readiness gate remains unmet.
 
 ## Latest: saved-boundary qualification passed; recurring costs need reduction
 
+The corrected C5-control/C6-native creation joined exit0 after5170.047s,
+peak RSS28100660KiB (26.80GiB). Saved canonical/model/count/store/ranking
+parity passed, no new units. Selected successor epoch:
+`cd514b7b7aea607a2db3d1977e6f8664f9a41034d12a3a19b275e8248781cf3c`,
+descriptor SHA256
+`48ff94145511f4c3d6e0066dc4558fa784d9885e63029099df0db965bb15c02e`.
+`ENCODING-FULLSIZE-QUALIFICATION-HANDOFF.md` and
+`encoding-fullsize-qualification-analysis.json` retain exact evidence.
+Both v2 command owners/waits are closed. No actual run resumed.
+
+C6 is a NET regression: canonical digest119.558->79.888s, but construction
+2.060s plus count validation118.626s exceeds C5 combined58.165s.
+Assembly excluding separately logged bank rose243.944->266.369s (+9.2%).
+Do not present its shorter cold command as a recurring speedup.
+Root directed the sole fixer to prepare isolated C7 source only: restore
+the membership-validation block to EXACT qualified C5 code, retain C6's
+proven structural-size gain and split timing, no speculative replacement
+algorithm. C5/C6 qualified source/runtimes/epochs remain frozen. No
+checks/build/qualification/continuation authorized before the focused
+rollback draft is inspected. Later control tools remain pinned C5, with
+the selected C6 epoch as explicit predecessor.
+
+## Earlier C5 qualification and C6 implementation
+
 The single C5 qualification joined exit0 at2026-10-18T14:17:45.865Z,
 5353.198s elapsed, peak RSS28254880KiB (26.95GiB). Saved ordinal74,
 generation75 canonical/model/count/store and pre-release rankings matched;
