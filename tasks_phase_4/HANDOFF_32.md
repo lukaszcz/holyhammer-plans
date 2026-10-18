@@ -3,23 +3,33 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
-## Latest: full paired continuation running under qualified C7
+## Latest: checkpoint-stopped for isolated Task31 qualification
 
-Root authorized ONE controlled checkpoint stop to schedule Task31's isolated
-qualification and batch justified readiness work before resuming the SAME C7
-epoch. Reviewed controller v2 freeze
-`616d13bcd67d0ac935c17719424c2ad59f9533fa3ef47433a8fb01d2f4e08aad`;
-`ROLLBACK-CHECKPOINT-STOP-REVIEW.md` found a matcher suffix defect, resolved in
-`ROLLBACK-CHECKPOINT-STOP-CORRECTION-REVIEW.md`. Controller409186/start483816985
-is armed on exact native391564/start482185900; actual controller-wait owner is
-409184/start483816980, unified session20326 owned by the sole author. Do not
-read that session. Actual launch/owner/log are `rollback-checkpoint-stop-actual.*`.
-No signal/stop completion is yet claimed. Completion receiver2324/session27516
-remains Root's sole CLI/runner reader. A controller native-terminal observation
-alone is joined:false; require actual CLI WorkerOwner/runner waits before any
-heavy launch. HELD means no automatic resume/heavy launch until Root resolves it.
-Same-epoch resume needs no create/qualification/preparation/reset. Preserve all
-completed outcomes, raw attempts, checkpoints and stores.
+Root's controlled stop has actually joined. Native391564/start482185900
+received exact pidfd TERM/CONT after all identity, zero-child, default-TERM
+and checkpoint guards passed. The native owner actually reaped exit-15;
+CLI391265 and durable runner391264 completed with intentional exit1.
+Root consumed completion receiver2324/session27516 to terminal and bound
+all actual waits in `rollback-checkpoint-stop-joined.json`. These handles
+are closed; do not reuse them. This is a scheduling stop, not experiment
+completion. No incomplete query or ATP child required retirement.
+
+Validated integral HEAD ordinal89, committed/model generation90,
+checkpoint `820878a2c7e84f454a0de9e7163006636e84e69a`, no PENDING,
+journal end427543027. Preserve completed outcomes and actual attempt1.
+Same C7 epoch resumes at ordinal90 using the existing pinned C5 `run`
+command, without create, qualification, preparation, reset or copied stores.
+A future resume needs new actual command/owner/result labels.
+
+The original stop controller held on an overstrict all-threads TERM mask
+check. The first resolver then held on absent-empty static cursor reporting.
+Neither failed step sent TERM/CONT. Focused reviewed v2 permits an absent
+cursor only for epoch-bound zero bytes plus SHA256(empty), retaining all
+boundary and signal guards. `ROLLBACK-HELD-RESOLUTION-V2-REVIEW.md`,
+`rollback-held-resolution-v2.json` and its actual wait retain the correction.
+Root now authorized Task31's already-reviewed full279 steps2/3 only;
+no Task32 resume or final80 readiness trials are yet authorized. Batch
+justified readiness work in this isolated slot before the same-epoch resume.
 
 The C7 qualification joined exit0 at2026-10-18T18:09:30.653Z,6090.545s,
 peak RSS27309268KiB. Exact saved parity passed. Generation assembly minus
@@ -64,14 +74,14 @@ Root adopted the two-unit receipt and took one diagnostic log snapshot at
 `rollback-paired-notification-repair-20261018.json` records the observation and
 reader repair. Unit76 took about860s; a sole source-only analysis now compares
 fixed prover budgets/removable overhead and combinedC reuse before any new
-optimization or scheduling decision. No bulk stop or heavy launch is authorized.
+optimization or scheduling decision. That diagnostic preceded the controlled stop recorded above.
 The author ended its launch turn; do not wait its old qualification handles.
 Task31's genuine normal-root runtime and six focused checks have now passed;
 the checked review cleared its cohort and focused corrections. Its next
 full-size qualification plan is also reviewed. Its lightweight input reseal
-passed and was reviewed; native qualification remains separately unauthorized.
+passed and was reviewed; native qualification steps2/3 are now authorized in the isolated slot.
 See HANDOFF_31.md. No second corpus process, timed readiness or runner discovery;
-Task32 remains immutable.
+Task32 source and stored outcomes remain immutable.
 Task32 source/kernel/prover/runtime data and active stores remain frozen.
 
 After actual command exit0, run pinned C5/tools/hammer-phase4-report

@@ -1,8 +1,8 @@
 # TASK_31 — Incomplete readiness gate
 
 Status: in progress; the engineering budget remains unmet. No completion-log
-entry or Task31 landing is claimed. Task32's full paired continuation runs
-independently. Timed readiness trials must not overlap that bulk work.
+entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
+stopped with actual owner joins so readiness qualification can run in isolation.
 
 ## Current checked integration
 
@@ -43,9 +43,13 @@ Its seal SHA256 is
 `6dd6072458c99d4864582b3afb2da4aba05e945f2ddfdbd0b1a8a0a3852ceda4`.
 `shared-normal-full279-reseal-checked.json` retains actual ownership/bindings;
 `SHARED-NORMAL-FULL279-RESEAL-REVIEW.md` clears the actual setup without reruns.
-Owned scratch was removed. Do not repeat reseal. Native observation/extraction
-steps 2/3 and any bulk stop remain unauthorized pending Root's isolation and
-launch decision.
+Owned scratch was removed. Do not repeat reseal. Root now authorized native
+observation/extraction steps2/3 only, after the controlled Task32 stop actually
+joined. `rollback-checkpoint-stop-joined.json` in Task32's evidence binds that
+isolation boundary: integral89/gen90, no PENDING, native exit-15, actual CLI/
+runner waits. Execute one full279 qualification, then assess its measured
+readiness/component costs before any final80 decision. Task32 resume and
+final80 trials are not yet authorized.
 
 No full-size readiness qualification or final trial is authorized during the
 Task32 bulk experiment. All 80 trials and the 10s gate remain unproven. No

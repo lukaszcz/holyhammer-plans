@@ -37,9 +37,10 @@
 
 ## 2. Next unblocked task
 
-[TASK_32 — Static/incremental held-out measurements](TASK_32_heldout_paired_runs.md).
-Its full paired command is running. TASK_31's checked runtime and input snapshot
-are ready; timed trials await isolation. See [its handoff](HANDOFF_31.md).
+[TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
+One full279 integration qualification is authorized in isolation. TASK_32 is
+checkpoint-stopped with actual joins; resume its existing epoch afterward.
+See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
 
 ## 3. Completion log
 
