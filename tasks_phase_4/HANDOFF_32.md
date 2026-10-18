@@ -3,7 +3,40 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
-## Latest: reviewed replacement paired command is running
+## Latest: replacement stopped at a complete checkpoint for assembly reuse
+
+A single bounded native timing observation after approximately24h showed
+the remaining bottleneck: each generation repeats unchanged base merge,
+canonical comparison, source-integer decoding/validation and model metadata
+validation. Integral generation73 took789.53s in assembly versus9.16s for
+the streamed model certificate. Attribution is in
+`consumer-assembly-bottleneck-20261018.json` in the evidence directory.
+Waiting for all1412 transitions at this rate would take many days.
+
+Root's blocking inotify watcher stopped only the exact native pidfd after
+completion-published integral checkpoint ordinal74, at2026-10-18
+11:45:48.915UTC. The original owner joined exit1 at11:45:51.046UTC.
+The matching HEAD/PENDING digest is
+`97607e1299e64c5183d91128142c2e1511597fab`.
+Stop receipt: `consumer-optimization-stop-20261018.json`.
+Original Root completion waiter cell2092/session36344 and checkpoint-stop
+watcher session65347 both joined successfully and are closed. No paired
+process is running; the success-only reporter did not execute.
+Preserve all completed pairs, stores, checkpoints, old envelope/runtime
+and attempt receipts; no old outcome is claimed to use a later runtime.
+
+The author is preparing a source-only draft in
+`/tmp/holyhammer-task32-assembly-reuse-20261018`, no checks/build yet.
+Scope: opaque validated base/merge metadata, once-validated per-episode
+integer contributions, validated view/model ownership with unchanged count
+math, direct bounded chunk comparison, and explicitly linked execution
+epochs at the same physical store paths. Generic checks remain; changed
+delta/store/prefix/allowed-reference checks remain independent. An actual
+saved-boundary certificate/ranking qualification and early new assembly
+timings must precede another long continuation. Reuse prior passing
+evidence, do not repeat preparation or ATP measurements gratuitously.
+
+## Previous fixed consumer launch (now stopped)
 
 Fresh consumer creation joined exit0. Replacement paired started
 2026-10-17 10:57:48 UTC, all638 goals/seven profiles/1412 transitions,
@@ -16,20 +49,19 @@ Native SHA256:
 `412055746b1e3864d4f9c5a4b0ad6e985dd59f3fdb798a7b032023f92e160627`.
 Actual detached HOLDIR, explicit libcrypto and GC2/maxheap24576 agree
 with the reviewed bindings. Original preparation seal is unchanged.
-Author owns unified session50446 (agent-local); owner PID344836,
+Author's original unified session50446 was agent-local; owner PID344836,
 startticks470913435; GNUtime PID344838/startticks470913443.
-Wait for completion notifications, not routine status/log/resource polls.
-Do not start another command because an observation timeout occurs.
-The owning script records `consumer-paired.exit`, then only on exit0
-runs the frozen reporter once into `consumer-paired-report`. Both have
-durable command/exit/timing receipts. No Task32 acceptance is claimed.
+The recorded stop above is terminal, not an observation timeout.
+`consumer-paired.exit` is1; native attempt records exit-15 and failure.
+The owning script correctly skipped its success-only reporter. Durable
+command/exit/timing receipts remain. No Task32 acceptance is claimed.
 
 ## Original command failure and replacement qualification
 
 The original paired command joined with exit1 after 12:43:35. Cause:
 ENOSPC writing a disposable assembled-model cache. Root's completion
 waiter cell2006 joined; it is no longer a live handle. Its replacement is
-running as recorded above. Preserve `paired.exit`, driver/native logs and timing.
+also stopped as recorded above. Preserve `paired.exit`, driver/native logs and timing.
 
 The saved prefix has eight completed source units and twelve paired
 records (24 queries), all in integral. HEAD/PENDING agree at ordinal7,
