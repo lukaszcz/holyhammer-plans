@@ -25,8 +25,9 @@ process is running; the success-only reporter did not execute.
 Preserve all completed pairs, stores, checkpoints, old envelope/runtime
 and attempt receipts; no old outcome is claimed to use a later runtime.
 
-The author is preparing a source-only draft in
-`/tmp/holyhammer-task32-assembly-reuse-20261018`, no checks/build yet.
+The checked source is in
+`/tmp/holyhammer-task32-assembly-reuse-20261018`, authored leaf
+`b2ef1fd13e4c13d2a1cccacc1ad25705d7b45be4`.
 Scope: opaque validated base/merge metadata, once-validated per-episode
 integer contributions, validated view/model ownership with unchanged count
 math, direct bounded chunk comparison, and explicitly linked execution
@@ -54,12 +55,32 @@ and revised commands are `assembly-reuse-review-fixes.patch`,
 checks: five affected Python fixtures; detached T5 materialization;
 three HolyHammer build targets (selftest.uo, eval-restart-process.exe,
 phase4-consumer-process.exe); streaming actual/fallback, reuse and
-chronology harnesses; final cohort sealing. The sole active fixer is
-executing these checks sequentially and must clean owned scratch after
-each joined check. No full-size native qualification, epoch creation or
-experiment resume is authorized yet. Existing full input/suite and
-ordinary all8-episode run scope remain intact. The proven Python
+chronology harnesses; final cohort sealing. These checks passed; only the
+chronology fixture and its object were repeated after correcting a stale
+timing-phase expectation. Passing unrelated evidence was retained.
+Actual results are indexed in `assembly-validation-summary.json`;
+`ASSEMBLY-REUSE-CHECKED-REVIEW.md` reports no remaining findings.
+Owned scratch was removed after joined checks. The proven Python
 WorkerOwner lifecycle is reused for epoch attempts.
+
+Root authorized one saved paired/integral boundary qualification and
+explicit epoch creation, not actual paired continuation. It started at
+2026-10-18T12:48:32.666805Z; owner PID380463/startticks480217889,
+runner PID380460. The sole active fixer owns its completion wait.
+`assembly-epoch-create.command.json` and `.owner.json` contain the
+actual launch. Do not restart after an observation timeout. Inspect its
+joined parity/ranking, full-size timings and RSS before authorizing the
+experiment resume. Empty episode setups remain deferred to actual runs;
+the ordinary all8-episode scope is unchanged.
+
+Checked authored leaf: `b2ef1fd13e4c13d2a1cccacc1ad25705d7b45be4`.
+Detached runtime: `/tmp/holyhammer-task32-assembly-runtime-20261018`.
+`assembly-reuse-cohort.json` SHA256:
+`5dd62d49fd8b8606f498d5ac96f793c168816ec960f6753cb288c0434bc972c6`.
+Consumer executable SHA256:
+`a649aaea52d0172a6e618c5ba89ecfeef0c15ff0d8b8ec7c5a18312ce0880a0a`.
+The final cohort verifier covered4952 runtime bindings,110 source files,
+4242 retained dependencies and169 aliases without recapturing inputs.
 
 ## Previous fixed consumer launch (now stopped)
 
@@ -177,6 +198,13 @@ Keep W1's canonical base, W4's original sealed inputs/runtime, current
 Task31 checkout/readiness inputs, C4, detached runtime, C2's failed-policy
 source and active consumer run. Separate Alan R2 `/tmp/hh-r2-runs-*`
 directories are outside this work and were left untouched.
+
+On2026-10-18 Root also removed the obsolete Task29 stable-group-handle
+fixer and Phase4 Task29 ordered-merge fixer worktrees, approximately
+550MB allocated footprint. Their commits remain in Git; build logs and
+selftest evidence were retained under `retired-checkouts`. No current
+runtime symlink or active process depended on either path. Receipt:
+`obsolete-task29-checkouts-cleanup-20261018.json` in the evidence root.
 
 ## Retained implementation and reporting
 
