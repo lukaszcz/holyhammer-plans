@@ -34,7 +34,18 @@ TRACE1 qualification checks all 11 parity fields and work counts before any
 80-trial decision. The reused command owner records the setup freeze; this
 qualification plan freeze is distinct. Root must compare accepted plan/helper
 hashes once before its first mutation and retain actual seal/owner lineage.
-The proposal has no execution or bulk-stop authorization.
+Root subsequently authorized only its lightweight step 1 in parallel with the
+bulk experiment. Reseal joined exit 0 in 9.483s, peak RSS 42084KiB; the
+570 original input hashes are unchanged, with 564 immutable hardlinks and six
+private copies totaling 1310918 bytes. Ready consumer:
+`/tmp/holyhammer-task31-readiness-20261015/shared-normal-full279-qualification-20261018`.
+Its seal SHA256 is
+`6dd6072458c99d4864582b3afb2da4aba05e945f2ddfdbd0b1a8a0a3852ceda4`.
+`shared-normal-full279-reseal-checked.json` retains actual ownership/bindings;
+`SHARED-NORMAL-FULL279-RESEAL-REVIEW.md` clears the actual setup without reruns.
+Owned scratch was removed. Do not repeat reseal. Native observation/extraction
+steps 2/3 and any bulk stop remain unauthorized pending Root's isolation and
+launch decision.
 
 No full-size readiness qualification or final trial is authorized during the
 Task32 bulk experiment. All 80 trials and the 10s gate remain unproven. No

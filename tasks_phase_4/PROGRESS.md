@@ -38,8 +38,8 @@
 ## 2. Next unblocked task
 
 [TASK_32 — Static/incremental held-out measurements](TASK_32_heldout_paired_runs.md).
-Its full paired command is running. TASK_31 source work proceeds without
-overlapping timed trials; see [its handoff](HANDOFF_31.md).
+Its full paired command is running. TASK_31's checked runtime and input snapshot
+are ready; timed trials await isolation. See [its handoff](HANDOFF_31.md).
 
 ## 3. Completion log
 
