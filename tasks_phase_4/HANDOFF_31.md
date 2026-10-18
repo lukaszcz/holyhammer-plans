@@ -23,9 +23,18 @@ are bound. Focused fixture/setup corrections and a parentheses-only source
 correction preserved passing evidence; only failed or invalidated steps were
 repeated. All owned scratch was removed. `SHARED-NORMAL-CHECKED-REVIEW.md`
 cleared these deltas and actual evidence with no actionable findings or reruns.
-Root accepted this narrow integration cohort. The sole author now prepares
-the exact one-run full-size qualification plan against the original sealed
-inputs; that planning has no execution or bulk-stop authorization.
+Root accepted this narrow integration cohort. The one-run full-size plan is
+ready in `SHARED-NORMAL-FULL279-PLAN.md`, with exact commands/helpers in
+`shared-normal-full279-plan.json`. Its separate content-hash freeze is
+`46dde66a90257bd3ef939907f2c91970969c9618d812ba68e59694a21cc2d809`;
+`SHARED-NORMAL-FULL279-PLAN-REVIEW.md` found no actionable defects. Reuse the
+original sealed 570 input values through 564 immutable hardlinks and six
+private files; no new preparation or live-store copy/reset. One BASE-empty
+TRACE1 qualification checks all 11 parity fields and work counts before any
+80-trial decision. The reused command owner records the setup freeze; this
+qualification plan freeze is distinct. Root must compare accepted plan/helper
+hashes once before its first mutation and retain actual seal/owner lineage.
+The proposal has no execution or bulk-stop authorization.
 
 No full-size readiness qualification or final trial is authorized during the
 Task32 bulk experiment. All 80 trials and the 10s gate remain unproven. No
