@@ -25,10 +25,11 @@ the exact installer/cohort/configuration bindings for focused setup review
 BEFORE execution. Match the retained kernel configuration; do not assume defaults.
 
 The abandoned detached runtime
-`/tmp/holyhammer-task31-shared-runtime-20261018` may be removed as soon as its
-new-helper/input independence is established, retaining needed historical
-manifests/logs/export hashes and cleanup receipt. The actual runtime-binding
-decision is `shared-integration-runtime-binding-decision.json`. Preserve
+`/tmp/holyhammer-task31-shared-runtime-20261018` was removed after establishing
+new-helper/input independence; its historical manifests/logs/export hashes and
+`shared-normal-obsolete-runtime-cleanup.json` retain the evidence. The actual
+runtime-binding decision is `shared-integration-runtime-binding-decision.json`.
+Preserve
 original W4/C31/P31/C7/T7/R2 and reviewed source. Six narrow selectors remain
 required once the coherent runtime is ready; no new measurement is authorized.
 
@@ -92,7 +93,7 @@ Freeze and independently review the combined source BEFORE the first build.
 The authored shared port is frozen in `shared-integration-authored-port.patch`
 and reviewed in `SHARED-INTEGRATION-SOURCE-REVIEW.md`. Root validated two small
 findings: stale streaming-probe declaration/wrapper injection seams and four
-tools missing from the actual detached cohort file map. The sole fixer is
+tools missing from the actual detached cohort file map. The sole fixer
 corrected these, plus explicit owned TMPDIR setup/cleanup in the command plan.
 `SHARED-INTEGRATION-CORRECTION-REVIEW.md` clears all remaining source findings.
 No further concrete semantic issue was found in the reviewed representation,
