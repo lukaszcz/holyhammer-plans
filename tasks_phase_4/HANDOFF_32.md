@@ -3,7 +3,38 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
-## Latest: replacement stopped at a complete checkpoint for assembly reuse
+## Latest: saved-boundary qualification passed; recurring costs need reduction
+
+The single C5 qualification joined exit0 at2026-10-18T14:17:45.865Z,
+5353.198s elapsed, peak RSS28254880KiB (26.95GiB). Saved ordinal74,
+generation75 canonical/model/count/store and pre-release rankings matched;
+no new source units or ATP measurements ran. The additive epoch is sealed:
+`30c43d28f1c58fa3798a2c57dbb1407486d5bae49652d9d9497bd8b04b089854`.
+Its file SHA256 is
+`43b28936b47dfa4b1a9bbcd489ef60892d4b14ae1207fc5c39885f8b15d3982b`.
+Evidence: `ASSEMBLY-FULLSIZE-QUALIFICATION-HANDOFF.md` and
+`assembly-fullsize-qualification-analysis.json` in the evidence root.
+
+Assembly was519.638s including275.694s one-time bank acquisition, leaving
+243.944s generation work. Canonical size/render/digest cost119.558s,
+training views43.252s and construction/count validation58.165s; the model
+certificate cost8.785s separately. Captured-base validation/merge cost
+2618.677s once. Ordinary eager eight-state initialization also replaces
+the single bank and can require reacquisition; do not extrapolate a
+single-boundary peak into guaranteed full-run headroom.
+
+Root did not authorize actual paired continuation at this recurring cost.
+The sole fixer is preparing a NEW isolated C6 source-only draft to replace
+the canonical counting render with exact structural byte counts and
+replace repeated reverse-list membership scans with exact indexes.
+Keep both validation directions, generic/imported checks, duplicate
+behavior, ordering, all count arithmetic/model identity and bounded
+current cancellation. Separate model construction/count timing. No
+portableML/kernel rebuild, tests, materialization or new epoch execution
+is authorized before draft review. C5/T5 and their qualified epoch stay
+frozen; all completed experiment prefixes remain preserved.
+
+## Previous controlled stop and checked assembly reuse
 
 A single bounded native timing observation after approximately24h showed
 the remaining bottleneck: each generation repeats unchanged base merge,
@@ -66,11 +97,11 @@ WorkerOwner lifecycle is reused for epoch attempts.
 Root authorized one saved paired/integral boundary qualification and
 explicit epoch creation, not actual paired continuation. It started at
 2026-10-18T12:48:32.666805Z; owner PID380463/startticks480217889,
-runner PID380460. The sole active fixer owns its completion wait.
+runner PID380460. Both owners are now joined; that wait is closed.
 `assembly-epoch-create.command.json` and `.owner.json` contain the
-actual launch. Do not restart after an observation timeout. Inspect its
-joined parity/ranking, full-size timings and RSS before authorizing the
-experiment resume. Empty episode setups remain deferred to actual runs;
+actual launch and `.result.json` records successful completion. Do not
+repeat this qualification or resume C5. Empty episode setups remain
+deferred to actual runs;
 the ordinary all8-episode scope is unchanged.
 
 Checked authored leaf: `b2ef1fd13e4c13d2a1cccacc1ad25705d7b45be4`.
