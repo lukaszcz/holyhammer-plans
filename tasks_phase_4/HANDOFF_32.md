@@ -56,6 +56,20 @@ Consumer executable SHA256:
 Actual checked results: `ENCODING-INDEXES-CHECKED-HANDOFF.md` and
 `encoding-validation-summary.json`. Required source/runtime/receipts
 remain; all owned fixture scratch was cleaned after joins.
+
+The initial C6 create command joined exit1 after183.342s, before any
+candidate/native qualification: predecessor verification requires its
+bound control-tool paths, not identical files at the new C6 paths.
+Root inspected the predicate and selected the command-only correction:
+invoke C5/tools/hammer-phase4-epoch with the unchanged C6 cohort and
+arguments. All four control files are byte-identical. C5's bound control
+plane independently verifies/selects T6 through its actual cohort; no
+source change or extra tests are needed. The sole fixer owns this ONE
+corrected create and its completion wait. Preserve failed
+`encoding-epoch-create.*`; corrected receipts use
+`encoding-epoch-create-v2.*`. Later run/report must use the new epoch's
+bound C5 tools too. Never retry the erroneous C6-path command. No actual
+paired continuation is authorized before this qualification's result.
 C5/T5 and their qualified epoch stay frozen; all completed experiment
 prefixes remain preserved.
 
