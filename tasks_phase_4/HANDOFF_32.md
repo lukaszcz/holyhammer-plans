@@ -24,15 +24,25 @@ the single bank and can require reacquisition; do not extrapolate a
 single-boundary peak into guaranteed full-run headroom.
 
 Root did not authorize actual paired continuation at this recurring cost.
-The sole fixer is preparing a NEW isolated C6 source-only draft to replace
-the canonical counting render with exact structural byte counts and
-replace repeated reverse-list membership scans with exact indexes.
+The sole fixer prepared an isolated C6 draft to replace the canonical
+counting render with exact structural byte counts and repeated reverse-list
+membership scans with exact indexes.
 Keep both validation directions, generic/imported checks, duplicate
 behavior, ordering, all count arithmetic/model identity and bounded
-current cancellation. Separate model construction/count timing. No
-portableML/kernel rebuild, tests, materialization or new epoch execution
-is authorized before draft review. C5/T5 and their qualified epoch stay
-frozen; all completed experiment prefixes remain preserved.
+current cancellation and separate model construction/count timing.
+C6 is `/tmp/holyhammer-task32-encoding-indexes-20261018`; restoration
+baseline9b809831 is excluded from landing. The focused draft/command plan
+are `encoding-indexes-source-draft.patch` and
+`encoding-indexes-draft-plan.md`. Distinct source review found only a
+missing terminal harness selector case; Root validated its tiny correction
+in `encoding-indexes-completion-fix.patch`. Freeze-v2 records the fix.
+The sole fixer is now authorized to run the three-target detached T6 build
+and exactly two harnesses: task32-encoding-indexes and task32-reuse, then
+seal/verify the actual cohort. Retain unchanged passing C5 integration
+and W4 dependency evidence. No new full-size qualification, epoch creation,
+actual continuation or Task31 timing is authorized until checked review.
+C5/T5 and their qualified epoch stay frozen; all completed experiment
+prefixes remain preserved.
 
 ## Previous controlled stop and checked assembly reuse
 
