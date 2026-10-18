@@ -45,9 +45,21 @@ The frozen 24-file A+B draft received distinct source review in
 ordinary public entry needs its own safe operation scope, the opaque MePo
 proof must bind the effective ordered pool, planner control exceptions must
 cancel joined peers rather than become deferred data, and one record needs
-an explicit closed type. The sole fixer is addressing these as one source-only
-batch, with focused coverage inside the existing four selectors. No build,
-test, materialization or measurement is authorized until source rereview.
+an explicit closed type. All four are source-resolved after two focused
+rereviews; `PROOF-PLAN-TERMINAL-HANDOFF-REVIEW.md` clears the final complete-child
+control notification. The v3 patch/freezes and preceding reviews remain in
+the evidence root. No build/test/materialization/measurement has run.
+
+Root authorized the sole author to integrate in NEW isolated
+`/tmp/holyhammer-task31-shared-integration-20261018`, preserving reviewed N31.
+Port only Task32's seven authored leaves into N31: C7's whole tree predates the
+CompactData/C.t representation and would remove required modules. Retain both
+sets of proof/store/streaming/error contracts, with separate restoration
+baseline excluded from landing. See `proof-plan-draft-plan-v3-amendment.md`.
+Freeze and independently review the combined source BEFORE the first build.
+The affected cohort is one four-target build, four Task31 selectors and one
+existing task32-reuse selector for the changed dependency integration; no
+broad reruns. Retarget helpers to the actual combined source/freeze first.
 
 ## Required acceptance remains unchanged
 
