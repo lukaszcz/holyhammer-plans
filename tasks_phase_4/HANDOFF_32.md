@@ -36,11 +36,26 @@ are `encoding-indexes-source-draft.patch` and
 `encoding-indexes-draft-plan.md`. Distinct source review found only a
 missing terminal harness selector case; Root validated its tiny correction
 in `encoding-indexes-completion-fix.patch`. Freeze-v2 records the fix.
-The sole fixer is now authorized to run the three-target detached T6 build
-and exactly two harnesses: task32-encoding-indexes and task32-reuse, then
-seal/verify the actual cohort. Retain unchanged passing C5 integration
-and W4 dependency evidence. No new full-size qualification, epoch creation,
-actual continuation or Task31 timing is authorized until checked review.
+The detached build and both focused harnesses passed: encoding/indexes
+14.021s, reuse17.040s. A fixture-only equality-shadow static error was
+corrected with explicit string predicates; only selftest.uo and the failed
+invocation were repeated. Passing export/production evidence was retained.
+The actual cohort verification passed. Checked authored leaf:
+`6feb248e77a58413dcd82daba389d9d877425e24` (only this leaf lands).
+`ENCODING-INDEXES-CHECKED-REVIEW.md` closes all findings. Root authorized
+one saved paired/integral qualification and successor epoch creation,
+explicitly naming the sealed C5 predecessor and original C4 joined-stop
+receipt. The sole fixer owns that command and its completion wait; no
+actual continuation or Task31 timing is authorized. Retain unchanged
+passing C5 integration and W4 dependency evidence.
+T6: `/tmp/holyhammer-task32-encoding-runtime-20261018`.
+`encoding-indexes-cohort.json` SHA256:
+`db97f12e90b14bfd73280f3b31ce5de2e0822dac1931598156cc9d396be52641`.
+Consumer executable SHA256:
+`da5806b3ca5d10022c842605a4157ad513a562ddc51e89ad52d9f0704995e646`.
+Actual checked results: `ENCODING-INDEXES-CHECKED-HANDOFF.md` and
+`encoding-validation-summary.json`. Required source/runtime/receipts
+remain; all owned fixture scratch was cleaned after joins.
 C5/T5 and their qualified epoch stay frozen; all completed experiment
 prefixes remain preserved.
 
