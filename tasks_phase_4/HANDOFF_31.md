@@ -52,14 +52,28 @@ the evidence root. No build/test/materialization/measurement has run.
 
 Root authorized the sole author to integrate in NEW isolated
 `/tmp/holyhammer-task31-shared-integration-20261018`, preserving reviewed N31.
+Reviewed N31 leaf is `cc88475476e8327aba5e493154f3cad2f2bcdd30`, tree
+`fcbe163ca95fd1acc32469608b61957db84c238e`; the shared restoration baseline is
+`cda24f01c41791c98f478a73f07c0b6eb51dd67e`, excluded from landing.
 Port only Task32's seven authored leaves into N31: C7's whole tree predates the
 CompactData/C.t representation and would remove required modules. Retain both
 sets of proof/store/streaming/error contracts, with separate restoration
 baseline excluded from landing. See `proof-plan-draft-plan-v3-amendment.md`.
 Freeze and independently review the combined source BEFORE the first build.
-The affected cohort is one four-target build, four Task31 selectors and one
-existing task32-reuse selector for the changed dependency integration; no
-broad reruns. Retarget helpers to the actual combined source/freeze first.
+The authored shared port is frozen in `shared-integration-authored-port.patch`
+and reviewed in `SHARED-INTEGRATION-SOURCE-REVIEW.md`. Root validated two small
+findings: stale streaming-probe declaration/wrapper injection seams and four
+tools missing from the actual detached cohort file map. The sole fixer is
+correcting these, plus explicit owned TMPDIR setup/cleanup in the command plan.
+No further concrete semantic issue was found in the reviewed representation,
+prepared/store/model/streaming adaptations; execution remains pending.
+
+The affected cohort is one four-target build and SIX existing narrow selectors:
+task31-construct, task31-reuse, task31-selector-reuse, task31-native,
+task32-reuse and task31-stream. The last directly exercises the repaired
+generated-source adapter/native union; old passing evidence cannot execute
+its new injection seams. No broad reruns. Retarget helpers to the actual
+combined source/freeze first; only authorize execution after correction review.
 
 ## Required acceptance remains unchanged
 
