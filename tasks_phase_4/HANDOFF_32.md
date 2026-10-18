@@ -27,9 +27,13 @@ Neither failed step sent TERM/CONT. Focused reviewed v2 permits an absent
 cursor only for epoch-bound zero bytes plus SHA256(empty), retaining all
 boundary and signal guards. `ROLLBACK-HELD-RESOLUTION-V2-REVIEW.md`,
 `rollback-held-resolution-v2.json` and its actual wait retain the correction.
-Root now authorized Task31's already-reviewed full279 steps2/3 only;
-no Task32 resume or final80 readiness trials are yet authorized. Batch
-justified readiness work in this isolated slot before the same-epoch resume.
+Root authorized Task31's full279 steps2/3; the first attempt failed before
+load on an omitted declared ML dependency. Its complete selected-loader
+closure repair and one extractor-path correction are now independently
+reviewed. Root authorized one corrected qualification under the new cohort/
+consumer; see HANDOFF_31.md. No Task32 resume or final80 readiness trials are
+yet authorized. Batch justified readiness work in this isolated slot before
+the same-epoch resume.
 
 The C7 qualification joined exit0 at2026-10-18T18:09:30.653Z,6090.545s,
 peak RSS27309268KiB. Exact saved parity passed. Generation assembly minus

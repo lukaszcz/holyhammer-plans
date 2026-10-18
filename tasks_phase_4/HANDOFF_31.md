@@ -6,6 +6,37 @@ stopped with actual owner joins so readiness qualification can run in isolation.
 
 ## Current checked integration
 
+Latest: the first full279 qualification failed before the theory-load timing
+boundary because the normal runtime omitted a selected theory's declared
+MLdepLib dependency. The invalid raw result and old consumer/seal are retained;
+no readiness/parity/work-count result came from that attempt.
+
+The complete selected-theory/parent loader closure has now been repaired:
+4100 files,2520 loader nodes,154 qualified ui/uo additions totaling43335 bytes,
+zero unresolved declarations. Original R1 object_stems, all570 input values,
+current source, heaps, exports and provider remain unchanged. No theory proof,
+preparation, build or six-selector rerun was needed. `SHARED-NORMAL-SELECTED-
+CLOSURE-HANDOFF.md` and its checked JSON retain actual joined repair/reseal
+receipts and cleanup. New actual cohort SHA256:
+`aed68ce519c4e37bb0d057436bd78166fbf850da4695cd881ab7c53e02b1bfdf`.
+`SHARED-NORMAL-SELECTED-CLOSURE-REVIEW.md` accepted the repair but caught one
+stale extractor consumer path. It is fixed; the focused R1 review has no
+remaining findings. Prior draft seal/helper/freeze lineage is preserved.
+
+Current consumer:
+`/tmp/holyhammer-task31-readiness-20261015/shared-normal-full279-closure-qualification-20261018`.
+Amended seal SHA256:
+`478031d23f17aa2d02192cb6b721bdf0ba00ce7a647edae10714faa5c029fe26`.
+Current plan freeze SHA256:
+`cf3d10cd6525cb7041f2d0a81dad91b2956fed3b1ac69db28284a32380f97f00`.
+Root authorized ONLY remaining observe/extract steps of
+`shared-normal-full279-closure-plan.json`: one full279 TRACE1 qualification,
+original timing/GC/provider/all11 parity/counters/monitor joins. Do not repeat
+reseal or closure checks. Await actual joined result before deciding final80.
+Task32 stays checkpoint-stopped in its same epoch. No gate completion claimed.
+
+The following records the preceding normal integration and first consumer.
+
 The genuine normal runtime and all six focused checks passed. Private authored
 leaf `d1663b97953e778045e72961bff22f91c798e2d7`, tree
 `16c37f6f1e5250a91154e8c0b5f30432c2c33a71`, excludes restoration parent
