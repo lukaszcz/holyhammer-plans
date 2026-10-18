@@ -4,6 +4,34 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32's full paired continuation runs
 independently. Timed readiness trials must not overlap that bulk work.
 
+## Current runtime setup decision
+
+The shared four-target build passed after correcting retained AI/HFS loader
+closure (16.620s,860008KiB), but its first construct fixture failed before the
+generated fixture because the copied W4 launcher/heap retained W4's Globals
+root. The native fixture also requires truthful matching Systeml/Globals/root
+identities. All jobs joined and owned scratch was cleaned; no selector passed
+and no final cohort or readiness observation exists.
+
+Root chose a normally configured runtime in the FULL shared source worktree
+`/tmp/holyhammer-task31-shared-integration-20261018`, with its genuine configured
+Systeml/Globals/Holpath identity. Do not patch source helpers or assertions to
+hide old baked roots, shadow structures or relabel the failed detached runtime.
+`shared-integration-normal-runtime-plan.md` and its JSON contain the reviewed
+normal configure and exact standard state0/numheap/hol.state recipes. Reuse
+qualified theory archives and unchanged kernel/platform/prover evidence; no
+theory proof regeneration or broad validation. The sole author is preparing
+the exact installer/cohort/configuration bindings for focused setup review
+BEFORE execution. Match the retained kernel configuration; do not assume defaults.
+
+The abandoned detached runtime
+`/tmp/holyhammer-task31-shared-runtime-20261018` may be removed as soon as its
+new-helper/input independence is established, retaining needed historical
+manifests/logs/export hashes and cleanup receipt. The actual runtime-binding
+decision is `shared-integration-runtime-binding-decision.json`. Preserve
+original W4/C31/P31/C7/T7/R2 and reviewed source. Six narrow selectors remain
+required once the coherent runtime is ready; no new measurement is authorized.
+
 ## Current source-only architecture batch
 
 Read-only analysis is retained at
@@ -81,8 +109,8 @@ outer small-harness heap capped at2048MiB. Each actual result/owner/log and
 source/runtime/provider binding must be retained. Preserve passing evidence;
 fix and retry only concrete failed/invalidated checks. Clean each recorded owned
 tmp/scratch root after actual join and evidence retention. No broad reruns or
-full-size/timed work. The new detached runtime is
-`/tmp/holyhammer-task31-shared-runtime-20261018`.
+full-size/timed work. The initially detached runtime is superseded by the
+normal-root decision above.
 
 One launch scheduling observation (not periodic monitoring) is retained in
 `shared-integration-launch-memory.json`: inherited32GiB limit, about25.8GiB
