@@ -19,6 +19,12 @@ token bounded wire reader; preparation of actual current inputs while COMPLETE
 strict catalog decoding runs; one subset-bound validated selection projection
 shared by training/model/selector and a joined dependency DAG. The passing C
 runtime/source/cohorts/consumers and stopped Task32 C7 epoch stay frozen.
+Author reports the new source worktree is
+`/tmp/holyhammer-task31-owned-dag-20261018`, branch
+`task31-owned-dag-20261018` from origin/develop, with exact accepted d1663b9 tree
+restored in excluded baseline `4300dee07`. Wire/catalog and budgeted actual
+input preparation drafts are written; subset projection/DAG/fixtures remain
+in progress. This is not a frozen or reviewed source cohort yet.
 
 Preserve every exact comparison, typed owner/subset/currentness/duplicate/order/
 alias/model/store/restart check and generic/effectful fallback. No partial-
