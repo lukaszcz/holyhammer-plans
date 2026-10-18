@@ -41,7 +41,8 @@ readers or repeat process/log checks. Functions store keys are
 `task32RollbackCompletionWatcher` and `task32RollbackFirstUnitsWatcher`.
 The author ended its launch turn; do not wait its old qualification handles.
 Task31's genuine normal-root runtime and six focused checks have now passed;
-the sole distinct reviewer audits the checked cohort and focused corrections.
+the checked review cleared its cohort and focused corrections. The sole author
+prepares its next full-size qualification plan without execution authorization.
 See HANDOFF_31.md. No second corpus process, timed readiness or runner discovery;
 Task32 remains immutable.
 Task32 source/kernel/prover/runtime data and active stores remain frozen.

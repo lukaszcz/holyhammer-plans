@@ -21,8 +21,11 @@ Construct, reuse, selector reuse, native SMALL, Task32 reuse and stream passed.
 Normal configure and three stock heaps passed; all actual exports and aliases
 are bound. Focused fixture/setup corrections and a parentheses-only source
 correction preserved passing evidence; only failed or invalidated steps were
-repeated. All owned scratch was removed. The distinct checked reviewer now
-audits these deltas and actual evidence without rerunning checks.
+repeated. All owned scratch was removed. `SHARED-NORMAL-CHECKED-REVIEW.md`
+cleared these deltas and actual evidence with no actionable findings or reruns.
+Root accepted this narrow integration cohort. The sole author now prepares
+the exact one-run full-size qualification plan against the original sealed
+inputs; that planning has no execution or bulk-stop authorization.
 
 No full-size readiness qualification or final trial is authorized during the
 Task32 bulk experiment. All 80 trials and the 10s gate remain unproven. No
