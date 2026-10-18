@@ -40,8 +40,9 @@ both sessions. It blocks on their output pipes; do not create competing
 readers or repeat process/log checks. Functions store keys are
 `task32RollbackCompletionWatcher` and `task32RollbackFirstUnitsWatcher`.
 The author ended its launch turn; do not wait its old qualification handles.
-The sole agent now fixes the separately reviewed Task31 source draft; see
-HANDOFF_31.md. No builds/tests/timing/runner discovery run while bulk executes.
+The sole agent is authorized for the separately reviewed Task31 integration's
+bounded untimed build/check cohort; see HANDOFF_31.md. One light low-priority
+job at a time, no second corpus process, no timed readiness or runner discovery.
 Task32 source/kernel/prover/runtime data and active stores remain frozen.
 
 After actual command exit0, run pinned C5/tools/hammer-phase4-report

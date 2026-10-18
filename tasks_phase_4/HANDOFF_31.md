@@ -37,7 +37,8 @@ Proof reuse is restricted to current owned Metrics/Cell operations with
 immutable owner/address tags and checked metadata prefixes; generic,
 nested and foreign callback paths retain existing checks. Early MePo
 uses existing joined-map ownership with a divided bounded worker budget.
-No draft check or measurement is authorized yet. All80 final observations
+Source reviews are complete and the bounded untimed cohort below is authorized.
+No full-size or timed measurement is authorized. All80 final observations
 remain required; no Task31 acceptance completion is certified.
 
 The frozen 24-file A+B draft received distinct source review in
@@ -64,16 +65,29 @@ The authored shared port is frozen in `shared-integration-authored-port.patch`
 and reviewed in `SHARED-INTEGRATION-SOURCE-REVIEW.md`. Root validated two small
 findings: stale streaming-probe declaration/wrapper injection seams and four
 tools missing from the actual detached cohort file map. The sole fixer is
-correcting these, plus explicit owned TMPDIR setup/cleanup in the command plan.
+corrected these, plus explicit owned TMPDIR setup/cleanup in the command plan.
+`SHARED-INTEGRATION-CORRECTION-REVIEW.md` clears all remaining source findings.
 No further concrete semantic issue was found in the reviewed representation,
-prepared/store/model/streaming adaptations; execution remains pending.
+prepared/store/model/streaming adaptations.
 
 The affected cohort is one four-target build and SIX existing narrow selectors:
 task31-construct, task31-reuse, task31-selector-reuse, task31-native,
 task32-reuse and task31-stream. The last directly exercises the repaired
 generated-source adapter/native union; old passing evidence cannot execute
 its new injection seams. No broad reruns. Retarget helpers to the actual
-combined source/freeze first; only authorize execution after correction review.
+combined source/freeze first. Root has now authorized that single cohort under
+the reviewed command owner, with two build workers, low process priority and
+outer small-harness heap capped at2048MiB. Each actual result/owner/log and
+source/runtime/provider binding must be retained. Preserve passing evidence;
+fix and retry only concrete failed/invalidated checks. Clean each recorded owned
+tmp/scratch root after actual join and evidence retention. No broad reruns or
+full-size/timed work. The new detached runtime is
+`/tmp/holyhammer-task31-shared-runtime-20261018`.
+
+One launch scheduling observation (not periodic monitoring) is retained in
+`shared-integration-launch-memory.json`: inherited32GiB limit, about25.8GiB
+anonymous memory and5.0GiB inactive reclaimable file cache. Only one light job
+at a time fits this policy; a second full-corpus process is not authorized.
 
 ## Required acceptance remains unchanged
 
@@ -143,7 +157,7 @@ the budget; no speedup is assumed.
 
 Task 32's full paired command is running independently from Task 30's seal;
 see HANDOFF_32.md for its actual owner and completion notifications. Task 31
-continues source-only work on the substantial A+B change above. No timed
+continues the bounded untimed integration checks on the A+B change above. No timed
 readiness trial may overlap bulk work. Retain all unmet criteria and do not
 mark the phase complete. Do not rediscover runners or repeat preparation.
 
