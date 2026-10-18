@@ -3,7 +3,57 @@
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 
-## Latest: saved-boundary qualification passed; recurring costs need reduction
+## Latest: full paired continuation running under qualified C7
+
+The C7 qualification joined exit0 at2026-10-18T18:09:30.653Z,6090.545s,
+peak RSS27309268KiB. Exact saved parity passed. Generation assembly minus
+separately logged bank acquisition is205.998s vsC5243.944s; canonical
+81.678s, construction1.918s and original count validation56.589s.
+The selected epoch is
+`03eac92d59284b8712759fc1b48029c3ff1d62fc19004dd5f1c0d22cf80107ad`,
+descriptor SHA256
+`3f4bb926d7f49eeb493a4bd906c5380042cbebbee5f6c23e639b2d035b3ec7b1`.
+See `ROLLBACK-FULLSIZE-QUALIFICATION-HANDOFF.md` and
+`rollback-fullsize-qualification-analysis.json`. Qualification waits closed.
+
+Root authorized and the author launched ONE actual full paired
+continuation at2026-10-18T18:12:52.501Z. CLI PID391265/startticks482163873;
+durable detached runner PID391264/startticks482163870 owns child.wait.
+Actual command/owner: `rollback-paired.command.json` and `.owner.json`.
+All8episodes/638goals/1412transitions/7profiles, interval0, same R2 stores,
+next ordinal75. No profiles filter, reset/copy or restarted arm.
+Pinned C5/tools/hammer-phase4-epoch controls frozen T7 via this epoch.
+Expected attempt1: R2/logs/paired-0001.log and .execution.json.
+The actual joined result will be `rollback-paired.result.json`; no automatic
+reporter runs. Do not launch another continuation after an observation
+timeout or infer terminal status from silence.
+
+Root verified/attached exact CLI and runner pidfds; blocking completion
+watcher unified session27516 waits for runner exit and checks its actual
+joined receipt. Read-only first-two-unit observer session67320 uses
+inotify on attempt log and the frozen C5 checkpoint decoder, no periodic
+reads. It retains actual ordinals75/76 and generation/query timings in
+`rollback-paired-first-units.json`. Root completion evidence:
+`rollback-paired.root-adoption.json` then `.root-completion.json`.
+The author ended its launch turn; do not wait its old qualification handles.
+The sole agent now performs READ-ONLY Task31 source/profile architecture
+analysis, no edits/build/tests/timing/runner discovery while bulk executes.
+Source/kernel/prover/runtime data and active stores remain frozen.
+
+After actual command exit0, run pinned C5/tools/hammer-phase4-report
+ONCE with R2/consumer-envelope.json, this explicit epoch, arm paired;
+audit complete outcomes/timelines/certificates/losses before acceptance.
+Task32 remains incomplete; no main source or completion-log commit yet.
+
+The rejected unused C6 source worktree and T6 detached runtime were
+removed after current-T7 metadata and active-reference checks, about
+1.27GB allocated footprint. Their authored Git commit/branch, historical
+cohort/epoch/qualification/performance receipts and small build logs are
+retained. Cleanup: `rejected-encoding-runtime-cleanup-20261018.json`.
+Do not attempt to rerun the rejected C6 runtime. C5 control source and T5
+baseline, W4 sealed inputs, C31/P31, C7/T7 and current R2 remain intact.
+
+## Earlier qualification and rejected membership-index experiment
 
 The corrected C5-control/C6-native creation joined exit0 after5170.047s,
 peak RSS28100660KiB (26.80GiB). Saved canonical/model/count/store/ranking
