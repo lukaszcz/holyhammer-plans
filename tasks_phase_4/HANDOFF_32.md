@@ -40,9 +40,9 @@ both sessions. It blocks on their output pipes; do not create competing
 readers or repeat process/log checks. Functions store keys are
 `task32RollbackCompletionWatcher` and `task32RollbackFirstUnitsWatcher`.
 The author ended its launch turn; do not wait its old qualification handles.
-The sole agent now performs READ-ONLY Task31 source/profile architecture
-analysis, no edits/build/tests/timing/runner discovery while bulk executes.
-Source/kernel/prover/runtime data and active stores remain frozen.
+The sole agent now fixes the separately reviewed Task31 source draft; see
+HANDOFF_31.md. No builds/tests/timing/runner discovery run while bulk executes.
+Task32 source/kernel/prover/runtime data and active stores remain frozen.
 
 After actual command exit0, run pinned C5/tools/hammer-phase4-report
 ONCE with R2/consumer-envelope.json, this explicit epoch, arm paired;
@@ -56,6 +56,12 @@ cohort/epoch/qualification/performance receipts and small build logs are
 retained. Cleanup: `rejected-encoding-runtime-cleanup-20261018.json`.
 Do not attempt to rerun the rejected C6 runtime. C5 control source and T5
 baseline, W4 sealed inputs, C31/P31, C7/T7 and current R2 remain intact.
+
+Seven obsolete Task28/29 worktree shells were also removed after confirming
+they contained no regular files and had no active process references,
+freeing26,165,248 allocated bytes. Their symlink inventories remain in
+`obsolete-worktree-shells-cleanup-20261018.json`. Current inputs and evidence
+were preserved; no new scratch directory was created for cleanup.
 
 ## Earlier qualification and rejected membership-index experiment
 

@@ -28,7 +28,7 @@ semantic/ownership fixtures in this ONE batch. Return the frozen draft and
 exact narrow plan for distinct review before any build/test/materialization
 or native measurement. Preserve accepted C31/P31, Task30's seal and all
 current C7/T7/Task32 state. No runner/resource discovery or new preparation.
-All80 final observations and every acceptance criterion below remain unmet.
+All80 final observations remain required; no acceptance completion is certified.
 
 Candidate source: `/tmp/holyhammer-task31-proof-plan-20261018`, exact
 accepted C31 restoration baseline
@@ -39,6 +39,15 @@ nested and foreign callback paths retain existing checks. Early MePo
 uses existing joined-map ownership with a divided bounded worker budget.
 No draft check or measurement is authorized yet. All80 final observations
 remain required; no Task31 acceptance completion is certified.
+
+The frozen 24-file A+B draft received distinct source review in
+`evidence/PROOF-PLAN-DRAFT-REVIEW.md`. Root validated all four findings:
+ordinary public entry needs its own safe operation scope, the opaque MePo
+proof must bind the effective ordered pool, planner control exceptions must
+cancel joined peers rather than become deferred data, and one record needs
+an explicit closed type. The sole fixer is addressing these as one source-only
+batch, with focused coverage inside the existing four selectors. No build,
+test, materialization or measurement is authorized until source rereview.
 
 ## Required acceptance remains unchanged
 
@@ -106,11 +115,11 @@ memory limit was 32 GiB; the requested 50 GB/12-core runner has not been
 identified. A different runner also needs actual measurement to prove
 the budget; no speedup is assumed.
 
-The user has been asked for Linux SSH/CI connection details. No build,
-benchmark or other external command remains running. Continue the
-independent Task 32 work from Task 30's seal. Resume Task 31 when there
-is a concrete substantial improvement or another accessible runner;
-retain all unmet criteria and do not mark the phase complete.
+Task 32's full paired command is running independently from Task 30's seal;
+see HANDOFF_32.md for its actual owner and completion notifications. Task 31
+continues source-only work on the substantial A+B change above. No timed
+readiness trial may overlap bulk work. Retain all unmet criteria and do not
+mark the phase complete. Do not rediscover runners or repeat preparation.
 
 During implementation, batch edits and run only affected harnesses.
 Retain passing evidence for unchanged components. Use completion
