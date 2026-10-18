@@ -45,12 +45,21 @@ dispatched the sole active fixer
 qualify only nonempty saved episode prefixes; require explicit epoch in
 reporting after selection; retire/join failed native attempts before
 terminal cursors; preserve bounded current-callback metadata comparison;
-and test the changed64KiB streaming boundaries. The fixer is editing
-source only in C5. No checks, build, materialization or full-size native
-qualification has started. Review the focused fixes/command plan before
-authorizing commands. Existing full input/suite and ordinary all8-episode
-run scope remain intact. Reuse the proven Python WorkerOwner lifecycle
-for epoch attempts; do not invent another ownership framework.
+and test the changed64KiB streaming boundaries. All five are now closed
+by focused distinct review in `ASSEMBLY-REUSE-FIX-REVIEW.md`, including
+the final exact-attempt reconciliation binding correction. Fix patches
+and revised commands are `assembly-reuse-review-fixes.patch`,
+`assembly-reuse-reconciliation-scope-fix.patch` and
+`assembly-reuse-review-fix-plan.md`. Root approved the frozen narrow
+checks: five affected Python fixtures; detached T5 materialization;
+three HolyHammer build targets (selftest.uo, eval-restart-process.exe,
+phase4-consumer-process.exe); streaming actual/fallback, reuse and
+chronology harnesses; final cohort sealing. The sole active fixer is
+executing these checks sequentially and must clean owned scratch after
+each joined check. No full-size native qualification, epoch creation or
+experiment resume is authorized yet. Existing full input/suite and
+ordinary all8-episode run scope remain intact. The proven Python
+WorkerOwner lifecycle is reused for epoch attempts.
 
 ## Previous fixed consumer launch (now stopped)
 
