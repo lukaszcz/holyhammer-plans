@@ -1,8 +1,34 @@
 # TASK_31 — Incomplete readiness gate
 
-Status: blocked on the unmet engineering budget. No completion-log entry
-or Task 31 landing is claimed. Task 32 depends on completed Task 30 and
-can proceed independently while benchmark runner details are pending.
+Status: in progress; the engineering budget remains unmet. No completion-log
+entry or Task31 landing is claimed. Task32's full paired continuation runs
+independently. Timed readiness trials must not overlap that bulk work.
+
+## Current source-only architecture batch
+
+Read-only analysis is retained at
+`/tmp/holyhammer-task31-readiness-20261015/evidence/next-substantial-design-20261018.md`.
+The accepted compact reader already uses native SHA1; Task32's structural
+JSON sizing is outside this hot path. Do not port those as speculative fixes.
+
+Root authorized the sole implementation agent to prepare a NEW isolated
+source-only batch: carry exact checked-arena/Source/validated-row ownership
+through composite metadata, assembly and selector projections, and schedule
+model-independent MePo after validated Base inputs but before NB/derived
+completion. Use the same public query-plan path for holyHammer and readiness.
+Preserve original timing boundary, every live/raw-input/freshness/relationship/
+duplicate/order check, arbitrary-input fallback, counts/TF-IDF/kNN semantics,
+current bounded callbacks and async error/retirement/join behavior. Owner plus
+arena address establishes reuse; no full-canonical-string indexes or
+harness-only shortcut. Keep one bounded task budget without nested pools.
+
+Measured support and inferred savings are separate in the proposal; it does
+not prove a10s solution. Add focused work counters/substage attribution and
+semantic/ownership fixtures in this ONE batch. Return the frozen draft and
+exact narrow plan for distinct review before any build/test/materialization
+or native measurement. Preserve accepted C31/P31, Task30's seal and all
+current C7/T7/Task32 state. No runner/resource discovery or new preparation.
+All80 final observations and every acceptance criterion below remain unmet.
 
 ## Required acceptance remains unchanged
 
