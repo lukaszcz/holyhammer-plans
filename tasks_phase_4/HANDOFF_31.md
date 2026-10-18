@@ -4,6 +4,36 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
 stopped with actual owner joins so readiness qualification can run in isolation.
 
+## Current source batch
+
+One source-unchanged GC16 diagnostic passed all correctness/ownership checks:
+readiness20.833041s, peak RSS18110988288B. Whole-process GC REAL3.342s versus
+CPU11.388s; there is no post-load marker, so no timed GC attribution or old8GiB
+GC estimate is claimed. `SHARED-NORMAL-FULL279-GC16-RESULT.md` and its checked
+review have no findings; complete GC log/raw/seal/results are retained and all
+six retired scratch roots removed. No second heap trial or final80 was run.
+
+Root accepted the diagnostic and authorized the coherent SOURCE-ONLY batch in
+`next-owned-dag-design-20261018.md` in a NEW isolated worktree: explicit trusted-
+token bounded wire reader; preparation of actual current inputs while COMPLETE
+strict catalog decoding runs; one subset-bound validated selection projection
+shared by training/model/selector and a joined dependency DAG. The passing C
+runtime/source/cohorts/consumers and stopped Task32 C7 epoch stay frozen.
+
+Preserve every exact comparison, typed owner/subset/currentness/duplicate/order/
+alias/model/store/restart check and generic/effectful fallback. No partial-
+catalog trust, digest shortcuts, outside-timer precompute or harness exception.
+One inherited12-worker budget, one arena and <=4GiB charged prepared objects;
+above cap decline the optimization. Control failures cancel/join all peers;
+ordinary failures retain original seams and primary-error precedence.
+
+Return a frozen authored source draft and affected narrow validation plan for
+distinct review before ANY new build/runtime setup/test/native run. Future normal
+qualification policy is GC8/min16384/max24576 with GC debug OFF and the original
+570 inputs/timer/provider/parity. Proposed9.8–11.8s source budget is conditional,
+not measured or guaranteed. Final80 remains0/80 and the10s gate unmet. No Task31
+landing, Task32 resume or new corpus preparation is authorized.
+
 ## Current checked integration
 
 The first full279 qualification failed before the theory-load timing

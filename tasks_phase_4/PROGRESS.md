@@ -38,8 +38,9 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Full279 integration passed at22.251s; the10s/final80 gate remains unmet.
-Next: source-backed optimization of measured serial stages. TASK_32 remains
+Full279 integration passed; one GC16 diagnostic reached20.833s, above10s.
+Next: source-only batch for decoding, validated reuse and scheduling. Final80
+remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
 

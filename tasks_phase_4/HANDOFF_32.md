@@ -32,7 +32,8 @@ load on an omitted declared ML dependency. Its complete selected-loader
 closure repair and one extractor-path correction are now independently
 reviewed. Root authorized one corrected qualification under the new cohort/
 consumer. It passed exact correctness/joins at22.251s but misses10s; Root
-requested the next source-only measured optimization design. See HANDOFF_31.md.
+accepted one GC16 diagnostic at20.833s and authorized the next source-only
+decoding/reuse/DAG batch in a new isolated worktree. See HANDOFF_31.md.
 No Task32 resume or final80 readiness trials are yet authorized. Batch justified readiness work in this isolated slot before
 the same-epoch resume.
 
