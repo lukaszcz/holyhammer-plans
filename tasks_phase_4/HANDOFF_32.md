@@ -36,6 +36,22 @@ saved-boundary certificate/ranking qualification and early new assembly
 timings must precede another long continuation. Reuse prior passing
 evidence, do not repeat preparation or ATP measurements gratuitously.
 
+The completed C5 source draft and exact narrow command proposal are
+`assembly-reuse-draft.patch` and `assembly-reuse-draft-plan.md` in the
+evidence directory. Distinct source review (before compilation) is
+`ASSEMBLY-REUSE-DRAFT-REVIEW.md`. Root validated all five findings and
+dispatched the sole active fixer
+`/root/phase4_task32_assembly_reuse_review_fixer_20261018`:
+qualify only nonempty saved episode prefixes; require explicit epoch in
+reporting after selection; retire/join failed native attempts before
+terminal cursors; preserve bounded current-callback metadata comparison;
+and test the changed64KiB streaming boundaries. The fixer is editing
+source only in C5. No checks, build, materialization or full-size native
+qualification has started. Review the focused fixes/command plan before
+authorizing commands. Existing full input/suite and ordinary all8-episode
+run scope remain intact. Reuse the proven Python WorkerOwner lifecycle
+for epoch attempts; do not invent another ownership framework.
+
 ## Previous fixed consumer launch (now stopped)
 
 Fresh consumer creation joined exit0. Replacement paired started
