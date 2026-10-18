@@ -30,6 +30,16 @@ or native measurement. Preserve accepted C31/P31, Task30's seal and all
 current C7/T7/Task32 state. No runner/resource discovery or new preparation.
 All80 final observations and every acceptance criterion below remain unmet.
 
+Candidate source: `/tmp/holyhammer-task31-proof-plan-20261018`, exact
+accepted C31 restoration baseline
+`e8a6048abbfc83dbdb5cebd009a54c924f555ae2` (exclude from landing).
+Proof reuse is restricted to current owned Metrics/Cell operations with
+immutable owner/address tags and checked metadata prefixes; generic,
+nested and foreign callback paths retain existing checks. Early MePo
+uses existing joined-map ownership with a divided bounded worker budget.
+No draft check or measurement is authorized yet. All80 final observations
+remain required; no Task31 acceptance completion is certified.
+
 ## Required acceptance remains unchanged
 
 The sealed whole-stdlib profile requires 20 fresh processes in each of

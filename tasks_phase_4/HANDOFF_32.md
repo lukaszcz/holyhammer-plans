@@ -35,6 +35,10 @@ inotify on attempt log and the frozen C5 checkpoint decoder, no periodic
 reads. It retains actual ordinals75/76 and generation/query timings in
 `rollback-paired-first-units.json`. Root completion evidence:
 `rollback-paired.root-adoption.json` then `.root-completion.json`.
+Receiver cell2204 forwards event/output and terminal notifications for
+both sessions. It blocks on their output pipes; do not create competing
+readers or repeat process/log checks. Functions store keys are
+`task32RollbackCompletionWatcher` and `task32RollbackFirstUnitsWatcher`.
 The author ended its launch turn; do not wait its old qualification handles.
 The sole agent now performs READ-ONLY Task31 source/profile architecture
 analysis, no edits/build/tests/timing/runner discovery while bulk executes.
