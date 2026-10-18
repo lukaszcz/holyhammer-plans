@@ -20,9 +20,16 @@ hide old baked roots, shadow structures or relabel the failed detached runtime.
 `shared-integration-normal-runtime-plan.md` and its JSON contain the reviewed
 normal configure and exact standard state0/numheap/hol.state recipes. Reuse
 qualified theory archives and unchanged kernel/platform/prover evidence; no
-theory proof regeneration or broad validation. The sole author is preparing
-the exact installer/cohort/configuration bindings for focused setup review
-BEFORE execution. Match the retained kernel configuration; do not assume defaults.
+theory proof regeneration or broad validation. The exact installer/cohort and
+configuration bindings passed focused independent source review in
+`SHARED-NORMAL-SETUP-REVIEW.md`; no actionable findings remained. Root authorized
+the 15 sequential owned steps in `shared-normal-execution-plan.json`, bound by
+`shared-normal-setup-freeze.json` SHA256
+`38dade7aef401adba091835a9f5ea1e3c9d04ce2c09b7bc4aa2dbdba2b596f21`.
+The sole author now executes genuine configure, three stock heaps, four targets,
+six narrow selectors and one cohort, stopping on failure. The configuration
+explicitly preserves stdknl and the qualified Poly/ML/linker settings. No
+successful runtime/cohort or readiness measurement is yet claimed.
 
 The abandoned detached runtime
 `/tmp/holyhammer-task31-shared-runtime-20261018` was removed after establishing
