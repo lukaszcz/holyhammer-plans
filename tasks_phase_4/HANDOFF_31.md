@@ -9,11 +9,27 @@ passing, final80 still0/80. QR1's GC-policy prose amendment is closed.
 The sole author is writing the stronger row-construction/active-metadata
 source batch in `/tmp/holyhammer-task31-row-selection-20261019` (R31).
 Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
-A/B/C source and focused fixture extensions are written; draft freeze/handoff
-and distinct source review are next. No R31 execution is authorized yet.
+A/B/C source and focused fixture extensions are frozen for distinct source
+review. No R31 execution is authorized yet.
 The existing variant/document and integer indexes stay distinct; source-root
 reuse is omitted because no exact projection/order mapping is retained and
 adding another traversal would not establish avoided work. Q31 remains frozen.
+
+R31 authored leaves `e6afa2ccc7cdc2154f151571ae7f5672acf96bc5` and
+`b7b10dae8dcce59785ed8078001978961c59be56`, final tree
+`768cb5764d58ac2d763a86f356b765bee9a55b6a`, contain the19-file review delta.
+`ROW-SELECTION-DRAFT.md`, `row-selection-draft-v2.patch` SHA256
+`79278b33975cd0d2f6b4ad35de0ba8cac6df0319e2dc277708f9b43499d045a0`,
+and `row-selection-draft-plan-v2.json` bind the deferred qualification scope.
+Freeze `row-selection-draft-freeze.json` SHA256
+`d94bb567c62b84c54f91f5d1bfe13cfe722b3dd47af53d810e2ef4401684b43f`.
+One shared counted-work state covers direct hashing, sequence bookkeeping and
+carrier probes. The focused successor adds the last carrier debit and a
+repeated-literal/uncached-tag/>3-budget callback-bound fixture. Generic hashing
+is unchanged. The model validator group remains byte-identical to Q.
+The sole distinct reviewer is checking complete source/signatures/fixtures,
+production activation, exact representation/errors/ownership/resource bounds
+and the deferred plan. No R31 build/helper/native/corpus execution has run.
 
 ## Q31 quota/canonical batch and successor architecture
 
