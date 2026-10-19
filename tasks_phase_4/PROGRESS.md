@@ -39,10 +39,10 @@
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
 Quota/canonical full279 exact integration passed at17.333s, above10s.
-Source, six-selector/runtime cohort and result reviews passed; one GC-policy
-prose amendment is dispatched. Hidden preparation work fell sharply; exposed
-catalog/validation/assembly still dominate. Next is a source-only design for
-structural work removal and validated-index reuse. Final80
+Source, six-selector/runtime cohort and result reviews passed; GC-policy prose
+amendment is closed. Hidden preparation work fell sharply; exposed catalog/
+validation/assembly still dominate. A stronger row-construction/subset-index
+source batch is implementing in a separate worktree. Final80
 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).

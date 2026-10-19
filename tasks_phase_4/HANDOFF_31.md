@@ -140,6 +140,39 @@ Task32 resume or final80 yet. Preserve Q as the qualified control. Generic
 callbacks, exact bytes/collisions/duplicates/order/metadata, allowed-boundary
 errors, cancellation/currentness and actual joins remain mandatory.
 
+Design memo `next-row-selection-batch-design-20261019.md` returned with
+freeze SHA256 `3ddee37f1eba5de79c557a6266b1c12af3acd4d2ee486fbfa6bb44e5801bff66`.
+Distinct `NEXT-ROW-SELECTION-DESIGN-REVIEW.md` closes QR1's documentation
+amendment and corrects the memo's categorical objection to de-interning:
+no audited consumer requires a complete C optimization index. Exact C
+SHAPES/fingerprints must remain, because K uses structural index hints;
+typed arena indexes/duplicate/metadata proofs remain complete and mandatory.
+Relocating existing single-built variant/integer indexes offers no saved build.
+
+Root selected a stronger coherent SOURCE-ONLY batch in NEW
+`/tmp/holyhammer-task31-row-selection-20261019`, branch from origin/develop,
+with exact qualified Q tree restored as an excluded baseline:
+A bounded eligible prepared-input matching; B explicit strict typed-row
+construction without global C re-interning, honest partial optimization seed,
+same shapes/hints/typed sharing and all mandatory checks; C reuse the existing
+prefix metadata lookup through explicit certified-position relations and an
+exact ACTIVE-occurrence membership filter. Prefix lookup currently inserts
+pre-certification objects, so its representatives cannot directly supply
+addresses. Include premise-only occurrences, mutual allowed/cross-boundary
+checks and original error identity; unsupported coverage uses the old path.
+Reuse strict source roots only where actual later rediscovery is eliminated.
+Frozen Q/D31, original570 inputs, stores and Task32 epoch remain unchanged.
+
+The sole author is implementing the source draft and focused fixtures;
+distinct source review precedes any build/runtime/helper/native execution.
+No new profiler, format, kernel API, waived validator or Task32 change is
+authorized. Changed mlFeature will later need one actual current AI compile,
+with aliases before HH exports. Require oracle/shape/hint/partial-index
+consumer/cancellation/memory evidence; a targeted component comparison may
+be planned before a whole-readiness trial. No execution is authorized now.
+The unchanged scope floor5.648638s leaves11.684360s requiring over62.7%
+reduction to reach10s; no complete measured budget or speed promise exists.
+
 Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
 Task31 landing must also include every required unlanded D31/C1/N31/C31
 prerequisite; do not cherry-pick this leaf alone or include restoration commits.
