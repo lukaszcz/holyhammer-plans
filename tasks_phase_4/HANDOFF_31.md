@@ -70,6 +70,18 @@ Both fixes are dispatched together to the sole author, source-only; no
 runtime execution is authorized yet. C1's metadata amendment is verified
 and closed without a profile rerun.
 
+Fix leaf `a95b052943ca84d0bb4d49d96a775fbe655907d7`, tree
+`b7993afc059c0c59ab20886342a3b3aa1927b70c`, resolves Q1/Q2 in source.
+`QUOTA-CANONICAL-FIX-REVIEW.md` is clear; prior source/C1 review is reused.
+Successor freeze `quota-canonical-draft-freeze-v2.json` SHA256
+`7369b08e2a3b2be8a4b385b001912521fa65343d3409cb8f9ed18edcede733c3`.
+Root authorized the existing complete UNTImED normal-runtime/build/six-selector
+batch, with minimally retargeted accepted helpers and current D31 AI reuse.
+The sole author is executing it; preserve passing evidence across any necessary
+fixes and clean command-owned scratch after actual joins. Checked-result review
+precedes separate ONE full279 qualification; no preparation, Task32 resume,
+profiling or final80 is authorized at this point.
+
 Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
 Task31 landing must also include every required unlanded D31/C1/N31/C31
 prerequisite; do not cherry-pick this leaf alone or include restoration commits.
