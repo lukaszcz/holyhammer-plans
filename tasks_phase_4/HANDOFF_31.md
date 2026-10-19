@@ -48,6 +48,15 @@ UNTIMED normal setup/current AI-before-HH builds/six-selector batch, with
 minimal accepted-helper retargeting, actual blocking joins and prompt cleanup.
 The sole author is executing it; actual results and distinct review remain
 pending. No full279 or final80 execution is authorized yet.
+
+Normal installer-v2 was actually stopped after a new pending-mlFeature loader
+branch omitted a visited guard and looped on self-referencing declarations.
+The failed command/owner/join receipt is preserved. A general visited set
+before dispatch fixes the finite traversal; helper-only successor freeze
+`8530e83c2e4569586761fed9f62728d82ec4f4030a02914ebd4a68da296c432d`
+passed installer-v3 (1.955s), genuine configuration (18.920s) and configured
+identity/loader audit (0.767s). Three fresh stock heaps and the AI-before-HH
+build/check sequence are next. No corpus preparation or source algorithm changed.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine
