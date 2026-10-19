@@ -40,8 +40,9 @@
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
 Owned-DAG full279 exact integration passed at17.537s, above10s.
 Source/integration/result evidence is retained. Bounded catalog CPU profiling
-succeeded; quota/canonical/frozen-lookup source draft610ad1cc7 is under
-distinct review. No new runtime execution. Final80
+succeeded; distinct review of quota/canonical/frozen-lookup draft610ad1cc7
+found two valid issues, now dispatched for source-only fixes. No new runtime
+execution. Final80
 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).

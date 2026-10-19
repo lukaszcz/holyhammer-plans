@@ -60,6 +60,16 @@ necessary context and the C1 metadata amendment. All17 declaration corrections
 were applied to35 rows in `profile-source-lines-amended.json`; original
 profile/summary/raw/freeze remain untouched and explicitly bound.
 
+Distinct `QUOTA-CANONICAL-DRAFT-REVIEW.md` is complete. Root validated
+Q1/P2: production `protect_checkpoint CallbackFailure` yields a wrapped
+callback which the trainer wrongly reclassifies as Arbitrary, disabling its
+frozen lookup. Preserve explicit token authority into the private trainer,
+retain the protected callback and test actual protected joined adoption.
+Q2/P3 requires correcting the draft handoff's ambiguous landing sentence.
+Both fixes are dispatched together to the sole author, source-only; no
+runtime execution is authorized yet. C1's metadata amendment is verified
+and closed without a profile rerun.
+
 Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
 Task31 landing must also include every required unlanded D31/C1/N31/C31
 prerequisite; do not cherry-pick this leaf alone or include restoration commits.
