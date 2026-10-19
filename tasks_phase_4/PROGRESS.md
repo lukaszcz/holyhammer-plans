@@ -38,14 +38,12 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Quota/canonical full279 control passed at17.333s, above10s. Row-construction
-source3c18d5e71 passed six targeted checks and one exact full279 integration,
-but regressed to24.227s. Combined review cleared its fixes/helpers/result.
-The sole author is correcting bounded factory polling and shape-sensitive
-retention accounting, with affected-target validation and one diagnostic.
-Source/counters show per-node
-protected polling and near-exhausted shared quota; elapsed causality remains
-unproven. Reuse normal setup/heaps/AI and passing evidence for the next patch.
+Quota/canonical control is17.333s, above10s. Two reviewed exact direct-
+construction diagnostics regressed to24.227s and25.881s; both exhausted the
+shared quota. The sole author is restoring ordinary canonical sharing while
+retaining bounded comparisons/active metadata lookup, then caching exact raw
+IDs and immutable dependency fragments within strict decode. Reuse existing
+setup/heaps/AI and unaffected checks; run affected targets and one diagnostic.
 Final80 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).

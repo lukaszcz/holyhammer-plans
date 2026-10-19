@@ -6,9 +6,35 @@ stopped with actual owner joins so readiness qualification can run in isolation.
 
 Current: Q31 remains the reviewed17.332998s control. R31's ONE full279 point
 is24.226781s (6.893783s slower), all11 exact checks passing; final80 still0/80.
+Its factory-cost successor `379b6d85d7bacd44c013b52821d1b195990a1f76`, tree
+`6b47b1d6fc3113dec51ee71b385c3a6b132c9c03`, also passed targeted checks and
+ONE full279 point, but regressed to25.881125s. `ROW-COST-EXECUTED-REVIEW.md`
+is CLEAR for its actual source/helper/cohort/result evidence, not the gate.
+Result summary SHA256
+`871cd47ba7939dd1bb76eb52d96e4b096f5ec186e8d2decb5e100e1d0aae66dc`;
+handoff SHA256
+`0d8cebffb6d9c72802552cc97485fb9a6609454d79970e9e1d91ed1c83d9d971`.
+That point made4,470,352 direct nodes and78,802 fallbacks; catalog plus live
+reservations left5 bytes under4GiB. All11 checks and actual joins passed.
+Original result/source/runtime evidence is retained; exact scratch cleaned.
+
+NEXT AUTHORIZED: the sole author restores Q ordinary global canonical sharing
+and removes failed B direct-factory APIs/production complexity, retaining A's
+bounded prepared comparisons and C's active-only metadata lookup. New strict-
+only decode context shares exact raw-ID nodes by full(name,int), and optional
+immutable DependencyEvidence raw/unresolved/source fragments across witness
+and proof-key construction. Preserve all validation/order/duplicate checks,
+generic/custom traces, original interning fallback and4GiB; no factory/table/
+callback/Cell in transferable data, no full-string precompute. Same R31 root,
+existing setup/heaps/AI; affected-target build and narrow tests, explicit
+unchanged evidence reuse, then ONE conditional original full279 diagnostic.
+Final distinct combined review; no separate prereview/component pair/profiler/
+preparation/Task32 resume/final80. No claim of measured benefit yet.
+
+Previous retained R31 milestone:
 `ROW-SELECTION-EXECUTED-REVIEW.md` is CLEAR for the combined observer/routine
 fixture fixes, actual normal setup/AI/exports/six selectors/cohort and result.
-The sole author is now implementing a bounded factory-cost correction in
+Its source/runtime is
 `/tmp/holyhammer-task31-row-selection-20261019` (R31).
 Source leaf `3c18d5e7137ef975cfea34ac6458d9d922f26ea9`, tree
 `72d2d143f39596c767d40c02b983985316c2fa15`; compiled production leaf
