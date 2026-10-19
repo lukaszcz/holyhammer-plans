@@ -4,11 +4,35 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
 stopped with actual owner joins so readiness qualification can run in isolation.
 
-Current: Q31's reviewed full279 result is17.332998s, all11 exact checks
-passing, final80 still0/80. QR1's GC-policy prose amendment is closed.
-The sole author is fixing the projection observer and executing the combined
-row-construction/active-metadata milestone in
+Current: Q31 remains the reviewed17.332998s control. R31's ONE full279 point
+is24.226781s (6.893783s slower), all11 exact checks passing; final80 still0/80.
+The sole reviewer is checking the combined observer/routine fixture fixes,
+actual normal setup/AI/exports/six selectors/cohort and full279 result from
 `/tmp/holyhammer-task31-row-selection-20261019` (R31).
+Source leaf `3c18d5e7137ef975cfea34ac6458d9d922f26ea9`, tree
+`72d2d143f39596c767d40c02b983985316c2fa15`; compiled production leaf
+`3c64d9e60eb3b673dd51a34475dce27dd563af99`. Cohort SHA256
+`dc533334cdfa460384a182a6abb874d6790f5e71452dc8a34069eaf7cdb8ce88`.
+`row-selection-executed-handoff.json` SHA256
+`05757218c27837f0267d54e978c371b88da9420a3f2ede0e82de2cca873713d1`
+and `row-selection-full279-result-summary.json` SHA256
+`1c63bc88e14efee75d0ab60dc1e51cee127af8e05bd2930a493666cccdf560f1`
+bind actual artifacts. Eight wall bins:2.004930/.522067/9.178201/5.703122/
+.158827/5.770319/.157909/.731406s. RSS22,716,624,896B; native432999/
+birth488048573 exited0, monitor/native/three outer commands actually joined.
+All precise disposable roots cleaned; original inputs/Base/state/raw retained.
+No retry, profiler, Task32 resume or final80. QR1 prose is correct in new helpers.
+
+Root source/counter assessment for the next patch: row_ready and direct node
+returns perform actual protected polls per node; shared live+catalog quota
+leaves53 bytes, with214478 construction fallbacks and477854 catalog reserve
+calls. The final optional metadata lookup needs128 bytes and thus declines.
+These are code/accounting mechanisms, not measured elapsed causality.
+Next candidate should preserve4GiB, bound work across factory calls and defend
+shape/length-sensitive retention charges including prefix-cache capacity.
+Do not memoize global quota failures across the later live-reservation refund.
+Reuse SAME normal setup/heaps/AI; rebuild only invalidated targets and repeat
+affected selectors. No next execution is authorized before Root chooses it.
 Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
 A/B/C source and production RS1/RS2 fixes passed focused source review.
 The test-only RS3 correction and combined execution are now authorized.

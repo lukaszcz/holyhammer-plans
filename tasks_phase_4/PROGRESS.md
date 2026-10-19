@@ -38,14 +38,12 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Quota/canonical full279 exact integration passed at17.333s, above10s.
-Source, six-selector/runtime cohort and result reviews passed; GC-policy prose
-amendment is closed. Hidden preparation work fell sharply; exposed catalog/
-validation/assembly still dominate. Stronger row-construction/subset-index
-draft0819cb64a closes both production findings. Focused review found a valid
-test-observer blind spot; its correction and the combined targeted-build/
-six-selector/cohort/one-full279 milestone are dispatched to the sole author.
-Passing evidence is retained; no intermediate review or component pair.
+Quota/canonical full279 control passed at17.333s, above10s. Row-construction
+source3c18d5e71 passed six targeted checks and one exact full279 integration,
+but regressed to24.227s. Its observer fixes, helpers/cohort and actual result
+are undergoing one distinct combined review. Source/counters show per-node
+protected polling and near-exhausted shared quota; elapsed causality remains
+unproven. Reuse normal setup/heaps/AI and passing evidence for the next patch.
 Final80 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
