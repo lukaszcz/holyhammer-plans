@@ -95,7 +95,30 @@ CPU profiling diagnostic using existing FULLPROFILE=1/phasePROFILE=0, same
 consumer `P31/owned-dag-full279-cpu-profile-20261019`; old valid qualification
 stays frozen. This profile is expressly excluded as performance-gate evidence,
 and must guide the next coherent patch before another timing qualification.
-No build, preparation, Task32 resume or repeated qualification is authorized.
+No build, preparation, Task32 resume or repeated qualification was authorized.
+
+That one CPU diagnostic FAILED at the existing deadline: native419089/birth
+484691812 actually reaped-15 after311.193s, cancellation thenTERM/noKILL.
+No worker/readiness result or ending CPU profile samples exist; only monitor
+registration was emitted, so no successful monitor join is claimed. Source
+bounds the last reported interval at start-learning1.856s through startup,
+but the underlying cause is unproven. Native/outer joins and exact scratch
+cleanup are retained. `OWNED-DAG-FULL279-CPU-RESULT-REVIEW.md` is clear as
+a truthful failed diagnostic and closes the report wording R1. The valid
+17.536740s raw/seal/qualification/summary remain unchanged. No retry follows.
+
+Root authorized one BOUNDED SINGLE-THREADED catalog component diagnostic in
+`E31/owned-dag-catalog-component-20261019`, outside frozen D31, through a
+standalone selftest.sml/Holmake harness. Start with a cheap bounded main-thread
+CPU-profiler viability loop; then original full catalog + GENUINE current
+captured canonical/certified-fact seed, trusted operation-token path, no fork
+during profiling. Exact source-body rename/unseal is allowed like existing
+probes; no algorithm edits, empty-seed substitute, public API change, new
+normal setup/heaps/exports or whole-readiness rerun. Actual owner90s/+10s,
+one attempt/no escalation, preserve full samples or truthful failure, cleanup
+exact joined scratch. Profile numbers are not performance points. The existing
+valid wall graph must govern the next design; catalog-only savings expose
+already-overlapped live preparation and cannot close the7.537s gap.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine
