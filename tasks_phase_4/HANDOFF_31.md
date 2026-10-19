@@ -19,12 +19,21 @@ token bounded wire reader; preparation of actual current inputs while COMPLETE
 strict catalog decoding runs; one subset-bound validated selection projection
 shared by training/model/selector and a joined dependency DAG. The passing C
 runtime/source/cohorts/consumers and stopped Task32 C7 epoch stay frozen.
-Author reports the new source worktree is
+Frozen source worktree:
 `/tmp/holyhammer-task31-owned-dag-20261018`, branch
-`task31-owned-dag-20261018` from origin/develop, with exact accepted d1663b9 tree
-restored in excluded baseline `4300dee07`. Wire/catalog and budgeted actual
-input preparation drafts are written; subset projection/DAG/fixtures remain
-in progress. This is not a frozen or reviewed source cohort yet.
+`task31-owned-dag-20261018` from origin/develop. Excluded restoration baseline
+`4300dee07bfe93ad4cc35c062ee4f515eb125d06` is the exact accepted d1663b9 tree.
+Authored leaf `eff1844b56e1e79f97430e7ec6c89a65a1091732`, tree
+`0d076fc8ed6f4322123b6b13309d66bd2132fd47`:19 scoped files,1211 additions/
+162 deletions, including focused fixtures. `OWNED-DAG-DRAFT.md`, patch and plan
+retain the frozen contracts; draft freeze SHA256
+`20a6b5c7feae2c13210873093d034b3f6806f4f25d066d6d8fb4fc4202bc183d`.
+A fresh distinct reviewer is now reviewing source only. No build/test/runtime
+setup/native execution has run. Next normal setup must compile the changed
+`mlFeature.uo` and publish current aliases before the four HolyHammer targets;
+then run each affected six-selector check once. Reuse the accepted genuine
+normal heap and COMPLETE selected-loader architecture; never invoke old sealed
+helpers unchanged against this new root.
 
 Preserve every exact comparison, typed owner/subset/currentness/duplicate/order/
 alias/model/store/restart check and generic/effectful fallback. No partial-
