@@ -47,7 +47,7 @@ clear; F1–F4 are closed in source. Root authorized the complete planned
 UNTIMED normal setup/current AI-before-HH builds/six-selector batch, with
 minimal accepted-helper retargeting, actual blocking joins and prompt cleanup.
 The sole author is executing it; actual results and distinct review remain
-pending. No full279 or final80 execution is authorized yet.
+pending at that point. Full279 was separately authorized after the checked review below; final80 remains unauthorized.
 
 Normal installer-v2 was actually stopped after a new pending-mlFeature loader
 branch omitted a visited guard and looped on self-referencing declarations.
@@ -56,7 +56,27 @@ before dispatch fixes the finite traversal; helper-only successor freeze
 `8530e83c2e4569586761fed9f62728d82ec4f4030a02914ebd4a68da296c432d`
 passed installer-v3 (1.955s), genuine configuration (18.920s) and configured
 identity/loader audit (0.767s). Three fresh stock heaps and the AI-before-HH
-build/check sequence are next. No corpus preparation or source algorithm changed.
+build/check sequence subsequently passed. No corpus preparation was repeated.
+
+Current D31 source leaf `867349eec7a54e004b0e43b4d329defb1140fd74`, tree
+`585efd0b0c7bdd8f242893816b74965f40d412f7`; production compiled at21c460081,
+with only runtime-loaded native Python trace expectations changed afterward.
+Genuine setup/three heaps/current AI-before-four-HH targets and all six selectors
+passed. Two stale native trace assertions were fixed; only failed native was
+repeated. All command-owned scratch was cleaned after actual joins.
+`OWNED-DAG-CHECKED.md` / `owned-dag-checked-summary.json` and distinct
+`OWNED-DAG-CHECKED-REVIEW.md` are clear; no findings remain. Actual cohort SHA256
+`dca992d7e3af7002e1262a87cf444ed738088e49d3cfb13c626788efc9006351`;
+final freeze SHA256
+`89b4c2eb7d5c070e24623897d778f7662fec6562af1bbdd52aae728d79373e02`.
+
+Root authorized the sole author to execute ONE isolated full279 BASE qualification
+at `P31/owned-dag-full279-qualification-20261019`: minimally retarget accepted
+reseal/observer/extractor together, same570 inputs and original boundary/provider,
+GC8/min16384/max24576, GC debugOFF, TRACE1/profilersOFF,300s/+10s. Require all11
+parity fields,280hits/zero reextract,32rankings/28281pool and actual native/monitor/
+outer joins. No new preparation, Task32 resume, automatic retry or final80.
+Actual result and distinct result review are pending; no10s claim follows yet.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine

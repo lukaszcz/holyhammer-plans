@@ -39,8 +39,8 @@
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
 Full279 integration passed; one GC16 diagnostic reached20.833s, above10s.
-Source review cleared F1–F4; executing affected builds and six narrow checks.
-Then review actual integration evidence before one full279 qualification. Final80
+Source/integration reviews clear; affected builds and six narrow checks passed.
+Executing ONE owned-DAG full279 qualification; inspect timing/parity next. Final80
 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
