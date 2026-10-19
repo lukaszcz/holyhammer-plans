@@ -4,7 +4,46 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
 stopped with actual owner joins so readiness qualification can run in isolation.
 
-## Current source batch
+## Next source batch — quota, canonical work and frozen lookups
+
+The accepted owned-DAG full279 result remains17.536740s, all11 parity/work/
+ownership checks passing, with final80 still0/80 and10s unmet. The failed
+whole-readiness CPU profiler supplied no samples; no retry is authorized.
+A bounded standalone catalog component diagnostic then PASSED (native419729/
+birth484788694,28.909s/no signals): genuine current28281 certified-fact seeds,
+280theories, exact production catalog/checksum/chunks/token and all wire counters.
+It retained4865 decoder CPU samples and all80 reported rows. These are flat CPU
+samples, NOT readiness timings or removable wall seconds. Main symbols are
+counted_work.point14.1%, checkpoint_scope8.5%, literal_hint_work8.0%, array
+probing7.8%, checkpoint6.6%. Exact result and review:
+`OWNED-DAG-CATALOG-COMPONENT-RESULT.md` / `-REVIEW.md`. Its sole P3 finding is
+17 declaration line references one line low; source symbols/sample totals are
+valid. Root dispatched the metadata-only amendment with originals preserved;
+no profile rerun is needed.
+
+Root selected ONE source-only coupled batch from
+`next-quota-canonical-batch-20261019.md`: perLiveJob local quota credits backed
+by the same4GiB cap; bounded bookkeeping/direct probes in closed canonical
+loops; data-only frozen owned document lookup buckets shared by views/model/
+selector where already validated. Exact comparisons, collision/duplicate/order
+checks, generic/effectful/nested/foreign callbacks, actual collaborator polls,
+ownership/currentness/error/retirement fences and C7 generic validators stay.
+Quota locking and assembly savings are source-backed hypotheses; the catalog
+profile does not quantify them. No proved end-to-end budget yet covers7.537s;
+this is a measured/static-hotspot optimization, not a claimed10s solution.
+
+Authorized NEW worktree `/tmp/holyhammer-task31-quota-canonical-20261019`,
+branch from origin/develop with exact accepted867349eec tree restored as an
+EXCLUDED baseline. Preserve D31 and all actual source/runtime/cohorts/results,
+original570 producer inputs and stopped Task32 epoch. Return authored draft/
+freeze and narrow plan for distinct source review before build/runtime/native
+execution. No more profiling, new kernel API/type-cache speculation, waived
+model checks, partial-catalog trust, preparation, Task32 resume or final80.
+Later unchanged AI reuse must use CURRENT accepted D31 source/companions and
+root-correct loaders/aliases, never old Q/W4 mlFeature bodies. No extra
+orchestration framework is requested. Sole implementation agent is active.
+
+## Owned-DAG source and integration evidence
 
 One source-unchanged GC16 diagnostic passed all correctness/ownership checks:
 readiness20.833041s, peak RSS18110988288B. Whole-process GC REAL3.342s versus
