@@ -50,20 +50,20 @@ birth488048573 exited0, monitor/native/three outer commands actually joined.
 All precise disposable roots cleaned; original inputs/Base/state/raw retained.
 No retry, profiler, Task32 resume or final80. QR1 prose is correct in new helpers.
 
-Root source/counter assessment for the next patch: row_ready and direct node
+Root assessment before the completed factory-cost batch: row_ready/direct node
 returns perform actual protected polls per node; shared live+catalog quota
 leaves53 bytes, with214478 construction fallbacks and477854 catalog reserve
 calls. The final optional metadata lookup needs128 bytes and thus declines.
 These are code/accounting mechanisms, not measured elapsed causality.
-Next batch is authorized to preserve4GiB, bound work across factory calls and
-defend shape/length-sensitive retention charges including prefix/memo capacity.
+That batch preserved4GiB, bounded work across factory calls and defended
+shape/length-sensitive retention charges including prefix/memo capacity.
 Do not memoize global quota failures across the later live-reservation refund.
 Reuse SAME normal setup/heaps/AI; rebuild only invalidated targets and repeat
-affected selectors. One combined source/narrow-check/cohort/ONE-full279
-milestone is authorized; no intermediate review, component pair, profiling,
-fresh configuration/heaps or unchanged broad checks. Final distinct review
-must assess the factory cost changes and actual outcome. Final80 and Task32
-resume remain separately gated. Preserve original frozen diagnostic evidence.
+affected selectors. Its combined source/narrow-check/cohort/ONE-full279
+milestone is complete with clear review and a valid regression; no intermediate
+review, component pair, profiling, fresh configuration/heaps or unchanged broad
+checks ran. Final80 and Task32 resume remain separately gated. Original frozen
+diagnostic evidence is retained. The new dependency-sharing batch is above.
 Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
 A/B/C source and production RS1/RS2 fixes passed focused source review.
 The test-only RS3 correction and combined execution are now authorized.
