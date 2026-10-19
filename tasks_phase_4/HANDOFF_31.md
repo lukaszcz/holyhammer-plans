@@ -6,8 +6,9 @@ stopped with actual owner joins so readiness qualification can run in isolation.
 
 Current: Q31 remains the reviewed17.332998s control. R31's ONE full279 point
 is24.226781s (6.893783s slower), all11 exact checks passing; final80 still0/80.
-The sole reviewer is checking the combined observer/routine fixture fixes,
-actual normal setup/AI/exports/six selectors/cohort and full279 result from
+`ROW-SELECTION-EXECUTED-REVIEW.md` is CLEAR for the combined observer/routine
+fixture fixes, actual normal setup/AI/exports/six selectors/cohort and result.
+The sole author is now implementing a bounded factory-cost correction in
 `/tmp/holyhammer-task31-row-selection-20261019` (R31).
 Source leaf `3c18d5e7137ef975cfea34ac6458d9d922f26ea9`, tree
 `72d2d143f39596c767d40c02b983985316c2fa15`; compiled production leaf
@@ -28,11 +29,15 @@ returns perform actual protected polls per node; shared live+catalog quota
 leaves53 bytes, with214478 construction fallbacks and477854 catalog reserve
 calls. The final optional metadata lookup needs128 bytes and thus declines.
 These are code/accounting mechanisms, not measured elapsed causality.
-Next candidate should preserve4GiB, bound work across factory calls and defend
-shape/length-sensitive retention charges including prefix-cache capacity.
+Next batch is authorized to preserve4GiB, bound work across factory calls and
+defend shape/length-sensitive retention charges including prefix/memo capacity.
 Do not memoize global quota failures across the later live-reservation refund.
 Reuse SAME normal setup/heaps/AI; rebuild only invalidated targets and repeat
-affected selectors. No next execution is authorized before Root chooses it.
+affected selectors. One combined source/narrow-check/cohort/ONE-full279
+milestone is authorized; no intermediate review, component pair, profiling,
+fresh configuration/heaps or unchanged broad checks. Final distinct review
+must assess the factory cost changes and actual outcome. Final80 and Task32
+resume remain separately gated. Preserve original frozen diagnostic evidence.
 Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
 A/B/C source and production RS1/RS2 fixes passed focused source review.
 The test-only RS3 correction and combined execution are now authorized.
