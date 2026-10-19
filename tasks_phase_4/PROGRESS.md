@@ -42,8 +42,11 @@ Quota/canonical full279 exact integration passed at17.333s, above10s.
 Source, six-selector/runtime cohort and result reviews passed; GC-policy prose
 amendment is closed. Hidden preparation work fell sharply; exposed catalog/
 validation/assembly still dominate. Stronger row-construction/subset-index
-draftb7b10dae8 has two validated source findings dispatched for fixes. Final80
-remains0/80. TASK_32 remains
+draft0819cb64a closes both production findings. Focused review found a valid
+test-observer blind spot; its correction and the combined targeted-build/
+six-selector/cohort/one-full279 milestone are dispatched to the sole author.
+Passing evidence is retained; no intermediate review or component pair.
+Final80 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
 

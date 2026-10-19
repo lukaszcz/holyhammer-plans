@@ -6,11 +6,12 @@ stopped with actual owner joins so readiness qualification can run in isolation.
 
 Current: Q31's reviewed full279 result is17.332998s, all11 exact checks
 passing, final80 still0/80. QR1's GC-policy prose amendment is closed.
-The sole author is writing the stronger row-construction/active-metadata
-source batch in `/tmp/holyhammer-task31-row-selection-20261019` (R31).
+The sole author is fixing the projection observer and executing the combined
+row-construction/active-metadata milestone in
+`/tmp/holyhammer-task31-row-selection-20261019` (R31).
 Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
-A/B/C source and focused fixture extensions are frozen for distinct source
-review. No R31 execution is authorized yet.
+A/B/C source and production RS1/RS2 fixes passed focused source review.
+The test-only RS3 correction and combined execution are now authorized.
 The existing variant/document and integer indexes stay distinct; source-root
 reuse is omitted because no exact projection/order mapping is retained and
 adding another traversal would not establish avoided work. Q31 remains frozen.
@@ -31,11 +32,19 @@ Distinct `ROW-SELECTION-DRAFT-REVIEW.md` finished with two valid findings:
 RS1/P1 decoded Catalog still uses obsolete coverage/seed constructors, blocking
 compilation; RS2/P2 historical-owner preparation and nested proof dependency
 identity still route through ordinary interning. Root independently validated
-both and dispatched one source-only fix batch plus actual intern-probe fixtures.
-The remaining A/C/shared-budget/cap/ownership source review is reused. No R31
-build/helper/native/corpus execution has run.
+both; fix leaf `0819cb64ae3c68fd67d8fde9b3dd021005a16a83`, tree
+`a9e72b68b002e02f54f89611bd3b9a86f4c009d7`, closes production wiring.
+`ROW-SELECTION-FIX-REVIEW.md` found RS3/P2: forwarding intern counters miss
+lexical calls inside inherited construction wrappers. Root confirmed it and
+dispatched a test-only actual C-body projection with consistent C/D/K aliases
+and ordinary historical/dependency positive controls. The production C path
+gets no observer overhead. Original artifacts remain frozen; successor freeze
+is `row-selection-draft-freeze-v3.json`, SHA256
+`47a4484d25102bfc6e734075a560bf838b7ec53d6f98cf3add98cdde9dba7033`.
+The remaining A/C/shared-budget/cap/ownership source review is reused.
 
-Execution calibration after source fixes clear: one author milestone combines
+Execution authorized after production source clearance: one author milestone
+combines the narrow test-only RS3 correction with
 genuine setup/current AI-before-HH/four-target build and six narrow selectors
 with exactly ONE conditional full279 BASE diagnostic, then one distinct review
 of actual helpers, routine fixes, cohort and result. Passing narrow checks and
@@ -44,7 +53,9 @@ two-process component comparison initially; the existing synthetic oracles and
 one end-to-end point cover changed semantics, total cost and peak RSS. No extra
 intermediate handoff/review or new helper framework is required. Architecture/
 semantic issues stop for Root; final80 stays separately gated on clear source
-and result review. This is a future authorization policy, not execution now.
+and result review. New adapters must use correct GC8 policy prose rather than
+copying Q's amended GC16 wording. One author completion notification will
+handoff observer fixes, helpers, cohort and actual result for distinct review.
 
 ## Q31 quota/canonical batch and successor architecture
 
