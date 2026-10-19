@@ -41,7 +41,28 @@ execution. No more profiling, new kernel API/type-cache speculation, waived
 model checks, partial-catalog trust, preparation, Task32 resume or final80.
 Later unchanged AI reuse must use CURRENT accepted D31 source/companions and
 root-correct loaders/aliases, never old Q/W4 mlFeature bodies. No extra
-orchestration framework is requested. Sole implementation agent is active.
+orchestration framework is requested.
+
+The draft is now frozen for distinct SOURCE review: Q31 branch
+`task31-quota-canonical-20261019`, exact-D31 excluded baseline
+`56f39c1bf386776e9b1b3442941efc73d699a2bb`, authored leaf
+`610ad1cc776b3dbb31927a82b85da73983262ede`, tree
+`f9f7e5b5e0e24ff5de61f861a83c0dab3cb8ce20`;11 files,491add/49delete.
+`QUOTA-CANONICAL-DRAFT.md`, patch and exact deferred plan are retained;
+`quota-canonical-draft-freeze.json` SHA256
+`2765b456b723f3d816adc99c2564ea29d149d541e06d7b15d387472851af5a91`.
+A data-only opaque Metrics operation marker inherits only through explicit
+joined children; cancellation/scheduling authority stays unchanged. Mutable
+chargers and transient lookup tables do not escape. mlFeature and the model
+validator group remain byte-identical to D31. No execution or new helper
+framework has run. The sole reviewer is reviewing the11-file delta plus
+necessary context and the C1 metadata amendment. All17 declaration corrections
+were applied to35 rows in `profile-source-lines-amended.json`; original
+profile/summary/raw/freeze remain untouched and explicitly bound.
+
+Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
+Task31 landing must also include every required unlanded D31/C1/N31/C31
+prerequisite; do not cherry-pick this leaf alone or include restoration commits.
 
 ## Owned-DAG source and integration evidence
 
