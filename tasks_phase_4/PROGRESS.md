@@ -38,12 +38,11 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Quota/canonical control is17.333s, above10s. Two reviewed exact direct-
-construction diagnostics regressed to24.227s and25.881s; both exhausted the
-shared quota. The sole author is restoring ordinary canonical sharing while
-retaining bounded comparisons/active metadata lookup, then caching exact raw
-IDs and immutable dependency fragments within strict decode. Reuse existing
-setup/heaps/AI and unaffected checks; run affected targets and one diagnostic.
+Dependency-sharing candidate b891353d passed reviewed exact integration at
+16.993s, still above10s; Q control17.333s. Direct-construction regressions are
+retired. Four affected selectors passed; two unchanged results/setup/heaps/AI
+reused. Sole author now profiles exposed components in one standalone run;
+no production patch or ordinary readiness rerun until attribution is available.
 Final80 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).

@@ -4,32 +4,58 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
 stopped with actual owner joins so readiness qualification can run in isolation.
 
-Current: Q31 remains the reviewed17.332998s control. R31's ONE full279 point
-is24.226781s (6.893783s slower), all11 exact checks passing; final80 still0/80.
-Its factory-cost successor `379b6d85d7bacd44c013b52821d1b195990a1f76`, tree
-`6b47b1d6fc3113dec51ee71b385c3a6b132c9c03`, also passed targeted checks and
-ONE full279 point, but regressed to25.881125s. `ROW-COST-EXECUTED-REVIEW.md`
-is CLEAR for its actual source/helper/cohort/result evidence, not the gate.
-Result summary SHA256
-`871cd47ba7939dd1bb76eb52d96e4b096f5ec186e8d2decb5e100e1d0aae66dc`;
-handoff SHA256
-`0d8cebffb6d9c72802552cc97485fb9a6609454d79970e9e1d91ed1c83d9d971`.
-That point made4,470,352 direct nodes and78,802 fallbacks; catalog plus live
-reservations left5 bytes under4GiB. All11 checks and actual joins passed.
-Original result/source/runtime evidence is retained; exact scratch cleaned.
+Current: dependency-sharing candidate b891353d is reviewed at16.993139s;
+Q31 remains the17.332998s control. All11 exact fields match, final80 remains0/80
+and10s is unmet. `DEPENDENCY-SHARE-EXECUTED-REVIEW.md` is CLEAR for source,
+helpers/cohort, four newly run selectors, explicit unchanged evidence reuse,
+actual full279 result and joins. No reliable timing-gain/p95 claim.
 
-NEXT AUTHORIZED: the sole author restores Q ordinary global canonical sharing
-and removes failed B direct-factory APIs/production complexity, retaining A's
-bounded prepared comparisons and C's active-only metadata lookup. New strict-
-only decode context shares exact raw-ID nodes by full(name,int), and optional
-immutable DependencyEvidence raw/unresolved/source fragments across witness
-and proof-key construction. Preserve all validation/order/duplicate checks,
-generic/custom traces, original interning fallback and4GiB; no factory/table/
-callback/Cell in transferable data, no full-string precompute. Same R31 root,
-existing setup/heaps/AI; affected-target build and narrow tests, explicit
-unchanged evidence reuse, then ONE conditional original full279 diagnostic.
-Final distinct combined review; no separate prereview/component pair/profiler/
-preparation/Task32 resume/final80. No claim of measured benefit yet.
+Source `/tmp/holyhammer-task31-row-selection-20261019` (R31), leaf
+`b891353d302ef9ef17ab937d1501a7ae7f9b99de`, tree
+`61a204695e4bd0ee9a193a42aa4ac92a8d364a21`. C.sml/.sig restored byte-exact Q;
+failed direct-construction APIs removed. A's bounded comparisons and C's
+active-only metadata lookup remain. New strict-only exact(name,int) cache and
+data-only dependency raw/unresolved/source fragments preserve ordinary global
+interning, generic callback schedules, all validation and4GiB. No mutable
+context/table/callback/Cell travels in evidence.
+
+Cohort SHA256
+`2e5ddb1f4452d08a8fc01ed6cc9e6b11b1ae75c5158d8f96173c55a0a8c91a14`;
+source freeze `dependency-share-freeze.json` SHA256
+`5d3fffda01ae6cb9ecfde4d921e406e8ae9cd94e27f4daf90fbbe9c9e5077e52`.
+`dependency-share-executed-handoff.json` SHA256
+`7a0e0671414dc2c2ed4c5f51d5aba7040ad1c839571359831fd7ed6903c3ab5e`;
+`dependency-share-full279-result-summary.json` SHA256
+`dffe81f7ced3e3981acc1b931dee4a69362059af8a23f328224b8b407570533b`.
+Eight bins:1.802412/.408724/4.569207/3.723260/.160723/5.021798/.178001/
+1.129014s. Catalog4.357967/decode3.706485/joined validation1.871261/source
+acquisition2.195538s. Cache677748hits/19544misses/71133fragments/0declines;
+active lookup adoption1, absent decline counter remains unreported. RSS
+19,235,078,144B. Native437021/birth488387638, monitor and three outer owners
+actually joined0. Precise disposable roots cleaned; inputs/Base/state/raw kept.
+Prefix supplement identifies initialize1.420076s and captured-selection.381303s;
+source sealed-bindings.787657s and finish-database.394035s, from existing markers.
+
+NEXT AUTHORIZED: sole author performs ONE standalone component CPU-attribution
+run using the accepted fork-free catalog-component harness and current source.
+No production patch, normal readiness rerun, whole-readiness profiler retry,
+new runtime/config/heaps/AI, corpus preparation, Task32 resume or final80.
+Prefer useful separate catalog/validation/source windows within ONE native
+process, using minimal diagnostic-only synchronous orchestration if needed to
+keep profiling outside all thread/pool creation. Exact computation bodies and
+inputs remain current; changed serial scheduling is explicitly diagnostic and
+cannot establish readiness wall savings. No duplicate whole-catalog decode.
+If other windows require broader machinery, retain the safe accepted catalog
+window and report limits. Final distinct helper/result review follows actual
+completion. Clean exact owned scratch after joins, retain raw sample tables,
+source/freeze/ownership receipts. Next performance patch waits for evidence.
+
+Earlier direct-construction history (rejected for performance):
+The two reviewed points24.226781s and25.881125s retained correctness but nearly
+exhausted4GiB and expanded millions of nodes. Do not revive those factories or
+lower charge constants again. Cost leaf379b6d85d, result summary SHA256
+`871cd47ba7939dd1bb76eb52d96e4b096f5ec186e8d2decb5e100e1d0aae66dc`,
+report `ROW-COST-EXECUTED-REVIEW.md`; original commits/raw/exports are retained.
 
 Previous retained R31 milestone:
 `ROW-SELECTION-EXECUTED-REVIEW.md` is CLEAR for the combined observer/routine
