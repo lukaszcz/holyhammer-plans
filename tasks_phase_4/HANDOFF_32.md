@@ -482,3 +482,12 @@ checking live references and verifying a compact archive of all regular bytes
 and symlink targets. Reclaimed approximately17MiB; no Task30–32 input, runtime,
 store or experiment evidence was removed. Receipt:
 `/tmp/holyhammer-task32-evidence-20261016/retired-task29-flush-diagnostic-cleanup-20261019.json`.
+
+Subsequently removed six obsolete Task29 fixture/review directories after
+finding no current runtime symlink or live process references. All55,480
+entries were preserved and verified in a lossless archive (regular bytes,
+symlink targets and modes). Net allocated space reclaimed is at least
+1,160,237,056 bytes (1.08GiB), after the archive. Current Task30–32 inputs,
+runtimes, journals and checkpoints remain intact. Exact removed roots,
+archive hash and verification receipt:
+`/tmp/holyhammer-task32-evidence-20261016/retired-task29-fixtures-cleanup-20261019.json`.
