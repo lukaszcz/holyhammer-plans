@@ -76,7 +76,26 @@ reseal/observer/extractor together, same570 inputs and original boundary/provide
 GC8/min16384/max24576, GC debugOFF, TRACE1/profilersOFF,300s/+10s. Require all11
 parity fields,280hits/zero reextract,32rankings/28281pool and actual native/monitor/
 outer joins. No new preparation, Task32 resume, automatic retry or final80.
-Actual result and distinct result review are pending; no10s claim follows yet.
+The one actual result is valid at17.536740s (10s gate still unmet).
+`OWNED-DAG-FULL279-RESULT.md` / result-summary JSON retain all11 exact parity,
+280hits/zero reextract,32rankings/28281pool and actual native/monitor/outer joins.
+Peak RSS19,225,579,520B; actual native418626/birth484636858 exited0; retired
+scratch cleaned. Distinct result review confirms exact correctness and all
+107 span summaries/eight contiguous wall bins. Its sole P3 report correction
+is that live preparation ends before catalog acquisition COMPLETES; raw and
+JSON intervals were already correct. No rerun is required for that correction.
+
+Actual critical walls: catalog5.231s (decode4.574s) overlaps live preparation
+4.319s; validation tail1.880s; merge1.007s; assembly5.321s (views/source2.333s
+then integer/selection/model/counts); final ranking0.746s. Fast-path counters
+are active. The remaining7.537s gap invalidates the proposed9.8–11.8s budget;
+no final80 is justified. Root authorized one SOURCE-UNCHANGED post-theory-load
+CPU profiling diagnostic using existing FULLPROFILE=1/phasePROFILE=0, same
+570 inputs/runtime/GC8min16max24/provider/timer, debugOFF, isolated slot. New
+consumer `P31/owned-dag-full279-cpu-profile-20261019`; old valid qualification
+stays frozen. This profile is expressly excluded as performance-gate evidence,
+and must guide the next coherent patch before another timing qualification.
+No build, preparation, Task32 resume or repeated qualification is authorized.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine
