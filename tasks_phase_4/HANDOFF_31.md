@@ -40,9 +40,14 @@ The original leaf/freeze/report remain preserved. Focused fix leaf
 `d3829e8a188e8c5a61080c9cc722933712d04792` resolved F1/F3. Distinct
 `OWNED-DAG-FIX-REVIEW.md` accepted the F2 algorithm but identified F4/P1:
 the dependency helper charger takes IntInf.int while production supplies int.
-Root validated the mismatch and dispatched a narrow correction using the
-existing int charger API, retaining IntInf total accounting. Await that leaf
-and focused rereview. No build/test/runtime setup/native execution has run.
+Root validated the mismatch; correction leaf
+`21c460081fabc632f4fdc960a3d6f575df55cefe` uses the existing int charger API
+with IntInf total accounting unchanged. `OWNED-DAG-CHARGER-FIX-REVIEW.md` is
+clear; F1–F4 are closed in source. Root authorized the complete planned
+UNTIMED normal setup/current AI-before-HH builds/six-selector batch, with
+minimal accepted-helper retargeting, actual blocking joins and prompt cleanup.
+The sole author is executing it; actual results and distinct review remain
+pending. No full279 or final80 execution is authorized yet.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine
