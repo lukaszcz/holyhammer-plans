@@ -28,8 +28,17 @@ Authored leaf `eff1844b56e1e79f97430e7ec6c89a65a1091732`, tree
 162 deletions, including focused fixtures. `OWNED-DAG-DRAFT.md`, patch and plan
 retain the frozen contracts; draft freeze SHA256
 `20a6b5c7feae2c13210873093d034b3f6806f4f25d066d6d8fb4fc4202bc183d`.
-A fresh distinct reviewer is now reviewing source only. No build/test/runtime
-setup/native execution has run. Next normal setup must compile the changed
+The fresh distinct review `OWNED-DAG-DRAFT-REVIEW.md` found three valid issues:
+F1/P1 transfers a creator-thread mutable integer index into the trainer child;
+F2/P2 retains freshly flattened dependency lists outside the4GiB accounting;
+F3/P2 changes allowed-metadata conflict error identity from training_views to
+merge_evidence. Root validated all three and dispatched one focused fix batch.
+Transfer only frozen indexes; use existing grouped Dep data for bounded charged
+ordered preparation without kernel changes; preserve exact old/new error fields
+without altering merge/C7 callers or catching controls. Add focused fixtures.
+The original leaf/freeze/report remain preserved. Await the fix leaf and focused
+rereview. No build/test/runtime setup/native execution has run.
+Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine
 normal heap and COMPLETE selected-loader architecture; never invoke old sealed
