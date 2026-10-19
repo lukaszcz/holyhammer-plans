@@ -82,6 +82,24 @@ fixes and clean command-owned scratch after actual joins. Checked-result review
 precedes separate ONE full279 qualification; no preparation, Task32 resume,
 profiling or final80 is authorized at this point.
 
+UNTIMED batch passed all six selectors, normal configure/three stock heaps,
+current-D31 AI reuse, single four-target HH build and actual cohort seal.
+Current private leaf `1dc5bae3e42f08dcfa3ab4a934d85bbf57f023ec`, tree
+`abaef4cfe71d5da6fdf6758863ec3ef72a35a5b5`; compiled production remains
+reviewed `a95b052943ca84d0bb4d49d96a775fbe655907d7`. Two fixture-only
+corrections added a quota post-admission barrier and a unique private probe
+anchor; only failed checks and the affected selftest loader were repeated.
+All22 actual command-owned roots were cleaned after joins. Evidence:
+`QUOTA-CANONICAL-CHECKED.md` / `quota-canonical-checked-summary.json`
+(SHA256 `2c37e2d1cbbf667bd4793302502bb7a6a94f75caab04722b83c3b679a8119dbd`).
+Cohort SHA256 `af9f094454c959f8c48897bf30058259b89949eb489a871ae2ade5da1f3887e8`;
+final setup freeze SHA256
+`21e9ce1d480fedcf9df2a3f5b28971fb86171da570cef0e9ec3fb50282b97a41`.
+Distinct checked review is pending, including the minimally retargeted,
+DEFERRED one279 plan/freeze (SHA256
+`b7e9a693fae79434377a093262f74dc28ce54feb898b9125661d5c4c17162498`).
+No new full279 result or performance claim; accepted17.536740s remains above10s.
+
 Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
 Task31 landing must also include every required unlanded D31/C1/N31/C31
 prerequisite; do not cherry-pick this leaf alone or include restoration commits.
