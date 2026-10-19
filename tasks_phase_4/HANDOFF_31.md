@@ -27,9 +27,24 @@ One shared counted-work state covers direct hashing, sequence bookkeeping and
 carrier probes. The focused successor adds the last carrier debit and a
 repeated-literal/uncached-tag/>3-budget callback-bound fixture. Generic hashing
 is unchanged. The model validator group remains byte-identical to Q.
-The sole distinct reviewer is checking complete source/signatures/fixtures,
-production activation, exact representation/errors/ownership/resource bounds
-and the deferred plan. No R31 build/helper/native/corpus execution has run.
+Distinct `ROW-SELECTION-DRAFT-REVIEW.md` finished with two valid findings:
+RS1/P1 decoded Catalog still uses obsolete coverage/seed constructors, blocking
+compilation; RS2/P2 historical-owner preparation and nested proof dependency
+identity still route through ordinary interning. Root independently validated
+both and dispatched one source-only fix batch plus actual intern-probe fixtures.
+The remaining A/C/shared-budget/cap/ownership source review is reused. No R31
+build/helper/native/corpus execution has run.
+
+Execution calibration after source fixes clear: one author milestone combines
+genuine setup/current AI-before-HH/four-target build and six narrow selectors
+with exactly ONE conditional full279 BASE diagnostic, then one distinct review
+of actual helpers, routine fixes, cohort and result. Passing narrow checks and
+an actual frozen cohort are prerequisites to that point. Omit the optional
+two-process component comparison initially; the existing synthetic oracles and
+one end-to-end point cover changed semantics, total cost and peak RSS. No extra
+intermediate handoff/review or new helper framework is required. Architecture/
+semantic issues stop for Root; final80 stays separately gated on clear source
+and result review. This is a future authorization policy, not execution now.
 
 ## Q31 quota/canonical batch and successor architecture
 
