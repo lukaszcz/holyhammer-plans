@@ -100,6 +100,46 @@ DEFERRED one279 plan/freeze (SHA256
 `b7e9a693fae79434377a093262f74dc28ce54feb898b9125661d5c4c17162498`).
 No new full279 result or performance claim; accepted17.536740s remains above10s.
 
+`QUOTA-CANONICAL-CHECKED-REVIEW.md` cleared the checked cohort and deferred
+plan. Root authorized all three planned commands as ONE isolated qualification;
+they actually joined0. New correctness-valid readiness is17.332998s,
+all11 baseline fields exact,280hits/zero extraction,32rankings/28281pool.
+Native426203/birth487449485 actually exited0; monitor retired+joined and all
+three outer owners joined. RSS19,225,276,416B; no signals/retry/profile.
+Source/cohort remained frozen; same570 inputs/564links+6private files.
+Exact result: `QUOTA-CANONICAL-FULL279-RESULT.md` and
+`quota-canonical-full279-result-summary.json` SHA256
+`0c1f1028f62f712dd576d1109dbbda1e5b43f469a380587be0a224c215820f95`.
+All retired command/attempt scratch was cleaned after joins.
+
+Distinct `QUOTA-CANONICAL-FULL279-RESULT-REVIEW.md` accepts this result.
+Its sole QR1/P3 is copied GC16 prose in frozen helper/seal provenance;
+numeric/config/actual argv correctly specify GC8. Root validated the issue
+and dispatched an explicit metadata amendment preserving immutable evidence,
+without resealing or rerunning. The earlier107-to155 span-count-only amendment
+is verified; current155 normalized spans and eight wall bins are valid.
+
+The0.203742s point difference is no p95 or controlled causal result. Live
+preparation fell to0.157950s envelope/1.154198s operation sum, hidden by
+catalog acquisition4.835662s/decode4.196705s. Quota5,887,409 local requests
+required16,401 shared reservations; reserved1,075,969,163B minus320,392B slack
+equals the exact previous1,075,648,771B charge. Post-preload wall3.809276s
+(joined validation2.166870s, merge1.024164s) and assembly4.945660s
+(views/source2.219265s, model1.517252s, counts0.605119s) remain exposed.
+Final80 remains0/80;10s unmet by7.332998s.
+
+Root requests ONE SOURCE-ONLY design memo before the next implementation:
+bounded token-only prepared-input comparison (current prepared matcher passes
+actual checkpoints at every tiny fragment); avoid duplicate canonical
+re-interning where strict row-DAG validation already establishes the needed
+invariants; and immutable active-subset metadata/root/variant-document index
+reuse from actual validation into assembly. Audit feasibility/callers and
+give an honest critical-path budget; no speculative implementation, new
+worktree, profiling, execution, format change, waived checks, preparation,
+Task32 resume or final80 yet. Preserve Q as the qualified control. Generic
+callbacks, exact bytes/collisions/duplicates/order/metadata, allowed-boundary
+errors, cancellation/currentness and actual joins remain mandatory.
+
 Landing note: this eleven-file leaf is ONLY the current batch delta. Eventual
 Task31 landing must also include every required unlanded D31/C1/N31/C31
 prerequisite; do not cherry-pick this leaf alone or include restoration commits.

@@ -38,11 +38,11 @@
 ## 2. Next unblocked task
 
 [TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Owned-DAG full279 exact integration passed at17.537s, above10s.
-Source/integration/result evidence is retained. Bounded catalog CPU profiling
-succeeded; quota/canonical/frozen-lookup fixa95b05294 is source-review clear.
-The untimed normal-runtime/build/six-selector batch passed; checked cohort and
-deferred one279 plan are under distinct review. Final80
+Quota/canonical full279 exact integration passed at17.333s, above10s.
+Source, six-selector/runtime cohort and result reviews passed; one GC-policy
+prose amendment is dispatched. Hidden preparation work fell sharply; exposed
+catalog/validation/assembly still dominate. Next is a source-only design for
+structural work removal and validated-index reuse. Final80
 remains0/80. TASK_32 remains
 checkpoint-stopped with actual joins; resume its existing epoch afterward.
 See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
