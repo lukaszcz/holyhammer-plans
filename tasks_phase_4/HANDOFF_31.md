@@ -36,8 +36,13 @@ merge_evidence. Root validated all three and dispatched one focused fix batch.
 Transfer only frozen indexes; use existing grouped Dep data for bounded charged
 ordered preparation without kernel changes; preserve exact old/new error fields
 without altering merge/C7 callers or catching controls. Add focused fixtures.
-The original leaf/freeze/report remain preserved. Await the fix leaf and focused
-rereview. No build/test/runtime setup/native execution has run.
+The original leaf/freeze/report remain preserved. Focused fix leaf
+`d3829e8a188e8c5a61080c9cc722933712d04792` resolved F1/F3. Distinct
+`OWNED-DAG-FIX-REVIEW.md` accepted the F2 algorithm but identified F4/P1:
+the dependency helper charger takes IntInf.int while production supplies int.
+Root validated the mismatch and dispatched a narrow correction using the
+existing int charger API, retaining IntInf total accounting. Await that leaf
+and focused rereview. No build/test/runtime setup/native execution has run.
 Next normal setup must compile the changed
 `mlFeature.uo` and publish current aliases before the four HolyHammer targets;
 then run each affected six-selector check once. Reuse the accepted genuine

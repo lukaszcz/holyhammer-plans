@@ -474,3 +474,11 @@ After acceptance, land the authored coordinator, reporting and consumer
 leaves in Main, excluding prerequisite merges and the C4 baseline
 restoration, then commit completion documentation separately. Keep other heavy
 jobs and Task 31 timed trials off this runner while bulk work runs.
+
+## Cleanup on 2026-10-19
+
+Removed the two retired Task29 current49 flush diagnostic directories after
+checking live references and verifying a compact archive of all regular bytes
+and symlink targets. Reclaimed approximately17MiB; no Task30–32 input, runtime,
+store or experiment evidence was removed. Receipt:
+`/tmp/holyhammer-task32-evidence-20261016/retired-task29-flush-diagnostic-cleanup-20261019.json`.
