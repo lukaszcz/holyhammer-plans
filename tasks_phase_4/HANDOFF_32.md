@@ -491,3 +491,11 @@ symlink targets and modes). Net allocated space reclaimed is at least
 runtimes, journals and checkpoints remain intact. Exact removed roots,
 archive hash and verification receipt:
 `/tmp/holyhammer-task32-evidence-20261016/retired-task29-fixtures-cleanup-20261019.json`.
+
+Removed another14 retired Task28/29 runtime, package and review directories.
+No live process or current Task30–32 symlink references were found. All12,069
+entries were archived and verified before deletion. The retained archive is
+33,088,968 bytes; net allocated space reclaimed is at least114,577,408 bytes
+(109MiB). Current worktrees, sealed inputs, stores and checkpoints were kept.
+Exact roots and preservation receipt:
+`/tmp/holyhammer-task32-evidence-20261016/retired-task28-29-remaining-cleanup-20261019.json`.
