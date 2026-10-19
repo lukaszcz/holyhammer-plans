@@ -4,7 +4,18 @@ Status: in progress; the engineering budget remains unmet. No completion-log
 entry or Task31 landing is claimed. Task32 has been deliberately checkpoint-
 stopped with actual owner joins so readiness qualification can run in isolation.
 
-## Next source batch — quota, canonical work and frozen lookups
+Current: Q31's reviewed full279 result is17.332998s, all11 exact checks
+passing, final80 still0/80. QR1's GC-policy prose amendment is closed.
+The sole author is writing the stronger row-construction/active-metadata
+source batch in `/tmp/holyhammer-task31-row-selection-20261019` (R31).
+Its excluded exact-Q baseline is `55fbc53ef28d7e81e6ad93968d54c49910dc3e33`.
+A/B/C source and focused fixture extensions are written; draft freeze/handoff
+and distinct source review are next. No R31 execution is authorized yet.
+The existing variant/document and integer indexes stay distinct; source-root
+reuse is omitted because no exact projection/order mapping is retained and
+adding another traversal would not establish avoided work. Q31 remains frozen.
+
+## Q31 quota/canonical batch and successor architecture
 
 The accepted owned-DAG full279 result remains17.536740s, all11 parity/work/
 ownership checks passing, with final80 still0/80 and10s unmet. The failed
