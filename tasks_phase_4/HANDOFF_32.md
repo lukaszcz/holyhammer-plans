@@ -1,5 +1,12 @@
 # Task 32 — Paired measurements in progress
 
+**Current status, 2026-10-21: paused for architectural reassessment.**
+The resume instructions below are historical, not a current instruction to
+run. Preserve the stopped epoch and completed outcomes. The replacement
+learner in [PLAN_31_revised.md](../PLAN_31_revised.md) must not be silently
+substituted into this experiment. Preservation locations and checkpoint refs
+are in [REASSESSMENT_CHECKPOINT.json](REASSESSMENT_CHECKPOINT.json).
+
 Task 32 is incomplete. It consumes Task 30's preparation independently of
 Task 31; Task 31's readiness gate remains unmet.
 

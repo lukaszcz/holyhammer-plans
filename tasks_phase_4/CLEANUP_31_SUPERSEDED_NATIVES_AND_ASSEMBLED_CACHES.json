@@ -1,0 +1,109 @@
+{
+  "status": "removed",
+  "reason": "Prediction-only production disk admission short by1754468352B. These joined pre-redesign R31 executables and legacy assembled-model caches in an unsealed failed Task31 batch are superseded; rebuild source/objects, raw identities/evidence, canonical journal/inputs, current pattern consumer, all owner/ready/global artifacts and Task30/Task32 pinned epochs are retained. No active process executable is removed.",
+  "files": [
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/learn-base-process.exe",
+      "bytes": 158743616,
+      "device": 66305,
+      "inode": 51917256,
+      "nlink": 1,
+      "sha256": "f314a208b2da4fd8508aff2c8818aa385c697dc1e6c6f13c49ab2268821b1ee9"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/phase4-consumer-process.exe",
+      "bytes": 159434472,
+      "device": 66305,
+      "inode": 51912966,
+      "nlink": 1,
+      "sha256": "6110651f9245f6a630ffae309cf1ea96e9d3216616afb2afa1bcb31c4f5334c8"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/readiness-process.exe",
+      "bytes": 162152992,
+      "device": 66305,
+      "inode": 51912802,
+      "nlink": 1,
+      "sha256": "229d9f18fd63cddf868c50bd16ffa1032ac1499dc6d9d4392e5cc4cdf59bf173"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/phase4-process.exe",
+      "bytes": 166662144,
+      "device": 66305,
+      "inode": 51917246,
+      "nlink": 1,
+      "sha256": "1a8c11bc3ea48405c304b71860c7e9e1493b1f77745e3381cf95db16c68fbb93"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/readiness-lifecycle-selftest.exe",
+      "bytes": 117082384,
+      "device": 66305,
+      "inode": 51917247,
+      "nlink": 1,
+      "sha256": "6487f5dcd2b223d0b77e7d24c45550fc890d7f44b517ffbc011e0b0435f12914"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/readiness-native-selftest.exe",
+      "bytes": 117081136,
+      "device": 66305,
+      "inode": 51912906,
+      "nlink": 1,
+      "sha256": "ee23f28e8b486b36404a56ce30244ec86be4921c31f52f075e8cf28cd4fcedf1"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-row-selection-20261019/src/holyhammer/eval-restart-process.exe",
+      "bytes": 166662480,
+      "device": 66305,
+      "inode": 51917245,
+      "nlink": 1,
+      "sha256": "3bc6d5c920846845e9edee510954d1ee6b87eeb926f92dbd5de214d281961e10"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-readiness-20261015/prepared-public-full279-20261020/readiness-public-full279-cache.exe",
+      "bytes": 169721728,
+      "device": 66305,
+      "inode": 6051589,
+      "nlink": 1,
+      "sha256": "7f78290927bd6edfad76a1dbc4e201d32f1063972c357217527c96153ce8aebe"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-readiness-20261015/prepared-public-full279-20261020/readiness-public-full279-query.exe",
+      "bytes": 169656336,
+      "device": 66305,
+      "inode": 6289948,
+      "nlink": 1,
+      "sha256": "c55c32086f1a50189f0a4c36380117e49468031b786fcf33b57ba46b3bd0976c"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-readiness-20261015/prepared-public-full279-20261020/batch/preparation/state/learning-cache/assembled-v2-0f1ecdf5b828336f5860ad22bcbf1a3055066a7f.bin",
+      "bytes": 297528886,
+      "device": 66305,
+      "inode": 6124696,
+      "nlink": 2,
+      "sha256": "96a03b685b40e1b49d4354e9a9dacea77355de537808148e5c01f6dc6be419dc"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-readiness-20261015/prepared-public-full279-20261020/batch/inputs/delta-state/learning-cache/assembled-v2-0f1ecdf5b828336f5860ad22bcbf1a3055066a7f.bin",
+      "bytes": 297528886,
+      "device": 66305,
+      "inode": 6586547,
+      "nlink": 1,
+      "sha256": "96a03b685b40e1b49d4354e9a9dacea77355de537808148e5c01f6dc6be419dc"
+    },
+    {
+      "path": "/tmp/holyhammer-task31-readiness-20261015/prepared-public-full279-20261020/batch/retained-blobs/96a03b685b40e1b49d4354e9a9dacea77355de537808148e5c01f6dc6be419dc",
+      "bytes": 297528886,
+      "device": 66305,
+      "inode": 6124696,
+      "nlink": 2,
+      "sha256": "96a03b685b40e1b49d4354e9a9dacea77355de537808148e5c01f6dc6be419dc"
+    }
+  ],
+  "logical_bytes": 2279783946,
+  "protected_roots": [
+    "/tmp/holyhammer-task32-assembly-reuse-20261018",
+    "/tmp/holyhammer-task32-encoding-rollback-20261018",
+    "/tmp/holyhammer-task30-streaming-preparation-20261014"
+  ],
+  "free_after": 2958024704
+}

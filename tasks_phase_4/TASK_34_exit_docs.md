@@ -1,5 +1,11 @@
 # TASK_34 — User documentation and evidence-backed phase closure
 
+**2026-10-21:** audit the replacement defined by
+[PLAN_31_revised.md](../PLAN_31_revised.md), including measured performance
+against matched `develop` kNN for every method and removal of the old platform.
+Artifact/image/snapshot requirements below are superseded where they conflict.
+Reuse valid historical evidence; no blanket rerun or completion is implied.
+
 Plan package: W12. Plan sections: §§1–2, 12–14.
 Depends on: [TASK_31](TASK_31_readiness_gate.md),
 [TASK_33](TASK_33_restart_comparison.md)
@@ -38,6 +44,12 @@ Read the plan's §§1–4 and this task's sections above; then:
   invalidates evidence, or required coverage is missing; record why.
   Closure is an evidence audit and final user-workflow milestone, not a
   blanket rerun of TASK_01–33.
+- Audit the build-generated selector redesign in plan §§7.4–7.5 and the
+  extended TASK_31 criteria: normal-path zero-rebuild counters, explicit
+  artifact/build integrity bindings, incremental reuse, indexed snapshot
+  plus tail, cold attachment and warm per-goal/baseline measurements.
+  Historical acceptance of cache/loading tasks and a cold result below
+  10 seconds alone cannot establish this new architecture's completion.
 - Document state paths, base generation/coverage/resume, stale fallback,
   read-only behavior, schema recovery/migration, async controls and
   completion, reset semantics, shutdown/heap wrappers, and generated
@@ -65,11 +77,12 @@ Read the plan's §§1–4 and this task's sections above; then:
    exit report lets a reviewer trace every Phase 4 gate to evidence.
 2. Closure requires valid passing preflight/recovery/restart evidence,
    an exercised final fresh-process user workflow, completed held-out
-   comparison, and measured readiness budgets. Missing or invalidated
+   comparison, the prepared-selector normal-path contract, and separate
+   measured cold/warm readiness evidence. Missing or invalidated
    evidence is a blocker, not a completion; valid earlier results need
    not be rerun.
-3. Parent history is preserved; no Phase 5 live-learning or literal mmap
-   claim appears. Documentation links, whitespace, and task progress
+3. Parent history is preserved; no unimplemented Phase 5 live-learning or
+   literal mmap capability is claimed. Links, whitespace, and task progress
    are consistent with actual landed results.
 
 ## Execution and handoff

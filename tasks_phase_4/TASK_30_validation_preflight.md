@@ -1,9 +1,23 @@
 # TASK_30 — Integrated correctness, platform checks, and sealed run inputs
 
+**2026-10-21:** this completed preparation remains historical evidence and a
+source of fixed experiment inputs. [PLAN_31_revised.md](../PLAN_31_revised.md)
+supersedes the artifact-production requirement in the older addendum below.
+Do not repeat preparation or alter existing stores/seals during reassessment.
+
 Plan package: W11. Plan sections: §§11.2–11.4, 12.1–12.3, 14.
 Depends on: [TASK_28](TASK_28_eval_checkpoint.md),
 [TASK_29](TASK_29_readiness_harness.md)
 Unblocks: TASK_31, TASK_32
+
+Redesign addendum, 2026-10-19: retain this completed milestone's fixed
+canonical corpus, suites, stores and applicable evidence. TASK_31 produces
+and validates new derived selector artifacts under plan §§7.4–7.5, then
+seals a new consumer/artifact identity. Do not repeat canonical preparation,
+choose new goals using outcomes, alter old seals or reset experiment stores
+because the derived representation changes. Record affected integration and
+measurement invalidation explicitly; old preparation does not certify the
+new artifact producer, attachment or indexed restart implementation.
 
 ## Context
 

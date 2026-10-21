@@ -1,8 +1,28 @@
-# TASK_31 — Run and certify the whole-stdlib readiness budget
+# TASK_31 — Lightweight learning with baseline-level selection performance
 
-Plan package: W11. Plan sections: §12.2.
+**Owner decision, 2026-10-21:** replace the existing learning platform.
+[PLAN_31_revised.md](../PLAN_31_revised.md) governs the replacement's scope,
+ordered milestones and performance-first acceptance strategy. Every method
+must be competitive with matched `develop` kNN, with empty and nonempty
+learning state. Implementation is paused; no replacement is claimed complete.
+
+The artifact-specific scope and acceptance protocol below are historical and
+superseded where they conflict with the revised plan. Retain them as a record
+of the stopped experiment, not obligations to rebuild the removed platform.
+Finalize the numerical performance gate and measurement matrix before new
+implementation or acceptance runs, as specified in the revised plan.
+
+## Historical prepared-selector task specification
+
+Plan packages: W4, W6–W9, W11 (redesign integration).
+Plan sections: §§6.3, 7.2–7.5, 9.3, 10.2, 12.0–12.3.
 Depends on: [TASK_30](TASK_30_validation_preflight.md)
 Unblocks: TASK_34
+
+Owner redesign, 2026-10-19: this task now includes the remaining artifact,
+attachment, snapshot and public-query implementation, not only measurement
+or local decoder tuning. Completed predecessors retain their historical
+evidence; their completion does not satisfy this new normal-path contract.
 
 ## Context
 
@@ -24,26 +44,67 @@ below. Source: [Phase 4 plan](../PLAN_phase_4.md).
 
 Read the plan's §§1–4 and this task's sections above; then:
 
-- TASK_30 sealed profile/certificate and TASK_29 driver.
-- Full §12.2 measurement and failure policy.
+- TASK_09/10 generation/loading, TASK_14/15 contributions/composition,
+  TASK_13/21 durable recovery and TASK_22/23 public selector integration.
+- TASK_30 sealed profile/certificate and TASK_29 driver; reuse their
+  applicable evidence and fixed canonical inputs.
+- Plan §§7.4–7.5 validation/attachment boundary and full §12.2 cold/warm
+  measurement/failure policy. Existing diagnostics are historical controls.
 
 ## Scope
 
 - Consume TASK_30's verified seal, corpus and stores. Reuse its applicable
   correctness/build/kernel/platform/prover evidence; no new full-corpus
   preparation is required merely because measurement starts.
+- Generate directly usable per-theory selector artifacts from validated
+  canonical inputs: feature vectors, dependency/frequency data, sparse NB
+  contributions and resolver/reference/eligibility indexes. Validate exact
+  parity and atomic publication once at the producer seam. A necessary new
+  derived-artifact production pass is distinct from repeating the original
+  canonical corpus preparation; preserve its fixed goal/episode selection.
+- Implement cheap attachment to actual loaded theory builds and immutable
+  segment/overlay reuse in the PUBLIC path. Specify verifiable producer,
+  build/configuration and integrity bindings; arbitrary matching headers or
+  digests cannot assert exact identity or validation. Preserve corruption,
+  duplicate/order/alias/eligibility/collision checks in producer/import,
+  changed-state and recovery paths. Generic callers remain correct.
+- Bound attachment to handles and small segment metadata. Do not deserialize
+  all vectors, allocate per-fact lookup/resolver maps or combine all sparse
+  counts as a mandatory startup or lazy first-query pass. Use the prepared
+  indexes directly and resolve theorem values for the selected premises.
+- Remove whole canonical catalog decoding, unchanged-theorem feature-input
+  traversal, whole-base merge/retraining and old-prefix journal replay from
+  valid-artifact startup/calls. Use counts/indexes directly, preserve §6
+  arithmetic/IDF/ties/candidate pools, and compose overlapping segments
+  without duplicate documents, observations, priors or shared ancestors.
+- Restore a bound indexed user snapshot plus committed tail. Apply only
+  affected updates/retractions/reset and publish immutable generations;
+  preserve transaction, concurrency, cancellation and heap-restart rules.
+  Missing/bad artifacts or snapshots use explicit strict recovery.
+- Extend the harness with normal-path access/work counters, attachment
+  costs on BOTH sides of theory loading, separate warm per-goal selection
+  and update/restart measurements, and a comparable original-develop kNN
+  reference. Optional inverted indexes must preserve exact legacy scoring.
 - Run 20 fresh processes for each of the four sealed conditions.
   Preserve every observation and report median, nearest-rank p95,
   peak RSS, bytes read/written, extraction counts and component timings.
-- Require p95 <=10 seconds in conditions 1 and 2 and zero feature
-  re-extraction of valid matching rows. Compare condition 3 with matching
-  canonical evidence/counts/rankings; report conversion cost. Validate
-  fallback correctness and cancellation separately.
+- Require p95 <=10 seconds in conditions 1 and 2 AND §7.5's zero-rebuild
+  normal-path contract. Condition1 permits prepared base counts/indexes
+  while excluding per-user assembled caches; condition 2 uses a snapshot
+  with a matching committed tail. Removing ALL derived selector data in
+  condition 3 measures recovery with identical evidence/counts/rankings.
+  Validate fallback correctness and cancellation separately.
+- Obtain at least 20 warm observations per selected goal/filter on fixed
+  views; report per-goal/pooled median/p95 and context/features/scoring
+  work, separately from cold batch readiness. Include bounded changed-state
+  updates and indexed restart. No numeric warm-call SLA is invented, and
+  the cold 10-second ceiling is not a warm-call latency allowance.
 - Report theory-load/process timing boundaries and actual OS page-cache
   state. Never call ticket-return or partial selector readiness complete.
-- On budget failure profile extraction, conversion, sparse counts, MePo,
-  and I/O. Make bounded contract-preserving fixes or create a separately
-  scoped follow-up tied to this blocked gate; do not relax thresholds.
+- On architecture or budget failure identify exposed work and fix the
+  artifact/runtime boundary before further micro-optimization. Profile
+  only unresolved bottlenecks when necessary; reuse existing attribution.
+  Do not relax thresholds or defer this task's new architecture requirements.
   If executable/artifacts change, validate affected integration paths,
   reseal and rerun affected measurements with the invalidation reason
   recorded. Do not combine observations from incompatible sealed inputs
@@ -53,19 +114,38 @@ Read the plan's §§1–4 and this task's sections above; then:
 
 ## Acceptance
 
-1. Both specified engineering-budget gates are measured and met on the
-   sealed whole-stdlib profile, with all 80 observations available.
-2. Cached/canonical/rebuilt conditions agree as required, base extraction
-   counters are zero for valid rows, and fallback cancellation is tested.
-3. Report supports independent recomputation and labels actual cache
-   conditions. Failed/unmeasured budgets remain explicit blockers.
+1. Build-generated selector artifacts attach on the real public path with
+   documented provenance/integrity, bounded memory and exact model/ranking
+   parity. Attachment work is limited to handles/small metadata, with no
+   eager per-fact/vector/index materialization. Normal cold and warm paths
+   with valid artifacts have zero whole audit catalog decodes,
+   unchanged-base feature/input traversals, whole-base
+   merges/model rebuilds or replay before a bound user snapshot prefix.
+2. Incremental changes, overlapping/new theory combinations, read-only and
+   relocated installs, corrupted/stale artifacts and real user restart all
+   preserve counts, source isolation, eligibility, freshness and recovery.
+   Generic/import paths retain full validation; no incomplete fallback is
+   claimed as full learned readiness.
+3. Both existing <=10s p95 gates are met with all 80 fresh observations on
+   the sealed whole-stdlib profile. Cached/canonical/rebuilt results agree,
+   valid base extraction is zero and fallback cancellation passes.
+4. Report independently recomputes cold and warm distributions, accounts
+   for attachment during loading and total process time, labels cache
+   conditions and separates preparation/query/recovery/overlap costs.
+   Matched original kNN outputs and overhead are reported; warm results
+   come from actual repeated calls, not division of a cold batch result.
+5. Earlier inputs/evidence are reused with explicit invalidation accounting;
+   changed artifacts/runtime get a new seal, without altering old stores,
+   outcomes or measurement identities. No architecture or timing gate is
+   claimed from historical eager-reconstruction diagnostics.
 
 ## Execution and handoff
 
 - Use the Phase 0–3 interfaces at the plan's baseline
   `ff9c30e5196532918da5edd54745f6244dda3717`. Branch implementation
   work from `origin/develop`, incorporate required predecessors, and
-  target `develop`. Do not change HolSmt or inference/serialization rules.
+  target `develop`. Do not change HolSmt, HOL inference or theorem
+  serialization. Selector artifact formats may evolve under §§7.4–7.5.
 - Give new modules signatures and required build dependencies. Land
   meaningful tests with the implementation, through directory
   `selftest.sml` harnesses, not SML piped into `bin/hol`.

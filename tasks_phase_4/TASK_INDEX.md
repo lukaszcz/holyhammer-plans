@@ -1,5 +1,10 @@
 # Phase 4 implementation task index
 
+**2026-10-21:** implementation is paused. The owner-directed replacement is
+specified in [PLAN_31_revised.md](../PLAN_31_revised.md). It supersedes the
+prepared-selector architecture described below. Task 31 is incomplete;
+Task 32 retains its stopped epoch. No task completion is implied by this plan.
+
 Source: [Phase 4 plan](../PLAN_phase_4.md), especially §13 (W1–W12).
 Baseline: `ff9c30e5196532918da5edd54745f6244dda3717`, with completed
 Phase 0–3 interfaces. Implementation branches start from
@@ -11,6 +16,13 @@ There are **34 bounded tasks**. Each includes a brief Context section,
 focused reading, explicit scope, tests/acceptance, and handoff rules.
 Whole-plan goals guide each task but are not its acceptance criteria.
 Track execution in [PROGRESS.md](PROGRESS.md).
+
+Owner redesign, 2026-10-19 extends TASK_31 to implement build-generated
+selector artifacts, cheap attachment, indexed user recovery and separate
+cold/warm measurements (plan §§7.4–7.5/12.2). This includes necessary
+extensions of completed generation/cache/session/harness interfaces; their
+historical completion does not certify the redesigned normal path. No new
+task IDs or completion-log entries are introduced by this planning update.
 
 Implementation lands in the existing `holyhammer` checkout. Keep sealed
 runtime checkouts frozen; use isolated worktrees for review fixes or when
@@ -55,7 +67,7 @@ repeated; consume its signature and compact acceptance evidence.
 | 28 | [Durable paired checkpoints and restarted incremental replay](TASK_28_eval_checkpoint.md) | W10 | 27 |
 | 29 | [Fresh-process readiness instrumentation and benchmark driver](TASK_29_readiness_harness.md) | W11 | 23, 25 |
 | 30 | [Integrated correctness, platform checks, and sealed run inputs](TASK_30_validation_preflight.md) | W11 | 28, 29 |
-| 31 | [Run and certify the whole-stdlib readiness budget](TASK_31_readiness_gate.md) | W11 | 30 |
+| 31 | [Deliver prepared selectors and certify cold/warm readiness](TASK_31_readiness_gate.md) | W4, W6–W9, W11 | 30 |
 | 32 | [Measure static versus incremental human proofs](TASK_32_heldout_paired_runs.md) | W11 | 30 |
 | 33 | [Restart equality, paired statistics, and loss investigations](TASK_33_restart_comparison.md) | W11 | 32 |
 | 34 | [User documentation and evidence-backed phase closure](TASK_34_exit_docs.md) | W12 | 31, 33 |

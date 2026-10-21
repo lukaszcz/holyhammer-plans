@@ -474,6 +474,20 @@ Full-corpus S30-v5 totals were not measured and cannot be claimed.
 
 ### Phase 4 — Persistent learning (M)
 
+Owner decision, 2026-10-21 supersedes the platform requirements below:
+remove the existing learning machinery and redesign lightweight learning.
+Every selector must meet matched `develop` kNN performance. Implementation
+is paused; [PLAN_31_revised.md](PLAN_31_revised.md) defines the replacement.
+The older architecture remains here as historical context.
+
+Owner redesign, 2026-10-19 requires directly usable, build-generated selector
+artifacts and cheap attachment to loaded theories. Canonical evidence remains
+the durable audit/rebuild representation. Normal startup/query work must avoid
+whole-library reconstruction; user recovery uses an indexed snapshot plus
+committed tail. Report cold attachment/readiness and warm per-goal selection
+separately. See [Phase 4 plan](PLAN_phase_4.md), §§7.4–7.5 and 12.2; this is a
+requirement, not a claim of implemented or measured behavior.
+
 - **Build-time base tables** (D5a): a post-build tool
   (`hammer-learn-base`, invoked as an optional `bin/build` target
   and by the harness) walks all built theories, extracts

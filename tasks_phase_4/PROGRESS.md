@@ -30,22 +30,28 @@
 - TASK_28 — done
 - TASK_29 — done
 - TASK_30 — done
-- TASK_31 — unblocked (in progress; 10s readiness gate unmet)
-- TASK_32 — unblocked (in progress)
+- TASK_31 — unblocked (in progress; paused for lightweight redesign)
+- TASK_32 — unblocked (in progress; paused, original epoch retained)
 - TASK_33 — blocked (needs TASK_32)
 - TASK_34 — blocked (needs TASK_31, TASK_33)
 
 ## 2. Next unblocked task
 
-[TASK_31 — Whole-stdlib readiness gate](TASK_31_readiness_gate.md).
-Dependency-sharing candidate b891353d passed reviewed exact integration at
-16.993s, still above10s; Q control17.333s. Direct-construction regressions are
-retired. Four affected selectors passed; two unchanged results/setup/heaps/AI
-reused. Sole author now profiles exposed components in one standalone run;
-no production patch or ordinary readiness rerun until attribution is available.
-Final80 remains0/80. TASK_32 remains
-checkpoint-stopped with actual joins; resume its existing epoch afterward.
-See [Task31's handoff](HANDOFF_31.md) and [Task32's handoff](HANDOFF_32.md).
+Implementation is stopped at the owner's request. The next work is defined
+by [the revised Task 31 plan](../PLAN_31_revised.md): remove the existing
+learning platform, establish matched `develop` kNN costs, then implement
+lightweight learning with performance gates for every selector. Do not resume
+the older image/query optimization or Task 32 automatically.
+
+Task 31 remains incomplete. Stopped source: `1757e2270387`.
+Latest image diagnostic completed 3/32 calls before a workspace failure;
+old final cold observations remain 0/80 and warm/reference stages unrun.
+The new plan is not benchmark or acceptance evidence.
+
+Source checkpoints and retained artifact locations are listed in
+[REASSESSMENT_CHECKPOINT.json](REASSESSMENT_CHECKPOINT.json).
+Preserve original Task 30 inputs and Task 32's stopped execution epoch.
+See [Task 31 handoff](HANDOFF_31.md) and [Task 32 handoff](HANDOFF_32.md).
 
 ## 3. Completion log
 

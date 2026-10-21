@@ -1,9 +1,23 @@
 # TASK_29 — Fresh-process readiness instrumentation and benchmark driver
 
+**2026-10-21:** preserve this task's completed evidence. The artifact-specific
+extension below is superseded by [PLAN_31_revised.md](../PLAN_31_revised.md).
+Future harness changes must serve its matched kNN comparison and lightweight
+learning measurements, not recreate the removed platform.
+
 Plan package: W11. Plan sections: §§12.2–12.3.
 Depends on: [TASK_23](TASK_23_public_hammer.md),
 [TASK_25](TASK_25_build_command.md)
 Unblocks: TASK_30
+
+Redesign addendum, 2026-10-19: TASK_31 extends this accepted harness for
+plan §§7.4–7.5/12.2. Separate theory-load attachment, post-load full readiness,
+warm public per-goal selection and update/restart costs. Normal-condition
+counter checks forbid whole-library reconstruction; condition1 permits
+build-generated selector counts/indexes, condition3 removes all derived
+selector data and measures recovery. Add a comparable original kNN reference.
+Keep the original completion evidence and all raw trials; this addendum
+does not assert that the harness extensions have been implemented.
 
 ## Context
 

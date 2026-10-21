@@ -1,9 +1,21 @@
 # Phase 4 implementation plan: persistent learning
 
-Status: implementation in progress; owner decisions recorded 2026-09-07.
+**Current decision, 2026-10-21: implementation is paused.** The owner requires
+removing the current persistent selection platform and redesigning lightweight
+learning around matched `develop` kNN performance for every method.
+[PLAN_31_revised.md](PLAN_31_revised.md) supersedes the architectural and
+Task 31 execution requirements below where they conflict. Existing completion
+records remain historical evidence, not a reason to retain the machinery.
+Do not resume artifact production or Task 32 from historical commands.
+
+## Historical plan and previous implementation status
+
+Status: implementation in progress; owner decisions recorded 2026-09-07;
+build-generated selector redesign approved 2026-10-19.
 Task acceptance and landing evidence are tracked in
-[PROGRESS.md](tasks_phase_4/PROGRESS.md). Performance measurements have
-not started.
+[PROGRESS.md](tasks_phase_4/PROGRESS.md). Earlier implementation measurements
+remain historical evidence; the redesigned normal path is not yet implemented
+or certified.
 Owner: Łukasz. Parent: [Sledgehammer parity plan](PLAN_sledgehammer_parity.md),
 section 7 Phase 4, and decisions D4–D5.
 
@@ -24,13 +36,18 @@ Built theories supply generated base records. User theories and approved
 proof observations supply a per-user journal layered over those records.
 The learner consumes an immutable, revision-compatible view of both.
 Integer features and trained indexes are disposable derived caches.
+The normal path attaches build-generated, directly usable selector data.
+Canonical evidence is the durable rebuild/audit representation; ordinary
+startup and premise selection must not reconstruct the whole evidence corpus.
 
 The implementation must provide:
 
 1. `hammer-learn-base`, callable independently, through an optional
    `bin/build` target, and by `hhEval`, with explicit theory coverage.
-2. Revision-checked base loading that avoids repeating valid theorem
-   feature extraction; live extraction for missing or invalid data.
+2. Build-generated selector artifacts attached to their loaded theory
+   builds, avoiding whole-library feature extraction, canonical decoding,
+   validation and model rebuilding on the normal path. Missing or invalid
+   artifacts use an explicit recovery path.
 3. Incremental human-proof learning, persistent user-theory records,
    duplicate-proof suppression, model publication, and background commits.
 4. A reconstruction-verified, minimized-proof consumer contract for
@@ -38,7 +55,8 @@ The implementation must provide:
 5. `hh_learn`, `hh_unlearn`, and `hh_relearn`, with defined asynchronous
    completion and reset semantics.
 6. Isolated chronological evaluation, persistence/recovery tests, and
-   measured cold-start readiness on a sealed corpus and machine profile.
+   separate measurements of cold attachment/readiness, warm per-goal
+   selection, and changed-state updates on a sealed corpus/machine profile.
 
 Phase 5 supplies live minimized-proof events. Phase 4 does not move the
 preplay ladder or prover minimizer into this phase. The existing
@@ -89,16 +107,26 @@ The following are explicit **plan decisions under delegated judgment**:
 - Treat open-theory bindings as provisional until their revision can be
   established. An anonymous proof using only sealed revisions need not
   wait for an unrelated ambient scratch theory to be exported.
-- Interpret the parent's “mmap-cheap” wording as avoiding re-extraction
-  through indexed derived data with a measurable readiness gate. Initial
-  implementation uses explicit buffered binary reads; no claim of literal
-  memory mapping is made. Keep the cache-reader interface replaceable.
+- Implement the parent's “mmap-cheap” intent as attachment of directly
+  usable, build-generated selector artifacts. Eager canonical reconstruction
+  is a recovery/audit path, not the normal startup algorithm. Use indexed
+  buffered access or memory mapping with explicit ownership and integrity
+  checks; literal memory mapping is an implementation option, not a claim.
 - `hh_unlearn` clears user learning, retaining the generated base;
   `hh_relearn` performs reset followed by a scan of the captured current
   context. These are user-delta operations, not base-file deletion.
 - Define readiness as completion of the requested selection context,
   rather than merely returning from a background-job launch. Section 12
-  specifies the measurement and a declared engineering budget.
+  separates attachment, full first-use readiness and warm per-goal selection.
+
+Owner redesign decision, 2026-10-19: normal preparation should be negligible
+relative to actual selection. Move goal-independent work to artifact
+generation and changed-state updates, rather than repeatedly optimizing a
+mandatory whole-library decode/validate/merge/train pipeline. Sections 7.4–7.5
+define the required architecture. This adds no new ranking algorithm or
+relaxed identity/eligibility rule. TASK_31 owns the remaining implementation,
+integration and measurement work; earlier completed tasks retain their
+historical acceptance evidence, without implying this redesign is complete.
 
 These decisions are specifications to implement and test, not empirical
 claims about the current system.
@@ -127,9 +155,10 @@ claims about the current system.
   before filtering. Exporting only `dependency_entries` loses information.
   [hhLearn.sml](../src/holyhammer/hhLearn.sml), lines 102–106, 279–312,
   and 403–425.
-- The live hammer still obtains its initial theorem data through
+- At the Phase 0–3 baseline, the live hammer obtains theorem data through
   `mlThmData.create_thmdata`; changing only the harness constructor would
-  not accelerate the public entry point.
+  not accelerate the public entry point. Phase 4 must attach prepared data
+  on the actual public path as well as in the benchmark.
   [holyHammer.sml](../src/holyhammer/holyHammer.sml), lines 176–208.
 - `Context.restore` is silent. Snapshot data slots travel with the
   context; global reference caches do not. A worker must not restore an
@@ -191,6 +220,13 @@ integration. `hhLearn` consumes data types and pure projections; it does
 not depend on `hhLearnSession`. The session layer orchestrates the learner
 and storage. `holyHammer` uses the session layer. `hhEval` uses explicit
 views and store handles, rather than the interactive singleton.
+
+Keep artifact production/full validation separate from runtime attachment.
+The generator produces both canonical evidence and indexed selector data;
+the session owns immutable attachments and incremental overlays; the pure
+learner consumes prepared counts/arrays through explicit views. A dedicated
+artifact module/signature is appropriate if it clarifies this boundary.
+Do not make ranking depend on opening the canonical audit catalog.
 
 Keep configuration snapshots separate: add `learning_options` and
 `learning_snapshot` to `hhConfig` instead of adding persistent-learning
@@ -430,6 +466,9 @@ nonnegative counts, all referenced documents present, and `S(c,f) <= T(c)`.
 IDF changes invalidate derived real weights and any cached negative-score
 terms. Compute them from the new generation; do not mix old weights with
 new sufficient statistics. Use deterministic iteration and tie ordering.
+Store integer sufficient statistics in selector artifacts. Derive the
+weights needed by a query from its retained generation, or reuse compatible
+weights; do not eagerly rebuild every real weight at session attachment.
 An update sequence and a full rebuild of its final canonical records
 must agree on counts and rankings.
 
@@ -476,6 +515,10 @@ For each sealed theory:
 5. Write a complete temporary artifact, validate its records and closure,
    and install it under an immutable name containing the schema/extractor
    and content identities. Then publish the manifest reference.
+6. Produce the directly usable selector artifacts in §7.4 from that same
+   validated input. Verify exact counts, deduplication and ranking parity
+   against the canonical reference before atomic publication. Canonical
+   generation success alone does not certify the new selector output.
 
 Store generated per-theory artifacts under
 `$HOLDIR/src/holyhammer/basedata/`, never committed. A revision-named
@@ -518,16 +561,117 @@ Reconstruct real weights from counts. Never treat a runtime heap image
 as the portable evidence required by P4-2.
 
 Precompute per-theory integer features and composable count contributions
-during the build tool. Cache assembled views under
+during the build tool, together with the lookup structures in §7.4.
+Cache assembled views under
 `<state_dir>/learning-cache/`. An assembled cache is a speed aid, not a
 prerequisite for using a new combination of ancestors. Validate the view's
 deduplication/proof projection before summing per-theory contributions;
-do not double-count aliases or shared ancestors.
+do not double-count aliases or shared ancestors. Establish reusable exact
+projection/ownership information at generation and changed-state seams;
+do not repeat the complete canonical merge at every startup or query.
 
 If `$HOLDIR` is read-only, read valid base data there and put derived
 session caches under the user state directory. Missing base data is
 recomputed from live captured theories. Ordinary interactive use does
 not attempt to update the installation directory.
+
+### 7.4 Build-generated selector artifacts and their validation boundary
+
+Separate two representations:
+
+- **Canonical evidence:** portable, exact records for auditing, rebuilding,
+  migration and imported-data validation. Retain P4-1–P4-5 and all current
+  corruption, duplicate, ordering and compatibility rules.
+- **Selector artifacts:** immutable, versioned indexed data usable directly
+  by kNN, NB and requested MePo/MeSh selection. Include candidate feature
+  vectors, dependency lists, candidate/document frequencies, sparse NB
+  sufficient statistics/contributions, identity/resolver directories and
+  the reference/eligibility information needed for exact incremental updates.
+
+Generate and validate these together with the theory build, or through the
+standalone resumable base tool. Store explicit portable arrays, offsets and
+indexes, not serialized theorem objects or SML pointers. An optional native
+heap attachment is only an acceleration of the same portable data and must
+obey the existing save/restore protocol; it is never the durable evidence.
+Avoid a single global object graph whose full decoding is prerequisite to
+accessing any theory's selector data. Bound resident memory and support
+on-demand segment/block access.
+
+The attachment binding must identify the actual loaded theory revision and
+parent closure, extraction schema/environment variant, integer regime and
+learner policy/constants. User overlays additionally identify store, epoch,
+committed generation and journal prefix. These are small headers/directories
+and already retained loaded-theory identities, not reasons to reconstruct
+every current theorem statement or repeat feature-input comparisons.
+Namespace/environment changes invalidate the affected extraction variants.
+
+Define how an artifact obtains validated status and how that status survives
+publication and attachment. An arbitrary file cannot acquire authority by
+claiming matching headers. Pin immutable artifacts to their validated producer
+and actual loaded build, validate structural/integrity information before
+using a block, and reject replacement, truncation, corruption or incompatible
+bindings. Digests locate/check bytes; they do not replace exact canonical
+identity or prove arbitrary metadata consistent. Preserve a full-validation
+path for imported/unbound data and a rebuild path for invalid artifacts.
+The implementation must document this proof/ownership boundary and test
+malformed inputs, rather than omitting checks to achieve a timing target.
+
+Validate canonical consistency, duplicate-proof suppression, alias ordering,
+shared-ancestor/document deduplication and eligibility during generation and
+affected updates. Retain immutable typed lookup/projection information for
+reuse. Composition of overlapping theory segments must preserve §6 exactly;
+blind addition of per-theory counts is forbidden. A new ancestor combination
+must work from prepared segments without requiring a prior per-user assembled
+cache or a complete evidence replay.
+
+### 7.5 Runtime attachment, queries and updates
+
+The normal path is:
+
+1. Attach each theory's validated selector segment when that theory loads,
+   or lazily on first access through the same cheap attachment interface.
+   Reuse an existing attachment while its build/configuration remains valid.
+2. Restore a compatible user index/model snapshot and replay only its
+   committed journal suffix. Bind the snapshot to store/epoch/generation and
+   prefix; validate the suffix under the existing transaction protocol.
+3. Retain one immutable combination of base segments and the user overlay
+   for an invocation. Resolve candidates through the loaded theory handles.
+4. Extract the new goal's features and score the requested selectors directly
+   from prepared vectors/counts/indexes. Preserve exact score arithmetic,
+   candidate availability, deterministic ties and dependency expansion.
+5. Process new theories/proofs, retractions and reset as incremental changes
+   to affected contributions, reference counts and bindings. Publish a new
+   immutable generation; unchanged segments remain shared.
+
+Attachment establishes handles and reads small headers/directories; its
+work follows newly attached segment metadata, not every fact, feature or
+proof in those segments. Do not eagerly deserialize all vectors, rebuild
+corpus-sized resolver/lookup dictionaries or combine every sparse count
+into a fresh model. Use prepared segment indexes and composable lookups;
+resolve actual theorem values for the selected premises. Query-specific
+scans needed by the unchanged scoring algorithm remain measured query work.
+Moving an eager setup pass into a lazy first-query thunk does not remove it.
+
+Original kNN uses weighted feature overlap and needs no iterative training.
+Keep that scoring and its candidate-only population. An inverted feature
+index is optional and requires parity including zero-score candidates and
+tie/summation order; introducing approximate nearest-neighbour search is
+outside this redesign. Prepared NB counts likewise avoid retraining the
+unchanged base; changed IDF populations still take effect exactly.
+
+For valid prepared artifacts, traces must show zero whole canonical audit
+catalog decodes, zero re-extraction or full feature-input traversal of
+unchanged base theorems, zero whole-library canonical merges/model rebuilds,
+and no replay before the selected user snapshot prefix. On warm calls,
+unchanged attachments/indexes are reused; goal work and bounded changed-state
+checks remain. Missing/stale artifacts or an absent/incompatible user snapshot
+may require recovery/rebuild, which must be explicit, correct and cancellable.
+Temporary fallback must never be reported as full learned readiness.
+
+Attaching data during theory loading must be visible in theory-load and total
+process measurements. Moving the same whole-library work before a timing
+boundary does not satisfy this architecture. Do not promise literal zero I/O
+or a measured latency before implementation and measurement.
 
 ## 8. Snapshot-safe extraction and context lifecycle
 
@@ -719,6 +863,17 @@ platform adapter. Preserve store identity, epoch, and monotonically
 advancing generation. Readers with an older open file retain a coherent
 old snapshot and reopen for the next generation.
 
+Maintain a separately versioned, atomic indexed selector snapshot of an
+identified committed prefix, including contribution/reference counts and
+all §6 membership/eligibility state. Normal restart restores this snapshot
+and validates/replays only the suffix. Specify a verifiable prefix binding
+without deserializing the complete historical journal; size/mtime or a
+self-asserted digest is insufficient. Preserve the corruption, crash, reset,
+concurrent-writer and commit-acknowledgment contracts. A lagging/missing/bad
+index cannot lose evidence or acknowledge an uncommitted prefix: use the
+strict canonical recovery path, rebuild the index and report that recovery.
+The canonical journal remains authoritative and retains historical evidence.
+
 File synchronization and atomic rename define the requested commit
 protocol. Report the tested filesystem/platform contract; do not claim
 stronger power-loss guarantees than the platform supplies. Buffered
@@ -835,6 +990,13 @@ explicit captured-data constructors to `hhLearn`, `hhStature`, and
 `hhMePo`. Keep existing constructors as foreground compatibility wrappers.
 Construct MePo lazily when a requested filter needs it. Do not eagerly
 build a complete unused selector while claiming base loading is fast.
+
+The public entry points must use §7.5's attached segments and retained
+overlay, including after restart. Compatible base kNN/NB data is immediately
+usable through those handles; a complete canonical load/merge/model rebuild
+must not be a prerequisite for an ordinary call. Preserve invocation-wide
+generation and freshness fences and validate only affected changes. The
+explicit `thmdata` compatibility entry keeps its authoritative candidate pool.
 
 Keep TacticToe's `main_hh_lemmas` hook working without changing its public
 type. It receives only currently resolvable theorem names. Any TacticToe
@@ -1084,6 +1246,7 @@ to rerun all groups at every task or milestone.
 | Dependencies | Broken vs empty proof; original count over the limit despite few resolvable premises; missing model members; aliases; deleted/rebound names; definitions and pure-logic projection. |
 | Model | Static compatibility; one self-prior; multiple proofs share one document; audit-only updates do not change counts; first/last eligible witness activation/retraction; pure-logic training projection; incomplete evidence cannot alias a smaller proof; anonymous documents never become candidates; retraction/rebuild equivalence; IDF invalidation. |
 | Base | Round-trip against live extraction; stale theory/parent revision; incompatible hash regime; missing/corrupt base; partial build; duplicate theory resolution; concurrent builders and variant publication; read-only installation; copied output layout. |
+| Prepared selectors | Exact canonical/count/ranking parity; actual loaded-build binding; unbound self-claimed headers rejected; corrupt/replaced/truncated blocks; new/overlapping ancestor combinations; zero full-corpus preparation on valid cold/warm paths; indexed snapshot plus tail, lagging index and reset races; original kNN parity. |
 | Journal | Partial header/frame/trailer; interior corruption; short writes; failed sync; concurrent commits; duplicate retries; compaction racing append; reset racing an old worker; newer schema is untouched. |
 | Lifecycle | Load-before-service initialization; provisional save/promotion; failed export; silent restore; stale publication; namespace capture; graceful shutdown; interrupted flush; heap restart. |
 | Proof boundary | Reconstructed minimized fixture admitted; ATP-only/reconstruction failure rejected; incomplete premise resolution; duplicate cache replay; empty named premises; invalid conclusion or extra theorem hypotheses; new oracle tag rejected and ordinary disk marker accepted. |
@@ -1096,7 +1259,14 @@ subprocess tests rather than pretending thread-only tests cover crashes.
 Use bounded barriers and deadlines, not timing-sensitive sleeps, for
 concurrency tests.
 
-### 12.2 Readiness benchmark
+### 12.2 Attachment, cold readiness and warm selection benchmarks
+
+The architectural acceptance requirement is negligible goal-independent
+preparation on the valid-artifact normal path (§§7.4–7.5), independently of
+the existing 10-second whole-session ceiling. A result below 10 seconds
+does not excuse mandatory whole-library evidence reconstruction. Prove
+normal-path work counters and artifact accesses as well as elapsed time;
+label recovery.
 
 Measure from a fresh HOL process after its declared theory-loading
 boundary to completion of the requested selection context and rankings.
@@ -1104,17 +1274,28 @@ Also report total process-start-to-readiness and theory-load time. A
 returned job ticket or a temporary MePo-only result does not satisfy full
 learner readiness.
 
+Report selector attachment time/bytes during theory loading AND after that
+boundary, then user snapshot/tail recovery, goal feature extraction and each
+requested selector's query work. Record how much of each stage overlaps.
+The fixed goal batch includes actual ranking; it is neither pure preparation
+time nor the latency of a single warm call. Count all attachment work in
+the end-to-end report even when it occurs before the post-load timer.
+
 Seal the executable/kernel, machine CPU/memory, OS/filesystem, loaded
 theories, base manifest, selected goal batch, and cache setup. Run 20
 fresh processes for each condition and report every observation, median,
 nearest-rank p95, peak resident memory, and bytes read/written:
 
 1. Valid build-generated per-theory data, empty user delta, and no
-   assembled per-user model cache.
+   assembled per-user model cache. Prepared base selector segments, including
+   sparse counts/indexes, are present and allowed. Their attachment must not
+   trigger a canonical rebuild merely because this per-user cache is absent.
 2. Valid base plus a committed user delta, with a compatible assembled
-   cache.
-3. Same evidence with derived integer caches removed, requiring canonical
-   string conversion and model rebuilding.
+   cache/indexed snapshot. Restore the snapshot and committed suffix;
+   report suffix size/work and include a matching nonempty-tail case.
+3. Same evidence with all derived selector artifacts removed, requiring
+   canonical string conversion, index/model rebuilding and publication.
+   This is explicit recovery cost, not normal startup.
 4. Missing/stale base fallback, reported separately as recovery cost.
 
 The declared **engineering budget is p95 <= 10 seconds** for conditions
@@ -1130,10 +1311,37 @@ conditions explicitly. Do not require privileged cache-dropping commands
 for the standard gate or label warm-page-cache results as physical
 cold-disk measurements.
 
+Separately measure warm public calls for every requested filter, with an
+unchanged attached corpus/model and new goals. Predeclare goals, candidate
+views and repetitions; obtain at least 20 observations per selected goal and
+filter, and report per-goal and pooled median/p95, feature extraction,
+scoring/context times and bytes/work counters. Add change/update/retraction
+and snapshot-plus-tail restart cases. Confirm unchanged segments are reused
+and work follows the changed data rather than the entire prior corpus.
+The cold 10-second ceiling is not a warm per-goal latency allowance. This
+redesign sets no additional numeric warm-call SLA without an owner decision.
+
+Measure the original `develop` kNN path (or an explicitly source-identical
+reference harness) on comparable theory/goal/candidate inputs, with cold and
+warm cases separated. Keep baseline/runtime identities and report any input
+or lifecycle differences. Do not infer the baseline's preparation cost or
+ordinary-call latency from the expanded selector benchmark. Preserve exact
+kNN outputs and report added attachment/query overhead explicitly.
+
 If the budget fails, profile extraction, conversion, sparse counts,
 MePo construction, and I/O separately and optimize within these contracts.
 Do not relax the threshold, omit selector construction from timing, or
 claim unmeasured performance to close the phase.
+
+Earlier 16–17-second diagnostic points describe the eager reconstruction
+implementation, not an intrinsic preparation requirement or a measurement
+of `develop`. Keep their raw evidence and frozen consumers. Reuse valid
+canonical inputs, suites, stores and unaffected correctness evidence; derive
+and validate the new selector artifacts once, freeze a new consumer identity,
+and record exactly which integration/measurement evidence is invalidated.
+Never edit old seals/stores in place or mix old/new observations. The
+redesign alone does not authorize another full canonical preparation,
+restarting an experiment, changing its outcomes or resetting a journal.
 
 ### 12.3 Build and integration checks
 
@@ -1183,20 +1391,30 @@ are technical dependencies, not permission checkpoints.
 | W1 | Add snapshot readers and `dest_abs_using`; factor captured feature extraction and witness generation. | Existing Phase 3 | Exact uncached reference behavior, no live-context reads in worker path, both kernels compile. |
 | W2 | Implement `hhLearnData` identities, documents, observations, versioned codecs, and eligibility metadata. | W1 for feature variants | Round-trip and identity adversarial tests; approved decisions represented without information loss. |
 | W3 | Generalize NB to C/D/O; add incremental/retraction operations and retain compatibility wrappers. | W2 | Static equality, P4-4 count invariants, incremental/rebuild equivalence, unchanged kNN/MeSh scoring. |
-| W4 | Factor `hhTheoryInventory`; implement `hhLearnBase` and per-theory generator/resume. | W1, W2 | Coverage manifest, duplicate-name rejection, real-theory round-trip, stale/missing fallback. |
+| W4 | Factor `hhTheoryInventory`; implement `hhLearnBase`, per-theory generator/resume and validated selector-artifact publication. | W1, W2 | Coverage, exact canonical/selector parity, immutable build binding, real-theory round-trip and stale/missing recovery. |
 | W5 | Implement journal framing, lock adapter, replay, commit, reset epoch, migration, and compaction. | W2 | Multi-process and injected-failure recovery tests; no acknowledged lost commit. |
-| W6 | Implement derived feature/model caches and composition of validated per-theory data. | W3, W4, W5 | Source/cached/rebuilt views agree; hash-regime and generation mismatches rebuild safely. |
+| W6 | Implement directly usable selector segments, exact contribution composition, indexed user snapshots and optional assembled caches. | W3, W4, W5 | Source/attached/rebuilt views agree; normal attachment avoids full canonical reconstruction; bad bindings use safe recovery. |
 | W7 | Implement `hhLearnSession`, captured-context lifecycle, provisional promotion, commands, shutdown, portable heap-lifecycle hooks and checkpoint wrappers, and diagnostics. | W3–W6 | No training/I/O under query locks; restore/reset/publication races covered; actual initialized-service heap restart; persistence across fresh processes. |
 | W8 | Wire public hammer entry points and explicit-data TacticToe hook; add lazy captured selector constructors and Phase 5 consumer contract. | W7 | Existing API smoke tests, pool enforcement, checked proof fixtures, no premature live producer. |
 | W9 | Add standalone wrapper and optional build target to both drivers; document generated data handling. | W4, W6 | Full/partial target behavior, non-target build unchanged, read-only installation path tested. |
 | W10 | Add explicit training views, journal version/provenance, paired chronological runner, and resumable state transitions to `hhEval`. | W3, W5, W7, W8 | Leakage sentinels, isolated stores, restart equality, rejected incompatible resume. |
-| W11 | Consolidate valid correctness/build/platform evidence, check changed integration, prepare and seal experiment inputs, then run readiness and bounded held-out measurements; profile/fix contract failures. | W8–W10 | Section 12 gates with complete, independently checkable evidence. |
+| W11 | Consolidate valid evidence, integrate the prepared-selector redesign, seal fixed inputs, then measure cold attachment/readiness, warm queries and bounded held-out comparisons. | W8–W10 | Normal-path zero-rebuild contract and all section 12 gates with independently checkable evidence. |
 | W12 | Audit acceptance evidence, exercise the final user workflow, and update documentation, release notes, and the phase closure report. | W11 | Owner decisions and measured limits accurately documented; no claims for deferred Phase 5 features. |
 
 W3, W4, and W5 can proceed independently once their shared data contract
 is fixed. W6 and W7 must not precede that contract with temporary formats
 or stubbed locking. Resolve failures in the shared abstraction rather than
 adding prover-, theorem-, platform-name-, or benchmark-specific exceptions.
+
+The 2026-10-19 redesign is remaining TASK_31 work, covering the necessary
+extensions to W4/W6–W9/W11: prepared artifact production, validation and
+attachment, indexed user recovery, public query/update integration and
+cold/warm measurement. Implement and validate these dependency milestones
+before the final 80 trials; do not treat TASK_31 as measurement-only.
+Completed TASK_01–30 remain historical milestones. Their earlier acceptance
+does not establish the new normal-path contract. TASK_32–33 preserve their
+sealed cohorts; a shared-source/runtime change needs explicit compatibility
+and invalidation accounting before any replacement execution epoch.
 
 ## 14. Documentation and closure artifacts
 
@@ -1219,6 +1437,9 @@ Write `.agent-files/reports/PHASE4_EXIT.md` containing:
 - Exact code, toolchain, theory/base, runtime, and training-policy hashes.
 - Passed/failed correctness, build, platform, and recovery checks.
 - Readiness observations and the declared budget, with timing boundaries.
+- Normal-path zero-rebuild/access counters; selector artifact provenance,
+  attachment costs, warm per-goal distributions and matched kNN baseline;
+  incremental-update and indexed restart evidence, with recovery separated.
 - Held-out manifests, proof/candidate chronology, paired counts/deltas,
   model-generation certificates, and investigation of losses.
 - Cross-session user-theory and checked-consumer evidence, clearly
