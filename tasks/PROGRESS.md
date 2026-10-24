@@ -1,57 +1,34 @@
 ## 1. Task status for each task
 
-- TASK_01 — done: revised sandbox-scoped acceptance passes; see
-  [handoff](handoffs/TASK_01.md). Host checks explicitly excluded by task scope.
-- TASK_02 — done: autonomous policy decisions and specification reconciliation
-  pass revised acceptance; no owner approvals or A1 resume receipt required.
-  See [decisions](evidence/TASK_02/DECISIONS.md) and [handoff](handoffs/TASK_02.md).
-- TASK_03 — done: pinned selection-only harness, independent fixture/output
-  checks, fixed manifests/dispatch and restart acceptance pass. See
-  [handoff](handoffs/TASK_03.md).
-- TASK_04 — done: full-profile natural/matched observations, exact population/
-  output parity and immutable numerical contract v1 accepted. See
-  [handoff](handoffs/TASK_04.md) and [coverage](evidence/TASK_04/coverage.json).
-- TASK_05 — done: independent prover/translation closure builds; 154
-  assertions, fourteen byte-identical goldens and dependency audit pass.
-  See [review](evidence/TASK_05/REVIEW.md).
-- TASK_06 — done after startup-cleanup correction `8100da38f`: support seam,
-  deterministic initial/partial-launch and cancellation regressions pass;
-  270 assertions/14 goldens, reused broad build and retired-dependency audit
-  pass. See [review](evidence/TASK_06/REVIEW.md).
-- TASK_07 — done: ordinary direct public kNN, exact natural/matched fixture
-  parity and checked public/prover integration pass; 290 assertions/14 goldens,
-  explicit data/counts and no-learning dependency checks. See
-  [handoff](handoffs/TASK_07.md) and [coverage](evidence/TASK_07/coverage.json).
-- TASK_08 — done after reopening: immutable Context identity replaces the
-  ~127ms ancestor scan; 363 assertions/14 goldens/25 freshness states pass,
-  including silent/exact restore and namespace-only changes. `aecfd3d0b`;
-  [reaccepted handoff](handoffs/TASK_08.md).
-- TASK_09 — done: verified `40e1f1e88`; both cold and all eight warm gates pass
-  unchanged v1, with exact outputs and checked public prover support.
-  [Verification](evidence/TASK_09/parity/VERIFICATION.md).
-- TASK_10 — done: verified `13c532509`; pure bounded sparse delta, independent
-  count/DF/byte oracles, 385 assertions/14 goldens and fixed E/R/G/M plus exact
-  growth-limit measurements pass. [Review](evidence/TASK_10/REVIEW.md).
-- TASK_11 — done: verified `0120d8a6b` / `5e825cdfb`; complete isolated MePo,
-  571 assertions/14 goldens, freshness/metadata fixtures and unchanged-contract
-  cold/warm engineering gates pass. [Review](evidence/TASK_11/REVIEW.md).
-- TASK_12 — done: verified landing `91dac2adc`, pin/streaming fix `7b57a9992`;
-  3,383 assertions, 72 wrapper cases, original reproducer/public workflow and
-  all 320 unchanged E/R/G/M engineering gates pass. Prior failures retained;
-  [verification](evidence/TASK_12/VERIFICATION.md), not final certification.
-- TASK_13 — done: implementation `08f5b3f42`; exact MeSh/request-local reuse,
-  11,128 assertions and final full-profile E/R/G/M standalone screen pass all
-  160 unchanged-contract comparisons. [Review](evidence/TASK_13/REVIEW.md),
-  [handoff](handoffs/TASK_13.md). Engineering only, not final certification.
-- TASK_14 — unblocked (not started): TASK_13 accepted.
-- TASK_15 — blocked: TASK_14.
-- TASK_16 — blocked: TASK_15.
-- TASK_17 — blocked: TASK_16.
-- TASK_18 — blocked: TASK_17.
-- TASK_19 — blocked: TASK_18.
-- TASK_20 — blocked: TASK_19.
-- TASK_21 — blocked: TASK_20.
-- TASK_22 — blocked: TASK_21.
+- TASK_01 — done: sandbox preservation audit.
+- TASK_02 — done: specifications and autonomous policies reconciled.
+- TASK_03 — done: pinned reference harness and restart checks.
+- TASK_04 — done: baseline measured; contract v1 frozen.
+- TASK_05 — done: independent prover/translation support.
+- TASK_06 — done: scheduling/reconstruction support and startup correction.
+- TASK_07 — done: direct public kNN repair and exact-output engineering gates.
+- TASK_08 — done: freshness/context repair and regression coverage.
+- TASK_09 — done: current direct-selection M2 integration reaccepted.
+- TASK_10 — done: pure bounded sparse learning delta.
+- TASK_11 — reopened, engineering reacceptance blocked: allocation follow-up
+  `fc999e037` passes semantics/public feasibility, not the full required screen.
+- TASK_12 — done: NB/MaSh adapter and pin/streaming correction.
+- TASK_13 — done: composite semantics/reuse and all 480 gates verified.
+- TASK_14 — done: verified observation hooks and exact-restoration correction.
+- TASK_15 — done: M3 accepted; all 840 gates, semantics/bounds/update-memory verified.
+- TASK_16 — done: minimal persistence design; 144/144 startup gates verified.
+- TASK_17 — done: atomic persistence; 624 assertions and reused gates pass.
+- TASK_18 — blocked: missing original raw references and engineering screen;
+  candidate `fc999e037` passes 13661 main assertions, affected broad build,
+  runtime tests and 117 fresh public lifecycle/proof assertions. NEW public
+  MeSh/M startup 2.280531s (one sample, not median/p95 acceptance); prior
+  3.586084s retained. No passing 560-inequality epoch.
+  [Verification](evidence/TASK_18/VERIFICATION-repair.md).
+- TASK_19 — done: retired platform removed; public/build regressions verified.
+- TASK_20 — done: evaluation/build cleanup and both corrections verified.
+- TASK_21 — done: independent review; six actionable findings documented.
+- TASK_22 — blocked: TASK_18; R1–R6 fixed, retained screen fails 57/560
+  inequalities; current repair has no passing replacement screen.
 - TASK_23 — blocked: TASK_22.
 - TASK_24 — blocked: TASK_23.
 - TASK_25 — blocked: TASK_24.
@@ -60,30 +37,39 @@
 
 ## 2. Next unblocked task
 
-[TASK_14 — verified observation hooks](TASK_14_verified_observation_hooks.md).
-TASK13 final screen-v19 passes standalone E/R/G/M cold and every warm gate
-under unchanged [contract v1](evidence/TASK_04/CONTRACT.md); sharing is measured
-separately. Retain `/tmp/holyhammer-task13-mesh`,
-`/tmp/holyhammer-task13-evidence`, all failed epochs and predecessors; use native
-wrappers. See [acceptance review](evidence/TASK_13/REVIEW.md).
-Later certification must freeze its own balanced schedule/runtime.
-Old TASK_32/effectiveness stay paused.
+No acceptance-unblocked successor. TASK_18 candidate `fc999e037`, evidence
+`a68889577`, is committed on `task18-bounded-integration` in
+`/tmp/holyhammer-task18-repair`. Linear typed construction and new public
+E/R/G/M feasibility improve the measured M startup to 2.280531s; this single
+observation does not reaccept TASK_11/18. Required external input: 26 exact
+original natural3 plan/row/log/sidecar files (hashes in the repair worktree's
+`evidence/TASK_18/repair/reference-recovery.json`). Both reference groups and
+all 560 parent/post-load/warm inequalities remain mandatory. The archival
+preflight prohibits a costly matrix against unverifiable references.
+TASK_22–27 stay blocked. Keep contract and failed/paused epochs unchanged.
 
 ## 3. Completion log
 
-Append exactly ONE line per task as it lands, with task ID and commit/evidence
-reference; no duplicate or per-run entries.
+Requirement: exactly ONE line per task as it lands, with commit/evidence references; update it on reacceptance, never duplicate it. No new entry for incomplete tasks; reopened TASK_11/18 retain historical entries.
 
-- TASK_01 — revised sandbox-scoped acceptance verified; [handoff](handoffs/TASK_01.md), [evidence](evidence/TASK_01/verification.json).
-- TASK_02 — autonomous policies and documentation reconciliation accepted; landing commit on `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md), [checks](evidence/TASK_02/acceptance-validation.json).
-- TASK_03 — verified complete, `e1047fab7` plus harness landing commit on `task03-reference-harness`; [handoff](handoffs/TASK_03.md), [acceptance](evidence/TASK_03/AUDIT.md), [coverage](evidence/TASK_03/coverage.json).
-- TASK_04 — verified complete, `task04-baseline-contract` landing commit; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md), [acceptance](evidence/TASK_04/coverage.json).
-- TASK_05 — verified complete, `80b71ee98`, `62591f531`; [review and retained branch evidence](evidence/TASK_05/REVIEW.md).
-- TASK_06 — verified complete after startup correction, `401edeb13`, `8100da38f`; [review and retained branch evidence](evidence/TASK_06/REVIEW.md).
-- TASK_07 — verified complete, `d335ae47a`; [handoff](handoffs/TASK_07.md), [comparison](evidence/TASK_07/comparison.json), [acceptance](evidence/TASK_07/coverage.json).
-- TASK_08 — reaccepted after performance reopening, `ae77dddeb`, `aecfd3d0b`; [handoff](handoffs/TASK_08.md), [coverage](evidence/TASK_09/parity/workflow-coverage.json).
-- TASK_09 — verified complete, implementation `aecfd3d0b`, landing `40e1f1e88`; [handoff](handoffs/TASK_09.md), [verification](evidence/TASK_09/parity/VERIFICATION.md).
-- TASK_10 — verified complete, `13c532509` on `task10-sparse-delta`; [review and retained handoff/evidence](evidence/TASK_10/REVIEW.md).
-- TASK_11 — verified complete, implementation `5e825cdfb`, landing `0120d8a6b` on `task11-mepo-adapter`; [review and retained handoff/evidence](evidence/TASK_11/REVIEW.md).
-- TASK_12 — verified complete after pin/streaming correction `7b57a9992`, landing `91dac2adc` on `task12-nb-adapter`; [verification](evidence/TASK_12/VERIFICATION.md), [handoff](handoffs/TASK_12.md).
-- TASK_13 — verified complete, implementation `08f5b3f42` on `task13-mesh-multi`; [handoff](handoffs/TASK_13.md), [160 passing gates and semantic acceptance](evidence/TASK_13/REVIEW.md).
+- TASK_01 — sandbox audit accepted; [handoff](handoffs/TASK_01.md), [verification](evidence/TASK_01/verification.json).
+- TASK_02 — policies accepted on `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).
+- TASK_03 — `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
+- TASK_04 — `task04-baseline-contract`; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md).
+- TASK_05 — `80b71ee98`, `62591f531`; [review](evidence/TASK_05/REVIEW.md).
+- TASK_06 — `401edeb13`, startup correction `8100da38f`; [review](evidence/TASK_06/REVIEW.md).
+- TASK_07 — historical `d335ae47a`, reaccepted repair `5de0f1d9d`; [handoff](handoffs/TASK_07.md).
+- TASK_08 — `ae77dddeb`, reaccepted `aecfd3d0b`; [handoff](handoffs/TASK_08.md).
+- TASK_09 — historical `40e1f1e88`, current reacceptance `22629cf1d`; [verification](evidence/TASK_09/current/VERIFICATION.md).
+- TASK_10 — `13c532509`; [review](evidence/TASK_10/REVIEW.md).
+- TASK_11 — historical `5e825cdfb` / `0120d8a6b`; [review](evidence/TASK_11/REVIEW.md); REOPENED for bounded allocation repair, not currently complete.
+- TASK_12 — landing `91dac2adc`, correction `7b57a9992`; [verification](evidence/TASK_12/VERIFICATION.md).
+- TASK_13 — reaccepted `755780060`; composite semantics/reuse and 480 gates pass; [verification](evidence/TASK_13/repair/VERIFICATION.md).
+- TASK_14 — landing `4e7d85490`, correction `723c03278`; [verification](evidence/TASK_14/repair/VERIFICATION.md).
+- TASK_15 — M3 reaccepted `2b90a7cd9`, runtime `755780060`; 840 gates pass; [verification](evidence/TASK_15/current/VERIFICATION.md).
+- TASK_16 — `89d594b61`; 144 startup gates and design criteria pass; [review](evidence/TASK_16/REVIEW-v23.md).
+- TASK_17 — correction `567578fe6`, evidence `0f1d31623`; persistence verified; [acceptance](evidence/TASK_17/VERIFICATION.md).
+- TASK_18 — historical lifecycle acceptance `0c7afc6ef` / `c5566dcd1`; REOPENED, candidate `fc999e037` not accepted; [current verification](evidence/TASK_18/VERIFICATION-repair.md).
+- TASK_19 — `f3e3c6992` / `14b57c60f`; retirement and regressions pass; [verification](evidence/TASK_19/VERIFICATION.md).
+- TASK_20 — correction `8a9787689`, evidence `ad749c0cd`; evaluation/build criteria pass; [review](evidence/TASK_20/REVIEW.md).
+- TASK_21 — `task21-independent-review`; six findings, no source fixes; [report](evidence/TASK_21/review.md), [verification](evidence/TASK_21/VERIFICATION.md).
