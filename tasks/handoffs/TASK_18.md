@@ -1,4 +1,54 @@
-# TASK18 — reopened, NOT COMPLETE
+# TASK18 — current handoff: BLOCKED, NOT COMPLETE
+
+Current implementation: `003065a55e249324f1242a52619dfbb8cf31ee66`, preceded by
+namespace portability fix `aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd`, on existing
+`task18-bounded-integration`. Original paused `holyhammer` epoch is unchanged.
+[Current acceptance/resource ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
+
+## Current commands, evidence and outcome
+
+All following paths are relative to `.agent-files/`.
+
+- Public commands/policies: retained source
+  `artifacts/task31/reference-refresh/engineering-003/work/candidate/`
+  `src/holyhammer/{README-persistence.md,runtime/README.md}`. Actual final
+  documented six-process normal-heap workflow passed 60 assertions. Explicit
+  load precedes ranking; only explicit successful save claims durability;
+  caller-serialized single writer; concurrent path sharing unsupported.
+- Current runtime/independent fixture/commands:
+  `tasks/evidence/TASK_18/reference-refresh-003/READY.md`; source 003065,
+  runtime `engineering-003`, semantics `semantics-native-011`. All 16 public
+  arms/128 exact rankings, 143 runtime/lifecycle, 22 current R4 and 24 operation
+  assertions pass. No final-certification credit is claimed.
+- Shared TASK11/R1–R6 preservation map and exact archive identities:
+  `tasks/evidence/TASK_18/reference-refresh/retention-report.md` and
+  `artifacts/task31/reference-refresh/predecessor-001/manifest-v2.json`.
+  Historical generated-object losses are documented; current R4 was renewed.
+- Raw timing epochs: `artifacts/task31/reference-refresh/benchmark-00{3,4,5}`.
+  003 INVALID (driver compile); 004 valid FAILURE, 511/512 latency and 66/66
+  reference-validity checks; 005 current-source INVALID (disk floor at slot34).
+  The original 503/560 historical failure and missing26 loss record remain.
+- Large historical bytes are verified lossless gzip objects under
+  `artifacts/task31/reference-refresh/storage-archive-001/`. Its `WORKFLOW.md`
+  gives exact original-path extraction/readback/cleanup commands; unchanged
+  old checkers must not be run against absent raw paths or patched to bypass
+  their hashes. `REPORT.md` records original/archived hashes and inventories.
+  Current required runtime/oracle inputs remain live. No sole `/tmp` dependency
+  and no off-host backup are claimed.
+
+**Blocker:** only 9.727 GiB free at closure versus fixed 22.303 GiB replacement
+preflight. Additional retained-filesystem capacity/headroom is required; no
+other user's/predecessor files were cleaned. The sole new-source replacement
+has not launched. Its exact future materialize/prepare arrays and input checks
+are in `artifacts/task31/reference-refresh/storage-archive-001/WORKFLOW.md` and
+`capacity-preflight.py`. Verify archives/current inputs/capacity first; do not
+resume failed rows or call feasibility a pass. TASK11/18/22 are not complete;
+TASK23–27 stay blocked. No new completion entry was added.
+
+## Historical handoff (superseded policy; preserved context)
+
+The following original account predates REFERENCE_REFRESH.md. Its requirement
+for both missing historical groups is superseded, not a current prerequisite.
 
 Current implementation `fc999e037`, evidence `a68889577`, branch
 `task18-bounded-integration`, W=/tmp/holyhammer-task18-repair.

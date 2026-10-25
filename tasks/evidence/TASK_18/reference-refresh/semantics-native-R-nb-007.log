@@ -1,0 +1,11 @@
+qualified runtime readback verified; zero native launches /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/engineering-001
+Traceback (most recent call last):
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics-native.py", line 176, in <module>
+    main()
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics-native.py", line 172, in main
+    run(args.out.resolve(), args.arm)
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics-native.py", line 152, in run
+    r.run(epoch, c['labels'][arm], command, out, env)
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/runtime.py", line 133, in run
+    raise RuntimeError('native step failed; retained without retry: ' +
+RuntimeError: native step failed; retained without retry: semantics-R-nb-n007

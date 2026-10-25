@@ -1,0 +1,10 @@
+qualified runtime readback verified; zero native launches /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/engineering-002
+qualified runtime readback verified; zero native launches /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/engineering-001
+Traceback (most recent call last):
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/qualification-002.py", line 128, in <module>
+    main()
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/qualification-002.py", line 119, in main
+    s.require(s.sha(path) == digest, 'sealed evidence: ' + path)
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics.py", line 49, in require
+    raise ValueError(message)
+ValueError: sealed evidence: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/qualification-seal-002.log

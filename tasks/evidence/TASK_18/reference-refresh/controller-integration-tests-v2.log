@@ -1,0 +1,27 @@
+test_bootstrap_in_both_boundaries_without_double_restore (test_controller.CompletedTests.test_bootstrap_in_both_boundaries_without_double_restore) ... ok
+test_complete_57_physical_slots_and_raw_retention (test_controller.CompletedTests.test_complete_57_physical_slots_and_raw_retention) ... ok
+test_completed_restart_zero_launch_and_first_receipt_bytes (test_controller.CompletedTests.test_completed_restart_zero_launch_and_first_receipt_bytes) ... ok
+test_launch_entry_and_flushed_newline_boundary_not_first_bytes (test_controller.CompletedTests.test_launch_entry_and_flushed_newline_boundary_not_first_bytes) ... ok
+test_missing_clocks_and_bad_components (test_controller.CompletedTests.test_missing_clocks_and_bad_components) ... ok
+test_noise_reference_prefix_and_receipt_offsets (test_controller.CompletedTests.test_noise_reference_prefix_and_receipt_offsets) ... ok
+test_resource_process_and_epoch_errors_fail_closed (test_controller.CompletedTests.test_resource_process_and_epoch_errors_fail_closed) ... ok
+test_subtotal_printer_tolerance_never_subtracts_charged_work (test_controller.CompletedTests.test_subtotal_printer_tolerance_never_subtracts_charged_work) ... ok
+test_warm_call_order_state_and_rankings_checked (test_controller.CompletedTests.test_warm_call_order_state_and_rankings_checked) ... ok
+test_wrong_semantic_receipt_identity_each_category (test_controller.CompletedTests.test_wrong_semantic_receipt_identity_each_category) ... ok
+test_budget_failure_launches_nothing (test_controller.FailureTests.test_budget_failure_launches_nothing) ... ok
+test_checker_synthetic_noise_and_valid_failure (test_controller.FailureTests.test_checker_synthetic_noise_and_valid_failure) ... ok
+test_child_failure_retained_no_retry (test_controller.FailureTests.test_child_failure_retained_no_retry) ... ok
+test_cli_prepare_run_verify_normalize_and_exclusive_output (test_controller.FailureTests.test_cli_prepare_run_verify_normalize_and_exclusive_output) ... ok
+test_frozen_identity_and_input_output_receipt_corruption (test_controller.FailureTests.test_frozen_identity_and_input_output_receipt_corruption) ... ok
+test_independent_validator_failure_not_success_filtered (test_controller.FailureTests.test_independent_validator_failure_not_success_filtered) ... ok
+test_interrupted_started_row_preserves_first_bytes (test_controller.FailureTests.test_interrupted_started_row_preserves_first_bytes) ... ok
+test_orphan_receipt_never_recreates_started_bytes (test_controller.FailureTests.test_orphan_receipt_never_recreates_started_bytes) ... ok
+test_prepare_is_exclusive_and_rejects_identity_drift (test_controller.FailureTests.test_prepare_is_exclusive_and_rejects_identity_drift) ... ok
+test_resource_preflight_failure_retains_all_row_files (test_controller.FailureTests.test_resource_preflight_failure_retains_all_row_files) ... ok
+test_sigterm_kills_child_and_restores_handler (test_controller.FailureTests.test_sigterm_kills_child_and_restores_handler) ... ok
+test_timeout_kills_group_and_retains_bytes (test_controller.FailureTests.test_timeout_kills_group_and_retains_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 115.164s
+
+OK

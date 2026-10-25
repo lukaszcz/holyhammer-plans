@@ -1,0 +1,220 @@
+(* Refreshed-reference engineering CANDIDATE, not a historical driver.
+   Copy unchanged to candidate.sml in a NEW retained epoch. No substitutions.
+   Execute via `hol run candidate`, using the guarded, code-only clock image
+   specified in candidate-audit.md. HHRefreshClock is a REQUIRED neutral
+   instrumentation interface in that image; no zero-clock fallback exists.
+   The parent timestamps launch, this entry marker and public-first reception.
+   Do not compile this driver into the code image or preload any corpus. *)
+val _ = (TextIO.output (TextIO.stdOut,
+  "HHREF {\"event\":\"candidate-entered\"}\n");
+  TextIO.flushOut TextIO.stdOut);
+val task18RefreshSetup = Timer.startRealTimer ();
+(* Global open is semantic: retain all 196 default bool namespace aliases.
+   hol run does not install the interactive default open for us. *)
+open boolTheory;
+val _ = load "holyHammer";
+
+structure Task18RefreshCandidate =
+struct
+open HolKernel
+structure H = holyHammer
+structure D = hhLearnDelta
+
+fun require name = case OS.Process.getEnv name of
+    SOME s => if s <> "" then s else raise Fail (name ^ " is empty")
+  | NONE => raise Fail (name ^ " is required")
+fun ensure label b = if b then () else raise Fail label
+fun integer s = case Int.fromString s of
+    SOME n => if Int.toString n = s then n else raise Fail "integer spelling"
+  | NONE => raise Fail "integer required"
+fun elapsed timer = Time.toReal (Timer.checkRealTimer timer)
+fun timed f = let val timer = Timer.startRealTimer () val value = f ()
+  in (value, elapsed timer) end
+fun number x =
+  (ensure "nonfinite/negative clock" (Real.isFinite x andalso x >= 0.0);
+   String.translate (fn #"~" => "-" | c => str c) (Real.toString x))
+fun quote s = "\"" ^ String.translate (fn c => case c of
+    #"\"" => "\\\"" | #"\\" => "\\\\" | #"\n" => "\\n"
+  | #"\r" => "\\r" | #"\t" => "\\t"
+  | _ => if Char.ord c < 32 then raise Fail "JSON control character"
+         else str c) s ^ "\""
+fun array f xs = "[" ^ String.concatWith "," (map f xs) ^ "]"
+fun emit fields =
+  (TextIO.output (TextIO.stdOut, "HHREF {" ^ String.concatWith ","
+     (map (fn (k,v) => quote k ^ ":" ^ v) fields) ^ "}\n");
+   TextIO.flushOut TextIO.stdOut)
+fun lines path = let
+  val input = TextIO.openIn path
+  fun loop acc = case TextIO.inputLine input of NONE => rev acc
+    | SOME row => loop ((if String.isSuffix "\n" row then
+        String.substring (row,0,size row-1) else row)::acc)
+  val result = Exn.capture loop []
+  val _ = TextIO.closeIn input
+  in Exn.release result end
+fun absolute name = let val path = require name
+  in ensure (name ^ " must be absolute") (OS.Path.isAbsolute path); path end
+
+val epoch = require "HHREF_EPOCH"
+val row = require "HHREF_ROW"
+val method = require "HHREF_METHOD"
+val state = require "HHREF_STATE"
+val rotation = integer (require "HHREF_ROTATION")
+val _ = ensure "method" (List.exists (fn m => m=method)
+  ["knn","mepo","nb","mesh"])
+val n = case state of "E" => 0 | "R" => 1024 | "G" => 4096
+  | "M" => 8192 | _ => raise Fail "state"
+val _ = ensure "rotation must be 0/1/2" (rotation >= 0 andalso rotation < 3)
+val requests = [(method,128)]
+val learned = method="nb" orelse method="mesh"
+val checkpoint = absolute "HHREF_CHECKPOINT"
+val pathfile = absolute "HHREF_PATHS"
+val theoryfile = absolute "HHREF_THEORIES"
+val goalfile = absolute "HHREF_GOALS"
+val theories = lines theoryfile
+val goalrows = map (fn line => case String.fields (fn c => c = #"\t") line of
+    [id,thy,name,"128"] => (id,thy,name)
+  | _ => raise Fail "goal row must have four fields and n=128") (lines goalfile)
+val _ = ensure "279 theories / eight goals"
+  (length theories=279 andalso length goalrows=8)
+val _ = loadPath := lines pathfile @ !loadPath
+(* Bootstrap is already installed in the code-only image, BEFORE imports.
+   snapshot reads clocks only; it must NOT capture a learned context. *)
+val clocks_before = HHRefreshClock.snapshot ()
+val captures_preimport = hhNBData.capture_count ()
+val _ = ensure "preimport learned capture" (captures_preimport=0)
+val setup_seconds = elapsed task18RefreshSetup
+val import_clock = Timer.startRealTimer ()
+val _ = app (fn thy => load (thy ^ "Theory")) theories
+val imports_seconds = elapsed import_clock
+val post_clock = Timer.startRealTimer ()
+val _ = Theory.new_theory "ReferenceContext"
+val goals = map (fn (id,thy,name) => (id,dest_thm (DB.fetch thy name))) goalrows
+val ordered = List.drop (goals,rotation) @ List.take (goals,rotation)
+val captures_before = hhNBData.capture_count ()
+
+(* The ONLY restore/acquisition on the measured path. E is an actual empty
+   checkpoint, not absence of a call. Ordinary arms receive the same explicit
+   controls and must skip the file AND certificate/library/count setup. *)
+val (loaded,restore_seconds) = timed (fn () =>
+  H.hh_learning_load requests checkpoint)
+val _ = ensure "public load outcome/active population"
+  (case loaded of H.LearningLoaded {active,inactive_reasons} =>
+      learned andalso active=n andalso null inactive_reasons
+    | H.LearningSkipped => not learned
+    | _ => false)
+
+fun select goal = H.select_current requests goal
+fun ranking result = case result of [(m,names)] =>
+    (ensure "returned method" (m=method); names)
+  | _ => raise Fail "exactly one requested method required"
+fun common event = [("event",quote event),("epoch",quote epoch),
+  ("row",quote row),("method",quote method),("state",quote state),
+  ("rotation",Int.toString rotation),("n","128")]
+val (first_id,first_goal) = hd ordered
+val (first,rank_seconds) = timed (fn () => select first_goal)
+val post_seconds = elapsed post_clock
+val clocks_first = HHRefreshClock.snapshot ()
+val bootstrap_seconds = #bootstrap_seconds clocks_first
+val hook_seconds = #hook_seconds clocks_first
+val _ = ensure "clock image bootstrap missing"
+  (Real.isFinite bootstrap_seconds andalso bootstrap_seconds > 0.0)
+val _ = ensure "clock image drift or preimported corpus"
+  (Real.compare (#bootstrap_seconds clocks_before,bootstrap_seconds)=EQUAL
+   andalso #hook_calls clocks_before = 0 andalso
+   Real.compare (#hook_seconds clocks_before,0.0)=EQUAL andalso
+   #hook_calls clocks_first > 0 andalso
+   hook_seconds <= imports_seconds)
+(* Parent adds its launch-to-candidate-entered duration to this disjoint
+   driver-side subtotal. Raw components are retained, never subtracted as GC.
+   The parent boundary is launch through receipt of this flushed full result.
+   See the clock-accounting qualification in candidate-audit.md. *)
+val driver_charged_seconds =
+  bootstrap_seconds + setup_seconds + hook_seconds + post_seconds
+val _ = emit (common "public-first" @ [
+  ("goal",quote first_id),("active_expected",Int.toString n),
+  ("load_result",quote (if learned then "loaded" else "skipped")),
+  ("setup_seconds",number setup_seconds),
+  ("imports_seconds",number imports_seconds),
+  ("bootstrap_seconds",number bootstrap_seconds),
+  ("hook_seconds",number hook_seconds),
+  ("hook_calls",Int.toString (#hook_calls clocks_first)),
+  ("preimport_hook_calls",Int.toString (#hook_calls clocks_before)),
+  ("preimport_hook_seconds",number (#hook_seconds clocks_before)),
+  ("preimport_captures",IntInf.toString captures_preimport),
+  ("restore_seconds",number restore_seconds),
+  ("rank_seconds",number rank_seconds),("post_seconds",number post_seconds),
+  ("driver_charged_seconds",number driver_charged_seconds),
+  ("ranking",array quote (ranking first))])
+
+(* Exactly 20 complete rounds, in the same cyclic ORIGINAL goal order.
+   Each observation is ONE actual public call. No unmeasured rank, preliminary
+   batch, per-goal setup, result cache, or division of a batch clock. *)
+fun warm round (id,goal) = let
+  val (result,seconds) = timed (fn () => select goal)
+  in emit (common "warm" @ [("round",Int.toString round),
+    ("goal",quote id),("seconds",number seconds),
+    ("ranking",array quote (ranking result))]) end
+val _ = app (fn round => app (warm round) ordered)
+  (List.tabulate (20,fn i => i))
+
+(* Exact semantic diagnostics ONLY AFTER all timed calls. Ordinary selectors
+   must not be made learning-dependent by their audit. The full learned
+   snapshot is compared externally to an independent qualified fixture; active
+   size or a digest alone is not an exact-state oracle. No save/update/reset
+   pollutes this ranking trial; those use the retained lifecycle harness. *)
+fun frame s = Int.toString (size s) ^ ":" ^ s
+fun sequence f xs = frame (String.concat (map (frame o f) xs))
+fun int n = frame (Int.toString n)
+fun sparse xs = sequence (fn (k,v) => int k ^ int v) xs
+fun snapshot current = let
+  val u = D.usage current
+  val df = D.document_counts current
+  fun premise (name,{total,frequencies}) =
+    frame name ^ int total ^ sparse frequencies
+  fun observation {document,premises,effective,active} =
+    frame document ^ sequence frame premises ^ sequence frame effective ^
+    (if active then "1" else "0")
+  in sequence int [#observations u,#documents u,#active u,
+       #incidences u,#payload_bytes u] ^
+     int (#total df) ^ sparse (#frequencies df) ^
+     sequence premise (D.premise_counts current) ^
+     sequence observation (D.observation_entries current) end
+(* Bound escaping allocation for the full M snapshot (over 250 MB).
+   Identical JSON bytes, emitted only AFTER all measured public calls. *)
+fun emit_snapshot current = let
+  val text = snapshot current
+  fun chunks offset = if offset = size text then () else let
+    val count = Int.min (65536,size text - offset)
+    val encoded = quote (String.substring (text,offset,count))
+    val _ = TextIO.output (TextIO.stdOut,
+      String.substring (encoded,1,size encoded - 2))
+    in chunks (offset + count) end
+  val fields = common "learned-state"
+  val _ = TextIO.output (TextIO.stdOut,"HHREF {" ^
+    String.concatWith "," (map (fn (k,v) => quote k ^ ":" ^ v) fields) ^
+    ",\"snapshot\":\"")
+  val _ = chunks 0
+  in TextIO.output (TextIO.stdOut,"\"}\n");
+     TextIO.flushOut TextIO.stdOut end
+val _ = if learned then let
+    val info = H.hh_learning_info ()
+    val current = H.hh_learning_state ()
+    val _ = ensure "complete retained state/population"
+      (#observations info=n andalso #active info=n andalso
+       null (#inactive_reasons info) andalso D.usage current =
+        {observations= #observations info,documents= #documents info,
+         active= #active info,incidences= #incidences info,
+         payload_bytes= #payload_bytes info})
+  in emit_snapshot current end
+  else ensure "ordinary selector performed learned capture"
+    (captures_before=0 andalso hhNBData.capture_count ()=0)
+val clocks_end = HHRefreshClock.snapshot ()
+val _ = ensure "ranking imported theory data"
+  (#hook_calls clocks_end = #hook_calls clocks_first andalso
+   Real.compare (#hook_seconds clocks_end,hook_seconds)=EQUAL)
+val _ = emit (common "complete" @ [("warm_calls","160"),
+  ("cold_calls","1"),("nb_captures",IntInf.toString (hhNBData.capture_count ())),
+  ("final_hook_calls",Int.toString (#hook_calls clocks_end)),
+  ("final_hook_seconds",number (#hook_seconds clocks_end))])
+end
+val _ = OS.Process.exit OS.Process.success;

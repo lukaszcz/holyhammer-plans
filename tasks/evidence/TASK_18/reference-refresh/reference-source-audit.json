@@ -1,0 +1,326 @@
+{
+  "current_head": "5652a314a9aa7990eed191f17f77a75bf9ac7ba3",
+  "current_source_absent": [
+    "src/AI/machine_learning/reference/Reference.sml",
+    "src/AI/machine_learning/reference/attribution/selftest.sml",
+    "src/AI/machine_learning/reference/direct/selftest.sml",
+    "src/AI/machine_learning/reference/gate-oracle/OracleMePo.sml",
+    "src/AI/machine_learning/reference/gate-oracle/OracleMesh.sml",
+    "src/AI/machine_learning/reference/gate-oracle/OracleMeshData.sml",
+    "src/AI/machine_learning/reference/gate-oracle/OracleNearestNeighbor.sml",
+    "src/AI/machine_learning/reference/gate-oracle/selftest.sml",
+    "src/AI/machine_learning/reference/gate-oracle/selftest.template.sml",
+    "src/AI/machine_learning/reference/gate/selftest.sml",
+    "src/AI/machine_learning/reference/knn-repair/selftest.sml",
+    "src/AI/machine_learning/reference/mepo-attribution/selftest.sml",
+    "src/AI/machine_learning/reference/mepo/selftest.sml",
+    "src/AI/machine_learning/reference/mesh/selftest.sml",
+    "src/AI/machine_learning/reference/mesh/workflow/selftest.sml",
+    "src/AI/machine_learning/reference/nb/corpus/selftest.sml",
+    "src/AI/machine_learning/reference/nb/selftest.sml",
+    "src/AI/machine_learning/reference/selftest.sml",
+    "src/holyhammer/delta-bench/selftest.sml",
+    "src/holyhammer/evaluation/selftest.sml",
+    "src/holyhammer/gate-count/GateThmData.sml",
+    "src/holyhammer/gate-count/selftest.sml",
+    "src/holyhammer/gate-isolation/GateOwner.sml",
+    "src/holyhammer/gate-isolation/selftest.sml",
+    "src/holyhammer/hhDeltaBoundsSelftest.sml",
+    "src/holyhammer/hhDeltaCodec.sig",
+    "src/holyhammer/hhDeltaCodec.sml",
+    "src/holyhammer/hhDeltaCodecSelftest.sml",
+    "src/holyhammer/hhDeltaContext.sig",
+    "src/holyhammer/hhDeltaContext.sml",
+    "src/holyhammer/hhDeltaIO.sig",
+    "src/holyhammer/hhDeltaIO.sml",
+    "src/holyhammer/hhDeltaIOSelftest.sml",
+    "src/holyhammer/hhDeltaParallel.sml",
+    "src/holyhammer/hhDeltaStore.sig",
+    "src/holyhammer/hhDeltaStore.sml",
+    "src/holyhammer/hhDeltaStoreSelftest.sml",
+    "src/holyhammer/hhEvalChronologySelftest.sml",
+    "src/holyhammer/hhEvalSelftest.sml",
+    "src/holyhammer/hhFreshLoadScript.sml",
+    "src/holyhammer/hhKNN.sig",
+    "src/holyhammer/hhKNN.sml",
+    "src/holyhammer/hhKNNSelftest.sml",
+    "src/holyhammer/hhLearnDelta.sig",
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/hhLearnDeltaIdentitySelftest.sml",
+    "src/holyhammer/hhLearnDeltaSelftest.sml",
+    "src/holyhammer/hhMePoComparisonSelftest.sml",
+    "src/holyhammer/hhMePoData.sig",
+    "src/holyhammer/hhMePoData.sml",
+    "src/holyhammer/hhMePoSelftest.sml",
+    "src/holyhammer/hhMesh.sig",
+    "src/holyhammer/hhMesh.sml",
+    "src/holyhammer/hhMeshData.sig",
+    "src/holyhammer/hhMeshData.sml",
+    "src/holyhammer/hhMeshDeps.sig",
+    "src/holyhammer/hhMeshDeps.sml",
+    "src/holyhammer/hhMeshSelftest.sml",
+    "src/holyhammer/hhNB.sig",
+    "src/holyhammer/hhNB.sml",
+    "src/holyhammer/hhNBData.sig",
+    "src/holyhammer/hhNBData.sml",
+    "src/holyhammer/hhNBFeature.sig",
+    "src/holyhammer/hhNBFeature.sml",
+    "src/holyhammer/hhNBFeatureSelftest.sml",
+    "src/holyhammer/hhNBPublicSelftest.sml",
+    "src/holyhammer/hhNBSelftest.sml",
+    "src/holyhammer/hhObservation.sig",
+    "src/holyhammer/hhObservation.sml",
+    "src/holyhammer/hhObservationSelftest.sml",
+    "src/holyhammer/hhScheduleAdmissionSelftest.sml",
+    "src/holyhammer/hhScheduleCore.sml",
+    "src/holyhammer/hhSelection.sig",
+    "src/holyhammer/hhSelection.sml",
+    "src/holyhammer/hhSelectionSelftest.sml",
+    "src/holyhammer/hhSupportSelftest.sml",
+    "src/holyhammer/hhThmData.sig",
+    "src/holyhammer/hhThmData.sml",
+    "src/holyhammer/hhThmDataSelftest.sml",
+    "src/holyhammer/hhTptp.sig",
+    "src/holyhammer/hhTptp.sml",
+    "src/holyhammer/lifecycle/fault-body.sml",
+    "src/holyhammer/lifecycle/fault-selftest.sml",
+    "src/holyhammer/lifecycle/measure.sml",
+    "src/holyhammer/lifecycle/selftest.sml",
+    "src/holyhammer/observation-bench/selftest.sml",
+    "src/holyhammer/observation-workflow/selftest.sml",
+    "src/holyhammer/persistence/measure.sml",
+    "src/holyhammer/persistence/selftest.sml",
+    "src/holyhammer/runtime/CodeOnlyEnd.sml",
+    "src/holyhammer/runtime/CodeOnlyStart.sml",
+    "src/holyhammer/runtime/test/selftest.sml",
+    "src/holyhammer/task22-engineering/gate/selftest.sml",
+    "src/holyhammer/task22-engineering/isolation/selftest.sml",
+    "src/holyhammer/task22-engineering/qualification/selftest.sml"
+  ],
+  "current_source_changed": [
+    {
+      "current_sha256": "35f799988b97b9d92de9da340fdbcceb98fe89c2a17de15c0219038ce1ec4285",
+      "path": "src/AI/aiLib.sig",
+      "retained_sha256": "f447c6540d40afe44ab609ae7016db1df1470b7902982ce95ba47830967fa1ab"
+    },
+    {
+      "current_sha256": "cc76026f41e2e0ae9b3851f4948c3947c52ef6b04aada7f6d1a3b98bf343f369",
+      "path": "src/AI/aiLib.sml",
+      "retained_sha256": "e35084b20c3cc5c33aab0aecd4f47be09c91272891e19b6e6b1abc3f12773434"
+    },
+    {
+      "current_sha256": "a7738b1f81acb0ea27c39fe1e7fd0ad41b82249081e3c999926941e1def3f139",
+      "path": "src/AI/machine_learning/mlFeature.sig",
+      "retained_sha256": "5cc49bc9d0eb7747a9bee620e63fd2dab05153f0ffd364451d196ae1a65a7520"
+    },
+    {
+      "current_sha256": "e4466f39e7d49090383aa227da18ab5a580e399a12c3b35a03c789396da731ab",
+      "path": "src/AI/machine_learning/mlFeature.sml",
+      "retained_sha256": "0a364b91eb709028e4104de0fcdca9814eef4606a01ce403ea44a17f152b400b"
+    },
+    {
+      "current_sha256": "e5e14eaccc4cb8d39701658755d33feb065fa3f0697c3cc3fa75e6ca4e6f2986",
+      "path": "src/AI/machine_learning/mlThmData.sig",
+      "retained_sha256": "7fb5a5d383484e7693b319e3e1c7eea052766c3fce533a222419fd29c1f9a8c8"
+    },
+    {
+      "current_sha256": "0029381cd3f74465bf1668fc532a477a7c546d034af0208d0957a87bf4c186a5",
+      "path": "src/AI/machine_learning/selftest.sml",
+      "retained_sha256": "815d59d34c6f2d66f91f20896cfa8d69e87c6a59a191f836aaff4a8c48ae2863"
+    },
+    {
+      "current_sha256": "3f933d0971bc4f2a79cca215064e7a88094409b9723c3a6fd39dbb486366a469",
+      "path": "src/AI/sml_inspection/selftest.sml",
+      "retained_sha256": "b1f014982a70bca975dac2a76a775822ff73c8b6bc41bae336412c2e3b88ba47"
+    },
+    {
+      "current_sha256": "81ce2558876a935b2f71eeacb4e8bb59faf9a6fbb09dee375ec437421bc6f0c4",
+      "path": "src/AI/sml_inspection/smlExecScripts.sml",
+      "retained_sha256": "addc5884d1b6b3af51d1daf8a50e7ac034f4dbfb00eb3cc5815dfdeca5581c26"
+    },
+    {
+      "current_sha256": "d00deeb975fa1b636341ffddb1cdccd2a6ad8889e5589284ad9b6c7fc342e65b",
+      "path": "src/AI/sml_inspection/smlExecute.sml",
+      "retained_sha256": "2b24dc8b751d1967e7a4449f3b639a11ad4dcc0848fc2547f998ca1c8d659ad5"
+    },
+    {
+      "current_sha256": "2a8d0a5e7c348746430368ef74e41864b1a38a3889af2a345761416081919a6c",
+      "path": "src/AI/sml_inspection/smlParallel.sml",
+      "retained_sha256": "b9601511e575a7cb04b9a5b8a54524156950f3b17d49b501a930ce7688f5fab5"
+    },
+    {
+      "current_sha256": "b855d5bfc758a776cd85936e549aaa8d1b7e97cb77dc8780ac0fa89c6411511d",
+      "path": "src/AI/sml_inspection/smlRedirect.sig",
+      "retained_sha256": "5528dd90b60c595d95ac613e6a56b11cc06022e177a47493fc295b94b386d4b0"
+    },
+    {
+      "current_sha256": "e7fb89fadb1d311521a102f9d31a7bfe109b6f189d6ea24dd6c8bb118eca7efe",
+      "path": "src/AI/sml_inspection/smlRedirect.sml",
+      "retained_sha256": "9d30d2e0e3b0f50e55a02beff68e3907a1d087b8d912cb756820c6a3b9ca006c"
+    },
+    {
+      "current_sha256": "a1f759c260166be2ce3614db33649fc74bf60d84f194cdf53150589f4e601ae6",
+      "path": "src/holyhammer/hhCache.sml",
+      "retained_sha256": "c166c17d7a9b35aa728dec68e0e836bf5859c90ecf2fa9e8a87e68bb12570733"
+    },
+    {
+      "current_sha256": "fac1a34ce970e19d923e67178fa2b46ec8188af9c0a1b0be89b90918cde55301",
+      "path": "src/holyhammer/hhConfig.sig",
+      "retained_sha256": "6029d0e8ec05dace435025b6230d46c028c00c3ec2d08434661fc0af314d74d9"
+    },
+    {
+      "current_sha256": "9b521a9e0b31797d818817e9042151f470af1a832cd8d19a9a31de8f00e4888f",
+      "path": "src/holyhammer/hhConfig.sml",
+      "retained_sha256": "c381b898d7663193badf4ed3fc4d2eb3fa7208884de492c07d43c6493d85cc7a"
+    },
+    {
+      "current_sha256": "cdd273f60bb3c04a6d0bc60694002ecd4a723dc60f6c91d25941afb10cf77103",
+      "path": "src/holyhammer/hhEval.sig",
+      "retained_sha256": "98ab481ca835a54aeaa73017fb875b745f51109ff2d4cde4fefa7bb8c97f27e6"
+    },
+    {
+      "current_sha256": "aedef6ab9b187e8f7692d12d9515791c2f492555d7e87b308a69eefcb797db70",
+      "path": "src/holyhammer/hhEval.sml",
+      "retained_sha256": "18cd7a38bbcb0f05e697c0ebd11a6b2a6781e49e6a2d5075bf771936d036751f"
+    },
+    {
+      "current_sha256": "82980c8ab350a98827e99b28be6a2e6f5635f8cc8c8d7c2073416c33fa095d37",
+      "path": "src/holyhammer/hhEvalCheckpoint.sig",
+      "retained_sha256": "6f9235163d81a9a620828e99b1621a5831d8403f6d2f86151ca24b87f797e670"
+    },
+    {
+      "current_sha256": "4c95b79706145214cb3fa9c6bfe6d0c36cc124211898a91bdcac339c38868980",
+      "path": "src/holyhammer/hhEvalCheckpoint.sml",
+      "retained_sha256": "523b36bd21c29b187f1960e5aff54fb38fb077d4dcd2bbeeea61a8894444ab39"
+    },
+    {
+      "current_sha256": "ddb17e3f8e69fe343e3135ad5963a23920918e05c18ba384c714a3e9a7df763e",
+      "path": "src/holyhammer/hhEvalChronology.sig",
+      "retained_sha256": "3e9dba207802f3b6d4e2dd78b8ec0ed53aff80038cd80d846dee0c2ae77db215"
+    },
+    {
+      "current_sha256": "7ca60db6696df6b7aeab5ad733f982eb8e6d890a770e5c7278647260a9d44ff4",
+      "path": "src/holyhammer/hhEvalChronology.sml",
+      "retained_sha256": "60446a560626f810faf0e6ecbfbfc4c298c474915df04106b79056e56c9aa9c7"
+    },
+    {
+      "current_sha256": "212c3b0f98078a257e533d008c05120676f822fb0b9007769168c1c7e5976385",
+      "path": "src/holyhammer/hhEvalRestartFixture.sig",
+      "retained_sha256": "40344416a2a50f9fdc950c89e174ed086cffb3a8bb43fa0743c1a5972a2ad915"
+    },
+    {
+      "current_sha256": "f0fcbbe05b8cecb9f1a98a2d3b06c8854834ec066b5c6d9e05378c4ab45a13fd",
+      "path": "src/holyhammer/hhEvalRestartFixture.sml",
+      "retained_sha256": "df11137fc1d31685b2ce2de79d3f92895901f8c7df96066fb25355ebb0bdd58b"
+    },
+    {
+      "current_sha256": "6cb1889b0d6f66c29857d8b0565e829a3634feb3f25de1208a1af62732a33449",
+      "path": "src/holyhammer/hhEvalView.sig",
+      "retained_sha256": "3a092ea1632e43fb92cf60779469a5544ac515f447e4b231dc681cc343a457d1"
+    },
+    {
+      "current_sha256": "492980286b7b3025645b810f0f542de9143aba49eab12349e7630f2472af5db7",
+      "path": "src/holyhammer/hhEvalView.sml",
+      "retained_sha256": "1bbd09170062cb095cf185ba40460205e1c9193e0876ac3aa402bd2a38078724"
+    },
+    {
+      "current_sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88",
+      "path": "src/holyhammer/hhMePo.sig",
+      "retained_sha256": "f36511846a4eb1bed062b9ef7fd2489974b295671590af9faeb1bdbc1c45d3f7"
+    },
+    {
+      "current_sha256": "5ca4e623e491673987f5ba6dca1ace04f6945ee47b7b64fcd0daf074e8a6d571",
+      "path": "src/holyhammer/hhMePo.sml",
+      "retained_sha256": "2acf94356c02917cbe69fa088d4eeecc755ff3686d2194c7f0c0dcb6714eba76"
+    },
+    {
+      "current_sha256": "6335164e48811feb6c573b1c6472ca1ba3ce00a64b173edafe2db4f31f67fc9f",
+      "path": "src/holyhammer/hhPreparation.sig",
+      "retained_sha256": "1a1431bb84d68dcaa603566a3c5db538bb9d04b7a438ba7ec453c781bdc94dbc"
+    },
+    {
+      "current_sha256": "bed08e463b09b6869d5a1543227edf4bfb1bc2a451a4f557c66007207a7c7a06",
+      "path": "src/holyhammer/hhPreparation.sml",
+      "retained_sha256": "49e5f4a5056da4ca475ad29f5c7ccb846ba006760db56194aeac71bf53b12777"
+    },
+    {
+      "current_sha256": "b376bdf2d3246548f932da5ed3e7a0b2230ff727b3630a0f236dc9788fdf97ad",
+      "path": "src/holyhammer/hhReconstruct.sig",
+      "retained_sha256": "b3c677a2722fed8961215bccc47e9281380c0fccaada09657471c4122182430f"
+    },
+    {
+      "current_sha256": "9eb6b6a4b1164b2e8c061db2a796538269e449ec6a4a75127cf60a7500164a27",
+      "path": "src/holyhammer/hhReconstruct.sml",
+      "retained_sha256": "e8e23d0df766fc22f8229fc129a2e7ca6c356ef49963165eb83367835d33760b"
+    },
+    {
+      "current_sha256": "c0040628f6c2ea27888712066cc8af3858c531113145365a620efcb483d234a0",
+      "path": "src/holyhammer/hhSchedule.sig",
+      "retained_sha256": "e239756c03e59d6f5112c9775b9a3f85f3d8b5f8d8f0d7bcf71f09d1019e5998"
+    },
+    {
+      "current_sha256": "0daaae75471f618d5748c4d01d37fbfb95728767da2f36c0069c3ef7496dcb63",
+      "path": "src/holyhammer/hhSchedule.sml",
+      "retained_sha256": "adcc5765c3a84dd0115eb7e9e5480da48a7524aee6ff6893f401b9a77ff5028d"
+    },
+    {
+      "current_sha256": "84e25b899d773647681c70c6b9b03207b6efd51074ffe2a213857fc49521d062",
+      "path": "src/holyhammer/hhStature.sig",
+      "retained_sha256": "2a9f674672b13b231b3e523a3c5f1700e6ef0de554b8023f7661bbcc9f5d1154"
+    },
+    {
+      "current_sha256": "c0e97006f1cc5dfccc74d65fc09f710772f996503959bafaab9969b2d6969b2b",
+      "path": "src/holyhammer/hhStature.sml",
+      "retained_sha256": "8dc4c06c7c5649574a12f2a07dd1e80007f2206348ebf24550489953343419a2"
+    },
+    {
+      "current_sha256": "c3ff8f2211451ea5459ead34eb02b0146365e696f2e23534d111f5245c782e76",
+      "path": "src/holyhammer/holyHammer.sig",
+      "retained_sha256": "10feb33cbdab3691194fa877776edc2f1c91fe51c44e7e2c665aff8c4d9c1bc4"
+    },
+    {
+      "current_sha256": "ef3cc5b95702c79d96a18cbed3454b23c934c6f86fe1a17becae731e8b63147f",
+      "path": "src/holyhammer/holyHammer.sml",
+      "retained_sha256": "1353b83a09af50096137472cd47aad269d6c1f579aaebc628025a1d47a3c12e3"
+    },
+    {
+      "current_sha256": "505b55ca3cb1d53e02047af9ebba29609e4dc5d02cbc2ef93a70a6e0e1a5120f",
+      "path": "src/holyhammer/selftest.sml",
+      "retained_sha256": "007325a1d9360760aec620a4f8c6a5970ba3fa3aed99bce909ebddbbff2c7176"
+    }
+  ],
+  "current_source_same_count": 73,
+  "generated_std_kernel_provenance": {
+    "src/thm/Thm-sig.sml": {
+      "matches": true,
+      "pin_path": "src/thm/std-thmsig.ML",
+      "sha256": "18d80531af27116c04d461f857748fbdf7ec148754d3bdae8f308b5006a2b992"
+    },
+    "src/thm/Thm.sml": {
+      "matches": true,
+      "pin_path": "src/thm/std-thm.ML",
+      "sha256": "e0a9f3c274bab9be04922d83535a660833a6ef8409f9c02ba9610ddedae3ff45"
+    }
+  },
+  "manifest": "artifacts/task31/reference-refresh/reference-audit-002/manifest.json",
+  "manifest_sha256": "a22254ed7b9edd433d03cae8daadfdaf3711865e8fa3ae732c7b3726e5c7ae4f",
+  "native_launches": 0,
+  "retained_fc999e037_files": {
+    "src/holyhammer/hhMePo.sml": {
+      "equals": true,
+      "fc999e037_sha256": "2acf94356c02917cbe69fa088d4eeecc755ff3686d2194c7f0c0dcb6714eba76",
+      "retained_sha256": "2acf94356c02917cbe69fa088d4eeecc755ff3686d2194c7f0c0dcb6714eba76"
+    },
+    "src/holyhammer/hhMePoComparisonSelftest.sml": {
+      "equals": true,
+      "fc999e037_sha256": "6edff191ff83a989b476f3a4f67fc8eec5261d7737586b497380f94f684a0272",
+      "retained_sha256": "6edff191ff83a989b476f3a4f67fc8eec5261d7737586b497380f94f684a0272"
+    },
+    "src/holyhammer/hhMePoSelftest.sml": {
+      "equals": true,
+      "fc999e037_sha256": "46ac4e9f149569ed1e2e13bfba1e208766ba8d39572b79860e5210427ccf15cb",
+      "retained_sha256": "46ac4e9f149569ed1e2e13bfba1e208766ba8d39572b79860e5210427ccf15cb"
+    }
+  },
+  "scope": "static source/runtime reuse audit; no native launch"
+}

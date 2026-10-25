@@ -10,25 +10,22 @@
 - TASK_08 — done: freshness/context repair and regression coverage.
 - TASK_09 — done: current direct-selection M2 integration reaccepted.
 - TASK_10 — done: pure bounded sparse learning delta.
-- TASK_11 — reopened, engineering reacceptance blocked: allocation follow-up
-  `fc999e037` passes semantics/public feasibility, not the full required screen.
+- TASK_11 — blocked: shared TASK_18 reacceptance, current repair `003065a55`.
 - TASK_12 — done: NB/MaSh adapter and pin/streaming correction.
 - TASK_13 — done: composite semantics/reuse and all 480 gates verified.
 - TASK_14 — done: verified observation hooks and exact-restoration correction.
 - TASK_15 — done: M3 accepted; all 840 gates, semantics/bounds/update-memory verified.
 - TASK_16 — done: minimal persistence design; 144/144 startup gates verified.
 - TASK_17 — done: atomic persistence; 624 assertions and reused gates pass.
-- TASK_18 — blocked: missing original raw references and engineering screen;
-  candidate `fc999e037` passes 13661 main assertions, affected broad build,
-  runtime tests and 117 fresh public lifecycle/proof assertions. NEW public
-  MeSh/M startup 2.280531s (one sample, not median/p95 acceptance); prior
-  3.586084s retained. No passing 560-inequality epoch.
-  [Verification](evidence/TASK_18/VERIFICATION-repair.md).
+- TASK_18 — blocked, NOT COMPLETE: current source `003065a55` is semantically
+  qualified; prior refreshed screen failed 1/512 latency gates. New-source
+  screen invalidated by disk headroom; verified archives retained. Additional
+  filesystem capacity is required for the fixed replacement preflight.
 - TASK_19 — done: retired platform removed; public/build regressions verified.
 - TASK_20 — done: evaluation/build cleanup and both corrections verified.
 - TASK_21 — done: independent review; six actionable findings documented.
-- TASK_22 — blocked: TASK_18; R1–R6 fixed, retained screen fails 57/560
-  inequalities; current repair has no passing replacement screen.
+- TASK_22 — blocked: TASK_11/18 reacceptance; R1–R6 fixed, historical screen
+  failed 57/560 inequalities; no passing replacement screen.
 - TASK_23 — blocked: TASK_22.
 - TASK_24 — blocked: TASK_23.
 - TASK_25 — blocked: TASK_24.
@@ -37,20 +34,23 @@
 
 ## 2. Next unblocked task
 
-No acceptance-unblocked successor. TASK_18 candidate `fc999e037`, evidence
-`a68889577`, is committed on `task18-bounded-integration` in
-`/tmp/holyhammer-task18-repair`. Linear typed construction and new public
-E/R/G/M feasibility improve the measured M startup to 2.280531s; this single
-observation does not reaccept TASK_11/18. Required external input: 26 exact
-original natural3 plan/row/log/sidecar files (hashes in the repair worktree's
-`evidence/TASK_18/repair/reference-recovery.json`). Both reference groups and
-all 560 parent/post-load/warm inequalities remain mandatory. The archival
-preflight prohibits a costly matrix against unverifiable references.
-TASK_22–27 stay blocked. Keep contract and failed/paused epochs unchanged.
+None currently. 19 done, 8 blocked (including TASK_18).
+
+[TASK_18 current closure](evidence/TASK_18/reference-refresh/CURRENT.md):
+`benchmark-004` is a valid 511/512 FAILURE with all 66 reference checks passing.
+A bounded source fix followed. New-source `benchmark-005` stopped at its disk
+floor and is INVALID, not a pass or ratio failure. Lossless archival and full
+readback preserve all attempted evidence. The fixed replacement capacity gate
+requires 22.303 GiB free; only 9.727 GiB was observed at closure. Additional
+retained-filesystem capacity is needed before the sole new-source replacement.
+Follow [REFERENCE_REFRESH.md](REFERENCE_REFRESH.md); missing historical files
+are not prerequisites and old failures are unchanged. No completion is added.
 
 ## 3. Completion log
 
-Requirement: exactly ONE line per task as it lands, with commit/evidence references; update it on reacceptance, never duplicate it. No new entry for incomplete tasks; reopened TASK_11/18 retain historical entries.
+Requirement: ONE line per task as each task lands, with commit/evidence refs.
+Update existing lines on reacceptance; no duplicates or new incomplete entries.
+TASK_11/18 entries are historical, not current acceptance.
 
 - TASK_01 — sandbox audit accepted; [handoff](handoffs/TASK_01.md), [verification](evidence/TASK_01/verification.json).
 - TASK_02 — policies accepted on `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).

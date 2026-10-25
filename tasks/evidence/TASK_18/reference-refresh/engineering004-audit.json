@@ -1,0 +1,402 @@
+{
+  "audit_only_failed_logs": [
+    "engineering004-audit-run-001.log",
+    "engineering004-audit-run-002.log",
+    "engineering004-audit-run-003.log"
+  ],
+  "benchmark": "artifacts/task31/reference-refresh/benchmark-004",
+  "budget_remaining_seconds": "1588.541058894",
+  "candidate_checks": 512,
+  "candidate_decision_formula": "16 * (4 + 16 + 12) = 512",
+  "candidate_fail": 1,
+  "candidate_pass": 511,
+  "candidate_revision": "aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd",
+  "closure_binding_counts": {
+    "candidate": {
+      "checkpoint": 1,
+      "controls": 4,
+      "inputs": 8245,
+      "kernel": 807,
+      "runtime": 15855,
+      "source": 5027
+    },
+    "reference": {
+      "checkpoint": 1,
+      "controls": 4,
+      "inputs": 8245,
+      "kernel": 807,
+      "runtime": 16952,
+      "source": 344
+    }
+  },
+  "commands": [
+    {
+      "action": "verify",
+      "exit_code": 1,
+      "module": "benchmark-004/tools/controller.py",
+      "output": "engineering004-frozen-verify.json"
+    },
+    {
+      "action": "normalize",
+      "exit_code": 1,
+      "module": "benchmark-004/tools/controller.py",
+      "output": "engineering004-frozen-normalize.json"
+    },
+    {
+      "action": "run",
+      "exit_code": 1,
+      "module": "benchmark-004/tools/controller.py",
+      "output": "engineering004-frozen-run.json"
+    }
+  ],
+  "complete_sha256": "9eff375100c06a0c1d67ad51d2a2bed4af43c78c3236e04c5bc86e2b27a4352b",
+  "compression_performed": false,
+  "config_sha256": "24d01663e4428204a5f94e965886703efa5c54c8ae4dfa0e98fe0081d19e5fea",
+  "consumed_inputs": {
+    "E.delta": {
+      "bytes": 27,
+      "fixed_original": true,
+      "sha256": "95090294e2c8c98f7928298dcc37b4d27716c50412ad2e30799b029f670359bb"
+    },
+    "G.delta": {
+      "bytes": 2833809,
+      "fixed_original": true,
+      "sha256": "71b1e14befb13118196b5684ae460a16faba03e93c7d558417243bda843117a1"
+    },
+    "M.delta": {
+      "bytes": 6091507,
+      "fixed_original": true,
+      "sha256": "cd571b2d0119f251711c298b0c569bf13faaf4924309710646cd405bce26fc5c"
+    },
+    "R.delta": {
+      "bytes": 670790,
+      "fixed_original": true,
+      "sha256": "bb610b6a5ee4a1ca4b61b814a7e3a73e6cc202f396346042f1e7b8c5319bc6cf"
+    },
+    "candidates.tsv": {
+      "bytes": 14366879,
+      "fixed_original": true,
+      "sha256": "5c36502a2f19f9ed74652a619c5d79e8ec9ca066d8905c22b44f1939154c7da9"
+    },
+    "goals.tsv": {
+      "bytes": 354,
+      "fixed_original": true,
+      "sha256": "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec"
+    },
+    "observations.tsv": {
+      "bytes": 15925704,
+      "fixed_original": true,
+      "sha256": "d859f4de9152ef19cae5932e42bd8b65252be6d9e75595816bd16eeed7bf46f3"
+    },
+    "paths.txt": {
+      "bytes": 122,
+      "fixed_original": false,
+      "sha256": "59cce6c53dec0f3cd9b55352578a0ff8c77bd2791a3703371410ef1796dda109"
+    },
+    "retained.audit.jsonl": {
+      "bytes": 92293911,
+      "fixed_original": true,
+      "sha256": "7da77c6b4d4ab01f8ad88faa09008035a6a980dbd8fa2d91e59280cc44b6f480"
+    },
+    "theories.txt": {
+      "bytes": 2902,
+      "fixed_original": true,
+      "sha256": "0638d201d63c0918f282ab02a0928f79f97ccd5442e8140d96a27973ac5c6f0d"
+    }
+  },
+  "continuation_seconds": 67.863,
+  "coverage_gaps": [
+    {
+      "action": "Implementation fix, affected validation, then a new frozen comparison epoch; no unchanged retry.",
+      "id": "latency",
+      "status": "OPEN"
+    },
+    {
+      "action": "Run volatile Duplicate provenance absent/existing, non-mutation and save-refusal controls on actual current frozen runtime, with complete retained receipts.",
+      "historical_public_assertions": 50,
+      "id": "R4-current-runtime",
+      "missing_historical_task22_generated_objects": 124,
+      "missing_old_foundation_logs": 1,
+      "status": "REGENERATE"
+    },
+    {
+      "action": "Do not claim recovered raw history or complete old executable closure; amendment waives recovery-only gate.",
+      "historical_missing_reference_originals": 26,
+      "id": "legacy-loss-record",
+      "missing_older_repair_heap": 1,
+      "status": "PRESERVED_NOT_RECOVERED"
+    },
+    {
+      "action": "Exercise final documented workflow on eventual accepted frozen implementation/runtime and reconcile documentation.",
+      "id": "actual-final-user-workflow",
+      "status": "NOT_RUN_BY_AUDIT"
+    },
+    {
+      "action": "TASK11/18 latency acceptance, TASK22 reconciliation, TASK23+ final protocol remain outstanding.",
+      "final_sample_credit": 0,
+      "id": "final-certification-and-downstream",
+      "status": "BLOCKED"
+    },
+    {
+      "action": "Restore external headroom before resource-consuming work; preserve raw logs, failed003 and source/runtime closure. No compression during another test.",
+      "id": "storage-headroom",
+      "status": "BELOW_FIXED_FLOOR"
+    }
+  ],
+  "deletion_performed": false,
+  "disk_closure_free_bytes": 6973833216,
+  "disk_floor_bytes": 8589934592,
+  "disk_floor_met_at_closure": false,
+  "disk_shortfall_at_closure_bytes": 1616101376,
+  "disk_space_dynamic": true,
+  "elapsed_seconds": "2611.458941106",
+  "engineering_reaccepted": false,
+  "evidence_inventory": {
+    "artifacts/task31/reference-refresh/benchmark-004/engineering004-audit-normalized.json": {
+      "bytes": 194105,
+      "sha256": "475492d8a1b8f153521db73bfaa0269772ecd87043cf67b1815ac9c8dfc23e24"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-continuation.py": {
+      "bytes": 8981,
+      "sha256": "be3d04524b1f3e92488cb84f69dae256a3c8c7775e8e1a44b55e677d144a8c78"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-data.json": {
+      "bytes": 36687,
+      "sha256": "bbc77b7d7a37ed3cc1e6abb8efe74e7356e7d53dd09c8b8856f650a3ec7cd663"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-run-001.log": {
+      "bytes": 3462,
+      "sha256": "dcff58fbf0710a8147cd585cb54f329871a3c5f1a35c924a5d60773dda06295a"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-run-002.log": {
+      "bytes": 1226,
+      "sha256": "2377595cdab28b62a6cc1f177b8aa7f845ee5b17c20c7f755b6b3f64b4b8fc3c"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-run-003.log": {
+      "bytes": 579,
+      "sha256": "ce7578c556363f8f5243773fcf8ac93fa3ad839e7249bb005023e6f9ec008ba2"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit-run-004.log": {
+      "bytes": 282,
+      "sha256": "d0da50ce533a7aae8f8bc7a7f811fa1a7917804cb6b1d61cf9113d573d0412da"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit.md": {
+      "bytes": 14735,
+      "sha256": "a18c8c0d4237427240d8ba82b9dbfec172a7a5268439c3c87adcf772f353fec3"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-audit.py": {
+      "bytes": 14655,
+      "sha256": "3861a68d2207ccb2ba50dd42f377a5b39fb7657a2e3211fff97b02008e054007"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-finalize.py": {
+      "bytes": 6589,
+      "sha256": "4986aa2ed1b7c40a170f84db56df22c0614ba9bc89a651983eb18dcea58d060d"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-first-receipts.json": {
+      "bytes": 38627,
+      "sha256": "274545a639933315311495ad3ce7662c1d55148ad4901eee6a2ce23014ea04fa"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-frozen-checker.json": {
+      "bytes": 231772,
+      "sha256": "c46fcf91fc60e0d1c5201e48fcf66db422a1cd5601b9631976f3e465f31b06ee"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-frozen-normalize.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-frozen-run.json": {
+      "bytes": 179872,
+      "sha256": "5136d76fc2aa5144ad438ac41c903a73b10d3c116ab6ec4471fcd36cbe2d262b"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-frozen-verify.json": {
+      "bytes": 179872,
+      "sha256": "5136d76fc2aa5144ad438ac41c903a73b10d3c116ab6ec4471fcd36cbe2d262b"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-independent-arithmetic.json": {
+      "bytes": 231586,
+      "sha256": "49a402b021084a262e4d0ae43defec33dd2afa27bb351ea21638821fb97c1899"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-per-row.json": {
+      "bytes": 35223,
+      "sha256": "aaac3cfe7e0527c05cc50abfae021f994cb7fb4d8cc73f41504e88c340b7b388"
+    },
+    "tasks/evidence/TASK_18/reference-refresh/engineering004-predecessor-readback.json": {
+      "bytes": 30822,
+      "sha256": "4b82eb6c2ae1b2430284c85da4f75cd38cdd91df0bc06e01ea3f051f45a35670"
+    }
+  },
+  "execution_deadline_ns": 5437899240486306,
+  "execution_finished_ns": 5436310699427412,
+  "execution_start_ns": 5433699240486306,
+  "failure": {
+    "boundary": "warm",
+    "candidate": "0.091163",
+    "candidate_n": 60,
+    "ceiling": "1.10",
+    "goal": "transfer/right_unique_EQ",
+    "method": "MePo",
+    "pass": false,
+    "ratio": "1.6187474474847736917804570555960012074506809666708",
+    "reference": "0.056317",
+    "reference_n": 180,
+    "scope": "pooled",
+    "state": "R",
+    "statistic": "p95"
+  },
+  "failure_candidate_ceiling_seconds": "0.06194870",
+  "failure_discardable_as_noise": false,
+  "failure_p95_candidate_rank": 57,
+  "failure_p95_reference_rank": 171,
+  "final_certification": false,
+  "first_receipts_unchanged": true,
+  "free_disk_after_bytes": 10671910912,
+  "frozen_files": 25389,
+  "heap_resources": {
+    "gcthreads": 1,
+    "maxheap_mib": 4096,
+    "minheap_mib": 4096,
+    "trial_timeout_seconds": 600
+  },
+  "independent_arithmetic_calls_checker_statistics": false,
+  "independent_arithmetic_matches_all_fields": true,
+  "manifest_sha256": "20ef8ef44429e0ac175795fd355980e58bca009152838305d50bfd4b28718386",
+  "maximum_child_rss_kib": 4736056,
+  "maximum_validator_rss_kib": 2073724,
+  "minimum_disk_preflight_bytes": 11448291328,
+  "minimum_memory_preflight_bytes": 34294050816,
+  "native_launches": 0,
+  "observations": {
+    "candidate_cold_per_arm": 3,
+    "candidate_processes": 48,
+    "candidate_warm_per_goal_per_arm": 60,
+    "cold": 57,
+    "learned_state_full_snapshots": 24,
+    "reference_processes": 9,
+    "reference_warm_per_goal": 180,
+    "total": 9177,
+    "warm": 9120
+  },
+  "off_host_backup": false,
+  "passing_continuation_log": "engineering004-audit-run-004.log",
+  "per_row_full_semantic_readback": 57,
+  "popen_attempts": [],
+  "predecessor_readback": {
+    "archive_file_members_read_back": 21085,
+    "archives": 8,
+    "copied_bytes": 744643361,
+    "files": 8904,
+    "historical_missing_originals": 26,
+    "manifest_sha256": "f09ea208a66ef5b399b657c3271992e0da7deddf913c603befbf71cb43bd3f99",
+    "native_launches": 0,
+    "primary_gap_count": 125,
+    "required_identity_pairs": 7080,
+    "semantic_readback": {
+      "TASK22_bounds_OKs": 102,
+      "TASK22_main_OKs": 13580,
+      "TASK22_public_OKs": 50,
+      "allocation_main_OKs": 13661,
+      "completed_predecessor_restart_native_launches": 0,
+      "distinct_retained_comparisons": 560,
+      "distinct_retained_failed_comparisons": 57,
+      "historical_engineering_pass": false,
+      "historical_logical_decisions": 560,
+      "ordinary_runtime_OKs_each": 12,
+      "public_OKs_each": 6,
+      "public_clock_arithmetic_and_prior_ranking_parity": true,
+      "public_states": 4,
+      "workflow_OKs": 117,
+      "workflow_processes": 11
+    },
+    "uncompressed_member_bytes_read_back": 1317729972
+  },
+  "process_rows": 57,
+  "qualified_fixture_sha256": "8708c4cb094c6dd6c6d008111ed69655a3170024cfb761da85222e86f63b2fd8",
+  "reference_checks": 66,
+  "reference_decision_formula": "3 * 10 * 2 + 3 * 2 = 66",
+  "reference_pass": 66,
+  "reference_revision": "cccaa27d7099cbadc886983020cbe745db7793f3",
+  "report": "tasks/evidence/TASK_18/reference-refresh/engineering004-audit.md",
+  "representative_closure_identities": {
+    "candidate": {
+      "checkpoint": "9d7be8fbf69f955f8d045c4741ee4523a35c4d90ab38aae498ad8e4e2baa9ee9",
+      "controls": "15920b16870d2a81d9bf01b93b102569696ca624010a18ccb31f269d9dfae81f",
+      "inputs": "e276b4c9d4779e7cb117ea89de640e1d1f95d8aec99dbffbfed03a458cf7deff",
+      "instrumentation": "2bb1988f3a4dae24a338da967ebf62f651b550b2160a10477150d742362f26a1",
+      "kernel": "9082cde48643192ee5c8b7554afb2b743a81f669fc42c5ef8405102bb9de6517",
+      "outputs": "570315699d4295235db6cfe392b464810ecb9a9fbe8e86ecfef6a51e72ffb398",
+      "resources": "f01c85e1bdf998308bd3633c4204cc8501ff6ce356359e905cc1d6b765e53632",
+      "runtime": "00cdeccc33de33c9fef25d53c3653ca4e008c2449f421e0ffa2809d2527ed1d4",
+      "semantics": "2591181c99d5ad36d3ae108b93228a91d5e1a701f23d7ed0891c06d0bc21abb9",
+      "source": "4e5fee3498f2f6c838be82200e9ba07d387dd35bdd1150b96dfd0cc1f701942d"
+    },
+    "reference": {
+      "checkpoint": "9d7be8fbf69f955f8d045c4741ee4523a35c4d90ab38aae498ad8e4e2baa9ee9",
+      "controls": "b1cc5cf1c252488d0001b0ad6e31ce36cb1b41e7dc85efc90101956041115caf",
+      "inputs": "e276b4c9d4779e7cb117ea89de640e1d1f95d8aec99dbffbfed03a458cf7deff",
+      "instrumentation": "2bb1988f3a4dae24a338da967ebf62f651b550b2160a10477150d742362f26a1",
+      "kernel": "9082cde48643192ee5c8b7554afb2b743a81f669fc42c5ef8405102bb9de6517",
+      "outputs": "570315699d4295235db6cfe392b464810ecb9a9fbe8e86ecfef6a51e72ffb398",
+      "resources": "f01c85e1bdf998308bd3633c4204cc8501ff6ce356359e905cc1d6b765e53632",
+      "runtime": "2551b2e60a1035c10634f0d7a82eba8ae91dd6bb4265bcef0694670fe27f0f16",
+      "semantics": "2591181c99d5ad36d3ae108b93228a91d5e1a701f23d7ed0891c06d0bc21abb9",
+      "source": "6941a991e6295f689be8d1d82c9903161b0650a4ac50584f76fad4bb49ddb578"
+    }
+  },
+  "resource_policy": {
+    "hard_budget_seconds": 4200,
+    "max_rss_kib": 8388608,
+    "min_available_memory_bytes": 8589934592,
+    "min_free_disk_bytes": 8589934592
+  },
+  "restart_zero_launch": true,
+  "retained_inventory": {
+    "completion_inventory_entries": 401,
+    "reference_corpus_bytes": 830645199,
+    "reference_corpus_exports": 9,
+    "row_bytes": 2544129103,
+    "row_files": 399
+  },
+  "schema": "independent-engineering004-audit-v1",
+  "seal_checks": {
+    "benchmark-003": {
+      "complete_sha256": "54b78dc78ec0821547bd5adeee1dfdba2dc09779fbe8163be6504dc515871854",
+      "manifest_sha256": "2017c402f844563f237eb42cc4e23be10e23fc7a0385be1e9969ff426192a547",
+      "sealed_files": 28,
+      "starts": 4,
+      "status": "INVALID"
+    },
+    "controller-integration-seal-004": {
+      "entries_read_back": 40,
+      "external_evidence_read_back": 7,
+      "predeclared_harness_supersessions": [],
+      "sha256": "78190373cb5bd17cfeeeb4d7ebfd58e95a1bfc8907d9847c9f96f0cbdf2a8396",
+      "symlinks": 0
+    },
+    "engineering-002": {
+      "entries_read_back": 19571,
+      "external_evidence_read_back": 58,
+      "predeclared_harness_supersessions": [
+        {
+          "benchmark_sha256": "21af38d2abd713616f5627b1462dd060af9633da353e31bdbf5b4d8d1ba0c662",
+          "original_retained": "artifacts/task31/reference-refresh/engineering-002/retained-sources-v2/candidate.sml.in",
+          "original_sha256": "ef0a45ff705769b82b87d027cd273549de8486aab5701a9324dfd90e07605110",
+          "path": "tasks/evidence/TASK_18/reference-refresh/candidate.sml.in"
+        },
+        {
+          "benchmark_sha256": "5fdc7141153ed80d260e61c5dd219d4f8d3de588818bdaa82c5c0ce23bcd3ac8",
+          "original_retained": "artifacts/task31/reference-refresh/engineering-002/retained-sources-v2/controller.py",
+          "original_sha256": "0320c0617b9e6e6cc65c4f73b438e4c326cb1ce9f0aba5fd1c10e36180c3af45",
+          "path": "tasks/evidence/TASK_18/reference-refresh/controller.py"
+        }
+      ],
+      "sha256": "db77819b7891ae15b9a097e0dd752344ed96c8b10caa0ed21b8b4134291cb343",
+      "symlinks": 1819
+    }
+  },
+  "source_checker_or_product_modified": false,
+  "status": "VALID_FAILURE",
+  "storage_failure_domain": "local same-filesystem retained files/hardlinks",
+  "task_complete": false,
+  "unchanged_retry_allowed": false,
+  "validator_receipts": 57
+}

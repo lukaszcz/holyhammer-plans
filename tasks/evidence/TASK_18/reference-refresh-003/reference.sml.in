@@ -1,0 +1,85 @@
+(* NEW refreshed-reference natural-kNN harness. UNQUALIFIED until selftests.
+   Ordinary heap only. No product code image, TSV selection, learning or batch.
+   The parent charges launch-to-reference-entered plus driver_charged_seconds.
+   Parent cold ends when the flushed complete public-first record is received.
+   Use the SAME frozen heap limits, theories and ordinary closure as candidate.
+   This is a preparation template, not authorization to launch native trials. *)
+val _ = (TextIO.output (TextIO.stdOut,
+  "HHREF {\"event\":\"reference-entered\"}\n");
+  TextIO.flushOut TextIO.stdOut);
+val task18ReferenceSetup = Timer.startRealTimer ();
+(* Charged global namespace setup; required even with the ordinary heap. *)
+open boolTheory;
+val _ = (case OS.Process.getEnv "HHREF_MODULE_PATH" of
+    SOME path => loadPath := path :: !loadPath
+  | NONE => raise Fail "HHREF_MODULE_PATH required");
+val _ = app load ["mlThmData", "mlNearestNeighbor"];
+
+@REFERENCE_STRUCTURE@
+
+structure Task18RefreshReference =
+struct
+open HolKernel
+open Reference
+fun require name = case OS.Process.getEnv name of
+    SOME s => if s <> "" then s else raise Fail (name ^ " is empty")
+  | NONE => raise Fail (name ^ " required")
+fun ensure message b = if b then () else raise Fail message
+val epoch = require "HHREF_EPOCH"
+val row = require "HHREF_ROW"
+val rotation = int (require "HHREF_ROTATION")
+val _ = ensure "rotation must be 0/1/2" (rotation >= 0 andalso rotation < 3)
+val _ = loadPath := lines (require "HHREF_PATHS") @ !loadPath
+val theories = lines (require "HHREF_THEORIES")
+val goalrows = map (fn line => case fields line of
+    [id,thy,name,"128"] => (id,thy,name)
+  | _ => raise Fail "goal row must have four fields and n=128")
+  (lines (require "HHREF_GOALS"))
+val _ = ensure "279 theories/eight goals"
+  (length theories=279 andalso length goalrows=8)
+val setup_seconds = elapsed task18ReferenceSetup
+val import_clock = Timer.startRealTimer ()
+val _ = app (fn thy => load (thy ^ "Theory")) theories
+val imports_seconds = elapsed import_clock
+val post_clock = Timer.startRealTimer ()
+val _ = Theory.new_theory "ReferenceContext"
+val goals = map (fn (id,thy,name) =>
+  (id,dest_thm (DB.fetch thy name),128)) goalrows
+val ordered = List.drop (goals,rotation) @ List.take (goals,rotation)
+val lastdata = ref mlThmData.empty_thmdata
+(* Exact natural public work. Normal ancestor/goal-feature caches are native
+   policy, not a ranking cache. No instrumentation of internal score phases. *)
+fun select (_,goal,n) = let
+  val data = mlThmData.create_thmdata ()
+  val features = mlFeature.fea_of_goal true goal
+  val result = mlNearestNeighbor.thmknn_wdep data n features
+  val _ = lastdata := data
+  in result end
+fun common event = [("event",quote event),("epoch",quote epoch),
+  ("row",quote row),("method",quote "knn"),("state",quote "E"),
+  ("rotation",integer rotation),("n","128")]
+val (first,rank_seconds) = timed select (hd ordered)
+val post_seconds = elapsed post_clock
+val _ = emit (common "public-first" @ [
+  ("goal",quote (#1 (hd ordered))),("load_result",quote "none"),
+  ("setup_seconds",realnum setup_seconds),
+  ("imports_seconds",realnum imports_seconds),
+  ("bootstrap_seconds","0"),("hook_seconds","0"),("hook_calls","0"),
+  ("post_seconds",realnum post_seconds),("rank_seconds",realnum rank_seconds),
+  ("driver_charged_seconds",realnum (setup_seconds + post_seconds)),
+  ("ranking",array quote first)])
+fun warm round goal = let
+  val (ranking,seconds) = timed select goal
+  in emit (common "warm" @ [("round",integer round),
+    ("goal",quote (#1 goal)),("seconds",realnum seconds),
+    ("ranking",array quote ranking)]) end
+val _ = app (fn round => app (warm round) ordered)
+  (List.tabulate (20,fn i => i))
+(* Audit only after every timed public call. This calls pinned implementations
+   to EXPORT facts; independent checks must not mistake replay for an oracle. *)
+val _ = dump (require "HHREF_AUDIT") goals (!lastdata)
+val _ = ensure "natural full population" (length (#2 (!lastdata))=27587)
+val _ = emit (common "complete" @ [("warm_calls","160"),
+  ("cold_calls","1"),("nb_captures","0")])
+end
+val _ = OS.Process.exit OS.Process.success;

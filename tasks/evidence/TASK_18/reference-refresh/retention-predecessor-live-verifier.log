@@ -1,0 +1,10 @@
+Read-only old verifier; rerun solely to retain the observed live-path failure.
+python3 -B /tmp/holyhammer-task18-repair/.agent-files/tasks/evidence/TASK_18/allocation-followup/verify.py
+Traceback (most recent call last):
+  File "/tmp/holyhammer-task18-repair/.agent-files/tasks/evidence/TASK_18/allocation-followup/verify.py", line 110, in <module>
+    main()
+  File "/tmp/holyhammer-task18-repair/.agent-files/tasks/evidence/TASK_18/allocation-followup/verify.py", line 28, in main
+    assert sha(path) == expected, path
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: /tmp/holyhammer-task18-repair/src/holyhammer/hhDeltaCodecSelftest.sml
+exit=1

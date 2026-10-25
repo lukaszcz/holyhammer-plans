@@ -1,0 +1,16 @@
+test_exact_57_config_prepare_frozen_tools_commands_and_modes (test_screen.MaterializerTests.test_exact_57_config_prepare_frozen_tools_commands_and_modes) ... ok
+test_partial_semantics_never_creates_materials_or_config (test_screen.MaterializerTests.test_partial_semantics_never_creates_materials_or_config) ... ok
+test_post_staging_checker_is_frozen_from_qualified_v2_seal (test_screen.MaterializerTests.test_post_staging_checker_is_frozen_from_qualified_v2_seal) ... ok
+test_semantic_oracle_is_checked_once_and_reused_for_candidate (test_screen.MaterializerTests.test_semantic_oracle_is_checked_once_and_reused_for_candidate) ... ok
+test_unsealed_changed_or_wrong_qualification_fails_before_creation (test_screen.MaterializerTests.test_unsealed_changed_or_wrong_qualification_fails_before_creation) ... ok
+test_wrapper_elf_closure_uses_host_architecture_and_all_dependencies (test_screen.MaterializerTests.test_wrapper_elf_closure_uses_host_architecture_and_all_dependencies) ... ok
+test_wrapper_frozen_resource_and_namespace_policy (test_screen.MaterializerTests.test_wrapper_frozen_resource_and_namespace_policy) ... ok
+test_all_arms_rotations_and_exact_projection (test_screen.ValidatorTests.test_all_arms_rotations_and_exact_projection) ... ok
+test_every_call_restore_capture_preimport_and_final_hooks_exact (test_screen.ValidatorTests.test_every_call_restore_capture_preimport_and_final_hooks_exact) ... ok
+test_partial_fixture_and_duplicate_json_fields_rejected (test_screen.ValidatorTests.test_partial_fixture_and_duplicate_json_fields_rejected) ... ok
+test_reference_all_rows_and_only_rejected_alias_order_exception (test_screen.ValidatorTests.test_reference_all_rows_and_only_rejected_alias_order_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.876s
+
+OK
