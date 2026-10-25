@@ -36,8 +36,10 @@ All following paths are relative to `.agent-files/`.
   Current required runtime/oracle inputs remain live. No sole `/tmp` dependency
   and no off-host backup are claimed.
 
-**Blocker:** only 9.727 GiB free at closure versus fixed 22.303 GiB replacement
-preflight. Additional retained-filesystem capacity/headroom is required; no
+**Blocker:** the latest [requested-continuation recheck](../evidence/TASK_18/reference-refresh/storage-recheck-001.md)
+verifies current inputs but fails the unchanged gate: 8.896 GiB free versus
+fixed 22.303 GiB replacement preflight (13.407 GiB short). No suitable extra
+persistent volume is exposed. The earlier archival closure had 9.727 GiB free. Additional retained-filesystem capacity/headroom is required; no
 other user's/predecessor files were cleaned. The sole new-source replacement
 has not launched. Its exact future materialize/prepare arrays and input checks
 are in `artifacts/task31/reference-refresh/storage-archive-001/WORKFLOW.md` and

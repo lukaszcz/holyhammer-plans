@@ -69,6 +69,14 @@ the subsequent disk invalidation supersedes launch readiness.
 
 ## Resource blocker, not a deferred performance claim
 
+Latest requested-continuation [storage recheck](storage-recheck-001.md): the
+unchanged gate again verifies current inputs/runtime/smoke reuse but exits 2,
+`BLOCKED_STORAGE`: 8.896 GiB available, 22.303 GiB required, 13.407 GiB short.
+No additional suitable persistent volume is exposed. No benchmark launched;
+replacement names remain unused. The raw receipt and cleanup journal are
+retained. The following archival observations remain historical, not current
+capacity promises.
+
 After benchmark005 stopped, verified hardlink deduplication and lossless
 historical archival reclaimed 18.001 GiB and 10.963 GiB net, respectively.
 Shared-filesystem allocation still consumed available capacity. At archival
