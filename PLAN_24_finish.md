@@ -30,7 +30,7 @@ RAM-release receipt are in `tasks/evidence/TASK_24/ram-v11/`. V8 remains a
 historical valid failure. TASK25 may now use the retained V11 warm observations;
 TASK25–27 are not claimed complete.
 
-Current evidence branch: `task24-lossless-storage-v2`, closure commit
+Historical V8 evidence branch: `task24-lossless-storage-v2`, closure commit
 `44fa5edc6`. Main evidence directory:
 `.agent-files/tasks/evidence/TASK_24/ram-v8/`.
 
