@@ -1,0 +1,4 @@
+2378091 execve("/usr/bin/bwrap", ["/usr/bin/bwrap", "--bind", "/", "/", "--tmpfs", "/dev/shm", "--dir", "/dev/shm/.agent-files", "--bind", "/home/lukasz/work/HOL/worktrees/"..., "/dev/shm/.agent-files/task24-cer"..., "--bind", "/home/lukasz/work/HOL/worktrees/"..., "/home/lukasz/work/HOL/worktrees/"..., "/usr/bin/python3", "-B", "/home/lukasz/work/HOL/worktrees/"..., "run"], 0xffffc56eea20 /* 74 vars */) = 0
+2378104 execve("/usr/bin/python3", ["/usr/bin/python3", "-B", "/home/lukasz/work/HOL/worktrees/"..., "run"], 0xffffdc260c20 /* 74 vars */) = 0
+2378104 +++ exited with 0 +++
+2378091 +++ exited with 0 +++
