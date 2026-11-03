@@ -1,0 +1,923 @@
+diff --git a/src/holyhammer/hhDeltaCodecSelftest.sml b/src/holyhammer/hhDeltaCodecSelftest.sml
+index 4245a041946d7e3a39eb4e3244e2d6b84349bdc7..a5850b56c0a9b81bb369123072314f36fc978cdf 100644
+--- a/src/holyhammer/hhDeltaCodecSelftest.sml
++++ b/src/holyhammer/hhDeltaCodecSelftest.sml
+@@ -339,7 +339,73 @@ fun namespace_tests cert state local_cert local_state = let
+     length (K.inactive_reasons retained)= #observations (K.usage original)
+     andalso null (L.premise_counts (K.projection retained)) andalso
+     #total (L.document_counts (K.projection retained))=0
+-  fun recapture c = C.capture {schema=C.schema c,facts=C.facts c}
++  fun recapture c = let
++    val facts = C.facts c
++    val cut = length facts div 2
++    val prefix = List.take (facts,cut)
++    val suffix = List.drop (facts,cut)
++    val generic = C.capture {schema=C.schema c,facts=facts}
++    val split = C.capture_parts {schema=C.schema c,
++      prefix=prefix,suffix=suffix}
++    val _ = check "codec split-prefix certificate matches generic capture"
++      (C.descriptor split = C.descriptor generic andalso
++       C.compatibility split = C.compatibility generic andalso
++       C.portability split = C.portability generic andalso
++       map #1 (C.facts split) = map #1 facts andalso
++       ListPair.allEq (fn ((_,a),(_,b)) => PolyML.pointerEq (a,b))
++         (C.facts split,facts) andalso
++       C.current split andalso C.current generic)
++    in generic end
++  val _ = let
++    val entry = ("hh17_split_duplicate", boolTheory.TRUTH)
++    val args = {schema=C.schema cert, prefix=[entry], suffix=[entry]}
++    fun rejected f = ((ignore (f ()); false) handle Fail _ => true)
++    in check "codec split-prefix preserves duplicate-name failure"
++      (rejected (fn () => C.capture_parts args) andalso
++       rejected (fn () => C.capture {schema=C.schema cert,
++         facts=[entry,entry]})) end
++  val _ = let
++    val reader = !TheoryReader.load_thydata_fn
++    val outcome = Exn.capture (fn () => let
++      val _ = ignore (recapture local_cert)
++      val _ = TheoryReader.load_thydata_fn :=
++        (fn _ => raise Fail "split-prefix injected reader failure")
++      val changed = recapture local_cert
++      val _ = check "codec split-prefix rejects substituted reader hook"
++        (C.portability changed=C.SessionOnly)
++      val _ = check "codec split-prefix test reader failure is observable"
++        ((ignore (TheoryReader.load_thydata
++          {thyname="bool",path="",hash=""}); false)
++          handle Fail _ => true)
++      in () end) ()
++    val _ = TheoryReader.load_thydata_fn := reader
++    in Exn.release outcome end
++  val _ = let
++    val prior_context = Context.snapshot ()
++    val outcome = Exn.capture (fn () => let
++      val _ = new_theory "SplitPrefixWitness"
++      val _ = save_thm ("split_prefix_witness",boolTheory.TRUTH)
++      val _ = export_theory ()
++      val hash = SHA1.sha1_file
++        {filename=".hol/objs/SplitPrefixWitnessTheory.dat"}
++      val parent_hash = SHA1.sha1_file
++        {filename=".hol/objs/deltaPersistenceTestTheory.dat"}
++      val _ = Context.restore prior_context
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="deltaPersistenceTest",path="deltaPersistenceTestTheory.dat",
++         hash=parent_hash})
++      val cached_context = Context.snapshot ()
++      val _ = ignore (recapture local_cert)
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="SplitPrefixWitness",path="SplitPrefixWitnessTheory.dat",
++         hash=hash})
++      val _ = Context.restore cached_context
++      val _ = check "codec witness import restores exact original Context"
++        (PolyML.pointerEq (cached_context,Context.snapshot ()))
++      val _ = ignore (recapture local_cert)
++      in () end) ()
++    val _ = Context.restore prior_context
++    in Exn.release outcome end
+   val result = Exn.capture (fn () => let
+     val _ = List.app forget names
+     val _ = declare a "arithmeticTheory.ADD_CLAUSES"
+diff --git a/src/holyhammer/hhDeltaContext.sig b/src/holyhammer/hhDeltaContext.sig
+index b59063a3a2f8d424cdc23821f35839de5f507194..e9bbffb5de2cd814486da696eb150582514fd161 100644
+--- a/src/holyhammer/hhDeltaContext.sig
++++ b/src/holyhammer/hhDeltaContext.sig
+@@ -11,6 +11,10 @@ sig
+   datatype portability = Portable | SessionOnly
+   val capture : {schema : string, facts : (string * Thm.thm) list} ->
+     certified_context
++  (* Filter stale facts exactly as the public selector does, retaining a
++     validated immutable prefix only under an exact Context identity. *)
++  val capture_parts : {schema : string, prefix : (string * Thm.thm) list,
++    suffix : (string * Thm.thm) list} -> certified_context
+   val environment : certified_context -> Context.t
+   val facts : certified_context -> (string * Thm.thm) list
+   val schema : certified_context -> string
+diff --git a/src/holyhammer/hhDeltaContext.sml b/src/holyhammer/hhDeltaContext.sml
+index d8a0df46b6fede0e9a5b30748ab59f22ee04edb4..0e5a6fb3e771d2bac2f13f1df13d4e8c7414e5bb 100644
+--- a/src/holyhammer/hhDeltaContext.sml
++++ b/src/holyhammer/hhDeltaContext.sml
+@@ -69,6 +69,9 @@ val pointer_indices = ref (foldl
+   (fn ((thy,(rows,_,_,_)),table) =>
+     Redblackmap.insert (table,thy,[index_rows rows]))
+   (Redblackmap.mkDict String.compare) (!originals))
++(* The reader may add witnesses without changing the identity of the hook.
++   Prefix proofs below are invalidated when either table is extended. *)
++val witness_generation = ref (0 : IntInf.int)
+ val initial_reader = !TheoryReader.load_thydata_fn
+ fun imported args = let
+   val dict = initial_reader args
+@@ -83,7 +86,8 @@ fun imported args = let
+   (* An alternative reader or a later hook cannot acquire this witness.
+      The hook must remain installed; missing witnesses imply SessionOnly. *)
+   val _ = if exact then
+-      (originals := (thy,witness_rows thy rows) :: !originals;
++      (witness_generation := !witness_generation + 1;
++       originals := (thy,witness_rows thy rows) :: !originals;
+        let
+          val prior = case Redblackmap.peek (!pointer_indices,thy) of
+            SOME tables => tables | NONE => []
+@@ -249,6 +253,103 @@ fun capture {schema,facts} = let
+     namespace=namespace,
+     description=d,identity=identity,compatibility=revision_label identity,
+     portability=if portable then Portable else SessionOnly} end
++
++(* One bounded, owner-local prefix.  The prefix is a list of ordinary
++   ancestor/current bindings, not namespace bindings.  Its freshness and
++   portable witness checks are reusable only in the identical immutable HOL
++   Context, with the same actual bindings and witness generation. *)
++type prefix_cache =
++  {environment : Context.t, schema : string, current : string,
++   raw : (string * thm) list, fresh : (string * thm) list,
++   names : (string, thm) Redblackmap.dict, closure : (string * string) list,
++   certified : (IntInf.int * bool) option ref,
++   original : (IntInf.int * bool) option ref}
++val last_prefix = ref (NONE : prefix_cache option)
++
++fun same_facts ([], []) = true
++  | same_facts ((n,t)::xs,(m,u)::ys) =
++      n=m andalso PolyML.pointerEq (t,u) andalso same_facts (xs,ys)
++  | same_facts _ = false
++
++fun capture_parts {schema,prefix,suffix} = let
++  val owner = owner_token ()
++  val _ = if schema <> "" then () else raise Fail "empty feature schema"
++  val environment = Context.snapshot ()
++  val current = current_theory ()
++  fun build_prefix () = let
++    val fresh = filter (uptodate_thm o #2) prefix
++    val named = Listsort.sort (fn ((a,_),(b,_)) => String.compare (a,b)) fresh
++    fun check [] = () | check [(n,_)] =
++          if n="" then raise Fail "unnamed certified context fact" else ()
++      | check ((n,_)::(rest as (m,_)::_)) =
++          if n="" orelse n=m then raise Fail "duplicate/unnamed context fact"
++          else check rest
++    val _ = check named
++    val names = Redblackmap.fromOrderedList String.compare named
++    val closure = map (fn thy => (thy,Theory.hash thy))
++      (Theory.ancestry current)
++    val value : prefix_cache = {environment=environment,schema=schema,
++      current=current,raw=prefix,fresh=fresh,names=names,closure=closure,
++      certified=ref NONE,original=ref NONE}
++    val _ = last_prefix := SOME value
++    in value end
++  val base = case !last_prefix of SOME (base : prefix_cache) =>
++      if PolyML.pointerEq (#environment base,environment) andalso
++        #schema base=schema andalso #current base=current andalso
++        same_facts (#raw base,prefix) then base else build_prefix ()
++    | NONE => build_prefix ()
++  val fresh_suffix = filter (uptodate_thm o #2) suffix
++  val facts = #fresh base @ fresh_suffix
++  fun add ((n,t),names) =
++    if n="" orelse Redblackmap.inDomain (names,n) then
++      raise Fail "duplicate/unnamed context fact"
++    else Redblackmap.insert (names,n,t)
++  val names = foldl add (#names base) fresh_suffix
++  val namespace = native_namespace ()
++  val closure = #closure base
++  val refs = namespace_references namespace
++  fun in_closure thy = thy="hol" orelse
++    List.exists (fn (name,_) => name=thy) closure
++  fun memo cell compute = case !cell of
++      SOME (generation,result) => if generation = !witness_generation
++        then result else renew cell compute
++    | NONE => renew cell compute
++  and renew cell compute = let
++    val generation = !witness_generation
++    val result = compute ()
++    val _ = if generation = !witness_generation then
++      cell := SOME (generation,result) else ()
++    in result end
++  fun checked_original (_,t) = case original_reference t of
++      SOME (thy,_) => in_closure thy | NONE => false
++  val portable = PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported)
++    andalso clean_current current andalso Option.isSome refs
++    andalso memo (#certified base) (fn () => List.all (fn b => b)
++      (parallel certified ("hol" :: map #1 closure)))
++    andalso List.all (fn (_,thy,_) => in_closure thy)
++      (case refs of SOME r => r | NONE => [])
++    andalso memo (#original base) (fn () => List.all (fn b => b)
++      (parallel checked_original (#fresh base)))
++    andalso List.all (fn b => b) (parallel checked_original fresh_suffix)
++  val session = if portable then NONE else
++    case List.find (fn (_,e,ns) => PolyML.pointerEq (e,environment)
++      andalso same_namespace (ns,namespace)) (!sessions) of
++        SOME (s,_,_) => SOME s
++      | NONE => let
++          val _ = if length (!sessions) < 4194304 then ()
++            else raise Fail "session capability arena"
++          val _ = serial := !serial+1
++          val s = owner ^ ":" ^ IntInf.toString (!serial)
++          val _ = sessions := (s,environment,namespace) :: !sessions
++          in SOME s end
++  val d : descriptor = {descriptor_version=1,identity_version=1,
++    kernel_version=1,schema=schema,current_theory=current,closure=closure,
++    namespace=case refs of SOME r => r | NONE => [],session=session}
++  val identity = descriptor_identity d
++  in Certificate {environment=environment,facts=facts,fact_bindings=names,
++    namespace=namespace,description=d,identity=identity,
++    compatibility=revision_label identity,
++    portability=if portable then Portable else SessionOnly} end
+ fun environment (Certificate c) = #environment c
+ fun facts (Certificate c) = #facts c
+ fun schema (Certificate c) = #schema (#description c)
+diff --git a/src/holyhammer/hhLearnDelta.sig b/src/holyhammer/hhLearnDelta.sig
+index 41bf14340c2b4e3f857372985376a98f1ec7dd7e..f334b26f906b1b2033a2d0871e7305e4bfa59418 100644
+--- a/src/holyhammer/hhLearnDelta.sig
++++ b/src/holyhammer/hhLearnDelta.sig
+@@ -34,6 +34,17 @@ sig
+   val capture_admitted_context :
+     {environment : Context.t, compatibility : string, schema : string,
+      facts : (string * Thm.thm) list} -> context * (string * Thm.thm) list
++  (* Bounded, exact-environment prefix for the same admission operation.
++     Suffix facts are checked afresh and all public slots are reassigned. *)
++  type admitted_prefix
++  val prepare_admitted_prefix : {environment : Context.t,
++    facts : (string * Thm.thm) list} -> admitted_prefix
++  val admitted_prefix_facts : admitted_prefix -> (string * Thm.thm) list
++  (* Identity token owns no prefix data and is unique to this prefix. *)
++  val admitted_prefix_token : admitted_prefix -> unit ref
++  val capture_admitted_with_prefix : {prefix : admitted_prefix,
++    compatibility : string, schema : string,
++    suffix : (string * Thm.thm) list} -> context * (string * Thm.thm) list
+   val captured_theorem : context -> string -> Thm.thm option
+ 
+   type observation
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 24c58d8d7f956f0c8c57be598fcb7cdac894e0e7..744ab2cf3179c484406cc30f8cdad344321ae827 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -631,6 +631,89 @@ fun capture_context args =
+ fun capture_admitted_context args =
+   let val (context, _, admitted) = context_with true args
+   in (context, admitted) end
++
++(* One immutable prefix can be reused only while its exact HOL Context is
++   current.  Its provisional scope and slot numbers are private: every new
++   complete context receives fresh keys and the same globally sorted slots
++   that context_with would assign to prefix @ suffix. *)
++datatype admitted_prefix = AdmittedPrefix of
++  {environment : Context.t, scope : unit ref, token : unit ref,
++   names : (string, fact) Redblackmap.dict,
++   keys : (premise_key, fact_slot) Redblackmap.dict,
++   fresh : (string * thm) list, admitted : (string * thm) list}
++
++fun prepare_admitted_prefix {environment,facts} =
++  let
++    val (Context {scope,names,keys,...},fresh,admitted) =
++      context_with true {environment=environment, compatibility="prefix",
++                         schema="prefix", facts=facts}
++  in AdmittedPrefix {environment=environment,scope=scope,token=ref (),names=names,
++       keys=keys,fresh=fresh,admitted=admitted} end
++
++fun admitted_prefix_facts (AdmittedPrefix {admitted,...}) = admitted
++fun admitted_prefix_token (AdmittedPrefix {token,...}) = token
++
++fun capture_admitted_with_prefix
++    {prefix = AdmittedPrefix {environment,scope=old_scope,names=old_names,
++                              keys=old_keys,fresh,admitted,...},
++     compatibility,schema,suffix} =
++  let
++    val _ = if compatibility <> "" andalso schema <> "" then () else
++      raise ERR "context" "empty exact compatibility descriptor or schema"
++    val _ = if PolyML.pointerEq (environment,Context.snapshot ()) then ()
++      else raise ERR "context" "capture environment is not current"
++    fun provisional theorem : premise_key =
++      {scope=old_scope,goal=normalize_goal (dest_thm theorem),bytes=0,
++       slot= ~1,identity=""}
++    val suffix = List.mapPartial (fn (name,theorem) =>
++      if uptodate_thm theorem then
++        if name="" then raise ERR "context" "duplicate/empty name or stale theorem"
++        else SOME (name,theorem,provisional theorem,pure (concl theorem))
++      else NONE) suffix
++    (* Discover suffix representatives in source order.  Prefix always
++       wins an alias; otherwise the first suffix occurrence wins. *)
++    fun collect ((name,theorem,key,is_pure), (extra,selected)) =
++      if dmem key old_keys orelse dmem key extra then (extra,selected)
++      else (dadd key {pure=is_pure,key=key} extra,
++            (name,theorem)::selected)
++    val (extra,selected) = foldl collect (dempty premise_compare,admitted) suffix
++    fun merge [] ys = ys
++      | merge xs [] = xs
++      | merge (xs as (x as (k,_))::xr) (ys as (y as (l,_))::yr) =
++          (case premise_compare (k,l) of LESS => x::merge xr ys
++            | GREATER => y::merge xs yr
++            | EQUAL => raise ERR "context" "duplicate merged goal")
++    val ordered = merge (dlist old_keys) (dlist extra)
++    val scope = ref ()
++    val old_to_new = Array.array (Redblackmap.numItems old_keys,
++                                  NONE : premise_key option)
++    fun assign i (old_key,slot : fact_slot) = let
++      val key : premise_key = {scope=scope,goal= #goal old_key,bytes=0,
++                               slot=i,identity=scoring_id i}
++      val _ = if #slot old_key >= 0 then
++        Array.update (old_to_new,#slot old_key,SOME key) else ()
++      in (key,{pure= #pure slot,key=key} : fact_slot) end
++    val assigned = mapi assign ordered
++    val keys = Redblackmap.fromOrderedList premise_compare assigned
++    fun remap (name, old : fact) =
++      (name,{key=valOf (Array.sub (old_to_new,#slot (#key old))),
++             theorem= #theorem old,pure= #pure old} : fact)
++    val base_names = Redblackmap.fromOrderedList text_compare
++      (map remap (dlist old_names))
++    fun add_name ((name,theorem,key,is_pure),table) = let
++      val _ = if dmem name table then
++        raise ERR "context" "duplicate/empty name or stale theorem" else ()
++      val probe : premise_key = {scope=scope,goal= #goal key,bytes=0,
++                                 slot= ~1,identity=""}
++      val actual = case Redblackmap.peek (keys,probe) of
++          SOME row => #key row
++        | NONE => raise ERR "context" "missing merged goal"
++      in dadd name {key=actual,theorem=theorem,pure=is_pure} table end
++    val names = foldl add_name base_names suffix
++    val captured = fresh @ map (fn (name,theorem,_,_) => (name,theorem)) suffix
++  in (Context {scope=scope,environment=environment,
++        compatibility=compatibility,schema=schema,names=names,
++        captured_facts=captured,keys=keys}, selected) end
+ fun captured_theorem (Context {names, ...}) name =
+   Option.map #theorem (Redblackmap.peek (names, name))
+ fun fact_identity (Context {names, ...}) name =
+diff --git a/src/holyhammer/hhLearnDeltaIdentitySelftest.sml b/src/holyhammer/hhLearnDeltaIdentitySelftest.sml
+index 240f97d79fb0259b204f0c74848eb8a297d0a6d1..be24e3316275f370bd61c8bf7add3194f6a5ec59 100644
+--- a/src/holyhammer/hhLearnDeltaIdentitySelftest.sml
++++ b/src/holyhammer/hhLearnDeltaIdentitySelftest.sml
+@@ -66,6 +66,45 @@ fun run () =
+     val alpha2 = REFL ``\y:'a. y``
+     val facts = [("a", a), ("alias", a), ("b", b),
+                  ("alpha", alpha1), ("pure", TRUTH)]
++    val env = Context.snapshot ()
++    val prefix = [("a",a),("alpha",alpha1)]
++    val prepared = D.prepare_admitted_prefix {environment=env,facts=prefix}
++    fun same_bindings ([],[]) = true
++      | same_bindings ((n,t)::xs,(m,u)::ys) = n=m andalso
++          PolyML.pointerEq (t,u) andalso same_bindings (xs,ys)
++      | same_bindings _ = false
++    fun compare_suffix suffix = let
++      val (full,full_rows) = D.capture_admitted_context
++        {environment=env,compatibility=compatibility,schema=schema,
++         facts=prefix @ suffix}
++      val (incremental,incremental_rows) = D.capture_admitted_with_prefix
++        {prefix=prepared,compatibility=compatibility,schema=schema,
++         suffix=suffix}
++      fun same_name (name,_) =
++        D.fact_scoring_info full name = D.fact_scoring_info incremental name
++        andalso D.fact_identity full name = D.fact_identity incremental name
++        andalso (case (D.captured_theorem full name,
++                        D.captured_theorem incremental name) of
++            (SOME x,SOME y) => PolyML.pointerEq (x,y)
++          | (NONE,NONE) => true | _ => false)
++      in same_bindings (full_rows,incremental_rows) andalso
++         List.all same_name (prefix @ suffix) end
++    val _ = check "delta prefix admission matches full empty overlay"
++      (compare_suffix [])
++    val _ = check "delta prefix admission matches alias and novel overlay"
++      (compare_suffix [("aa",a),("b",b),("pure",TRUTH),
++                       ("alpha2",alpha2)])
++    val _ = check "delta prefix admission preserves suffix reorder"
++      (compare_suffix [("alpha2",alpha2),("pure",TRUTH),("b",b),
++                       ("aa",a)])
++    fun rejects f = ((ignore (f ()); false) handle HOL_ERR _ => true)
++    val _ = check "delta prefix admission rejects duplicate names"
++      (rejects (fn () => D.capture_admitted_with_prefix
++        {prefix=prepared,compatibility=compatibility,schema=schema,
++         suffix=[("a",b)]}) andalso
++       rejects (fn () => D.capture_admitted_context
++        {environment=env,compatibility=compatibility,schema=schema,
++         facts=prefix @ [("a",b)]}))
+     fun context key = D.context {environment = Context.snapshot (),
+       compatibility = key, schema = schema, facts = facts}
+     val ctx = context compatibility
+@@ -512,6 +551,28 @@ fun run () =
+           {environment = envA, compatibility = compatibility, schema = schema,
+            facts = [("stale",reflB),("first",reflA),("truth",TRUTH),
+                     ("unknown",REFL unknown),("alias",reflA)]}
++        val prefixA = D.prepare_admitted_prefix
++          {environment=envA,facts=[("first",reflA)]}
++        val suffixA = [("stale",reflB),("truth",TRUTH),
++                       ("unknown",REFL unknown),("alias",reflA)]
++        val (prefix_filtered,prefix_rows) = D.capture_admitted_with_prefix
++          {prefix=prefixA,compatibility=compatibility,schema=schema,
++           suffix=suffixA}
++        val (full_filtered,full_rows) = D.capture_admitted_context
++          {environment=envA,compatibility=compatibility,schema=schema,
++           facts=[("first",reflA)] @ suffixA}
++        val prefix_stale_exact = same_bindings (prefix_rows,full_rows) andalso
++          List.all (fn name => D.fact_scoring_info prefix_filtered name =
++            D.fact_scoring_info full_filtered name)
++            ["first","truth","alias","stale","unknown"]
++        val _ = Context.restore envB
++        val prefix_foreign_rejected = rejects (fn () =>
++          D.capture_admitted_with_prefix
++            {prefix=prefixA,compatibility=compatibility,schema=schema,
++             suffix=suffixA})
++        val _ = Context.restore envA
++        val _ = check "delta prefix filters stale facts and rejects foreign Context"
++          (prefix_stale_exact andalso prefix_foreign_rejected)
+         val filtered_exact = map #1 kept = ["first","truth","alias"]
+           andalso PolyML.pointerEq (#2 (hd kept),reflA)
+           andalso D.fact_identity filtered_context "stale" = NONE
+diff --git a/src/holyhammer/hhNBData.sml b/src/holyhammer/hhNBData.sml
+index 5b271b24f8b21506654dab53239c3fdeeca62653..92b3fe2a2d269a3d3ae613ccc635a2b14f970cb6 100644
+--- a/src/holyhammer/hhNBData.sml
++++ b/src/holyhammer/hhNBData.sml
+@@ -20,7 +20,8 @@ datatype library = Library of
+    documents : (string, {identity : string, ambiguous : int list})
+      Redblackmap.dict,
+    feature_ids : (string * int * int) list vector,
+-   ambiguous_hashes : (int, unit) Redblackmap.dict}
++   ambiguous_hashes : (int, unit) Redblackmap.dict,
++   namespace_independent : bool}
+ (* Hashes select frozen buckets; only exact text authorizes a token. *)
+ fun feature_id vocabulary (text, h) =
+   let
+@@ -142,17 +143,26 @@ type feature_data =
+   {rows : (string * int list) list, vocabulary : frozen_vocabulary}
+ type proof_data =
+   {metadata : metadata list, observations : hhNB.observation list,
+-   dependencies : (string * string list) list}
++   dependencies : (string * string list) list,
++   namespace_independent : bool}
+ 
+ (* One construction owns these closures. Parallel callers serialize whole
+    goals; finish runs only after every worker has joined. Neither closures
+    nor mutable scratch are part of the published vocabulary. *)
+-fun new_vocabulary_builder () =
++exception NewFeatureCollision
++fun new_vocabulary_builder (seed : frozen_vocabulary option) =
+   let
+-    val buckets = ref
+-      (Array.array (256, [] : (string * int * int) list))
+-    val used = ref 0
+-    val legacyhash_by_ordinal = ref (Array.array (256, 0))
++    val buckets = ref (case seed of NONE =>
++          Array.array (256, [] : (string * int * int) list)
++        | SOME {feature_ids,...} => Array.tabulate
++            (Vector.length feature_ids, fn i => Vector.sub (feature_ids,i)))
++    val initial_used = Array.foldl (fn (bucket,n) => length bucket+n)
++      0 (!buckets)
++    val used = ref initial_used
++    val legacyhash_by_ordinal = ref
++      (Array.array (Int.max (256,initial_used), 0))
++    val _ = Array.app (List.app (fn (_,id,h) =>
++      Array.update (!legacyhash_by_ordinal,id,h))) (!buckets)
+     fun slot n h = Word.toInt
+       (Word.andb (Word.fromInt h, Word.fromInt (n-1)))
+     fun intern (text, h) =
+@@ -195,6 +205,14 @@ fun new_vocabulary_builder () =
+                   dadd h () hashes else hashes)
+         val ambiguous_hashes = Array.foldl collisions
+           (dempty Int.compare) (!buckets)
++        (* An existing prefix retains disambiguators only for hashes that
++           were already ambiguous. A new collision needs those discarded
++           prefix tokens, so the caller must perform a fresh full capture. *)
++        val _ = case seed of NONE => ()
++          | SOME {ambiguous_hashes=old,...} =>
++              if List.exists (fn (h,_) => not (dmem h old))
++                  (dlist ambiguous_hashes)
++              then raise NewFeatureCollision else ()
+         fun ambiguous (name, ids) =
+           (name, Vector.foldr (fn (id, acc) =>
+             if dmem (Array.sub (!legacyhash_by_ordinal, id))
+@@ -202,10 +220,14 @@ fun new_vocabulary_builder () =
+         (* Ordinals follow each goal's canonical String.compare order,
+            regardless of inter-goal lock acquisition order. Never retain
+            full document tokens, even on the collision-free fast path. *)
+-        val ambiguous_by_name =
++        val suffix_ambiguity =
+           if Redblackmap.numItems ambiguous_hashes = 0 then
+             dempty String.compare
+           else bulk_index String.compare (map ambiguous rows)
++        val ambiguous_by_name = case seed of NONE => suffix_ambiguity
++          | SOME {ambiguous_by_name=old,...} =>
++              foldl (fn ((name,ids),table) => dadd name ids table)
++                old (dlist suffix_ambiguity)
+       in {feature_ids = Array.vector (!buckets),
+           ambiguous_hashes = ambiguous_hashes,
+           ambiguous_by_name = ambiguous_by_name} end
+@@ -221,7 +243,7 @@ fun intern_bindings intern bindings =
+       | [] => raise ERR "make" "missing feature binding") end
+ 
+ fun freeze_vocabulary (rows : (string * (string * int) list) list) =
+-  let val {intern, finish} = new_vocabulary_builder ()
++  let val {intern, finish} = new_vocabulary_builder NONE
+   in finish (map (fn (name, bindings) =>
+     (name, intern_bindings intern bindings)) rows) end
+ 
+@@ -327,22 +349,29 @@ fun prepare_proofs context definitions (metadata : metadata list) =
+     val chunks = if null sources then [] else cut_n workers sources
+     val results = if null chunks then [] else List.concat
+       (parallel (length chunks) (map proof) chunks)
+-  in (List.mapPartial #1 results, map #2 results) end
++    (* A namespace-only edit can affect proof eligibility if a raw proof
++       dependency names the synthetic namespace theory, even when the
++       admitted representative list is unchanged. *)
++    val namespace_independent = List.all (fn (_, _, raw) =>
++      List.all (fn (thy, _) => thy <> mlThmData.namespace_tag) raw) sources
++  in (List.mapPartial #1 results, map #2 results, namespace_independent) end
+ 
+ fun plan_proofs context definitions selected : proof_data =
+   let
+     val metadata = prepare_metadata context selected
+-    val (observations, dependencies) =
++    val (observations, dependencies, namespace_independent) =
+       prepare_proofs context definitions metadata
+   in {metadata = metadata, observations = observations,
+-      dependencies = dependencies} end
++      dependencies = dependencies,
++      namespace_independent = namespace_independent} end
+ 
+ (* Both plans are immutable by this point. Compile once, after all parallel
+    construction tasks have joined; no raw bindings enter the library. *)
+ fun compile_library context
+     ({rows, vocabulary =
+         {feature_ids, ambiguous_hashes, ambiguous_by_name}} : feature_data)
+-    ({metadata, observations, dependencies} : proof_data) =
++    ({metadata, observations, dependencies, namespace_independent}
++      : proof_data) =
+   let
+     (* Check alignment while building the compiler input directly. Do not
+        retain a second whole-library list joining metadata, rows and tokens. *)
+@@ -368,7 +397,28 @@ fun compile_library context
+        facts = map (fn (name, th, _, _, _) => (name, th)) metadata,
+        documents = document_keys,
+        feature_ids = feature_ids, ambiguous_hashes = ambiguous_hashes,
+-       baseline = baseline} end
++       baseline = baseline, namespace_independent = namespace_independent} end
++
++(* Only the context and its resolution authority are replaced.  All scoring
++   data remain identical when the admitted representatives, their scoped
++   scoring IDs and the proof dependencies are unchanged. *)
++fun retarget context (Library {baseline, rows, facts, dependencies,
++    documents, feature_ids, ambiguous_hashes, namespace_independent, ...}) =
++  Library {context = context, baseline = baseline, rows = rows, facts = facts,
++    dependencies = dependencies, documents = documents,
++    feature_ids = feature_ids, ambiguous_hashes = ambiguous_hashes,
++    namespace_independent = namespace_independent}
++
++fun can_retarget context selected (Library
++    {context = old, facts, namespace_independent, ...}) =
++  let
++    fun same ([], []) = true
++      | same ((name, th) :: xs, (name', th') :: ys) =
++          name = name' andalso PolyML.pointerEq (th, th') andalso
++          hhLearnDelta.fact_scoring_info context name =
++            hhLearnDelta.fact_scoring_info old name andalso same (xs, ys)
++      | same _ = false
++  in namespace_independent andalso same (selected, facts) end
+ 
+ fun make {context, rows, facts, definitions} =
+   let
+@@ -396,9 +446,9 @@ fun make {context, rows, facts, definitions} =
+   in compile_library context {rows = rows, vocabulary = vocabulary}
+     proofs end
+ 
+-fun prepare_features selected : feature_data =
++fun prepare_features_seed seed selected : feature_data =
+   let
+-    val {intern, finish} = new_vocabulary_builder ()
++    val {intern, finish} = new_vocabulary_builder seed
+     val mutex = Mutex.mutex ()
+     (* Defer asynchronous interrupts through acquisition and release too.
+        Capture every body exception before unlocking, then re-raise it. *)
+@@ -426,9 +476,65 @@ fun prepare_features selected : feature_data =
+     val vocabulary = finish (map #2 extracted)
+   in {rows = rows, vocabulary = vocabulary} end
+ 
++fun prepare_features selected = prepare_features_seed NONE selected
++
++fun same_prefix ([],[]) = true
++  | same_prefix ((n,t)::xs,(m,u)::ys) = n=m andalso
++      PolyML.pointerEq (t,u) andalso same_prefix (xs,ys)
++  | same_prefix _ = false
++
++(* A retention budget, not an input/state or transient-allocation limit.
++   Include the cache ref, option, owner token and complete feature-data graph.
++   Charge one native machine word per objSize word, conservatively on
++   compressed heaps. If the optional measurement cannot be completed, keep
++   the correct result but do not retain it. Interrupts are never masked. *)
++fun retainable_feature_prefix entry =
++  let
++    val max_words = 67108864 div (SysWord.wordSize div 8)
++    val measured = (SOME (PolyML.objSize (ref entry))
++      handle Size => NONE | Overflow => NONE | Fail _ => NONE
++        | e => if General.exnName e = "OutOfMemory" then NONE else raise e)
++  in case measured of SOME words => words <= max_words | NONE => false end
++
++val feature_prefix_cache = ref NONE
++fun prepare_features_with_prefix prepared selected =
++  let
++    val prefix = hhLearnDelta.admitted_prefix_facts prepared
++    val owner = hhLearnDelta.admitted_prefix_token prepared
++    val count = length selected - length prefix
++    fun fresh () = prepare_features selected
++  in if count < 0 orelse not (same_prefix (List.drop (selected,count),prefix))
++     then fresh () else
++    let
++      val suffix = List.take (selected,count)
++      val (base,replacement) = case !feature_prefix_cache of
++          SOME (old,data) => if PolyML.pointerEq (old,owner) then
++              (data,NONE) else
++                let val data = prepare_features prefix
++                    val entry = SOME (owner,data)
++                in (data,SOME (if retainable_feature_prefix entry
++                               then entry else NONE)) end
++        | NONE => let val data = prepare_features prefix
++                      val entry = SOME (owner,data)
++                  in (data,SOME (if retainable_feature_prefix entry
++                                 then entry else NONE)) end
++      val result =
++        ((if null suffix then base else let
++          val extension = prepare_features_seed (SOME (#vocabulary base)) suffix
++          in {rows= #rows extension @ #rows base,
++              vocabulary= #vocabulary extension} end)
++         handle NewFeatureCollision => fresh ())
++      val _ = Option.app (fn value => feature_prefix_cache := value) replacement
++    in result end
++  end
++
++(* One context-owned prefix; exact theorem-object/order equality is required
++   even if a caller constructs a view without using current_view. *)
++val admitted_prefix_cache = ref NONE
++
+ fun capture_fresh
+     ({environment, current, locals, namespace} : hhThmData.current_view)
+-    on_selected finish {compatibility, schema} =
++    on_selected finish reusable {compatibility, schema} =
+   let
+     (* The same natural traversal/prepend/goal admission as hhThmData, but
+        requested NB needs string documents, not kNN's sixth-power IDF. Extract
+@@ -442,15 +548,27 @@ fun capture_fresh
+     fun qualify thy (name, th) = (thy ^ "Theory." ^ name, th)
+     (* Ancestors keep their natural traversal; local/namespace bindings and
+        the environment come from the same view used for the reuse check. *)
+-    val source = List.concat (map (fn thy =>
++    val prefix = List.concat (map (fn thy =>
+       map (qualify thy) (DB.thms thy)) inherited) @
+-      map (qualify current) locals @
+-      map (qualify mlThmData.namespace_tag) namespace
++      map (qualify current) locals
++    val suffix = map (qualify mlThmData.namespace_tag) namespace
+     (* Validate raw bindings once, retaining their original traversal order
+        for admission. Context preparation finishes before admission starts. *)
+-    val (context, selected) = hhLearnDelta.capture_admitted_context
+-      {environment = environment, compatibility = compatibility,
+-       schema = schema, facts = source}
++    val prepared = case !admitted_prefix_cache of
++        SOME (old, prior, value) =>
++          if PolyML.pointerEq (old,environment) andalso
++             same_prefix (prior,prefix) then value
++          else let val value = hhLearnDelta.prepare_admitted_prefix
++                    {environment=environment,facts=prefix}
++               in admitted_prefix_cache := SOME (environment,prefix,value);
++                  value end
++      | NONE => let val value = hhLearnDelta.prepare_admitted_prefix
++                    {environment=environment,facts=prefix}
++                in admitted_prefix_cache := SOME (environment,prefix,value);
++                   value end
++    val (context, selected) = hhLearnDelta.capture_admitted_with_prefix
++      {prefix=prepared, compatibility=compatibility,
++       schema=schema, suffix=suffix}
+     fun prepare_sources () =
+       let
+         val definitions = List.concat (map (fn thy =>
+@@ -471,9 +589,14 @@ fun capture_fresh
+       | ProofsReady of proof_data
+   in finish context (fn () =>
+        let
+-         fun baseline () =
++         fun baseline () = case reusable of
++             SOME library => if can_retarget context selected library then
++                 retarget context library else build_baseline ()
++           | NONE => build_baseline ()
++         and build_baseline () =
+            let
+-             fun task 0 = FeaturesReady (prepare_features selected)
++             fun task 0 = FeaturesReady
++                   (prepare_features_with_prefix prepared selected)
+                | task _ = ProofsReady
+                    (plan_proofs context definitions selected)
+              val (features, proofs) = case parallel 2 task [0, 1] of
+@@ -525,7 +648,13 @@ fun capture_internal
+                     (pair, SOME state)
+                 | _ => raise ERR "capture" "invalid construction result"
+               end
+-        val (pair, state) = capture_fresh view on_selected finish
++        val reusable = case !previous of
++            SOME (old, _, _, _, s, e, (library, _)) =>
++              if PolyML.pointerEq (old, snapshot) andalso s = schema
++                andalso e = exact then SOME library
++              else NONE
++          | NONE => NONE
++        val (pair, state) = capture_fresh view on_selected finish reusable
+           {compatibility = if exact then compatibility else
+              compatibility ^ ":session:" ^ IntInf.toString (!generation),
+            schema = schema}
+diff --git a/src/holyhammer/hhNBPublicSelftest.sml b/src/holyhammer/hhNBPublicSelftest.sml
+index 33bcee00e2b8ad2791abad17c6d7252761894751..3d84738b71b59ff416d75c27e8f2e9d6a5adf7ed 100644
+--- a/src/holyhammer/hhNBPublicSelftest.sml
++++ b/src/holyhammer/hhNBPublicSelftest.sml
+@@ -95,6 +95,183 @@ let
+       end
+     else print
+       "SKIP public NB: empty Z3 schedule (z3 unavailable)\n"
++  val _ =
++    let
++      val view as {environment, current, locals, namespace} =
++        hhThmData.current_view ()
++      val args = {compatibility = "NB overlay reuse selftest",
++                  schema = "mlFeature.sfea_of_goal/true"}
++      val changed_args = {compatibility = "NB changed namespace selftest",
++                          schema = "mlFeature.sfea_of_goal/true"}
++      val (original, _) = hhNBData.capture_revision_from view args
++      val (_, duplicate) = hd (hhNBData.facts original)
++      val alias = "hh_nb_overlay_alias_for_selftest"
++      val _ = if List.exists (fn (name, _) => name = alias) namespace then
++        raise Fail "NB overlay fixture name exists" else ()
++      fun changed extra = {environment = environment, current = current,
++        locals = locals, namespace = namespace @ [(alias, extra)]}
++      val (aliased, _) = hhNBData.capture_revision_from
++        (changed duplicate) changed_args
++      val duplicate_name = mlThmData.namespace_tag ^ "Theory." ^ alias
++      val novel = REFL (mk_var ("hh_nb_overlay_novel", bool))
++      val (extended, _) = hhNBData.capture_revision_from
++        (changed novel) changed_args
++      val rank_args = {pool = hhNB.names (hhNBData.baseline original),
++                       goal_features = [], n = 32}
++      val _ = check "duplicate namespace overlay reuses baseline"
++        (hhNB.same_baseline (hhNBData.empty original, hhNBData.empty aliased)
++         andalso Option.isSome (hhLearnDelta.captured_theorem
++           (hhNBData.context aliased) duplicate_name)
++         andalso hhNB.rank (hhNBData.empty original) rank_args =
++           hhNB.rank (hhNBData.empty aliased) rank_args)
++      val event = case hhLearnDelta.human (hhNBData.context original)
++          {theorem = arithmeticTheory.ADD1,
++           features = mlFeature.sfea_of_goal true
++             (dest_thm arithmeticTheory.ADD1),
++           dependencies = SOME [], original_count = 0, definition = false,
++           provenance = "overlay-reuse"} of
++             hhLearnDelta.Verified observation => observation
++           | _ => raise Fail "NB overlay proof rejected"
++      val initial = hhLearnDelta.empty (hhNBData.context original)
++      val learned = #state (hhLearnDelta.add
++        {epoch = hhLearnDelta.epoch initial, observation = event} initial)
++      val inactive = #state (hhLearnDelta.recontext
++        (hhNBData.context aliased) learned)
++      val _ = check "shared baseline retains exact compatibility isolation"
++        (#active (hhLearnDelta.usage learned) = 1 andalso
++         #active (hhLearnDelta.usage inactive) = 0)
++      val _ = check "novel namespace overlay rebuilds baseline"
++        (not (hhNB.same_baseline
++          (hhNBData.empty original, hhNBData.empty extended)))
++    in () end
++  val _ = let
++    val {environment,current,locals,namespace} = hhThmData.current_view ()
++    val variable = "hh_nb_prefix_collision_witness"
++    val first = REFL (mk_var (variable,bool))
++    val second = REFL (mk_var ("\000" ^ variable,bool))
++    val local_name = "hh_nb_prefix_collision_local"
++    val alias_name = "hh_nb_prefix_collision_namespace"
++    val local_facts = locals @ [(local_name,first)]
++    fun view ns = {environment=environment,current=current,
++                   locals=local_facts,namespace=ns}
++    val args = {compatibility="NB prefix feature oracle",
++                schema="mlFeature.sfea_of_goal/true"}
++    val _ = ignore (hhNBData.capture_revision_from (view namespace) args)
++    val changed_namespace = namespace @ [(alias_name,second)]
++    val (captured,_) = hhNBData.capture_revision_from
++      (view changed_namespace) args
++    val theories = Theory.ancestry current @ [current]
++    fun qualify thy = map (fn (name,th) => (thy ^ "Theory." ^ name,th))
++    val source = List.concat (map (fn thy => qualify thy (DB.thms thy))
++        (Theory.ancestry current)) @ qualify current local_facts @
++      qualify mlThmData.namespace_tag changed_namespace
++    val (oracle_context,selected) = hhLearnDelta.capture_admitted_context
++      {environment=environment,compatibility= #compatibility args,
++       schema= #schema args,facts=source}
++    val definitions = List.concat (map (fn thy =>
++      map (fn (name,_) => thy ^ "Theory." ^ name) (DB.definitions thy) @
++      map (fn {thmname={Thy,Name},...} => Thy ^ "Theory." ^ Name)
++        (DefnBaseCore.thy_userdefs {thyname=thy})) theories)
++    val oracle = hhNBData.make {context=oracle_context,facts=selected,
++      rows=map (fn (name,th) =>
++        (name,mlFeature.fea_of_goal true (dest_thm th))) selected,
++      definitions=definitions}
++    val prefix_text = variable ^ ".v.w"
++    val suffix_text = "\000" ^ prefix_text
++    val _ = check "prefix feature oracle exercises a new hash collision"
++      (aiLib.hash_string prefix_text = aiLib.hash_string suffix_text andalso
++       List.exists (fn s => s=prefix_text)
++         (mlFeature.sfea_of_goal true (dest_thm first)) andalso
++       List.exists (fn s => s=suffix_text)
++         (mlFeature.sfea_of_goal true (dest_thm second)))
++    val pool = hhNB.names (hhNBData.baseline oracle)
++    fun query th = map (fn f => (f,1.0))
++      (mlFeature.fea_of_goal true (dest_thm th))
++    fun same_scores goal = let
++      val left = hhNB.scores (hhNBData.empty captured)
++        {pool=pool,goal_features=query goal}
++      val right = hhNB.scores (hhNBData.empty oracle)
++        {pool=pool,goal_features=query goal}
++      in ListPair.allEq (fn ((n,x),(m,y)) =>
++          n=m andalso Real.compare (x,y)=EQUAL) (left,right) end
++    val _ = check "prefix features match independent full collision oracle"
++      (hhNBData.rows captured = hhNBData.rows oracle andalso
++       hhNB.names (hhNBData.baseline captured)=pool andalso
++       same_scores first andalso same_scores second)
++    (* The added suffix makes a previously unique legacy hash ambiguous.
++       A learned document with the colliding spelling has identical integer
++       features but must remain distinct from the prefix document. *)
++    val changed_features = map (fn s =>
++      if s=prefix_text then suffix_text else s)
++      (mlFeature.sfea_of_goal true (dest_thm first))
++    val collision_event = case hhLearnDelta.human (hhNBData.context captured)
++      {theorem=first,features=changed_features,dependencies=SOME [],
++       original_count=0,definition=false,provenance="prefix collision"} of
++        hhLearnDelta.Verified observation => observation
++      | _ => raise Fail "prefix collision observation rejected"
++    val empty_state = hhLearnDelta.empty (hhNBData.context captured)
++    val collision_state = #state (hhLearnDelta.add
++      {epoch=hhLearnDelta.epoch empty_state,observation=collision_event}
++      empty_state)
++    val collision_model = hhNBData.attach captured collision_state
++    val oracle_model = hhNBData.attach oracle collision_state
++    val collision_scores = hhNB.scores collision_model
++      {pool=pool,goal_features=query first}
++    val oracle_collision_scores = hhNB.scores oracle_model
++      {pool=pool,goal_features=query first}
++    val _ = check "new prefix collision keeps distinct learned documents"
++      (hhNB.population collision_model =
++         hhNB.population (hhNBData.empty captured) + 1 andalso
++       hhNB.population collision_model = hhNB.population oracle_model andalso
++       ListPair.allEq (fn ((n,x),(m,y)) =>
++         n=m andalso Real.compare (x,y)=EQUAL)
++         (collision_scores,oracle_collision_scores))
++  in () end
++  val _ = let
++    val {environment,current,locals,namespace} = hhThmData.current_view ()
++    val first = REFL (mk_var ("hh_nb_prefix_collision_witness",bool))
++    val local_facts = locals @ [("hh_nb_prefix_collision_local",first)]
++    val alias_name = "hh_nb_prefix_collision_namespace"
++    fun view ns = {environment=environment,current=current,
++                   locals=local_facts,namespace=ns}
++    val args = {compatibility="NB prefix feature oracle",
++                schema="mlFeature.sfea_of_goal/true"}
++    val _ = ignore (hhNBData.capture_revision_from (view namespace) args)
++    fun qualify thy = map (fn (name,th) => (thy ^ "Theory." ^ name,th))
++    val theories = Theory.ancestry current @ [current]
++    val definitions = List.concat (map (fn thy =>
++      map (fn (name,_) => thy ^ "Theory." ^ name) (DB.definitions thy) @
++      map (fn {thmname={Thy,Name},...} => Thy ^ "Theory." ^ Name)
++        (DefnBaseCore.thy_userdefs {thyname=thy})) theories)
++    fun query th = map (fn f => (f,1.0))
++      (mlFeature.fea_of_goal true (dest_thm th))
++    val third = REFL (mk_var ("hh_nb_prefix_novel_witness",bool))
++    val normal_namespace = namespace @ [(alias_name,third)]
++    val (normal,_) = hhNBData.capture_revision_from
++      (view normal_namespace) args
++    val normal_source = List.concat
++      (map (fn thy => qualify thy (DB.thms thy)) (Theory.ancestry current)) @
++      qualify current local_facts @
++      qualify mlThmData.namespace_tag normal_namespace
++    val (normal_context,normal_selected) =
++      hhLearnDelta.capture_admitted_context
++        {environment=environment,compatibility= #compatibility args,
++         schema= #schema args,facts=normal_source}
++    val normal_oracle = hhNBData.make
++      {context=normal_context,facts=normal_selected,definitions=definitions,
++       rows=map (fn (name,th) =>
++         (name,mlFeature.fea_of_goal true (dest_thm th))) normal_selected}
++    val normal_pool = hhNB.names (hhNBData.baseline normal_oracle)
++    val normal_scores = hhNB.scores (hhNBData.empty normal)
++      {pool=normal_pool,goal_features=query third}
++    val oracle_scores = hhNB.scores (hhNBData.empty normal_oracle)
++      {pool=normal_pool,goal_features=query third}
++    val _ = check "prefix features match independent full novel-fact oracle"
++      (hhNBData.rows normal = hhNBData.rows normal_oracle andalso
++       hhNB.names (hhNBData.baseline normal)=normal_pool andalso
++       ListPair.allEq (fn ((n,x),(m,y)) =>
++         n=m andalso Real.compare (x,y)=EQUAL) (normal_scores,oracle_scores))
++  in () end
+   val library = holyHammer.nb_library ()
+   val context = hhNBData.context library
+   val baseline = hhNBData.baseline library
+diff --git a/src/holyhammer/holyHammer.sml b/src/holyhammer/holyHammer.sml
+index 4ffb5fbdf23e6a56d7b35a4bbf643848c85b58a8..697cd2c440b1f96741c642d8f196c48404cdc117 100644
+--- a/src/holyhammer/holyHammer.sml
++++ b/src/holyhammer/holyHammer.sml
+@@ -302,12 +302,12 @@ fun certificate_for (view : hhThmData.current_view) =
+ and certify_view (view : hhThmData.current_view) =
+   let
+     fun qualify thy = map (fn (name, th) => (thy ^ "Theory." ^ name, th))
+-    val facts = List.concat (map (fn thy => qualify thy (DB.thms thy))
++    val prefix = List.concat (map (fn thy => qualify thy (DB.thms thy))
+         (ancestry (#current view))) @
+-      qualify (#current view) (#locals view) @
+-      qualify mlThmData.namespace_tag (#namespace view)
+-    val cert = hhDeltaContext.capture
+-      {schema = learning_schema, facts = filter (uptodate_thm o #2) facts}
++      qualify (#current view) (#locals view)
++    val suffix = qualify mlThmData.namespace_tag (#namespace view)
++    val cert = hhDeltaContext.capture_parts
++      {schema = learning_schema, prefix = prefix, suffix = suffix}
+     val _ = nb_certificate := SOME (view, cert)
+   in cert end
+ fun nb_arguments view =

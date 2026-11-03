@@ -1,0 +1,2672 @@
+diff --git a/src/holyhammer/hhDeltaCodec.sig b/src/holyhammer/hhDeltaCodec.sig
+index e73110489bca75a6d51f58d6a9426e67c70be48a..7e5cf046e5df840f5949393000a61945e7808c22 100644
+--- a/src/holyhammer/hhDeltaCodec.sig
++++ b/src/holyhammer/hhDeltaCodec.sig
+@@ -13,6 +13,8 @@ sig
+     {certified_context : hhDeltaContext.certified_context,
+      context : hhLearnDelta.context, epoch : IntInf.int} -> delta
+   val context : delta -> hhLearnDelta.context
++  (* Whether this delta was projected with this exact certificate. *)
++  val uses_certificate : hhDeltaContext.certified_context -> delta -> bool
+   val projection : delta -> hhLearnDelta.state
+   val epoch : delta -> IntInf.int
+   val add : {epoch : IntInf.int, observation : hhLearnDelta.observation} ->
+diff --git a/src/holyhammer/hhDeltaCodec.sml b/src/holyhammer/hhDeltaCodec.sml
+index bf9792f8ad794eef5a02488cba381d49db7a4217..39d943359691ca629685bb4fd8d258ba27a36837 100644
+--- a/src/holyhammer/hhDeltaCodec.sml
++++ b/src/holyhammer/hhDeltaCodec.sml
+@@ -249,17 +249,21 @@ struct
+     fun loop i = if i < Int.min (size a,size b) andalso
+       String.sub (a,i)=String.sub (b,i) then loop (i+1) else i
+     in loop 0 end
+-  fun reader bytes = let
++  (* Positions and bounds remain relative to the body, even when it is
++     read directly from the immutable envelope. *)
++  fun reader (bytes,start,length) = let
++    val _ = require (start >= 0 andalso start <= size bytes andalso
++      length >= 0 andalso length <= size bytes-start) "reader range"
+     val pos = ref 0
+     val fields = ref 0
+-    fun take n = (require (n >= 0 andalso n <= size bytes - !pos)
++    fun take n = (require (n >= 0 andalso n <= length - !pos)
+         "truncated body";
+-      let val s = String.substring (bytes,!pos,n)
++      let val s = String.substring (bytes,start + !pos,n)
+       in pos := !pos+n; s end)
+     fun u () = let
+       fun next i scale n = let
+-        val _ = require (!pos < size bytes) "truncated u32"
+-        val b = Char.ord (String.sub (bytes,!pos))
++        val _ = require (!pos < length) "truncated u32"
++        val b = Char.ord (String.sub (bytes,start + !pos))
+         val _ = pos := !pos+1
+         val _ = require (i < 4 orelse b < 16) "u32 overflow"
+         val p = b mod 128
+@@ -270,26 +274,27 @@ struct
+       in next 0 1 0 end
+     fun text () = take (u ())
+     fun count maximum n =
+-      (require (n <= size bytes - !pos) "impossible section count";
++      (require (n <= length - !pos) "impossible section count";
+        bound (n <= maximum) "section count";
+        bound (n <= arena_limit - !fields) "control arena";
+        fields := !fields+n)
+     in {u=u,text=text,take=take,count=count,
+-        position=fn () => !pos,done=fn () => !pos=size bytes} end
++        position=fn () => !pos,done=fn () => !pos=length} end
+ end
+ val crc_table = Vector.tabulate (256,fn n => let
+   fun step 0 w = w | step n w = step (n-1)
+     (Word32.xorb (Word32.>> (w,0w1),
+       if Word32.andb (w,0w1)=0w0 then 0w0 else 0wxedb88320))
+   in step 8 (Word32.fromInt n) end)
+-fun checksum bytes = let
+-  fun loop i w = if i=size bytes then Word32.notb w else let
++fun checksum_prefix bytes length = let
++  fun loop i w = if i=length then Word32.notb w else let
+     val k = Word32.toInt (Word32.andb (Word32.xorb
+       (w,Word32.fromInt (Char.ord (String.sub (bytes,i)))),0wxff))
+     in loop (i+1) (Word32.xorb (Word32.>> (w,0w8),
+       Vector.sub (crc_table,k))) end
+   in StringCvt.padLeft #"0" 8
+     (String.map Char.toLower (Word32.toString (loop 0 0wxffffffff))) end
++fun checksum bytes = checksum_prefix bytes (size bytes)
+ val magic = "HHDLTA01"
+ fun fixed n = String.implode (map (fn k => Char.chr ((n div k) mod 256))
+   [16777216,65536,256,1])
+@@ -305,10 +310,10 @@ fun unwrap bytes = let
+   val n = foldl (fn (i,n) => 256*n+
+     Char.ord (String.sub (bytes,i))) 0 [8,9,10,11]
+   val _ = require (n=size bytes-20) "envelope length/EOF"
+-  val prefix = String.substring (bytes,0,size bytes-8)
+-  val _ = require (checksum prefix=String.extract (bytes,size bytes-8,NONE))
++  val _ = require (checksum_prefix bytes (size bytes-8)=
++      String.extract (bytes,size bytes-8,NONE))
+     "checksum"
+-  in String.substring (bytes,12,n) end
++  in (bytes,12,n) end
+ fun descriptor_bytes (d : C.descriptor) = String.concat
+   [U.u (#descriptor_version d),U.u (#identity_version d),
+    U.u (#kernel_version d),U.text (#schema d),U.text (#current_theory d),
+@@ -1240,6 +1245,7 @@ fun empty_from {certified_context=cert,context=ctx,epoch=token} =
+ fun empty {certified_context=cert,epoch=token} =
+   empty_from {certified_context=cert,context=context_for cert,epoch=token}
+ fun context (Delta d) = #context d
++fun uses_certificate cert (Delta d) = PolyML.pointerEq (cert,#certified d)
+ fun projection (Delta d) = #projection d
+ fun epoch d = L.epoch (projection d)
+ fun usage (Delta d) = let val m = #measurements d
+@@ -1347,8 +1353,9 @@ fun reset (Delta d) = Delta {certified= #certified d,context= #context d,
+   measurements={observations=0,documents=0,incidences=0,payload_bytes=0}}
+ fun recontext_from {certified_context=cert,context=ctx} (prior as Delta d) =
+   protect (fn () => (certify_context cert ctx;
+-    if P.same_source (P.source_of_context ctx,
+-        P.source_of_context (#context d)) then prior else let
++    if uses_certificate cert prior andalso
++       P.same_source (P.source_of_context ctx,
++         P.source_of_context (#context d)) then prior else let
+       (* The immutable image was fully validated on construction/load.
+          Recontext changes eligibility, never syntax or byte quotas. *)
+       val projection = materialize cert ctx (L.epoch (#projection d))
+diff --git a/src/holyhammer/hhDeltaCodecSelftest.sml b/src/holyhammer/hhDeltaCodecSelftest.sml
+index 4245a041946d7e3a39eb4e3244e2d6b84349bdc7..647a73f26d83206b2db9e423a6bdc7438c1ca66e 100644
+--- a/src/holyhammer/hhDeltaCodecSelftest.sml
++++ b/src/holyhammer/hhDeltaCodecSelftest.sml
+@@ -596,6 +596,21 @@ fun run () = let
+     (List.all (fn n => rejection
+       (fn () => K.validate (String.substring (bytes,0,n))))
+       (List.tabulate (size bytes,fn i => i)))
++  (* The CRC trailer must never become part of the bounded body reader.
++     The independent bit-at-a-time CRC above makes these valid envelopes,
++     so failures exercise framing rather than checksum rejection. *)
++  fun format_error data message =
++    (K.validate data; false) handle K.Error (K.Format s) => s=message
++      | K.Error _ => false
++  val _ = check "codec bounded body keeps truncation failure ordering"
++    (List.all (fn n => format_error (String.substring (bytes,0,n))
++       (if n<20 then "truncated envelope" else "envelope length/EOF"))
++       (List.tabulate (size bytes,fn i => i)) andalso
++     List.all (fn body => format_error (envelope body) "truncated u32")
++       ["", "\000", "\001\001", "\128"])
++  val _ = check "codec bounded body rejects malformed canonical integers"
++    (format_error (envelope "\128\000") "overlong u32" andalso
++     format_error (envelope "\255\255\255\255\016") "u32 overflow")
+   val corrupted = String.substring (bytes,0,12) ^
+     String.str (Char.chr ((Char.ord (String.sub (bytes,12))+1) mod 256)) ^
+     String.extract (bytes,13,NONE)
+@@ -678,5 +693,66 @@ fun run () = let
+       thy="bool" andalso binding="TRUTH") (#namespace (C.descriptor cert)) of
+       SOME (name,_,_) => native_hint_tests cert name
+     | NONE => ()
++  val _ = let
++    val reader = !TheoryReader.load_thydata_fn
++    val bytes = K.encode state
++    val outcome = Exn.capture (fn () => let
++      val _ = TheoryReader.load_thydata_fn := (fn _ => raise Interrupt)
++      val alternative = C.capture {schema=C.schema cert,facts=facts}
++      val _ = check "codec reader change invalidates issued certificate"
++        (not (C.current cert) andalso
++         not (C.compatible cert (C.descriptor cert)) andalso
++         C.portability alternative=C.SessionOnly andalso
++         rejection (fn () => ignore (K.decode {bytes=bytes,
++           certified_context=cert,fresh_owner_epoch=501})))
++      val retained = K.decode {bytes=bytes,certified_context=alternative,
++                               fresh_owner_epoch=502}
++      val _ = check "codec reader change retains old bytes inactive"
++        (#active (K.usage retained)=0 andalso K.encode retained=bytes)
++      val _ = TheoryReader.load_thydata_fn := reader
++      val fresh = C.capture {schema=C.schema cert,facts=facts}
++      val remapped = K.recontext_from
++        {certified_context=fresh,context=ctx} state
++      val _ = check "codec restored reader replaces same-context authority"
++        (C.current cert andalso K.uses_certificate fresh remapped andalso
++         K.encode remapped=bytes andalso K.usage remapped=K.usage state)
++    in () end) ()
++    val _ = TheoryReader.load_thydata_fn := reader
++    in Exn.release outcome end
++  val _ = let
++    val origin = Context.snapshot ()
++    val outcome = Exn.capture (fn () => let
++      val _ = new_theory "CertificateWitnessGeneration"
++      val _ = save_thm ("witness",boolTheory.TRUTH)
++      val _ = export_theory ()
++      val hash = SHA1.sha1_file
++        {filename=".hol/objs/CertificateWitnessGenerationTheory.dat"}
++      val parent_hash = SHA1.sha1_file
++        {filename=".hol/objs/deltaPersistenceTestTheory.dat"}
++      val _ = Context.restore origin
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="deltaPersistenceTest",path="deltaPersistenceTestTheory.dat",
++         hash=parent_hash})
++      val parent = Context.snapshot ()
++      val old = C.capture {schema=C.schema cert,facts=facts}
++      val before_delta = K.decode {bytes=K.encode state,certified_context=old,
++                             fresh_owner_epoch=503}
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="CertificateWitnessGeneration",
++         path="CertificateWitnessGenerationTheory.dat",hash=hash})
++      val _ = Context.restore parent
++      val _ = check "codec trusted import invalidates old witness stamp"
++        (PolyML.pointerEq (parent,Context.snapshot ()) andalso
++         not (C.witness_current old) andalso not (C.current old))
++      val fresh = C.capture {schema=C.schema cert,facts=facts}
++      val rebound = K.recontext_from
++        {certified_context=fresh,context=K.context before_delta} before_delta
++      val _ = check "codec witness refresh retains active evidence"
++        (C.current fresh andalso K.uses_certificate fresh rebound andalso
++         K.encode rebound=K.encode before_delta andalso
++         K.usage rebound=K.usage before_delta)
++    in () end) ()
++    val _ = Context.restore origin
++    in Exn.release outcome end
+   in () end
+ end
+diff --git a/src/holyhammer/hhDeltaContext.sig b/src/holyhammer/hhDeltaContext.sig
+index b59063a3a2f8d424cdc23821f35839de5f507194..d7958aa5fd736f9f8cc3e5b77c95713d56dfa900 100644
+--- a/src/holyhammer/hhDeltaContext.sig
++++ b/src/holyhammer/hhDeltaContext.sig
+@@ -23,6 +23,18 @@ sig
+   (* No descriptor text is authority. SessionOnly additionally requires the
+      private owning Context AND actual namespace to be restored. *)
+   val compatible : certified_context -> descriptor -> bool
++  (* Reader trust and the private witness tables still match capture. *)
++  val witness_current : certified_context -> bool
++  (* Internal HolyHammer state publication: values are installed as one
++     assignment, never by running a client callback under the witness lock. *)
++  structure Internal : sig
++    type 'a publication
++    val new : 'a -> 'a publication
++    val read : 'a publication -> 'a
++    val replace : 'a publication -> 'a -> unit
++    val publish_if_witness_current :
++      certified_context -> 'a publication -> 'a -> bool
++  end
+   val current : certified_context -> bool
+   val binding : certified_context -> string -> Thm.thm option
+   (* Raw ML aliases; one namespace/currentness check for the whole batch.
+diff --git a/src/holyhammer/hhDeltaContext.sml b/src/holyhammer/hhDeltaContext.sml
+index d8a0df46b6fede0e9a5b30748ab59f22ee04edb4..32ce6b4982093f77c3b577ab118b227453cce7b3 100644
+--- a/src/holyhammer/hhDeltaContext.sml
++++ b/src/holyhammer/hhDeltaContext.sml
+@@ -50,9 +50,9 @@ fun witness thy = witness_rows thy (DB.thy thy)
+    Keep actual original objects/metadata, not theorem text or another model. *)
+ fun bootstrap thy = SOME (thy,witness thy) handle e =>
+   if General.exnName e="Interrupt" then raise e else NONE
+-val originals = ref (List.mapPartial bootstrap
++val initial_originals = List.mapPartial bootstrap
+   (Lib.mk_set ("hol" :: "bool" :: Theory.ancestry "bool" @
+-    map (#1 o #1) (DB.listDB ()))))
++    map (#1 o #1) (DB.listDB ())))
+ (* Dependency IDs only suggest an original row. Pointer identity always
+    decides; these indexes hold existing objects, never syntax/model copies. *)
+ fun saved_id th = SOME (Dep.depid_of (Tag.dep_of (tag th)))
+@@ -65,10 +65,14 @@ fun index_rows (rows : DB.data list) = let
+         in Array.update (buckets,k,(id,name,th)::Array.sub (buckets,k)) end)
+     rows
+   in Vector.tabulate (n,fn i => Array.sub (buckets,i)) end
+-val pointer_indices = ref (foldl
++val initial_indices = foldl
+   (fn ((thy,(rows,_,_,_)),table) =>
+     Redblackmap.insert (table,thy,[index_rows rows]))
+-  (Redblackmap.mkDict String.compare) (!originals))
++  (Redblackmap.mkDict String.compare) initial_originals
++(* One immutable publication keeps every reader on the same witness epoch.
++   Sref serializes updates, but never holds its mutex across the loader. *)
++val witnesses = Sref.new {originals=initial_originals,
++  indices=initial_indices,generation=(0 : IntInf.int)}
+ val initial_reader = !TheoryReader.load_thydata_fn
+ fun imported args = let
+   val dict = initial_reader args
+@@ -82,13 +86,17 @@ fun imported args = let
+       | NONE => false) rows
+   (* An alternative reader or a later hook cannot acquire this witness.
+      The hook must remain installed; missing witnesses imply SessionOnly. *)
+-  val _ = if exact then
+-      (originals := (thy,witness_rows thy rows) :: !originals;
+-       let
+-         val prior = case Redblackmap.peek (!pointer_indices,thy) of
+-           SOME tables => tables | NONE => []
+-       in pointer_indices := Redblackmap.insert
+-         (!pointer_indices,thy,index_rows rows::prior) end) else ()
++  val _ = if exact then let
++      val witness = witness_rows thy rows
++      val index = index_rows rows
++    in Sref.update witnesses (fn registry =>
++      if PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported) then let
++        val prior = case Redblackmap.peek (#indices registry,thy) of
++            SOME tables => tables | NONE => []
++        in {originals=(thy,witness):: #originals registry,
++            indices=Redblackmap.insert (#indices registry,thy,index::prior),
++            generation= #generation registry + 1} end
++      else registry) end else ()
+   in dict end
+ val _ = TheoryReader.load_thydata_fn := imported
+ (* Same native namespace query as mlThmData, without its quadratic assoc
+@@ -122,10 +130,10 @@ fun same_signature ((rows,tys,cs,revision),(rows',tys',cs',revision')) =
+   length cs=length cs' andalso
+   ListPair.allEq (fn (a,b) => Term.compare (a,b)=EQUAL andalso
+     uptodate_term a) (cs,cs')
+-fun certified thy = let val actual = witness thy
++fun certified originals thy = let val actual = witness thy
+   in List.exists (fn (name,base) => name=thy andalso
+-    same_signature (base,actual)) (!originals) end
+-fun original_reference th = let
++    same_signature (base,actual)) originals end
++fun original_reference originals indices th = let
+   fun current_binding thy name =
+     (case DB.lookup {Thy=thy,Name=name} of SOME (actual,_) =>
+        PolyML.pointerEq (th,actual) | NONE => false)
+@@ -142,14 +150,14 @@ fun original_reference th = let
+           andalso PolyML.pointerEq (th,old) andalso current_binding thy name)
+         (Vector.sub (table,Dep.depnumber_of id mod Vector.length table)) of
+           SOME (_,name,_) => SOME (thy,name) | NONE => find rest
+-    in case Redblackmap.peek (!pointer_indices,thy) of NONE => NONE
++    in case Redblackmap.peek (indices,thy) of NONE => NONE
+       | SOME tables => find tables end
+-  in case saved_id th of NONE => find (!originals)
++  in case saved_id th of NONE => find originals
+     | SOME id => (case indexed id of SOME row => SOME row
+-      | NONE => find (!originals)) end
+-fun namespace_references ns = let
++      | NONE => find originals) end
++fun namespace_references originals indices ns = let
+   fun one (name,th) = Option.map (fn (thy,binding) =>
+-    (name,thy,binding)) (original_reference th)
++    (name,thy,binding)) (original_reference originals indices th)
+   val refs = List.mapPartial one ns
+   in if length refs=length ns then SOME refs else NONE end
+ fun clean_current name = null (DB.thy name) andalso
+@@ -197,9 +205,16 @@ datatype certified_context = Certificate of
+   {environment : Context.t, facts : (string * thm) list,
+    fact_bindings : (string,thm) Redblackmap.dict,
+    namespace : (string * thm) list, description : descriptor,
+-   identity : string, compatibility : string, portability : portability}
++   identity : string, compatibility : string, portability : portability,
++   witness : bool * IntInf.int}
++fun witness_stamp () =
++  (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++   #generation (Sref.value witnesses))
+ fun capture {schema,facts} = let
+   val owner = owner_token ()
++  val registry = Sref.value witnesses
++  val witness = (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++                 #generation registry)
+   val _ = if schema <> "" then () else raise Fail "empty feature schema"
+   val environment = Context.snapshot ()
+   val namespace = native_namespace ()
+@@ -217,16 +232,18 @@ fun capture {schema,facts} = let
+   val current = current_theory ()
+   val closure = map (fn thy => (thy,Theory.hash thy))
+     (Theory.ancestry current)
+-  val refs = namespace_references namespace
+-  val portable = PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported)
++  val refs = namespace_references (#originals registry) (#indices registry)
++    namespace
++  val portable = #1 witness
+     andalso clean_current current andalso Option.isSome refs
+     andalso List.all (fn b => b)
+-      (parallel certified ("hol" :: map #1 closure))
++      (parallel (certified (#originals registry)) ("hol" :: map #1 closure))
+     andalso List.all (fn (_,thy,_) => thy="hol" orelse
+       List.exists (fn (name,_) => name=thy) closure)
+       (case refs of SOME r => r | NONE => [])
+     andalso List.all (fn b => b) (parallel
+-      (fn (_,t) => case original_reference t of
++      (fn (_,t) => case original_reference (#originals registry)
++                          (#indices registry) t of
+         SOME (thy,_) => thy="hol" orelse
+           List.exists (fn (name,_) => name=thy) closure
+       | NONE => false) facts)
+@@ -245,16 +262,37 @@ fun capture {schema,facts} = let
+     kernel_version=1,schema=schema,current_theory=current,closure=closure,
+     namespace=case refs of SOME r => r | NONE => [],session=session}
+   val identity = descriptor_identity d
++  val _ = if witness = witness_stamp () andalso
++      PolyML.pointerEq (environment,Context.snapshot ()) andalso
++      same_namespace (namespace,native_namespace ()) then () else
++    raise Fail "context or reader witness changed during certified capture"
+   in Certificate {environment=environment,facts=facts,fact_bindings=names,
+     namespace=namespace,
+     description=d,identity=identity,compatibility=revision_label identity,
+-    portability=if portable then Portable else SessionOnly} end
++    portability=if portable then Portable else SessionOnly,
++    witness=witness} end
+ fun environment (Certificate c) = #environment c
+ fun facts (Certificate c) = #facts c
+ fun schema (Certificate c) = #schema (#description c)
+ fun descriptor (Certificate c) = #description c
+ fun compatibility (Certificate c) = #compatibility c
+ fun portability (Certificate c) = #portability c
++fun witness_current (Certificate c) = #witness c = witness_stamp ()
++structure Internal =
++struct
++datatype 'a publication = Publication of 'a ref
++fun new value = Publication (ref value)
++fun read (Publication cell) = !cell
++fun replace (Publication cell) value =
++  Thread_Attributes.uninterruptible (fn _ => fn () => cell := value) ()
++fun publish_if_witness_current (Certificate c) (Publication cell) value =
++  Sref.gen_update witnesses (fn registry =>
++    Thread_Attributes.uninterruptible (fn _ => fn () =>
++      if #witness c =
++          (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++           #generation registry)
++      then (cell := value; (registry,true)) else (registry,false)) ())
++end
+ fun owning_session (Certificate c) s =
+   (ignore (owner_token ());
+    List.exists (fn (token,e,ns) => token=s andalso
+@@ -264,11 +302,14 @@ fun owning_session (Certificate c) s =
+    same-hash replacement produces a new immutable snapshot. Pointer equality
+    here is therefore an exact revision guard, not a hash-based shortcut. *)
+ fun current (cert as Certificate c) =
++  witness_current cert andalso
+   PolyML.pointerEq (#environment c,Context.snapshot ()) andalso
+   same_namespace (#namespace c,native_namespace ()) andalso
+   (case #session (#description c) of NONE => true
+-    | SOME s => owning_session cert s)
++    | SOME s => owning_session cert s) andalso
++  witness_current cert
+ fun compatible (cert as Certificate c) d =
++  witness_current cert andalso
+   (PolyML.pointerEq (d,#description c) orelse
+    descriptor_identity d = #identity c) andalso
+   (case #session d of NONE => #portability c = Portable
+diff --git a/src/holyhammer/holyHammer.sml b/src/holyhammer/holyHammer.sml
+index 4ffb5fbdf23e6a56d7b35a4bbf643848c85b58a8..c0d2d74b76fd738b8e574299fde5e26c94eaf248 100644
+--- a/src/holyhammer/holyHammer.sml
++++ b/src/holyhammer/holyHammer.sml
+@@ -276,16 +276,27 @@ val check_requests = hhSelection.check
+ 
+ (* Requested-only NB ownership. All owner/HOL/path access is caller-serialized.
+    Only explicit controls touch storage; ranking never loads or saves. *)
+-(* One atomic publication pairs evidence with its completed projection. *)
+-val nb_publication = ref (NONE, NONE)
+ (* Keep the complete learned delta, including inert foreign recipes. The
+    projection alone is not sufficient to save. Low-level pure initialization
+    remains explicitly volatile and cannot be silently saved as an empty file. *)
+-val learning_delta = ref (NONE : hhDeltaCodec.delta option)
+-fun install_learning delta publication =
+-  Thread_Attributes.uninterruptible (fn _ => fn () =>
+-    (learning_delta := delta; nb_publication := publication)) ()
++val learning_publication = hhDeltaContext.Internal.new
++  (NONE : hhDeltaCodec.delta option, (NONE, NONE))
++fun learning_delta () = #1 (hhDeltaContext.Internal.read learning_publication)
++fun nb_publication () = #2 (hhDeltaContext.Internal.read learning_publication)
+ val nb_certificate = ref NONE
++fun install_learning delta publication =
++  case delta of NONE =>
++      hhDeltaContext.Internal.replace learning_publication (delta,publication)
++  | SOME value => (case !nb_certificate of
++      SOME (_, cert) =>
++        if hhDeltaCodec.uses_certificate cert value andalso
++           hhDeltaContext.current cert andalso
++           hhDeltaContext.Internal.publish_if_witness_current cert
++             learning_publication (delta,publication) then ()
++        else raise hhDeltaCodec.Error (hhDeltaCodec.IncompatibleActivation
++          "certified capture changed before publication")
++    | NONE => raise hhDeltaCodec.Error (hhDeltaCodec.IncompatibleActivation
++        "missing certified capture before publication"))
+ val learning_schema = "mlFeature.sfea_of_goal/true"
+ fun same_view (a : hhThmData.current_view, b : hhThmData.current_view) =
+   let fun same ([], []) = true
+@@ -297,7 +308,8 @@ fun same_view (a : hhThmData.current_view, b : hhThmData.current_view) =
+     same (#locals a, #locals b) andalso same (#namespace a, #namespace b) end
+ fun certificate_for (view : hhThmData.current_view) =
+   case !nb_certificate of SOME (old, cert) =>
+-      if same_view (view, old) then cert else certify_view view
++      if same_view (view, old) andalso hhDeltaContext.witness_current cert
++      then cert else certify_view view
+     | NONE => certify_view view
+ and certify_view (view : hhThmData.current_view) =
+   let
+@@ -318,11 +330,11 @@ fun nb_capture view = hhNBData.capture_revision_from view (nb_arguments view)
+ fun nb_library () = #1 (nb_capture (hhThmData.current_view ()))
+ fun nb_model_for library =
+   let
+-    val (state, cached) = !nb_publication
++    val (state, cached) = (nb_publication ())
+     fun rebuild () =
+       let val durable = Option.map (fn delta => hhDeltaCodec.recontext_from
+             {certified_context = certificate (),
+-             context = hhNBData.context library} delta) (!learning_delta)
++             context = hhNBData.context library} delta) (learning_delta ())
+           val state = case durable of
+               SOME delta => SOME (hhDeltaCodec.projection delta)
+             | NONE => Option.map (fn delta => #state
+@@ -332,13 +344,20 @@ fun nb_model_for library =
+         | SOME delta => hhNBData.attach library delta
+           val _ = install_learning durable (state, SOME (library, model))
+       in model end
++    fun current_delta () = case (learning_delta ()) of
++        NONE => true
++      | SOME delta => (case !nb_certificate of
++          SOME (_, cert) => hhDeltaContext.witness_current cert andalso
++                            hhDeltaCodec.uses_certificate cert delta
++        | NONE => false)
+   in case cached of
+-      SOME (old, model) => if PolyML.pointerEq (old, library)
++      SOME (old, model) => if PolyML.pointerEq (old, library) andalso
++                              current_delta ()
+         then model else rebuild ()
+     | NONE => rebuild ()
+   end
+ fun nb_model () = nb_model_for (nb_library ())
+-fun nb_guard_epoch state = case #1 (!nb_publication) of NONE => ()
++fun nb_guard_epoch state = case #1 (nb_publication ()) of NONE => ()
+   | SOME old => if hhLearnDelta.epoch state >= hhLearnDelta.epoch old then ()
+       else raise ERR "nb_set_delta" "stale pre-reset learning state"
+ fun nb_publish library state =
+@@ -367,19 +386,19 @@ datatype learning_capture = LearningCapture of
+    human : thm -> hhLearnDelta.verified}
+ val no_learning_work : hhLearnDelta.work =
+   {observations = 0, premises = 0, cells = 0, features = 0, library = 0}
+-fun learning_state_for library = case !learning_delta of
++fun learning_state_for library = case (learning_delta ()) of
+     SOME delta => hhDeltaCodec.projection (hhDeltaCodec.recontext_from
+       {certified_context = certificate (), context = hhNBData.context library}
+       delta)
+-  | NONE => (case #1 (!nb_publication) of
++  | NONE => (case #1 (nb_publication ()) of
+       NONE => hhLearnDelta.empty (hhNBData.context library)
+     | SOME state => #state (hhLearnDelta.recontext
+         (hhNBData.context library) state))
+ fun hh_learning_state () = learning_state_for (nb_library ())
+-fun volatile_learning () = not (isSome (!learning_delta)) andalso
+-  (case #1 (!nb_publication) of NONE => false
++fun volatile_learning () = not (isSome (learning_delta ())) andalso
++  (case #1 (nb_publication ()) of NONE => false
+     | SOME state => #observations (hhLearnDelta.usage state) > 0)
+-fun learning_delta_for library = case !learning_delta of
++fun learning_delta_for library = case (learning_delta ()) of
+     SOME delta => hhDeltaCodec.recontext_from
+       {certified_context = certificate (), context = hhNBData.context library}
+       delta
+@@ -397,7 +416,7 @@ fun hh_learning_capture () =
+            hhLearnDelta.epoch (learning_state_for library))
+         else let val delta = learning_delta_for library
+           val _ = install_learning (SOME delta)
+-            (SOME (hhDeltaCodec.projection delta), #2 (!nb_publication))
++            (SOME (hhDeltaCodec.projection delta), #2 (nb_publication ()))
+           in (hhDeltaCodec.context delta, hhDeltaCodec.epoch delta) end
+   in LearningCapture {epoch = epoch, context = context,
+        human = hhObservation.human_acquirer context} end
+@@ -413,7 +432,7 @@ fun learning_apply epoch verified delta =
+         {epoch = epoch, observation = observation} delta
+ fun learning_publish library {delta, outcome, work} =
+   let
+-    val (_, cached) = !nb_publication
++    val (_, cached) = (nb_publication ())
+     val keep = case (outcome, cached) of
+         (hhLearnDelta.Duplicate, SOME (old, _)) =>
+           PolyML.pointerEq (old, library)
+@@ -434,7 +453,7 @@ fun learning_deliver epoch verify =
+   let val library = nb_library ()
+   in if volatile_learning () then
+     let val tr = learning_apply_pure epoch verify (learning_state_for library)
+-        val cached = #2 (!nb_publication)
++        val cached = #2 (nb_publication ())
+         (* Duplicate can add provenance/bytes even with unchanged statistics.
+            Publish that complete pure state, without acquiring durability.
+            Only an unchanged library's duplicate can reuse its model. *)
+@@ -460,7 +479,7 @@ fun hh_observe_checked (LearningCapture {epoch, context, ...}) result =
+   learning_deliver epoch (fn () => hhObservation.checked context result)
+ fun hh_unlearn () =
+   let val library = nb_library ()
+-      val delta = case !learning_delta of
++      val delta = case (learning_delta ()) of
+           SOME _ => hhDeltaCodec.reset (learning_delta_for library)
+         | NONE => hhDeltaCodec.empty_from
+             {certified_context = certificate (),
+@@ -474,7 +493,7 @@ fun learning_scan reset =
+     val context = hhNBData.context library
+     val pure = not reset andalso volatile_learning ()
+     val delta = if pure then NONE else SOME (if reset then
+-      (case !learning_delta of
++      (case (learning_delta ()) of
+         SOME _ => hhDeltaCodec.reset (learning_delta_for library)
+       | NONE => hhDeltaCodec.empty_from
+           {certified_context = certificate (), context = context,
+@@ -568,7 +587,7 @@ fun hh_learning_load requests path =
+       val view = hhThmData.current_view ()
+       val cert = certificate_for view
+       val args = nb_arguments view
+-      val token = case #1 (!nb_publication) of NONE => 1
++      val token = case #1 (nb_publication ()) of NONE => 1
+         | SOME state => hhLearnDelta.epoch state + 1
+       val completed = ref NONE
+       fun acquire context =
+@@ -600,7 +619,10 @@ fun hh_learning_load requests path =
+         else LearningLoadError (learning_error e)
+       | Exn.Res (receipt, NONE) => receipt
+       | Exn.Res (receipt, SOME (delta, publication)) =>
+-          (install_learning delta publication; receipt)
++          (case Exn.capture (fn () => install_learning delta publication) () of
++             Exn.Exn e => if General.exnName e = "Interrupt" then raise e
++               else LearningLoadError (learning_error e)
++           | Exn.Res () => receipt)
+     end
+   end
+ fun hh_learning_save path =
+@@ -735,7 +757,7 @@ fun select_current_with_work requests goal =
+       m = "nb" orelse m = "mash" orelse m = "mesh") requests
+     val _ = if exists (fn (m, _) => m = "mesh" orelse m = "mash")
+         requests then
+-      (case !nb_publication of (NONE,NONE) =>
++      (case (nb_publication ()) of (NONE,NONE) =>
+           if exists (fn (m, _) => m = "mesh") requests then
+             mesh_initialize hhLearnDelta.empty
+           else mash_initialize hhLearnDelta.empty
+diff --git a/src/holyhammer/lifecycle/selftest.sml b/src/holyhammer/lifecycle/selftest.sml
+index 51e2a14cd200490380eebe53ecd18d96a8623688..7a487c6b499ba09c9551251a4e86ab89eda4b51b 100644
+--- a/src/holyhammer/lifecycle/selftest.sml
++++ b/src/holyhammer/lifecycle/selftest.sml
+@@ -550,6 +550,99 @@ fun read_only path =
+   in assert_empty "read-only reset works in memory (file unchanged)";
+      check "read-only reset did not save" (read_bytes path=bytes) end
+ 
++(* The trusted reader is process-global, unlike Context. A certificate and
++   attached model captured before substitution must not authorize old portable
++   evidence while an alternative reader is installed. *)
++fun reader_hook path =
++  let
++    val original = !TheoryReader.load_thydata_fn
++    val outcome = Exn.capture (fn () => let
++      val _ = seed ()
++      val _ = saved path
++      val bytes = read_bytes path
++      val _ = TheoryReader.load_thydata_fn := (fn _ => raise Interrupt)
++      val interrupted = Exn.capture (fn () => TheoryReader.load_thydata
++        {thyname="bool",path="",hash=""}) ()
++      val _ = check "replacement reader interrupt propagates"
++        (case interrupted of Exn.Exn e => Exn.is_interrupt e | _ => false)
++      val _ = loaded path 0
++      val inactive = info ()
++      val _ = check "reader replacement retains portable evidence inactive"
++        (#observations inactive=2 andalso #active inactive=0 andalso
++         length (#inactive_reasons inactive)=2 andalso read_bytes path=bytes)
++      val token = H.hh_learning_capture ()
++      val _ = accepted "alternative-reader update stays in memory"
++        (H.hh_observe_human token (CONJ (proof ()) arithmeticTheory.ADD_ASSOC))
++      val _ = check "reader update does not automatically save"
++        (read_bytes path=bytes)
++      val _ = TheoryReader.load_thydata_fn := original
++      val restored = info ()
++      val _ = check "reader restoration reactivates portable evidence"
++        (#observations restored=3 andalso #active restored=2 andalso
++         read_bytes path=bytes)
++      val _ = loaded path 2
++      val _ = check "reader restoration leaves saved bytes unchanged"
++        (read_bytes path=bytes)
++    in () end) ()
++    val _ = TheoryReader.load_thydata_fn := original
++  in Exn.release outcome end
++
++(* This mode is run in a fresh process against a checkpoint made by the
++   ordinary save mode. The reader is substituted before public load. *)
++fun reader_restart path =
++  let
++    val original = !TheoryReader.load_thydata_fn
++    val outcome = Exn.capture (fn () => let
++      val bytes = read_bytes path
++      val _ = TheoryReader.load_thydata_fn := (fn _ => raise Interrupt)
++      val _ = loaded path 0
++      val _ = check "foreign reader restart retains inactive evidence"
++        (#observations (info ())=2 andalso read_bytes path=bytes)
++      val _ = TheoryReader.load_thydata_fn := original
++      val _ = loaded path 2
++      val _ = check "trusted reader restart restores saved evidence"
++        (read_bytes path=bytes)
++    in () end) ()
++    val _ = TheoryReader.load_thydata_fn := original
++  in Exn.release outcome end
++
++fun reader_witness path =
++  let
++    val _ = seed ()
++    val _ = saved path
++    val bytes = read_bytes path
++    val origin = Context.snapshot ()
++    val outcome = Exn.capture (fn () => let
++      val _ = new_theory "LifecycleReaderWitness"
++      val _ = save_thm ("witness",boolTheory.TRUTH)
++      val _ = export_theory ()
++      val hash = SHA1.sha1_file
++        {filename=".hol/objs/LifecycleReaderWitnessTheory.dat"}
++      val parent_hash = SHA1.sha1_file
++        {filename=".hol/objs/Task18LifecycleTheory.dat"}
++      val _ = Context.restore origin
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="Task18Lifecycle",path="Task18LifecycleTheory.dat",
++         hash=parent_hash})
++      val parent = Context.snapshot ()
++      val model = H.nb_model ()
++      val ranks = rankings ()
++      val prior = info ()
++      val _ = ignore (TheoryReader.load_thydata
++        {thyname="LifecycleReaderWitness",
++         path="LifecycleReaderWitnessTheory.dat",hash=hash})
++      val _ = Context.restore parent
++      val refreshed = H.nb_model ()
++      val _ = check "trusted witness refresh rebuilds attached model"
++        (PolyML.pointerEq (parent,Context.snapshot ()) andalso
++         not (PolyML.pointerEq (model,refreshed)) andalso
++         #observations prior=2 andalso info ()=prior andalso
++         rankings ()=ranks andalso
++         read_bytes path=bytes)
++    in () end) ()
++    val _ = Context.restore origin
++  in Exn.release outcome end
++
+ fun prover_writer path =
+   let
+     val wanted = env "HH18_PROVER" "e"
+@@ -667,6 +760,9 @@ fun run () =
+     | "volatile" => volatile path
+     | "volatile-provenance" => volatile_provenance path
+     | "read-only" => read_only path
++    | "reader-hook" => reader_hook path
++    | "reader-restart" => reader_restart path
++    | "reader-witness" => reader_witness path
+     | "prover-save" => prover_writer path
+     | "scan-save" => scan_writer path
+     | "scan-load" => scan_reader path
+diff --git a/src/holyhammer/slice-oracle/Holmakefile b/src/holyhammer/slice-oracle/Holmakefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f7194ded4d4dd43c7aa6a0f79f603007444f8e0
+--- /dev/null
++++ b/src/holyhammer/slice-oracle/Holmakefile
+@@ -0,0 +1,7 @@
++INCLUDES = ..
++
++all: selftest.exe
++.PHONY: all
++
++selftest.exe: selftest.uo $(dprot $(SIGOBJ)/testutils.uo)
++	$(HOLMOSMLC) -o $@ $<
+diff --git a/src/holyhammer/slice-oracle/OldDeltaCodec.sml b/src/holyhammer/slice-oracle/OldDeltaCodec.sml
+new file mode 100644
+index 0000000000000000000000000000000000000000..d24297e1b4fc97151dc3ca26d16fdc808a794a68
+--- /dev/null
++++ b/src/holyhammer/slice-oracle/OldDeltaCodec.sml
+@@ -0,0 +1,1401 @@
++(* Learned-only durable syntax. No file operations, theorem reconstruction,
++   serialized counts, foreign declarations, or ranking initialization. *)
++structure OldDeltaCodec =
++struct
++open HolKernel aiLib
++structure C = hhDeltaContext
++structure L = hhLearnDelta
++structure P = L.Persistence
++fun parallel f xs = if null xs then [] else let
++  val environment = Context.snapshot ()
++  val caller = Thread.self ()
++  val n = Int.min (8,Int.min (Thread.numProcessors (),length xs))
++  fun run chunk = if Thread.equal (caller,Thread.self ()) then f chunk
++    else Context.with_context environment f chunk
++  in Thread_Attributes.uninterruptible (fn _ => fn () =>
++    hhDeltaParallel.batch n run xs) () end
++
++datatype cause = Format of string | Unsupported of string
++  | IncompatibleActivation of string | Limit of string
++exception Error of cause
++fun malformed s = raise Error (Format s)
++fun require b s = if b then () else malformed s
++fun bound b s = if b then () else raise Error (Limit s)
++val wire_limit = 285212672
++val control_limit = 16777216
++val arena_limit = 4194304
++val depth_limit = 4096
++val limits = L.limits
++fun protect f x = f x handle Overflow => raise Error (Limit "arithmetic")
++  | Size => raise Error (Limit "allocation size")
++  | e => if General.exnName e = "OutOfMemory" then
++      raise Error (Limit "allocation") else raise e
++structure Flags =
++struct
++  fun array (n,b) = Word8Array.array (n,if b then 0w1 else 0w0)
++  fun sub (a,i) = Word8Array.sub (a,i)<>0w0
++  fun update (a,i,b) = Word8Array.update (a,i,if b then 0w1 else 0w0)
++  val length = Word8Array.length
++end
++fun wire_concat fragments = let
++  val _ = foldl (fn (s,remaining) =>
++    (bound (size s <= remaining) "WireBytes"; remaining-size s))
++    (wire_limit-20) fragments
++  in String.concat fragments end
++fun digits n = if n < 10 then 1 else 1+digits (n div 10)
++fun frame_size n = digits n+1+n
++fun text_size s = frame_size (size s)
++fun text_compare (a : string,b : string) =
++  if PolyML.pointerEq (a,b) then EQUAL else
++    case Int.compare (size a,size b) of EQUAL => String.compare (a,b)
++      | order => order
++fun strict cmp [] = true
++  | strict cmp [_] = true
++  | strict cmp (a::(rest as b::_)) =
++      cmp (a,b)=LESS andalso strict cmp rest
++fun pair_compare cmp cmp' ((a,b),(c,d)) =
++  case cmp (a,c) of EQUAL => cmp' (b,d) | order => order
++fun sorted_set cmp xs = mk_fast_set cmp xs
++fun at v n = if n >= 0 andalso n < Vector.length v then Vector.sub (v,n)
++  else malformed "out-of-range reference"
++fun work_counter label = let val calls = ref 0
++  val message = "construction work: " ^ label
++  in fn () => (bound (!calls < arena_limit) message;
++    calls := !calls+1) end
++
++(* All complete fields/children participate in equality; never a hash. *)
++datatype node = TyVar of string | TyApp of string * string * int list
++  | Free of string * int | Bound of int * int
++  | Const of string * string * int | Apply of int * int | Abs of int * int
++fun node_rank (TyVar _) = 0 | node_rank (TyApp _) = 1
++  | node_rank (Free _) = 2 | node_rank (Bound _) = 3
++  | node_rank (Const _) = 4 | node_rank (Apply _) = 5
++  | node_rank (Abs _) = 6
++fun node_compare (a,b) = case Int.compare (node_rank a,node_rank b) of
++  EQUAL => (case (a,b) of
++      (TyVar s,TyVar t) => String.compare (s,t)
++    | (TyApp (s,t,ns),TyApp (u,v,ms)) =>
++        (case pair_compare String.compare String.compare ((s,t),(u,v)) of
++          EQUAL => list_compare Int.compare (ns,ms) | order => order)
++    | (Free p,Free q) => pair_compare String.compare Int.compare (p,q)
++    | (Bound p,Bound q) => pair_compare Int.compare Int.compare (p,q)
++    | (Const (s,t,n),Const (u,v,m)) =>
++        (case pair_compare String.compare String.compare ((s,t),(u,v)) of
++          EQUAL => Int.compare (n,m) | order => order)
++    | (Apply p,Apply q) => pair_compare Int.compare Int.compare (p,q)
++    | (Abs p,Abs q) => pair_compare Int.compare Int.compare (p,q)
++    | _ => malformed "internal node order")
++  | order => order
++(* Bounded construction-local hash table. Complete node equality, including
++   every child and string, decides identity even when hashes collide. *)
++fun node_intern () = let
++  val buckets = ref (Array.array (256,[] : (word * node * int) list))
++  val count = ref 0
++  val compare_step = work_counter "node equality"
++  fun add h n = Word.+ (Word.* (h,0w65599),Word.fromInt n)
++  fun text h s = let val n = size s
++    in if n=0 then add h 0 else add (add (add (add h n)
++      (Char.ord (String.sub (s,0))))
++      (Char.ord (String.sub (s,n div 2))))
++      (Char.ord (String.sub (s,n-1))) end
++  fun hash key = case key of TyVar s => text 0w0 s
++    | TyApp (s,t,ns) => foldl (fn (n,h) => add h n)
++        (text (text 0w1 s) t) ns
++    | Free (s,n) => add (text 0w2 s) n
++    | Bound (n,t) => add (add 0w3 n) t
++    | Const (s,t,n) => add (text (text 0w4 s) t) n
++    | Apply (a,b) => add (add 0w5 a) b
++    | Abs (a,b) => add (add 0w6 a) b
++  fun slot a h = Word.toInt
++    (Word.andb (h,Word.fromInt (Array.length a-1)))
++  fun insert a (entry as (h,_,_)) = let val k = slot a h
++    in Array.update (a,k,entry::Array.sub (a,k)) end
++  fun intern key = let val a = !buckets
++    val h = hash key
++    val h = Word.xorb (h,Word.>> (h,0w16))
++    val h = Word.xorb (h,Word.>> (h,0w32))
++    in case List.find (fn (oldhash,old,_) =>
++          (compare_step (); h=oldhash andalso key=old))
++        (Array.sub (a,slot a h)) of SOME (_,_,i) => i
++    | NONE => let val i = !count
++        val _ = bound (i < arena_limit) "exact node arena"
++        val _ = count := i+1
++        val _ = insert a (h,key,i)
++        val _ = if !count <= 2*Array.length a then () else let
++          val b = Array.array (2*Array.length a,[])
++          in Array.app (List.app (insert b)) a; buckets := b end
++        in i end end
++  in intern end
++fun children f (TyVar _) = ()
++  | children f (TyApp (_,_,ns)) = List.app f ns
++  | children f (Free (_,t)) = f t
++  | children f (Bound (_,t)) = f t
++  | children f (Const (_,_,t)) = f t
++  | children f (Apply (a,b)) = (f a; f b)
++  | children f (Abs (a,b)) = (f a; f b)
++fun translate f (TyVar s) = TyVar s
++  | translate f (TyApp (s,t,ns)) = TyApp (s,t,map f ns)
++  | translate f (Free (s,t)) = Free (s,f t)
++  | translate f (Bound (n,t)) = Bound (n,f t)
++  | translate f (Const (s,n,t)) = Const (s,n,f t)
++  | translate f (Apply (a,b)) = Apply (f a,f b)
++  | translate f (Abs (a,b)) = Abs (f a,f b)
++(* Neutral ordering is independent of native kernel epochs and binder names.
++   Use the same comparator for native acquisition and wire validation. *)
++fun recipe_term_compare node = let
++  val step = work_counter "recipe compare"
++  fun qualified (s,t,u,v) = case String.compare (t,v) of
++    EQUAL => String.compare (s,u) | order => order
++  fun tycmp (a,b) = if a=b then EQUAL else
++    (step (); case (node a,node b) of
++      (TyVar s,TyVar t) => String.compare (s,t)
++    | (TyVar _,_) => LESS | (_,TyVar _) => GREATER
++    | (TyApp (s,t,ns),TyApp (u,v,ms)) =>
++        (case qualified (s,t,u,v) of EQUAL =>
++          list_compare tycmp (ns,ms) | order => order)
++    | _ => malformed "type comparison domain")
++  fun tmcmp (a,b) = if a=b then EQUAL else
++    (step (); case Int.compare
++      (node_rank (node a),node_rank (node b)) of
++      EQUAL => (case (node a,node b) of
++        (Free (s,t),Free (u,v)) =>
++          (case String.compare (s,u) of EQUAL => tycmp (t,v)
++            | order => order)
++      | (Bound (n,t),Bound (m,u)) =>
++          (case Int.compare (n,m) of EQUAL => tycmp (t,u)
++            | order => order)
++      | (Const (s,t,ty),Const (u,v,typ)) =>
++          (case qualified (s,t,u,v) of EQUAL => tycmp (ty,typ)
++            | order => order)
++      | (Apply (f,x),Apply (g,y)) =>
++          (case tmcmp (f,g) of EQUAL => tmcmp (x,y) | order => order)
++      | (Abs (t,b),Abs (u,c)) =>
++          (case tycmp (t,u) of EQUAL => tmcmp (b,c) | order => order)
++      | _ => malformed "term comparison domain")
++    | order => order)
++  in tmcmp end
++fun arena_builder initial = let
++  val nodes = ref ([] : node list)
++  val indexed = ref (Array.array (32,TyVar ""))
++  val table = ref (dempty node_compare)
++  fun intern key = case Redblackmap.peek (!table,key) of SOME n => n
++    | NONE => let val n = Redblackmap.numItems (!table)
++        val _ = bound (n < arena_limit) "recipe arena"
++        val old = !indexed
++        val _ = if n < Array.length old then () else let
++          val a = Array.array (2*Array.length old,TyVar "")
++          in Array.copy {src=old,dst=a,di=0}; indexed := a end
++        val _ = Array.update (!indexed,n,key)
++        in table := dadd key n (!table); nodes := key :: !nodes; n end
++  val _ = Vector.appi (fn (i,k) => require (intern k=i)
++    "duplicate recipe") initial
++  val step = work_counter "native acquisition"
++  val types = ref (dempty Type.compare)
++  val terms = ref (dempty Term.compare)
++  fun depth n = (step (); bound (n <= depth_limit) "syntax depth")
++  fun ty d t = (depth d; case Redblackmap.peek (!types,t) of SOME n => n
++    | NONE => let val n = if Type.is_vartype t then
++          intern (TyVar (Type.dest_vartype t))
++        else let val {Thy,Tyop,Args} = Type.dest_thy_type t
++          in intern (TyApp (Thy,Tyop,map (ty (d+1)) Args)) end
++        in types := dadd t n (!types); n end)
++  fun index _ [] = NONE
++    | index v (b::bs) = if Term.term_eq v b then SOME 0
++      else Option.map (fn n => n+1) (index v bs)
++  fun tm d bs t = (depth d;
++    if null bs then case Redblackmap.peek (!terms,t) of SOME n => n
++      | NONE => let val n = visit d bs t
++        in terms := dadd t n (!terms); n end
++    else visit d bs t)
++  and visit d bs t =
++    if is_var t then let val (s,typ) = dest_var t
++      in case index t bs of NONE => intern (Free (s,ty 0 typ))
++        | SOME n => intern (Bound (n,ty 0 typ)) end
++    else if is_const t then let val {Thy,Name,Ty} = dest_thy_const t
++      in intern (Const (Thy,Name,ty 0 Ty)) end
++    else if is_comb t then let val f = tm (d+1) bs (rator t)
++                              val x = tm (d+1) bs (rand t)
++      in intern (Apply (f,x)) end
++    else let val (v,b) = dest_abs t
++             val typ = ty 0 (type_of v)
++             val body = tm (d+1) (v::bs) b
++      in intern (Abs (typ,body)) end
++  in {term=tm 0 [],compare=recipe_term_compare
++        (fn i => Array.sub (!indexed,i)),
++      snapshot=fn () => Vector.fromList (rev (!nodes))} end
++
++type goal = int list * int
++type document = {descriptor : int, compatibility : string,
++                 goal : int, features : string list}
++type proof = {document : int, premises : int list, provenance : string list}
++type hint = int * int * string
++type image = {descriptors : C.descriptor vector, arena : node vector,
++              hints : hint list, goals : goal vector,
++              documents : document vector, proofs : proof list,
++              compiled : P.prepared_features vector option}
++val empty_image : image = {descriptors=Vector.fromList [],
++  arena=Vector.fromList [],hints=[],goals=Vector.fromList [],
++  documents=Vector.fromList [],proofs=[],compiled=NONE}
++
++structure U =
++struct
++  fun u n = (require (n >= 0 andalso n <= 4294967295) "u32";
++    let fun loop n = if n < 128 then [Char.chr n]
++          else Char.chr (128+n mod 128)::loop (n div 128)
++    in String.implode (loop n) end)
++  fun text s = u (size s) ^ s
++  fun seq f xs = wire_concat (u (length xs) :: map f xs)
++  fun prefix (a,b) = let
++    fun loop i = if i < Int.min (size a,size b) andalso
++      String.sub (a,i)=String.sub (b,i) then loop (i+1) else i
++    in loop 0 end
++  fun reader bytes = let
++    val pos = ref 0
++    val fields = ref 0
++    fun take n = (require (n >= 0 andalso n <= size bytes - !pos)
++        "truncated body";
++      let val s = String.substring (bytes,!pos,n)
++      in pos := !pos+n; s end)
++    fun u () = let
++      fun next i scale n = let
++        val _ = require (!pos < size bytes) "truncated u32"
++        val b = Char.ord (String.sub (bytes,!pos))
++        val _ = pos := !pos+1
++        val _ = require (i < 4 orelse b < 16) "u32 overflow"
++        val p = b mod 128
++        val n = n+p*scale
++        in if b < 128 then
++          (require (i=0 orelse p <> 0) "overlong u32"; n)
++        else next (i+1) (128*scale) n end
++      in next 0 1 0 end
++    fun text () = take (u ())
++    fun count maximum n =
++      (require (n <= size bytes - !pos) "impossible section count";
++       bound (n <= maximum) "section count";
++       bound (n <= arena_limit - !fields) "control arena";
++       fields := !fields+n)
++    in {u=u,text=text,take=take,count=count,
++        position=fn () => !pos,done=fn () => !pos=size bytes} end
++end
++val crc_table = Vector.tabulate (256,fn n => let
++  fun step 0 w = w | step n w = step (n-1)
++    (Word32.xorb (Word32.>> (w,0w1),
++      if Word32.andb (w,0w1)=0w0 then 0w0 else 0wxedb88320))
++  in step 8 (Word32.fromInt n) end)
++fun checksum bytes = let
++  fun loop i w = if i=size bytes then Word32.notb w else let
++    val k = Word32.toInt (Word32.andb (Word32.xorb
++      (w,Word32.fromInt (Char.ord (String.sub (bytes,i)))),0wxff))
++    in loop (i+1) (Word32.xorb (Word32.>> (w,0w8),
++      Vector.sub (crc_table,k))) end
++  in StringCvt.padLeft #"0" 8
++    (String.map Char.toLower (Word32.toString (loop 0 0wxffffffff))) end
++val magic = "HHDLTA01"
++fun fixed n = String.implode (map (fn k => Char.chr ((n div k) mod 256))
++  [16777216,65536,256,1])
++fun envelope body = let
++  val _ = bound (size body <= wire_limit-20) "WireBytes"
++  val prefix = magic ^ fixed (size body) ^ body
++  in prefix ^ checksum prefix end
++fun unwrap bytes = let
++  val _ = bound (size bytes <= wire_limit) "WireBytes"
++  val _ = require (size bytes >= 20) "truncated envelope"
++  val _ = if String.substring (bytes,0,8)=magic then ()
++    else raise Error (Unsupported "magic/version")
++  val n = foldl (fn (i,n) => 256*n+
++    Char.ord (String.sub (bytes,i))) 0 [8,9,10,11]
++  val _ = require (n=size bytes-20) "envelope length/EOF"
++  val prefix = String.substring (bytes,0,size bytes-8)
++  val _ = require (checksum prefix=String.extract (bytes,size bytes-8,NONE))
++    "checksum"
++  in String.substring (bytes,12,n) end
++fun descriptor_bytes (d : C.descriptor) = String.concat
++  [U.u (#descriptor_version d),U.u (#identity_version d),
++   U.u (#kernel_version d),U.text (#schema d),U.text (#current_theory d),
++   U.seq (fn (a,b) => U.text a ^ U.text b) (#closure d),
++   U.seq (fn (a,b,c) => U.text a ^ U.text b ^ U.text c) (#namespace d),
++   case #session d of NONE => U.u 0 | SOME s => U.u 1 ^ U.text s]
++fun hint_compare ((d,n,s),(e,m,t)) = case Int.compare (d,e) of
++  EQUAL => (case Int.compare (n,m) of EQUAL => String.compare (s,t)
++    | order => order) | order => order
++
++(* Body strings are interned in first encounter order: nodes, hints,
++   documents, proofs. Descriptor fields have their own counted framing. *)
++fun encode_body (im : image) = let
++  (* Match the parser's aggregate table/work budget before allocating wire
++     sections. A valid pure state may explicitly fail this construction cap. *)
++  val fields = ref 0
++  fun count n = (bound (n <= arena_limit - !fields) "control arena";
++    fields := !fields+n)
++  val _ = count (Vector.length (#descriptors im))
++  val _ = Vector.app (fn (d : C.descriptor) =>
++    (count (length (#closure d)); count (length (#namespace d))))
++    (#descriptors im)
++  val _ = count (Vector.length (#arena im))
++  val _ = Vector.app (fn TyApp (_,_,args) => count (length args)
++    | _ => ()) (#arena im)
++  val _ = count (length (#hints im))
++  val _ = count (Vector.length (#goals im))
++  val _ = Vector.app (fn (hs,_) => count (length hs)) (#goals im)
++  val _ = count (Vector.length (#documents im))
++  val _ = Vector.app (fn (d : document) => count (length (#features d)))
++    (#documents im)
++  val _ = count (length (#proofs im))
++  val _ = List.app (fn (p : proof) =>
++    (count (length (#premises p)); count (length (#provenance p))))
++    (#proofs im)
++  val strings = ref (dempty String.compare)
++  val texts = ref ([] : string list)
++  val expanded = ref 0
++  fun str s = case Redblackmap.peek (!strings,s) of SOME n => n
++    | NONE => let val n = Redblackmap.numItems (!strings)
++        val _ = count 1
++        val _ = bound (n < arena_limit) "string arena"
++        val _ = bound (size s+4 <= wire_limit-20 - !expanded)
++          "expanded strings"
++        val _ = expanded := !expanded+4+size s
++        in strings := dadd s n (!strings); texts := s:: !texts; n end
++  fun s text = U.u (str text)
++  fun key (TyVar t) = "v" ^ s t
++    | key (TyApp (a,b,ns)) = "t" ^ s a ^ s b ^ U.seq U.u ns
++    | key (Free (a,t)) = "F" ^ s a ^ U.u t
++    | key (Bound (n,t)) = "B" ^ U.u n ^ U.u t
++    | key (Const (a,b,t)) = "C" ^ s a ^ s b ^ U.u t
++    | key (Apply (a,b)) = "A" ^ U.u a ^ U.u b
++    | key (Abs (a,b)) = "L" ^ U.u a ^ U.u b
++  fun vector f v = wire_concat (U.u (Vector.length v) ::
++    rev (Vector.foldl (fn (x,rest) => f x :: rest) [] v))
++  val descriptors = vector descriptor_bytes (#descriptors im)
++  val nodes = vector key (#arena im)
++  val hints = U.seq (fn (d,n,name) => U.u d ^ U.u n ^ s name) (#hints im)
++  val goals = vector (fn (hs,c) => U.seq U.u hs ^ U.u c) (#goals im)
++  val docs = vector (fn (d : document) => U.u (#descriptor d) ^
++    s (#compatibility d) ^ U.u (#goal d) ^ U.seq s (#features d))
++    (#documents im)
++  val proofs = U.seq (fn (p : proof) => U.u (#document p) ^
++    U.seq U.u (#premises p) ^ U.seq s (#provenance p)) (#proofs im)
++  val previous = ref ""
++  fun front text = let val n = U.prefix (!previous,text)
++    val _ = previous := text
++    in U.u n ^ U.text (String.extract (text,n,NONE)) end
++  val body = wire_concat [descriptors,U.seq front (rev (!texts)),
++    nodes,hints,goals,docs,proofs]
++  val _ = bound (size body <= wire_limit-20) "WireBytes"
++  in body end
++
++fun parse body : image = let
++  val r = U.reader body
++  val u = #u r
++  val text = #text r
++  fun rows maximum f = let val n = u ()
++    val _ = #count r maximum n
++    in List.tabulate (n,fn _ => f ()) end
++  fun vector_rows maximum f = let val n = u ()
++    val _ = #count r maximum n
++    in Vector.tabulate (n,fn _ => f ()) end
++  fun control_text () = let val n = u ()
++    val _ = bound (n <= control_limit - #position r ()) "ControlBytes"
++    in #take r n end
++  fun control_rows maximum f = let val n = u ()
++    val _ = bound (n <= control_limit - #position r ()) "ControlBytes"
++    val _ = #count r maximum n
++    in List.tabulate (n,fn _ => f ()) end
++  fun version () = let val n = u ()
++    in if n=1 then n else raise Error (Unsupported "descriptor version") end
++  fun descriptor () = let
++    val dv = version () val iv = version () val kv = version ()
++    val schema = control_text () val current = control_text ()
++    val closure = control_rows arena_limit (fn () => let
++      val a = control_text () val b = control_text () in (a,b) end)
++    val namespace = control_rows arena_limit (fn () => let
++      val a = control_text () val b = control_text ()
++      val c = control_text () in (a,b,c) end)
++    val session = case u () of 0 => NONE | 1 => SOME (control_text ())
++      | _ => malformed "session capability tag"
++    in {descriptor_version=dv,identity_version=iv,kernel_version=kv,
++      schema=schema,current_theory=current,closure=closure,
++      namespace=namespace,session=session} : C.descriptor end
++  val descriptors = vector_rows 8192 descriptor
++  val _ = bound (#position r () <= control_limit) "ControlBytes"
++  val prior = ref ""
++  val expanded = ref 0
++  fun front () = let
++    val n = u () val k = u ()
++    val _ = require (n <= size (!prior)) "string prefix length"
++    val _ = bound (n+k+4 <= wire_limit-20 - !expanded)
++      "expanded strings"
++    val suffix = #take r k
++    val _ = require (k=0 orelse n=size (!prior) orelse
++      String.sub (!prior,n) <> String.sub (suffix,0))
++      "nonlongest string prefix"
++    val s = String.substring (!prior,0,n) ^ suffix
++    val _ = expanded := !expanded+4+size s
++    val _ = prior := s
++    in s end
++  val strings = vector_rows arena_limit front
++  val string_set = Array.array (65536,[] : string list)
++  val string_step = work_counter "string equality"
++  val _ = Vector.app (fn s => let val n = size s
++    val k = (n+(if n=0 then 0 else
++      97*Char.ord (String.sub (s,n div 2))+
++      313*Char.ord (String.sub (s,n-1)))) mod 65536
++    val bucket = Array.sub (string_set,k)
++    in require (not (List.exists (fn t => (string_step (); s=t)) bucket))
++      "duplicate string";
++      Array.update (string_set,k,s::bucket) end) strings
++  val next_string = ref 0
++  fun string_id () = let val id = u ()
++    val _ = ignore (at strings id)
++    val _ = require (id <= !next_string) "string first-encounter order"
++    val _ = if id= !next_string then next_string := id+1 else ()
++    in id end
++  fun str () = at strings (string_id ())
++  val compiled_strings = Array.array (Vector.length strings,NONE)
++  val needed_features = Flags.array (Vector.length strings,false)
++  fun pair () = let val a = u () val b = u () in (a,b) end
++  fun key () = case #take r 1 of
++      "v" => TyVar (str ())
++    | "t" => let val a = str () val b = str ()
++        val ns = rows arena_limit u in TyApp (a,b,ns) end
++    | "F" => let val a = str () val b = u () in Free (a,b) end
++    | "B" => Bound (pair ())
++    | "C" => let val a = str () val b = str () val c = u ()
++        in Const (a,b,c) end
++    | "A" => Apply (pair ()) | "L" => Abs (pair ())
++    | _ => malformed "recipe tag"
++  val arena = vector_rows arena_limit key
++  fun hint () = let val d = u () val n = u () val name = str ()
++    in (d,n,name) end
++  val hints = rows arena_limit hint
++  val goals = vector_rows arena_limit (fn () => let
++    val hs = rows arena_limit u val c = u () in (hs,c) end)
++  val compiled_documents = ref ([] : int list list)
++  fun document () = let val d = u () val c = str () val g = u ()
++    val features = ref []
++    fun next () = let val id = string_id ()
++      val _ = features := id:: !features
++      val _ = Flags.update (needed_features,id,true)
++      in at strings id end
++    val fs = rows (#features limits) next
++    val _ = compiled_documents := rev (!features):: !compiled_documents
++    in {descriptor=d,compatibility=c,goal=g,features=fs} : document end
++  val documents = vector_rows (#documents limits) document
++  fun proof () = let val d = u ()
++    val ps = rows (#premises limits) u
++    val provenance = rows arena_limit str
++    in {document=d,premises=ps,provenance=provenance} : proof end
++  val proofs = rows (#observations limits) proof
++  val _ = require (#done r ()) "body trailing bytes"
++  val _ = require (!next_string=Vector.length strings) "unused string"
++  val needed = Vector.foldri (fn (i,_,rest) =>
++    if Flags.sub (needed_features,i) then i::rest else rest) [] strings
++  val compiled = parallel (map (fn i => (i,P.feature (at strings i)))) needed
++  val _ = List.app (fn (i,f) => Array.update (compiled_strings,i,SOME f))
++    compiled
++  val ids = Vector.fromList (rev (!compiled_documents))
++  fun prepare (i,d : document) =
++    P.prepare_features (#features d,map
++      (fn j => valOf (Array.sub (compiled_strings,j))) (at ids i))
++    handle P.FeatureLimit s => raise Error (Limit s)
++      | P.FeatureFormat s => malformed s
++  val compiled = Vector.fromList (parallel (map prepare)
++    (Vector.foldri (fn (i,d,rest) => (i,d)::rest) [] documents))
++  in {descriptors=descriptors,arena=arena,hints=hints,goals=goals,
++      documents=documents,proofs=proofs,
++      compiled=SOME compiled} end
++
++(* Validation and quotas below use only neutral qualified syntax.
++   No Type/Term constructors, global lookup, or foreign placeholders. *)
++type inspection =
++  {goalbytes : int vector, goal_compare : int * int -> order,
++   document_compare : document * document -> order,
++   proof_compare : proof * proof -> order,
++   observations : int, documents : int, incidences : int, payload_bytes : int}
++fun inspect_order check_order (im : image) : inspection = let
++  val arena = #arena im
++  val n = Vector.length arena
++  val _ = bound (n <= arena_limit) "recipe arena"
++  val types = Flags.array (n,false)
++  val height = Array.array (n,0)
++  val need = Array.array (n,0)
++  val inferred = Array.array (n,~1)
++  val seen = node_intern ()
++  val synthetic = ref (Array.array (32,TyVar ""))
++  fun type_node i = if i<n then at arena i else Array.sub (!synthetic,i-n)
++  fun intern_type key = let val i = seen key
++    val j = i-n
++    in if j<0 then i else let val old = !synthetic
++      val _ = if j<Array.length old then () else let
++        val a = Array.array (2*Array.length old,TyVar "")
++        in Array.copy {src=old,dst=a,di=0}; synthetic := a end
++      in Array.update (!synthetic,j,key); i end end
++  val syntax_minimum = ref 0
++  fun child_height i j = (require (j>=0 andalso j<i) "recipe topology";
++    Array.sub (height,j))
++  val _ = Vector.appi (fn (i,key) => let
++    (* Every reachable canonical node is serialized at least once. Reject
++       expanded name amplification before type interning/comparison work. *)
++    val minimum = 1+(case key of TyVar s => size s
++      | TyApp (s,t,_) => size s+size t | Free (s,_) => size s
++      | Const (s,t,_) => size s+size t | _ => 0)
++    val _ = bound (minimum <= #payload_bytes limits - !syntax_minimum)
++      "syntax payload lower bound"
++    val _ = syntax_minimum := !syntax_minimum+minimum
++    val h = case key of TyVar _ => 0
++      | TyApp (_,_,args) => foldl (fn (j,h) =>
++          Int.max (h,child_height i j)) 0 args
++      | Free (_,t) => child_height i t
++      | Bound (_,t) => child_height i t
++      | Const (_,_,t) => child_height i t
++      | Apply (a,b) => Int.max (child_height i a,child_height i b)
++      | Abs (a,b) => Int.max (child_height i a,child_height i b)
++    val _ = bound (h < depth_limit) "syntax depth"
++    val _ = Array.update (height,i,h+1)
++    val _ = require (seen key=i) "duplicate recipe"
++    in Flags.update (types,i,case key of TyVar _ => true
++      | TyApp _ => true | _ => false) end) arena
++  (* Original type IDs already have exact canonical identity. Only inferred
++     abstraction types need extra recipes; do not rebuild a second type DAG. *)
++  fun child want j =
++    (require (Flags.sub (types,j)=want) "recipe sort"; j)
++  fun typ j = child true j
++  fun tm j = Array.sub (inferred,child false j)
++  val _ = Vector.appi (fn (i,key) => let
++    val (is_type,t,b) = case key of
++        TyVar _ => (true,i,0)
++      | TyApp (s,t,args) =>
++          (require (s <> "min" orelse
++            (t <> "fun" orelse length args=2) andalso
++            (t <> "bool" orelse null args)) "kernel type arity";
++           List.app (fn j => ignore (typ j)) args;
++           (true,i,0))
++      | Free (_,t) => (false,typ t,0)
++      | Bound (b,t) => (bound (b < depth_limit) "binder depth";
++          (false,typ t,b+1))
++      | Const (_,_,t) => (false,typ t,0)
++      | Apply (f,x) => let val ft = tm f val xt = tm x
++          val result = case type_node ft of TyApp ("min","fun",[a,b]) =>
++              (require (a=xt) "application domain type"; b)
++            | _ => malformed "application nonfunction"
++          in (false,result,Int.max (Array.sub (need,f),
++            Array.sub (need,x))) end
++      | Abs (t,b) => (false,intern_type
++          (TyApp ("min","fun",[typ t,tm b])),
++          Int.max (0,Array.sub (need,b)-1))
++    in Flags.update (types,i,is_type); Array.update (inferred,i,t);
++       Array.update (need,i,b) end) arena
++  fun term id = (ignore (at arena id);
++    require (not (Flags.sub (types,id))) "term reference sort"; id)
++  val tmcmp = recipe_term_compare (at arena)
++  fun goalcmp ((hs,c),(ks,d)) =
++    case list_compare tmcmp (hs,ks) of EQUAL => tmcmp (c,d)
++      | order => order
++  val checked = Flags.array (n,false)
++  val validate_step = work_counter "scope validation"
++  fun scoped bs id =
++    if Array.sub (need,id)=0 andalso Flags.sub (checked,id) then () else let
++      val _ = validate_step ()
++      val _ = case at arena id of
++          Bound (k,t) => (require (k < length bs) "escaping bound variable";
++            require (Array.sub (inferred,t)=List.nth (bs,k))
++              "bound variable type")
++        | Apply (f,x) => (scoped bs f; scoped bs x)
++        | Abs (t,b) => scoped (Array.sub (inferred,t)::bs) b
++        | Free _ => () | Const _ => ()
++        | _ => malformed "term domain"
++      in if Array.sub (need,id)=0 then Flags.update (checked,id,true)
++        else () end
++  val boolean = intern_type (TyApp ("min","bool",[]))
++  (* Canonical unique nodes make numeric child tuples an EXACT equality
++     key. Semantic ordering is needed only for ordered wire sets. *)
++  val goal_table = ref (dempty (pair_compare
++    (list_compare Int.compare) Int.compare))
++  val _ = Vector.app (fn (hs,c) => let
++    val _ = List.app (fn t => ignore (term t)) (c::hs)
++    val _ = require (strict tmcmp hs) "hypothesis order/set"
++    val _ = List.app (fn t =>
++      (require (Array.sub (inferred,t)=boolean) "nonboolean goal";
++       require (Array.sub (need,t)=0) "open goal"; scoped [] t)) (c::hs)
++    val g = (hs,c)
++    val _ = require (not (dmem g (!goal_table))) "duplicate goal"
++    in goal_table := dadd g () (!goal_table) end) (#goals im)
++  fun measure_chunk chunk = let
++  (* Local reference frames are at most nine bytes: the arena has at most
++     seven decimal ID digits. Byte scratch avoids eight full word arrays per
++     worker. Stamps wrap only after clearing ALL marks. *)
++  val marks = Word8Array.array (n,0w0)
++  val refs = Word8Array.array (n,0w0)
++  val stamp = ref 0
++  val goal_minimum = ref 0
++  fun measure (hs,c) = let
++    val _ = if !stamp=255 then
++        (Word8Array.modify (fn _ => 0w0) marks; stamp := 1)
++      else stamp := !stamp+1
++    val current = Word8.fromInt (!stamp)
++    val counter = ref 0 val bytes = ref (size "5:nodes")
++    fun reference id = if Word8Array.sub (marks,id)=current then
++      Word8.toInt (Word8Array.sub (refs,id)) else let
++      fun binary a b = let val x = reference a val y = reference b
++        in frame_size (3+x+y) end
++      val k = case at arena id of
++          TyVar s => frame_size (3+text_size s)
++        | TyApp (s,t,args) => frame_size
++            (foldl (fn (a,k) => reference a+k)
++              (3+text_size s+text_size t) args)
++        | Free (s,t) => frame_size (3+text_size s+reference t)
++        | Bound (b,t) => frame_size
++            (3+frame_size (digits b)+reference t)
++        | Const (s,t,ty) => frame_size
++            (3+text_size s+text_size t+reference ty)
++        | Apply (a,b) => binary a b | Abs (a,b) => binary a b
++      val r = 2+digits (!counter)
++      val _ = bound (k <= #payload_bytes limits - !bytes) "goal bytes"
++      in counter := !counter+1; bytes := !bytes+k;
++         Word8Array.update (marks,id,current);
++         Word8Array.update (refs,id,Word8.fromInt r); r end
++    val h = foldl (fn (t,k) => reference t+k) (size "3:hyp") hs
++    val c = reference c
++    val result = size "8:goal-dag"+frame_size (!bytes)+frame_size h+c
++    (* Every retained goal is charged in at least one document or premise.
++       This lower bound aborts pathological shared-DAG expansion BEFORE
++       measuring an unbounded collection of otherwise small wire roots. *)
++    val _ = bound (result <= #payload_bytes limits - !goal_minimum)
++      "goal payload lower bound"
++    val _ = goal_minimum := !goal_minimum+result
++    in result end
++  in map measure chunk end
++  val goalbytes = Vector.fromList (parallel measure_chunk
++    (Vector.foldr (op ::) [] (#goals im)))
++  val _ = Vector.foldl (fn (k,total) =>
++    (bound (k <= #payload_bytes limits-total) "goal payload lower bound";
++     k+total)) 0 goalbytes
++  val descriptors = #descriptors im
++  val _ = bound (Vector.length descriptors <= 8192) "descriptors"
++  val descriptor_keys = Vector.map C.descriptor_identity descriptors
++  val _ = require (strict text_compare (Vector.foldr (op ::) []
++    descriptor_keys)) "descriptor order/set"
++  val control = ref (size (U.u (Vector.length descriptors))+
++    size (U.u (length (#hints im))))
++  val _ = Vector.app (fn (d : C.descriptor) => let
++    val _ = if #descriptor_version d=1 andalso #identity_version d=1
++        andalso #kernel_version d=1 then () else
++      raise Error (Unsupported "descriptor/identity/kernel version")
++    (* These match hhLearnDelta.context's nonempty schema/name contract;
++       native revision IDs below have no corresponding nonempty contract. *)
++    val _ = require (#schema d <> "" andalso #current_theory d <> "")
++      "empty descriptor field"
++    fun distinct xs = length (sorted_set String.compare xs)=length xs
++    val _ = require (distinct (map #1 (#closure d))) "closure duplicates"
++    val _ = require (not (List.exists (fn (name,_) =>
++      name= #current_theory d) (#closure d))) "current theory in closure"
++    val _ = require (distinct (map #1 (#namespace d))) "namespace aliases"
++    (* Theory IDs are exact native (name,hash) pairs. In particular min's
++       native hash is ""; it is data, not an absent revision or a sentinel.
++       Only activation compares these IDs with the certified local closure. *)
++    val _ = List.app (fn (name,_) => require (name <> "")
++      "empty closure theory name") (#closure d)
++    val _ = List.app (fn (a,b,c) => require
++      (a <> "" andalso b <> "" andalso c <> "") "empty namespace entry")
++      (#namespace d)
++    val _ = case #session d of NONE => ()
++      | SOME s => require (s <> "") "empty session capability"
++    val k = size (descriptor_bytes d)
++    val _ = bound (k <= control_limit - !control) "ControlBytes"
++    in control := !control+k end) descriptors
++  fun doccmp (a : document,b : document) =
++    case text_compare (at descriptor_keys (#descriptor a),
++                       at descriptor_keys (#descriptor b)) of EQUAL =>
++    (case Int.compare (at goalbytes (#goal a),
++                       at goalbytes (#goal b)) of EQUAL =>
++      (case goalcmp (at (#goals im) (#goal a),
++                     at (#goals im) (#goal b)) of EQUAL =>
++        list_compare String.compare (#features a,#features b)
++      | order => order) | order => order)
++    | order => order
++  val docs = #documents im
++  val _ = bound (Vector.length docs <= #documents limits) "documents"
++  val _ = require (not check_order orelse
++    strict doccmp (Vector.foldr (op ::) [] docs)) "document order/set"
++  val used_descriptors = Array.array (Vector.length descriptors,false)
++  val used_goals = Array.array (Vector.length (#goals im),false)
++  val used_docs = Array.array (Vector.length docs,false)
++  val eligible_nodes = ref (dempty (pair_compare Int.compare Int.compare))
++  val single_eligible = if Vector.length descriptors=1 then
++    Flags.array (n,false) else Flags.array (0,false)
++  fun eligible d t = if Flags.length single_eligible>0 then
++      Flags.sub (single_eligible,t)
++    else dmem (d,t) (!eligible_nodes)
++  fun mark_eligible d t = if Flags.length single_eligible>0 then
++      Flags.update (single_eligible,t,true)
++    else eligible_nodes := dadd (d,t) () (!eligible_nodes)
++  val payload = ref 0 val incidences = ref 0
++  fun charge k = (bound (k <= #payload_bytes limits - !payload)
++    "PayloadBytes"; payload := !payload+k)
++  fun use_goal g = (ignore (at (#goals im) g);
++    Array.update (used_goals,g,true))
++  val _ = Vector.appi (fn (i,d : document) => let
++    val desc = at descriptors (#descriptor d)
++    val _ = Array.update (used_descriptors,#descriptor d,true)
++    val _ = use_goal (#goal d)
++    (* Original pure labels are quota/provenance data, NOT authority or
++       cross-process identity. Exact descriptor references decide identity. *)
++    val label = #compatibility d
++    val label_prefix = "certified-revision:"
++    val _ = require (size label=size label_prefix+10 andalso
++      String.isPrefix label_prefix label andalso
++      List.all Char.isDigit (String.explode
++        (String.extract (label,size label_prefix,NONE))))
++      "noncanonical source revision label"
++    val fs = case #compiled im of SOME v => let val f = at v i
++        val _ = require (P.matches_features f (#features d))
++          "compiled feature set mismatch"
++        in P.feature_bytes f end
++      | NONE => (require (strict String.compare (#features d))
++          "feature order/set";
++          bound (length (#features d) <= #features limits) "features";
++          foldl (fn (s,k) => text_size s+k) (text_size "features")
++            (#features d))
++    in charge (text_size "document"+text_size (#compatibility d)+
++      text_size (#schema desc)+frame_size (at goalbytes (#goal d))+
++      frame_size fs) end) docs
++  fun goalidcmp (a,b) = goalcmp (at (#goals im) a,at (#goals im) b)
++  fun proofcmp (a : proof,b : proof) = case Int.compare
++      (#document a,#document b) of EQUAL =>
++        list_compare goalidcmp (#premises a,#premises b) | order => order
++  val _ = require (not check_order orelse strict proofcmp (#proofs im))
++    "proof order/set"
++  val _ = if not check_order then () else ignore (parallel (fn chunk => let
++    val cmp = recipe_term_compare (at arena)
++    fun compare (a,b) = let val (hs,c) = at (#goals im) a
++      val (ks,d) = at (#goals im) b
++      in case list_compare cmp (hs,ks) of EQUAL => cmp (c,d)
++        | order => order end
++    in map (fn (p : proof) => require (strict compare (#premises p))
++      "premise order/set") chunk end) (#proofs im))
++  val _ = bound (length (#proofs im) <= #observations limits) "observations"
++  val premise_set = Flags.array (Vector.length (#goals im),false)
++  val _ = List.app (fn (p : proof) => let
++    val doc = at docs (#document p)
++    val _ = Array.update (used_docs,#document p,true)
++    val _ = bound (length (#premises p) <= #premises limits) "premises"
++    val _ = require (not (null (#provenance p)) andalso
++      strict text_compare (#provenance p)) "provenance order/set"
++    val k = length (#features doc)*length (#premises p)
++    val _ = bound (k <= #incidences limits) "proof incidences"
++    val _ = bound (k <= #total_incidences limits - !incidences)
++      "total incidences"
++    val _ = incidences := !incidences+k
++    val _ = charge (8*(1+length (#premises p)))
++    val _ = List.app (charge o text_size) (#provenance p)
++    val _ = List.app (fn g =>
++      (use_goal g;
++       (case at (#goals im) g of ([],c) =>
++          mark_eligible (#descriptor doc) c
++        | _ => ());
++       if Flags.sub (premise_set,g) then () else
++         (Flags.update (premise_set,g,true);
++          charge (frame_size (at goalbytes g))))) (#premises p)
++    in () end) (#proofs im)
++  val _ = Array.app (fn b => require b "unreferenced descriptor")
++    used_descriptors
++  val _ = Array.app (fn b => require b "unreferenced goal") used_goals
++  val _ = Array.app (fn b => require b "unreferenced document") used_docs
++  val reached = Flags.array (n,false)
++  val _ = Vector.app (fn (hs,c) => List.app
++    (fn t => Flags.update (reached,t,true)) (c::hs)) (#goals im)
++  fun reach i = if i < 0 then () else
++    (require (Flags.sub (reached,i)) "unreachable recipe";
++     children (fn j => Flags.update (reached,j,true)) (at arena i);
++     reach (i-1))
++  val _ = reach (n-1)
++  val hint_seen = ref (dempty (pair_compare Int.compare Int.compare))
++  val hint_aliases = ref (dempty (pair_compare Int.compare String.compare))
++  val _ = require (strict hint_compare (#hints im)) "hint order/set"
++  val _ = List.app (fn (d,t,name) => let
++    val _ = ignore (at descriptors d)
++    val _ = ignore (term t)
++    val eligible = eligible d t
++    val _ = require (eligible andalso name <> "") "nonpremise hint"
++    val _ = require ((String.isPrefix "$fact:" name andalso size name>6)
++      orelse List.exists (fn (alias,_,_) => alias=name)
++        (#namespace (at descriptors d))) "hint absent from descriptor namespace"
++    val _ = require (not (dmem (d,t) (!hint_seen))) "duplicate hint node"
++    val _ = hint_seen := dadd (d,t) () (!hint_seen)
++    val _ = require (not (dmem (d,name) (!hint_aliases)))
++      "binding hints contradict each other"
++    val _ = hint_aliases := dadd (d,name) () (!hint_aliases)
++    val k = size (U.u d)+size (U.u t)+size (U.text name)
++    val _ = bound (k <= control_limit - !control) "ControlBytes"
++    in control := !control+k end) (#hints im)
++  (* Type arities are checked separately per descriptor. A foreign revision
++     may have another arity; one closure cannot contradict itself. *)
++  val roots = Array.array (Vector.length descriptors,[] : int list)
++  val _ = Vector.app (fn (d : document) => Array.update
++    (roots,#descriptor d,#goal d :: Array.sub (roots,#descriptor d))) docs
++  val _ = List.app (fn (p : proof) => let
++    val d = #descriptor (at docs (#document p))
++    in Array.update (roots,d,List.revAppend
++      (#premises p,Array.sub (roots,d))) end) (#proofs im)
++  val visits = Array.array (n,~1)
++  val _ = Vector.appi (fn (d,_) => let
++    val arities = ref (dempty (pair_compare String.compare String.compare))
++    val step = work_counter "arity validation"
++    fun visit t = if Array.sub (visits,t)=d then () else let
++      val _ = step () val _ = Array.update (visits,t,d)
++      val _ = case at arena t of TyApp (s,name,args) =>
++        (case Redblackmap.peek (!arities,(s,name)) of
++          NONE => arities := dadd (s,name) (length args) (!arities)
++        | SOME k => require (k=length args) "inconsistent type arity")
++        | _ => ()
++      in children visit (at arena t) end
++    fun goal g = let val (hs,c) = at (#goals im) g
++      in List.app visit (c::hs) end
++    val _ = List.app goal (Array.sub (roots,d))
++    in () end) descriptors
++  in {goalbytes=goalbytes,goal_compare=goalidcmp,
++      document_compare=doccmp,proof_compare=proofcmp,
++      observations=length (#proofs im),documents=Vector.length docs,
++      incidences= !incidences,payload_bytes= !payload} end
++
++fun inspect im = inspect_order true im
++
++(* Canonical numbering is independent of acquisition history: ordered
++   documents, then ordered proofs/premises; hypotheses before conclusion;
++   constructor children before parents. This is also the parser's oracle. *)
++fun canonicalize (im : image) = let
++  val translated = Array.array (Vector.length (#arena im),~1)
++  val nodes = ref ([] : node list)
++  val count = ref 0
++  fun node id = if Array.sub (translated,id) >= 0 then
++      Array.sub (translated,id)
++    else let
++      val key = translate node (at (#arena im) id)
++      val n = !count
++      in count := n+1; nodes := key :: !nodes;
++        Array.update (translated,id,n); n end
++  val goal_ids = Array.array (Vector.length (#goals im),~1)
++  val goals = ref ([] : goal list)
++  val next_goal = ref 0
++  fun goal id = if Array.sub (goal_ids,id) >= 0 then
++      Array.sub (goal_ids,id)
++    else let
++      val (hs,c) = at (#goals im) id
++      val hs = map node hs val c = node c
++      val n = !next_goal
++      in next_goal := n+1; goals := (hs,c) :: !goals;
++        Array.update (goal_ids,id,n); n end
++  val documents = Vector.map (fn (d : document) =>
++    {descriptor= #descriptor d,compatibility= #compatibility d,
++     goal=goal (#goal d),features= #features d} : document) (#documents im)
++  val proofs = map (fn (p : proof) =>
++    {document= #document p,premises=map goal (#premises p),
++     provenance= #provenance p} : proof) (#proofs im)
++  val hints = Listsort.sort hint_compare
++    (map (fn (d,n,s) => (d,Array.sub (translated,n),s)) (#hints im))
++  in {descriptors= #descriptors im,arena=Vector.fromList (rev (!nodes)),
++    hints=hints,goals=Vector.fromList (rev (!goals)),
++    documents=documents,proofs=proofs,compiled= #compiled im} : image end
++
++fun normalize (im : image) = let
++  val descriptor_keys = Vector.map C.descriptor_identity (#descriptors im)
++  val descriptor_order = Listsort.sort
++    (fn ((_,i),(_,j)) => text_compare
++      (at descriptor_keys i,at descriptor_keys j))
++    (Vector.foldri (fn (i,d,rest) => (d,i)::rest) [] (#descriptors im))
++  val descriptor_ids = Array.array (length descriptor_order,0)
++  val descriptors = Vector.fromList (map #1 descriptor_order)
++  fun number_descriptors _ [] = ()
++    | number_descriptors i ((_,old)::rest) =
++        (Array.update (descriptor_ids,old,i); number_descriptors (i+1) rest)
++  val _ = number_descriptors 0 descriptor_order
++  fun did d = Array.sub (descriptor_ids,d)
++  fun doc_key (d : document) =
++    (did (#descriptor d),#compatibility d,#goal d,#features d)
++  fun key_compare ((d,_,g,fs),(e,_,h,gs)) =
++    case Int.compare (d,e) of EQUAL =>
++      (case Int.compare (g,h) of EQUAL =>
++        list_compare String.compare (fs,gs) | order => order)
++    | order => order
++  val doc_ids = Array.array (Vector.length (#documents im),0)
++  val doc_table = ref (dempty key_compare)
++  val doc_rows = ref ([] : document list)
++  val _ = Vector.appi (fn (old,d) => let
++    val k as (id,c,g,fs) = doc_key d
++    val slot = case Redblackmap.peek (!doc_table,k) of SOME n => n
++      | NONE => let val n = Redblackmap.numItems (!doc_table)
++          val row : document = {descriptor=id,compatibility=c,
++            goal=g,features=fs}
++          in doc_table := dadd k n (!doc_table);
++            doc_rows := row :: !doc_rows; n end
++    in Array.update (doc_ids,old,slot) end) (#documents im)
++  fun proof_key (p : proof) =
++    (Array.sub (doc_ids,#document p),sorted_set Int.compare (#premises p))
++  val proofs = ref (dempty
++    (pair_compare Int.compare (list_compare Int.compare)))
++  val last_duplicate = ref false
++  val _ = List.app (fn p => let val k = proof_key p
++    val previous = Redblackmap.peek (!proofs,k)
++    val _ = last_duplicate := Option.isSome previous
++    val old = case previous of NONE => [] | SOME ps => ps
++    in proofs := dadd k (sorted_set text_compare
++      (#provenance p @ old)) (!proofs) end) (#proofs im)
++  val hints = Listsort.sort hint_compare
++    (map (fn (d,n,s) => (did d,n,s)) (#hints im))
++  val docs = Vector.fromList (rev (!doc_rows))
++  val ps = map (fn ((d,gs),provs) =>
++    {document=d,premises=gs,provenance=provs} : proof) (dlist (!proofs))
++  val provisional : image = {descriptors=descriptors,arena= #arena im,
++    goals= #goals im,hints=hints,documents=docs,proofs=ps,compiled=NONE}
++  val info = inspect_order false provisional
++  val ordered = Listsort.sort (fn ((d,_),(e,_)) =>
++    #document_compare info (d,e))
++    (Vector.foldri (fn (i,d,rest) => (d,i)::rest) [] docs)
++  val final_ids = Array.array (Vector.length docs,0)
++  fun number _ [] = () | number n ((_,old)::rest) =
++    (Array.update (final_ids,old,n); number (n+1) rest)
++  val _ = number 0 ordered
++  val ps = map (fn (p : proof) =>
++    {document=Array.sub (final_ids,#document p),
++     premises=Listsort.sort (#goal_compare info) (#premises p),
++     provenance= #provenance p} : proof) ps
++  fun proof_compare (a : proof,b : proof) =
++    case Int.compare (#document a,#document b) of EQUAL =>
++      list_compare (#goal_compare info) (#premises a,#premises b)
++    | order => order
++  val result : image = {descriptors=descriptors,arena= #arena im,
++    goals= #goals im,hints=hints,
++    documents=Vector.fromList (map #1 ordered),
++    proofs=Listsort.sort proof_compare ps,compiled=NONE}
++  val result = canonicalize result
++  val final_info = inspect result
++  in (result,final_info,!last_duplicate) end
++
++val fact_hint_prefix = "$fact:"
++fun merge_natives cert (im : image)
++    (input : (C.descriptor * string * P.native_entry) list) = let
++  val b = arena_builder (#arena im)
++  val descriptors = ref (Vector.foldl (op ::) [] (#descriptors im))
++  val descriptor_count = ref (Vector.length (#descriptors im))
++  val descriptor_table = ref (dempty text_compare)
++  val _ = Vector.appi (fn (i,d) => descriptor_table :=
++    dadd (C.descriptor_identity d) i (!descriptor_table)) (#descriptors im)
++  val descriptor_cache = ref ([] : (C.descriptor * int) list)
++  fun descriptor_id desc =
++    case List.find (fn (d,_) => PolyML.pointerEq (d,desc))
++        (!descriptor_cache) of SOME (_,i) => i
++    | NONE => let
++        val identity = C.descriptor_identity desc
++        val i = case Redblackmap.peek (!descriptor_table,identity) of
++            SOME i => i
++          | NONE => let val i = !descriptor_count
++              val _ = bound (i < 8192) "descriptors"
++              in descriptor_count := i+1; descriptors := desc :: !descriptors;
++                descriptor_table := dadd identity i (!descriptor_table); i end
++        val _ = descriptor_cache := (desc,i) :: !descriptor_cache
++        in i end
++  fun gcmp ((hs,c),(ks,d)) = case list_compare Int.compare (hs,ks) of
++    EQUAL => Int.compare (c,d) | order => order
++  val goals = ref (dempty gcmp)
++  val rows = ref (rev (Vector.foldr (op ::) [] (#goals im)))
++  val _ = Vector.appi (fn (i,g) => goals := dadd g i (!goals)) (#goals im)
++  fun goal (hs,c) = let
++    val hs = sorted_set (#compare b) (map (#term b) hs)
++    val c = #term b c val key = (hs,c)
++    in case Redblackmap.peek (!goals,key) of SOME i => i
++      | NONE => let val i = Redblackmap.numItems (!goals)
++          val _ = bound (i < arena_limit) "goal arena"
++          in goals := dadd key i (!goals); rows := key :: !rows; i end end
++  val docs = ref ([] : document list)
++  val proofs = ref ([] : proof list)
++  val next = ref (Vector.length (#documents im))
++  val premise_terms = ref (dempty Term.compare)
++  val current_identity = C.descriptor_identity (C.descriptor cert)
++  fun add (desc,label,r : P.native_entry) = let
++    val _ = bound (!next < arena_limit) "document construction arena"
++    val _ = require (#compatibility r=label andalso #schema r= #schema desc)
++      "observation is not in certified revision/schema"
++    val did = descriptor_id desc
++    val g = goal (#goal r) val ps = map goal (#premises r)
++    val _ = if C.descriptor_identity desc <> current_identity then () else
++      List.app (fn ([],c) => premise_terms :=
++          dadd c (did,#term b c) (!premise_terms)
++        | _ => ()) (#premises r)
++    val doc : document = {descriptor=did,compatibility= #compatibility r,
++      goal=g,features= #features r}
++    val proof : proof = {document= !next,premises=ps,
++      provenance= #provenance r}
++    in next := !next+1; docs := doc :: !docs; proofs := proof :: !proofs end
++  val _ = List.app add input
++  val hint_table = ref (dempty (pair_compare Int.compare Int.compare))
++  fun hint (d,id,name) =
++    case Redblackmap.peek (!hint_table,(d,id)) of
++      SOME old => if String.compare (old,name)=LESS then () else
++        hint_table := dadd (d,id) name (!hint_table)
++    | NONE => hint_table := dadd (d,id) name (!hint_table)
++  val _ = List.app hint (#hints im)
++  (* Only native premises already visited above can acquire a hint. No
++     baseline-only recipe is added. This is an optional address into the
++     captured fact domain, distinct from raw ML aliases. *)
++  val _ = List.app (fn (name,th) => if null (hyp th) then
++      (case Redblackmap.peek (!premise_terms,concl th) of
++        SOME (d,id) => hint (d,id,fact_hint_prefix ^ name) | NONE => ())
++    else ()) (C.facts cert)
++  val hints = map (fn ((d,id),name) => (d,id,name)) (dlist (!hint_table))
++  val result : image = {descriptors=Vector.fromList (rev (!descriptors)),
++    arena= #snapshot b (),hints=hints,
++    goals=Vector.fromList (rev (!rows)),
++    documents=Vector.concat [#documents im,Vector.fromList (rev (!docs))],
++    proofs= #proofs im @ rev (!proofs),compiled=NONE}
++  in normalize result end
++fun merge_native cert im desc label row =
++  merge_natives cert im [(desc,label,row)]
++
++fun context_for cert =
++  (if C.current cert then () else
++     raise Error (IncompatibleActivation "certified capture changed");
++   L.context {environment=C.environment cert,
++     compatibility=C.compatibility cert,
++     schema=C.schema cert,facts=C.facts cert})
++
++(* Exact hint comparison is a proof of native/recipe identity, not trust in
++   the binding name, CRC, slot, descriptor text, or a subtree digest. *)
++fun materialize cert ctx token (im : image) goalbytes = let
++  (* Entry points already checked the certificate. All intervening work is
++     pure; publication below checks its immutable Context/namespace again. *)
++  val arena = #arena im val n = Vector.length arena
++  val enabled = Vector.map (C.compatible cert) (#descriptors im)
++  val hints : term option array = Array.array (n,NONE)
++  fun validate_chunk chunk = let
++  val step = work_counter "hint validation"
++  val type_witness : hol_type option array = Array.array (n,NONE)
++  fun index _ [] = NONE
++    | index v (b::bs) = if Term.term_eq v b then SOME 0
++      else Option.map (fn n => n+1) (index v bs)
++  fun check_type t id = case Array.sub (type_witness,id) of
++    SOME u => require (Type.compare (t,u)=EQUAL) "hint type witness"
++  | NONE => (step (); (case at arena id of
++      TyVar s => require (Type.is_vartype t andalso
++        Type.dest_vartype t=s) "hint type variable"
++    | TyApp (s,name,ns) => let val {Thy,Tyop,Args} = Type.dest_thy_type t
++        val _ = require (s=Thy andalso name=Tyop andalso
++          length ns=length Args) "hint qualified type"
++        in ListPair.appEq (fn (t,id) => check_type t id) (Args,ns) end
++    | _ => malformed "hint type sort");
++      Array.update (type_witness,id,SOME t))
++  fun check_term bs t id = (step (); case at arena id of
++      Free (s,ty) => let val (name,typ) = dest_var t
++        val _ = require (s=name andalso not (Option.isSome (index t bs)))
++          "hint free variable"
++        in check_type typ ty end
++    | Bound (i,ty) => (require (index t bs=SOME i) "hint bound index";
++        check_type (type_of t) ty)
++    | Const (s,name,ty) => let val {Thy,Name,Ty} = dest_thy_const t
++        val _ = require (s=Thy andalso name=Name) "hint qualified constant"
++        in check_type Ty ty end
++    | Apply (f,x) => (check_term bs (rator t) f;
++        check_term bs (rand t) x)
++    | Abs (ty,b) => let val (v,body) = dest_abs t
++        in check_type (type_of v) ty; check_term (v::bs) body b end
++    | _ => malformed "hint term sort")
++  fun one (id,t,name) =
++    (check_term [] t id; SOME (id,t,name))
++    handle Error (Format s) => if Option.isSome name then NONE
++      else raise Error (Format s)
++      | HOL_ERR e => if Option.isSome name then NONE else raise HOL_ERR e
++  in map one chunk end
++  val active_hints = List.filter (fn (d,_,_) => at enabled d) (#hints im)
++  val (facts,aliases) = List.partition (fn (_,_,name) =>
++    String.isPrefix fact_hint_prefix name) active_hints
++  fun resolved optional hs bindings = List.mapPartial
++    (fn ((_,id,name),binding) => case binding of
++      NONE => if optional then NONE else raise Error
++        (IncompatibleActivation "hint binding unavailable/changed")
++    | SOME th => SOME (id,concl th,if optional then SOME
++        (String.extract (name,size fact_hint_prefix,NONE)) else NONE))
++    (ListPair.zip (hs,bindings))
++  val checked = (if null facts then [] else
++    resolved true facts (C.resolve_facts cert
++      (map (fn (_,_,name) => String.extract
++        (name,size fact_hint_prefix,NONE)) facts))) @
++    (if null aliases then [] else
++      resolved false aliases (C.resolve_bindings cert (map #3 aliases)))
++  (* Facts are not part of the descriptor's namespace: another adopted
++     baseline may omit/re-alias them. Such hints simply fall back to the
++     complete saved syntax. Raw ML namespace hints retain their strict
++     descriptor-bound contract. Limits/interrupts are NEVER swallowed. *)
++  val validated = List.mapPartial I (parallel validate_chunk checked)
++  val fact_names = Array.array (n,NONE : string option)
++  val _ = List.app (fn (id,t,name) =>
++    (Array.update (hints,id,SOME t); Array.update (fact_names,id,name)))
++    validated
++  fun premise_name g = case at (#goals im) g of
++    ([],c) => Array.sub (fact_names,c) | _ => NONE
++  val types : hol_type option array = Array.array (n,NONE)
++  val terms : term option array = Array.array (n,NONE)
++  val expand = work_counter "native expansion"
++  fun typ id = case Array.sub (types,id) of SOME t => t
++    | NONE => let val _ = expand ()
++        val t = case at arena id of TyVar s => Type.mk_vartype s
++          | TyApp (s,name,ns) => Type.mk_thy_type
++              {Thy=s,Tyop=name,Args=map typ ns}
++          | _ => malformed "native type sort"
++        in Array.update (types,id,SOME t); t end
++  val free_names = Vector.foldl (fn (k,names) => case k of Free (s,_) =>
++    dadd s () names | _ => names) (dempty String.compare) arena
++  fun binder bs ty = let
++    fun choose name = let val _ = expand ()
++      val v = variant bs (mk_var (name,ty))
++      val (s,_) = dest_var v
++      in if dmem s free_names then choose (s ^ "'") else v end
++    in choose "__hhdelta" end
++  fun tm bs id = if null bs then
++    case Array.sub (terms,id) of SOME t => t
++    | NONE => let val t = case Array.sub (hints,id) of SOME t => t
++        | NONE => build bs id
++        in Array.update (terms,id,SOME t); t end
++    else build bs id
++  and build bs id = let val _ = expand ()
++    in case at arena id of
++        Free (s,t) => mk_var (s,typ t)
++      | Bound (k,t) => let val v = List.nth (bs,k)
++          val _ = require (Type.compare (type_of v,typ t)=EQUAL)
++            "native bound type"
++          in v end
++      | Const (s,name,t) => mk_thy_const {Thy=s,Name=name,Ty=typ t}
++      | Apply (f,x) => let val f = tm bs f val x = tm bs x
++          in mk_comb (f,x) end
++      | Abs (t,b) => let val v = binder bs (typ t)
++          val b = tm (v::bs) b in mk_abs (v,b) end
++      | _ => malformed "native term sort" end
++  val goals : Abbrev.goal option array =
++    Array.array (Vector.length (#goals im),NONE)
++  fun goal id = case Array.sub (goals,id) of SOME g => g
++    | NONE => let val (hs,c) = at (#goals im) id
++        (* Wire sets use neutral qualified order. Native consumers require
++           Term.compare order; neither order is an activation condition. *)
++        val hs = sorted_set Term.compare (map (tm []) hs)
++        val c = tm [] c
++        (* Every primitive was constructed in the current kernel, or came
++           from an exactly validated fresh certified binding. Composition
++           preserves freshness; the final Context guard covers mutation. *)
++        val g = (hs,c)
++        in Array.update (goals,id,SOME g); g end
++  val rows = List.mapPartial (fn (p : proof) => let
++    val d = at (#documents im) (#document p)
++    val descriptor = at (#descriptors im) (#descriptor d)
++    in if not (at enabled (#descriptor d)) then NONE else
++      SOME (({compatibility=C.compatibility cert,schema= #schema descriptor,
++        goal=goal (#goal d),features= #features d,
++        premises=map goal (#premises p),provenance= #provenance p}
++        : P.native_entry),at goalbytes (#goal d),
++        map (at goalbytes) (#premises p),
++        map premise_name (#premises p),
++        case #compiled im of NONE => NONE
++          | SOME v => SOME (at v (#document p))) end) (#proofs im)
++  val result = P.project_prepared ctx token rows
++  val _ = if C.current cert then () else
++    raise Error (IncompatibleActivation "capture changed during activation")
++  in result end
++  handle Error (Format s) => raise Error (IncompatibleActivation s)
++    | Error e => raise Error e
++    | Overflow => raise Error (Limit "activation arithmetic")
++    | Size => raise Error (Limit "activation allocation size")
++    | e => if General.exnName e = "Interrupt" then raise e
++      else if General.exnName e = "OutOfMemory" then
++        raise Error (Limit "activation allocation")
++      else raise Error (IncompatibleActivation (General.exnMessage e))
++
++type source_info = P.source * C.descriptor * string
++datatype delta = Delta of
++  {certified : C.certified_context, context : L.context,
++   sources : source_info list, projection : L.state, image : image,
++   goalbytes : int vector,
++   measurements : {observations : int, documents : int,
++                   incidences : int, payload_bytes : int}}
++fun measured (info : inspection) = {observations= #observations info,
++  documents= #documents info,incidences= #incidences info,
++  payload_bytes= #payload_bytes info}
++fun register_source cert ctx sources = let
++  val source = P.source_of_context ctx
++  in if List.exists (fn (s,_,_) => P.same_source (s,source)) sources then
++      sources else
++    (bound (length sources < arena_limit) "source capability arena";
++     (source,C.descriptor cert,C.compatibility cert)::sources) end
++fun candidate_with_info cert ctx token im (info : inspection) sources = let
++  val projection = materialize cert ctx token im (#goalbytes info)
++  in Delta {certified=cert,context=ctx,
++    sources=register_source cert ctx sources,
++    projection=projection,image=im,goalbytes= #goalbytes info,
++    measurements=measured info} end
++fun candidate cert ctx token im sources =
++  candidate_with_info cert ctx token im (inspect im) sources
++fun certify_context cert ctx =
++  if C.current cert andalso P.matches_context ctx
++      {environment=C.environment cert,compatibility=C.compatibility cert,
++       schema=C.schema cert,facts=C.facts cert} then ()
++  else raise Error (IncompatibleActivation "context/certificate mismatch")
++fun empty_from {certified_context=cert,context=ctx,epoch=token} =
++  protect (fn () => (certify_context cert ctx;
++    candidate cert ctx token empty_image [])) ()
++fun empty {certified_context=cert,epoch=token} =
++  empty_from {certified_context=cert,context=context_for cert,epoch=token}
++fun context (Delta d) = #context d
++fun uses_certificate cert (Delta d) = PolyML.pointerEq (cert,#certified d)
++fun projection (Delta d) = #projection d
++fun epoch d = L.epoch (projection d)
++fun usage (Delta d) = let val m = #measurements d
++  in {observations= #observations m,documents= #documents m,
++    incidences= #incidences m,payload_bytes= #payload_bytes m,
++    active= #active (L.usage (#projection d))} end
++fun inactive_reasons (Delta d) = let
++  val im = #image d val cert = #certified d
++  val enabled = Vector.map (C.compatible cert) (#descriptors im)
++  fun reason (i,p : proof) = let
++    val doc = at (#documents im) (#document p)
++    val desc = at (#descriptors im) (#descriptor doc)
++    val why = if #schema desc <> C.schema cert then
++        SOME "feature schema changed"
++      else if not (at enabled (#descriptor doc)) then
++        SOME "theory revision/closure or owning session changed" else NONE
++    in Option.map (fn why => ("@inert:" ^ Int.toString i,why)) why end
++  val foreign = List.mapPartial reason
++    (ListPair.zip (List.tabulate (length (#proofs im),fn i => i),#proofs im))
++  in foreign @ L.inactive_reasons (#projection d) end
++val no_work : L.work =
++  {observations=0,premises=0,cells=0,features=0,library=0}
++fun add {epoch=token,observation=obs} (prior as Delta d) =
++  let
++    val _ = if token=epoch prior then () else
++      raise Error (Format "stale owner epoch")
++    val source = P.source_of_observation obs
++    val (_,desc,label) = case List.find (fn (s,_,_) =>
++        P.same_source (s,source)) (#sources d) of SOME row => row
++      | NONE => malformed "observation has no certified source capability"
++    val compatible = C.compatible (#certified d) desc
++    val transition = if compatible then
++        L.add {epoch=token,observation=obs} (#projection d)
++      else {state= #projection d,
++        outcome=L.Incompatible "certified revision/schema/session changed",
++        work={observations=1,premises=0,cells=0,features=0,library=0}}
++  in case #outcome transition of L.Rejected _ =>
++      {delta=prior,outcome= #outcome transition,work=no_work}
++    | outcome => let
++        val (im,info,_) = protect
++          (merge_native (#certified d) (#image d) desc label)
++          (P.observation_entry obs)
++        val duplicate = #observations info=
++          #observations (#measurements d)
++        val result = Delta {certified= #certified d,context= #context d,
++          sources= #sources d,projection= #state transition,image=im,
++          goalbytes= #goalbytes info,measurements=measured info}
++        in {delta=result,outcome=if duplicate then L.Duplicate else outcome,
++          work= #work transition} end
++  end handle Error cause =>
++    {delta=prior,outcome=L.Rejected
++      (if token <> epoch prior then L.StaleEpoch else case cause of
++        Limit s => L.Limit s | Format s => L.Invalid s
++      | Unsupported s => L.Invalid s
++      | IncompatibleActivation s => L.Invalid s),work=no_work}
++fun add_batch {epoch=token,observations} (prior as Delta d) = let
++  val _ = require (token=epoch prior) "stale owner epoch"
++  val _ = bound (length observations <= #increment limits) "update increment"
++  fun source obs = case List.find (fn (s,_,_) =>
++      P.same_source (s,P.source_of_observation obs)) (#sources d) of
++      SOME (_,desc,label) => (desc,label,P.observation_entry obs)
++    | NONE => malformed "observation has no certified source capability"
++  val rows = map source observations
++  val paired = ListPair.zip (observations,rows)
++  val compatibility_cache = ref ([] : (P.source * bool) list)
++  fun enabled obs desc = let val s = P.source_of_observation obs
++    in case List.find (fn (t,_) => P.same_source (s,t))
++        (!compatibility_cache) of SOME (_,b) => b
++      | NONE => let val b = C.compatible (#certified d) desc
++          in compatibility_cache := (s,b) :: !compatibility_cache; b end end
++  val compatible = List.mapPartial (fn (obs,(desc,_,_)) =>
++    if enabled obs desc then SOME obs else NONE) paired
++  val transition = L.add_batch {epoch=token,observations=compatible}
++    (#projection d)
++  in case #outcome transition of L.Rejected r =>
++      {delta=prior,outcome=L.Rejected r,work=no_work}
++    | native_outcome => if null observations then
++        {delta=prior,outcome=L.Accepted,work=no_work}
++      else let
++        val (im,info,last_duplicate) =
++          protect (merge_natives (#certified d) (#image d)) rows
++        val last_compatible = enabled (List.last observations)
++          (#1 (List.last rows))
++        val outcome = if last_compatible then native_outcome
++          else if last_duplicate then L.Duplicate else
++            L.Incompatible "certified revision/schema/session changed"
++        val w = #work transition
++        val work : L.work = {observations=length observations,
++          premises= #premises w,cells= #cells w,
++          features= #features w,library= #library w}
++        val result = Delta {certified= #certified d,context= #context d,
++          sources= #sources d,projection= #state transition,image=im,
++          goalbytes= #goalbytes info,measurements=measured info}
++        in {delta=result,outcome=outcome,work=work} end
++  end handle Error cause =>
++    {delta=prior,outcome=L.Rejected
++      (if token <> epoch prior then L.StaleEpoch else case cause of
++        Limit s => L.Limit s | Format s => L.Invalid s
++      | Unsupported s => L.Invalid s
++      | IncompatibleActivation s => L.Invalid s),work=no_work}
++fun reset (Delta d) = Delta {certified= #certified d,context= #context d,
++  sources=register_source (#certified d) (#context d) [],
++  projection= #state (L.reset (#projection d)),image=empty_image,
++  goalbytes=Vector.fromList [],
++  measurements={observations=0,documents=0,incidences=0,payload_bytes=0}}
++fun recontext_from {certified_context=cert,context=ctx} (prior as Delta d) =
++  protect (fn () => (certify_context cert ctx;
++    if uses_certificate cert prior andalso
++       P.same_source (P.source_of_context ctx,
++         P.source_of_context (#context d)) then prior else let
++      (* The immutable image was fully validated on construction/load.
++         Recontext changes eligibility, never syntax or byte quotas. *)
++      val projection = materialize cert ctx (L.epoch (#projection d))
++        (#image d) (#goalbytes d)
++      in Delta {certified=cert,context=ctx,
++        sources=register_source cert ctx (#sources d),projection=projection,
++        image= #image d,goalbytes= #goalbytes d,
++        measurements= #measurements d} end)) ()
++fun recontext cert prior = recontext_from
++  {certified_context=cert,context=context_for cert} prior
++fun encode (Delta d) = protect (envelope o encode_body) (#image d)
++fun checked_image bytes = let
++  val body = unwrap bytes
++  val im = parse body
++  val info = inspect im
++  (* Check the canonical traversal directly, without rendering a second
++     copy of every field. parse already checked exact primitive framing,
++     unique first-encounter strings, and inspect checked semantic set order. *)
++  val nodes = Flags.array (Vector.length (#arena im),false)
++  val goals = Flags.array (Vector.length (#goals im),false)
++  val next_node = ref 0 val next_goal = ref 0
++  fun node id = if Flags.sub (nodes,id) then () else
++    (children node (at (#arena im) id);
++     require (id= !next_node) "noncanonical recipe numbering";
++     next_node := id+1; Flags.update (nodes,id,true))
++  fun goal id = if Flags.sub (goals,id) then () else let
++    val (hs,c) = at (#goals im) id
++    val _ = List.app node hs val _ = node c
++    in require (id= !next_goal) "noncanonical goal numbering";
++      next_goal := id+1; Flags.update (goals,id,true) end
++  val _ = Vector.app (fn (d : document) => goal (#goal d)) (#documents im)
++  val _ = List.app (fn (p : proof) => List.app goal (#premises p))
++    (#proofs im)
++  in (im,info) end
++fun validate bytes = protect (fn b => ignore (checked_image b)) bytes
++fun decode_with_context
++    {bytes,certified_context=cert,context=ctx,fresh_owner_epoch=token} =
++  protect (fn () => let
++    val _ = certify_context cert ctx
++    val (im,info) = checked_image bytes
++    in candidate_with_info cert ctx token im info [] end) ()
++fun decode {bytes,certified_context=cert,fresh_owner_epoch=token} =
++  protect (fn () => let val (im,info) = checked_image bytes
++    val ctx = context_for cert
++    in candidate_with_info cert ctx token im info [] end) ()
++
++
++end
+diff --git a/src/holyhammer/slice-oracle/selftest.sml b/src/holyhammer/slice-oracle/selftest.sml
+new file mode 100644
+index 0000000000000000000000000000000000000000..da128f921fd1984e730cded1c2ae8b82ea46f756
+--- /dev/null
++++ b/src/holyhammer/slice-oracle/selftest.sml
+@@ -0,0 +1,57 @@
++(* Private independent comparison against the frozen pre-slice codec. *)
++val _ = load "hhDeltaCodec";
++val _ = load "OldDeltaCodec";
++val _ = load "hhDeltaCodecSelftest";
++open HolKernel boolLib testutils
++structure A = OldDeltaCodec
++structure B = hhDeltaCodec
++structure F = hhDeltaCodecSelftest
++structure C = hhDeltaContext
++fun check label b = (tprint label; if b then OK () else die label)
++fun old_status bytes =
++  (A.validate bytes; "ok") handle A.Error (A.Format s) => "Format:" ^ s
++   | A.Error (A.Unsupported s) => "Unsupported:" ^ s
++   | A.Error (A.IncompatibleActivation s) => "Activation:" ^ s
++   | A.Error (A.Limit s) => "Limit:" ^ s
++fun new_status bytes =
++  (B.validate bytes; "ok") handle B.Error (B.Format s) => "Format:" ^ s
++   | B.Error (B.Unsupported s) => "Unsupported:" ^ s
++   | B.Error (B.IncompatibleActivation s) => "Activation:" ^ s
++   | B.Error (B.Limit s) => "Limit:" ^ s
++fun equal bytes = old_status bytes = new_status bytes
++fun edit s i value = String.substring (s,0,i) ^ String.str (Char.chr value) ^
++  String.extract (s,i+1,NONE)
++val good = F.foreign ()
++val _ = check "slice oracle validates same foreign fixture"
++  (old_status good="ok" andalso new_status good="ok")
++val truncations = List.tabulate (size good,fn i => String.substring (good,0,i))
++val _ = check "slice oracle agrees on every whole-envelope truncation"
++  (List.all equal truncations)
++val body = String.substring (good,12,size good-20)
++val bodyslices = List.tabulate (size body,fn i =>
++  F.envelope (String.substring (body,0,i)))
++val _ = check "slice oracle agrees on CRC-valid body truncations"
++  (List.all equal bodyslices)
++val variants = [0,1,127,128,255]
++val _ = check "slice oracle agrees on CRC-valid byte mutations"
++  (List.all (fn i => List.all (fn value =>
++     equal (F.envelope (edit body i value))) variants)
++    (List.tabulate (size body,fn i => i)))
++val _ = check "slice oracle agrees on complete-wire byte mutations"
++  (List.all (fn i => List.all (fn value => equal (edit good i value))
++     variants) (List.tabulate (size good,fn i => i)))
++val _ = check "slice oracle agrees on length/version/u32 boundaries"
++  (List.all (equal o F.envelope)
++     ["", "\000", "\001\001", "\128", "\128\000",
++      "\255\255\255\255\016", "\001\002", "\001\001\002"])
++val _ = Theory.new_theory "SliceOracle";
++val facts = [("a",arithmeticTheory.ADD_CLAUSES),("b",TRUTH)]
++val cert = C.capture {schema="slice-oracle-v1",facts=facts}
++val current = B.empty {certified_context=cert,epoch=9}
++val bytes = B.encode current
++val previous = A.decode {bytes=bytes,certified_context=cert,fresh_owner_epoch=9}
++val restored = B.decode {bytes=bytes,certified_context=cert,fresh_owner_epoch=9}
++val _ = check "slice oracle empty context decode and re-encode agrees"
++  (A.encode previous=bytes andalso B.encode restored=bytes andalso
++   A.usage previous=B.usage restored)
++val _ = print "slice independent oracle complete\n"
+diff --git a/src/holyhammer/witness-oracle/Holmakefile b/src/holyhammer/witness-oracle/Holmakefile
+new file mode 100644
+index 0000000000000000000000000000000000000000..0f7194ded4d4dd43c7aa6a0f79f603007444f8e0
+--- /dev/null
++++ b/src/holyhammer/witness-oracle/Holmakefile
+@@ -0,0 +1,7 @@
++INCLUDES = ..
++
++all: selftest.exe
++.PHONY: all
++
++selftest.exe: selftest.uo $(dprot $(SIGOBJ)/testutils.uo)
++	$(HOLMOSMLC) -o $@ $<
+diff --git a/src/holyhammer/witness-oracle/WitnessGate.sml b/src/holyhammer/witness-oracle/WitnessGate.sml
+new file mode 100644
+index 0000000000000000000000000000000000000000..c82a8c556b94d613fabd1f1f882d09ccbcb8d13a
+--- /dev/null
++++ b/src/holyhammer/witness-oracle/WitnessGate.sml
+@@ -0,0 +1,28 @@
++(* Private deterministic hook test barrier; never used by production. *)
++structure WitnessGate =
++struct
++val lock = Mutex.mutex ()
++val changed = ConditionVar.conditionVar ()
++val ready = ref ([] : string list)
++val allowed = ref ([] : string list)
++val finished = ref ([] : (string * unit Exn.result) list)
++val injection = ref "none"
++fun under f = Multithreading.synchronized "witness test barrier" lock f
++fun has x xs = List.exists (fn y => x=y) xs
++fun arrive name = under (fn () =>
++  (ready := name :: !ready; ConditionVar.broadcast changed;
++   while not (has name (!allowed)) do ConditionVar.wait (changed,lock)))
++fun await_ready () = under (fn () =>
++  while length (!ready) < 2 do ConditionVar.wait (changed,lock))
++fun permit name = under (fn () =>
++  (allowed := name :: !allowed; ConditionVar.broadcast changed))
++fun set_injection phase = under (fn () => injection := phase)
++fun trip phase = if !injection=phase then raise Interrupt else ()
++fun finish name result = under (fn () =>
++  (finished := (name,result):: !finished; ConditionVar.broadcast changed))
++fun await_done name = under (fn () => let
++  fun find () = List.find (fn (n,_) => n=name) (!finished)
++  val _ = while not (Option.isSome (find ())) do
++    ConditionVar.wait (changed,lock)
++  in Exn.release (#2 (valOf (find ()))) end)
++end
+diff --git a/src/holyhammer/witness-oracle/hhDeltaContext.sml b/src/holyhammer/witness-oracle/hhDeltaContext.sml
+new file mode 100644
+index 0000000000000000000000000000000000000000..f303bd485e2d6b1120329c20fc1d6156a1f2eee3
+--- /dev/null
++++ b/src/holyhammer/witness-oracle/hhDeltaContext.sml
+@@ -0,0 +1,346 @@
++structure hhDeltaContext =
++struct
++open HolKernel
++
++(* Worker contexts are immutable snapshots; the caller never nests
++   with_context when a singleton chunk executes inline. *)
++fun parallel f xs = if null xs then [] else let
++  val environment = Context.snapshot ()
++  val caller = Thread.self ()
++  val n = Int.min (8,Int.min (Thread.numProcessors (),length xs))
++  fun run chunk = if Thread.equal (caller,Thread.self ()) then map f chunk
++    else Context.with_context environment (map f) chunk
++  in Thread_Attributes.uninterruptible (fn _ => fn () =>
++    hhDeltaParallel.batch n run xs) () end
++
++type descriptor =
++  {descriptor_version : int, identity_version : int, kernel_version : int,
++   schema : string, current_theory : string, closure : (string * string) list,
++   namespace : (string * string * string) list, session : string option}
++datatype portability = Portable | SessionOnly
++fun frame s = Int.toString (size s) ^ ":" ^ s
++fun list f xs = frame (Int.toString (length xs)) ^
++  String.concat (map f xs)
++(* Namespace enumeration is hash-table order, not binding identity. Sort
++   only for comparison: retain the captured/decoded descriptor and wire order.
++   Compare whole triples so alias rebinding is never hidden. *)
++fun namespace_compare ((a,b,c),(x,y,z)) =
++  case String.compare (a,x) of EQUAL =>
++    (case String.compare (b,y) of EQUAL => String.compare (c,z)
++      | order => order)
++  | order => order
++fun descriptor_identity (d : descriptor) = String.concat
++  [frame "HOL4-learned-context", frame (Int.toString (#descriptor_version d)),
++   frame (Int.toString (#identity_version d)),
++   frame (Int.toString (#kernel_version d)), frame (#schema d),
++   frame (#current_theory d),
++   list (fn (a,b) => frame a ^ frame b) (#closure d),
++   list (fn (a,b,c) => frame a ^ frame b ^ frame c)
++     (Listsort.sort namespace_compare (#namespace d)),
++   case #session d of NONE => frame "portable"
++     | SOME s => frame "session" ^ frame s]
++fun signature_types thy = map (fn (name,n) => Type.mk_thy_type
++  {Thy=thy,Tyop=name,Args=List.tabulate (n,fn i =>
++    Type.mk_vartype ("'a" ^ Int.toString i))}) (Theory.types thy)
++fun witness_rows thy rows = (rows,signature_types thy,Theory.constants thy,
++  if thy="hol" then "kernel-root-v1" else Theory.hash thy)
++fun witness thy = witness_rows thy (DB.thy thy)
++(* This bootstrap is deliberately at module initialization, not first load
++   or first ranking. The installed heap and its reader are the trust root.
++   Keep actual original objects/metadata, not theorem text or another model. *)
++fun bootstrap thy = SOME (thy,witness thy) handle e =>
++  if General.exnName e="Interrupt" then raise e else NONE
++val initial_originals = List.mapPartial bootstrap
++  (Lib.mk_set ("hol" :: "bool" :: Theory.ancestry "bool" @
++    map (#1 o #1) (DB.listDB ())))
++(* Dependency IDs only suggest an original row. Pointer identity always
++   decides; these indexes hold existing objects, never syntax/model copies. *)
++fun saved_id th = SOME (Dep.depid_of (Tag.dep_of (tag th)))
++  handle HOL_ERR _ => NONE
++fun index_rows (rows : DB.data list) = let
++  val n = Int.max (1,length rows)
++  val buckets = Array.array (n,[])
++  val _ = List.app (fn ((_,name),(th,_)) => case saved_id th of NONE => ()
++    | SOME id => let val k = Dep.depnumber_of id mod n
++        in Array.update (buckets,k,(id,name,th)::Array.sub (buckets,k)) end)
++    rows
++  in Vector.tabulate (n,fn i => Array.sub (buckets,i)) end
++val initial_indices = foldl
++  (fn ((thy,(rows,_,_,_)),table) =>
++    Redblackmap.insert (table,thy,[index_rows rows]))
++  (Redblackmap.mkDict String.compare) initial_originals
++(* One immutable publication keeps every reader on the same witness epoch.
++   Sref serializes updates, but never holds its mutex across the loader. *)
++val witnesses = Sref.new {originals=initial_originals,
++  indices=initial_indices,generation=(0 : IntInf.int)}
++val initial_reader = fn ({thyname,path,hash} :
++  {thyname:string,path:string,hash:string}) =>
++    foldl (fn (((_,name),(th,info)),table) =>
++      Symtab.update (name,(th,info)) table) Symtab.empty (DB.thy thyname)
++fun imported args = let
++  val dict = initial_reader args
++  val thy = #thyname args
++  val rows = DB.thy thy
++  val exact = PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported)
++    andalso length rows = Symtab.size dict andalso
++    List.all (fn ((_,name),(th,info)) =>
++      case Symtab.lookup dict name of SOME (old,metadata) =>
++        PolyML.pointerEq (old,th) andalso metadata = info
++      | NONE => false) rows
++  (* An alternative reader or a later hook cannot acquire this witness.
++     The hook must remain installed; missing witnesses imply SessionOnly. *)
++  val _ = if exact then let
++      val witness = witness_rows thy rows
++      val index = index_rows rows
++      val _ = WitnessGate.arrive thy
++    in (Sref.update witnesses (fn registry =>
++      let val _ = WitnessGate.trip "inside" in if PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported) then let
++        val prior = case Redblackmap.peek (#indices registry,thy) of
++            SOME tables => tables | NONE => []
++        in {originals=(thy,witness):: #originals registry,
++            indices=Redblackmap.insert (#indices registry,thy,index::prior),
++            generation= #generation registry + 1} end
++      else registry end); WitnessGate.trip "after") end else ()
++  in dict end
++val _ = TheoryReader.load_thydata_fn := imported
++(* Same native namespace query as mlThmData, without its quadratic assoc
++   lookup of each entry in the very list we are traversing. Empty namespaces
++   need no compilation of an empty theorem list. No name/type/binding is
++   skipped, cached by digest, or inferred from an earlier namespace. *)
++fun native_namespace () = let
++  val values = #allVal PolyML.globalNameSpace ()
++  val names = List.mapPartial (fn (name,value) =>
++    if name<>"it" andalso smlExecute.is_thm_value [(name,value)] name then
++      SOME name else NONE) values
++  in if null names then [] else
++    case smlExecute.thml_of_sml names of
++      SOME ths => ListPair.zip (names,ths)
++    | NONE => List.mapPartial smlExecute.thm_of_sml names end
++fun same_namespace (xs,ys) =
++  PolyML.pointerEq (xs,ys) orelse
++  (case (xs,ys) of ([],[]) => true
++    | ((n,t)::xs,(m,u)::ys) => n=m andalso
++        PolyML.pointerEq (t,u) andalso same_namespace (xs,ys)
++    | _ => false)
++fun same_rows (xs : DB.data list,ys : DB.data list) =
++  length xs = length ys andalso
++  ListPair.allEq (fn ((n,(t,i)),(m,(u,j))) =>
++    n=m andalso i=j andalso PolyML.pointerEq (t,u) andalso
++    (#class i <> DB.Axm orelse uptodate_thm t)) (xs,ys)
++fun same_signature ((rows,tys,cs,revision),(rows',tys',cs',revision')) =
++  revision=revision' andalso same_rows (rows,rows') andalso
++  length tys=length tys' andalso
++  ListPair.allEq (fn (a,b) => Type.compare (a,b)=EQUAL) (tys,tys') andalso
++  length cs=length cs' andalso
++  ListPair.allEq (fn (a,b) => Term.compare (a,b)=EQUAL andalso
++    uptodate_term a) (cs,cs')
++fun certified originals thy = let val actual = witness thy
++  in List.exists (fn (name,base) => name=thy andalso
++    same_signature (base,actual)) originals end
++fun original_reference originals indices th = let
++  fun current_binding thy name =
++    (case DB.lookup {Thy=thy,Name=name} of SOME (actual,_) =>
++       PolyML.pointerEq (th,actual) | NONE => false)
++    handle HOL_ERR _ => false
++  fun find [] = NONE
++    | find ((thy,(rows,_,_,_))::rest) =
++        case List.find (fn ((_,name),(old,_)) =>
++          PolyML.pointerEq (th,old) andalso current_binding thy name) rows of
++          SOME ((_,name),_) => SOME (thy,name)
++        | NONE => find rest
++  fun indexed id = let val thy = Dep.depthy_of id
++    fun find [] = NONE | find (table::rest) =
++      case List.find (fn (key,name,old) => Dep.depid_compare (id,key)=EQUAL
++          andalso PolyML.pointerEq (th,old) andalso current_binding thy name)
++        (Vector.sub (table,Dep.depnumber_of id mod Vector.length table)) of
++          SOME (_,name,_) => SOME (thy,name) | NONE => find rest
++    in case Redblackmap.peek (indices,thy) of NONE => NONE
++      | SOME tables => find tables end
++  in case saved_id th of NONE => find originals
++    | SOME id => (case indexed id of SOME row => SOME row
++      | NONE => find originals) end
++fun namespace_references originals indices ns = let
++  fun one (name,th) = Option.map (fn (thy,binding) =>
++    (name,thy,binding)) (original_reference originals indices th)
++  val refs = List.mapPartial one ns
++  in if length refs=length ns then SOME refs else NONE end
++fun clean_current name = null (DB.thy name) andalso
++  null (Theory.types name) andalso null (Theory.constants name)
++(* Text is only a wire reference to a private in-process capability. It is
++   NEVER sufficient for activation: compatible checks the private ledger.
++   PID/time prevents accidental identity reuse between fresh processes; even
++   an identical token cannot create a ledger entry in a foreign process. *)
++val serial = ref (0 : IntInf.int)
++type session_witness = string * Context.t * (string * thm) list
++val sessions = ref ([] : session_witness list)
++(* Initialize at the first runtime capture, NOT while building the pinned
++   initial heap. A fork also loses its parent's session capabilities. *)
++val runtime_owner = ref (NONE : (string * string) option)
++fun owner_token () = let
++  val pid = SysWord.toString
++    (Posix.Process.pidToWord (Posix.ProcEnv.getpid ()))
++  in case !runtime_owner of SOME (old,token) =>
++      if old=pid then token else new_owner pid
++    | NONE => new_owner pid end
++and new_owner pid = let
++  val token = pid ^ ":" ^ IntInf.toString
++    (Time.toNanoseconds (Time.now ()))
++  val _ = sessions := []
++  val _ = serial := 0
++  val _ = runtime_owner := SOME (pid,token)
++  in token end
++(* Small owner-local revision labels are used by the existing pure quota
++   oracle. Their exact full descriptors are retained privately, never inferred
++   from a digest. Wire descriptors, not these labels, authorize portability. *)
++val revisions = ref ([] : (string * string) list)
++val revision_serial = ref (0 : IntInf.int)
++fun revision_label identity =
++  case List.find (fn (full,_) => full=identity) (!revisions) of
++    SOME (_,label) => label
++  | NONE => let
++      val _ = revision_serial := !revision_serial+1
++      val _ = if !revision_serial <= 4294967295 then ()
++        else raise Fail "revision capability arena"
++      val label = "certified-revision:" ^ StringCvt.padLeft #"0" 10
++        (IntInf.toString (!revision_serial))
++      val _ = revisions := (identity,label) :: !revisions
++      in label end
++datatype certified_context = Certificate of
++  {environment : Context.t, facts : (string * thm) list,
++   fact_bindings : (string,thm) Redblackmap.dict,
++   namespace : (string * thm) list, description : descriptor,
++   identity : string, compatibility : string, portability : portability,
++   witness : bool * IntInf.int}
++fun witness_stamp () =
++  (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++   #generation (Sref.value witnesses))
++fun capture {schema,facts} = let
++  val owner = owner_token ()
++  val registry = Sref.value witnesses
++  val witness = (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++                 #generation registry)
++  val _ = if schema <> "" then () else raise Fail "empty feature schema"
++  val environment = Context.snapshot ()
++  val namespace = native_namespace ()
++  val named = Listsort.sort (fn ((a,_),(b,_)) => String.compare (a,b)) facts
++  fun check_names [] = () | check_names [(n,_)] =
++        if n="" then raise Fail "unnamed certified context fact" else ()
++    | check_names ((n,_)::(rest as (m,_)::_)) =
++        if n="" orelse n=m then raise Fail "duplicate/unnamed context fact"
++        else check_names rest
++  val _ = check_names named
++  val names = Redblackmap.fromOrderedList String.compare named
++  val _ = if List.all (fn b => b)
++      (parallel (uptodate_thm o #2) facts) then ()
++    else raise Fail "stale certified context fact"
++  val current = current_theory ()
++  val closure = map (fn thy => (thy,Theory.hash thy))
++    (Theory.ancestry current)
++  val refs = namespace_references (#originals registry) (#indices registry)
++    namespace
++  val portable = #1 witness
++    andalso clean_current current andalso Option.isSome refs
++    andalso List.all (fn b => b)
++      (parallel (certified (#originals registry)) ("hol" :: map #1 closure))
++    andalso List.all (fn (_,thy,_) => thy="hol" orelse
++      List.exists (fn (name,_) => name=thy) closure)
++      (case refs of SOME r => r | NONE => [])
++    andalso List.all (fn b => b) (parallel
++      (fn (_,t) => case original_reference (#originals registry)
++                          (#indices registry) t of
++        SOME (thy,_) => thy="hol" orelse
++          List.exists (fn (name,_) => name=thy) closure
++      | NONE => false) facts)
++  val session = if portable then NONE else
++    case List.find (fn (_,e,ns) => PolyML.pointerEq (e,environment)
++      andalso same_namespace (ns,namespace)) (!sessions) of
++        SOME (s,_,_) => SOME s
++      | NONE => let
++          val _ = if length (!sessions) < 4194304 then ()
++            else raise Fail "session capability arena"
++          val _ = serial := !serial+1
++          val s = owner ^ ":" ^ IntInf.toString (!serial)
++          val _ = sessions := (s,environment,namespace) :: !sessions
++          in SOME s end
++  val d : descriptor = {descriptor_version=1,identity_version=1,
++    kernel_version=1,schema=schema,current_theory=current,closure=closure,
++    namespace=case refs of SOME r => r | NONE => [],session=session}
++  val identity = descriptor_identity d
++  val _ = if witness = witness_stamp () andalso
++      PolyML.pointerEq (environment,Context.snapshot ()) andalso
++      same_namespace (namespace,native_namespace ()) then () else
++    raise Fail "context or reader witness changed during certified capture"
++  in Certificate {environment=environment,facts=facts,fact_bindings=names,
++    namespace=namespace,
++    description=d,identity=identity,compatibility=revision_label identity,
++    portability=if portable then Portable else SessionOnly,
++    witness=witness} end
++fun environment (Certificate c) = #environment c
++fun facts (Certificate c) = #facts c
++fun schema (Certificate c) = #schema (#description c)
++fun descriptor (Certificate c) = #description c
++fun compatibility (Certificate c) = #compatibility c
++fun portability (Certificate c) = #portability c
++fun witness_current (Certificate c) = #witness c = witness_stamp ()
++structure Internal =
++struct
++datatype 'a publication = Publication of 'a ref
++fun new value = Publication (ref value)
++fun read (Publication cell) = !cell
++fun replace (Publication cell) value =
++  Thread_Attributes.uninterruptible (fn _ => fn () => cell := value) ()
++fun publish_if_witness_current (Certificate c) (Publication cell) value =
++  Sref.gen_update witnesses (fn registry =>
++    Thread_Attributes.uninterruptible (fn _ => fn () =>
++      let val _ = WitnessGate.trip "publish-inside" in
++      if #witness c =
++          (PolyML.pointerEq (!TheoryReader.load_thydata_fn,imported),
++           #generation registry)
++      then (cell := value; WitnessGate.trip "publish-after";
++            (registry,true)) else (registry,false) end) ())
++end
++fun owning_session (Certificate c) s =
++  (ignore (owner_token ());
++   List.exists (fn (token,e,ns) => token=s andalso
++     PolyML.pointerEq (e,#environment c) andalso
++     same_namespace (ns,#namespace c)) (!sessions))
++(* DB.bindl writes postkernel.DB through Context.Data.modify: even a
++   same-hash replacement produces a new immutable snapshot. Pointer equality
++   here is therefore an exact revision guard, not a hash-based shortcut. *)
++fun current (cert as Certificate c) =
++  witness_current cert andalso
++  PolyML.pointerEq (#environment c,Context.snapshot ()) andalso
++  same_namespace (#namespace c,native_namespace ()) andalso
++  (case #session (#description c) of NONE => true
++    | SOME s => owning_session cert s) andalso
++  witness_current cert
++fun compatible (cert as Certificate c) d =
++  witness_current cert andalso
++  (PolyML.pointerEq (d,#description c) orelse
++   descriptor_identity d = #identity c) andalso
++  (case #session d of NONE => #portability c = Portable
++    | SOME s => owning_session cert s)
++(* These are raw ML namespace names, NOT mlThmData theorem IDs. In
++   particular a raw alias must not be interpreted as a DB.fetch identifier.
++   Validate the namespace once per synchronous activation, not once per hint.
++   The caller checks current again before publishing its candidate. *)
++fun resolve_bindings (cert as Certificate c) names =
++  if not (current cert) then map (fn _ => NONE) names else let
++    val table = foldl (fn ((name,t),table) =>
++      Redblackmap.insert (table,name,t))
++      (Redblackmap.mkDict String.compare) (#namespace c)
++    fun find name = case Redblackmap.peek (table,name) of
++        SOME t => if null (hyp t) andalso uptodate_thm t then SOME t
++          else NONE
++      | NONE => NONE
++    in map find names end
++(* Like facts above, this only reads the private captured objects. It does
++   not grant activation authority. Synchronous consumers guard current at
++   entry and publication; repeating a global namespace query per lookup
++   batch would add no identity evidence. *)
++fun resolve_facts (Certificate c) names =
++    map (fn name => case Redblackmap.peek (#fact_bindings c,name) of
++      SOME th => if null (hyp th) then SOME th else NONE
++    | NONE => NONE) names
++fun binding cert name = hd (resolve_bindings cert [name])
++end
+diff --git a/src/holyhammer/witness-oracle/selftest.sml b/src/holyhammer/witness-oracle/selftest.sml
+new file mode 100644
+index 0000000000000000000000000000000000000000..9d1a4a1b54c58678a3d20c53f5baee5f8e7c07bd
+--- /dev/null
++++ b/src/holyhammer/witness-oracle/selftest.sml
+@@ -0,0 +1,71 @@
++(* Private injected fake-reader race; not a general theory-loader concurrency test. *)
++val _ = load "arithmeticTheory";
++val _ = Theory.new_theory "WitnessOracle";
++val _ = load "WitnessGate";
++val _ = load "hhDeltaContext";
++open HolKernel boolLib testutils
++structure C = hhDeltaContext
++fun check label b = (tprint label; if b then OK () else die label)
++val environment = Context.snapshot ()
++val first = "bool"
++val second = "arithmetic"
++val initial_generation = #generation (Sref.value C.witnesses)
++fun count name = length (List.filter (fn (n,_) => n=name)
++  (#originals (Sref.value C.witnesses)))
++val before_first = count first
++val before_second = count second
++fun start name = ignore (Thread.fork (fn () =>
++  let val result = Exn.capture (fn () => ignore (TheoryReader.load_thydata
++      {thyname=name,path="private-fake",hash="private-fake"})) ()
++  in WitnessGate.finish name result end, []))
++val _ = start first
++val _ = start second
++val _ = WitnessGate.await_ready ()
++val _ = WitnessGate.permit first
++val _ = WitnessGate.await_done first
++val between = C.capture {schema="witness-race-v1",facts=[]}
++val _ = check "first published witness is current before second"
++  (C.current between)
++val publication = C.Internal.new (0,0)
++val _ = WitnessGate.permit second
++val _ = WitnessGate.await_done second
++val registry = Sref.value C.witnesses
++val _ = check "concurrent prepared imports both publish and invalidate"
++  (#generation registry=initial_generation+2 andalso
++   count first=before_first+1 andalso
++   count second=before_second+1 andalso not (C.witness_current between))
++val _ = check "intervening import rejects the entire stale publication"
++  (not (C.Internal.publish_if_witness_current between publication (1,1))
++   andalso C.Internal.read publication=(0,0))
++val fresh = C.capture {schema="witness-race-v1",facts=[]}
++val _ = check "current witness publishes both values together"
++  (C.Internal.publish_if_witness_current fresh publication (2,2) andalso
++   C.Internal.read publication=(2,2))
++fun import_first () = ignore (TheoryReader.load_thydata
++  {thyname=first,path="private-fake",hash="private-fake"})
++fun interrupted f = case Exn.capture f () of
++    Exn.Exn e => General.exnName e="Interrupt" | Exn.Res _ => false
++val before_injected = Sref.value C.witnesses
++val _ = WitnessGate.set_injection "inside"
++val _ = check "interrupt inside update leaves registry unchanged"
++  (interrupted import_first andalso
++   PolyML.pointerEq (before_injected,Sref.value C.witnesses))
++val _ = WitnessGate.set_injection "after"
++val _ = check "interrupt after update retains a coherent committed witness"
++  (interrupted import_first andalso
++   #generation (Sref.value C.witnesses)= #generation before_injected+1 andalso
++   count first=before_first+2 andalso not (C.witness_current fresh))
++val _ = WitnessGate.set_injection "none"
++val final_cert = C.capture {schema="witness-race-v1",facts=[]}
++val _ = WitnessGate.set_injection "publish-inside"
++val _ = check "interrupt before guarded assignment leaves the pair unchanged"
++  (interrupted (fn () => ignore
++     (C.Internal.publish_if_witness_current final_cert publication (3,3)))
++   andalso C.Internal.read publication=(2,2))
++val _ = WitnessGate.set_injection "publish-after"
++val _ = check "interrupt after guarded assignment leaves the complete pair"
++  (interrupted (fn () => ignore
++     (C.Internal.publish_if_witness_current final_cert publication (4,4)))
++   andalso C.Internal.read publication=(4,4))
++val _ = WitnessGate.set_injection "none"
++val _ = print "witness deterministic publication race complete\n"
