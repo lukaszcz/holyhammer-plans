@@ -1,0 +1,29 @@
+test_candidate_vectors_not_population_canonicalisation (test_driver.Inputs.test_candidate_vectors_not_population_canonicalisation) ... ok
+test_declared_fixed_goal_cannot_be_omitted (test_driver.Inputs.test_declared_fixed_goal_cannot_be_omitted) ... ok
+test_exited_leader_with_open_descendant_pipe_times_out (test_driver.Inputs.test_exited_leader_with_open_descendant_pipe_times_out) ... ok
+test_fixed_dispatch_independently (test_driver.Inputs.test_fixed_dispatch_independently) ... ok
+test_identity_rejects_mutation (test_driver.Inputs.test_identity_rejects_mutation) ... ok
+test_interrupted_trial_reaps_child_and_prevents_restart (test_driver.Inputs.test_interrupted_trial_reaps_child_and_prevents_restart) ... ok
+test_later_artifact_after_unstarted_row_launches_nothing (test_driver.Inputs.test_later_artifact_after_unstarted_row_launches_nothing) ... ok
+test_missing_runtime_roots_and_object_edges_fail (test_driver.Inputs.test_missing_runtime_roots_and_object_edges_fail) ... ok
+test_new_failed_row_stops_before_second_launch (test_driver.Inputs.test_new_failed_row_stops_before_second_launch) ... ok
+test_prior_success_requires_complete_bound_outputs_and_history (test_driver.Inputs.test_prior_success_requires_complete_bound_outputs_and_history) ... ok
+test_real_git_ancestry_and_source_drift (test_driver.Inputs.test_real_git_ancestry_and_source_drift) ... ok
+test_reference_pin_is_preserved_in_a_recorded_descendant (test_driver.Inputs.test_reference_pin_is_preserved_in_a_recorded_descendant) ... ok
+test_restart_never_replaces_failures_or_interrupted_rows (test_driver.Inputs.test_restart_never_replaces_failures_or_interrupted_rows) ... ok
+test_run_rejects_different_python_interpreter (test_driver.Inputs.test_run_rejects_different_python_interpreter) ... ok
+test_runtime_and_executing_harness_must_match (test_driver.Inputs.test_runtime_and_executing_harness_must_match) ... ok
+test_runtime_heap_cap_is_applied_before_hol_run (test_driver.Inputs.test_runtime_heap_cap_is_applied_before_hol_run) ... ok
+test_uncapped_legacy_plan_is_rejected_before_launch (test_driver.Inputs.test_uncapped_legacy_plan_is_rejected_before_launch) ... ok
+test_attachment_graph_tracks_transitive_changes_and_escape (test_runtime_graph.RuntimeGraphTests.test_attachment_graph_tracks_transitive_changes_and_escape) ... ok
+test_attachment_path_lines_are_nonblank_and_absolute (test_runtime_graph.RuntimeGraphTests.test_attachment_path_lines_are_nonblank_and_absolute) ... ok
+test_canonical_cycle_records_lexical_alias (test_runtime_graph.RuntimeGraphTests.test_canonical_cycle_records_lexical_alias) ... ok
+test_every_reviewed_recipe_argument_and_unknown_owner (test_runtime_graph.RuntimeGraphTests.test_every_reviewed_recipe_argument_and_unknown_owner) ... ok
+test_external_attachment_generated_theory_and_escape (test_runtime_graph.RuntimeGraphTests.test_external_attachment_generated_theory_and_escape) ... ok
+test_scoped_phantom_alias_and_missing_dependencies (test_runtime_graph.RuntimeGraphTests.test_scoped_phantom_alias_and_missing_dependencies) ... ok
+test_theory_module_is_specific_and_generated_data_required (test_runtime_graph.RuntimeGraphTests.test_theory_module_is_specific_and_generated_data_required) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.448s
+
+OK

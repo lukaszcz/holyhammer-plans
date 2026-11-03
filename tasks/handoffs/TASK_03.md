@@ -1,16 +1,52 @@
 # TASK_03 — reference harness handoff
 
-**Current status: TASK01 is accepted; TASK02 is in progress. TASK03 awaits
-TASK02 acceptance and is not accepted.**
-The historical runtime and fixed inputs referred to below have not been
-recovered. The separate preparatory semantic evidence and its limits are in the
-[recovery summary](../evidence/TASK_03/RECOVERY_SEMANTIC_012.md).
+**Resource correction:** the generated selftest wrapper did not forward the
+`--maxheap=1024` argument in semantic run 012 or fixture-execution-002. Their
+recorded semantic outputs do not establish a 1 GiB HOL heap cap. See the
+[source audit](../evidence/TASK_03/HEAP_BOUND_FINDING.md).
 
-## Historical handoff
+**Current accepted status:** TASK03 landed on main as `1be65e985`. TASK04 is
+unblocked and not started. Acceptance is for the small reference harness and
+its recorded identities, not full-profile timing or a performance contract.
 
-**Complete: all TASK_03 harness acceptance criteria pass.** No baseline
-performance certification or storage-format decision is claimed. TASK_04 is
-next; no TASK_03 acceptance blocker remains. Old TASK_32 stays paused.
+The pinned-develop provider checkout at HEAD `4412c61b667836afeb6402f6be20b03a771a4692`
+compiled the local harness and passed 14 selftest assertions; see the
+[build/selftest receipts](../evidence/TASK_03/reference-provider-build-run-001/).
+The [direct provider fixture](../evidence/TASK_03/direct-provider-fixture-run-001/)
+used harness source `89fd3e5ff3ed8de8ebb156cdf2743d53732284e1`: freeze,
+one-row stop, resume and live verification passed, covering two fresh
+processes per arm, two warm rounds and unchanged first-row receipts. It used
+an expanded selftest runtime, not stock-develop executable timing. The
+[direct provider Python run](../evidence/TASK_03/provider-python-direct-001/)
+recorded 24 tests `OK`, zero exit and an unchanged source inventory.
+
+Main `1be65e985` differs from the tested `89fd3e5ff` harness only in README and
+RECOVERY documentation. README bytes are part of the frozen runtime identity:
+the recorded plan cannot resume against changed documentation bytes. A new
+execution needs a new freeze and applicable runtime/source qualification. The
+fixture result does not qualify another checkout, full-profile inputs or a
+fresh installation. The declared object graph and `ldd` inputs are not proof
+of every dynamically opened file; filesystem caches were not controlled.
+
+The earlier [strict-owner test attempt](../evidence/TASK_03/reference-rebuild-run-002/)
+recorded 24 Python tests `OK` and zero test-process exit, but failed its own
+strict policy: the owner marked a surviving group after the leader and reaped
+three SIGKILLed adopted children. No live/unknown descendants were observed
+at its final check; individual PIDs were not attributed to particular tests.
+This failure is retained, not recast as a strict-owner pass. See the
+[scoped evidence note](../evidence/TASK_03/reference-compile-continuation-003/TEST_EVIDENCE.md).
+The separate successful provider Python receipt is described above.
+
+The original historical runtime and fixed suite/input bytes remain missing;
+no reconstruction or historical observation recovery is claimed. TASK04 must
+follow the population amendment and audit existing contract and observations
+against the current reference before reuse. Old TASK32 remains paused.
+
+## Historical handoff (prior source and runtime)
+
+**Historical result:** the earlier TASK03 harness was reported complete. Its
+receipts and claims below apply only to that recorded runtime and do not
+supersede the current acceptance evidence above.
 
 ## Commits / scope
 
@@ -146,7 +182,6 @@ Separately, a new pinned-develop worktree has produced a clean integration
 process, a reference compile and a 12-check semantic selftest; their identities,
 retained audit failures and limits are in
 [RECOVERY_SEMANTIC_012.md](../evidence/TASK_03/RECOVERY_SEMANTIC_012.md).
-This is preparatory semantic evidence only. TASK01 is accepted and TASK02 is
-in progress. TASK03 is not accepted, and no benchmark or
-full-profile observation was made.
+At that earlier stage this was preparatory semantic evidence only; TASK03
+was not yet accepted, and no benchmark or full-profile observation was made.
 The graph after selftest was compared in memory but was not saved separately.

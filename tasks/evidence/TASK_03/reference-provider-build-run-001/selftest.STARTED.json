@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol",
+    "--gcthreads=1",
+    "--maxheap",
+    "1024",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol.state",
+    "selftest"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/AI/machine_learning/reference",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HOME": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/reference-provider-build-run-001/home",
+    "LC_ALL": "C",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/reference-provider-build-run-001/tmp",
+    "TZ": "UTC"
+  },
+  "timeout": 180
+}

@@ -1,0 +1,355 @@
+{
+  "arm": "natural-develop",
+  "command": [
+    "/usr/bin/time",
+    "-f",
+    "{\"elapsed_seconds\":%e,\"max_rss_kib\":%M,\"filesystem_inputs\":%I,\"filesystem_outputs\":%O}",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/runs/000-natural-develop.resources.json",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol",
+    "--gcthreads=1",
+    "--maxheap",
+    "1024",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol.state",
+    "selftest"
+  ],
+  "environment": {
+    "HHREF_ARM": "natural-develop",
+    "HHREF_AUDIT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/runs/000-natural-develop.audit.jsonl",
+    "HHREF_CANDIDATES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/plan/candidates.tsv",
+    "HHREF_CURRENT": "ReferenceFixture",
+    "HHREF_FIXTURE": "true",
+    "HHREF_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/plan/goals.tsv",
+    "HHREF_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/plan/theories.txt",
+    "HHREF_WARM": "2",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001",
+    "HOME": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001/home",
+    "PATH": "/usr/bin:/bin"
+  },
+  "events": [
+    {
+      "arm": "natural-develop",
+      "event": "entered"
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.280895,
+      "event": "result",
+      "feature_seconds": 1.4e-05,
+      "goal": "fixture/main",
+      "goal_features": [
+        91904775005426,
+        101493408634270,
+        196421115996503,
+        208688131165109,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "first",
+      "post_load_seconds": 0.280456,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58204593,
+        "read_bytes": 0,
+        "syscr": 331,
+        "syscw": 13,
+        "wchar": 310,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.280454,
+      "ranking": [
+        "ReferenceFixtureTheory.main",
+        "ReferenceFixtureTheory.dep",
+        "boolTheory.TRUTH",
+        "listTheory.LLEX_def",
+        "bnfInitialTheory.MapId_def",
+        "bnfInitialTheory.MapComp_def",
+        "bnfInitialTheory.Natural_def",
+        "bnfInitialTheory.MapCong_def"
+      ],
+      "score_dependency_seconds": 0.004876,
+      "setup_seconds": 0.275561,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.293251,
+      "event": "result",
+      "feature_seconds": 1.8e-05,
+      "goal": "fixture/main",
+      "goal_features": [
+        91904775005426,
+        101493408634270,
+        196421115996503,
+        208688131165109,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "batch",
+      "post_load_seconds": 0.292811,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58204698,
+        "read_bytes": 0,
+        "syscr": 333,
+        "syscw": 15,
+        "wchar": 1118,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.012225,
+      "ranking": [
+        "ReferenceFixtureTheory.main",
+        "ReferenceFixtureTheory.dep",
+        "boolTheory.TRUTH",
+        "listTheory.LLEX_def",
+        "bnfInitialTheory.MapId_def",
+        "bnfInitialTheory.MapComp_def",
+        "bnfInitialTheory.Natural_def",
+        "bnfInitialTheory.MapCong_def"
+      ],
+      "score_dependency_seconds": 0.004643,
+      "setup_seconds": 0.00756,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.305223,
+      "event": "result",
+      "feature_seconds": 2.3e-05,
+      "goal": "bool/BOOL_CASES_AX",
+      "goal_features": [
+        4508202,
+        555829645797,
+        196421115996503,
+        208688131165109,
+        415098329689538,
+        491132347463379,
+        634772253538988,
+        674923913801170,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "batch",
+      "post_load_seconds": 0.304783,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58204804,
+        "read_bytes": 0,
+        "syscr": 335,
+        "syscw": 17,
+        "wchar": 1926,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.01188,
+      "ranking": [
+        "BoolconvContextTheory.BOOLCONV_OR",
+        "boolTheory.TRUTH",
+        "boolTheory.FORALL_SIMP",
+        "boolTheory.AND_CLAUSES",
+        "boolTheory.OR_CLAUSES",
+        "boolTheory.REFL_CLAUSE",
+        "boolTheory.EQ_CLAUSES",
+        "boolTheory.BOOL_CASES_AX"
+      ],
+      "score_dependency_seconds": 0.004378,
+      "setup_seconds": 0.007478,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.3177,
+      "event": "result",
+      "feature_seconds": 2e-05,
+      "goal": "fixture/main",
+      "goal_features": [
+        91904775005426,
+        101493408634270,
+        196421115996503,
+        208688131165109,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "warm-0",
+      "post_load_seconds": 0.317261,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58204910,
+        "read_bytes": 0,
+        "syscr": 337,
+        "syscw": 19,
+        "wchar": 2777,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.012378,
+      "ranking": [
+        "ReferenceFixtureTheory.main",
+        "ReferenceFixtureTheory.dep",
+        "boolTheory.TRUTH",
+        "listTheory.LLEX_def",
+        "bnfInitialTheory.MapId_def",
+        "bnfInitialTheory.MapComp_def",
+        "bnfInitialTheory.Natural_def",
+        "bnfInitialTheory.MapCong_def"
+      ],
+      "score_dependency_seconds": 0.004583,
+      "setup_seconds": 0.007773,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.329737,
+      "event": "result",
+      "feature_seconds": 2.1e-05,
+      "goal": "bool/BOOL_CASES_AX",
+      "goal_features": [
+        4508202,
+        555829645797,
+        196421115996503,
+        208688131165109,
+        415098329689538,
+        491132347463379,
+        634772253538988,
+        674923913801170,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "warm-0",
+      "post_load_seconds": 0.329298,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58205016,
+        "read_bytes": 0,
+        "syscr": 339,
+        "syscw": 21,
+        "wchar": 3583,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.011929,
+      "ranking": [
+        "BoolconvContextTheory.BOOLCONV_OR",
+        "boolTheory.TRUTH",
+        "boolTheory.FORALL_SIMP",
+        "boolTheory.AND_CLAUSES",
+        "boolTheory.OR_CLAUSES",
+        "boolTheory.REFL_CLAUSE",
+        "boolTheory.EQ_CLAUSES",
+        "boolTheory.BOOL_CASES_AX"
+      ],
+      "score_dependency_seconds": 0.004332,
+      "setup_seconds": 0.007574,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.346042,
+      "event": "result",
+      "feature_seconds": 1.7e-05,
+      "goal": "fixture/main",
+      "goal_features": [
+        91904775005426,
+        101493408634270,
+        196421115996503,
+        208688131165109,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "warm-1",
+      "post_load_seconds": 0.345603,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58205122,
+        "read_bytes": 0,
+        "syscr": 341,
+        "syscw": 23,
+        "wchar": 4436,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.016205,
+      "ranking": [
+        "ReferenceFixtureTheory.main",
+        "ReferenceFixtureTheory.dep",
+        "boolTheory.TRUTH",
+        "listTheory.LLEX_def",
+        "bnfInitialTheory.MapId_def",
+        "bnfInitialTheory.MapComp_def",
+        "bnfInitialTheory.Natural_def",
+        "bnfInitialTheory.MapCong_def"
+      ],
+      "score_dependency_seconds": 0.004568,
+      "setup_seconds": 0.011618,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "entry_seconds": 0.357809,
+      "event": "result",
+      "feature_seconds": 2.2e-05,
+      "goal": "bool/BOOL_CASES_AX",
+      "goal_features": [
+        4508202,
+        555829645797,
+        196421115996503,
+        208688131165109,
+        415098329689538,
+        491132347463379,
+        634772253538988,
+        674923913801170,
+        684439512836680,
+        701865353869699
+      ],
+      "limit": 8,
+      "phase": "warm-1",
+      "post_load_seconds": 0.357369,
+      "process_io_cumulative": {
+        "cancelled_write_bytes": 0,
+        "rchar": 58205228,
+        "read_bytes": 0,
+        "syscr": 343,
+        "syscw": 25,
+        "wchar": 5246,
+        "write_bytes": 8192
+      },
+      "public_seconds": 0.011661,
+      "ranking": [
+        "BoolconvContextTheory.BOOLCONV_OR",
+        "boolTheory.TRUTH",
+        "boolTheory.FORALL_SIMP",
+        "boolTheory.AND_CLAUSES",
+        "boolTheory.OR_CLAUSES",
+        "boolTheory.REFL_CLAUSE",
+        "boolTheory.EQ_CLAUSES",
+        "boolTheory.BOOL_CASES_AX"
+      ],
+      "score_dependency_seconds": 0.004318,
+      "setup_seconds": 0.007318,
+      "theory_load_attach_seconds": 0.000413
+    },
+    {
+      "arm": "natural-develop",
+      "batch_seconds": 0.024293,
+      "event": "complete"
+    }
+  ],
+  "exit": 0,
+  "limits": "RSS process peak; I/O GNU time filesystem blocks, NOT bytes; /proc self I/O events are cumulative bytes (rchar/wchar include cached reads/writes); CPU/page caches uncontrolled; parent first-result includes launch/pipe/JSON emission; no learned restore in reference",
+  "output_sha256": {
+    "audit": "b4ccdc4d3c906fa35dbf0ef4c8be2e46c7e4f8d11e30862e980b7776a75d9038",
+    "log": "5d3724b86eee625d7f45cef5df909774718213ab96094b7db2cc606601822660",
+    "resources": "9fc3beb08fcfa7862d52c497ab42e5341c6a758b699fcd0f27aa778d5a7f3ab8"
+  },
+  "parse_errors": [],
+  "plan": "2c043f14426ac12f436e3cae1c91bf932849ee3781fa3ac20a1df938922e53f6",
+  "process_to_entry_seconds": 0.969941943,
+  "process_to_first_result_seconds": 1.250936146,
+  "process_wall_seconds": 2.626850319,
+  "sample": 0,
+  "status": "passed",
+  "timeout": false
+}

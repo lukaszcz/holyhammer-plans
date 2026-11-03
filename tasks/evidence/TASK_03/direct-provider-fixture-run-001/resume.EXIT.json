@@ -1,0 +1,1156 @@
+{
+  "monitor_errors": [],
+  "owner": {
+    "clock_monitor": {
+      "detected_jump": false,
+      "error": null,
+      "final_sample": true,
+      "initial_sample": true,
+      "max_delta_limit_ns": 5000000,
+      "max_delta_ns": 2046,
+      "max_gap_limit_ns": 2000000000,
+      "max_gap_ns": 50674922,
+      "max_sample_limit_ns": 20000000,
+      "max_sample_ns": 1929,
+      "poll_seconds": 0.05,
+      "reference": "CLOCK_MONOTONIC_RAW",
+      "samples": 128,
+      "stable": true
+    },
+    "error": null,
+    "group_clean": true,
+    "interrupted_signal": null,
+    "observed_live_or_unknown_descendants": [],
+    "pid": 145,
+    "reaped_descendants": [],
+    "returncode": 0,
+    "surviving_group_after_leader": false,
+    "timeout": false,
+    "wall_seconds": "6.311301998794079"
+  },
+  "pre_spawn": {
+    "filesystems": [
+      {
+        "free": 189869768704,
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+      },
+      {
+        "free": 189869768704,
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+      }
+    ],
+    "output_sizes": [
+      0,
+      0
+    ],
+    "time_ns": 1793731353351832117
+  },
+  "samples": [
+    {
+      "filesystems": [
+        {
+          "free": 189867237376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189867237376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353355878468
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869764608,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869764608,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353456126529
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869760512,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869760512,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353556302652
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869760512,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869760512,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353656477395
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869756416,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869756416,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353756633889
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869756416,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869756416,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353856791294
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869744128,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869744128,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731353956986937
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189869740032,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189869740032,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354057183105
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189886238720,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189886242816,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354157396361
+    },
+    {
+      "filesystems": [
+        {
+          "free": 189960073216,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 189960073216,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354257600657
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190141771776,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190141771776,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354357797461
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190612217856,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190612217856,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354457987282
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190612213760,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190612213760,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354558176517
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354658375955
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354758576426
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354858751180
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190582988800,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731354958913176
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190566354944,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190566354944,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355059091566
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190564769792,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190564769792,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355159307666
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190563147776,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190563147776,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355259510926
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190560665600,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190560665600,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355359677776
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190558740480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190558740480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355459828616
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190558707712,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190558707712,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355559973690
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190558707712,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190558707712,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355660128489
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355760296725
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355860444484
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731355960626451
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356060824036
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554710016,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356160987428
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356261139765
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356361328803
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190554644480,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356461491121
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356561625949
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356661748131
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190550884352,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356761870217
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190547390464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190547390464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356861994018
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190546579456,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190546579456,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731356962117230
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190546104320,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190546104320,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357062238855
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545682432,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545682432,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357162367019
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545264640,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545264640,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357262490526
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190548107264,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190548107264,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357362620027
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190547480576,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190547480576,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357462782205
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190543167488,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190543167488,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357562955332
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190532898816,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190532898816,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357663082248
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190531854336,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190531854336,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357763207773
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190531141632,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190531141632,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357863327088
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190529261568,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190529261568,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731357963449685
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190526717952,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190526717952,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358063569297
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190525140992,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190525140992,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358163693798
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190521425920,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190521425920,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358263809971
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190521393152,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190521393152,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358363932532
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358464056274
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358564182190
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190549221376,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358664320676
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545436672,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545436672,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358764462332
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358864620257
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731358964814060
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359064992239
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545342464,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359165122075
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190545338368,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190545338368,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359265234088
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190542049280,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190542045184,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359365396949
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190525628416,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190525624320,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359465572752
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190509338624,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190509338624,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        0,
+        0
+      ],
+      "time_ns": 1793731359565713492
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190509289472,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190509289472,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        85,
+        0
+      ],
+      "time_ns": 1793731359665845546
+    },
+    {
+      "filesystems": [
+        {
+          "free": 190509289472,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001"
+        },
+        {
+          "free": 190509289472,
+          "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/direct-provider-fixture-run-001"
+        }
+      ],
+      "output_sizes": [
+        85,
+        0
+      ],
+      "time_ns": 1793731359666728242
+    }
+  ],
+  "scope": "sampled stops may overshoot; owned process group only; escapes unknown"
+}

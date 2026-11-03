@@ -1,10 +1,9 @@
 ## 1. Task status for each task
 
 - TASK_01 — done: preservation audit and reviewed source captures retained.
-- TASK_02 — unblocked (in progress): reconcile policies with current checkout.
-- TASK_03 — blocked: TASK_02 acceptance; preparatory clean build and 12 semantic
-  checks passed on the current develop runtime; qualification remains.
-- TASK_04 — blocked: TASK_03; verify frozen contract and retained observations.
+- TASK_02 — done: specification reconciliation and policies accepted.
+- TASK_03 — done: direct provider fixture and scoped reference evidence accepted.
+- TASK_04 — unblocked (not started): audit contract, inputs and observations.
 - TASK_05 — blocked: TASK_04; revalidate independent support on current checkout.
 - TASK_06 — blocked: TASK_05; revalidate changed scheduling and reconstruction.
 - TASK_07 — blocked: TASK_06 acceptance; direct-path implementation is being
@@ -33,7 +32,7 @@
 
 ## 2. Next unblocked task
 
-TASK02: complete specification reconciliation and independent review.
+TASK04: audit the current reference, fixed inputs and prior contract evidence.
 
 ## 3. Completion log
 
@@ -43,8 +42,8 @@ Prior entries describe their recorded source/runtime; they do not alone certify
 the current checkout.
 
 - TASK_01 — preservation; main `eb2bd3087`, nested `b78aacfdf`; [audit](evidence/TASK_01/CURRENT_REAUDIT.md).
-- TASK_02 — policies accepted on `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).
-- TASK_03 — `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
+- TASK_02 — main `c1dcf4c37`, nested `5d309d49b`; historical `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).
+- TASK_03 — main `1be65e985`; historical `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
 - TASK_04 — `task04-baseline-contract`; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md).
 - TASK_05 — `80b71ee98`, `62591f531`; [review](evidence/TASK_05/REVIEW.md).
 - TASK_06 — `401edeb13`, startup correction `8100da38f`; [review](evidence/TASK_06/REVIEW.md).

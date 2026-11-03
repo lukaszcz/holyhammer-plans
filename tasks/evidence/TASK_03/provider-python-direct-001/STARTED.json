@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_driver",
+    "test_runtime_graph"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/AI/machine_learning/reference",
+  "env": {
+    "HOME": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_03/provider-python-direct-001",
+    "PATH": "/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "PYTHONNOUSERSITE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "source_sha256": {
+    "Holmakefile": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf",
+    "README.md": "20a9e05e5175834d6b43405bf450c19edd98b1d9749e24d94e5c798f7a712e60",
+    "RECOVERY.md": "79552a9de68a51ede724c27a1a504c0234f6454d944f81591b4fbdee8e598127",
+    "Reference.sml": "148ad16df78b2b60c0f74b4093a8479322bc05dc7b689604195564bd0f892b6a",
+    "driver.py": "dd30f0b1a3e17104d8ea63a3d7ba4ccf8ef8e1a18ad79f8410f800ec2f9d12b7",
+    "selftest.sml": "fef699d92de74f2b899a622cd46aabdd7f1097328c4e3132037d24aa7547afcd",
+    "test_driver.py": "f8c44c646c70cb1b899d020acc193ee0769f663a959f39eebca74f7ced88bc09",
+    "test_runtime_graph.py": "3884914c0b6383fff8d134450e8f007bf892fa80302d47fa53c5306cf8f00fd3"
+  }
+}
