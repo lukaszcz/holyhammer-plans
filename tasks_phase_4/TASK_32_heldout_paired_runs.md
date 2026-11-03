@@ -1,5 +1,34 @@
 # TASK_32 — Measure static versus incremental human proofs
 
+## Active pause and epoch boundary
+
+The old C7 experiment is **paused** and is not executable after TASK_30 or
+local TASK_02 alone. An independently specified new epoch may provide current
+evidence without recovering old artifacts, subject to separate authorization;
+this amendment does not authorize launching an experiment.
+Preserve the recorded C7 source/runtime identity and extant completed outcomes in
+[TASK_02's epoch record](../tasks/evidence/TASK_02/DECISIONS.md#later-dependencies-and-immutable-old-epoch)
+and [TASK_01 inventory](../tasks/evidence/TASK_01/INVENTORY.md).
+The C7 runtime, checkpoint and journal are unlocated; they are not required for
+local Task31, but the same old epoch cannot resume without its original state.
+C7 epoch `03eac92d59284b8712759fc1b48029c3ff1d62fc19004dd5f1c0d22cf80107ad`
+stays at integral ordinal 89, generation 90, checkpoint
+`820878a2c7e84f454a0de9e7163006636e84e69a`. Equal HEAD/PENDING is not
+permission to remove a marker or resume at the next boundary.
+
+Replacement Task 31 does not change this experiment's source/runtime epoch.
+Any new-learner comparison requires explicit authorization, its own declared
+source/runtime epoch, validated fixed outcome-independent inputs and isolated
+stores. Keep prior outcomes in their original epochs, with explicit evidence
+reuse/invalidation accounting. No new experiment is authorized here, and
+retiring platform dependencies does not retire held-out/evaluation duties.
+
+## Historical sealed-run specification
+
+Everything below specifies the retained old experiment, not the replacement
+storage architecture or current execution authority. Its acceptance is still
+incomplete. Do not run historical create/run/report commands automatically.
+
 Plan package: W11. Plan sections: §§11.2–11.4, 12.3.
 Depends on: [TASK_30](TASK_30_validation_preflight.md)
 Unblocks: TASK_33
@@ -83,4 +112,3 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Update [PROGRESS.md](PROGRESS.md) when status changes. On landing,
   add exactly one completion-log line for this task with commit or
   evidence reference, then recompute dependency statuses and next task.
-

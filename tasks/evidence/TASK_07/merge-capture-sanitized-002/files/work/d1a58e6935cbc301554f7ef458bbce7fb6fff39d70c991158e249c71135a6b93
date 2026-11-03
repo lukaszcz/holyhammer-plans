@@ -1,0 +1,240 @@
+open HolKernel boolLib
+
+local
+  open aiLib testutils
+
+  fun old_const_string tm =
+    let val {Thy,Name,...} = dest_thy_const tm in
+      Name ^ "." ^ Thy ^ ".c"
+    end
+  fun old_consts tm =
+    map old_const_string (mk_term_set (find_terms is_const tm))
+  fun old_vars tm =
+    map (fn t => fst (dest_var t) ^ ".v")
+      (mk_term_set (find_terms is_var tm))
+  fun old_type ty =
+    if is_vartype ty then "T"
+    else
+      let
+        val {Args,Thy,Tyop} = dest_thy_type ty
+        val name = Tyop ^ "." ^ Thy ^ ".t"
+      in
+        if null Args then name
+        else "(" ^ name ^ String.concatWith " " (map old_type Args) ^ ")"
+      end
+  fun old_types tm =
+    map old_type (mk_fast_set Type.compare
+      (map type_of (find_terms (fn t => is_const t orelse is_var t) tm)))
+  fun old_atoms tm =
+    if is_eq tm andalso type_of (lhs tm) = bool then
+      old_atoms (lhs tm) @ old_atoms (rhs tm)
+    else if is_conj tm orelse is_disj tm orelse is_imp_only tm then
+      old_atoms (lhand tm) @ old_atoms (rand tm)
+    else if is_neg tm then old_atoms (rand tm)
+    else if is_forall tm then old_atoms (snd (dest_forall tm))
+    else if is_exists tm then old_atoms (snd (dest_exists tm))
+    else [tm]
+  fun old_zero tm =
+    if is_var tm then "A"
+    else if is_const tm then old_const_string tm
+    else if is_comb tm then
+      "(" ^ old_zero (rator tm) ^ " " ^ old_zero (rand tm) ^ ")"
+    else if is_abs tm then "(Abs " ^ old_zero (snd (dest_abs tm)) ^ ")"
+    else raise Fail "old_zero"
+  fun old_subterms tm =
+    map old_zero (mk_term_set (List.concat
+      (map (find_terms (fn _ => true)) (old_atoms tm))))
+  fun old_term b tm =
+    if not b orelse term_size tm > 2000 then old_consts tm
+    else old_subterms tm @ old_consts tm @ old_vars tm @ old_types tm
+  fun old_goal b (asl,w) =
+    let
+      val hs = map (fn s => s ^ ".h")
+        (List.concat (map (old_term b) asl))
+      val ws = map (fn s => s ^ ".w") (old_term b w)
+    in
+      mk_string_set (ws @ hs)
+    end
+  fun expect label p = if p then () else die label
+  fun iter_app 0 _ t = t
+    | iter_app n f t = iter_app (n - 1) f (mk_comb (f,t))
+in
+  val _ = let
+    val _ = tprint "Testing captured mlFeature extraction"
+    val original = Context.snapshot ()
+    val _ = new_theory "mlFeature_capture_selftest"
+    val xa = mk_var ("capture_x", alpha)
+    val xb = mk_var ("capture_x", bool)
+    val ya = mk_var ("capture_y", alpha)
+    val predicate = mk_var
+      ("capture_predicate", mk_type ("fun", [alpha, bool]))
+    val clash_body = mk_conj (mk_comb (predicate, xa), xb)
+    val clash = mk_abs (xa, clash_body)
+    val nested_body = mk_conj (mk_eq (xa, ya), xb)
+    val nested = mk_abs (xa, mk_abs (ya, nested_body))
+    val closure = rhs
+      (concl (Thm.Beta (REFL (mk_comb (nested, ya)))))
+    val quantified = mk_forall (xa, clash_body)
+    val typed = mk_var ("typed", mk_type ("fun", [alpha, bool]))
+    val fixture = ([clash, closure, typed], quantified)
+    val boolfun = mk_var
+      ("cutoff_f", mk_type ("fun", [bool, bool]))
+    val cutoff_goal = ([], iter_app 2001 boolfun T)
+    val initial = Context.snapshot ()
+    val captured = mlFeature.sfea_of_goal_in initial true fixture
+    val captured_cutoff =
+      mlFeature.sfea_of_goal_in initial true cutoff_goal
+    val expected_features =
+      mk_fast_set Int.compare (map hash_string (old_goal true fixture))
+    val _ = expect "captured feature traversal changed"
+      (mlFeature.captured_sfea captured = old_goal true fixture andalso
+       mlFeature.captured_sfea captured =
+         mlFeature.sfea_of_goal true fixture andalso
+       mlFeature.captured_sfea captured_cutoff =
+         old_goal true cutoff_goal)
+    val _ = expect "constant-only canonical feature changed"
+      (mlFeature.sfea_of_goal false ([], T) = ["T.bool.c.w"])
+    val _ = expect "uncached captured kNN features changed"
+      (mlFeature.fea_of_goal_in initial true fixture = expected_features)
+    val witness0 = mlFeature.captured_witness captured
+    val _ = if Thm.kernelid = "stdknl" then
+        expect "false fresh-name answer was not recorded"
+          (List.exists
+            (fn (s,b) => s = "capture_x'" andalso not b) witness0)
+      else expect "experimental kernel queried fresh names" (null witness0)
+    val _ = Theory.new_constant ("capture_x'", bool)
+    val with_queried = Context.snapshot ()
+    val _ = Theory.new_constant ("capture_unrelated", bool)
+    val with_unrelated = Context.snapshot ()
+    val captured1 =
+      mlFeature.sfea_of_goal_in with_queried true fixture
+    val witness1 = mlFeature.captured_witness captured1
+    val _ = if Thm.kernelid = "stdknl" then
+        expect "fresh-name witness invalidation is incomplete"
+          (not (mlFeature.witness_valid_in with_queried witness0) andalso
+           not (mlFeature.witness_valid_in initial witness1) andalso
+           mlFeature.witness_valid_in with_unrelated witness1 andalso
+           mlFeature.captured_sfea captured <>
+             mlFeature.captured_sfea captured1)
+      else ()
+    val _ = expect "captured extraction observed a live mutation"
+      (mlFeature.captured_sfea
+         (mlFeature.sfea_of_goal_in initial true fixture) =
+       mlFeature.captured_sfea captured andalso
+       mlFeature.fea_of_goal_in initial true fixture = expected_features)
+    val xidentity = mk_abs (xa, xa)
+    val yidentity = mk_abs (ya, ya)
+    val _ = expect "exact fingerprint collapsed binder spelling"
+      (aconv xidentity yidentity andalso
+       mlFeature.feature_input_fingerprint ([], xidentity) <>
+       mlFeature.feature_input_fingerprint ([], yidentity))
+    val constants = mlFeature.sfea_of_goal_in initial false fixture
+    val _ = expect "mode is absent from captured variant identity"
+      (mlFeature.captured_mode captured andalso
+       not (mlFeature.captured_mode constants) andalso
+       mlFeature.captured_extractor captured <>
+         mlFeature.captured_extractor constants andalso
+       mlFeature.captured_fingerprint captured <>
+         mlFeature.captured_fingerprint constants)
+    val live = Context.snapshot ()
+    val namespace = mlThmData.unsafe_namespace_thms ()
+    val {data=(fresh_weights,fresh_rows),bindings} =
+      mlThmData.create_thmdata_fresh live namespace
+    val _ = mlThmData.clean_create_thmdata_cache ()
+    val _ = mlFeature.clean_goalsubfea_cache ()
+    val (legacy_weights,legacy_rows) = mlThmData.create_thmdata ()
+    val same_weights = ListPair.allEq
+      (fn ((k,x),(k',y)) => k = k' andalso Real.== (x,y))
+      (Redblackmap.listItems fresh_weights, Redblackmap.listItems legacy_weights)
+    val _ = expect "fresh theorem data matches natural candidate order"
+      (fresh_rows = legacy_rows andalso same_weights andalso
+       map #1 bindings = map #1 fresh_rows)
+    val truth_id = "boolTheory.TRUTH"
+    val _ = expect "captured dependency expansion matches live order"
+      (mlThmData.validdep_of_thmid_in live namespace truth_id =
+       mlThmData.validdep_of_thmid truth_id)
+    val tie_data = (dempty Int.compare,
+      [("z",[]), ("a",[]), ("a",[]), ("b",[])])
+    fun dependencies name = if name = "a" then ["b","dep"] else []
+    val tie_rank = mlNearestNeighbor.thmknn tie_data 4 []
+    val expected_rank = first_n 4 (mk_sameorder_set String.compare
+      (List.concat (map (fn name => name :: dependencies name) tie_rank)))
+    val _ = expect "parameterized kNN preserves ties and dependency dedup"
+      (mlNearestNeighbor.thmknn_wdep_using dependencies tie_data 4 [] =
+       expected_rank)
+    val old_binding = DB.fetch "bool" "TRUTH"
+    val replacement = REFL T
+    val local_name = mlThmData.namespace_tag ^ "Theory.local_value"
+    val captured_binding = [("local_value",old_binding)]
+    val rebound_binding = [("local_value",replacement)]
+    val _ = expect "captured namespace resolution ignores later rebinding"
+      (case (mlThmData.resolve_in live captured_binding local_name,
+             mlThmData.resolve_in live rebound_binding local_name) of
+          (SOME old, SOME current) =>
+            Portable.pointer_eq (old,old_binding) andalso
+            Portable.pointer_eq (current,replacement)
+        | _ => false)
+    val _ = expect "declare namespace ABA fixture"
+      (smlExecute.quse_string
+        "val task07_namespace_aba = boolTheory.TRUTH")
+    fun aba_binding () =
+      List.find (fn (name,_) => name = "task07_namespace_aba")
+        (mlThmData.unsafe_namespace_thms ())
+    val aba_before = aba_binding ()
+    val _ = expect "rebind namespace ABA fixture"
+      (smlExecute.quse_string
+        "val task07_namespace_aba = Thm.REFL boolSyntax.F")
+    val aba_middle = aba_binding ()
+    val _ = expect "restore namespace ABA fixture"
+      (smlExecute.quse_string
+        "val task07_namespace_aba = boolTheory.TRUTH")
+    val aba_after = aba_binding ()
+    val _ = expect "namespace endpoint identity misses a rebinding ABA"
+      (case (aba_before,aba_middle,aba_after) of
+          (SOME (_,initial_value),SOME (_,middle),SOME (_,final_value)) =>
+            not (Portable.pointer_eq (initial_value,middle)) andalso
+            Portable.pointer_eq (initial_value,final_value)
+        | _ => false)
+  in
+    Context.restore original;
+    OK ()
+  end
+end
+
+local open mlFeature mlMatrix mlNearestNeighbor mlNeuralNetwork
+  mlTacticData mlThmData mlTreeNeuralNetwork mlReinforce in end
+
+open aiLib psTermGen mlTreeNeuralNetwork;
+
+(* operators *)
+val vx = mk_var ("x",alpha);
+val vy = mk_var ("y",alpha);
+val vz = mk_var ("z",alpha);
+val vf = mk_var  ("f", rpt_fun_type 3 alpha);
+val vg = mk_var  ("g", rpt_fun_type 2 alpha);
+val vhead = mk_var ("head_", rpt_fun_type 2 alpha);
+val varl = [vx,vy,vz,vf,vg];
+
+(* examples *)
+val terml = gen_term varl (8,alpha);
+fun test tm = can (find_term (fn x => term_eq x vx)) tm;
+val (pos,neg) = partition test terml;
+val (pos',neg') = (map_assoc (fn x => 1.0) pos, map_assoc (fn x => 0.0) neg);
+val ex = map (fn (a,b) => [(mk_comb (vhead,a),[b])]) (pos' @ neg');
+val (trainex,testex) = part_pct 0.9 (shuffle ex);
+
+(* TNN *)
+val nlayer = 1;
+val dim = 16;
+val randtnn = random_tnn_std (nlayer,dim) (vhead :: varl);
+
+(* training *)
+val trainparam =
+  {ncore = 1, verbose = true, learning_rate = 0.02, batch_size = 16, nepoch = 2};
+val schedule = [trainparam];
+val tnn = train_tnn schedule randtnn (trainex,testex);
+
+val trainparam =
+  {ncore = 2, verbose = true, learning_rate = 0.02, batch_size = 16, nepoch = 2};
+val schedule = [trainparam];
+val tnn = train_tnn schedule randtnn (trainex,testex);

@@ -1,0 +1,156 @@
+(* Poly/ML-only concurrent coverage; deterministic readers are portable. *)
+open HolKernel Parse boolTheory boolLib testutils
+
+val no_current = Context.snapshot ()
+val _ = new_theory "snapshot_reader_base"
+
+val _ = let
+  val old_theory = Theory.current_theory ()
+  val parent = "bool"
+  val scratch = "snapshot_reader_scratch"
+  val revision = "snapshot_reader_revision"
+  val cname = "snapshot_reader_constant"
+  val tyname = "snapshot_reader_type"
+  val dname = "snapshot_reader_definition"
+  val aname = "snapshot_reader_axiom"
+  val settype = "snapshot_reader_set"
+  val exporter = ThmSetData.new_exporter
+    {settype = settype, efns = {add = fn _ => (), remove = fn _ => ()}}
+  val snapshot0 = Context.snapshot ()
+  val parent_hash = Theory.hash_in snapshot0 parent
+  val old_graph = TheoryGraph.current_in snapshot0
+  val old_bool_info = valOf (TypeBase.fetch_in snapshot0 Type.bool)
+  fun same_extras (xs, ys) =
+    list_compare ThyDataSexp.compare (xs, ys) = EQUAL
+  val changed = ref false
+  val release = ref false
+  val done = ref false
+  val failure = ref (NONE : exn option)
+  val captured_type = ref (NONE : Type.hol_type option)
+  fun wait_until label predicate =
+    let
+      val deadline = Time.+ (Time.now (), Time.fromSeconds 10)
+      fun loop () =
+        case !failure of
+            SOME e => raise e
+          | NONE =>
+            if predicate () then ()
+            else if Time.compare (Time.now (), deadline) = GREATER then
+              die (label ^ " timed out")
+            else (OS.Process.sleep (Time.fromMilliseconds 10); loop ())
+    in
+      loop ()
+    end
+  val worker = Thread.fork
+    (fn () =>
+      ((let
+        val _ = Thm.setCT scratch
+        val _ = Theory.link_parents (revision, "snapshot-reader-hash")
+          [(parent, parent_hash)]
+        val _ = Theory.record_metadata revision
+          {path = "snapshot-reader", timestamp = Time.fromSeconds 1}
+        val variable = Term.mk_var (cname, Type.bool)
+        val _ = Theory.new_type (tyname, 0)
+        val _ = captured_type := SOME
+          (Type.mk_thy_type {Thy = scratch, Tyop = tyname, Args = []})
+        val _ = boolSyntax.new_definition
+          (dname, boolSyntax.mk_eq (variable, boolSyntax.T))
+        val _ = Theory.new_axiom (aname, boolSyntax.T)
+        val _ = #export exporter dname
+        val _ = DefnBaseCore.register_defn
+          {tag = "user", thmname = dname}
+        val _ = TypeBase.general_update Type.bool
+          (TypeBasePure.put_extra [ThyDataSexp.String "snapshot-reader"])
+        val _ = changed := true
+        val _ = wait_until "snapshot reader release" (fn () => !release)
+        val _ = Theory.delete_binding dname
+        val _ = Theory.delete_binding aname
+        val _ = Theory.delete_const cname
+        val _ = Theory.delete_type tyname
+      in
+        done := true
+      end) handle e => (failure := SOME e; done := true)), [])
+  fun stable () =
+    Theory.current_theory_in snapshot0 = old_theory andalso
+    Theory.hash_in snapshot0 parent = parent_hash andalso
+    Theory.parents_in snapshot0 parent = ["min"] andalso
+    same_extras
+      (TypeBasePure.extra_of
+         (valOf (TypeBase.fetch_in snapshot0 Type.bool)),
+       TypeBasePure.extra_of old_bool_info) andalso
+    null (ThmSetData.theory_data_in snapshot0
+      {settype = settype, thy = old_theory}) andalso
+    not (Option.isSome
+      (DB.lookup_in snapshot0 {Thy = scratch, Name = dname})) andalso
+    not (Context.term_name_exists snapshot0 cname)
+  val _ = wait_until "snapshot reader mutation" (fn () => !changed)
+  val during = Context.snapshot ()
+  val _ = if stable () then () else die "snapshot changed during mutation"
+  val _ = release := true
+  val _ = wait_until "snapshot reader completion"
+    (fn () => !done andalso not (Thread.isActive worker))
+  val after_delete = Context.snapshot ()
+  val during_definition = #1 (valOf
+    (DB.lookup_in during {Thy = scratch, Name = dname}))
+  val during_axiom = #1 (valOf
+    (DB.lookup_in during {Thy = scratch, Name = aname}))
+  val _ = Context.restore snapshot0
+  val definitions = DefnBaseCore.userdef_thmnames_in during
+  val ancestry_deltas = ThmSetData.theory_data_in during
+    {settype = "userdef", thy = scratch}
+  val during_graph = TheoryGraph.current_in during
+in
+  if Option.isSome (Context.current_thy no_current) then
+    die "initial snapshot unexpectedly has a current theory"
+  else if Option.isSome
+      (DB.lookup_in no_current {Thy = "-", Name = dname}) then
+    die "dash lookup in a context without a current theory succeeded"
+  else if not (stable ()) then die "snapshot changed after restore"
+  else if Theory.hash_in during revision <> "snapshot-reader-hash" orelse
+          Theory.parents_in during revision <> [parent] orelse
+          length (Theory.ancestry_in during revision) <> 2 then
+    die "captured theory graph data missing"
+  else if Theory.mod_time_in during revision <> Time.fromSeconds 1 then
+    die "captured theory metadata missing"
+  else if TheoryGraph.member old_graph (TheoryGraph.toThy revision) orelse
+          not (TheoryGraph.member during_graph
+            (TheoryGraph.toThy revision)) then
+    die "captured TheoryGraph view is wrong"
+  else if not (Option.isSome
+      (DB.lookup_in during {Thy = "-", Name = dname})) orelse
+          null (DB.thy_in during "-") then
+    die "captured DB dash lookup is wrong"
+  else if Option.isSome
+      (DB.lookup_in after_delete {Thy = scratch, Name = dname}) then
+    die "binding deletion missing from later snapshot"
+  else if not (Context.term_name_exists during cname) then
+    die "captured term-signature membership missing"
+  else if not (Type.uptodate_type_in during (valOf (!captured_type))) orelse
+          not (Term.uptodate_term_in during (Thm.concl during_definition)) orelse
+          not (Theory.uptodate_thm_in during during_definition) orelse
+          not (Theory.uptodate_thm_in during during_axiom) then
+    die "captured freshness rejected captured objects"
+  else if Type.uptodate_type_in after_delete (valOf (!captured_type)) orelse
+          Term.uptodate_term_in after_delete (Thm.concl during_definition) orelse
+          Theory.uptodate_thm_in after_delete during_axiom orelse
+          Theory.uptodate_thm during_axiom then
+    die "freshness ignored captured/current axiom registries"
+  else if length (ThmSetData.theory_data_in during
+      {settype = settype, thy = scratch}) <> 1 then
+    die "new_exporter snapshot data missing"
+  else if not (List.exists
+      (fn ThmSetData.ADD ({Thy, Name}, _) =>
+            Thy = scratch andalso Name = dname
+        | _ => false) ancestry_deltas) then
+    die "ancestry exporter snapshot data missing"
+  else if same_extras
+      (TypeBasePure.extra_of
+         (valOf (TypeBase.fetch_in during Type.bool)),
+       TypeBasePure.extra_of old_bool_info) then
+    die "TypeBase snapshot update missing"
+  else if not (List.exists
+      (fn {Thy, Name} => Thy = scratch andalso Name = dname)
+      definitions) then
+    die "DefnBase snapshot data missing"
+  else OK()
+end

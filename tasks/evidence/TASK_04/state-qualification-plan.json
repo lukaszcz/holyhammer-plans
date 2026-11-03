@@ -1,0 +1,12 @@
+{
+  "base_runtime_inputs": "natural-plan-v5/plan.json files (must verify unchanged)",
+  "command": "HHSTATE_PLAN=E/natural-plan-v5 HHSTATE_OUTPUT=E/human-qualification.jsonl W/bin/hol --gcthreads=1 --maxheap=4096 run --holstate=W/bin/hol.state E/state-fixture/sigobj/selftest",
+  "files": {
+    "/tmp/holyhammer-task04-baseline/.agent-files/tasks/evidence/TASK_04/state-fixture/selftest.sml": "00780b02f2918b7e6b27b5e85d5aee5e81c832b437a8e58f147e8227443adafc",
+    "/tmp/holyhammer-task04-evidence/natural-plan-v5/plan.json": "81ba26ae72c35c9982ed6ee23b45f537e88b3ee23c43ef584e830d998beef1d2",
+    "/tmp/holyhammer-task04-evidence/state-fixture/sigobj/selftest.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/holyhammer-task04-evidence/state-fixture/sigobj/selftest.uo": "d8a9020fe2b369fbceb5d3401116fdea73c0805e6945957bc2c73e67e0c51172"
+  },
+  "purpose": "untimed verified anonymous workload construction; no selector/model",
+  "recipe": "admitted order eligible non-definition non-pure source facts, complete proof resolution, raw dependency count <=20, exclude queries; support size max(2,min(20,raw count)); cyclic consecutive supports; actual LIST_CONJ proof; reject duplicate or ordinary goal and dimension overflow; first 8192"
+}

@@ -1,9 +1,47 @@
 # Phase 4 implementation task index
 
-**2026-10-21:** implementation is paused. The owner-directed replacement is
+**Historical availability:** unavailable old artifacts are not prerequisites
+for local Task31. Qualify current inputs/evidence independently; the old
+TASK32 runtime and state remain unlocated and cannot support same-epoch resume.
+
+**Current scope:** autonomous local replacement execution is
 specified in [PLAN_31_revised.md](../PLAN_31_revised.md). It supersedes the
 prepared-selector architecture described below. Task 31 is incomplete;
-Task 32 retains its stopped epoch. No task completion is implied by this plan.
+Task 32 remains paused with its epoch identity recorded, while the original
+runtime and state are unlocated. No task completion is implied by this plan.
+
+## Active execution and dependency rules
+
+Use [local TASK_01–27](../tasks/TASK_INDEX.md) for replacement Task 31 work.
+[TASK_02 reconciliation](../tasks/evidence/TASK_02/DECISIONS.md) adopts minimum
+learning/durability/concurrency policies autonomously. Local TASK_03–27 proceed
+on accepted predecessor evidence without human approval or A1 resume receipt.
+The sandbox-scoped common contract retires host ownership/worker-stop and
+exclusive-machine duties; only task-launched processes are awaited. TASK_04
+previously froze contract v1 at <=1.10x median/p95; requalify its evidence for
+the current runtime without changing it. Neither the old 10-second/80-run gate
+nor prepared artifacts, workers/
+lifecycle or automatic legacy restoration are replacement duties. Explicit
+save, single-writer use and volatile reset replace historical guarantees as
+recorded in TASK_02; no approval request remains for those decisions.
+
+- Historical TASK_31 depends on accepted local replacement milestones through
+  TASK_27, with preserved fixed TASK_30 corpus/goals and applicable evidence.
+- Historical TASK_32 stays paused at its exact C7 source/runtime epoch. A new
+  learner experiment needs separate authorization, a declared new epoch and
+  isolated stores; do not substitute it into the old run.
+- TASK_33 still needs completed matched uninterrupted evidence, restarted
+  equality, independent paired statistics and every-loss investigation.
+- TASK_34 still needs accepted Task 31 and Task 33 and retains the final product/
+  documentation/evidence audit and fresh-process user workflow. Local Task 31
+  completion is not whole-phase closure. No experiment-scope change is approved.
+
+## Historical task breakdown
+
+**Everything below, including tables, scheduling and performance requirements,
+is historical.** Completed acceptance/evidence remains historical; incomplete
+old experiments remain incomplete. Current dependency/pause rules above and
+active TASK_31–34 sections take precedence. Do not execute old instructions.
 
 Source: [Phase 4 plan](../PLAN_phase_4.md), especially §13 (W1–W12).
 Baseline: `ff9c30e5196532918da5edd54745f6244dda3717`, with completed
@@ -181,4 +219,3 @@ manifests and digests. TASK_34 writes
 description only with verified evidence, preserving Phase 3 history.
 The Phase 5 live producer, new ranking algorithms, selector retuning,
 Phase 7 UX, and HolSmt changes are outside this task set.
-

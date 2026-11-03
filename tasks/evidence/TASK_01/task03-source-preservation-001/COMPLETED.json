@@ -1,0 +1,158 @@
+{
+  "archive": {
+    "Holmakefile": {
+      "mode": 436,
+      "sha256": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf"
+    },
+    "README.md": {
+      "mode": 436,
+      "sha256": "d1c9cbe8db08d26f1d04cb7dc4a7da26e953f30a5dc147a8a2380cf57054d0c8"
+    },
+    "RECOVERY.md": {
+      "mode": 436,
+      "sha256": "62f9aa72e68bd1c25e1edc51a2263e7e458f2a7a6800c65a5ff2a454f405075e"
+    },
+    "Reference.sml": {
+      "mode": 436,
+      "sha256": "448deee407a2b772343671723e8cab98c29a173888194bc80bd8f4c5e23e0723"
+    },
+    "driver.py": {
+      "mode": 436,
+      "sha256": "02ab82e701132e56e3309937f994329bc2c6ab5e51b379910807da748ff98ff7"
+    },
+    "selftest.sml": {
+      "mode": 436,
+      "sha256": "61005b5496bcf28f00afdf2b53fbed0786cf3cd7d1d0032ad8f40d0f42cdf2a1"
+    },
+    "test_driver.py": {
+      "mode": 436,
+      "sha256": "7009a50df47ba1e97fa9060d12eb25c22296c197448e849f073ea2905c42fa19"
+    }
+  },
+  "scope": "seven untracked harness files only; not runtime or benchmark inputs",
+  "source_after": {
+    ".agent-files/task03-recovery-007-worktree/src/AI/machine_learning/reference": {
+      "Holmakefile": {
+        "mode": 436,
+        "sha256": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf"
+      },
+      "README.md": {
+        "mode": 436,
+        "sha256": "d1c9cbe8db08d26f1d04cb7dc4a7da26e953f30a5dc147a8a2380cf57054d0c8"
+      },
+      "RECOVERY.md": {
+        "mode": 436,
+        "sha256": "62f9aa72e68bd1c25e1edc51a2263e7e458f2a7a6800c65a5ff2a454f405075e"
+      },
+      "Reference.sml": {
+        "mode": 436,
+        "sha256": "448deee407a2b772343671723e8cab98c29a173888194bc80bd8f4c5e23e0723"
+      },
+      "driver.py": {
+        "mode": 436,
+        "sha256": "02ab82e701132e56e3309937f994329bc2c6ab5e51b379910807da748ff98ff7"
+      },
+      "selftest.sml": {
+        "mode": 436,
+        "sha256": "61005b5496bcf28f00afdf2b53fbed0786cf3cd7d1d0032ad8f40d0f42cdf2a1"
+      },
+      "test_driver.py": {
+        "mode": 436,
+        "sha256": "7009a50df47ba1e97fa9060d12eb25c22296c197448e849f073ea2905c42fa19"
+      }
+    },
+    ".agent-files/task03-recovery-worktree/src/AI/machine_learning/reference": {
+      "Holmakefile": {
+        "mode": 436,
+        "sha256": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf"
+      },
+      "README.md": {
+        "mode": 436,
+        "sha256": "d1c9cbe8db08d26f1d04cb7dc4a7da26e953f30a5dc147a8a2380cf57054d0c8"
+      },
+      "RECOVERY.md": {
+        "mode": 436,
+        "sha256": "62f9aa72e68bd1c25e1edc51a2263e7e458f2a7a6800c65a5ff2a454f405075e"
+      },
+      "Reference.sml": {
+        "mode": 436,
+        "sha256": "448deee407a2b772343671723e8cab98c29a173888194bc80bd8f4c5e23e0723"
+      },
+      "driver.py": {
+        "mode": 436,
+        "sha256": "02ab82e701132e56e3309937f994329bc2c6ab5e51b379910807da748ff98ff7"
+      },
+      "selftest.sml": {
+        "mode": 436,
+        "sha256": "61005b5496bcf28f00afdf2b53fbed0786cf3cd7d1d0032ad8f40d0f42cdf2a1"
+      },
+      "test_driver.py": {
+        "mode": 436,
+        "sha256": "7009a50df47ba1e97fa9060d12eb25c22296c197448e849f073ea2905c42fa19"
+      }
+    }
+  },
+  "source_before": {
+    ".agent-files/task03-recovery-007-worktree/src/AI/machine_learning/reference": {
+      "Holmakefile": {
+        "mode": 436,
+        "sha256": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf"
+      },
+      "README.md": {
+        "mode": 436,
+        "sha256": "d1c9cbe8db08d26f1d04cb7dc4a7da26e953f30a5dc147a8a2380cf57054d0c8"
+      },
+      "RECOVERY.md": {
+        "mode": 436,
+        "sha256": "62f9aa72e68bd1c25e1edc51a2263e7e458f2a7a6800c65a5ff2a454f405075e"
+      },
+      "Reference.sml": {
+        "mode": 436,
+        "sha256": "448deee407a2b772343671723e8cab98c29a173888194bc80bd8f4c5e23e0723"
+      },
+      "driver.py": {
+        "mode": 436,
+        "sha256": "02ab82e701132e56e3309937f994329bc2c6ab5e51b379910807da748ff98ff7"
+      },
+      "selftest.sml": {
+        "mode": 436,
+        "sha256": "61005b5496bcf28f00afdf2b53fbed0786cf3cd7d1d0032ad8f40d0f42cdf2a1"
+      },
+      "test_driver.py": {
+        "mode": 436,
+        "sha256": "7009a50df47ba1e97fa9060d12eb25c22296c197448e849f073ea2905c42fa19"
+      }
+    },
+    ".agent-files/task03-recovery-worktree/src/AI/machine_learning/reference": {
+      "Holmakefile": {
+        "mode": 436,
+        "sha256": "6d7401f997b0f922f4c164c704d34e1e8fa20a7aeaefd6562adf304584bb4caf"
+      },
+      "README.md": {
+        "mode": 436,
+        "sha256": "d1c9cbe8db08d26f1d04cb7dc4a7da26e953f30a5dc147a8a2380cf57054d0c8"
+      },
+      "RECOVERY.md": {
+        "mode": 436,
+        "sha256": "62f9aa72e68bd1c25e1edc51a2263e7e458f2a7a6800c65a5ff2a454f405075e"
+      },
+      "Reference.sml": {
+        "mode": 436,
+        "sha256": "448deee407a2b772343671723e8cab98c29a173888194bc80bd8f4c5e23e0723"
+      },
+      "driver.py": {
+        "mode": 436,
+        "sha256": "02ab82e701132e56e3309937f994329bc2c6ab5e51b379910807da748ff98ff7"
+      },
+      "selftest.sml": {
+        "mode": 436,
+        "sha256": "61005b5496bcf28f00afdf2b53fbed0786cf3cd7d1d0032ad8f40d0f42cdf2a1"
+      },
+      "test_driver.py": {
+        "mode": 436,
+        "sha256": "7009a50df47ba1e97fa9060d12eb25c22296c197448e849f073ea2905c42fa19"
+      }
+    }
+  },
+  "time_ns": 1793711111808709043
+}

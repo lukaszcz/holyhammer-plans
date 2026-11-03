@@ -1,0 +1,579 @@
+#!/usr/bin/env python3
+"""Seal Phase 4 inputs and consume them without corpus rediscovery."""
+
+import argparse
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+REPOSITORY = Path(__file__).resolve().parent.parent
+PROFILES = ("mash-e-128", "mesh-e-128", "mash-vampire-96",
+            "mesh-vampire-96", "mepo-control-128", "knn-control-128",
+            "ordinary-schedule-sample")
+PREFLIGHT_SCHEMA = "hh-phase4-preflight-v2"
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"),
+                      allow_nan=False).encode("utf-8")
+
+
+def preflight_identity(seal):
+    # Bind every field except the identity itself, including the file map.
+    body = {key: value for key, value in seal.items() if key != "identity"}
+    return hashlib.sha256(canonical(body)).hexdigest()
+
+
+def preflight_seal(config, files, source_tree):
+    seal = {"schema": PREFLIGHT_SCHEMA, "source_tree": source_tree,
+            "config": config, "files": {str(item): digest(item)
+                                         for item in files},
+            "profiles": list(PROFILES), "restart_every_source_units": 32,
+            "outcomes": "not-run-TASK31-33"}
+    seal["identity"] = preflight_identity(seal)
+    return seal
+
+
+def digest(path):
+    with Path(path).open("rb") as source:
+        result = hashlib.sha256()
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            result.update(block)
+    return result.hexdigest()
+
+
+def write_json(path, value):
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w") as target:
+        json.dump(value, target, sort_keys=True, indent=2)
+        target.write("\n")
+        target.flush()
+        os.fsync(target.fileno())
+    temporary.replace(path)
+
+
+def runtime_files(manifest):
+    if manifest is None:
+        return []
+    if (not Path(manifest).is_absolute() or
+            os.path.abspath(manifest) != manifest):
+        raise ValueError("runtime-files manifest needs an exact absolute path")
+    value = json.loads(Path(manifest).read_text())
+    if (not isinstance(value, dict) or
+            value.get("schema") != "hh-phase4-runtime-files-v1" or
+            not isinstance(value.get("files"), list)):
+        raise ValueError("unsupported runtime-files manifest")
+    paths = [manifest]
+    seen = {manifest}
+    for name in value["files"]:
+        if (not isinstance(name, str) or not Path(name).is_absolute() or
+                os.path.abspath(name) != name):
+            raise ValueError("runtime files must have exact absolute paths")
+        if name in seen:
+            raise ValueError(f"duplicate runtime file: {name}")
+        if not Path(name).is_file():
+            raise ValueError(f"missing runtime file: {name}")
+        seen.add(name)
+        paths.append(name)
+    return paths
+
+
+def readiness_driver():
+    loader = importlib.machinery.SourceFileLoader(
+        "phase4_readiness", str(REPOSITORY / "tools/hammer-readiness"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def runtime_dependencies(executables):
+    paths = set()
+    for executable in executables:
+        result = subprocess.run(["ldd", executable], capture_output=True,
+                                text=True, check=False)
+        for line in result.stdout.splitlines():
+            for token in line.split():
+                if token.startswith("/") and Path(token).is_file():
+                    paths.add(str(Path(token).resolve()))
+    return sorted(paths)
+
+
+def verify_configuration(config):
+    entries = {}
+    # hhConfig takes the first assignment, with user entries before system.
+    for item in config["configuration_files"]:
+        path = Path(item["path"])
+        current = digest(path) if path.exists() else None
+        if current != item["digest"]:
+            raise ValueError(f"changed sealed configuration: {path}")
+        if current is not None:
+            for line in path.read_text().splitlines():
+                assignment = line.split("#", 1)[0].split("=", 1)
+                if len(assignment) == 2:
+                    key, value = (part.strip() for part in assignment)
+                    if key:
+                        entries.setdefault(key, value)
+    for prover, variable in (("e", "HOL4_EPROVER_EXECUTABLE"),
+                             ("vampire", "HOL4_VAMPIRE_EXECUTABLE"),
+                             ("zipperposition",
+                              "HOL4_ZIPPERPOSITION_EXECUTABLE")):
+        selected = entries.get(f"prover.{prover}.executable")
+        if (selected and os.access(selected, os.R_OK | os.X_OK) and
+                not Path(selected).is_dir()):
+            pinned = config["phase4_environment"][variable]
+            if Path(selected).resolve() != Path(pinned).resolve():
+                raise ValueError(f"configuration overrides pinned {prover}: "
+                                 f"{selected}")
+
+
+def native(config, root, arguments, label, preparation=False):
+    log = root / "logs" / (label + ".log")
+    log.parent.mkdir(exist_ok=True)
+    environment = dict(config["phase4_environment"])
+    environment["HOL4_HAMMER_DIR"] = str(root / "unmeasured-state")
+    environment["HOL4_SCRATCH"] = str(root / "scratch")
+    with log.open("w") as output:
+        result = subprocess.run(
+            [config["phase4_executable"],
+             *config["preparation_runtime_arguments" if preparation
+                     else "runtime_arguments"],
+             *arguments], env=environment, stdout=output,
+            stderr=subprocess.STDOUT, check=False)
+    if result.returncode not in (0, 28):
+        raise RuntimeError(f"native exit {result.returncode}; see {log}")
+    return result.returncode
+
+
+
+NATIVE_RECEIPT_SCHEMA = "hh-phase4-native-success-v1"
+POST_NATIVE_KEYS = {"preparation_timeout_seconds"}
+PYTHON_ONLY_PATHS = {"tools/hammer-phase4", "tools/hammer-readiness",
+                     "src/holyhammer/README-phase4-preflight.md",
+                     "src/holyhammer/test-data/readiness-driver-test.py"}
+
+
+def source_identity():
+    values = subprocess.check_output(
+        ["git", "rev-parse", "HEAD", "HEAD^{tree}"], cwd=REPOSITORY,
+        text=True).splitlines()
+    return {"commit": values[0], "tree": values[1]}
+
+
+def native_config(config):
+    return {key: value for key, value in config.items()
+            if key not in POST_NATIVE_KEYS}
+
+
+def initial_layouts(root):
+    suite = json.loads((root / "suite.json").read_text())
+    episodes = [item["theory"] for item in suite["episodes"]]
+    if not episodes or len(episodes) != len(set(episodes)) or any(
+            not isinstance(name, str) or Path(name).name != name or
+            name in (".", "..") for name in episodes):
+        raise ValueError("invalid native episode layout set")
+    records = []
+    for arm in ("paired", "restarted"):
+        for episode in episodes:
+            base = root / "evaluation" / arm / episode
+            conditions = []
+            for condition in ("static", "incremental"):
+                state = base / condition / "state"
+                journal = state / "state"
+                if journal.exists() and journal.stat().st_size:
+                    raise ValueError("native initial store has committed state")
+                if condition == "incremental" and not state.is_dir():
+                    raise ValueError("native layout was not opened")
+                conditions.append({"condition": condition,
+                                   "store_id": f"phase4/{arm}/{episode}/{condition}",
+                                   "store_root": str(state),
+                                   "cache_root": str(base / condition / "cache"),
+                                   "journal": {"path": str(journal),
+                                               "digest": digest(journal)
+                                               if journal.exists() else None}})
+            outcome = base / "paired.jsonl"
+            checkpoint = base / "checkpoints"
+            if outcome.exists() and outcome.stat().st_size or (
+                    checkpoint.exists() and any(checkpoint.iterdir())):
+                raise ValueError("native initial layout has outcomes/checkpoints")
+            records.append({"arm": arm, "episode": episode,
+                            "conditions": conditions,
+                            "outcome": {"path": str(outcome),
+                                        "digest": digest(outcome)
+                                        if outcome.exists() else None},
+                            "checkpoint_root": str(checkpoint),
+                            "resume": "Empty"})
+    return records
+
+
+def native_bound_files(root, config, archive):
+    files = [root / name for name in
+             ("inputs.json", "suite.json", "environment.digest", "theories",
+              "readiness-goals.tsv", "readiness-delta/state")]
+    files += [archive, Path(config["inventory"]),
+              Path(config["valid_base"]) / "manifest",
+              Path(config["phase4_executable"]), Path(config["executable"])]
+    # Bind the runtime manifest and its provenance, not another full support
+    # hash audit; the final readiness/top seal verifies every declared file.
+    for name in config["theory_files"]:
+        path = Path(name)
+        if path.suffix == ".json":
+            try:
+                value = json.loads(path.read_text())
+            except (ValueError, UnicodeError):
+                continue
+            if value.get("schema") == "hh-phase4-runtime-files-v1":
+                files.append(path)
+    return {str(path): digest(path) for path in files}
+
+
+def native_success_receipt(root, config, producer, archive, completion):
+    return {"schema": NATIVE_RECEIPT_SCHEMA, "root": str(root),
+            "producer": producer, "native_config": native_config(config),
+            "original_config": str(archive),
+            "files": native_bound_files(root, config, archive),
+            "layouts": initial_layouts(root), "completion": completion}
+
+
+def validate_native_success(root, config):
+    if (root / "readiness/observations").exists():
+        raise ValueError("preparation already has observations")
+    if not (root / "native-success.json").is_file():
+        raise ValueError("no durable native-success receipt")
+    receipt = json.loads((root / "native-success.json").read_text())
+    if (receipt["schema"] != NATIVE_RECEIPT_SCHEMA or
+            receipt["root"] != str(root) or
+            receipt["native_config"] != native_config(config)):
+        raise ValueError("native-success receipt configuration/root mismatch")
+    producer = receipt["producer"]
+    tree = subprocess.check_output(["git", "rev-parse",
+                                   producer["commit"] + "^{tree}"],
+                                  cwd=REPOSITORY, text=True).strip()
+    changed = subprocess.check_output(["git", "diff", "--name-only",
+                                      producer["commit"], "HEAD"],
+                                     cwd=REPOSITORY, text=True).splitlines()
+    if tree != producer["tree"] or not set(changed) <= PYTHON_ONLY_PATHS:
+        raise ValueError("native-producing implementation changed")
+    verify_configuration(config)
+    completion = receipt["completion"]
+    if (completion.get("exit_code") != 0 or completion.get("kind") not in
+            ("native-exit-0", "legacy-control-flow-attestation")):
+        raise ValueError("native-success completion provenance mismatch")
+    archive = root / "native-stage-config.json"
+    if receipt["original_config"] != str(archive) or native_config(
+            json.loads(archive.read_text())) != receipt["native_config"]:
+        raise ValueError("native-stage original configuration mismatch")
+    if native_bound_files(root, config, archive) != receipt["files"]:
+        raise ValueError("changed native-stage input/file binding set")
+    if not completion.get("evidence"):
+        raise ValueError("missing native-success completion evidence")
+    for name, expected in completion["evidence"].items():
+        if digest(name) != expected:
+            raise ValueError(f"changed native-success evidence: {name}")
+    if receipt["layouts"] != initial_layouts(root):
+        raise ValueError("native initial layouts changed")
+    return receipt
+
+
+def resume_preparation(args):
+    root = Path(args.root).resolve()
+    config = json.loads((root / "readiness-config.json").read_text())
+    finish_preparation(root, config)
+
+
+def prepare(args):
+    additional_files = runtime_files(args.runtime_files)
+    root = Path(args.root).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+    if (root / "seal.json").exists():
+        raise ValueError("preflight already sealed")
+    provers = {}
+    for name, variable in (("e", "HOL4_EPROVER_EXECUTABLE"),
+                           ("vampire", "HOL4_VAMPIRE_EXECUTABLE"),
+                           ("zipperposition",
+                            "HOL4_ZIPPERPOSITION_EXECUTABLE")):
+        configured = os.environ.get(variable) or shutil.which(
+            "eprover" if name == "e" else name)
+        if not configured:
+            raise ValueError(f"required pinned prover: {name}")
+        provers[variable] = str(Path(configured).resolve())
+    config = {
+        "phase4_executable": str(REPOSITORY /
+                                 "src/holyhammer/phase4-process.exe"),
+        "executable": str(REPOSITORY /
+                           "src/holyhammer/readiness-process.exe"),
+        "inventory": str(Path(args.inventory).resolve()),
+        "valid_base": str(Path(args.base).resolve()),
+        "theories": str(root / "theories"),
+        "goals": str(root / "readiness-goals.tsv"),
+        "delta_state": str(root / "readiness-delta"),
+        "store_id": "phase4-readiness-v1",
+        "kernel_files": [str(REPOSITORY / "bin/hol.state0"),
+                         str(REPOSITORY / "bin/hol.state"),
+                         str(Path(shutil.which("poly")).resolve())],
+        "theory_files": additional_files,
+        "runtime_environment": {"PATH": "/usr/bin:/bin",
+                                "HOLDIR": str(REPOSITORY), **provers},
+        "runtime_arguments": ["--gcthreads=1", "--maxheap=8192"],
+        "preparation_runtime_arguments": ["--gcthreads=2",
+                                          f"--maxheap={args.prepare_maxheap}"],
+        "preparation_resources": {"artifact_workers": args.prepare_workers,
+                                  "setup_workers": args.setup_workers},
+        "os_page_cache": "fresh processes; no eviction; page cache unknown",
+        "samples_per_condition": 20,
+        "timeout_seconds": 3600,
+        "preparation_timeout_seconds": 10800,
+        "cancel_grace_seconds": 10,
+    }
+    config["phase4_environment"] = {**config["runtime_environment"],
+                                    "HOME": str(Path.home())}
+    config["configuration_files"] = [
+        {"path": str(path),
+         "digest": digest(path) if path.exists() else None}
+        for path in (Path.home() / ".hol4/hammer/config",
+                     REPOSITORY / "etc/hammer-config")]
+    verify_configuration(config)
+    config["kernel_files"] += runtime_dependencies([
+        config["phase4_executable"], config["executable"],
+        str(Path(shutil.which("poly")).resolve()), *provers.values()])
+    producer = source_identity()
+    executable_digest = digest(config["phase4_executable"])
+    if native(config, root, ["prepare", str(root), config["inventory"],
+                            config["valid_base"], str(args.prepare_workers),
+                            str(args.setup_workers)], "prepare",
+              preparation=True):
+        raise RuntimeError("preparation did not complete")
+    if producer != source_identity() or executable_digest != digest(
+            config["phase4_executable"]):
+        raise ValueError("native producer changed during preparation")
+    write_json(root / "readiness-config.json", config)
+    archive = root / "native-stage-config.json"
+    write_json(archive, config)
+    receipt = native_success_receipt(root, config, producer, archive,
+                                     {"kind": "native-exit-0", "exit_code": 0,
+                                      "evidence": {str(root / "logs/prepare.log"):
+                                                   digest(root / "logs/prepare.log")}})
+    write_json(root / "native-success.json", receipt)
+    finish_preparation(root, config)
+
+
+def verify_preparation_readiness(root, config, seal):
+    expected = dict(config)
+    for key in ("inventory", "theories", "goals"):
+        expected[key] = str(root / "readiness/inputs" / key)
+    if canonical(seal["config"]) != canonical(expected):
+        raise ValueError(
+            "readiness seal configuration differs from preparation")
+
+
+COMPLETION_SCHEMA = "hh-phase4-preparation-complete-v1"
+
+
+def record_preparation_completion(root, seal, setup_sha256, evidence):
+    """Internal publication after the caller has proved setup success."""
+    if digest(root / "setup.json") != setup_sha256:
+        raise ValueError("successful preparation setup changed")
+    receipt = {"schema": COMPLETION_SCHEMA, "root": str(root),
+               "preflight_identity": seal["identity"],
+               "setup_sha256": setup_sha256, "evidence": evidence}
+    receipt["identity"] = preflight_identity(receipt)
+    write_json(root / "preparation-complete.json", receipt)
+    return receipt
+
+
+def verify_preparation_completion(root, seal):
+    path = root / "preparation-complete.json"
+    if not path.is_file():
+        raise ValueError("preparation incomplete; use resume-preparation")
+    receipt = json.loads(path.read_text())
+    if (not isinstance(receipt, dict) or
+            receipt.get("schema") != COMPLETION_SCHEMA or
+            receipt.get("identity") != preflight_identity(receipt) or
+            receipt.get("root") != str(root) or
+            receipt.get("preflight_identity") != seal["identity"] or
+            receipt.get("setup_sha256") != digest(root / "setup.json") or
+            not isinstance(receipt.get("evidence"), dict) or
+            not receipt["evidence"]):
+        raise ValueError("invalid preparation completion receipt")
+    for name, expected in receipt["evidence"].items():
+        if digest(name) != expected:
+            raise ValueError(
+                f"changed preparation completion evidence: {name}")
+    return receipt
+
+
+def finish_preparation(root, config):
+    validate_native_success(root, config)
+    driver = readiness_driver()
+    if (root / "seal.json").exists():
+        seal = verify(root, preparation_config=config)
+        if canonical(seal["config"]) != canonical(config):
+            raise ValueError("top seal configuration differs from preparation")
+    else:
+        if (root / "preparation-complete.json").exists():
+            raise ValueError("completion receipt without preflight seal")
+        if (root / "readiness/seal.json").exists():
+            verify_preparation_readiness(
+                root, config, driver.verify_seal(root / "readiness"))
+        else:
+            (root / "readiness").mkdir(exist_ok=True)
+            driver.initialize(root / "readiness",
+                              root / "readiness-config.json")
+            verify_preparation_readiness(
+                root, config, driver.verify_seal(root / "readiness"))
+        seal = publish_preflight(root, config)
+    if (root / "preparation-complete.json").exists():
+        verify_preparation_completion(root, seal)
+    else:
+        setup_sha256 = dry_run(root)
+        # Setup bytes are stable across explicit later dry-runs; their logs
+        # are disposable and must not invalidate successful preparation.
+        evidence = {str(root / "setup.json"): setup_sha256}
+        record_preparation_completion(root, seal, setup_sha256, evidence)
+    print(root / "seal.json")
+
+
+def publish_preflight(root, config):
+    provers = {name: config["phase4_environment"][variable]
+              for name, variable in
+              (("e", "HOL4_EPROVER_EXECUTABLE"),
+               ("vampire", "HOL4_VAMPIRE_EXECUTABLE"),
+               ("zipperposition", "HOL4_ZIPPERPOSITION_EXECUTABLE"))}
+    files = [root / name for name in
+             ("inputs.json", "suite.json", "environment.digest", "theories",
+              "readiness-goals.tsv", "readiness-config.json",
+              "native-success.json", "native-stage-config.json")]
+    files += [Path(config["phase4_executable"]), Path(config["inventory"]),
+              Path(config["valid_base"]) / "manifest"]
+    files += [REPOSITORY / "tools/hammer-phase4",
+              REPOSITORY / "tools/hammer-readiness",
+              REPOSITORY / "tools/download-provers"]
+    files += [Path(item) for item in provers.values()]
+    files += [Path(item) for item in config["kernel_files"]]
+    files += [Path(item) for item in config["theory_files"]]
+    # The readiness seal already covers every generated canonical artifact
+    # and selected theory output. Its single digest is enough to bind those
+    # inventories here; no duplicate corpus or source hash inventory.
+    files.append(root / "readiness/seal.json")
+    source_tree = subprocess.check_output(
+        ["git", "rev-parse", "HEAD^{tree}"], cwd=REPOSITORY,
+        text=True).strip()
+    seal = preflight_seal(config, files, source_tree)
+    write_json(root / "seal.json", seal)
+    return seal
+
+
+def verify(root, preparation_config=None):
+    seal = json.loads((root / "seal.json").read_text())
+    if not isinstance(seal, dict) or seal.get("schema") != PREFLIGHT_SCHEMA:
+        raise ValueError("unsupported preflight schema; "
+                         "legacy seals require a checked migration")
+    if seal.get("identity") != preflight_identity(seal):
+        raise ValueError("preflight seal was edited or lacks identity")
+    for name, expected in seal["files"].items():
+        if digest(name) != expected:
+            raise ValueError(f"changed sealed input: {name}")
+    config_path = root / "readiness-config.json"
+    if str(config_path) not in seal["files"]:
+        raise ValueError("readiness configuration is not bound by seal")
+    if canonical(seal["config"]) != canonical(
+            json.loads(config_path.read_text())):
+        raise ValueError("embedded readiness configuration differs from file")
+    verify_configuration(seal["config"])
+    readiness = readiness_driver().verify_seal(root / "readiness")
+    if preparation_config is not None:
+        verify_preparation_readiness(root, preparation_config, readiness)
+    return seal
+
+
+def dry_run(root):
+    seal = verify(root)
+    for attempt in range(2):
+        if native(seal["config"], root, ["dry-run", str(root)],
+                  f"dry-run-{attempt}"):
+            raise RuntimeError("dry-run unexpectedly stopped at a checkpoint")
+        current = digest(root / "setup.json")
+        if attempt and current != initial:
+            raise ValueError("fresh-process initial resume setups differ")
+        initial = current
+    driver = readiness_driver()
+    for condition in driver.CONDITIONS:
+        # Each dry-run recreates disposable layouts from the sealed inputs.
+        destination = root / "readiness-dry-run" / condition
+        if destination.exists():
+            shutil.rmtree(destination)
+        driver.setup(root / "readiness", condition, destination)
+    print("paired/resume and four readiness setups prepared; no queries run")
+    return initial
+
+
+def run(args):
+    root = Path(args.root).resolve()
+    seal = verify(root)
+    verify_preparation_completion(root, seal)
+    profiles = args.profiles or seal["profiles"]
+    if any(profile not in seal["profiles"] for profile in profiles):
+        raise ValueError("profile absent from sealed contract")
+    interval = seal["restart_every_source_units"] \
+        if args.name == "restarted" else 0
+    attempt = 0
+    while (root / "logs" / f"{args.name}-{attempt:04d}.log").exists():
+        attempt += 1
+    while True:
+        status = native(seal["config"], root,
+                        ["run", str(root), args.name, str(interval), *profiles],
+                        f"{args.name}-{attempt:04d}")
+        if status == 0:
+            break
+        attempt += 1
+    print(root / "evaluation" / args.name / "resume.json")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    preparation = commands.add_parser("prepare")
+    preparation.add_argument("root")
+    preparation.add_argument("--inventory", required=True)
+    preparation.add_argument("--base", required=True)
+    preparation.add_argument("--prepare-workers", type=int,
+                             choices=range(1, 13), default=4)
+    preparation.add_argument("--setup-workers", type=int,
+                             choices=(1, 2), default=2)
+    preparation.add_argument("--prepare-maxheap", type=int, default=20480)
+    preparation.add_argument(
+        "--runtime-files", help="absolute JSON manifest of extra runtime files")
+    for command in ("verify", "dry-run", "resume-preparation"):
+        commands.add_parser(command).add_argument("root")
+    execution = commands.add_parser("run")
+    execution.add_argument("root")
+    execution.add_argument("name", choices=("paired", "restarted"))
+    execution.add_argument("--profiles", nargs="+", choices=PROFILES)
+    args = parser.parse_args()
+    if args.command == "resume-preparation":
+        resume_preparation(args)
+    elif args.command == "prepare":
+        if not 8192 <= args.prepare_maxheap <= 32768:
+            raise ValueError("preparation maxheap must be in 8192..32768 MiB")
+        prepare(args)
+    elif args.command == "run":
+        run(args)
+    elif args.command == "dry-run":
+        dry_run(Path(args.root).resolve())
+    else:
+        verify(Path(args.root).resolve())
+        print("sealed inputs verified; no outcomes run")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError) as error:
+        print(f"hammer-phase4: {error}", file=sys.stderr)
+        sys.exit(1)

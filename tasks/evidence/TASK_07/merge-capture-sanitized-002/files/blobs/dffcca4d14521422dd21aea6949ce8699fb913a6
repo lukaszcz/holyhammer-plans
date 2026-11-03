@@ -1,0 +1,200 @@
+structure MLHeapLifecycle :> MLHeapLifecycle =
+struct
+
+structure LifecycleMutex = PolyThread.Mutex
+structure LifecycleConditionVar = PolyThread.ConditionVar
+structure ThreadId = PolyThread.Thread
+
+exception Lifecycle of string
+exception Unsupported of string
+
+type participant =
+  {id : int, name : string, before_save : unit -> unit,
+   after_save : unit -> unit, after_load : unit -> unit}
+type registration = int
+
+datatype phase =
+    Idle
+  | Preparing of ThreadId.thread
+  | Saving of ThreadId.thread
+  | Resuming of ThreadId.thread
+
+type runtime =
+  {mutex : LifecycleMutex.mutex, changed : LifecycleConditionVar.conditionVar,
+   phase : phase ref}
+
+fun fresh_runtime () =
+  {mutex = LifecycleMutex.mutex (),
+   changed = LifecycleConditionVar.conditionVar (),
+   phase = ref Idle}
+
+val runtime = ref (fresh_runtime ())
+val participants : participant list ref = ref []
+val next_id = ref 0
+
+datatype 'a outcome = Value of 'a | Error of exn
+
+fun capture f = Value (f ()) handle error => Error error
+fun release (Value value) = value
+  | release (Error error) = raise error
+
+fun phase_name Idle = "idle"
+  | phase_name (Preparing _) = "preparing"
+  | phase_name (Saving _) = "saving"
+  | phase_name (Resuming _) = "resuming"
+
+fun reject operation phase =
+  raise Lifecycle
+    (operation ^ " is unavailable while a heap export is " ^
+     phase_name phase)
+
+fun with_idle operation f =
+  let
+    val {mutex, phase, ...} = !runtime
+    val _ = LifecycleMutex.lock mutex
+    val result =
+      (case !phase of
+           Idle => capture f
+         | active => capture (fn () => reject operation active))
+    val _ = LifecycleMutex.unlock mutex
+  in
+    release result
+  end
+
+fun register
+      {name, before_save, after_save, after_load} =
+  with_idle "heap lifecycle registration" (fn () =>
+    let
+      val _ =
+        if List.exists (fn participant => #name participant = name)
+                       (!participants)
+        then raise Lifecycle
+          ("duplicate heap lifecycle participant " ^ name)
+        else ()
+      val id = !next_id
+      val _ = next_id := id + 1
+      val participant =
+        {id = id, name = name, before_save = before_save,
+         after_save = after_save, after_load = after_load}
+      val _ = participants := !participants @ [participant]
+    in
+      id
+    end)
+
+fun unregister registration =
+  with_idle "heap lifecycle unregistration" (fn () =>
+    participants :=
+      List.filter (fn participant => #id participant <> registration)
+                  (!participants))
+
+fun run_all action entries =
+  let
+    fun run ([], first_error) = first_error
+      | run (entry :: rest, first_error) =
+          (case capture (fn () => action entry ()) of
+               Value () => run (rest, first_error)
+             | Error error =>
+                 run (rest, case first_error of
+                                NONE => SOME error
+                              | _ => first_error))
+  in
+    run (entries, NONE)
+  end
+
+fun finish_export ({mutex, changed, phase} : runtime) =
+  (LifecycleMutex.lock mutex;
+   phase := Idle;
+   LifecycleConditionVar.broadcast changed;
+   LifecycleMutex.unlock mutex)
+
+datatype entry = Outer of runtime | Nested
+
+fun enter_export () =
+  let
+    val state as {mutex, changed, phase} = !runtime
+    val self = ThreadId.self ()
+    fun loop () =
+      case !phase of
+           Idle =>
+             (phase := Preparing self;
+              LifecycleMutex.unlock mutex;
+              Outer state)
+         | Saving owner =>
+             if ThreadId.equal (self, owner)
+             then (LifecycleMutex.unlock mutex; Nested)
+             else (LifecycleConditionVar.wait (changed, mutex); loop ())
+         | active as Preparing owner =>
+             if ThreadId.equal (self, owner)
+             then raise Lifecycle
+               ("nested heap export is unavailable while the outer export " ^
+                "is " ^ phase_name active)
+             else (LifecycleConditionVar.wait (changed, mutex); loop ())
+         | active as Resuming owner =>
+             if ThreadId.equal (self, owner)
+             then raise Lifecycle
+               ("nested heap export is unavailable while the outer export " ^
+                "is " ^ phase_name active)
+             else (LifecycleConditionVar.wait (changed, mutex); loop ())
+  in
+    LifecycleMutex.lock mutex;
+    loop () handle error =>
+      (LifecycleMutex.unlock mutex handle _ => (); raise error)
+  end
+
+fun set_phase ({mutex, phase, ...} : runtime) value =
+  (LifecycleMutex.lock mutex; phase := value; LifecycleMutex.unlock mutex)
+
+fun save raw_save =
+  case enter_export () of
+      Nested => raw_save ()
+    | Outer state =>
+      let
+        val self = ThreadId.self ()
+        val snapshot = !participants
+        val started : participant list ref = ref []
+        fun prepare [] = Value ()
+          | prepare (participant :: rest) =
+              (started := participant :: !started;
+               case capture (#before_save participant) of
+                   Value () => prepare rest
+                 | Error error => Error error)
+        val prepared = prepare snapshot
+        val primary =
+          case prepared of
+              Error error => Error error
+            | Value () =>
+                (set_phase state (Saving self);
+                 capture raw_save)
+        val _ = set_phase state (Resuming self)
+        val resume_error = run_all #after_save (!started)
+        val _ = finish_export state
+      in
+        case primary of
+            Error error => raise error
+          | Value () =>
+              (case resume_error of NONE => () | SOME error => raise error)
+      end
+      handle error =>
+        (finish_export state handle _ => (); raise error)
+
+fun after_load () =
+  let
+    (* Saved mutexes, condition variables, thread identities, and ownership
+       describe the exporting process.  Replace all of them before touching
+       the durable callback registry. *)
+    val state as {mutex, changed, phase} = fresh_runtime ()
+    val self = ThreadId.self ()
+    val _ = runtime := state
+    val _ = phase := Resuming self
+    val callback_error = run_all #after_load (!participants)
+    val _ = LifecycleMutex.lock mutex
+    val _ = phase := Idle
+    val _ = LifecycleConditionVar.broadcast changed
+    val _ = LifecycleMutex.unlock mutex
+  in
+    case callback_error of NONE => () | SOME error => raise error
+  end
+
+fun load raw_load = (raw_load (); after_load ())
+
+end

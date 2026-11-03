@@ -1,5 +1,10 @@
 ## 1. Task status
 
+**Current scope:** the status log below is historical. Local Task31 progress
+is tracked in [PROGRESS.md](../tasks/PROGRESS.md); the user waived recovery of
+unavailable historical artifacts as a prerequisite, without waiving current
+correctness or performance evidence. Old TASK32 remains paused.
+
 - TASK_01 — done
 - TASK_02 — done
 - TASK_03 — done
@@ -30,18 +35,26 @@
 - TASK_28 — done
 - TASK_29 — done
 - TASK_30 — done
-- TASK_31 — unblocked (in progress; paused for lightweight redesign)
-- TASK_32 — unblocked (in progress; paused, original epoch retained)
-- TASK_33 — blocked (needs TASK_32)
-- TASK_34 — blocked (needs TASK_31, TASK_33)
+- TASK_31 — in progress: local TASK_01 preservation audit is unblocked under
+  the availability amendment; TASK_02 and later tasks await their predecessors.
+- TASK_32 — old C7 paused; original runtime and state remain unlocated. A
+  separately authorized new epoch may provide independently qualified evidence.
+- TASK_33 — blocked on qualified same-epoch evidence and experiment authority,
+  not recovery of old C7 material.
+- TASK_34 — blocked on TASK_31 and TASK_33 acceptance, not old artifact recovery.
 
 ## 2. Next unblocked task
 
-Implementation is stopped at the owner's request. The next work is defined
-by [the revised Task 31 plan](../PLAN_31_revised.md): remove the existing
-learning platform, establish matched `develop` kNN costs, then implement
-lightweight learning with performance gates for every selector. Do not resume
-the older image/query optimization or Task 32 automatically.
+TASK01 is unblocked for completion of its preservation audit under the
+user-authorized historical-availability amendment. Missing historical bytes
+need not be recovered; new-task inputs and evidence must still be qualified.
+TASK02 acceptance follows after TASK01 passes. See the
+[TASK01 audit](../tasks/evidence/TASK_01/CURRENT_REAUDIT.md).
+[TASK02 decisions](../tasks/evidence/TASK_02/DECISIONS.md) record the adopted
+policies; no L1/D1–D5 approval or A1 resume receipt is needed. TASK04's
+numerical contract is already frozen and its evidence must be requalified.
+Old TASK32 and out-of-scope effectiveness experiments stay paused. TASK34's
+independent whole-phase audit remains required after local closure.
 
 Task 31 remains incomplete. Stopped source: `1757e2270387`.
 Latest image diagnostic completed 3/32 calls before a workspace failure;

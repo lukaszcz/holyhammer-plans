@@ -1,0 +1,67 @@
+(* Poly/ML-only concurrent coverage; the extraction API itself is portable. *)
+open HolKernel boolLib testutils
+
+val _ = tprint "Testing concurrent captured mlFeature extraction"
+val original = Context.snapshot ()
+val _ = new_theory "mlFeature_snapshot_selftest"
+
+val xa = mk_var ("snapshot_x", alpha)
+val xb = mk_var ("snapshot_x", bool)
+val predicate = mk_var
+  ("snapshot_predicate", mk_type ("fun", [alpha, bool]))
+val body = mk_conj (mk_comb (predicate, xa), xb)
+val abstraction = mk_abs (xa, body)
+val goal = (List.tabulate (12000, fn _ => abstraction), body)
+val captured_context = Context.snapshot ()
+val baseline = mlFeature.sfea_of_goal_in captured_context true goal
+
+val start = ref false
+val done = ref false
+val failure = ref (NONE : exn option)
+
+fun wait_until label predicate =
+  let
+    val deadline = Time.+ (Time.now (), Time.fromSeconds 10)
+    fun loop () =
+      case !failure of
+          SOME e => raise e
+        | NONE =>
+            if predicate () then ()
+            else if Time.compare (Time.now (), deadline) = GREATER then
+              die (label ^ " timed out")
+            else (OS.Process.sleep (Time.fromMilliseconds 10); loop ())
+  in
+    loop ()
+  end
+
+val worker = Thread.fork
+  (fn () =>
+    ((wait_until "feature extraction start" (fn () => !start);
+      Theory.new_constant ("snapshot_x'", bool);
+      List.app
+        (fn i => Theory.new_constant
+          ("snapshot_unrelated_" ^ Int.toString i, bool))
+        (List.tabulate (200, fn i => i));
+      done := true)
+     handle e => (failure := SOME e; done := true)), [])
+
+val _ = start := true
+val during = mlFeature.sfea_of_goal_in captured_context true goal
+val _ = wait_until "feature mutation worker"
+  (fn () => !done andalso not (Thread.isActive worker))
+val later = Context.snapshot ()
+
+val _ = if mlFeature.captured_sfea baseline <>
+    mlFeature.captured_sfea during orelse
+    mlFeature.captured_witness baseline <>
+      mlFeature.captured_witness during orelse
+    mlFeature.captured_fingerprint baseline <>
+      mlFeature.captured_fingerprint during then
+    die "live mutation changed a captured extraction result"
+  else if Thm.kernelid = "stdknl" andalso
+    mlFeature.witness_valid_in later (mlFeature.captured_witness during) then
+    die "concurrent queried-name mutation did not invalidate witness"
+  else ()
+
+val _ = Context.restore original
+val _ = OK ()

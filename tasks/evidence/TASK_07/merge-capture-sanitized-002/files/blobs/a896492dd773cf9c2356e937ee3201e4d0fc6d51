@@ -1,0 +1,37 @@
+ifndef POLY
+DEFAULT_TARGETS := $(filter-out feature-snapshot-selftest.uo,$(DEFAULT_TARGETS))
+endif
+
+all: $(DEFAULT_TARGETS) selftest.exe
+.PHONY: all
+
+selftest.exe: selftest.uo $(dprot $(SIGOBJ)/testutils.uo)
+	$(HOLMOSMLC) -o $@ $<
+
+EXTRA_CLEANS = selftest.exe ai-ml-selftest.log
+
+ifdef HOLSELFTESTLEVEL
+all: ai-ml-selftest.log
+
+ai-ml-selftest.log: selftest.exe
+	$(tee ./selftest.exe 2>&1,$@)
+
+endif
+
+ifdef POLY
+all: feature-snapshot-selftest.exe
+
+feature-snapshot-selftest.exe: feature-snapshot-selftest.uo \
+                               $(dprot $(SIGOBJ)/testutils.uo)
+	$(HOLMOSMLC) -o $@ $<
+
+ifdef HOLSELFTESTLEVEL
+all: ai-ml-feature-snapshot-selftest.log
+
+ai-ml-feature-snapshot-selftest.log: feature-snapshot-selftest.exe
+	$(tee ./feature-snapshot-selftest.exe 2>&1,$@)
+endif
+
+EXTRA_CLEANS += feature-snapshot-selftest.exe \
+                ai-ml-feature-snapshot-selftest.log
+endif

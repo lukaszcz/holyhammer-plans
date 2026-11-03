@@ -1,5 +1,33 @@
 # TASK_33 — Restart equality, paired statistics, and loss investigations
 
+**Current artifact scope:** unavailable old TASK32 state is not a prerequisite
+for TASK33 or local Task31. TASK33 may use independently specified and
+qualified matched evidence from a new epoch; this amendment does not authorize
+launching an experiment. No old-epoch restart can be claimed without its state.
+
+## Active dependency and comparison boundary
+
+Requires qualified uninterrupted and restarted evidence from the same declared
+epoch and explicit authorization for new experiments. The old TASK_32 C7 run
+remains paused; its recorded source/runtime identity is described in the
+[TASK_02 epoch record](../tasks/evidence/TASK_02/DECISIONS.md#later-dependencies-and-immutable-old-epoch).
+A replacement-learner experiment must declare a separately authorized new
+epoch and provide its own matched uninterrupted/restarted evidence. Do not
+compare a replacement restart to C7 as if they were one implementation, mix
+certificates across epochs, or reinterpret completed old outcomes.
+
+Restart equality, independently recomputed paired statistics and investigation
+of every lost goal remain whole-phase obligations. New minimal persistence
+must supply TASK_02's adopted durability/restart semantics, not recreate the old
+base/journal/cache/service architecture. No experiment-scope waiver is granted
+by replacement Task 31 or local TASK_27 completion; absent evidence blocks
+TASK_34 and Phase 4 closure.
+
+## Historical sealed-run specification
+
+Everything below is the retained experiment's original protocol and acceptance,
+not a mandate for replacement storage mechanisms or permission to execute now.
+
 Plan package: W11. Plan sections: §§11.3–11.4, 12.1, 14.
 Depends on: [TASK_32](TASK_32_heldout_paired_runs.md)
 Unblocks: TASK_34
@@ -85,4 +113,3 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Update [PROGRESS.md](PROGRESS.md) when status changes. On landing,
   add exactly one completion-log line for this task with commit or
   evidence reference, then recompute dependency statuses and next task.
-

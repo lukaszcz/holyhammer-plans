@@ -1,5 +1,41 @@
 # TASK01 current preservation re-audit
 
+## Current disposition after source captures
+
+The user waived recovery of unavailable historical artifacts as a prerequisite;
+the missing paths and identity limits below remain factual loss records. The
+original 20 refs and seven reviewed WIP source checkpoints were verified as
+described below. Original task-owned preservation records were checkpointed in
+nested `.agent-files` commit `3622e117e4eb40e610b066b4f15ea8b047f67815`;
+the older list of untracked records at the end of this file describes the
+earlier point in time, not their current Git state.
+
+The two active TASK03 worktrees each had seven untracked harness source files.
+Their bytes and modes were preserved without changing either worktree in
+[task03-source-preservation-001](task03-source-preservation-001/COMPLETED.json).
+The active TASK07 worktree's merge/index state and 17 unstaged tracked files
+were captured and independently read back in the
+[source-only subset](../TASK_07/merge-capture-sanitized-002/SANITIZED.json).
+It records branch,
+HEAD, merge head, index, staged patch, changed blobs and working files; the
+unrelated Git configuration is excluded, while the full original remains local.
+Both source captures received independent review. They are
+local source preservation only: neither establishes an off-host backup,
+preserves ignored runtimes/data, nor claims either active worktree is clean.
+The TASK07 capture excludes the base commit objects; its recorded Git refs are
+needed with the capture. Preserve the active worktrees and their runtimes until
+their owners no longer require them.
+
+Under the amended scope, the source-ref/retained-location audit and compact
+inventory identify both usable records and historical losses; the handoff
+preserves the superseded-command and independent-improvement watchlists.
+TASK01 itself remains a preservation/documentation audit. Current-task inputs
+and evidence are not qualified merely by these captures and remain subject to
+their respective tasks' rules. The new capture records, this disposition and
+the current amendment still require reviewed path-limited retention and task
+landing. TASK01 remains unblocked and in progress until that and the final
+acceptance review are complete.
+
 Observations and source-preservation checkpoints on 2026-11-03. This
 supplements, and does not replace,
 the 2026-10-21 `INVENTORY.md` and `verification.json`. Old assertions about
@@ -128,11 +164,20 @@ historical `retained_roots`; SHA-256 of the two named small JSON files; and
 `ls -ld`/`ls -l` for the explicitly named locations. No full retained-tree
 scan or bulk copy was performed.
 
-The old complete status cannot be transferred to the current environment:
-although the seven listed source snapshots are now checkpointed, required
-historical material remains missing or incompletely verified at its documented
-locations. Record TASK01 as in progress pending preservation resolution; do
-not mark a partial audit done.
+The old complete status cannot be transferred to the current environment.
+The user now waives recovery of unavailable historical artifacts as a local
+Task31 prerequisite; the missing/incompletely verified locations above remain
+loss records, not recovered bytes. Qualify independently specified current
+inputs and evidence against the applicable task rules. TASK01 is unblocked
+but remains in progress until preservation, review and landing are complete.
+
+## Historical checkpoint integration instructions
+
+The following instructions describe the earlier checkpoint preparation; the
+original listed records were later committed as noted in the current
+disposition above. Do not treat this historical list as the current status of
+every file or as authority to stage unrelated later changes.
+
 This re-audit owns only the temporary nested-repository worktree used to draft
 these files. It was created with `--no-checkout`: its Git index reports the
 tracked files that were not checked out as staged deletions. **Never run an

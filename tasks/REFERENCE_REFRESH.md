@@ -1,5 +1,16 @@
 # Fresh-reference reacceptance amendment
 
+**Current status:** this amendment's narrow waiver remains adopted, but its
+historical execution/acceptance status below does not unblock work on current
+main. TASK01 has unresolved preservation gaps, and local successors await
+accepted predecessor evidence; see [current progress](PROGRESS.md). The prior
+reference cohort and candidate results remain evidence for their own runtime.
+The newer user-authorized historical-availability amendment also waives
+recovery of missing old TASK32 runtime/checkpoint/journal and other unavailable
+historical artifacts as local Task31 prerequisites. It does not claim their
+recovery or permit same-epoch resume. Current-task inputs and evidence must
+still be independently qualified under unchanged comparison and acceptance rules.
+
 Status: adopted by the user's instruction to proceed without the missing files.
 Scope: TASK_11/18 engineering reacceptance, TASK_22 integration acceptance and
 TASK_23's evidence audit. This is a prospective evidence-policy amendment,
@@ -7,7 +18,7 @@ not a performance pass, reconstructed history or authorization for TASK_32.
 
 ## 1. Authority and preserved history
 
-This amendment supersedes ONLY the requirement to recover the 26 original
+The original narrow amendment superseded only the requirement to recover the 26 original
 files and pass against BOTH historical natural3 reference groups before
 TASK_11/18/22 can proceed. It takes precedence over contrary recovery-only
 instructions in historical evidence, handoffs and predecessor worktrees,
@@ -51,13 +62,14 @@ synthetic receipts before any full benchmark.
 
 ## 3. Reference provenance and matched work
 
-- Pin natural public kNN sources at
-  cccaa27d7099cbadc886983020cbe745db7793f3, including mlThmData,
-  mlNearestNeighbor and the transitive consumed source graph. Use TASK_03/04's
-  source audit and retained fixed-input hashes, not the missing raw plans.
-  If a required fixed input is also unavailable, recover or reproduce its
-  exact semantic content and verify it independently before benchmarking;
-  do not silently substitute another corpus.
+- Pin the actual available `develop` reference commit and audit its natural
+  public kNN path, including mlThmData, mlNearestNeighbor and the transitive
+  consumed source graph. Retain the historical `cccaa27d7099cbadc886983020cbe745db7793f3`
+  identity and reuse its source or input evidence only when applicable.
+  If historical inputs are unavailable, predeclare and independently qualify
+  fresh inputs against the unchanged representativeness, matched-workload and
+  coverage rules. Record their identities; do not claim original bytes were
+  recovered or silently substitute a corpus.
 - Rebuild reference and candidate against the same compatible, pinned
   kernel/ordinary theory closure. Declare exact heaps, module graphs,
   executables, neutral measurement instrumentation and all differences.

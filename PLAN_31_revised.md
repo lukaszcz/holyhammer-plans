@@ -1,8 +1,39 @@
 # Task 31: lightweight learning with baseline-level selection performance
 
-Status: revised implementation plan; implementation is stopped. This document
-records the owner's decision to replace the existing learning machinery and
-sets the sequence for doing so. It does not authorize resuming the paused run.
+Current status: the user authorizes Task31 to proceed without recovering
+unavailable historical artifacts. Current inputs and evidence must still be
+independently specified and qualified against applicable task requirements.
+The remaining preservation audit and task landing are still required.
+TASK02 and its successors remain blocked on accepted predecessor evidence.
+See [current progress](tasks/PROGRESS.md) and
+the [preservation audit](tasks/evidence/TASK_01/CURRENT_REAUDIT.md). Current
+main differs from the earlier replacement lineage; prior source, semantic and
+timing results apply only to their recorded identities, not current main.
+
+Historically, source `003065a55` passed benchmark006's 512 latency and 66
+reference-validity checks, and TASK23 froze certification003. TASK24 V11 later
+passed its recorded cold comparisons; it is historical evidence, not current
+checkout certification. Earlier failures and missing raw material remain
+unchanged. TASK25's changed-state diagnostic found regressions on its measured
+candidate. See [TASK22 reconciliation](tasks/evidence/TASK_22/reconciliation/REPORT.md),
+[TASK24 outcome](tasks/evidence/TASK_24/ram-v11/OUTCOME.md) and
+[TASK18 acceptance](tasks/evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md).
+
+The adopted [fresh-reference amendment](tasks/REFERENCE_REFRESH.md) permits
+progress without the 26 missing historical reference files. It replaces the
+requirement to compare against both historical natural3 groups with a new,
+predeclared pinned-reference/candidate epoch. It does not reconstruct history,
+waive failures or change the
+[v1 performance requirements](tasks/evidence/TASK_04/CONTRACT.md).
+All retained evidence, inputs and reproducibility archives must live under
+`.agent-files/`; `/tmp` is disposable scratch only. Historical component
+acceptances remain evidence for their recorded identities, not current
+integration or final certification. See [current progress](tasks/PROGRESS.md).
+The [common task contract](tasks/TASK_INDEX.md) authorizes autonomous local
+TASK_01–27 execution after predecessor evidence passes, without owner approval
+or resume receipts. Old TASK_32 and out-of-scope effectiveness runs stay paused.
+Operational work is sandbox-scoped: no host ownership, worker-stop or exclusive-
+machine receipt is required. Product correctness and evidence gates remain.
 
 ## 1. Decision and scope
 
@@ -38,9 +69,13 @@ they do not force those components into the new product.
 - The local `origin/develop` reference is
   `cccaa27d7099cbadc886983020cbe745db7793f3`. Pin the actual reference used
   by the benchmark; do not silently move it during a comparison.
-- `src/AI/machine_learning/mlNearestNeighbor.sml` and `mlThmData.sml`
-  are unchanged between that reference, main and the stopped implementation.
-  Audit their relevant dependencies when constructing the reference harness.
+- `src/AI/machine_learning/mlNearestNeighbor.sml` is unchanged between that
+  reference, main and the stopped implementation. `mlThmData.sml` matches
+  develop/main but differs in the stopped implementation (namespace indexing,
+  capture/snapshot and delta/currentness helpers). See the exact blob IDs in
+  [TASK_01's inventory](tasks/evidence/TASK_01/INVENTORY.md).
+  TASK_03 must pin the develop sources and audit relevant dependencies;
+  stopped capture helpers are not a source-identical reference.
 - Original `holyHammer` calls `create_thmdata`, extracts goal features and
   calls `thmknn_wdep`. Ancestor theorem features are cached; current-theory
   and namespace facts are incorporated, and frequency weights are computed.
@@ -57,16 +92,23 @@ they do not force those components into the new product.
   The proposed unit-count optimization was not implemented and is not a
   justification for another format or production pass.
 
-Unknowns to resolve first: actual `develop` cold/warm kNN cost; differences
-in candidate populations and ordering; integration overhead on identical
-inputs; and the cost of each additional selector without the learning
-platform. Do not infer these from the combined four-selector benchmark.
+TASK_04 resolves baseline scale, candidate/order parity and adapter overhead:
+see its [report](tasks/evidence/TASK_04/REPORT.md). Natural public kNN takes
+~18.7s process-to-first, ~2.3s post-load first, ~53–113ms warm on the full fixed
+profile. Identical-input TSV results agree exactly, but repeated frequency
+reconstruction inflates adapter warm cost and is not the acceptance denominator.
+Additional selector costs remain to be measured in their bounded tasks; do not
+infer them from the combined four-selector benchmark.
 
 ## 3. Performance contract and comparison protocol
 
 ### Matched reference
 
-Use the existing fixed corpus and goals. No prover invocation is needed for
+Use the verified fixed corpus and goals when available. If historical bytes are
+unavailable, predeclare and independently qualify fresh inputs meeting the
+applicable representativeness and comparison rules. Retain their identities,
+preserving comparison workload and contract coverage.
+No prover invocation is needed for
 the selection benchmark. Record the exact theory closure, current theory,
 namespace, candidate names/order/duplicates, feature schema, premise limit,
 dependency expansion, kernel/runtime, executable and machine configuration.
@@ -88,7 +130,16 @@ For each method compare the same goals and requested premise counts against
 kNN. Compare one method's workload with the corresponding kNN workload;
 do not compare four selectors' total with one kNN run.
 
-### Boundaries and proposed numerical gate
+### Boundaries and adopted numerical gate
+
+TASK_04 [contract v1](tasks/evidence/TASK_04/CONTRACT.md) and its
+[numerical manifest](tasks/evidence/TASK_04/contract-v1.json) are normative
+for exact boundaries, final counts, arithmetic, state/growth cases and noise
+controls. The [fresh-reference amendment](tasks/REFERENCE_REFRESH.md) specifies
+new engineering reference sampling/validity and supersedes historical-reference
+recovery prerequisites only. Preserve v1 files and historical checkers
+unchanged; implement the new epoch separately. The general requirements below
+are retained; v1 supersedes provisional wording, not the <=1.10 ceiling.
 
 Measure cold process-to-result and post-theory-load first-result latency,
 including feature/model setup and any learning-state restore. Separately
@@ -96,12 +147,11 @@ measure warm public calls on an unchanged library. Also record batch latency,
 peak RSS, bytes read/written, and update/restart cost. Report preprocessing
 and data attachment during loading; moving work before a timer is not a gain.
 
-The target is parity with `develop` kNN. The proposed operational ceiling is
+The target is parity with `develop` kNN. The adopted operational ceiling is
 **1.10 times the matched baseline median and p95**, for each method and normal
-state, on both cold and warm boundaries. This ten-percent allowance is a
-planning proposal to make “not substantially more” testable, not an owner-
-approved measured result. Freeze the numerical contract before replacement
-implementation; never raise it in response to a failing result. Calibrate
+state, on both cold and warm boundaries. TASK_04 froze measured contract v1
+autonomously before replacement implementation; never raise its ceiling or add
+an absolute allowance in response to a failing result. Calibrate
 timer noise using repeated baseline observations rather than adding a
 large arbitrary absolute allowance. Report per-goal regressions as well as
 aggregate distributions; a cheap-goal majority must not hide slow cases.
@@ -113,14 +163,13 @@ Use at least twenty fresh observations per final comparison arm and twenty
 warm observations per selected goal/method. Reuse observations when their
 runtime, inputs and timing conditions genuinely match the final protocol.
 
-The proposed final matrix covers every method with empty learning state and
-with the declared representative nonempty state. Recovery/corruption and
-changed-state behavior get targeted integration cases and explicit timings.
-This replaces the old artifact-specific four-condition/80-run matrix when
-the revised plan is adopted; do not silently call the old matrix satisfied.
-Write down the final sample count and expected elapsed cost before running
-it. A cache-warmed method following another selector is not a fresh cold
-observation of that method.
+Contract v1's final matrix covers all four methods with empty, 1,024, 4,096
+and 8,192-observation normal states. Each arm has 24 balanced fresh processes
+and 480 actual warm calls per goal, before justified equivalent-arm sharing.
+Recovery/corruption/changed-state cases have targeted checks and explicit costs.
+The old artifact-specific four-condition/80-run matrix is retired, not
+satisfied. TASK_23 freezes final identities/remaining counts/cost without
+changing v1's protocol. A method following another selector is not cold.
 
 ## 4. Replacement architecture
 
@@ -128,7 +177,9 @@ observation of that method.
 
 Keep one compact, immutable view of candidate theorem features and their
 ordinary dependencies, using the existing ML representations where possible.
-Reuse the existing kNN scoring, lexical ties and dependency expansion.
+Reuse the existing kNN scoring and dependency expansion. TASK_03's pinned
+source audit and independent fixture establish input-order-sensitive score-heap
+ties, not lexical tie-breaking; preserve that actual behavior.
 Provide MePo, NB/MaSh and MeSh adapters only for the data each actually needs.
 Construct only requested methods. Reuse common goal features and completed
 legs within a real multi-method request through a general API.
@@ -150,6 +201,16 @@ it is needed and its total build/load/selection cost is worthwhile. It is not
 a reason to retain the existing catalog/image pipeline.
 
 ### Learning core
+
+Supported methods are kNN, MePo, NB/MaSh and MeSh. Retained distinct-proof,
+verified-evidence and revision-compatibility semantics and state/growth
+requirements are recorded in
+[TASK_02 decisions](tasks/evidence/TASK_02/DECISIONS.md). The agent adopts
+explicit human acquisition and explicit save, in-memory acceptance distinct
+from durable save, single-writer caller-serialized access, volatile reset
+until save, and retained inactive incompatible evidence. These explicitly
+replace historical automatic-save, multiwriter and durable-reset guarantees;
+no owner receipt is needed. Formats wait for TASK_16 and M3 success.
 
 Learning consumes verified proof observations and updates sparse counts for
 affected features and premises. It does not rebuild the unchanged library.
@@ -175,10 +236,10 @@ Choose bounded atomic replacement or a simple append format based on measured
 delta size and save cost. Do not add both, journal-tail indexes, compaction
 services or background workers speculatively. Specify the chosen durability
 point explicitly: an accepted in-memory update and a successful durable save
-are distinct results. If automatic durability or concurrent writers remain
-required, design that small boundary explicitly before claiming support.
-Legacy store migration is an explicit offline import, if retained at all;
-normal startup must not discover and reconstruct old stores automatically.
+are distinct results. Saving is explicit and caller-serialized under TASK_02;
+no automatic durability or concurrent-writer support is required. Legacy stores
+are unsupported; optional offline migration is outside this local series.
+Normal startup must not discover and reconstruct old stores automatically.
 
 ### Components to remove from the product path
 
@@ -199,7 +260,7 @@ wholesale or reset the branch to `develop`.
 
 | Milestone | Work | Exit evidence |
 |---|---|---|
-| M0: preserve and freeze | Checkpoint all existing source branches, preserve diagnostic inputs/results, stop workers, mark earlier commands superseded. | Clean source worktrees, durable refs, preservation inventory; no active implementation. |
+| M0: preservation | Audit extant material and record losses; supersede old commands. No worker-stop gate. | Preservation inventory and reconciled policies. |
 | M1: establish reference | Audit the natural call path and relevant source dependencies. Implement the smallest selftest-based benchmark adapter; measure matched cold/warm kNN. | Reproducible baseline, exact population/output comparison, overhead breakdown, frozen performance contract. |
 | M2: restore direct selection | Remove mandatory learning-service capture from ordinary selection; wire original kNN into the current public/prover path. Keep development isolated from preserved work. | Original kNN output parity, targeted freshness/context/namespace tests, matched latency within budget. |
 | M3: prototype lightweight methods and learning | Implement the in-memory delta API and only required per-method data. Measure each method early on the full fixed profile. | Exact intended ranking/update semantics and passing engineering performance for every supported method and nonempty state. |
@@ -236,16 +297,26 @@ architecture's foundation. Land small coherent commits with explicit scope.
 - Reuse applicable kernel, platform and prover evidence. Run broader checks
   only for affected dependencies or missing integration coverage. Document
   the concrete invalidation reason before repeating an expensive check.
-- Use one independent review for a coherent implementation. Validate and
-  batch its findings; avoid repeated review/fix/handoff rounds for small
-  corrections. Do not rerun production merely to discover identical output.
-- Keep timed trials isolated from builds and bulk work. The observed cgroup
-  limit is 32 GiB despite the earlier 50 GiB request: one heavy process with
-  at most a 24 GiB heap until actual limits are rechecked. Use available cores
-  for genuinely independent light work, not overlapping timed trials.
-- Wait for completion notifications. Retain raw outputs and emit compact
-  conclusions. Keep one current progress entry rather than accumulating
-  contradictory “CURRENT PRIORITY” sections.
+- After every implementation agent finishes, use an independent reviewer to
+  check correctness, completeness, maintainability and applicable task and
+  agent instructions. Validate every finding and fix every valid issue; do not
+  defer valid findings. Review the resulting fixes independently as required.
+  Do not rerun production merely to discover identical output.
+- Serialize agent-controlled timed trials, builds and bulk work; use observed
+  sandbox/cgroup limits and conservative heap headroom. The historical 32 GiB
+  observation is not a current guarantee; 24 GiB is a ceiling, not a presumed-
+  safe allocation. No host-wide process census, resource reconfiguration,
+  cache flush or exclusivity receipt is required. Record observed interference/
+  noise and reject unreliable timings under the frozen protocol. Record
+  unsupported optional resource metrics rather than adding privileged tooling.
+- Await task-launched processes only. Retain all non-temporary plans, raw
+  outputs, logs, checkpoints, fixed inputs and consumed source/runtime archives
+  under `.agent-files/`, including large artifacts. `/tmp` is periodically
+  cleaned and may hold only disposable scratch intended for deletion. Preserve
+  and verify necessary predecessor evidence found only there before reuse;
+  lost material requires explicit replacement coverage, not a false reuse
+  claim. Record relative paths and hashes. Emit compact conclusions and keep
+  one current progress entry rather than contradictory priority sections.
 - Remove exact owned scratch after joins. Preserve source commits, useful
   inputs and necessary raw evidence; obsolete exported binaries are
   expendable once their source/hash/results and replacement are retained.
@@ -258,16 +329,22 @@ methods behave correctly, restart/update behavior passes, and the retired
 platform is absent from the product dependency path. Report both improvements
 and remaining overhead against the actual reference.
 
-Before execution resumes, align `TASK_31`, the Phase 4 architecture/performance
-sections and later-task dependencies with this plan. In particular, explicitly
-replace obsolete artifact-specific acceptance conditions and decide the
-minimum durability/concurrency behavior of the lightweight persistence API.
-These are visible specification changes, not exceptions buried in code.
+The [TASK_02 reconciliation](tasks/evidence/TASK_02/DECISIONS.md) aligns active
+TASK_31, Phase 4 architecture/performance and later dependencies. It explicitly
+supersedes artifact constraints and adopts minimum durability/concurrency and
+learning policies. L1/D1–D5 are agent-made decisions, not approval requests;
+A1 resume receipts are not required for local TASK_03–27. Accepted predecessor
+evidence unblocks each successor. TASK_04 still adopts the measured contract
+before replacement implementation; TASK_15 all-method success still precedes
+TASK_16 persistence design. Actual missing evidence or inconsistent decisions
+block work, not missing human sign-off. This does not resume old experiments.
 
-Keep the fixed theorem/goal corpus and completed experiment outcomes. Task 32's
-stopped experiment retains its exact source/runtime epoch; do not resume it
-with the replacement silently substituted. Any new experiment on the new
-learner requires its own declared epoch. Task 34 audits the resulting product
+Keep the fixed theorem/goal corpus and completed experiment outcomes where
+available; qualify any fresh inputs required for new work. Task 32's original
+epoch identity is recorded, but its runtime, checkpoint and journal are
+unlocated. Do not claim those bytes are preserved or resume that same epoch
+without the original state. Any new experiment requires its own declared
+epoch. Task 34 audits the resulting product
 and documentation. Do not mark historical checkpoints as Task 31 acceptance.
 
 ## 8. Preservation record
@@ -275,7 +352,8 @@ and documentation. Do not mark historical checkpoints as Task 31 acceptance.
 The stopped implementation, its reviews and its produced data are useful
 reference material, not the preferred design. See
 `tasks_phase_4/REASSESSMENT_CHECKPOINT.json` for durable Git refs and retained
-locations. Current experimental identities are prediction root `4ac3a952…`,
+locations. Historically recorded identities include prediction root
+`4ac3a952…`,
 image root `b72961b5…`, registry `9dcad1f1…` and consumer `aae52bde…`.
 The last query-reuse proposal was not implemented. No benchmark or new
 implementation was run while writing this plan.

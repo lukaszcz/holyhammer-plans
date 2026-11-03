@@ -1,0 +1,380 @@
+(* json-printer.sml
+ *
+ * COPYRIGHT (c) 2008 The Fellowship of SML/NJ (http://www.smlnj.org)
+ * All rights reserved.
+ *
+ * A printer for JSON values.  The checkpointed entry points keep traversal
+ * and output construction interruptible; the historical entry points are
+ * no-op-checkpoint wrappers.
+ *)
+
+structure JSONPrinter =
+struct
+
+val workQuantum = 256
+
+fun hexDigit n =
+    if n < 10 then Char.chr (Char.ord #"0" + n)
+    else Char.chr (Char.ord #"a" + n - 10)
+
+fun controlEscape c = let
+  val n = Char.ord c
+in
+  String.implode [#"\\", #"u", hexDigit (n div 4096),
+                  hexDigit ((n div 256) mod 16),
+                  hexDigit ((n div 16) mod 16), hexDigit (n mod 16)]
+end
+
+fun escape #"\"" = "\\\""
+  | escape #"\\" = "\\\\"
+  | escape #"\b" = "\\b"
+  | escape #"\f" = "\\f"
+  | escape #"\n" = "\\n"
+  | escape #"\r" = "\\r"
+  | escape #"\t" = "\\t"
+  | escape c =
+      if Char.ord c < 32 orelse Char.ord c = 127
+      then controlEscape c
+      else str c
+
+fun numberStringWithCheckpoint checkpoint n =
+  let
+    val negative = n < 0
+    val _ = checkpoint ()
+    val magnitude = if negative then ~n else n
+    val _ = checkpoint ()
+    fun digits value result =
+      if value < 10 then
+        (checkpoint ();
+         Char.chr (Char.ord #"0" + IntInf.toInt value) :: result)
+      else
+        let
+          val digit = IntInf.toInt (value mod 10)
+          val rest = value div 10
+          val _ = checkpoint ()
+        in digits rest
+          (Char.chr (Char.ord #"0" + digit) :: result) end
+    val characters =
+      if magnitude = 0 then [#"0"] else digits magnitude []
+    val characters' = if negative then #"-" :: characters else characters
+    val remaining = ref characters'
+    fun next _ = case !remaining of
+        [] => raise Fail "JSONPrinter: integer length mismatch"
+      | character :: rest =>
+          (remaining := rest; checkpoint (); character)
+    fun count [] total = total
+      | count (_ :: rest) total =
+          (checkpoint (); count rest (total + 1))
+    val result = CharVector.tabulate (count characters' 0, next)
+    val _ = checkpoint ()
+  in result end
+
+fun floatString f =
+    if Real.isFinite f then
+      String.map (fn #"~" => #"-" | c => c)
+        (Real.fmt (StringCvt.GEN (SOME 17)) f)
+    else
+      raise Fail "cannot print a non-finite JSON number"
+
+(* Sources are repeatable descriptions. Array factories make a fresh iterator
+   per traversal; a delayed value may construct only the current record. *)
+datatype source = Value of JSON.value
+                | Delayed of (unit -> source)
+                | Object of (string * source) list
+                | Array of (unit -> unit -> source option)
+type cursor = {next : unit -> string option, close : unit -> unit}
+
+fun array_source make items = Array (fn () =>
+  let val remaining = ref items
+  in fn () => case !remaining of
+      [] => NONE
+    | item :: rest => (remaining := rest; SOME (make item)) end)
+
+fun source_value (Value value) = value
+  | source_value (Delayed make) = source_value (make ())
+  | source_value (Object fields) = JSON.OBJECT
+      (map (fn (name, item) => (name, source_value item)) fields)
+  | source_value (Array make) =
+      let val next = make ()
+          fun collect result = case next () of
+              NONE => JSON.ARRAY (rev result)
+            | SOME item => collect (source_value item :: result)
+      in collect [] end
+
+(* The string lexer is shared by eager printing and pull streams. Poll after
+   emitting a piece on the next call, so an emitter failure keeps precedence
+   and output/flush/checkpoint order is unchanged. *)
+fun string_pieces checkpoint tick text =
+  let
+    val buffer = CharArray.array (workQuantum, #" ")
+    val used = ref 0
+    val pending = ref (NONE : string option)
+    val index = ref 0
+    val escaped_bytes = ref (NONE : (string * int) option)
+    val stage = ref 0
+    val poll = ref false
+    fun emit piece = (poll := true; SOME piece)
+    fun flush () =
+      let val piece = case !pending of
+              SOME span => span
+            | NONE => CharArraySlice.vector
+                (CharArraySlice.slice (buffer, 0, SOME (!used)))
+      in pending := NONE; used := 0; emit piece end
+    fun special c = c = #"\"" orelse c = #"\\" orelse
+      Char.ord c < 32 orelse Char.ord c = 127
+    fun character c =
+      ((case !pending of NONE => ()
+        | SOME span =>
+            (CharArray.copyVec {src = span, dst = buffer, di = 0};
+             pending := NONE));
+       CharArray.update (buffer, !used, c); used := !used + 1)
+    fun next () =
+      let
+        val _ = if !poll then (poll := false; checkpoint ()) else ()
+        fun loop () =
+          if !stage = 0 then (stage := 1; emit "\"")
+          else if !stage = 2 then (stage := 3; emit "\"")
+          else if !stage = 3 then NONE
+          else case !escaped_bytes of
+              SOME (bytes, at) =>
+                if at = String.size bytes then
+                  (escaped_bytes := NONE; loop ())
+                else if !used = workQuantum then flush ()
+                else
+                  (character (String.sub (bytes, at));
+                   escaped_bytes := SOME (bytes, at + 1); loop ())
+            | NONE =>
+                if !index = String.size text then
+                  (stage := 2;
+                   if !used = 0 then loop () else flush ())
+                else if !used = workQuantum then
+                  let val _ = tick ()
+                      val c = String.sub (text, !index)
+                      val _ = index := !index + 1
+                  in escaped_bytes := SOME
+                    (if special c then escape c else str c, 0); loop () end
+                else
+                  let
+                    val start = !index
+                    fun scan stop room =
+                      if stop = String.size text orelse room = 0
+                      then (stop, NONE)
+                      else
+                        let val c = String.sub (text, stop)
+                            val _ = tick ()
+                        in if special c then (stop, SOME c)
+                           else scan (stop + 1) (room - 1) end
+                    val (stop, escaped) =
+                      scan start (workQuantum - !used)
+                    val _ = if stop = start then () else
+                      let
+                        val length = stop - start
+                        val span = String.substring (text, start, length)
+                        val prefix = case !pending of
+                            SOME piece => piece
+                          | NONE => CharArraySlice.vector
+                              (CharArraySlice.slice
+                                (buffer, 0, SOME (!used)))
+                        val piece = if !used = 0 then span
+                          else String.concat [prefix, span]
+                      in pending := SOME piece; used := !used + length end
+                    val _ = case escaped of
+                        NONE => index := stop
+                      | SOME c =>
+                          (index := stop + 1;
+                           escaped_bytes := SOME (escape c, 0))
+                  in loop () end
+      in loop () end
+  in next end
+
+datatype task = Output of string * int | Poll | Tick
+              | StringValue of string
+              | StringPieces of (unit -> string option)
+              | Render of int * source
+              | Fields of int * (string * source) list
+              | EagerFields of int * (string * JSON.value) list
+              | Elements of int * (unit -> source option)
+              | Indent of int
+
+fun source_cursor checkpoint pretty source : cursor =
+  let
+    val work = ref 0
+    fun tick () =
+      if !work = 0 then (checkpoint (); work := workQuantum - 1)
+      else work := !work - 1
+    val tasks = ref [Render (0, source)]
+    val finished = ref false
+    fun add more = tasks := more @ !tasks
+    fun field level (name, item) =
+      if pretty then
+        [Indent (2 * (level + 1)), StringValue name,
+         Output (": ", 0), Render (level + 1, item)]
+      else [StringValue name, Output (":", 0), Render (level, item)]
+    fun element level item = if pretty then
+        [Tick, Indent (2 * (level + 1)), Render (level + 1, item)]
+      else [Tick, Render (level, item)]
+    fun array_end level = if pretty then
+        [Output ("\n", 0), Indent (2 * level), Output ("]", 0)]
+      else [Output ("]", 0)]
+    fun next () =
+      let
+        fun loop () = case !tasks of
+            [] => if !finished then NONE else
+              (finished := true; checkpoint (); NONE)
+          | action :: rest =>
+              (tasks := rest;
+               case action of
+                   Poll => (checkpoint (); loop ())
+                 | Tick => (tick (); loop ())
+                 | Output (text, offset) =>
+                     if offset = String.size text then loop () else
+                       let
+                         val count = Int.min
+                           (workQuantum, String.size text - offset)
+                         val piece = String.substring (text, offset, count)
+                         val _ = add [Poll, Output (text, offset + count)]
+                       in SOME piece end
+                 | Indent remaining =>
+                     if remaining = 0 then loop () else
+                       let val count = Int.min (remaining, workQuantum)
+                       in add [Output
+                         (CharVector.tabulate (count, fn _ => #" "), 0),
+                         Indent (remaining - count)]; loop () end
+                 | StringValue text =>
+                     (add [StringPieces (string_pieces checkpoint tick text)];
+                      loop ())
+                 | StringPieces pieces =>
+                     (case pieces () of NONE => loop ()
+                       | SOME piece => (add [StringPieces pieces]; SOME piece))
+                 | Fields (_, []) => loop ()
+                 | Fields (level, item :: items) =>
+                     (add ([Tick] @ field level item @
+                       (if null items then [] else
+                         [Output (if pretty then ",\n" else ",", 0),
+                          Fields (level, items)])); loop ())
+                 | EagerFields (_, []) => loop ()
+                 | EagerFields (level, (name, item) :: items) =>
+                     (add ([Tick] @ field level (name, Value item) @
+                       (if null items then [] else
+                         [Output (if pretty then ",\n" else ",", 0),
+                          EagerFields (level, items)])); loop ())
+                 | Elements (level, pull) =>
+                     (case pull () of
+                          NONE => (add (array_end level); loop ())
+                        | SOME item =>
+                            (add ([Output
+                               (if pretty then ",\n" else ",", 0)] @
+                               element level item @ [Elements (level, pull)]);
+                             loop ()))
+                 | Render (level, Delayed make) =>
+                     (add [Render (level, make ())]; loop ())
+                 | Render (level, Value (JSON.OBJECT fields)) =>
+                     (add (if null fields then [Output ("{}", 0)]
+                       else if pretty then
+                         [Output ("{\n", 0), EagerFields (level, fields),
+                          Output ("\n", 0), Indent (2 * level),
+                          Output ("}", 0)]
+                       else [Output ("{", 0), EagerFields (level, fields),
+                             Output ("}", 0)]); loop ())
+                 | Render (level, Value (JSON.ARRAY items)) =>
+                     (add [Render (level, array_source Value items)]; loop ())
+                 | Render (_, Value (JSON.STRING text)) =>
+                     (add [StringValue text]; loop ())
+                 | Render (_, Value JSON.NULL) =>
+                     (add [Output ("null", 0)]; loop ())
+                 | Render (_, Value (JSON.BOOL value)) =>
+                     (add [Output (if value then "true" else "false", 0)];
+                      loop ())
+                 | Render (_, Value (JSON.INT value)) =>
+                     (add [Output
+                       (numberStringWithCheckpoint checkpoint value, 0)];
+                      loop ())
+                 | Render (_, Value (JSON.FLOAT value)) =>
+                     (add [Output (floatString value, 0)]; loop ())
+                 | Render (_, Object []) =>
+                     (add [Output ("{}", 0)]; loop ())
+                 | Render (level, Object fields) =>
+                     (add (if pretty then
+                       [Output ("{\n", 0), Fields (level, fields),
+                        Output ("\n", 0), Indent (2 * level), Output ("}", 0)]
+                       else [Output ("{", 0), Fields (level, fields),
+                             Output ("}", 0)]); loop ())
+                 | Render (level, Array make) =>
+                     let val pull = make ()
+                     in case pull () of
+                         NONE => (add [Output ("[]", 0)]; loop ())
+                       | SOME item =>
+                           (add ([Output
+                             (if pretty then "[\n" else "[", 0)] @
+                             element level item @ [Elements (level, pull)]);
+                            loop ())
+                     end)
+      in loop () end
+    fun close () = (tasks := []; finished := true)
+    val _ = checkpoint ()
+  in {next = next, close = close} end
+
+fun cursor_with_checkpoint checkpoint source =
+  source_cursor checkpoint false source
+
+fun render checkpoint pretty emit value =
+  let
+    val cursor = source_cursor checkpoint pretty (Value value)
+    fun loop () = case #next cursor () of
+        NONE => () | SOME piece => (emit piece; loop ())
+    val result = Exn.capture loop ()
+    val _ = #close cursor ()
+  in Exn.release result end
+
+fun valueStringWithCheckpoint checkpoint pretty value =
+  let
+    val pieces = ref ([] : string list)
+    val _ = render checkpoint pretty (fn piece => pieces := piece :: !pieces)
+      value
+    fun reverse [] result = (checkpoint (); result)
+      | reverse (piece :: rest) result =
+          (checkpoint (); reverse rest (piece :: result))
+    val chunks = reverse (!pieces) []
+    val total = List.foldl (fn (piece, count) =>
+      (checkpoint ();
+       if String.size piece > String.maxSize - count then raise Size
+       else count + String.size piece)) 0 chunks
+    val remaining = ref chunks
+    val current = ref ""
+    val offset = ref 0
+    fun advance () = case !remaining of
+        [] => raise Fail "JSONPrinter: output length mismatch"
+      | piece :: rest =>
+          (remaining := rest; current := piece; offset := 0;
+           if piece = "" then advance () else ())
+    fun next index =
+      let
+        val _ = if !offset = String.size (!current) then advance () else ()
+        val character = String.sub (!current, !offset)
+        val _ = offset := !offset + 1
+        val _ = if index mod workQuantum = 0 then checkpoint () else ()
+      in character end
+    val result =
+      if total = 0 then "" else CharVector.tabulate (total, next)
+    val _ = checkpoint ()
+    val _ = checkpoint ()
+  in result end
+
+fun valueToStringWithCheckpoint checkpoint value =
+  valueStringWithCheckpoint checkpoint false value
+
+fun valueToString value = valueToStringWithCheckpoint (fn () => ()) value
+
+fun printWithCheckpoint checkpoint (stream, value) =
+  render checkpoint false (fn piece => TextIO.output (stream, piece)) value
+
+fun print (stream, value) =
+  printWithCheckpoint (fn () => ()) (stream, value)
+
+fun printFmtWithCheckpoint checkpoint (stream, value) =
+  render checkpoint true (fn piece => TextIO.output (stream, piece)) value
+
+fun printFmt (stream, value) =
+  printFmtWithCheckpoint (fn () => ()) (stream, value)
+
+end

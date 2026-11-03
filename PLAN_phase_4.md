@@ -1,14 +1,77 @@
 # Phase 4 implementation plan: persistent learning
 
-**Current decision, 2026-10-21: implementation is paused.** The owner requires
-removing the current persistent selection platform and redesigning lightweight
-learning around matched `develop` kNN performance for every method.
+**Current replacement scope:** remove the persistent selection platform and
+redesign lightweight learning around matched `develop` kNN performance for
+every method. Local execution is autonomous under the common contract;
+replacement implementation remains incomplete.
 [PLAN_31_revised.md](PLAN_31_revised.md) supersedes the architectural and
 Task 31 execution requirements below where they conflict. Existing completion
 records remain historical evidence, not a reason to retain the machinery.
 Do not resume artifact production or Task 32 from historical commands.
 
+## Active replacement architecture and performance contract
+
+The [revised plan](PLAN_31_revised.md), [local task index](tasks/TASK_INDEX.md)
+and [TASK_02 decisions](tasks/evidence/TASK_02/DECISIONS.md) are the active
+replacement specification. TASK_02 autonomously adopts L1/D1–D5 policies;
+local TASK_03–27 proceed when predecessor evidence passes, without owner
+approval or A1 resume receipt. TASK_04 previously froze contract v1; its
+supporting evidence and applicability to current source must be requalified
+without loosening that contract. The sandbox-scoped common contract retires host
+ownership/worker-stop and exclusivity gates:
+manage only task-launched processes, with observable limits/noise and no
+privileged probes. No pre-existing worker cleanup is an acceptance duty.
+
+- Use direct HOL theorem data and existing kNN scoring/dependency semantics;
+  provide kNN, MePo, NB/MaSh and MeSh without method substitution. Construct
+  only requested methods. Check local theorem/context/namespace freshness.
+- Consume verified proof observations as sparse affected-count updates.
+  Preserve distinct-eligible-proof-once, exact identity/feature variants,
+  revision compatibility and checked minimized-proof admission. Observations
+  do not create anonymous kNN neighbors. Preserve independent prover,
+  translation, scheduling, reconstruction and evaluation improvements.
+- Declare realistic and maximum supported learning state/growth, memory,
+  update/reset and overflow outcomes. Do not silently drop observations.
+- Keep ranking independent of storage. After M3 all-method performance success,
+  TASK_16 chooses one minimal persistence boundary from measured size/save
+  costs; no format, journal/snapshot pair, cache service or worker is prescribed.
+  In-memory acceptance is not durable save. Adopt explicit human acquisition
+  and explicit saving, single-writer caller-serialized access, volatile reset
+  until save, and retained inactive incompatible evidence. These agent-made
+  decisions explicitly replace automatic saving, multiwriter safety and
+  durably completed reset; malformed/unsupported load preserves file/memory.
+- Compare every method in empty and representative nonempty normal state with
+  pinned natural develop kNN and separately labelled matched-candidate kNN as
+  needed. Measure process-to-result, post-load first result including setup/
+  restore, real warm public calls, batch, load work, RSS/I/O and updates/restart.
+  TASK_04's frozen numerical/noise/per-goal/state/matrix contract requires
+  <=1.10x median AND p95; requalify evidence for the consumed runtime.
+- Retire generated whole-library canonical catalogs, prepared selector/image
+  banks, layered caches, metadata-only attachment/zero-rebuild counters,
+  snapshot-plus-tail restoration, source-admission/allocation ledgers and
+  learning-service/worker/heap lifecycle requirements as replacement mechanisms.
+  Retire the <=10-second/80-run artifact gate, not by claiming it passed.
+  No automatic legacy-store discovery, migration or restoration is required;
+  legacy stores are unsupported and optional offline migration is outside the
+  local series. See TASK_02 for historical-section dispositions and testable
+  adopted policies.
+- Old TASK_32 stays paused at its exact source/runtime C7 epoch; no replacement
+  learner may enter that run. New experiments require separate authorization,
+  declared epochs and isolated stores. TASK_33 retains matched restart,
+  statistics and loss-investigation duties. TASK_34 audits the final product,
+  documentation, evidence and actual fresh-process workflow, after replacement
+  Task 31 and the independent evaluation duties pass. Local TASK_27/Task 31
+  closure alone does not close Phase 4 or implement the Phase 5 live producer.
+
 ## Historical plan and previous implementation status
+
+**Everything below this boundary is the historical 2026-09-07/2026-10-19
+specification.** Its numbered architecture/performance sections, imperatives,
+work packages and acceptance criteria are not an additional active replacement
+contract. P4-1–P4-5 approvals remain approval history; retained semantic intent
+and adopted behavioral changes are explicitly distinguished above and in
+TASK_02. Keep old results and sealed evidence in their original epochs.
+Do not execute commands below as current instructions.
 
 Status: implementation in progress; owner decisions recorded 2026-09-07;
 build-generated selector redesign approved 2026-10-19.

@@ -1,0 +1,8 @@
+open testutils
+
+val unsupported =
+  (Portable.save_heap "unsupported-heap-selftest.state"; false)
+  handle Portable.HeapLifecycleUnsupported _ => true
+
+val _ = tprint "unsupported heap save reports failure"
+val _ = if unsupported then OK () else die "heap save falsely succeeded"

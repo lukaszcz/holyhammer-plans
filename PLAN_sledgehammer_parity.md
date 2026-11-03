@@ -7,6 +7,19 @@ owner on 2026-07-14; none are assistant defaults.  Minor items are
 decided in this plan (marked "plan decision"); there are no open
 design points.
 
+**Phase 4 supersession:** the 2026-10-21 owner replacement decision retires
+D5's build-base/journal/background-worker architecture for the replacement.
+[PLAN_31_revised.md](PLAN_31_revised.md) and
+[TASK_02 decisions](tasks/evidence/TASK_02/DECISIONS.md) govern that scope.
+D4's kNN, MePo, NB/MaSh and MeSh remain supported. TASK_02 adopts agent-made
+learning/save/concurrency/reset/incompatibility policies; no L1/D1–D5 approval
+or A1 resume receipt is needed for local TASK_03–27. Evidence gates remain;
+TASK_04 previously froze its measured protocol; its evidence and applicability
+to current source require requalification without weakening that protocol.
+The sandbox-scoped common contract retires host ownership/worker-stop and
+exclusivity duties. Historical owner decisions above are not new approvals.
+Other phases and historical owner approvals/results are not rewritten.
+
 All paths are relative to the repo root; HolyHammer sources live in
 `src/holyhammer/`, the ML infrastructure in `src/AI/`.
 
@@ -476,11 +489,36 @@ Full-corpus S30-v5 totals were not measured and cannot be claimed.
 
 Owner decision, 2026-10-21 supersedes the platform requirements below:
 remove the existing learning machinery and redesign lightweight learning.
-Every selector must meet matched `develop` kNN performance. Implementation
-is paused; [PLAN_31_revised.md](PLAN_31_revised.md) defines the replacement.
+Every selector must meet matched `develop` kNN performance.
+[PLAN_31_revised.md](PLAN_31_revised.md) defines the autonomous local replacement
+sequence; old TASK_32 and out-of-scope effectiveness runs stay paused.
 The older architecture remains here as historical context.
 
-Owner redesign, 2026-10-19 requires directly usable, build-generated selector
+Active exit: every supported method meets the TASK_04-adopted relative kNN
+contract with empty/nonempty learning state, correct verified incremental
+learning and TASK_02's adopted explicit saving, single-writer access, volatile
+reset until save, retained inactive incompatible evidence and minimal measured
+persistence. TASK04 previously froze the <=1.10x median/p95 contract; its
+evidence must be requalified for current source without changing the contract.
+No human sign-off is required. Local TASK_03–27
+proceed on accepted predecessors. Local Task 31 closure is not Phase 4 closure:
+the held-out comparison, restart equality/statistics/loss investigation and
+TASK_34 product/
+documentation audit and final user workflow remain necessary. Preserve the
+recorded old TASK_32 epoch identity and extant evidence; its runtime, checkpoint
+and journal are unlocated. Their recovery is not a local Task31 prerequisite,
+but same-epoch resume requires original state. New-learner experiments require
+a new epoch and separate authorization, not substitution into the old run.
+
+**Historical Phase 4 architecture and exit below (through the Phase 5
+heading):** generated bases, mmap-cheap attachment, append journal, background
+threads and automatic stale-store reconstruction are not replacement duties.
+No <=10-second/80-run or artifact requirement remains active by reference to
+D5, the module table or Appendix A. Cross-session learning and measured
+learning effectiveness remain goals; behavioral changes are explicit in the
+active Phase 4 plan and TASK_02 decisions/supersession map.
+
+Historical owner redesign, 2026-10-19 required directly usable, build-generated selector
 artifacts and cheap attachment to loaded theories. Canonical evidence remains
 the durable audit/rebuild representation. Normal startup/query work must avoid
 whole-library reconstruction; user recovery uses an indexed snapshot plus

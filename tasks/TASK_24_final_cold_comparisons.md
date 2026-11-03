@@ -1,5 +1,10 @@
 # TASK_24 — Run final isolated cold comparisons
 
+**Current status:** completion, unblocking and measurements quoted below are
+historical for their recorded source/runtime, not current-task acceptance.
+Unavailable historical artifacts need not be recovered; qualify any new inputs
+and evidence under the unchanged task and performance gates.
+
 Milestone: M5 certification, cold stage. Depends on: TASK_23.
 
 Current status: **DONE / cold PASS**. The authorized V11 fresh cohort passed

@@ -1,0 +1,361 @@
+open testutils Systeml
+
+structure Lifecycle =
+struct
+  exception Lifecycle = Portable.HeapLifecycle
+  val register = Portable.register_heap_lifecycle
+  val unregister = Portable.unregister_heap_lifecycle
+  val save = Portable.with_heap_save
+  val load = Portable.with_heap_load
+end
+structure ThreadId = Thread
+
+fun append log item = log := !log @ [item]
+
+fun expect label expected actual =
+  (tprint label;
+   if actual = expected then OK ()
+   else die ("FAILED: expected [" ^ String.concatWith "," expected ^
+             "] but saw [" ^ String.concatWith "," actual ^ "]"))
+
+fun participant name (log : string list ref)
+      (prepare : string list ref -> unit)
+      (resume : string list ref -> unit) =
+  Lifecycle.register
+    {name = name, before_save = fn () => prepare log,
+     after_save = fn () => resume log, after_load = fn () => ()}
+
+val success_log : string list ref = ref []
+val success_regs =
+  [participant "lifecycle-test-success-1" success_log
+     (fn log => append log "before-1")
+     (fn log => append log "after-1"),
+   participant "lifecycle-test-success-2" success_log
+     (fn log => append log "before-2")
+     (fn log => append log "after-2"),
+   participant "lifecycle-test-success-3" success_log
+     (fn log => append log "before-3")
+     (fn log => append log "after-3")]
+val _ = Lifecycle.save (fn () => append success_log "save")
+val _ = List.app Lifecycle.unregister success_regs
+val _ = expect "heap lifecycle success ordering"
+  ["before-1", "before-2", "before-3", "save",
+   "after-3", "after-2", "after-1"] (!success_log)
+
+exception PreparePrimary
+exception PrepareSecondary
+
+val prepare_log : string list ref = ref []
+val prepare_regs =
+  [participant "lifecycle-test-prepare-1" prepare_log
+     (fn log => append log "before-1")
+     (fn log => append log "after-1"),
+   participant "lifecycle-test-prepare-2" prepare_log
+     (fn log => (append log "before-2"; raise PreparePrimary))
+     (fn log => (append log "after-2"; raise PrepareSecondary)),
+   participant "lifecycle-test-prepare-3" prepare_log
+     (fn log => append log "before-3")
+     (fn log => append log "after-3")]
+val prepare_primary =
+  (Lifecycle.save (fn () => append prepare_log "save"); false)
+  handle PreparePrimary => true | _ => false
+val _ = List.app Lifecycle.unregister prepare_regs
+val _ = tprint "pre-save failure preserves primary exception"
+val _ = if prepare_primary then OK () else die "FAILED"
+val _ = expect "pre-save failure unwinds every started callback"
+  ["before-1", "before-2", "after-2", "after-1"] (!prepare_log)
+
+exception SavePrimary
+exception SaveSecondary
+
+val save_log : string list ref = ref []
+val save_regs =
+  [participant "lifecycle-test-save-1" save_log
+     (fn log => append log "before-1")
+     (fn log => append log "after-1"),
+   participant "lifecycle-test-save-2" save_log
+     (fn log => append log "before-2")
+     (fn log => (append log "after-2"; raise SaveSecondary))]
+val save_primary =
+  (Lifecycle.save (fn () => (append save_log "save"; raise SavePrimary));
+   false)
+  handle SavePrimary => true | _ => false
+val _ = List.app Lifecycle.unregister save_regs
+val _ = tprint "raw-save failure preserves primary exception"
+val _ = if save_primary then OK () else die "FAILED"
+val _ = expect "raw-save failure unwinds every callback"
+  ["before-1", "before-2", "save", "after-2", "after-1"] (!save_log)
+
+exception ResumeOne
+exception ResumeTwo
+
+val resume_log : string list ref = ref []
+val resume_regs =
+  [participant "lifecycle-test-resume-1" resume_log
+     (fn log => append log "before-1")
+     (fn log => (append log "after-1"; raise ResumeOne)),
+   participant "lifecycle-test-resume-2" resume_log
+     (fn log => append log "before-2")
+     (fn log => (append log "after-2"; raise ResumeTwo))]
+val first_resume =
+  (Lifecycle.save (fn () => append resume_log "save"); false)
+  handle ResumeTwo => true | _ => false
+val _ = List.app Lifecycle.unregister resume_regs
+val _ = tprint "successful save reports first resume failure"
+val _ = if first_resume then OK () else die "FAILED"
+val _ = expect "resume failures do not truncate unwind"
+  ["before-1", "before-2", "save", "after-2", "after-1"] (!resume_log)
+
+val nested_log : string list ref = ref []
+fun rejected_nested label =
+  ((Lifecycle.save (fn () => append nested_log "unsafe-save");
+    append nested_log "accepted")
+   handle Lifecycle.Lifecycle _ => append nested_log label)
+val nested_reg = Lifecycle.register
+  {name = "lifecycle-test-nested",
+   before_save = fn () =>
+     (append nested_log "before"; rejected_nested "prepare-rejected"),
+   after_save = fn () =>
+     (append nested_log "after"; rejected_nested "resume-rejected"),
+   after_load = fn () => ()}
+val _ = Lifecycle.save (fn () =>
+  (append nested_log "outer-save";
+   Lifecycle.save (fn () => append nested_log "inner-save")))
+val _ = Lifecycle.unregister nested_reg
+val _ = expect "nested export phase rules"
+  ["before", "prepare-rejected", "outer-save", "inner-save", "after",
+   "resume-rejected"] (!nested_log)
+
+val load_log : string list ref = ref []
+fun load_participant name item = Lifecycle.register
+  {name = name, before_save = fn () => (), after_save = fn () => (),
+   after_load = fn () => append load_log item}
+val load_regs =
+  [load_participant "lifecycle-test-load-1" "load-1",
+   load_participant "lifecycle-test-load-2" "load-2"]
+val _ = Lifecycle.load (fn () => append load_log "raw-load")
+val _ = List.app Lifecycle.unregister load_regs
+val _ = expect "heap lifecycle load ordering"
+  ["raw-load", "load-1", "load-2"] (!load_log)
+
+exception PrimaryHeapFailure
+exception CallbackHeapFailure
+exception HeapLoadInterrupt
+
+val fallback_log : string list ref = ref []
+val fallback_reg = Lifecycle.register
+  {name = "lifecycle-test-fallback",
+   before_save = fn () => (), after_save = fn () => (),
+   after_load = fn () => append fallback_log "after-load"}
+fun is_heap_interrupt HeapLoadInterrupt = true
+  | is_heap_interrupt _ = false
+val _ = HeapLoad.run
+  {with_lifecycle = Lifecycle.load,
+   raw_load = fn path =>
+     (append fallback_log path;
+      if path = "primary" then raise PrimaryHeapFailure else ()),
+   requested = "primary", fallback = SOME "fallback",
+   is_interrupt = is_heap_interrupt,
+   on_fallback = fn _ => append fallback_log "fallback-notice"}
+val _ = Lifecycle.unregister fallback_reg
+val _ = expect "fallback runs one lifecycle callback after the successful load"
+  ["primary", "fallback-notice", "fallback", "after-load"] (!fallback_log)
+
+val callback_log : string list ref = ref []
+val callback_reg = Lifecycle.register
+  {name = "lifecycle-test-callback-failure",
+   before_save = fn () => (), after_save = fn () => (),
+   after_load = fn () => (append callback_log "after-load";
+                          raise CallbackHeapFailure)}
+val callback_failed =
+  (HeapLoad.run
+     {with_lifecycle = Lifecycle.load,
+      raw_load = fn path => append callback_log path,
+      requested = "primary", fallback = SOME "fallback",
+      is_interrupt = is_heap_interrupt,
+      on_fallback = fn _ => append callback_log "fallback-notice"}; false)
+  handle CallbackHeapFailure => true
+val _ = Lifecycle.unregister callback_reg
+val _ = tprint "callback failure propagates"
+val _ = if callback_failed then OK () else die "callback failure lost"
+val _ = expect "callback failure never starts fallback"
+  ["primary", "after-load"] (!callback_log)
+
+val interrupt_log : string list ref = ref []
+fun interrupted where_ =
+  (HeapLoad.run
+     {with_lifecycle = Lifecycle.load,
+      raw_load = fn path =>
+        (append interrupt_log path;
+         if path = where_ then raise HeapLoadInterrupt
+         else if path = "primary" then raise PrimaryHeapFailure else ()),
+      requested = "primary", fallback = SOME "fallback",
+      is_interrupt = is_heap_interrupt,
+      on_fallback = fn _ => append interrupt_log "fallback-notice"}; false)
+  handle HeapLoadInterrupt => true
+val _ = tprint "heap load interrupts propagate"
+val _ = if interrupted "primary" andalso interrupted "fallback"
+        then OK () else die "heap load interrupt lost"
+val _ = expect "primary interruption skips fallback"
+  ["primary", "primary", "fallback-notice", "fallback"] (!interrupt_log)
+
+val concurrent_log : string list ref = ref []
+val concurrent_reg = participant "lifecycle-test-concurrent" concurrent_log
+  (fn log => append log "before") (fn log => append log "after")
+val concurrency_gate = Mutex.mutex ()
+val concurrency_changed = ConditionVar.conditionVar ()
+val active_saves = ref 0
+val maximum_active = ref 0
+val raw_entries = ref 0
+val ready_threads = ref 0
+val finished_threads = ref 0
+fun concurrent_raw () =
+  let
+    val _ = Mutex.lock concurrency_gate
+    val entry = !raw_entries
+    val _ = raw_entries := entry + 1
+    val _ = active_saves := !active_saves + 1
+    val _ = maximum_active := Int.max (!maximum_active, !active_saves)
+    val _ = ConditionVar.broadcast concurrency_changed
+    val deadline = Time.+ (Time.now (), Time.fromReal 1.0)
+    fun await_overlap () =
+      if !active_saves = 2 then ()
+      else if ConditionVar.waitUntil
+                (concurrency_changed, concurrency_gate, deadline)
+      then await_overlap ()
+      else ()
+    (* If exports were not serialized, the second raw action releases this
+       barrier and maximum_active records the overlap.  With correct
+       serialization the bounded deadline releases the first action. *)
+    val _ = if entry = 0 then await_overlap () else ()
+    val _ = Mutex.unlock concurrency_gate
+    val _ = Mutex.lock concurrency_gate
+    val _ = active_saves := !active_saves - 1
+    val _ = ConditionVar.broadcast concurrency_changed
+    val _ = Mutex.unlock concurrency_gate
+  in
+    ()
+  end
+val first_error = ref (NONE : exn option)
+val second_error = ref (NONE : exn option)
+fun start_barrier () =
+  let
+    val _ = Mutex.lock concurrency_gate
+    val _ = ready_threads := !ready_threads + 1
+    val _ = ConditionVar.broadcast concurrency_changed
+    fun await_ready () =
+      if !ready_threads = 2 then ()
+      else (ConditionVar.wait (concurrency_changed, concurrency_gate);
+            await_ready ())
+    val _ = await_ready ()
+    val _ = Mutex.unlock concurrency_gate
+  in
+    ()
+  end
+fun run_concurrent result () =
+  let
+    val _ = start_barrier ()
+    val _ = Lifecycle.save concurrent_raw
+      handle error => result := SOME error
+    val _ = Mutex.lock concurrency_gate
+    val _ = finished_threads := !finished_threads + 1
+    val _ = ConditionVar.broadcast concurrency_changed
+    val _ = Mutex.unlock concurrency_gate
+  in
+    ()
+  end
+val first_thread = ThreadId.fork (run_concurrent first_error, [])
+val second_thread = ThreadId.fork (run_concurrent second_error, [])
+val _ = Mutex.lock concurrency_gate
+val finish_deadline = Time.+ (Time.now (), Time.fromReal 5.0)
+fun await_finished () =
+  if !finished_threads = 2 then true
+  else if ConditionVar.waitUntil
+            (concurrency_changed, concurrency_gate, finish_deadline)
+  then await_finished ()
+  else false
+val finished = await_finished ()
+val _ = Mutex.unlock concurrency_gate
+fun join_until deadline thread =
+  if not (ThreadId.isActive thread) then true
+  else if Time.compare (Time.now (), deadline) <> LESS then false
+  else (OS.Process.sleep (Time.fromReal 0.001);
+        join_until deadline thread)
+val join_deadline = Time.+ (Time.now (), Time.fromReal 1.0)
+val joined = join_until join_deadline first_thread andalso
+             join_until join_deadline second_thread
+val _ = Lifecycle.unregister concurrent_reg
+val _ = tprint "concurrent heap exports serialize"
+fun no_error NONE = true
+  | no_error (SOME _) = false
+val _ =
+  if finished andalso joined andalso !maximum_active = 1 andalso
+     no_error (!first_error) andalso no_error (!second_error)
+  then OK ()
+  else die "FAILED"
+val _ = expect "serialized exports run complete callback cycles"
+  ["before", "after", "before", "after"] (!concurrent_log)
+
+fun remove path = OS.FileSys.remove path handle OS.SysErr _ => ()
+fun write path text =
+  let val out = TextIO.openOut path
+  in TextIO.output (out, text); TextIO.closeOut out end
+fun append_file path text =
+  let val out = TextIO.openAppend path
+  in TextIO.output (out, text); TextIO.closeOut out end
+fun read path =
+  let val input = TextIO.openIn path
+      val text = TextIO.inputAll input
+  in TextIO.closeIn input; text end
+
+val child_heap = OS.Path.mkAbsolute
+  {path = "lifecycle-child.state", relativeTo = OS.FileSys.getDir ()}
+val grandchild_heap = OS.Path.mkAbsolute
+  {path = "lifecycle-grandchild.state", relativeTo = OS.FileSys.getDir ()}
+val events = OS.Path.mkAbsolute
+  {path = "lifecycle-events", relativeTo = OS.FileSys.getDir ()}
+val child_check = OS.Path.mkAbsolute
+  {path = "lifecycle-child-check.sml", relativeTo = OS.FileSys.getDir ()}
+val _ = List.app remove [child_heap, grandchild_heap, events, child_check]
+val roundtrip_reg = Lifecycle.register
+  {name = "lifecycle-test-roundtrip",
+   before_save = fn () => append_file events "before\n",
+   after_save = fn () => append_file events "after\n",
+   after_load = fn () => append_file events "load\n"}
+val _ = Portable.save_heap child_heap
+val _ = Lifecycle.unregister roundtrip_reg
+val _ = expect "original process resumes after Portable.save_heap"
+  ["before\n", "after\n"]
+  (map (fn line => line ^ "\n")
+       (String.tokens (fn c => c = #"\n") (read events)))
+val _ = remove events
+val hol = OS.Path.concat (HOLDIR, "bin/hol")
+val build_status = systeml
+  [hol, "buildheap", "-q", "-o", grandchild_heap, "-b", child_heap]
+val _ = tprint "buildheap uses load and save lifecycle wrappers"
+val _ =
+  if OS.Process.isSuccess build_status andalso
+     read events = "load\nbefore\nafter\n"
+  then OK ()
+  else die "FAILED"
+val _ = remove events
+val child_source = String.concat
+  ["val lifecycle_marker = ", Portable.mlquote events, ";\n",
+   "val lifecycle_duplicate = ",
+   "((Portable.register_heap_lifecycle ",
+   "{name = \"lifecycle-test-roundtrip\", before_save = fn () => (), ",
+   "after_save = fn () => (), after_load = fn () => ()}; false) ",
+   "handle Portable.HeapLifecycle _ => true);\n",
+   "val lifecycle_loaded = List.exists (fn name => ",
+   "name = \"MLHeapLifecycle\") (Meta.loaded ());\n",
+   "val lifecycle_text = let val input = TextIO.openIn lifecycle_marker ",
+   "in TextIO.inputAll input before TextIO.closeIn input end;\n",
+   "val _ = if lifecycle_duplicate andalso lifecycle_loaded andalso ",
+   "lifecycle_text = \"load\\n\" then () else ",
+   "OS.Process.exit OS.Process.failure;\n"]
+val _ = write child_check child_source
+val child_status = systeml
+  [hol, "run", "--holstate=" ^ grandchild_heap, child_check]
+val _ = tprint "fresh child executes durable after-load callback"
+val _ = if OS.Process.isSuccess child_status then OK () else die "FAILED"
+val _ = List.app remove [child_heap, grandchild_heap, events, child_check]

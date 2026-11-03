@@ -1,0 +1,40 @@
+Usage:
+
+  build [options]
+    builds the system
+
+OR
+
+  build [clean|cleanAll]
+    "cleans" the system, removing built object files.
+    The "cleanAll" variant also removes pre-calculated dependency
+    information.
+
+OR
+
+  build cleanForReloc
+    "cleans" the system of files that are installation specific, leaving
+    files that can be safely moved/distributed.
+
+OR
+
+  build [--no-mdbook|--no-helpdocs] help
+    builds the help system only (pass either flag to skip
+    the theory dependency graph as well)
+
+OR
+
+  build -F hammer-learn-base
+    builds HOL, then generates validated HolyHammer base data from the
+    resulting built-theory inventory.  The target accepts the usual build
+    options before its name; use `tools/hammer-learn-base --help` for
+    standalone manifest, theory, output-root, and resume options.
+
+The hammer-learn-base target is optional and does not run during an ordinary
+build.  A reduced sequence labels its inventory partial and fails if the
+HolyHammer generator was not built.
+
+The clean* variations can be given in whatever mix of letter-cases
+desired (i.e., "cleanall" and "Cleanall" work as well as "cleanAll").
+
+Options:

@@ -6,21 +6,29 @@ Original checkpoint refs still match, and seven formerly dirty task-owned
 source snapshots now have independently verified WIP commits listed in that
 re-audit. Historical `/tmp` roots remain absent or incompletely recovered;
 see the reviewed [recovery-candidate audit](../evidence/TASK_01/RECOVERY_CANDIDATES.md).
-The current audit remains incomplete until required preservation gaps are
-resolved; do not mark TASK01 done.
+The user authorizes proceeding without recovering unavailable historical
+material; document gaps and do not claim its recovery. Necessary inputs
+and evidence for new tasks remain subject to their own qualification. The
+audit and landing remain in progress pending independent review.
 The older evidence and conclusions in the explicitly historical sections below
 remain historical, not a current
 host or runtime certification. Historical approval wording is superseded by
 the current task index for the local task series.
 
-**Draft integration hazard:** this handoff was drafted in a `--no-checkout`
-worktree whose index reports staged deletions for files not checked out. Never
-commit or stage that index wholesale. The handoff, re-audit, recovery note,
-seven checkpoint receipt directories, branch-attachment receipt and failed
-slice attempt are untracked task-owned material. Review their exact file
-inventory and follow the explicit retention list in
-[CURRENT_REAUDIT.md](../evidence/TASK_01/CURRENT_REAUDIT.md) before using a
-path-limited nested-repository commit; preserve unrelated changes.
+**Current preservation disposition:** the original TASK01 handoff, re-audit
+and checkpoint receipts were checkpointed in nested `.agent-files` commit
+`3622e117e4eb40e610b066b4f15ea8b047f67815`. The newly reviewed TASK03 source
+archive and TASK07 merge capture are described in
+[CURRENT_REAUDIT.md](../evidence/TASK_01/CURRENT_REAUDIT.md). They preserve
+local source state, not complete runtimes or off-host backups. Their current
+receipts and the amendment still need reviewed path-limited retention and task
+landing; preserve unrelated nested-repository changes. Active draft worktrees
+are not claimed clean.
+
+The earlier `--no-checkout` drafting worktree had an index containing staged
+deletions for paths not checked out. Never use an unrestricted add or commit
+against that index; this historical warning is not a claim that its original
+TASK01 records are still untracked.
 
 **Current scope note (TASK_02):** the common contract now delegates local
 TASK_03–27 execution and policy adoption to agents after predecessor evidence

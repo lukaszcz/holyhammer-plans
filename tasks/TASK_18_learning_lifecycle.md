@@ -1,24 +1,28 @@
 # TASK_18 — Integrate minimal restore, learning controls, and restart
 
+**Current status:** completion, unblocking and measurements quoted below are
+historical for their recorded source/runtime, not current-task acceptance.
+Unavailable historical artifacts need not be recovered; qualify any new inputs
+and evidence under the unchanged task and performance gates.
+
 Milestone: M4. Depends on: TASK_17.
 
-Current result: **BLOCKED / NOT COMPLETE**. Namespace portability and warm
-allocation fixes are committed; public semantics/lifecycle pass. Refreshed
-`benchmark-004` is a valid 511/512 FAILURE; after the source fix,
-`benchmark-005` is INVALID due to disk headroom. Verified historical archives
-and current inputs are retained. See [current ledger](evidence/TASK_18/reference-refresh/CURRENT.md)
-and [handoff](handoffs/TASK_18.md). Additional capacity is required for the
-fixed replacement preflight; no acceptance criteria have been waived.
+Current result: **COMPLETE — refreshed-reference engineering accepted**.
+Source `003065a55`, namespace fix `aa88cdfe8`; benchmark006 completed57/57
+processes with **512/512 latency and66/66 reference-validity PASS**. Frozen
+checks, independent arithmetic, actual zero-child completed restart and full
+retained-byte readbacks pass. All public lifecycle/semantic/build/control
+criteria are covered by applicable exact-identity evidence. See
+[acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md),
+[current ledger](evidence/TASK_18/reference-refresh/CURRENT.md) and
+[handoff](handoffs/TASK_18.md).
 
-OPEN: bounded fresh-reference preflight and engineering reacceptance under
-[REFERENCE_REFRESH.md](REFERENCE_REFRESH.md). The 26 missing historical files
-are no longer a prerequisite; do not wait for their recovery. The historical
-[repair scope](evidence/TASK_22/REOPEN_TASK18.md) still bounds implementation
-work, but its two-original-reference return requirement is superseded by this
-amendment. Candidate fc999e037 may be audited/frozen for its first full new
-screen without manufacturing another source fix. Original lifecycle evidence
-is not a current relative-performance pass. TASK_22/23 remain blocked pending
-passing new evidence; this task is not complete.
+Acceptance follows [REFERENCE_REFRESH.md](REFERENCE_REFRESH.md), not recovery
+of the26 missing historical files or reconstructed historical denominators.
+Historical failures/losses and intermediate blocked/invalid epochs remain
+preserved. Shared TASK11 is reaccepted through this same screen; TASK22 is
+unblocked for its own reconciliation, not silently completed. This is NOT
+final certification or authorization to resume the old TASK32 experiment.
 
 ## Context
 
@@ -64,7 +68,8 @@ TASK_16/17 persistence API; public `holyHammer`/configuration/control seams;
    `.agent-files/artifacts/task31/reference-refresh/<epoch>/`. `/tmp` is only
    disposable scratch. Test arithmetic, identity/clock/noise failures and
    restart on synthetic receipts, then run the predeclared full-profile public
-   E/R/G/M comparison from REFERENCE_REFRESH.md. Retain historical failures;
+   E/R/G/M comparison from REFERENCE_REFRESH.md using retained qualified or
+   freshly qualified inputs under unchanged coverage. Retain extant historical failures;
    do not patch their checkers or change their denominators. Reuse applicable
    tests/builds; a valid new candidate failure requires a bounded source fix
    and new frozen epoch before retry, not repeated baseline sampling.

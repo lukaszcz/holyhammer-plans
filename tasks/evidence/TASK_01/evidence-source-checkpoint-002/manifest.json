@@ -1,0 +1,954 @@
+{
+  "attributes_nondefault": [],
+  "count": 135,
+  "files": [
+    {
+      "git_blob_sha1": "e14327ad25df0dd8e0470b5e2c5fad25eb408e5e",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/CURRENT_REAUDIT.md",
+      "sha256": "fe71d23633cf0f10046911f67c5265050ab14a045010f3bcb10d97bcb246aac3",
+      "size": 10659
+    },
+    {
+      "git_blob_sha1": "f099847522a76b2ddb243b216ad92dd946026028",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/RECOVERY_CANDIDATES.md",
+      "sha256": "e3e69605bcf01e53c7135de5f7949cce425e01c40ce6c4948b83a3cfa82a2936",
+      "size": 8223
+    },
+    {
+      "git_blob_sha1": "d155be71735ef3bcc2dedcc6a8746354e1d2336c",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/author",
+      "sha256": "0b5d4019a90d8da1845de852f960ceb446f4c77921ed823e942bc82a5d77f042",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "73ab98454326115ca7fc530d494407a0de0f52cc",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/commands.jsonl",
+      "sha256": "fa720f759f99b61a59904b216c70dde1cc95979fd2732061356209c50a7c0ebb",
+      "size": 10068
+    },
+    {
+      "git_blob_sha1": "f0bf4e9f1c176b426568ae365b0c6053d8299e66",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/complete.json",
+      "sha256": "aa6bf86050c09cb6654ecddc027821a854d8df849c5d16d919bbb00b803590ef",
+      "size": 486
+    },
+    {
+      "git_blob_sha1": "0dd40a7b2698c12e233d14244b54a4856e7ea9d2",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/diff-before.patch",
+      "sha256": "9ed9a0c9b9e1c979f636da163a7f52e825a6357375fd376de7e21dd470e66628",
+      "size": 8507
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "fc0168adbb3e0c40879e28654abecc7c04c1e5eb",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/execution.py",
+      "sha256": "96a498b6dda84c8f66fc4915ea076afe3099f47647169d90a0eeea0be48a55de",
+      "size": 7678
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "898c7102988dca6973dc77d7dcc3e6826a57d1b0",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/index-before",
+      "sha256": "9baa105a7779970a50cf25e6ce05695547547a4658118ab646b2b3695af01c80",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "0a4ad95cbe7ce5a40836d77616f95e25035f93b6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/started.json",
+      "sha256": "f9453a5c08c79e29470e4f23a10234d32ee17c52d14ffaa063690b5c0151fe4d",
+      "size": 511
+    },
+    {
+      "git_blob_sha1": "99cf0bda0d0a9cd2ce41c603a200b678fbf31d2f",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/status-before",
+      "sha256": "c82fa2513e0d98a22815b4ce32761e4e96bebc4bd114b284b2fb9fd691e8f4b3",
+      "size": 364
+    },
+    {
+      "git_blob_sha1": "3ad69c10e825fff7b4877ab81af94e26ca626e2c",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/task01-bounded-kernel-checkpoint-plan.md",
+      "sha256": "43d94a2e8f9f6e78df2975b957bd6d7afeed48d22b24f57f9173c794fc158aa3",
+      "size": 5274
+    },
+    {
+      "git_blob_sha1": "1cdd0e3d36b58b15b4794ecd6f1a92639de2badc",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/task01-detached-branch-selftest.log",
+      "sha256": "83c4cdfaf7774a773362185fed3b6ccec31a046c7ddde0c24c1737e58b6eaa1d",
+      "size": 83
+    },
+    {
+      "git_blob_sha1": "8e77979b5b151cb08245e55ae78cfd486a887ff6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-branch-attach-001/task01-detached-branch-selftest.py",
+      "sha256": "a4c03e2675c93b1c68aaa7096a38c292861343bb809e622848ad6b7d3e64f60c",
+      "size": 1989
+    },
+    {
+      "git_blob_sha1": "380de3fdf6a548e759b26519c5dfdfc1232b9fb3",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/author",
+      "sha256": "7bb8def4504e449556bbfd7a0107573b9ae0803ddb87fd04843f4faed59ed779",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "5c9fcba8eeb7d63b55c4fbdacc0dac6a4187627e",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/commands.jsonl",
+      "sha256": "e4e0de3cf74e2a38398a1ea6175bfa4e9df2ab17ccb0b56f34b352bbae5322af",
+      "size": 28398
+    },
+    {
+      "git_blob_sha1": "d54e155efdf1a433708481b544bc3e35884e9bd7",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/complete.json",
+      "sha256": "3b0646faf6f21ec4a7964aa4f9c3529694ba812ca09cf5f3932a41fe6b6f76e3",
+      "size": 483
+    },
+    {
+      "git_blob_sha1": "0dd40a7b2698c12e233d14244b54a4856e7ea9d2",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/diff-before.patch",
+      "sha256": "9ed9a0c9b9e1c979f636da163a7f52e825a6357375fd376de7e21dd470e66628",
+      "size": 8507
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "fabc75887c4d4f1668e62dc805ff8136d1a7ff35",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/execution.py",
+      "sha256": "b18c28ab75e1bfbf52643b17bea29310ac714135a72337c9556c3aec5f18f3c3",
+      "size": 13381
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "898c7102988dca6973dc77d7dcc3e6826a57d1b0",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/index-before",
+      "sha256": "9baa105a7779970a50cf25e6ce05695547547a4658118ab646b2b3695af01c80",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "35d1c4bc7978c360f04068419464552c9fc080d0",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/staged-entries",
+      "sha256": "d886ca9780d7d92182d609bf2983b568606ed9028cfabbb279a014959fcb8c06",
+      "size": 834
+    },
+    {
+      "git_blob_sha1": "a3abae4909c0083a88f71d82523d7e45a79e1adc",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/staged.patch",
+      "sha256": "6e6748d8d0797f3f2dcb8ac6047c1dd9f52019284272648c3a533e13dab4110a",
+      "size": 22132
+    },
+    {
+      "git_blob_sha1": "0a4ad95cbe7ce5a40836d77616f95e25035f93b6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/started.json",
+      "sha256": "f9453a5c08c79e29470e4f23a10234d32ee17c52d14ffaa063690b5c0151fe4d",
+      "size": 511
+    },
+    {
+      "git_blob_sha1": "99cf0bda0d0a9cd2ce41c603a200b678fbf31d2f",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/status-before",
+      "sha256": "c82fa2513e0d98a22815b4ce32761e4e96bebc4bd114b284b2fb9fd691e8f4b3",
+      "size": 364
+    },
+    {
+      "git_blob_sha1": "e81c6ea32778ddeaaa8b0e1093ca3d91a1a84692",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/synthetic-test.json",
+      "sha256": "250edc51d1b96d078318d1dbe63ef6722206313443c4126160b3055bb9310c51",
+      "size": 399
+    },
+    {
+      "git_blob_sha1": "3ad69c10e825fff7b4877ab81af94e26ca626e2c",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/task01-bounded-kernel-checkpoint-plan.md",
+      "sha256": "43d94a2e8f9f6e78df2975b957bd6d7afeed48d22b24f57f9173c794fc158aa3",
+      "size": 5274
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/task01-bounded-precommit-test-001.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "36f241ef50402a6e8594dcefa66fdfbfa91ce8ee",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/bounded-source-checkpoint-001/task01-bounded-precommit-test-001.py",
+      "sha256": "92d0690b6213ebf2b1a65b7d77e82ab00d0ddea647e207330069aad401bffc85",
+      "size": 1656
+    },
+    {
+      "git_blob_sha1": "d0a768a5662c0a1708ad0d4d46159ce9bb905a77",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/author",
+      "sha256": "31c454932720426862f61f50fe426b1dcdb7be5f305daf64dfe0ff2e6a152190",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "a9d25d523fe9c5cd21375166a44d41b972235cf6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/commands.jsonl",
+      "sha256": "df4fb1c503f14e2f78af5599eaaa338192d14064dc015f8d93b852b192eacff3",
+      "size": 25017
+    },
+    {
+      "git_blob_sha1": "d9ee921e6d5cb0fe12e470c9e0bddc03d9972fba",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/complete.json",
+      "sha256": "5501c9c6cc8e9acf4376a2334c1f1dd2778bfac96acca94263b2522297b9b606",
+      "size": 380
+    },
+    {
+      "git_blob_sha1": "b1d5452c86a4ffaa75d8adbe455c7b55625f1996",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/diff-before.patch",
+      "sha256": "73bf10ac8be7701bccd87ab7fb9ece9ed983daf962a189aff810f58737c4cf78",
+      "size": 20690
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "82047bf3c5bc7e53c107dc36bf5db8072bf304a5",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/execution.py",
+      "sha256": "393bf47e799ee9661bb910e4c0bdf08a4b210e78311934ca97f23852d1a4e2bd",
+      "size": 9210
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "75e7d034201b1fff59dd572dfc53603fa4f70ab9",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/index-before",
+      "sha256": "7caa34b86ee7ad130024d7851165f5fb18760a2b155afbd314ba40faaaf4c0b3",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "340d5dea258398b2a7e9e56f93c7179bbfede7a9",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/staged-entries",
+      "sha256": "cfe3715647fd28f4c270ed37adf7c1628ed360e6fbe762effc204e72856d9339",
+      "size": 590
+    },
+    {
+      "git_blob_sha1": "b1d5452c86a4ffaa75d8adbe455c7b55625f1996",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/staged.patch",
+      "sha256": "73bf10ac8be7701bccd87ab7fb9ece9ed983daf962a189aff810f58737c4cf78",
+      "size": 20690
+    },
+    {
+      "git_blob_sha1": "6d02a9c862811e01ff5e46ed0c9f6c62bf0384ea",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/started.json",
+      "sha256": "c6463938d4ee64ac2daa86180615d512cda8db2b0b856d66ca043b25c0b3335f",
+      "size": 408
+    },
+    {
+      "git_blob_sha1": "b19625cdea96415e05932ecbf7bcbc485eb49cdb",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/status-before",
+      "sha256": "2c2e037328e4dd3068e4eae97f4bd4f12c621418141d2eccfd2756f63b72d1a1",
+      "size": 261
+    },
+    {
+      "git_blob_sha1": "91c82c3bd758bd0be1ccb29b4d30e7a8ef948e71",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/synthetic-test.json",
+      "sha256": "b68fa3a54c4aae4f648b4a8f669122f38c8e24b231f12fd0d450993cbcc5224f",
+      "size": 407
+    },
+    {
+      "git_blob_sha1": "3e478a282c912b3d2f545278ef96e86ba73aa30e",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/task01-certificate-checkpoint-plan.md",
+      "sha256": "826cea161f34dda197208518557904b56a831be88d171e968a54cd0f6c4c4a70",
+      "size": 3238
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/task01-certificate-precommit-test-001.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "ae1a9e682bec8cc58d7615ecfc3601e5bf401dce",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/certificate-source-checkpoint-001/task01-certificate-precommit-test-001.py",
+      "sha256": "3566e25b09a94947c5206badd5efc4687b8d2e4fb7ca914beae4bb225b2e6e5c",
+      "size": 1656
+    },
+    {
+      "git_blob_sha1": "15882c656135c2647f68516f23efcf4982ba489c",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/author",
+      "sha256": "5f6d1083d1ff80a9823ce08d8f91945a15ba4d5d5ec7b96d5be8a28c2f5b2d48",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "628767fec62fc531846cb389db630d953dc07fcf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/commands.jsonl",
+      "sha256": "9fdd5c7d594487ae8b995956f9332e2d2f79709d0f38bb628ffdd6ac3acbe690",
+      "size": 30171
+    },
+    {
+      "git_blob_sha1": "8495d95c44bf4a5a6188bea9ab6e37b78ee5f53d",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/complete.json",
+      "sha256": "9c3ed4452982bc0822fcba5bad16d0e518fbcd3f13f1440d4269a9abc8995919",
+      "size": 509
+    },
+    {
+      "git_blob_sha1": "7d8eaf3ed5d67464f9da40bc908cad110928834f",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/diff-before.patch",
+      "sha256": "4a6084aad7f84a34e6031067b17cd93da60bf859c9b52c3fc5907195dc02af46",
+      "size": 56553
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "3cb161ae004c7ee7b271618554cc5ae1eb072407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/execution.py",
+      "sha256": "fd4b92a9f642baa7463ffdc32e28a223011f919c3814fb08491e888e71cbb88b",
+      "size": 14001
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "d49659498305cb8dc182c4ec25fddd647c2c1601",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/index-before",
+      "sha256": "b8a8ea7e994510f3afc8794f40e7a7bee2cc3eb1c332d1cb8d36134fd5982525",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "6ccb0b22397aa3795e93d4d0eb737d7114931efe",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/staged-entries",
+      "sha256": "17a1a8cf488cf355ddb7122b44a196cd784cac243522407d6b879e328fcde379",
+      "size": 954
+    },
+    {
+      "git_blob_sha1": "5f69e758dcd0ac0007f835789daec7772eeaa55a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/staged.patch",
+      "sha256": "a6baf0aba0b1f44976a579298e0f8d71be7a551c4bec5e23a5e9775556310364",
+      "size": 63574
+    },
+    {
+      "git_blob_sha1": "ba39af99364a607af9a9391572218088571619fa",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/started.json",
+      "sha256": "7b37e8968aaf732ff97d9a519d2b2d73ec6d30e1cf167d2c2d8bce5ce9ceb7a1",
+      "size": 537
+    },
+    {
+      "git_blob_sha1": "66447b489acd67bf2915d2bfc89d11a616132c38",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/status-before",
+      "sha256": "3f5db54208549b3bab0bbe276e8bf18304dd39c478edfc04957a7e76deb60a2c",
+      "size": 390
+    },
+    {
+      "git_blob_sha1": "5980b7eec624ad384e488a67fc8fd2b31671665c",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/synthetic-test.json",
+      "sha256": "3382812bd27250bf99c598728dd5c491295af34d4aed4c9fbaebb0f0a0cd7d44",
+      "size": 403
+    },
+    {
+      "git_blob_sha1": "5783369b3633ac1f4735b5aa7b144e7930556e32",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/task01-freshness-checkpoint-plan.md",
+      "sha256": "6d15a16acb219e98f3b9999e5af74e870751536df70015c364c744f9237de010",
+      "size": 3816
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/task01-freshness-precommit-test-001.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "e521d506b0c069a22c67105aac0ae558d70b637d",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/freshness-source-checkpoint-001/task01-freshness-precommit-test-001.py",
+      "sha256": "12b95aaff0d7484a01d3fce5caf4af04659ae6e8d24d5786c071bd79e312ede4",
+      "size": 1647
+    },
+    {
+      "git_blob_sha1": "f575de4c872cfe3e948c2bfe3862aaf1595a0758",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/author",
+      "sha256": "9a0470a83012289d83fe1e5d0ea13b26c4b812176f1f48eb3a2946c45015c9db",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "79d4f1e06989581ad816b043aa7823a520300fc9",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/complete.json",
+      "sha256": "0242c48b58dc6737772e82ae7e07855f9a478e720d12e83a16a2c352829a1d17",
+      "size": 450
+    },
+    {
+      "git_blob_sha1": "54244bd8ec5b9d28fc08945db82afb51d9072eff",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/diff-before.patch",
+      "sha256": "2d0ec10a84bd53655d3037afe7be895cddce7f3a8594424f7167008bdcb02399",
+      "size": 44961
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "51d7cf2a393841b40c2810228a0e3e190b67ec42",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/index-before",
+      "sha256": "7524e3cf163ad813572cf2a4a6cf330e36db4968811c1be53c89a2d77f532bf8",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "df305153da88bd1d94769af9afa468b1bba75677",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/staged-entries",
+      "sha256": "e7baf5d716e6e867cb68a58c3339ba55b51dffbe2c6bcdf3f9668d0cb7a6116e",
+      "size": 754
+    },
+    {
+      "git_blob_sha1": "54244bd8ec5b9d28fc08945db82afb51d9072eff",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/staged.patch",
+      "sha256": "2d0ec10a84bd53655d3037afe7be895cddce7f3a8594424f7167008bdcb02399",
+      "size": 44961
+    },
+    {
+      "git_blob_sha1": "4acb5ea22b7ed6a5ac9bbd07368b52d2a1ecaa67",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/started.json",
+      "sha256": "a043a5842ef3bfe84f3f284eb3e3747854e26b071e752ca5683d2594f4cfa7c3",
+      "size": 478
+    },
+    {
+      "git_blob_sha1": "40062a13eeba11d5f204e1b39185ece38676be49",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/indexed-source-checkpoint-001/status-before",
+      "sha256": "cc1b0440d4b33d3aa919a2e2a5f045910074788ea6dfb906a53b7cd884ecf716",
+      "size": 331
+    },
+    {
+      "git_blob_sha1": "193eb32b83d5b2e542f7ac7985125dd6579afee1",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/author",
+      "sha256": "22cc0d562579f74ef79195fbb6600be1e5e8e844d6cbf57d21636129504e1ea0",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "fabe7275d160eda2bae894498c3332bfdd49be28",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/commands.jsonl",
+      "sha256": "c619169bcc7d176ae9bcb2254c861ff04a54a648d1252e819d09a76435badeb2",
+      "size": 26675
+    },
+    {
+      "git_blob_sha1": "00666a5499c2ea05c2b6063a8c92d05ecbda461a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/complete.json",
+      "sha256": "63e12037b11de1dab65c61ab0afb760608054dc05c8e9f57f13cac9d64ae2fa4",
+      "size": 462
+    },
+    {
+      "git_blob_sha1": "d2c0eb9550ae6700f8aa5a240085cc189e78defa",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/diff-before.patch",
+      "sha256": "5abbd02d0f3e0aa8fc65330e70708ab9b025f64c65a7312a04f170616134baed",
+      "size": 48837
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "307c21239289fe17e27e567a0ee9f665e2ffae7b",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/execution.py",
+      "sha256": "7d6e5aae07eea081f06b5dd57c5e5d7f84c0092b2942a401aae886e30f000d2c",
+      "size": 12833
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "b9c4518edb7faf190ef0487027bb018789e23e55",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/index-before",
+      "sha256": "34399386c784a0c593a920fafc66013d4127e73ffc43d549a177d600147520cc",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "7241d1db4252cb3fcb7892b1492fe4fa358aca34",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/staged-entries",
+      "sha256": "c50b9bafafae4d770331b673cd99531e67640075e5d89ef0631c09774be51167",
+      "size": 766
+    },
+    {
+      "git_blob_sha1": "d2c0eb9550ae6700f8aa5a240085cc189e78defa",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/staged.patch",
+      "sha256": "5abbd02d0f3e0aa8fc65330e70708ab9b025f64c65a7312a04f170616134baed",
+      "size": 48837
+    },
+    {
+      "git_blob_sha1": "7b1047414e5b219a33cbcbe57055259ac7706046",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/started.json",
+      "sha256": "7a0eb9b8c920a98f4ec8dfdbf33128108c2d8fdce81aeb1051b0aaa7f491d7b3",
+      "size": 490
+    },
+    {
+      "git_blob_sha1": "3e04bd9acc36667030169ef8c434b4b19adccfa1",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/status-before",
+      "sha256": "dba6151fc342988e789d1ed2e22db8a273e4169d031f7955a6aaa75a6be8cd4d",
+      "size": 343
+    },
+    {
+      "git_blob_sha1": "f2563e2da5b6b3cd8ed23d1e23092ea8e4991fa2",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/synthetic-test.json",
+      "sha256": "ed8c328073e714e13f075b3642abea74c57557646415919bec022c3a38e01272",
+      "size": 389
+    },
+    {
+      "git_blob_sha1": "3eff2b5f5b249333ff7a709149cc4f6c10a54eb4",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/task01-nb-checkpoint-plan.md",
+      "sha256": "ffa52b512faabc73890a4ba818e80786b1baadd5f6107055b3eb1e0861d24fbf",
+      "size": 3135
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/task01-nb-precommit-test-001.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "26f15265725a2bbbbcba342518651ddf646dad6d",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/nb-source-checkpoint-001/task01-nb-precommit-test-001.py",
+      "sha256": "d01e9a1811262699a7161d07cf312101de7b28b584e8b20b24ef343494457a02",
+      "size": 1633
+    },
+    {
+      "git_blob_sha1": "4a6fcb355e4fa85fe03c1f24a2cf9a7914bcf101",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/author",
+      "sha256": "ee5892e4225039e974ffc6d2ba2f7259b9cb5eff4384ca497ad387d3e3f36703",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "ba21a8e9d1fc42b62dce356e564b9008553da994",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/commands.jsonl",
+      "sha256": "6ea70da23ee17e2aff3ca5300c872b60fc705e90bb89dea18aaf873134419dd0",
+      "size": 30336
+    },
+    {
+      "git_blob_sha1": "7f2177b4175fbb5676d4884537bc26440e4370d2",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/complete.json",
+      "sha256": "e874ae29d67c86c447a7c7adc1008dcc90f5a4fb150edd1b6c3441e867afc481",
+      "size": 530
+    },
+    {
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/diff-before.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "f45de724ef3df054af03db54c1e410b7a03267c8",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/execution.py",
+      "sha256": "636551f99279997273c350b108c0c68ceca600ec5890bd52f2e5e70f1c6da805",
+      "size": 14131
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "dbae9f9c74e515bab99dd387507ff87fe690a6d6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/index-before",
+      "sha256": "0532bf32a78c811ab2f3ea2335a0f58a50c4688d666b615c20ea356a3512f997",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "2e07b28c02c5bc7ef1c60e95fa844a2f7395d5c0",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/staged-entries",
+      "sha256": "ef5c23c90253f432c5a612c18c3bf2b8fe91aa5754812334b9086da9b3814dd0",
+      "size": 975
+    },
+    {
+      "git_blob_sha1": "80e76ed2e4c4b6d513a526a90e9844896bd78dfa",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/staged.patch",
+      "sha256": "d39df444ef2573608a3f8c4d9ddba76eaf3170383603ae21b2ea2d109d7d3a28",
+      "size": 82268
+    },
+    {
+      "git_blob_sha1": "d6288ddb5e133f5dc03265beb391420f81206b5b",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/started.json",
+      "sha256": "8d53ffbd1dc6e509c96cb5b5183dec56150f0e2f64b9e2a428f672dfaf4f2db7",
+      "size": 558
+    },
+    {
+      "git_blob_sha1": "461c28d0ea0f5818c27c491e42e8cad072455a4d",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/status-before",
+      "sha256": "b52a9e4524508e03c66f95eb8f97365914bad45bf5e190c15f54551aaeeb0216",
+      "size": 411
+    },
+    {
+      "git_blob_sha1": "8523e3cd974036bc1ff2ff22975ddc93398d1f66",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/synthetic-test.json",
+      "sha256": "2a3a3057df81e71331b3747ed59dbfe7f8aca69474abde45e845ecb1f16489ff",
+      "size": 405
+    },
+    {
+      "git_blob_sha1": "66c4da6b5de48d3ba6d813f41c2f74fee2805f2e",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/task01-operations-checkpoint-plan.md",
+      "sha256": "577bd87ce3f01d799d14e6e2ccc12ba00a38b2d3653fe8bd5b3dc5e91332f772",
+      "size": 3896
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/task01-operations-precommit-test-001.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "7703414e6d4fb31917d446eeb1fe3a02f23e0682",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/operations-source-checkpoint-001/task01-operations-precommit-test-001.py",
+      "sha256": "1a7decde2d9a3f82ca3df0bf26616543dfafa520e094c7c7ff6ecd181c0a121f",
+      "size": 1642
+    },
+    {
+      "git_blob_sha1": "3303e85b8598e63a460a7bfc0b64415d647f3741",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-001/FAILED.txt",
+      "sha256": "b6a5395a9df4043b02c4100edeb4d5b4246b5fa2ad2c025cea75ef29b56b30c6",
+      "size": 38
+    },
+    {
+      "git_blob_sha1": "4f23edd5e1b3bc7025c316ee1e6974137b7ec1a0",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-001/commands.jsonl",
+      "sha256": "ba1af132d3dbaace85fa6399820862364ecc0f0870c0d11559fe5cfc29fc3623",
+      "size": 1920
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-001/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "23184dc7621bfae120d73676b312276f8ec91dfb",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-001/execution.py",
+      "sha256": "fdd66fb0ca8236e467add4dcb49eaf897b22bc54e27031d5c7e542e81345d51a",
+      "size": 8848
+    },
+    {
+      "git_blob_sha1": "f4487d7577068964849b2d7770335f3a827858ed",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/author",
+      "sha256": "7ec5d2f8c33411c2318ff68b973d1862d98c8d0713cd23d59a01aca7a19b9e63",
+      "size": 56
+    },
+    {
+      "git_blob_sha1": "df39e035333b249b0686a3c438f71ee911dbbdae",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/commands.jsonl",
+      "sha256": "1fc7cd5e40677378d49739b222cc99b32baafb2359d6154401f7326e90e8b53c",
+      "size": 32832
+    },
+    {
+      "git_blob_sha1": "0371355d41f4b25735ceb541be05e0342f968217",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/complete.json",
+      "sha256": "5790b021b4e162bebbc1bd2bf90b1b6ee5145dc28a6173bf4050513523f20bdc",
+      "size": 708
+    },
+    {
+      "git_blob_sha1": "06296075069f2a46ab8d4496f30a9d79b7cf7335",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/diff-before.patch",
+      "sha256": "91fd5f8793fb1ab6d76236d5c4202d936633ea3d50004f2bd849247215d38a8a",
+      "size": 36651
+    },
+    {
+      "git_blob_sha1": "c194c976f0348948166bb5cf955c142edd0c3a0a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/environment.json",
+      "sha256": "4765bb234d5efef9e8fc8033871ed55787e3d7adce07d114eb442c17936a988f",
+      "size": 145
+    },
+    {
+      "git_blob_sha1": "112decd39c164f84a1a33ed29a2ddfa9fda289b6",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/execution.py",
+      "sha256": "84b65398eb271e964b9f203e4b6707e624d5e4accddf208d318076ec2c51a9b1",
+      "size": 10176
+    },
+    {
+      "git_blob_sha1": "6355558a2e643faffda9d60a61f9b2fd0977a407",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/git-version",
+      "sha256": "25f3602b5caaf92437be1e76b53698e8d73f14a6c71c2e91c8d5875f923ab29f",
+      "size": 19
+    },
+    {
+      "git_blob_sha1": "27df09fe3067705b6e17416e04e772656784a275",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/index-before",
+      "sha256": "01f7124e24b3848bb71a300798be9cce27c002deb23bc9ce5ba432019cd39363",
+      "size": 961538
+    },
+    {
+      "git_blob_sha1": "53adbbbb39da63771a17c19869463364848a7dbf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/index-entries-before",
+      "sha256": "f16d9d74c1bbcf36fa016637a7485691c1439df2708d42bf206e087971be44ff",
+      "size": 794842
+    },
+    {
+      "git_blob_sha1": "ac66bceac3533d85775cbe295f9393f286909ed9",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/staged-entries",
+      "sha256": "2f4386fbe0780425991f68470fa6418cd2eb672a72aadb83fe0bf15622974af5",
+      "size": 1247
+    },
+    {
+      "git_blob_sha1": "a0e7d790ebc317c8b0a5c23917997d79c77310ef",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/staged.patch",
+      "sha256": "295b7e21db05d5672c75dc0ef1b99a6c3fdbaba14f434157d576295b4292871c",
+      "size": 134886
+    },
+    {
+      "git_blob_sha1": "8a507704e8607dc7d388d3e51d5d00cb2da6f055",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/started.json",
+      "sha256": "3cd598a80acf4e44f7e93df2ecfe98052fab01567aeb1792b605e30c97d4b3da",
+      "size": 736
+    },
+    {
+      "git_blob_sha1": "3650d9041a3d23abe4d87d5d2ef5976fa367cdec",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/status-before",
+      "sha256": "0eddc0267038b58ebe645fc3a3ffce42bc1a20da6effc8d1e262035434333bc8",
+      "size": 589
+    },
+    {
+      "git_blob_sha1": "0a3b0f8e5489290397cb12c716e081d5070e9edf",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-004-receipt.md",
+      "sha256": "5d84d0d2f1fa2fb8fac1708bf8d5b82b503893a3f8eea95d356cfbf3d3c12e98",
+      "size": 785
+    },
+    {
+      "git_blob_sha1": "6c4a561944cf6ae9ae855ea7ba1e0fe25fdd7e9b",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-004.log",
+      "sha256": "791d2a2f1f1dbe395f36ecf2e7fadefc25b8801fabbda657ff3c90ec6a7000d9",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "9948012c54101835c26270da3b638fed2d03a744",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-004.py",
+      "sha256": "3efb0b53441ab289062095aaa7b511ac4a86def21b603004f1e8016f56f182e6",
+      "size": 1532
+    },
+    {
+      "git_blob_sha1": "3f748977ec03e9cbceb15d503cd294f4a728d07b",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-005-receipt.md",
+      "sha256": "db5b2d94f793159e579f51b731f375e1a1c87df33b4d6dd50ecf7c3c658a3b19",
+      "size": 961
+    },
+    {
+      "git_blob_sha1": "fb61fdac5fb7b4e754246d193cab3c4c6eb3be8a",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-005.log",
+      "sha256": "0a13f35f44b43a70b43e9d5cc55d6635b685a7c00c5f40be715894046046ef19",
+      "size": 75
+    },
+    {
+      "git_blob_sha1": "398daa0a1e2005d152bb27bb3ef99b8f3e6ae1a5",
+      "mode": "0664",
+      "path": "tasks/evidence/TASK_01/slice-source-checkpoint-004/task01-slice-precommit-test-005.py",
+      "sha256": "4bfd366c18335bf40839564036e63f1cd1a8a82d1c328e1796ebcae9515f03d1",
+      "size": 1639
+    },
+    {
+      "git_blob_sha1": "f94cde07db218d22cdfe8475bb2f2f31c5115bcd",
+      "mode": "0664",
+      "path": "tasks/handoffs/TASK_01.md",
+      "sha256": "f3464654a451ae3c6fe5fa14c235c4292d321b960347d9c596724f94b5a94730",
+      "size": 10653
+    }
+  ],
+  "head": "bb6ef430794261d4959424d2d1a96a128bb225a4",
+  "index_sha256": "eed12a0f9c52c3990c62e685d10497440c9a85a82485826234293b40e8190642",
+  "total_bytes": 15059896
+}

@@ -1,0 +1,16 @@
+ifdef POLY
+
+INCLUDES = $(HOLDIR)/tools-poly
+HOLHEAP = $(HOLDIR)/bin/hol.state0
+
+heap-lifecycle-selftest.log: selftest.exe
+	$(tee ./selftest.exe,$@)
+
+selftest.exe: selftest.uo
+	$(HOLMOSMLC) -o $@ $<
+
+EXTRA_CLEANS = heap-lifecycle-selftest.log selftest.exe \
+               lifecycle-child.state lifecycle-grandchild.state \
+               lifecycle-events lifecycle-child-check.sml
+
+endif

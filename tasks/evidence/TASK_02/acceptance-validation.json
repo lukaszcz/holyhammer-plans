@@ -1,0 +1,316 @@
+{
+  "scope": "documentation only; no product/runtime validation",
+  "baseline": "a4993acf9",
+  "files": 42,
+  "local_links": 170,
+  "retained_checkout": "/home/lukasz/dev/HOL/worktrees/holyhammer",
+  "retained_historical_links": [
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhSchedule.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhReconstruct.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "research/phase4-persistence/report-source.md"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/prekernel/Dep.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhEval.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/postkernel/Theory.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/postkernel/TheoryPP.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/postkernel/SharingTables.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/AI/aiLib.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/AI/machine_learning/mlFeature.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhLearn.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/holyHammer.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/prekernel/Context.sig"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/portableML/poly/Synchronized.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/portableML/poly/Multithreading.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhEval.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhLearn.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "papers/mash2-jar2016.txt"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "sources/sledgehammer_mash.ML"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "papers/arxiv-1309.4962-flyspeck-hh.txt"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhLearn.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/hhLearn.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/0/Term.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/AI/machine_learning/mlFeature.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/prekernel/Tag.sml"
+    ],
+    [
+      "PLAN_phase_4.md",
+      "../src/holyhammer/tools/phase3-s30v5/paired-result.jq"
+    ],
+    [
+      "tasks/handoffs/TASK_01.md",
+      "../../tasks_phase_4/HANDOFF_30.md"
+    ],
+    [
+      "tasks/handoffs/TASK_01.md",
+      "../../tasks_phase_4/HANDOFF_31.md"
+    ],
+    [
+      "tasks/handoffs/TASK_01.md",
+      "../../tasks_phase_4/HANDOFF_32.md"
+    ],
+    [
+      "tasks_phase_4/TASK_31_readiness_gate.md",
+      "TASK_30_validation_preflight.md"
+    ],
+    [
+      "tasks_phase_4/TASK_32_heldout_paired_runs.md",
+      "TASK_30_validation_preflight.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_01_snapshot_readers.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_02_binder_opener.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_03_captured_features.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_04_data_identities.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_05_data_records_codecs.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_06_nb_materialization.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_07_nb_incremental.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_08_theory_inventory.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_09_base_generation.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_10_base_loading.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_11_journal_replay.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_12_journal_commit.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_13_journal_maintenance.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_14_integer_caches.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_15_assembled_cache.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_16_learning_config.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_17_session_capture.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_18_session_worker.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_19_learning_controls.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_20_heap_runtime.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_21_heap_session.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_22_captured_selectors.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_23_public_hammer.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_24_checked_evidence.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_25_build_command.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_26_eval_training_views.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_27_eval_chronology.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_28_eval_checkpoint.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_29_readiness_harness.md"
+    ],
+    [
+      "tasks_phase_4/TASK_INDEX.md",
+      "TASK_30_validation_preflight.md"
+    ],
+    [
+      "tasks_phase_4/PROGRESS.md",
+      "HANDOFF_31.md"
+    ],
+    [
+      "tasks_phase_4/PROGRESS.md",
+      "HANDOFF_32.md"
+    ]
+  ],
+  "historical_body_checks": 10,
+  "preserved_epoch_tokens": [
+    "01a60ce51c69",
+    "03eac92d59284b8712759fc1b48029c3ff1d62fc19004dd5f1c0d22cf80107ad",
+    "3f4bb926d7f49eeb493a4bd906c5380042cbebbee5f6c23e639b2d035b3ec7b1",
+    "0802972788c486437548e98c798e1c3ff64e5a7d2ba922676e50179b4a1a25e4",
+    "c17544d37c51d9e1390b2831d84808db07ade28937d4ff7eda5f4c5c5f89474e",
+    "820878a2c7e84f454a0de9e7163006636e84e69a"
+  ],
+  "errors": [],
+  "sha256": {
+    "PLAN_31_revised.md": "635aa5ed1975fa08b7eae1e91865961d84110872f9b15138a0644a7b0d25bfee",
+    "PLAN_phase_4.md": "1a2a3af1e1106b81c08188a8b009c337f21d4a579fd2c70458e6dbceee97f072",
+    "PLAN_sledgehammer_parity.md": "65ab354f3984d2c716bf278f10aad089a0db24883b50f283d51d481febb94a4f",
+    "tasks/PROGRESS.md": "8472506a7ea1a6d609abf76a296e634be5ba3a87e591b13080717b1edadaea15",
+    "tasks/handoffs/TASK_01.md": "db9741fa832c84aa9da2399d56c259a285cab8c9b8e51c9d853ee95c36c8439a",
+    "tasks/handoffs/TASK_02.md": "4bcf2eb8a12f8177a7b9fa722e6ea0a896444708ee258bd398e807585c11bf57",
+    "tasks/evidence/TASK_02/DECISIONS.md": "8d4ba42ff48d76c4d9448205108b9ceb0ba1879a67c501e898e955c25ce7f9ca",
+    "tasks/evidence/TASK_02/CHECKS.md": "5bff92c5974dcf6110eeb7f0dc1ef824c3f98fff3b7d4e1b0aa47106df42980d",
+    "tasks_phase_4/TASK_31_readiness_gate.md": "2bf7eaa5ad1f42093ce7d90fb429317f2dd58b3fe1ef64a96e11faf8f8e4073b",
+    "tasks_phase_4/TASK_32_heldout_paired_runs.md": "78ee561098391beb289add74402e233cfb1003de9d9fa8f56d65a39cecb076c6",
+    "tasks_phase_4/TASK_33_restart_comparison.md": "ec2b0d97f939e945c054f3e5d41f89b541b855331554feb854d0d6d47bdc5f80",
+    "tasks_phase_4/TASK_34_exit_docs.md": "9d7f3e7fa43f98753f9b23dd232b3d94e341b99ee6bd16829aadf78e19c443ff",
+    "tasks_phase_4/TASK_INDEX.md": "0454f3779935b39451e5142963464aa2d5662c2c03da7bd352c428ccde21bfb4",
+    "tasks_phase_4/PROGRESS.md": "37cc739ea1db5dad8e9016a54cc990a075b97396753414ec1e6e3324e7f4b1c9",
+    "tasks/TASK_01_preservation_audit.md": "66e88e209e5b471b02fab878d07c4eb1dd907bade66332d798fa80dc94b4a9c1",
+    "tasks/TASK_02_specification_reconciliation.md": "6129b1140989293cb17914bbdf826fc95f0ec75c2f6382f5bb0eb293be5ffc47",
+    "tasks/TASK_03_reference_harness.md": "d940e3dd943bc58451e7077730436c60e460124ec1a7ab02c8af9047fcf9720e",
+    "tasks/TASK_04_baseline_and_contract.md": "fec5622cf2b98f88f94ae3bb741ddcd3799c4b5535e15994bbe77dd5d17dc004",
+    "tasks/TASK_05_prover_translation_base.md": "60f72ddb0237b195b98e926b989581668ef4177eafd0ddbd20aaab5fec3c382f",
+    "tasks/TASK_06_scheduling_reconstruction_base.md": "9eeb58c2b962f152bfd8c54ff6acba9842dbfbc132ad079e959c139f980c8af6",
+    "tasks/TASK_07_direct_knn.md": "a085d2e9e125e46dc297aababbf0290fb2cd96c60cba021f3c7b6134a4123804",
+    "tasks/TASK_08_freshness_context.md": "09ddc8aa3e42ce135d3871288dec99d5234544ef1550640f77a7fa17776d9394",
+    "tasks/TASK_09_direct_selection_gate.md": "9cba8fb8ef582e0fc9baf3d6a3463aea32a0cd0564df2a1b9109bf47f89a16c5",
+    "tasks/TASK_10_in_memory_delta.md": "d338a7108d8aa7405c803d94d69ffa606fb9c2a6254793bc6b78b2923a5b1d1d",
+    "tasks/TASK_11_mepo_adapter.md": "610dfd1a84a546dee0fadfd398cecb8479351a60b68e69178bac6d27e1e7ff9d",
+    "tasks/TASK_12_nb_adapter.md": "8ade2c0152272f821550a4a4b138a787e59c9f7ac216ad8f496307590ed03fc8",
+    "tasks/TASK_13_mesh_multi_method.md": "1164dda81a2e94b2b4d9cd4f6824321d70345839fad3228df2baf19f7d695c92",
+    "tasks/TASK_14_verified_observation_hooks.md": "42b6f0f54c20ee82743fc5c9e361ad363369ad35b7c9295a0c7b922e4ce17e87",
+    "tasks/TASK_15_all_method_engineering_gate.md": "d780e75bbd2de3827d0f4ac0f1184eff0c23b65215db25116c87fb7e291372b8",
+    "tasks/TASK_16_persistence_design.md": "c5a3120f38c918681a92283f2f5394b14ad0cfbb2d372d538416f0765f00df0c",
+    "tasks/TASK_17_persistence_io.md": "64c8fb69197838e476fc32244b28cdc715db122ee4d75b1344bb998b5ba82412",
+    "tasks/TASK_18_learning_lifecycle.md": "4e1b7b0d8d03ba7060dfdcaa269d5004f37c6523f4e00871808650629a3bcb7b",
+    "tasks/TASK_19_remove_product_platform.md": "dc5cc426b1522fc309a347937fe58a70033228adff01185c96ce8eac23008f96",
+    "tasks/TASK_20_evaluation_build_cleanup.md": "abd25550fe7de35994aa7c88f153d9bea1316e035cbdf5ce31a2df4797d7c33b",
+    "tasks/TASK_21_independent_review.md": "1da1bdc298c6f31d15fb8ddc735b3cb99a3bde60965f6effa10f05fe1783977f",
+    "tasks/TASK_22_review_findings.md": "9f171a4d46a3932f9c8f5f20475fc9e420d4e931f5ccc948e92c9726364ba430",
+    "tasks/TASK_23_certification_preflight.md": "0c7a5759defc6e240eca1b8bf92c0d96d70067f3a249b1c962a6cec95d459884",
+    "tasks/TASK_24_final_cold_comparisons.md": "30da585fc282f589775acdd62e7206934cc1961f0fbcd9a722ede962531aa39c",
+    "tasks/TASK_25_final_warm_changed_state.md": "e5d4b2792f9fedc373bad00579cb712f2b71dab36bb4661a6cbc3470b6ad5660",
+    "tasks/TASK_26_independent_certification.md": "1ba16c257f231bd4f3e3a5a0fc8d490ae752723f6128ca78f35d57d74806acd8",
+    "tasks/TASK_27_user_workflow_closure.md": "b60befecc1eb218c066b8b24e37708b291462a43a4f4c064646a4cfbdebd91bf",
+    "tasks/TASK_INDEX.md": "1d3a335d9eeb7eceb31371c581b25a23be91f3f211daea0cf0248403b408a450",
+    "tasks/evidence/TASK_02/check_docs.py": "a5ede34f4be7e436151724ffab769bd69177793df4b695a630accebc569dc994"
+  }
+}

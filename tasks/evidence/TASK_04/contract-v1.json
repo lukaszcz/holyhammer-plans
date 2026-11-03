@@ -1,0 +1,158 @@
+{
+  "aggregation": {
+    "arithmetic": "contract_math.py Decimal(str(raw value)), precision 50; display rounding never used for pass",
+    "cold": "24 observations/arm, 3 per first goal; also each goal separately (n=3; p95=max)",
+    "comparisons": "ratio of separately computed statistics; both C <= 1.10*R, no subtraction, rounding or epsilon",
+    "median": "sorted middle, even n arithmetic mean of two middles",
+    "p95": "sorted element ceil(95*n/100), one-indexed, no interpolation",
+    "warm": "20 rounds per process, 480 observations per goal/arm; never pool goals to mask regressions"
+  },
+  "ceiling": "1.10",
+  "counts": {
+    "final_candidate_processes": 384,
+    "final_fresh_per_arm": 24,
+    "final_reference_processes": 24,
+    "final_total_processes": 408,
+    "final_warm_per_goal_per_arm": 480,
+    "full_engineering_fresh_per_arm": 3,
+    "full_engineering_warm_rounds": 20,
+    "initial_screen_fresh_per_arm": 3,
+    "initial_screen_warm_rounds": 5
+  },
+  "gated_boundaries": [
+    "parent-process-to-first-result",
+    "post-load-first-result-including-state-restore",
+    "warm-public-call-per-goal",
+    "balanced-cold-per-goal"
+  ],
+  "id": "HOL4-selection-performance-v1",
+  "methods": [
+    "knn",
+    "mepo",
+    "nb-mash",
+    "mesh"
+  ],
+  "noise": {
+    "absolute_allowance_seconds": 0,
+    "cold": "fresh process; OS/filesystem caches unknown, no privileged eviction/isolation",
+    "controls": "run R block 0 before candidate blocks; R block 1 at midpoint; R block 2 after; fixed method/state order alternates forward/reverse by block; all final candidate blocks use same goal order",
+    "discard_slow_successful_rows": false,
+    "hard_invalidity": "identity mismatch, failed/timeout/interrupted row, clock/metric loss, OOM, changed effective CPU quota/memory limit/GC/heap invalidates epoch; no timing-only deletion of candidate rows",
+    "on_invalid": "retain whole epoch and failures, no performance pass; at most one complete new epoch after observable conditions improve, never retry because candidate ratio failed",
+    "reference_validity": "reference-only three blocks of eight (one first-goal rotation each); every pair of blocks median max/min <=1.05 and p95 max/min <=1.10 at pooled cold and per-goal warm boundaries; per-goal cold range max/min <=1.10 over three reference values",
+    "runtime": "one GC thread, 4096 MiB maxheap, compatible pinned standard heap/kernel",
+    "serialization": "agent-controlled timed trials/builds/bulk work do not overlap"
+  },
+  "normal_states": {
+    "E": 0,
+    "G": 4096,
+    "M": 8192,
+    "R": 1024
+  },
+  "normative_detail": "CONTRACT.md",
+  "reference": "natural public develop kNN with EXACT matched admitted input; TSV adapter is diagnostic only",
+  "reference_pin": "cccaa27d7099cbadc886983020cbe745db7793f3",
+  "reference_population_audit_sha256": "7da77c6b4d4ab01f8ad88faa09008035a6a980dbd8fa2d91e59280cc44b6f480",
+  "required_statistics": [
+    "median",
+    "p95-nearest-rank"
+  ],
+  "resources": {
+    "evidence_storage": "about 38 GB uncompressed audits; lossless compression after completed receipts/inventory allowed with original and compressed SHA256; reserve 42 GB raw or 12 GB with compression",
+    "expected_final_seconds_range": [
+      20400,
+      28800
+    ],
+    "gc_threads": 1,
+    "max_trial_seconds": 600,
+    "maxheap_mib": 4096,
+    "minimum_free_disk_bytes": 4294967296,
+    "minimum_free_memory_headroom_bytes": 4294967296,
+    "minimum_memory_limit_bytes": 8589934592,
+    "observed_cgroup_memory_max_bytes": 34359738368
+  },
+  "reuse": "semantic evidence within consumed identities; reference timings only with identical inputs/kernel/runtime/timers/goal schedule/warm-round counts and valid noise controls; these baseline observations are not final samples",
+  "state_lifecycle": "cold restore+compatibility before ready; first query must include lazy restore; warm empty/nonempty; update/reset/restart and inactive/reactivation targeted timed tests; no format chosen",
+  "state_workload": {
+    "all_methods_use_same_evidence": "knn/MePo must not initialize learned NB data, but ordinary entry receives declared state",
+    "construction": "admitted-order eligible non-definition non-pure human sources, intact complete resolution and original count <=20; exclude queries; consecutive cyclic supports of size max(2,min(20,source dependency count)); checked LIST_CONJ anonymous goal, not an ordinary/previous goal; dimension bounds; prefixes",
+    "no_effectiveness_claim": "synthetic checked anonymous compositions of actual human-source statements; no predicted premises or experiment outcomes",
+    "path": "/tmp/holyhammer-task04-evidence/learning-workload.json",
+    "preserved_eligibility": "non-definition/userdef, raw source dependency count <=20, complete premise resolution; pure-logic filtering; exclude query bindings; checked anonymous LIST_CONJ supports; distinct from all ordinary/previous goals",
+    "qualification_plan_sha256": "69f6f3c3de92fb7f71adc25a48de2a0c01a3f34a364ede2c45187a340ed2d965",
+    "qualification_sha256": "27aabc361aa55cf16d7dc74731850dfb99b6ac85f7c4527138a9b93f4f1f59fc",
+    "sha256": "a459c12a8c947270cd120c39137cf9d8cc04f78e2b2c4fe4715fbdc31b33e94b",
+    "sizes": {
+      "1024": {
+        "feature_occurrences": 113903,
+        "feature_premise_incidences": 1282660,
+        "max_features_per_observation": 271,
+        "max_premises_per_observation": 20,
+        "observations": 1024,
+        "premise_occurrences": 9911,
+        "unique_features": 4604,
+        "unique_goal_documents": 1024,
+        "unique_premises": 1051
+      },
+      "4096": {
+        "feature_occurrences": 414806,
+        "feature_premise_incidences": 4554954,
+        "max_features_per_observation": 301,
+        "max_premises_per_observation": 20,
+        "observations": 4096,
+        "premise_occurrences": 37912,
+        "unique_features": 17695,
+        "unique_goal_documents": 4096,
+        "unique_premises": 4218
+      },
+      "8192": {
+        "feature_occurrences": 870100,
+        "feature_premise_incidences": 9568327,
+        "max_features_per_observation": 395,
+        "max_premises_per_observation": 20,
+        "observations": 8192,
+        "premise_occurrences": 75563,
+        "unique_features": 33427,
+        "unique_goal_documents": 8192,
+        "unique_premises": 8525
+      }
+    }
+  },
+  "status": "frozen before replacement implementation",
+  "supersedes": "old artifact-specific four-condition/80-run and ten-second ceiling; not passed or resumed",
+  "supported_learning_limits": {
+    "beyond_limits": "explicit transactional Limit rejection, preserve previous valid memory/durable state; no silent pruning or unbounded-growth promise",
+    "distinct_goal_feature_documents": 8192,
+    "distinct_observations": 8192,
+    "distinct_premises_per_observation": 128,
+    "feature_premise_incidences_per_observation": 4096,
+    "features_per_observation": 512,
+    "inactive_and_provenance_count_toward_limits": true,
+    "learned_increment_per_cell": 8192,
+    "semantic_utf8_payload_bytes": 134217728,
+    "total_feature_premise_incidences": 16777216
+  },
+  "workload": {
+    "candidate_count": 27587,
+    "current_theory": "ReferenceContext",
+    "first_goal_schedule": "eight original-order rotations, three fresh processes per rotation/arm",
+    "fixed_input_files": {
+      "/tmp/holyhammer-task30-streaming-preparation-20261014/.phase4-preflight/final-serial/inputs.json": "985671bf3e60d3e2ebce61bbd1d25e92d022e9d992c8077e3077a6e857da9280",
+      "/tmp/holyhammer-task30-streaming-preparation-20261014/.phase4-preflight/final-serial/readiness-goals.tsv": "b4320edf78c6a72d1328556b8e9522d5af537afe9444a9e2fbac50b743535dcd",
+      "/tmp/holyhammer-task30-streaming-preparation-20261014/.phase4-preflight/final-serial/suite.json": "0cae14d56200038b282f4cf7ec79944818cbc9ed7ca9e694c21afd4d82b1c7a4",
+      "/tmp/holyhammer-task30-streaming-preparation-20261014/.phase4-preflight/final-serial/theories": "0638d201d63c0918f282ab02a0928f79f97ccd5442e8140d96a27973ac5c6f0d"
+    },
+    "goals": [
+      "integral/gauge'\tintegral\tgauge'\t128",
+      "gcd/IS_GCD_MINUS_R\tgcd\tIS_GCD_MINUS_R\t128",
+      "seq/SEQ\tseq\tSEQ\t128",
+      "bool/BOOL_CASES_AX\tbool\tBOOL_CASES_AX\t128",
+      "sigma_algebra/IN_PROD_SETS\tsigma_algebra\tIN_PROD_SETS\t128",
+      "transfer/right_unique_EQ\ttransfer\tright_unique_EQ\t128",
+      "HolSmt/real_div_smt_rdiv\tHolSmt\treal_div_smt_rdiv\t128",
+      "divides/ALL_DIVIDES_0\tdivides\tALL_DIVIDES_0\t128"
+    ],
+    "limit": 128,
+    "order": "retain exact natural admitted sequence, aliases and score-heap ties"
+  }
+}

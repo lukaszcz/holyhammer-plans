@@ -13,6 +13,17 @@ plans, handoffs and progress entries. It does not authorize old TASK_32 resume
 or effectiveness experiments outside this local series. Task creation alone
 claims no completion. Track execution in [PROGRESS.md](PROGRESS.md).
 
+## Historical artifact availability amendment
+
+The user authorizes all local TASK_01–27 work to proceed without recovering
+unavailable historical artifacts. Record the loss and preserve extant material;
+never claim missing bytes or old epochs were recovered or certified. Where a
+current task needs inputs or evidence, use retained verified material or
+independently qualified fresh inputs and observations under that task’s
+contract, fixed in advance; preserve comparable workloads and full coverage.
+This changes no product, correctness, numerical or final acceptance criterion,
+and does not authorize resuming old TASK_32 without its original state.
+
 ## Ultimate goals and scope
 
 Replace the persistent selection platform with direct HOL theorem-data
@@ -29,7 +40,10 @@ criteria of each individual task.
 
 - TASK_01 is a sandbox-scoped preservation/documentation audit; no host-side
   ownership receipt or stop/join of pre-existing workers is required. Earlier
-  blockers based solely on host visibility no longer apply. TASK_02 reconciles
+  blockers based solely on host visibility no longer apply. User-authorized
+  scope excludes recovery of unavailable historical artifacts as a Task31
+  prerequisite; document gaps and qualify actual inputs/evidence as required.
+  TASK_02 reconciles
   specifications and makes concrete policy decisions autonomously. Missing
   human approval or resume permission does not block any local task.
 - TASK_04 has measured the baseline and frozen
@@ -41,27 +55,62 @@ criteria of each individual task.
   No storage-format choice or selector-kernel replacement precedes this gate.
 - The user-adopted [fresh-reference amendment](REFERENCE_REFRESH.md) removes
   exact recovery of the 26 missing receipts and BOTH historical natural3
-  comparisons as launch/acceptance prerequisites. TASK_18 is OPEN to prepare
-  a fresh pinned-reference/candidate epoch; TASK_11 shares its repair evidence.
-  Historical failures and sealed v1 artifacts remain unchanged. The amendment
-  governs new engineering sampling/validity, preserves numerical/product/final
-  certification requirements, and takes precedence over recovery-only wording
-  in old evidence/handoffs/worktrees. TASK_22/23 still require a measured pass.
+  comparisons as launch/acceptance prerequisites. TASK18 and shared TASK11 were
+  historically reaccepted with source `003065a55` and benchmark006: 512/512
+  latency and 66/66 validity checks passed, with then-recorded semantic,
+  lifecycle and retention coverage. Historical failures
+  and sealed v1 artifacts remain unchanged. The amendment governs engineering
+  sampling/validity and preserves numerical/product/final requirements. TASK22
+  historically reconciled R1–R6, shared repair and then-checked retention.
+  The current TASK01 audit identifies missing retained material; that historical
+  finding is not a current complete-retention claim. TASK23 completed its final
+  freeze gates in its recorded epoch;
+  the engineering screen earns no final sample credit. TASK23 freezes
+  certification003 (360 physical processes with justified ordinary-state
+  sharing, plus standalone MaSh), with exact24/480 logical counts and zero
+  final starts at TASK23 closure. TASK24's user-authorized storage successor
+  preserves product/numerical rules, archives rows losslessly and removes old
+  staging. Its single replacement collected360/360 validated processes, but
+  22/28 cold reference controls failed despite720/720 passing candidate cold
+  inequalities. That INVALID dataset stays immutable. V3 expired at74 rows.
+  V4 retired25/360 after~8h I/O/load admission starvation, disk109GB->28GB.
+  RAM-V5 stopped8 refs (parent range1.16065>1.10), all archived/verified,
+  no candidates. RAM-V6's22 native RAM bindings passed initial guard, but
+  midpoint failed (parent median1.07506>1.05, same-goal1.10545>1.10).
+  184 semantic-valid/176 unstarted; all archive/restoration/rejection audit
+  closed, RAM released. Same source/gates/deadline, zero replacements/old credit.
+  TASK24 historical V8 failure: approved full-RAM/45GiB qualification15/15
+  PASS, then360 semantic-valid final yields VALID FAIL:76/76 references,
+  718/720 cold,320/320 warm. Two MeSh/M same-goal p95 cold failures (slot-175).
+  119 tests; independent1040+76/raw/hash audit, full archive/restored exit1
+  SAME FAIL, no new native/validator. RAM released, no active coordinator.
+  Authorized 12-case diagnosis did not reproduce the outlier or establish a
+  remedy; see `evidence/TASK_24/diagnosis-initial/DIAGNOSIS.md`. The user
+  authorized one fresh unchanged-candidate cohort. V11 passed 720/720 cold
+  decisions and 76/76 reference controls; independent review, archival and
+  restored replay completed. See `evidence/TASK_24/ram-v11/OUTCOME.md`.
+  TASK25 historically proceeded using retained warm observations; all current
+  successors remain dependent on accepted predecessors. V2–V10 remain retained.
 - TASK_09 establishes a usable, measured direct public kNN path before M3.
 - TASK_15 requires every method to pass the full-profile engineering screen
   before persistence. Failures block successors: reconsider the failing
   algorithm, never relax the gate, substitute another requested method,
   hide setup outside timers, or add infrastructure around a failed design.
 - TASK_16 settles one persistence strategy from measured size/save costs.
-- TASK_21 is the single independent coherent-implementation review;
-  TASK_22 batches validated findings, not repeated small review rounds.
+- Each implementation agent's work receives independent review. TASK_21
+  additionally reviews the coherent implementation; TASK_22 validates every
+  finding and ensures every valid issue is fixed without deferral.
 - TASK_23 freezes final inputs/runtime/protocol and expected cost. Final
   cold and warm runs are serial, not overlapping timed trials. Historical
   0/80 observations and old artifact conditions are not revised acceptance.
-- The old Phase 4 TASK_32 experiment remains paused at its exact original
-  source/runtime epoch. A new-learner experiment requires a separate declared
-  epoch and authorization, not silent substitution. Phase closure and old
-  TASK_34 obligations are not automatically satisfied by local task closure.
+- The old Phase 4 TASK_32 experiment remains paused. Its exact original
+  source/runtime epoch identity is recorded; its runtime, checkpoint and
+  journal remain unlocated and are not TASK01 or new Task31 prerequisites.
+  The same old epoch cannot resume without its original runtime and state.
+  A new-learner experiment requires a separate
+  declared epoch and authorization, not silent substitution. Phase closure
+  and old TASK_34 obligations are not automatically satisfied by local task
+  closure.
 
 ## Tasks and dependencies
 
@@ -181,7 +230,9 @@ later milestones or entering unbounded optimization.
 
 ## Evidence layout
 
-ALL retained evidence and reproducibility material must live under
+All evidence actually reused or newly produced for current acceptance must
+be complete and qualified; missing historical-only artifacts need not be
+recovered. ALL retained evidence and reproducibility material must live under
 `.agent-files/`, including large raw outputs. Use `tasks/handoffs/` for compact
 handoffs, `tasks/evidence/TASK_NN/` for reports/manifests/scripts, and
 `artifacts/task31/<task-or-epoch>/` under `.agent-files/` for large raw receipts,

@@ -1,10 +1,15 @@
 # TASK_31 — Lightweight learning with baseline-level selection performance
 
+**Current artifact scope:** the user waived recovery of unavailable historical
+artifacts as a prerequisite for local Task31. Current inputs and evidence still
+need qualification against the unchanged product and performance gates.
+
 **Owner decision, 2026-10-21:** replace the existing learning platform.
 [PLAN_31_revised.md](../PLAN_31_revised.md) governs the replacement's scope,
 ordered milestones and performance-first acceptance strategy. Every method
 must be competitive with matched `develop` kNN, with empty and nonempty
-learning state. Implementation is paused; no replacement is claimed complete.
+learning state. Local execution is autonomous under the common contract;
+no replacement is claimed complete. Old experiments remain paused.
 
 The artifact-specific scope and acceptance protocol below are historical and
 superseded where they conflict with the revised plan. Retain them as a record
@@ -12,7 +17,59 @@ of the stopped experiment, not obligations to rebuild the removed platform.
 Finalize the numerical performance gate and measurement matrix before new
 implementation or acceptance runs, as specified in the revised plan.
 
+## Active replacement obligations and gates
+
+Use the [local TASK_01–27 index](../tasks/TASK_INDEX.md) for the ordered
+replacement work and [TASK_02 decisions](../tasks/evidence/TASK_02/DECISIONS.md)
+for the supersession map and adopted agent-made L1/D1–D5 policies. Local
+TASK_03–27 proceed on accepted predecessor evidence; no owner approval or A1
+resume receipt is required. The sandbox-scoped common contract retires host
+ownership/worker-stop gates and pre-existing worker cleanup duties. TASK_04
+previously froze contract v1 at <=1.10x matched kNN median/p95; its evidence
+must be requalified for current source without changing that contract.
+
+Active acceptance for this historical task number is replacement completion:
+
+1. Correct ordinary public and learned selection for **kNN, MePo, NB/MaSh,
+   MeSh**, preserving existing scoring, candidates/order/aliases, theorem/
+   context freshness, dependency expansion and independent prover improvements.
+2. Verified sparse learning with exact distinct-proof duplicate handling,
+   explicit realistic/maximum state-growth limits and no silent evidence loss.
+   In-memory acceptance, durable save, saving triggers, supported concurrency,
+   reset and incompatible-theory behavior match TASK_02's agent-made decisions:
+   explicit acquisition/save, single-writer caller serialization, volatile
+   reset until save and incompatible evidence retained inactive.
+3. Every method passes the TASK_04-adopted matched-develop contract on cold
+   and actual warm boundaries with empty and representative nonempty state,
+   including setup/restore/load work, RSS/I/O and update/restart accounting.
+4. M3 succeeds before TASK_16 chooses a measured minimal persistence strategy;
+   save/load/reset/failure/restart and the final documented user workflow pass.
+   The retired platform is absent from the product dependency path.
+5. Independently checkable semantic, performance and integration evidence,
+   reuse/invalidation accounting and local TASK_26/27 acceptance are complete.
+   No old artifact result or partial diagnostic counts as replacement evidence.
+
+Retired constraints: canonical catalogs, prepared banks/images, metadata-only
+attachment, zero-audit/rebuild counters, indexed snapshot plus tail, allocation
+ledgers, workers and heap lifecycle machinery, automatic legacy restoration,
+and the four-condition/80-run/<=10-second gate. TASK_02 explicitly replaces
+historical automatic durability, multiwriter and durable-reset guarantees;
+these are decisions, not missing approvals. Formats wait for TASK_16 and M3.
+
+Old TASK_30's corpus/goals and applicable evidence remain reusable, not a
+requirement to recreate old stores/artifacts. Old TASK_32 stays paused at its
+exact epoch; a new-learner experiment needs separate authorization and a new
+epoch. Old TASK_34 still depends on accepted Task 31 **and** Task 33 and audits
+the product/documentation/whole-phase evidence. Local completion is not whole-
+phase closure. No old TASK_31 completion or 80-run pass is claimed.
+
 ## Historical prepared-selector task specification
+
+**All text below, including its Scope, Acceptance and Execution sections, is
+historical and superseded as a replacement specification.** Preserve historical
+acceptance/evidence unchanged; do not execute its old commands or rebuild its
+retired architecture. The active obligations above replace, not supplement,
+its artifact-specific criteria.
 
 Plan packages: W4, W6–W9, W11 (redesign integration).
 Plan sections: §§6.3, 7.2–7.5, 9.3, 10.2, 12.0–12.3.
@@ -162,4 +219,3 @@ Read the plan's §§1–4 and this task's sections above; then:
 - Update [PROGRESS.md](PROGRESS.md) when status changes. On landing,
   add exactly one completion-log line for this task with commit or
   evidence reference, then recompute dependency statuses and next task.
-

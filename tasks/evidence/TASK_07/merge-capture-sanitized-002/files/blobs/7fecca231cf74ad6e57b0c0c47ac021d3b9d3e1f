@@ -1,0 +1,24 @@
+structure MLHeapLifecycle :> MLHeapLifecycle =
+struct
+
+type registration = int
+
+exception Lifecycle of string
+exception Unsupported of string
+
+val next_id = ref 0
+
+fun register _ =
+  let val id = !next_id
+  in next_id := id + 1; id end
+
+fun unregister _ = ()
+
+fun unsupported operation () =
+  raise Unsupported
+    (operation ^ " is not supported by the Moscow ML runtime")
+
+fun save _ = unsupported "heap saving" ()
+fun load _ = unsupported "heap loading" ()
+
+end
