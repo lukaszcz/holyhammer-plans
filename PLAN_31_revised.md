@@ -3,8 +3,8 @@
 Current status: the user authorizes Task31 to proceed without recovering
 unavailable historical artifacts. Current inputs and evidence must still be
 independently specified and qualified against applicable task requirements.
-The remaining preservation audit and task landing are still required.
-TASK02 and its successors remain blocked on accepted predecessor evidence.
+TASK01 preservation is accepted. TASK02 is unblocked and in progress; its
+successors remain blocked on accepted predecessor evidence.
 See [current progress](tasks/PROGRESS.md) and
 the [preservation audit](tasks/evidence/TASK_01/CURRENT_REAUDIT.md). Current
 main differs from the earlier replacement lineage; prior source, semantic and
@@ -334,9 +334,10 @@ TASK_31, Phase 4 architecture/performance and later dependencies. It explicitly
 supersedes artifact constraints and adopts minimum durability/concurrency and
 learning policies. L1/D1–D5 are agent-made decisions, not approval requests;
 A1 resume receipts are not required for local TASK_03–27. Accepted predecessor
-evidence unblocks each successor. TASK_04 still adopts the measured contract
-before replacement implementation; TASK_15 all-method success still precedes
-TASK_16 persistence design. Actual missing evidence or inconsistent decisions
+evidence unblocks each successor. TASK_04 previously froze the measured v1
+contract; its evidence must be qualified for the consumed runtime before
+replacement implementation or acceptance. TASK_15 all-method success still
+precedes TASK_16 persistence design. Actual missing evidence or inconsistent decisions
 block work, not missing human sign-off. This does not resume old experiments.
 
 Keep the fixed theorem/goal corpus and completed experiment outcomes where

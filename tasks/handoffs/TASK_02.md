@@ -1,7 +1,8 @@
 # TASK_02 — specification reconciliation handoff
 
-**Current status:** TASK02 is blocked on accepted TASK01 preservation evidence;
-see [the current audit](../evidence/TASK_01/CURRENT_REAUDIT.md). The decisions
+**Current status:** TASK01 preservation is accepted; TASK02 is unblocked and
+in progress. See its acceptance evidence and current work below and
+[the current audit](../evidence/TASK_01/CURRENT_REAUDIT.md). The decisions
 below remain the historical adopted policies, not proof that current main has
 implemented them. TASK04 subsequently froze contract v1; its evidence and
 current-runtime applicability require requalification without changing its
@@ -79,6 +80,9 @@ silent evidence loss, weaker compatibility or a performance waiver. Formats
 remain TASK_16 after TASK_15/M3 all-method performance success.
 
 ## Remaining TASK_04 choices
+
+The following passage records choices at initial TASK02 landing. TASK_04 subsequently froze contract v1; qualify its evidence for current
+inputs and runtime without weakening its numerical or coverage requirements.
 
 The <=1.10x matched-kNN median **and** p95 proposal remains provisional until
 TASK_04's measured versioned contract adoption. The agent uses that ceiling

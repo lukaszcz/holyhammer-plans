@@ -1,7 +1,7 @@
 # TASK_03 — reference harness handoff
 
-**Current status: TASK01 is unblocked and in progress; TASK02 awaits TASK01.
-TASK03 is not accepted.**
+**Current status: TASK01 is accepted; TASK02 is in progress. TASK03 awaits
+TASK02 acceptance and is not accepted.**
 The historical runtime and fixed inputs referred to below have not been
 recovered. The separate preparatory semantic evidence and its limits are in the
 [recovery summary](../evidence/TASK_03/RECOVERY_SEMANTIC_012.md).
@@ -146,7 +146,7 @@ Separately, a new pinned-develop worktree has produced a clean integration
 process, a reference compile and a 12-check semantic selftest; their identities,
 retained audit failures and limits are in
 [RECOVERY_SEMANTIC_012.md](../evidence/TASK_03/RECOVERY_SEMANTIC_012.md).
-This is preparatory semantic evidence only. TASK01 is unblocked and in
-progress; TASK02 awaits TASK01. TASK03 is not accepted, and no benchmark or
+This is preparatory semantic evidence only. TASK01 is accepted and TASK02 is
+in progress. TASK03 is not accepted, and no benchmark or
 full-profile observation was made.
 The graph after selftest was compared in memory but was not saved separately.

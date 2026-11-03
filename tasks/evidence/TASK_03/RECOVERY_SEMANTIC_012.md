@@ -1,8 +1,8 @@
 # TASK03 recovered semantic evidence — preparatory
 
 This records the new independent runtime, not recovery of the historical
-runtime described in the old handoff. TASK01 is unblocked and in progress;
-TASK02 awaits TASK01, and TASK03 is not accepted. No timed benchmark or
+runtime described in the old handoff. TASK01 is accepted and TASK02 is in
+progress; TASK03 is not accepted. No timed benchmark or
 full-profile observation was
 made; no performance conclusion follows.
 

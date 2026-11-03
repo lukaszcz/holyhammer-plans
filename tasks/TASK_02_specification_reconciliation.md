@@ -27,8 +27,8 @@ must advance those goals; they are not this task's acceptance criteria.
    assumptions, and automatic legacy restoration duties.
 2. Declare the supported methods (kNN, MePo, NB/MaSh, MeSh), intended learning
    semantics, state-size/growth declaration requirements, and benchmark
-   boundaries. Keep the numerical proposal labelled provisional until
-   TASK_04's measured contract is adopted.
+   boundaries. TASK_04 subsequently froze contract v1; retain its numerical
+   requirements and qualify its evidence for the consumed runtime.
 3. Decide and record minimum durability/concurrency behavior: in-memory
    acceptance versus durable save; explicit versus automatic saving;
    single-writer versus supported concurrency; reset and incompatible-theory

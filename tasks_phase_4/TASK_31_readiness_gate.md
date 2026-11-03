@@ -14,8 +14,9 @@ no replacement is claimed complete. Old experiments remain paused.
 The artifact-specific scope and acceptance protocol below are historical and
 superseded where they conflict with the revised plan. Retain them as a record
 of the stopped experiment, not obligations to rebuild the removed platform.
-Finalize the numerical performance gate and measurement matrix before new
-implementation or acceptance runs, as specified in the revised plan.
+TASK_04 subsequently froze the numerical performance gate and measurement
+matrix; qualify its evidence for the consumed runtime as the revised plan
+requires before applicable implementation or acceptance runs.
 
 ## Active replacement obligations and gates
 

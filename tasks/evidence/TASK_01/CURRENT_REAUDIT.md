@@ -1,5 +1,13 @@
 # TASK01 current preservation re-audit
 
+
+**Accepted landing:** nested source/evidence commit `b78aacfdf` and outer
+receipt commit `eb2bd3087` were independently reviewed. Local commit-execution
+receipts are retained in `evidence/TASK_01/nested-commit-execution-002/` and
+`evidence/TASK_01/outer-commit-execution-001/` relative to the tasks directory.
+These are concise task-owned receipts. The unrelated working-state baseline,
+status and untracked-name list remain only in `/tmp/task01-commit-execution-002/`;
+they are not claimed as durably retained or included in the nested commit.
 ## Current disposition after source captures
 
 The user waived recovery of unavailable historical artifacts as a prerequisite;
@@ -31,10 +39,9 @@ inventory identify both usable records and historical losses; the handoff
 preserves the superseded-command and independent-improvement watchlists.
 TASK01 itself remains a preservation/documentation audit. Current-task inputs
 and evidence are not qualified merely by these captures and remain subject to
-their respective tasks' rules. The new capture records, this disposition and
-the current amendment still require reviewed path-limited retention and task
-landing. TASK01 remains unblocked and in progress until that and the final
-acceptance review are complete.
+their respective tasks' rules. The capture records, this disposition and
+the current amendment have received reviewed path-limited retention. TASK01
+acceptance is recorded in PROGRESS.md.
 
 Observations and source-preservation checkpoints on 2026-11-03. This
 supplements, and does not replace,
@@ -168,8 +175,8 @@ The old complete status cannot be transferred to the current environment.
 The user now waives recovery of unavailable historical artifacts as a local
 Task31 prerequisite; the missing/incompletely verified locations above remain
 loss records, not recovered bytes. Qualify independently specified current
-inputs and evidence against the applicable task rules. TASK01 is unblocked
-but remains in progress until preservation, review and landing are complete.
+inputs and evidence against the applicable task rules. TASK01 acceptance is
+recorded in PROGRESS.md.
 
 ## Historical checkpoint integration instructions
 

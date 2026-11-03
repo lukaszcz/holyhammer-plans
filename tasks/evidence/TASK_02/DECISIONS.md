@@ -2,7 +2,8 @@
 
 **Current status:** these policies remain adopted; their prior acceptance and
 the implementation statements below concern their recorded historical epoch.
-TASK02 awaits TASK01 completion. The user now waives recovery of unavailable
+TASK01 preservation is accepted; TASK02 is unblocked and in progress. The user
+waives recovery of unavailable
 historical artifacts as a local Task31 prerequisite; missing bytes are not
 claimed recovered. New inputs and evidence must still meet the applicable
 representativeness and comparison rules; see the
@@ -83,7 +84,9 @@ append choice or service architecture is selected here.
 ## Minimum behavior: adopted agent decisions
 
 Decision authority: TASK_02 work items 3 and 5 and the common contract.
-All rows are **adopted**, not proposals or implementation evidence.
+All rows are **adopted**, not proposals or implementation evidence. Temporal
+references to TASK_04 below record the original decision date: contract v1
+was subsequently frozen and must be qualified for the consumed runtime.
 Synchronous in-memory controls, explicit saving and caller-serialized ownership
 are the simplest policy without workers or multiwriter machinery. Incompatible
 evidence is retained to preserve useful learning without guessed compatibility.
@@ -107,6 +110,9 @@ D5 retention is bounded by declared size limits, never silently pruned to pass
 a benchmark. These are future regression obligations, not passing test claims.
 
 ## State-size/growth and benchmark declarations
+
+The later provisional-contract passage records the initial decision epoch;
+TASK_04 has since frozen contract v1 without changing the <=1.10x ceiling.
 
 TASK_10 declares document/observation/feature/premise counts, count ranges,
 bytes/RSS, realistic representative state, maximum supported growth and
@@ -146,6 +152,9 @@ inputs/runtime/protocol/expected cost before serial final runs. No contract
 adoption or measurements are claimed by TASK_02.
 
 ## Later dependencies and immutable old epoch
+
+The following C7 paths, marker contents and checkpoint state record the old
+epoch, not a claim that its runtime or state files are presently available.
 
 - Local TASK_27 completes only replacement/local Task 31 workflow, not Phase 4
   or its separate held-out/restart/loss investigation.

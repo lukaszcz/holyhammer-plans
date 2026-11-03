@@ -55,9 +55,12 @@ privileged probes. No pre-existing worker cleanup is an acceptance duty.
   legacy stores are unsupported and optional offline migration is outside the
   local series. See TASK_02 for historical-section dispositions and testable
   adopted policies.
-- Old TASK_32 stays paused at its exact source/runtime C7 epoch; no replacement
-  learner may enter that run. New experiments require separate authorization,
-  declared epochs and isolated stores. TASK_33 retains matched restart,
+- Old TASK_32 stays paused with its C7 epoch identity recorded; its original
+  runtime and state are unlocated. No replacement learner may enter that run.
+  Out-of-scope effectiveness and held-out experiments require separate
+  authorization, declared epochs and isolated stores. Local TASK_03–27
+  engineering work remains autonomous under the common contract. TASK_33
+  retains matched restart,
   statistics and loss-investigation duties. TASK_34 audits the final product,
   documentation, evidence and actual fresh-process workflow, after replacement
   Task 31 and the independent evaluation duties pass. Local TASK_27/Task 31

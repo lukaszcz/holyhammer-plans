@@ -1,8 +1,7 @@
 ## 1. Task status for each task
 
-- TASK_01 — unblocked (in progress): apply the authorized historical scope,
-  finish the preservation audit and land reviewed task-owned records.
-- TASK_02 — blocked: TASK_01; reconcile policies with current checkout.
+- TASK_01 — done: preservation audit and reviewed source captures retained.
+- TASK_02 — unblocked (in progress): reconcile policies with current checkout.
 - TASK_03 — blocked: TASK_02 acceptance; preparatory clean build and 12 semantic
   checks passed on the current develop runtime; qualification remains.
 - TASK_04 — blocked: TASK_03; verify frozen contract and retained observations.
@@ -34,19 +33,7 @@
 
 ## 2. Next unblocked task
 
-TASK01: complete and review the remaining preservation audit and land its
-task-owned records. Recovery of unavailable historical artifacts is not a
-prerequisite; qualify actual new-task inputs and evidence. TASK03
-and TASK07 preparation continues while predecessor gates remain open. See the
-[preservation audit](evidence/TASK_01/CURRENT_REAUDIT.md) and
-[recovery candidates](evidence/TASK_01/RECOVERY_CANDIDATES.md). TASK07 is
-the earliest confirmed missing product implementation on this checkout.
-Prior task results were measured on the divergent `003065a55` lineage and
-must be requalified after integration. Corrected-source TASK17
-[epoch 024](evidence/TASK_25/task17-requalification/acceptance-epoch-024/)
-passed after epoch 023 failed; neither qualifies the current checkout. TASK25
-changed-state diagnostics also show regressions. V11 remains historical
-evidence for its recorded runtime; see its [outcome](evidence/TASK_24/ram-v11/OUTCOME.md).
+TASK02: complete specification reconciliation and independent review.
 
 ## 3. Completion log
 
@@ -55,7 +42,7 @@ Update existing lines on reacceptance; no duplicates or incomplete entries.
 Prior entries describe their recorded source/runtime; they do not alone certify
 the current checkout.
 
-- TASK_01 — sandbox audit accepted; [handoff](handoffs/TASK_01.md), [verification](evidence/TASK_01/verification.json).
+- TASK_01 — preservation; main `eb2bd3087`, nested `b78aacfdf`; [audit](evidence/TASK_01/CURRENT_REAUDIT.md).
 - TASK_02 — policies accepted on `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).
 - TASK_03 — `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
 - TASK_04 — `task04-baseline-contract`; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md).
