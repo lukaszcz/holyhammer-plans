@@ -1,0 +1,69 @@
+{
+  "after": {
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/README.md": "19147aa7e1285c1187913a8431effcc7f2bb3426d65e9667132e4601ad4d3ac4",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/derive.py": "30b23a546507739c5afae1b5d346ee3819a2fa45f294b8814e59afd236cb3341",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/markers.py": "128d47af1d96229e82cd8e0ffa0b98d5a4ce44c2cdbb6047a5d451e5e6d2a84b",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/test_derive.py": "3707202b69453c0b71772fe29b891d82c8ca528e8ded57267e2b29776cc64a46",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/test_markers.py": "32493b9a31aa072a48d2722c526cba714d56d6f749fe9e04fef6f89e100a9390",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/README.md": "b3f066893bfd015e8694f1676aed6e8b9d2ef24603665c8571ab83f8c7fe19fa",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/authority.py": "069b73b2910e2b0279bcaa2602c685af12bf2a2f1d8b98268a741761ace47a1e",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/candidate-paths.txt": "0d975bf530eb2ec2c1b7ea417e431fb6b943556efcf9aa1589d7a0fa7a46a3da",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/closure-check.py": "cb3f139592c71e562c9c4accd1bee716d2b70b42486a2d092bc4be0dd8a293e7",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/launch.py": "f0e80166f60726413ac85cdeca5ebee4707b0bc36a1eb8b5416b9860099a19ec",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/run.sh": "9268fa63fbb88c5404fd01600190a8bbd3fb956b9b19fce3ac3f99d84b38c9cf",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/test_runner.py": "9b8d3781086a0e04025be0b3e811f13c943644045e7e48564a638f692e70078e",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/verify_sources.py": "698031ba2be533c500628440f3451db4be4ea679458fe72855836ee4ef51eb4b",
+    "/usr/bin/python3": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "before": {
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/README.md": "19147aa7e1285c1187913a8431effcc7f2bb3426d65e9667132e4601ad4d3ac4",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/derive.py": "30b23a546507739c5afae1b5d346ee3819a2fa45f294b8814e59afd236cb3341",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/markers.py": "128d47af1d96229e82cd8e0ffa0b98d5a4ce44c2cdbb6047a5d451e5e6d2a84b",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/test_derive.py": "3707202b69453c0b71772fe29b891d82c8ca528e8ded57267e2b29776cc64a46",
+    ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001/test_markers.py": "32493b9a31aa072a48d2722c526cba714d56d6f749fe9e04fef6f89e100a9390",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/README.md": "b3f066893bfd015e8694f1676aed6e8b9d2ef24603665c8571ab83f8c7fe19fa",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/authority.py": "069b73b2910e2b0279bcaa2602c685af12bf2a2f1d8b98268a741761ace47a1e",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/candidate-paths.txt": "0d975bf530eb2ec2c1b7ea417e431fb6b943556efcf9aa1589d7a0fa7a46a3da",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/closure-check.py": "cb3f139592c71e562c9c4accd1bee716d2b70b42486a2d092bc4be0dd8a293e7",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/launch.py": "f0e80166f60726413ac85cdeca5ebee4707b0bc36a1eb8b5416b9860099a19ec",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/run.sh": "9268fa63fbb88c5404fd01600190a8bbd3fb956b9b19fce3ac3f99d84b38c9cf",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/test_runner.py": "9b8d3781086a0e04025be0b3e811f13c943644045e7e48564a638f692e70078e",
+    ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001/verify_sources.py": "698031ba2be533c500628440f3451db4be4ea679458fe72855836ee4ef51eb4b",
+    "/usr/bin/python3": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_derive",
+        "test_markers"
+      ],
+      "cwd": ".agent-files/tasks/evidence/TASK_07/public-final-fixture-proposal-001",
+      "exit": 0,
+      "output": "test_changed_input_rejected (test_derive.DerivationTests.test_changed_input_rejected) ... ok\ntest_final_input_and_single_public_control (test_derive.DerivationTests.test_final_input_and_single_public_control) ... ok\ntest_required_markers_and_order (test_markers.MarkerTests.test_required_markers_and_order) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.188s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_runner"
+      ],
+      "cwd": ".agent-files/tasks/evidence/TASK_07/public-final-runner-proposal-001",
+      "exit": 0,
+      "output": "test_actual_fixture_and_both_graphs (test_runner.Tests.test_actual_fixture_and_both_graphs) ... ok\ntest_exact_lower_candidate_source_mapping (test_runner.Tests.test_exact_lower_candidate_source_mapping) ... ok\ntest_instrumented_source_identity_and_drift (test_runner.Tests.test_instrumented_source_identity_and_drift) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.430s\n\nOK\n"
+    }
+  ]
+}

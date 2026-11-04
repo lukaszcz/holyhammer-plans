@@ -1,0 +1,11 @@
+{
+  "run": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol",
+    "--gcthreads=1",
+    "--maxheap",
+    "1024",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state.min",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/profile-graph-candidate-001/stage/LoaderProbeSelftest.sml"
+  ]
+}

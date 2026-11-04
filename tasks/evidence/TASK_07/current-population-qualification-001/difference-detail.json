@@ -1,0 +1,139 @@
+{
+  "ancestry_candidate_only": [
+    "coreboolSupport",
+    "ind_type"
+  ],
+  "ancestry_develop_only": [
+    "bnfFixBNF",
+    "bnfInitial",
+    "bnfMutual",
+    "cardinalityCore"
+  ],
+  "ancestry_order_equal": false,
+  "candidate_common_names": 27562,
+  "candidate_distinct_names_candidate_only": 110,
+  "candidate_distinct_names_develop_only": 745,
+  "candidate_sha256": "d83d36cec68b6cfbc3df14d862cef44e53f307049d1e353a85ff94ef311012c3",
+  "common_names_feature_or_dependency_sequence_differs": 2509,
+  "develop_sha256": "ac83ded9074bb8b17341ec22cf32fd72b65dba267c74bf75adacda7b1f434864",
+  "goals": [
+    {
+      "expanded_equal": false,
+      "goal": "integral/gauge'",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": true,
+      "goal": "gcd/IS_GCD_MINUS_R",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": true,
+      "goal": "seq/SEQ",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": false,
+      "goal": "bool/BOOL_CASES_AX",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": true,
+      "goal": "sigma_algebra/IN_PROD_SETS",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": false,
+      "goal": "transfer/right_unique_EQ",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": true,
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "neighbors_equal": true,
+      "string_features_equal": true
+    },
+    {
+      "expanded_equal": false,
+      "goal": "divides/ALL_DIVIDES_0",
+      "neighbors_equal": false,
+      "string_features_equal": true
+    }
+  ],
+  "raw_candidate_only_by_theory": {
+    "DeepSyntax": 1,
+    "Encode": 1,
+    "coreboolSupport": 11,
+    "cv_string_fmap": 1,
+    "enumeral": 2,
+    "fmaptree": 12,
+    "ind_type": 37,
+    "inheritCase1": 1,
+    "list": 3,
+    "loadDatatypeA": 3,
+    "ltree": 2,
+    "msg": 1,
+    "namespace_tag": 6,
+    "ordinalNotation": 1,
+    "patricia": 1,
+    "sptree": 1,
+    "term": 1,
+    "toto": 1,
+    "with_basic_sizes": 7
+  },
+  "raw_candidate_only_occurrences": 93,
+  "raw_develop_only_by_theory": {
+    "Encode": 14,
+    "bar260": 2,
+    "binary_ieee": 8,
+    "bnfFixBNF": 22,
+    "bnfInitial": 86,
+    "bnfMutual": 12,
+    "bnfPrelims": 43,
+    "bool": 5,
+    "cardinalityCore": 276,
+    "combinatorics": 2,
+    "cv_string_fmap": 15,
+    "enumeral": 29,
+    "errorMonad": 24,
+    "exclSimps": 1,
+    "extreal_base": 2,
+    "fcp": 34,
+    "finite_map": 7,
+    "finite_set": 8,
+    "fmaptree": 22,
+    "foo260": 2,
+    "gh224a": 6,
+    "inheritCase1": 15,
+    "itree": 51,
+    "itreeTau": 52,
+    "list": 14,
+    "loadDatatypeA": 109,
+    "ltree": 14,
+    "monofldA": 2,
+    "monoid": 2,
+    "path": 6,
+    "patricia": 15,
+    "patricia_casts": 16,
+    "pred_set": 1,
+    "probability": 2,
+    "recordEnumSimpsA": 4,
+    "ring": 2,
+    "sptree": 15,
+    "sum": 3,
+    "term": 15,
+    "variable": 2,
+    "with_basic_sizes": 77
+  },
+  "raw_develop_only_occurrences": 1037,
+  "same_name_set_groups_candidate_only": 55,
+  "same_name_set_groups_common": 1313,
+  "same_name_set_groups_develop_only": 285,
+  "scope": "descriptive multiset/name-set comparison; global row ordering is not checked here. Group name-set matches do not establish cross-runtime theorem equality or parity; see the separate ordered comparison"
+}

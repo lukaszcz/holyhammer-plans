@@ -1,0 +1,238 @@
+TASK07 CapEff 0x1fffffffff9 CapBnd 0x1fffffffff9
+TASK07 DAC denial confirmed
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Starting work on eval-restart-process.exe
+Starting work on learn-base-process.exe
+Starting work on readiness-lifecycle-selftest.exe
+Starting work on readiness-native-selftest.exe
+learn-base-process.exe                                      (4s)             OK
+Starting work on readiness-process.exe
+eval-restart-process.exe                                    (8s)             OK
+readiness-lifecycle-selftest.exe                           (10s)             OK
+readiness-native-selftest.exe                              (10s)             OK
+readiness-process.exe                                       (6s)             OK
+hhLamTrans does not pollute the term grammar ...                             OK
+legacy structural empty-goal digest remains pinned ...                       OK
+legacy structural assumed-goal digest remains pinned ...                     OK
+assumption identity is a duplicate-free ordered set ...                      OK
+hypothesis changes alter local goal identity ...                             OK
+term types alter local goal identity ...                                     OK
+alpha-equivalent goals share structural scoped identity ...                  OK
+binder-preserving feature inputs retain distinct documents ...               OK
+qualified owner revisions distinguish equal saved base names ...             OK
+same-base constants from different owners remain distinct ...                OK
+parent-only revision changes alter canonical revision identity ...           OK
+mixed hashes for one theory are rejected ...                                 OK
+shared revision ancestry is represented once ...                             OK
+saved and local namespaces are disjoint ...                                  OK
+same saved identity rejects inconsistent statement metadata ...              OK
+feature result is canonicalized and remains in document identity ...         OK
+matching digest buckets still require exact canonical equality ...           OK
+identity indexes validate against canonical data ...                         OK
+inconsistent extraction witnesses are rejected ...                           OK
+local scope excludes unrelated ambient revisions ...                         OK
+unused binder types contribute their owner revision ...                      OK
+memory first preparation preserves causes ...                                OK
+prepared saved owner retains captured context and bytes ...                  OK
+prepared saved owner checkpoints belong to each caller ...                   OK
+incomplete source proofs never project partial observations ...              OK
+later resolution atomically retains distinct eligibility witnesses ...       OK
+broken, genuinely empty, and over-limit evidence remain distinct ...         OK
+fact aliases retain resolver source order and independent def flag ...       OK
+artifact decoder reuse preserves canonical rows and interruption ...         OK
+warmed artifact decoder rejects changed component fields ...                 OK
+versioned evidence codec round-trips all exact escaped metadata ...          OK
+versioned codec round-trips empty evidence ...                               OK
+per-variant delta precedence ignores container packaging ...                 OK
+codec and evidence constructors reject malformed shape/version ...           OK
+dependency source remains in exact witness identity ...                      OK
+source and direct observations share revision activation ...                 OK
+incomplete source remains replaceable across inactive completion ...         OK
+cross-boundary saved metadata conflicts are rejected ...                     OK
+source proofs reject missing document references ...                         OK
+direct observations reject missing document references ...                   OK
+inventory ordinal recovers captured first-seen representative ...            OK
+saved statements reject noncanonical internal structures ...                 OK
+proc stat identifies zombies conservatively ...                              OK
+hhEval: adding 77 theories absent from sigobj/SRCFILES
+stdlib corpus contains list and arithmetic ...                               OK
+stdlib coverage discrepancies are recorded ...                               OK
+hhEval smoke retains twelve legacy prover goals and one schedule goal ...    OK
+hhEval smoke covers every pinned prover four times ...                       OK
+hhEval smoke adds one goal for every ensemble filter ...                     OK
+  starting hh-public-direct-knn slice (128 facts)
+  hh-public-direct-knn slice: Theorem (0.0591228259727 s)
+  proof found by hh-public-direct-knn:
+    metisTools.METIS_TAC [arithmeticTheory.ADD1]
+  verified proof:  
+    metisTools.METIS_TAC [arithmeticTheory.ADD1]
+ordinary public direct kNN exports exact premises ...                        OK
+ordinary public direct kNN proves a kernel theorem ...                       OK
+TASK07 boundary zero checks passed
+TASK07 positive legacy NB: nb-legacy
+TASK07 positive integer NB and restore: nb-integer
+TASK07 positive integer NB and restore: restore
+public hammer captures a nonempty theorem pool ...                           OK
+public hammer ranking is confined to captured pool ...                       OK
+public hammer captured selector remains fresh ...                            OK
+public hammer namespace candidates are qualified ...                         OK
+public hammer rejects a stale captured context ...                           OK
+TASK07 positive public service and capture: service
+TASK07 positive public service and capture: capture
+TASK07 positive preparation: preparation
+hhLearnStore replays exact typed byte-counted operations ...                 OK
+historical store replay binds a verified frame from one capture ...          OK
+historical replay rejects unavailable frames and later corruption ...        OK
+hhLearnStore starts at snapshot generation and increments reset ...          OK
+hhLearnStore returns committed state at every framing byte cut ...           OK
+hhLearnStore accepts complete empty transactions and exact retries ...       OK
+hhLearnStore truncates real F/O/P payloads and trailers atomically ...       OK
+hhLearnStore rejects protected lengths, chain fields, and retries ...        OK
+hhLearnStore rejects recognizable short transaction corruption ...           OK
+hhLearnStore provenance requires an existing exact observation ...           OK
+hhLearnStore reports unknown schemas and malformed headers ...               OK
+hhLearnStore injected replay reads once and never mutates input ...          OK
+hhLearnStore retries short writes and uncertain synchronization ...          OK
+hhLearnStore preserves and repairs distinct incomplete tails ...             OK
+hhLearnStore never truncates before tail preservation succeeds ...           OK
+hhLearnStore repairs an initial partial header after preservation ...        OK
+hhLearnStore polls after lock and returns exact cancelled pending ...        OK
+hhLearnStore stops polling after the first irreversible write ...            OK
+hhLearnStore reports cancellation and unavailable locking ...                OK
+hhLearnStore preserves corruption and rejects further writes ...             OK
+hhLearnStore leaves unsupported journal schemas untouched ...                OK
+hhLearnStore acknowledges the post-reset epoch and generation ...            OK
+hhLearnStore aliases share one canonical writer service and ops ...          OK
+hhLearnStore retains the lock inode through commit repair and reset ...      OK
+hhLearnStore rejects a stale epoch without journal writes ...                OK
+hhLearnStore rejects a changed adopted identity without writes ...           OK
+hhLearnStore serializes real writers across canonical aliases ...            OK
+hhLearnStore cancels while waiting for an interprocess lock ...              OK
+hhLearnStore recovers a real abrupt writer exit ...                          OK
+hhLearnStore adopts identity in a racing first creation ...                  OK
+TASK07 positive regular store read: store-regular-read
+hhLearnStore replays exact typed byte-counted operations ...                 OK
+historical store replay binds a verified frame from one capture ...          OK
+historical replay rejects unavailable frames and later corruption ...        OK
+hhLearnStore starts at snapshot generation and increments reset ...          OK
+hhLearnStore returns committed state at every framing byte cut ...           OK
+hhLearnStore accepts complete empty transactions and exact retries ...       OK
+hhLearnStore truncates real F/O/P payloads and trailers atomically ...       OK
+hhLearnStore rejects protected lengths, chain fields, and retries ...        OK
+hhLearnStore rejects recognizable short transaction corruption ...           OK
+hhLearnStore provenance requires an existing exact observation ...           OK
+hhLearnStore reports unknown schemas and malformed headers ...               OK
+hhLearnStore injected replay reads once and never mutates input ...          OK
+hhLearnStore retries short writes and uncertain synchronization ...          OK
+hhLearnStore preserves and repairs distinct incomplete tails ...             OK
+hhLearnStore never truncates before tail preservation succeeds ...           OK
+hhLearnStore repairs an initial partial header after preservation ...        OK
+hhLearnStore polls after lock and returns exact cancelled pending ...        OK
+hhLearnStore stops polling after the first irreversible write ...            OK
+hhLearnStore reports cancellation and unavailable locking ...                OK
+hhLearnStore preserves corruption and rejects further writes ...             OK
+hhLearnStore leaves unsupported journal schemas untouched ...                OK
+hhLearnStore acknowledges the post-reset epoch and generation ...            OK
+hhLearnStore aliases share one canonical writer service and ops ...          OK
+hhLearnStore retains the lock inode through commit repair and reset ...      OK
+hhLearnStore rejects a stale epoch without journal writes ...                OK
+hhLearnStore rejects a changed adopted identity without writes ...           OK
+hhLearnStore serializes real writers across canonical aliases ...            OK
+hhLearnStore cancels while waiting for an interprocess lock ...              OK
+hhLearnStore recovers a real abrupt writer exit ...                          OK
+hhLearnStore adopts identity in a racing first creation ...                  OK
+TASK07 positive store text read: store-text-read
+hhLearnStore cancels only after an acknowledged FIFO read attempt ...        OK
+hhLearnStore releases both locks and reuses the regular journal ...          OK
+hhLearnStore never retries an interrupt during I/O ...                       OK
+hhLearnStore preserves cancellation through unlock failure ...               OK
+hhLearnStore cancels an actually interrupted local waiter ...                OK
+TASK07 positive nonblocking store read: store-nonblocking-read
+dep-shape raw base rebuilds stale evidence ...                               OK
+dep-shape recovery checkpoints=47374666
+dep-shape resolved delta rejects length ...                                  OK
+dep-shape unresolved delta rejects length ...                                OK
+dep-shape exact delta witness remains ...                                    OK
+dep-shape recovery propagates cancellation ...                               OK
+dep-shape recovery propagates interrupt ...                                  OK
+dep-shape stale load leaves base unchanged ...                               OK
+hhLearnBase valid load avoids feature re-extraction ...                      OK
+hhLearnBase incompatible delta cannot shadow a valid base ...                OK
+hhLearnBase rejects inconsistent resolved delta identities ...               OK
+hhLearnBase stored unimported theory has no load side effect ...             OK
+hhLearnBase rejects stale saved supplied and direct premises ...             OK
+hhLearnBase relocated read-only load and missing fallback work ...           OK
+hhLearnBase mixed validity preserves hits and isolates fallback ...          OK
+hhLearnBase changed feature witness forces live fallback ...                 OK
+hhLearnBase rejects an internally valid stale parent closure ...             OK
+hhLearnBase rejects a complete truncated theory inventory ...                OK
+hhLearnBase inconsistent resolved base identity forces fallback ...          OK
+hhLearnBase reports an unsupported artifact schema explicitly ...            OK
+hhLearnBase reports a stale owner revision explicitly ...                    OK
+TASK07 positive base text read: base-text-read
+TASK07 positive cache binary read: cache-binary-read
+hhLearnSession materializes before its independent commit deadline ...       OK
+hhLearnSession coalesced batch commits outside its control lock ...          OK
+hhLearnSession partial retry cancellation remains exact ...                  OK
+hhLearnSession query publication is nonblocking under contention ...         OK
+hhLearnSession retains actual I/O failure as prepared work ...               OK
+hhLearnSession explicitly retries prepared I/O work ...                      OK
+hhLearnSession distinguishes memory and durable generations ...              OK
+hhLearnSession quiesces after exact durable retry ...                        OK
+TASK07 positive worker startup: worker
+TASK07 positive worker startup: learning-fork-2
+hhLearnSession controls expose queued running and committed states ...       OK
+hhLearnSession explicit flush advances all submitted work ...                OK
+hhLearnSession automatic off permits explicit durable learning ...           OK
+hhLearnSession interrupted flush leaves recoverable work ...                 OK
+hhLearnSession failed reset remains fenced and diagnosable ...               OK
+hhLearnSession relearn uses its pre-barrier captured context ...             OK
+hhLearnSession reset preserves base data and shutdown is bounded ...         OK
+TASK07 positive learning control startup: learning-fork-3
+hhLearnSession maintenance has one bounded deadline owner ...                OK
+TASK07 positive maintenance owner: learning-fork-1
+hhLearnSession flush joins a retained scan after durable reset ...           OK
+TASK07 positive retry handoff: learning-fork-4
+admitted service operation rejects same-thread heap export ...               OK
+running low-level service aborts export and keeps shutdown ownership ...     OK
+TASK07 HEAP-CONTROL quiescence=WorkerQuiesced exported=true callback=true registry_after=true result=true error=none
+inactive low-level worker releases transferred writer at heap export ...     OK
+heap transition drains an admitted operation before detachment ...           OK
+failed quiescence aborts heap export and resumes service ...                 OK
+test fault propagated before raw export ...                                  OK
+active recovery reuses both original loops ...                               OK
+test fault propagated before raw export ...                                  OK
+stopped recovery replaces both loops ...                                     OK
+recovered service remains usable ...                                         OK
+recovery controls shut down and release writer ...                           OK
+TASK07 positive heap recovery: learning-fork-5
+TASK07 positive heap recovery: learning-fork-6
+TASK07 all per-site positive controls passed
+HolyHammer extended TASK21 fixtures are complete ...                         OK

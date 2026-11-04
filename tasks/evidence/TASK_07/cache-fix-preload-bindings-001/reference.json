@@ -1,0 +1,30 @@
+{
+  "modules": {
+    "BOOT": {
+      "sha256": "cb57a53fe4a04ec861ad4318583111f7fabd1d5f4057527270aa7afdc97b0ff9",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/boot.sml",
+      "stem": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/boot"
+    },
+    "FEATURE": {
+      "sha256": "2ac0ece89d5c8725da15bad545937065b6e946e56fd08a35a624a0a5bccb731a",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlFeature.sml",
+      "stem": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlFeature"
+    },
+    "KNN": {
+      "sha256": "c5686f634e4179e0f2c3da98576f5f9355341fde6e0fe71edea040e8bf895d46",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlNearestNeighbor.sml",
+      "stem": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlNearestNeighbor"
+    },
+    "SELFTEST": {
+      "sha256": "7cf1f920331150f49d2a8a0abba1be3056d708750b72f599495a71feabd47c34",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/qualifier/RunSelftest.sml",
+      "stem": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/qualifier/RunSelftest"
+    },
+    "THMDATA": {
+      "sha256": "dfaa91e286febf2ce786f1259dd635d6593dd59bc15b60db4c87ccb077a6ac12",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlThmData.sml",
+      "stem": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-module-build-reference-001/module/mlThmData"
+    }
+  },
+  "variant": "reference"
+}

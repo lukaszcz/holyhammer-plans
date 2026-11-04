@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_runner"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/nonancestor-75fb-runner-001",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "before": {
+    "authority.py": "7a6802649b40bc3a81865e3491a922a9c8d51a14c78e49507cad5a83a2ee54d2",
+    "closure-check.py": "d4fb9b81bdba6f2534b5b404d20b3d0d79b44bc00b2ad54f52e7eac6e0bdd4a8",
+    "dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "launch.py": "2200ff4db2f0c0e835be106a968bd6635d287a747f1215fe94b2f7baab2845f1",
+    "evidence.py": "38f3b0e7705096f6a2db9bf79034164b53487e621ab44e27215e94db4e8a7284",
+    "test_runner.py": "fb3ec8a0ae6bb7851d72d33fb187d3e5c0be3c1e41ce9a0bfde45a6b71026454",
+    "run.sh": "cbeb4dbe870d2383192aac52c627298fccb7efb56d000f0777c647dc2d169c48",
+    "direct-closure.py": "de3d59ca3b0b8c3e2c02c7f8ac56cd6568bb3e9945fe6a6e966404bd0ffa3803",
+    "verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "candidate-paths.txt": "0d975bf530eb2ec2c1b7ea417e431fb6b943556efcf9aa1589d7a0fa7a46a3da",
+    "README.md": "e141be1665d0124647fc3f60129f00d4760bcc1789b9f2a17a586ee0fc0b3903",
+    "entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "after": {
+    "authority.py": "7a6802649b40bc3a81865e3491a922a9c8d51a14c78e49507cad5a83a2ee54d2",
+    "closure-check.py": "d4fb9b81bdba6f2534b5b404d20b3d0d79b44bc00b2ad54f52e7eac6e0bdd4a8",
+    "dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "launch.py": "2200ff4db2f0c0e835be106a968bd6635d287a747f1215fe94b2f7baab2845f1",
+    "evidence.py": "38f3b0e7705096f6a2db9bf79034164b53487e621ab44e27215e94db4e8a7284",
+    "test_runner.py": "fb3ec8a0ae6bb7851d72d33fb187d3e5c0be3c1e41ce9a0bfde45a6b71026454",
+    "run.sh": "cbeb4dbe870d2383192aac52c627298fccb7efb56d000f0777c647dc2d169c48",
+    "direct-closure.py": "de3d59ca3b0b8c3e2c02c7f8ac56cd6568bb3e9945fe6a6e966404bd0ffa3803",
+    "verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "candidate-paths.txt": "0d975bf530eb2ec2c1b7ea417e431fb6b943556efcf9aa1589d7a0fa7a46a3da",
+    "README.md": "e141be1665d0124647fc3f60129f00d4760bcc1789b9f2a17a586ee0fc0b3903",
+    "entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "exit": 0,
+  "output_sha256": "544595ddd2e59ccc494a7f5004c4a29e1cf6a66859110172679a426f0ca8d3c2"
+}

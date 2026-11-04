@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); b=p.read_bytes(); hashlib.sha256(b).hexdigest()==sys.argv[2] or sys.exit(\"source differs\"); sys.argv=[str(p)]+sys.argv[3:]; exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-owner-proposal-001/compare_pinned.py",
+    "8e39d12794d5b5bd6750fe4d766b0db7cc7b71b97ddd30b16bf3be8ecd35a9d9",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-proposal-002/names.txt",
+    "a0f7fe74761de68871db3992e33e042d2d5518cae99df364eca2536adbd693fa",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-develop-001/qualification/goals.tsv",
+    "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-result-develop-001/witnesses.jsonl",
+    "4c54e43b187a2d71a713ff0ea904c8958e02a8ca39ceb71eaad0c735f3fbce12",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-result-candidate-001/witnesses.jsonl",
+    "fd9f28409b8a2c17257f94bc2d6211084014838acb1f8363a265f79e16c4679c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-compare-001/REPORT.json"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "TZ": "UTC"
+  }
+}

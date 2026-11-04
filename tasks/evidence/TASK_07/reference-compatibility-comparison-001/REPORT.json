@@ -1,0 +1,691 @@
+{
+  "changed_witness_bindings": [
+    {
+      "kind": "theorem",
+      "name": "fmaptreeTheory.FTNode_11"
+    },
+    {
+      "kind": "theorem",
+      "name": "recordEnumSimpsATheory.Normal_case_cong"
+    }
+  ],
+  "frequency_weight_differences": [],
+  "inputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-proposal-002/names.txt",
+      "sha256": "a0f7fe74761de68871db3992e33e042d2d5518cae99df364eca2536adbd693fa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-develop-001/qualification/goals.tsv",
+      "sha256": "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/profile-current-inputs-001/counts.txt",
+      "sha256": "725d04c333e885289ebc76554bcdbad7d9849c7795dcde0cdf1ca521b897547d"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/reference-compatibility-inputs-001/shared-rows.tsv",
+      "sha256": "480c5b368af5ddacee61d3b87d2b0ecd8639ce6241cfad7cb8be864627b61061"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/reference-compatibility-result-develop-001/compatibility.jsonl",
+      "sha256": "9a8327b5d7c3a6715a11df9d8079e0bb28759b955871fcdabd8388a75ff771bb"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/reference-compatibility-result-candidate-001/compatibility.jsonl",
+      "sha256": "6bb3044592f060f91b8624f66067a403cc6c3d7c6e28e94e316726c4905d04fa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/extractor-witness-compare-001/REPORT.json",
+      "sha256": "452e1a85679a50bbb8e6cf05afa5920a175df64debff6c762ec51c65764c3a93"
+    }
+  ],
+  "natural_observation_differences": [
+    {
+      "fields": [
+        "ancestry"
+      ],
+      "goal": null,
+      "index": 0,
+      "kind": "context",
+      "label": null,
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 2,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 6,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 11,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 12,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 18,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 27,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    },
+    {
+      "fields": [
+        "bindings"
+      ],
+      "goal": null,
+      "index": 29,
+      "kind": "database",
+      "label": "witness-theory",
+      "limit": null,
+      "name": null
+    }
+  ],
+  "ranking_expansion_differences": [
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "integral/gauge'",
+      "index": 305,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "integral/gauge'",
+      "index": 307,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "gcd/IS_GCD_MINUS_R",
+      "index": 313,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "gcd/IS_GCD_MINUS_R",
+      "index": 315,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "seq/SEQ",
+      "index": 321,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "seq/SEQ",
+      "index": 323,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "bool/BOOL_CASES_AX",
+      "index": 327,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 96,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "bool/BOOL_CASES_AX",
+      "index": 328,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 128,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "bool/BOOL_CASES_AX",
+      "index": 329,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "bool/BOOL_CASES_AX",
+      "index": 331,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "sigma_algebra/IN_PROD_SETS",
+      "index": 337,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "sigma_algebra/IN_PROD_SETS",
+      "index": 339,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "transfer/right_unique_EQ",
+      "index": 343,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 96,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "transfer/right_unique_EQ",
+      "index": 344,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 128,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "transfer/right_unique_EQ",
+      "index": 345,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "transfer/right_unique_EQ",
+      "index": 347,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "index": 351,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 96,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "index": 352,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 128,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "index": 353,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "index": 354,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 32,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "HolSmt/real_div_smt_rdiv",
+      "index": 355,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "divides/ALL_DIVIDES_0",
+      "index": 361,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 512,
+      "name": null
+    },
+    {
+      "fields": [
+        "expanded"
+      ],
+      "goal": "divides/ALL_DIVIDES_0",
+      "index": 363,
+      "kind": "shared-ranking",
+      "label": null,
+      "limit": 1024,
+      "name": null
+    }
+  ],
+  "records": 366,
+  "scope": "untimed fixed shared rows and natural DB observations; changed bindings are inconclusive for identical-theorem claims",
+  "shared_row_dependency_differences": [
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 55,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "EncodeTheory.encode_tree_ind"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 56,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "EncodeTheory.tree_11"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 58,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "EncodeTheory.wf_encode_tree"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 124,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.ADD_IN_Q"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 125,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.add2_assoc"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 126,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.extreal_div_def"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 129,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.mul_linv"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 130,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.pow_zero_imp"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 131,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "extreal_baseTheory.zero_pow"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 132,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "fmaptreeTheory.FTNode_11"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 135,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "fmaptreeTheory.fmtree_Axiom"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 136,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "fmaptreeTheory.fmtreerec_thm"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 180,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "listTheory.ALL_DISTINCT"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 181,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "listTheory.EVERY_FILTER_IMP"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 183,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "listTheory.LIST_QUOTIENT"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 186,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "listTheory.ZIP_ind_alt"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 187,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "listTheory.splitAtPki_def"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 252,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "recordEnumSimpsATheory.EXISTS_Record"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 255,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "recordEnumSimpsATheory.Normal_case_cong"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 256,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "recordEnumSimpsATheory.Record_case_cong"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 257,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "recordEnumSimpsATheory.Record_literal_nchotomy"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 259,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "recordEnumSimpsATheory.recordtype_Record_seldef_fld2_fupd_def"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 268,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "sptreeTheory.ALL_DISTINCT_MAP_FST_toAList"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 270,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "sptreeTheory.gather_inclist_offsets_ind"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 271,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "sptreeTheory.lookup_delete"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 272,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "sptreeTheory.map_def"
+    },
+    {
+      "fields": [
+        "dependencies"
+      ],
+      "goal": null,
+      "index": 275,
+      "kind": "shared-row",
+      "label": null,
+      "limit": null,
+      "name": "sptreeTheory.wf_union"
+    }
+  ],
+  "stale_observation_differences": [],
+  "synthetic_tie_differences": []
+}

@@ -31,6 +31,9 @@ and the reference harness's exact population/output fixtures.
    Preserve explicit-thmdata APIs and requested premise-count semantics.
 4. Extend the TASK_03 adapter to export replacement candidates exactly.
    Compare natural and matched semantics without hiding aliases/duplicates.
+   If cross-revision bindings are unavailable in the candidate context, the
+   adopted current-context reference rule in POPULATION_AMENDMENT.md applies
+   and preserve full current rows and natural exports.
 5. Add public-entry selftests proving exact kNN results and absence of learning
    setup. Keep advanced invalidation/context cases in TASK_08, but do not
    deliberately cache unvalidated data in the interim.

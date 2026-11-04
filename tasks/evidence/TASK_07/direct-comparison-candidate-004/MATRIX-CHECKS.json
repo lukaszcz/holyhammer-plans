@@ -1,0 +1,59 @@
+{
+  "bootstrap": {
+    "before_count": 389,
+    "initial_count": 108,
+    "sha256": "5034b25feef5ad2b3abf945a3e2a11279879cc461d32d4f00a87707dfdc55671",
+    "source_count": 530
+  },
+  "direct-audit.jsonl": {
+    "counts": [
+      0,
+      1,
+      2,
+      96,
+      128,
+      512,
+      32,
+      1024
+    ],
+    "goals": 8,
+    "rows": 64,
+    "scope": "ordering and cardinality; count binding relies on pinned source"
+  },
+  "direct-rankings.jsonl": {
+    "rows": 64
+  },
+  "identities_sha256": "f1534731a1480a5d2a03f8091875cf8b35358cc30ed828cf7730d780055925bb",
+  "module-loads": {
+    "count": 3,
+    "sha256": "b976b4d5f6960af74ec1b015a0fd06b5e42b392244b13de3696b36bd9be60b32"
+  },
+  "natural-audit.jsonl": {
+    "counts": [
+      0,
+      1,
+      2,
+      96,
+      128,
+      512,
+      32,
+      1024
+    ],
+    "goals": 8,
+    "rows": 64,
+    "scope": "ordering and cardinality; count binding relies on pinned source"
+  },
+  "output_sha256": {
+    "bootstrap.json": "5034b25feef5ad2b3abf945a3e2a11279879cc461d32d4f00a87707dfdc55671",
+    "direct-audit.jsonl": "3aa15732a211f4a0882c4012209de2d930aa9caab662ac90ffa3d8650223a92c",
+    "direct-rankings.jsonl": "4c115a699f162d621a5bfff9a02175daa58bbfd25a39adb99376d3c7ba529170",
+    "goal-identities.jsonl": "d3e7be3416b42ccfcd15ebcdd8080693386802b4d37361ad6e687e94b6d12cda",
+    "matrix.jsonl": "31e7292675884e394f144b4351f7b86ebc847ab8bfe59b7584aa8584516ac50b",
+    "module-loads.jsonl": "b976b4d5f6960af74ec1b015a0fd06b5e42b392244b13de3696b36bd9be60b32",
+    "natural-audit.jsonl": "3aa15732a211f4a0882c4012209de2d930aa9caab662ac90ffa3d8650223a92c",
+    "provider-loads.jsonl": "72e99f27d754a7b043eaac8a441fdbf6881b1cb69d21b600b042b60bedd25ed8"
+  },
+  "provider-loads": {
+    "count": 279
+  }
+}

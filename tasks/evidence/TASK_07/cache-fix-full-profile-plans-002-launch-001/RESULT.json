@@ -1,0 +1,28 @@
+{
+  "after": {
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "script": "ddddb08b58f39b4f2be5a4fb6d6b1a97544301f7f14695f57c8ca4b7dbfcb3fa"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); b=p.read_bytes();\nif hashlib.sha256(b).hexdigest()!=sys.argv[2]: raise SystemExit(\"source hash mismatch\")\nsys.argv=[str(p)]+sys.argv[3:]; exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-full-profile-tools-001/prepare_profile_plans_v2.py",
+    "ddddb08b58f39b4f2be5a4fb6d6b1a97544301f7f14695f57c8ca4b7dbfcb3fa",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-full-profile-plans-002"
+  ],
+  "before": {
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "script": "ddddb08b58f39b4f2be5a4fb6d6b1a97544301f7f14695f57c8ca4b7dbfcb3fa"
+  },
+  "environment": {
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "manifest_sha256": "a2a411dff1f4bec272cb4741672c62469931114c11594b47339aff2d629a0335",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "returncode": 0,
+  "unchanged": true
+}

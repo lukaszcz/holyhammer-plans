@@ -14,15 +14,25 @@ must advance those goals; they are not this task's acceptance criteria.
 ## Read first
 
 Index/common contract, revised plan §§2–3, TASK_02 policy decisions,
-TASK_03 commands/identities, and applicable prior reference evidence.
+TASK_03 commands/identities, the [population amendment](POPULATION_AMENDMENT.md),
+and applicable prior reference evidence.
 
 ## Work
 
-1. Audit reusable evidence and changed paths before trials; freeze inputs,
-   source/runtime, observation plan, sample count and expected elapsed cost.
-   Measure natural develop cold/warm kNN first, then matched-input reference
-   and adapter overhead as needed. Start with three fresh observations per
-   comparison arm and real repeated warm calls on the selected goals.
+1. Audit reusable evidence and changed paths before performance trials; first
+   pass the population amendment's current fixed-profile, representativeness
+   and exact-comparison gates for any fresh workload. Its adopted revision
+   removed the historical population-derived count floors; its adopted
+   current-context reference provision is also applicable.
+   Freeze inputs, source/runtime, observation plan, sample count and cost.
+   Use a valid natural develop cold/warm kNN baseline in its own qualified
+   develop context; measure a fresh baseline when no applicable passing evidence
+   exists. Then measure matched-input reference and adapter overhead as
+   needed. If a cross-revision binding is unavailable in the
+   candidate context, the adopted current-context reference rule in
+   POPULATION_AMENDMENT.md applies. Start with three
+   fresh observations per comparison arm and real repeated warm calls on the
+   selected goals.
 2. Explain candidate populations/order/aliases and natural-versus-matched
    output differences. Do not deduplicate or reorder merely for agreement.
    Retain exact premise results, metric breakdown and raw observations.

@@ -1,0 +1,17 @@
+{
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    ".agent-files/tasks/evidence/TASK_07/nonancestor-75fb-runner-001/entry.py",
+    "freeze",
+    "7a6802649b40bc3a81865e3491a922a9c8d51a14c78e49507cad5a83a2ee54d2",
+    "freeze",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/nonancestor-75fb-freeze-001/AUTHORITY.json"
+  ],
+  "exit": 0,
+  "environment": "inherited shell environment; authority uses sanitized Git environment",
+  "authority_sha256": "25c09765b1ba2ab6862f22dcddef9a59a513cc622b77e29ca586838a00d40aa2",
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "entry_sha256": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6"
+}

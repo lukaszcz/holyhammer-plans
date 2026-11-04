@@ -3,8 +3,8 @@
 Current status: the user authorizes Task31 to proceed without recovering
 unavailable historical artifacts. Current inputs and evidence must still be
 independently specified and qualified against applicable task requirements.
-TASK01 preservation is accepted. TASK02 is unblocked and in progress; its
-successors remain blocked on accepted predecessor evidence.
+TASK01 through TASK07 are accepted. TASK08 is in progress; later tasks await
+accepted predecessor evidence.
 See [current progress](tasks/PROGRESS.md) and
 the [preservation audit](tasks/evidence/TASK_01/CURRENT_REAUDIT.md). Current
 main differs from the earlier replacement lineage; prior source, semantic and
@@ -24,7 +24,13 @@ progress without the 26 missing historical reference files. It replaces the
 requirement to compare against both historical natural3 groups with a new,
 predeclared pinned-reference/candidate epoch. It does not reconstruct history,
 waive failures or change the
-[v1 performance requirements](tasks/evidence/TASK_04/CONTRACT.md).
+[v1 performance requirements](tasks/evidence/TASK_04/CONTRACT.md). The
+[prospective population amendment](tasks/POPULATION_AMENDMENT.md) permits
+independently qualified current inputs when old exact material is unavailable.
+Its adopted revision explicitly removes three historical population-derived
+count floors; fixed profile, substantive representativeness, exact comparison,
+and all numerical performance gates remain. All current qualification gates
+must pass before timed comparisons.
 All retained evidence, inputs and reproducibility archives must live under
 `.agent-files/`; `/tmp` is disposable scratch only. Historical component
 acceptances remain evidence for their recorded identities, not current
@@ -123,8 +129,10 @@ Produce two clearly labelled views when necessary:
    say so; it is not a measurement of a stock `develop` executable.
 
 If the natural and replacement populations differ, explain the difference
-and compare outputs only after matching the relevant semantics. Do not
-quietly remove aliases or change candidate order to obtain agreement.
+and compare outputs only after matching the relevant semantics. The adopted
+current-context reference rule in tasks/POPULATION_AMENDMENT.md applies when
+cross-revision theorem bindings are unavailable in the candidate context. Do
+not quietly remove aliases or change candidate order to obtain agreement.
 
 For each method compare the same goals and requested premise counts against
 kNN. Compare one method's workload with the corresponding kNN workload;
@@ -136,9 +144,13 @@ TASK_04 [contract v1](tasks/evidence/TASK_04/CONTRACT.md) and its
 [numerical manifest](tasks/evidence/TASK_04/contract-v1.json) are normative
 for exact boundaries, final counts, arithmetic, state/growth cases and noise
 controls. The [fresh-reference amendment](tasks/REFERENCE_REFRESH.md) specifies
-new engineering reference sampling/validity and supersedes historical-reference
-recovery prerequisites only. Preserve v1 files and historical checkers
-unchanged; implement the new epoch separately. The general requirements below
+new engineering reference sampling/validity. The prospective population
+amendment governs fresh inputs when exact historical material is unavailable.
+The v1 performance thresholds, sample counts, state/growth cases and workload
+boundaries remain; apply the amendment's adopted population-floor and
+current-context reference exceptions alongside the remaining correctness and
+coverage gates. Preserve v1 files and historical checkers unchanged; implement
+the new epoch separately. The general requirements below
 are retained; v1 supersedes provisional wording, not the <=1.10 ceiling.
 
 Measure cold process-to-result and post-theory-load first-result latency,

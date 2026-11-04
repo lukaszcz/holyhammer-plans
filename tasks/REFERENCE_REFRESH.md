@@ -2,14 +2,15 @@
 
 **Current status:** this amendment's narrow waiver remains adopted, but its
 historical execution/acceptance status below does not unblock work on current
-main. TASK01 has unresolved preservation gaps, and local successors await
-accepted predecessor evidence; see [current progress](PROGRESS.md). The prior
+main. TASK01 through TASK07 are accepted, and TASK08 is in progress; later local
+successors await predecessor evidence. See [current progress](PROGRESS.md). The prior
 reference cohort and candidate results remain evidence for their own runtime.
 The newer user-authorized historical-availability amendment also waives
 recovery of missing old TASK32 runtime/checkpoint/journal and other unavailable
 historical artifacts as local Task31 prerequisites. It does not claim their
 recovery or permit same-epoch resume. Current-task inputs and evidence must
-still be independently qualified under unchanged comparison and acceptance rules.
+still be independently qualified under the applicable adopted comparison and
+acceptance rules.
 
 Status: adopted by the user's instruction to proceed without the missing files.
 Scope: TASK_11/18 engineering reacceptance, TASK_22 integration acceptance and
@@ -41,6 +42,11 @@ This is not permission to choose a slower denominator or tune a threshold.
 
 ## 2. Responsible task and immediately executable work
 
+**Historical prior-epoch work:** this section records the earlier TASK18
+assignment and is not the current task queue. See [current progress](PROGRESS.md)
+for active work; the retained TASK18 instructions and evidence below remain
+historical and do not reopen TASK18 in the current epoch.
+
 TASK_18 is OPEN for a bounded reference/harness preflight and reacceptance;
 TASK_11's shared allocation repair is reaccepted through that same evidence,
 not a duplicate benchmark. TASK_22 and TASK_23-27 remain dependency-blocked.
@@ -67,24 +73,28 @@ synthetic receipts before any full benchmark.
   consumed source graph. Retain the historical `cccaa27d7099cbadc886983020cbe745db7793f3`
   identity and reuse its source or input evidence only when applicable.
   If historical inputs are unavailable, predeclare and independently qualify
-  fresh inputs against the unchanged representativeness, matched-workload and
-  coverage rules. Record their identities; do not claim original bytes were
-  recovered or silently substitute a corpus.
+  fresh inputs against the [prospective population amendment](POPULATION_AMENDMENT.md),
+  including its fixed-profile, representativeness, matched-workload and
+  coverage gates. Its adopted revision removes historical population-derived
+  numerical floors for new epochs. Do not claim old bytes were recovered.
 - Rebuild reference and candidate against the same compatible, pinned
   kernel/ordinary theory closure. Declare exact heaps, module graphs,
   executables, neutral measurement instrumentation and all differences.
   Reference work is create_thmdata, true goal features and thmknn_wdep with
   ordinary dependency policy. No candidate path, artificially slow TSV
   adapter, unrelated setup or learned restore may inflate the denominator.
-- Use the unchanged 279-theory closure, eight ordered readiness goals,
-  n=128, empty ReferenceContext, 27,587 admitted rows/29,376 raw bindings,
-  real aliases, native order and score-heap ties. Independently check exact
+- For a fresh qualified epoch use the predeclared 279-theory input, eight
+  ordered readiness goals, n=128 and empty ReferenceContext. Meet the population
+  amendment's fixed-profile and substantive representativeness gates, retaining
+  all actual aliases, native order and score-heap ties. Independently check exact current
   features, frequencies, candidate order and ordinary dependencies. Reference
-  kNN outputs must match candidate kNN, not the outputs of different methods.
+  kNN outputs must match candidate kNN, not outputs of different methods.
   Other methods retain their own independent semantic oracles.
-- Use the same fixed checked-proof E/R/G/M prefixes: 0/1,024/4,096/8,192.
-  Learned arms must use actual explicit public file load/compatibility before
-  first result, with the intended checkpoint bytes and exact state/ranking
+- Use predeclared qualified checked-proof E/R/G/M prefixes at the unchanged
+  sizes 0/1,024/4,096/8,192; if old bytes are unavailable, qualify fresh state
+  inputs without claiming recovery. Learned arms must use actual explicit public
+  file load/compatibility before first result, with the frozen current state
+  bytes and exact state/ranking
   checks. Ordinary arms receive the declared controls but must skip learned
   initialization. In-memory acquisition alone is not public restore evidence.
 - Preserve all source/runtime/input/checkpoint identities BEFORE measuring.

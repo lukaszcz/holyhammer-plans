@@ -17,8 +17,10 @@ must advance those goals; they are not this task's acceptance criteria.
   relevant `mlFeature` dependencies and machine-learning `selftest.sml`.
 - Existing fixed-corpus/goal manifests and useful old benchmark dispatch where
   available. If original input bytes are missing, predeclare and qualify fresh
-  inputs against representativeness and comparison rules; do not claim the
-  originals were recovered. Old platform
+  inputs under the [population amendment](POPULATION_AMENDMENT.md); do not claim the
+  originals were recovered. The adopted amendment revision removes the old
+  population-derived count floors but preserves all actual aliases, ordering
+  and independent representativeness qualification. Old platform
   initialization must not become a reference dependency.
 
 ## Work
@@ -35,6 +37,8 @@ must advance those goals; they are not this task's acceptance criteria.
    rankings. Preserve aliases and setup costs.
 4. Provide distinct natural-develop and matched-candidate arms. The latter
    must use source-identical scoring/dependency code with explicit inputs.
+   For documented bindings unavailable in the candidate context, the adopted
+   same-current-context reference rule in POPULATION_AMENDMENT.md applies.
    Label an expanded runtime honestly, never as stock develop timing. Include
    an adapter for replacement candidate inputs later without choosing them.
 5. Capture process-to-result, theory-load and post-load first-result, actual

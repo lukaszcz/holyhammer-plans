@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "base_sha256": "230488aec83c6baf3371452ad04c7b784f053b2d29784ea1c66ae8dac1099fb9",
+    "knn_sha256": "c5686f634e4179e0f2c3da98576f5f9355341fde6e0fe71edea040e8bf895d46",
+    "metrics_sha256": "db92b0086e2c424e35ace5eb9f775d9210572f5c1dedbd1f3807825c354df402"
+  },
+  "outputs": {
+    "candidate.sml": "a3c3a3a3340ceb8ea71db881adad82e7dcfedbcdaa35f13096a8615b8e107217",
+    "develop.sml": "a3c3a3a3340ceb8ea71db881adad82e7dcfedbcdaa35f13096a8615b8e107217"
+  },
+  "scope": "same test entry; original versus repaired theorem-data arm"
+}

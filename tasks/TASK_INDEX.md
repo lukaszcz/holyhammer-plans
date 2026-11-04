@@ -21,15 +21,22 @@ never claim missing bytes or old epochs were recovered or certified. Where a
 current task needs inputs or evidence, use retained verified material or
 independently qualified fresh inputs and observations under that task’s
 contract, fixed in advance; preserve comparable workloads and full coverage.
-This changes no product, correctness, numerical or final acceptance criterion,
-and does not authorize resuming old TASK_32 without its original state.
+This changes no product, correctness, numerical performance or final coverage
+criterion, and does not authorize resuming old TASK_32 without its original
+state. The [prospective population amendment](POPULATION_AMENDMENT.md) defines
+current workload qualification; its adopted revision explicitly relaxes three
+historical population-derived count floors while keeping fixed-profile,
+representativeness, exact-comparison and performance gates. Timed comparisons
+still require all current qualification gates to pass.
 
 ## Ultimate goals and scope
 
 Replace the persistent selection platform with direct HOL theorem-data
 selection and lightweight incremental learning. Every requested selector
 (kNN, MePo, NB/MaSh, MeSh), with empty and representative nonempty learning
-state, must meet the adopted matched-develop kNN performance contract.
+state, must meet the adopted matched-develop kNN performance contract. The
+adopted current-context reference rule in POPULATION_AMENDMENT.md applies
+when cross-revision bindings are unavailable in the candidate context.
 Preserve theorem/context correctness and independent prover, translation,
 scheduling, reconstruction, and evaluation improvements. Add only the
 measured minimum persistence boundary and remove the retired platform from

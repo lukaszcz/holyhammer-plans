@@ -1,0 +1,32 @@
+{
+  "source_sha256": "37f92be2c8e9feef99d5406b8d3a201c0c12129f7438aab3b95f618e96f09444",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/current-population-qualification-001/check_generated_bindings.py",
+    "loadDatatypeA",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-develop-001/qualification/natural.natural.jsonl",
+    "ac83ded9074bb8b17341ec22cf32fd72b65dba267c74bf75adacda7b1f434864",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/natural.natural.jsonl",
+    "d83d36cec68b6cfbc3df14d862cef44e53f307049d1e353a85ff94ef311012c3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/datatype/theory_tests/.hol/objs/loadDatatypeATheory.sml",
+    "77b6f30f65d93399eaa4214a71a49fd6e4a60b1d16da3a97fb3553ad321a755c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/datatype/theory_tests/.hol/objs/loadDatatypeATheory.sml",
+    "39cedb05f2169531467e53fbef0b15bd2d77f4f935f03c1af6a5bf650990f61e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/current-population-qualification-001/generated-binding-attribution.json"
+  ],
+  "reviewed_final_view_provenance": {
+    "develop": {
+      "provider_draft_sha256": "adcba959595315e4944d4fb3abbca945dd93dc5b2e9c5e13953be706b4d88616",
+      "actual_final_graph_sha256": "1f68e5536db20c9cab86b93b626404c206a671525bb8800f593a81ce2185b9b5",
+      "generated_source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/datatype/theory_tests/.hol/objs/loadDatatypeATheory.sml",
+      "generated_source_sha256": "77b6f30f65d93399eaa4214a71a49fd6e4a60b1d16da3a97fb3553ad321a755c"
+    },
+    "candidate": {
+      "provider_draft_sha256": "b459179a7897cd7619883b1040690942859559e084878d2b06d1b21293e95ee2",
+      "actual_final_graph_sha256": "0ce0d1352bdcceff544f4cada1ce8ff20a2b991b50f2d07d7dbe7bd17580e376",
+      "generated_source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/datatype/theory_tests/.hol/objs/loadDatatypeATheory.sml",
+      "generated_source_sha256": "39cedb05f2169531467e53fbef0b15bd2d77f4f935f03c1af6a5bf650990f61e"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_survey"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-static-closure-tools-003",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "before": {
+    "survey": "9f60e2529c6139381e220a615dc0aa480d29bcdefcf9e035f20eea9ae3054aa8",
+    "tests": "788f1edf0a93b535581d7fab160056b3469a828f8d0cb7bfd81c4fc5d7df6023",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "after": {
+    "survey": "9f60e2529c6139381e220a615dc0aa480d29bcdefcf9e035f20eea9ae3054aa8",
+    "tests": "788f1edf0a93b535581d7fab160056b3469a828f8d0cb7bfd81c4fc5d7df6023",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "exit": 0,
+  "output_sha256": "1092512987547c20ad5a536400d6a0aac72e07f460449d8c7087914ba7e48d78"
+}

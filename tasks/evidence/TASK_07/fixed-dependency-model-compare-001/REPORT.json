@@ -1,0 +1,14 @@
+{
+  "byte_identical": true,
+  "inputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/fixed-dependency-model-result-develop-001/fixed-dependency.json",
+      "sha256": "271474c3bac4ad2b37387187f610ffd28f00c7db84aaa0ddc4f7904100486cf4"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/fixed-dependency-model-result-candidate-001/fixed-dependency.json",
+      "sha256": "271474c3bac4ad2b37387187f610ffd28f00c7db84aaa0ddc4f7904100486cf4"
+    }
+  ],
+  "scope": "synthetic fixed-input dependency control-flow model only"
+}

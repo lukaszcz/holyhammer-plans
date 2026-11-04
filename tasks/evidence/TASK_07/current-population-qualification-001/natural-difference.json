@@ -1,0 +1,31 @@
+{
+  "candidate_sha256": "d83d36cec68b6cfbc3df14d862cef44e53f307049d1e353a85ff94ef311012c3",
+  "comparison": {
+    "candidate": {
+      "candidate_count": 27672,
+      "develop_count": 28307,
+      "equal": false,
+      "first_difference": 21
+    },
+    "context": {
+      "candidate_count": 1,
+      "develop_count": 1,
+      "equal": false,
+      "first_difference": 0
+    },
+    "ranking": {
+      "candidate_count": 8,
+      "develop_count": 8,
+      "equal": false,
+      "first_difference": 0
+    },
+    "raw": {
+      "candidate_count": 29184,
+      "develop_count": 30128,
+      "equal": false,
+      "first_difference": 110
+    }
+  },
+  "develop_sha256": "ac83ded9074bb8b17341ec22cf32fd72b65dba267c74bf75adacda7b1f434864",
+  "scope": "ordered evidence comparison, not population qualification"
+}

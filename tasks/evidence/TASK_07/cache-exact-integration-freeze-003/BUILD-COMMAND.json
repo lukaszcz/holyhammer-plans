@@ -1,0 +1,12 @@
+[
+  "/usr/bin/python3",
+  "-B",
+  "-c",
+  "import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); b=p.read_bytes(); hashlib.sha256(b).hexdigest()==sys.argv[2] or sys.exit(\"entry differs\"); sys.argv=[str(p)]+sys.argv[3:]; exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+  "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-exact-integration-runner-002/entry.py",
+  "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+  "launch",
+  "a70a90d6ae017eb9f101eba2328aeb26c1e43bca00f46d3fa268368ac8b192cf",
+  "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-exact-integration-freeze-003/AUTHORITY.json",
+  "2dbd0060044faf306ad9a5112c0730e401030b1c36f47c8e22349501b9bd0ea4"
+]

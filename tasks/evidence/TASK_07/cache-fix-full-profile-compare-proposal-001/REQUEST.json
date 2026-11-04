@@ -1,0 +1,40 @@
+{
+  "candidate": {
+    "completion": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-profile-owner-candidate-002/COMPLETED.json",
+      "sha256": "bb642a837eaa114185e08c675d8c0bd343cc76fa2e75e042e7ed3a3c0167b792"
+    },
+    "directory": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-candidate-006",
+    "identities": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-candidate-006/IDENTITIES.json",
+      "sha256": "f1534731a1480a5d2a03f8091875cf8b35358cc30ed828cf7730d780055925bb"
+    },
+    "matrix": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-candidate-006/MATRIX-CHECKS.json",
+      "sha256": "1bf971e8bf00ee2fe4c96713428e71911f153ec64497bf388c5e9d26497956c1"
+    },
+    "owner_exit": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-profile-owner-candidate-002/EXIT.json",
+      "sha256": "a3459f995e68d0074f08f40744190cd2f41adae85ebe1923eea1722e2daacf00"
+    }
+  },
+  "reference": {
+    "completion": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-profile-owner-reference-002/COMPLETED.json",
+      "sha256": "46756bd4f713669a80d0c4c78d061012581bf6ac115f2a6f26a6f1f599908e0f"
+    },
+    "directory": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-develop-003",
+    "identities": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-develop-003/IDENTITIES.json",
+      "sha256": "f1534731a1480a5d2a03f8091875cf8b35358cc30ed828cf7730d780055925bb"
+    },
+    "matrix": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/direct-comparison-develop-003/MATRIX-CHECKS.json",
+      "sha256": "74d087aa71ae9890f30d883c71d2af357f0e6dcd4bd333157e4cb654ae0af33d"
+    },
+    "owner_exit": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-profile-owner-reference-002/EXIT.json",
+      "sha256": "6bb17b7d9308787d8e1ecd381bc129c822e93a3077696c5b50bb0ad85c0df0da"
+    }
+  }
+}

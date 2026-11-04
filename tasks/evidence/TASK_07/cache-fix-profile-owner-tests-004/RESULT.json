@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_profile_consumer"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-composite-tools-001",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "before": {
+    "profile_consumer_owner.py": "76b5ea2b2476102bd1454416dfb52ed8080c9cde0d058b0722f76f46b68008de",
+    "profile_consumer_inner.py": "7d32d138a97b43b258cbd8f48e01dfbfeb24c368dccaa59bd9d5193a46befc8e",
+    "test_profile_consumer.py": "906e9c081094885a822115aeffc8b5475e1a38da0c3ab6c0face314bed2ff66c",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "after": {
+    "profile_consumer_owner.py": "76b5ea2b2476102bd1454416dfb52ed8080c9cde0d058b0722f76f46b68008de",
+    "profile_consumer_inner.py": "7d32d138a97b43b258cbd8f48e01dfbfeb24c368dccaa59bd9d5193a46befc8e",
+    "test_profile_consumer.py": "906e9c081094885a822115aeffc8b5475e1a38da0c3ab6c0face314bed2ff66c",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "exit": 0,
+  "output_sha256": "9a3732d1428350facaf7054b90e44bfa60264207f75d8168c05e874373b68404"
+}

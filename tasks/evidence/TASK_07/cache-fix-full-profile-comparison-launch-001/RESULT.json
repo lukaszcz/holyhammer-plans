@@ -1,0 +1,32 @@
+{
+  "after": {
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "request": "a4d9886532e2ac4bf0b34fd111e6ff0c16912b2612b80d5bbd5e3f33d9ae93b4",
+    "script": "1eee3651fef998270d8ea7a5446a72b49ca092927c5e3269973614987a6b8051"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); b=p.read_bytes();\nif hashlib.sha256(b).hexdigest()!=sys.argv[2]: raise SystemExit(\"source hash mismatch\")\nsys.argv=[str(p)]+sys.argv[3:]; exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-full-profile-tools-001/compare.py",
+    "1eee3651fef998270d8ea7a5446a72b49ca092927c5e3269973614987a6b8051",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-full-profile-compare-proposal-001/REQUEST.json",
+    "a4d9886532e2ac4bf0b34fd111e6ff0c16912b2612b80d5bbd5e3f33d9ae93b4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/cache-fix-full-profile-comparison-001.json"
+  ],
+  "before": {
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "request": "a4d9886532e2ac4bf0b34fd111e6ff0c16912b2612b80d5bbd5e3f33d9ae93b4",
+    "script": "1eee3651fef998270d8ea7a5446a72b49ca092927c5e3269973614987a6b8051"
+  },
+  "environment": {
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "report_sha256": "45315988462dc4583bb6ff5579e8e8e2de9a45d5a09bfa036fe22938357ec6c0",
+  "returncode": 0,
+  "unchanged": true
+}
