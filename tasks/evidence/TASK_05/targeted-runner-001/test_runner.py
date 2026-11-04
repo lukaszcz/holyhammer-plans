@@ -1,0 +1,122 @@
+import hashlib,json,sys,tempfile,types,unittest
+from pathlib import Path
+from unittest.mock import patch
+HERE=Path(__file__).resolve().parent
+p=HERE/'runner.py';data=p.read_bytes()
+assert hashlib.sha256(data).hexdigest()=='11b39467024f79c7668577e18536dc4d55bec378032c2515b32c2c33d389d818'
+m=types.ModuleType('targeted_test');m.__file__=str(p);exec(compile(data,str(p),'exec'),m.__dict__)
+class Targeted(unittest.TestCase):
+ def test_config_setup_then_unset_environment_and_manifest(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp); work=root/'work'; out=root/'out'; work.mkdir();out.mkdir()
+   setup=out/'config-setup';setup.mkdir()
+   with patch.multiple(m,WORK=work,OUT=out):
+    env={'HOLDIR':'/wrong','PATH':'/usr/bin','HOL4_HAMMER_DIR':'/old'}
+    cwd,argv,_,info=m.command('config-setup',env,setup)
+    fixture=setup/'fixture'; manifest=json.loads((fixture/'inventory.json').read_text())
+    self.assertEqual([x['name'] for x in manifest['entries']],['list','arithmetic','missing'])
+    self.assertEqual(manifest['entries'][0]['loadability'],{'kind':'unverified'})
+    self.assertEqual(manifest['coverage']['srcfiles'],['arithmetic','list'])
+    self.assertEqual(env['HOLDIR'],str(fixture/'holdir'))
+    self.assertEqual(info['manifest'],m.digest(fixture/'inventory.json'))
+    with self.assertRaisesRegex(ValueError,'not complete'):
+     m.command('unset',env,root)
+    (setup/'COMPLETED.json').write_text('{}')
+    env={'HOLDIR':'/wrong','HOL4_HAMMER_DIR':'/old'}
+    with patch.object(m,'verify_setup',return_value={}):
+     cwd,argv,_,_=m.command('unset',env,root)
+    self.assertNotIn('HOLDIR',env);self.assertNotIn('HOL4_HAMMER_DIR',env)
+    self.assertEqual(env['HHCONFIG_TEST_UNSET_OS_HOLDIR'],'1')
+    self.assertEqual(env['PATH'],str(fixture/'path'))
+ def test_exclusive_preflight_failure_has_no_child(self):
+  with tempfile.TemporaryDirectory() as temp:
+   out=Path(temp)/'out';argv=['runner.py','--phase','unset','--runner-sha256','0'*64,
+    '--authority',str(Path(temp)/'missing'),'--authority-sha256','0'*64]
+   with patch.multiple(m,OUT=out,VERIFIED_RUNNER_SHA256='0'*64,create=True),patch.object(sys,'argv',argv):
+    with self.assertRaises(ValueError):m.main()
+    d=out/'unset';self.assertTrue((d/'STARTED.json').is_file())
+    self.assertTrue((d/'FAILED.json').is_file());self.assertFalse((d/'PID.json').exists())
+    with self.assertRaises(FileExistsError):m.main()
+ def test_stage_rejects_symlink(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);stage=root/'stage';stage.mkdir();(stage/'link').symlink_to(root)
+   with patch.object(m,'FAULT',stage):
+    with self.assertRaisesRegex(ValueError,'symlink'):m.stage_files()
+ def test_missing_markers_and_runtime_drift_rejected(self):
+  with tempfile.TemporaryDirectory() as temp:
+   d=Path(temp); log=d/'output.log'
+   log.write_text('child has no HOLDIR environment variable ... OK\n')
+   with self.assertRaisesRegex(ValueError,'marker'):m.validate_output('unset',d)
+   log.write_text('child has no HOLDIR environment variable ... OK\n'
+                  'evaluation coverage uses the compiled HOL root ... OK\n')
+   m.validate_output('unset',d)
+   before={k:{} for k in ('source','untracked','library','bootstrap','tools',
+                          'env','inputs','generated','stage','fixture','status')}
+   after=dict(before);after['bootstrap']={'changed':True}
+   with self.assertRaisesRegex(ValueError,'bootstrap'):
+    m.verify_after(before,after,'unset')
+ def test_fault_requires_all_modes_and_matching_hashes(self):
+  with tempfile.TemporaryDirectory() as temp:
+   d=Path(temp);(d/'output.log').write_text('controller completed\n')
+   modes=d/'modes';modes.mkdir()
+   (modes/'COMPLETED.json').write_text(json.dumps({'before':{},'after':{}}))
+   for mode in ('before','reserved','writing','written','writefail','closefail'):
+    log=modes/(mode+'.log');log.write_text('instrumented debug fault '+mode+' OK\n')
+    (modes/(mode+'.json')).write_text(json.dumps({'exit':0,'log_sha256':m.digest(log)}))
+   m.validate_output('fault-run',d)
+   log=modes/'closefail.log'; receipt=modes/'closefail.json'
+   for value in ('instrumented debug fault closefail FAILED\nunrelated OK\n',
+                 'instrumented debug fault closefail\nunrelated OK\n',
+                 'instrumented debug fault closefail OK\n'*2):
+    log.write_text(value);receipt.write_text(json.dumps({'exit':0,'log_sha256':m.digest(log)}))
+    with self.assertRaisesRegex(ValueError,'fault mode incomplete'):
+     m.validate_output('fault-run',d)
+ def test_marker_cannot_be_duplicated(self):
+  with tempfile.TemporaryDirectory() as temp:
+   d=Path(temp);(d/'output.log').write_text(
+    'concurrent debug output allocation passed\n'*2+
+    'failed debug output write cleanup passed\n')
+   with self.assertRaisesRegex(ValueError,'duplicate marker'):
+    m.validate_output('concurrent-run',d)
+ def test_setup_receipts_bind_fixture_and_output(self):
+  with tempfile.TemporaryDirectory() as temp:
+   out=Path(temp);d=out/'config-setup';d.mkdir();root=d/'fixture';m.fixture(root)
+   (d/'output.log').write_text('dump reports provenance ... OK\n')
+   names=('STARTED.json','PREFLIGHT.json','PID.json','output.log',
+          'SAMPLES.json','EXIT.json','AFTER.json')
+   for name in names:
+    if name!='output.log': (d/name).write_text('{}')
+   fake=types.SimpleNamespace(clean=lambda x:True)
+   with patch.object(m,'OUT',out):
+    (d/'AFTER.json').write_text(json.dumps({'fixture':m.fixture_files()}))
+    (d/'COMPLETED.json').write_text(json.dumps({'phase':'config-setup',
+      'receipts':{n:m.digest(d/n) for n in names}}))
+    m.verify_setup(fake)
+    (root/'inventory.json').write_text('tampered')
+    with self.assertRaisesRegex(ValueError,'fixture drift'):m.verify_setup(fake)
+    (d/'PID.json').unlink()
+    with self.assertRaises(FileNotFoundError):m.verify_setup(fake)
+ def test_missing_predecessor_fails_closed(self):
+  with tempfile.TemporaryDirectory() as temp, patch.object(m,'OUT',Path(temp)):
+   with self.assertRaisesRegex(ValueError,'predecessor not complete'):
+    m.verify_predecessor(None,'fault-run')
+ def test_concurrent_predecessor_rejects_substituted_executable(self):
+  with tempfile.TemporaryDirectory() as temp:
+   root=Path(temp);out=root/'out';d=out/'concurrent-build';d.mkdir(parents=True)
+   work=root/'work'; target=work/'src/holyhammer/debug-output-test/selftest.exe'
+   target.parent.mkdir(parents=True);target.write_bytes(b'original')
+   rel=str(target.relative_to(work));generated={rel:{'sha256':m.digest(target)}}
+   after={'generated':generated,'stage':{},'fixture':{},'bootstrap':{},'source':{},'tools':{}}
+   names=('STARTED.json','PREFLIGHT.json','PID.json','output.log',
+          'SAMPLES.json','EXIT.json','AFTER.json')
+   for n in names:(d/n).write_text(json.dumps(after) if n=='AFTER.json' else '{}')
+   (d/'COMPLETED.json').write_text(json.dumps({'phase':'concurrent-build',
+    'receipts':{n:m.digest(d/n) for n in names}}))
+   base=types.SimpleNamespace(clean=lambda _:True,generated_inventory=lambda:generated,
+    bootstrap_identities=lambda _:{},source_authority=lambda:{},tool_identities=lambda:{})
+   with patch.multiple(m,OUT=out,WORK=work,stage_files=lambda:{},fixture_files=lambda:{}):
+    m.verify_predecessor(base,'concurrent-run')
+    target.write_bytes(b'substituted')
+    with self.assertRaisesRegex(ValueError,'executable drift'):
+     m.verify_predecessor(base,'concurrent-run')
+if __name__=='__main__':unittest.main()

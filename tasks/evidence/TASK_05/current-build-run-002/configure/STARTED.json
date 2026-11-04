@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/current-build-runner-002/launch.py",
+    "--runner-sha256",
+    "80ead27b58eaace02c804ac77d0bdf380b8feca106f1fe8faa9cf4bc313ad1d3",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/current-build-authority-002.json",
+    "--authority-sha256",
+    "c8d4356a5d20271b65f02cb5873b3b36cad3c96d2470b84888ee677597ff2f3c",
+    "--stage",
+    "configure"
+  ],
+  "monotonic_ns": 6232854099658632,
+  "scope": "attempt reserved; no child launched",
+  "stage": "configure",
+  "wall_ns": 1793758387869914951
+}

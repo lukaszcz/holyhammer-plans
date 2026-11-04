@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/z3style-runner-001/launch.py",
+    "--runner-sha256",
+    "5d2ff56af737c5a2b9330f2ff3e7d3ac3b3f695059bd84e291b7daf32ec2a9cb",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/z3style-authority-001.json",
+    "--authority-sha256",
+    "be6705ae842acec71623388cf790a6e3134336615e17041a9c6121f6c3802401",
+    "--stage",
+    "integration"
+  ],
+  "monotonic_ns": 6239229195903556,
+  "scope": "attempt reserved; no child launched",
+  "stage": "integration",
+  "wall_ns": 1793764762966159794
+}

@@ -1,0 +1,165 @@
+hhLamTrans does not pollute the term grammar ...                             OK
+state directory ...                                                          OK
+comment and assignment parsing ...                                           OK
+user config overrides system config and environment ...                      OK
+environment key mangling ...                                                 OK
+built-in default ...                                                         OK
+system configuration ...                                                     OK
+integer configuration ...                                                    OK
+Boolean configuration ...                                                    OK
+path configuration ...                                                       OK
+learning configuration paths and overrides ...                               OK
+learning snapshot opens no user journal ...                                  OK
+option config overrides option environment ...                               OK
+runtime option overrides config ...                                          OK
+unknown option is a descriptive HOL_ERR ...                                  OK
+unparsable option is a descriptive HOL_ERR ...                               OK
+integer overflow is a descriptive HOL_ERR ...                                OK
+failed validation preserves the runtime value ...                            OK
+provers are registry-validated at set time ...                               OK
+unknown unset option is a HOL_ERR ...                                        OK
+malformed learning Booleans are rejected ...                                 OK
+malformed and range-invalid commit intervals are rejected ...                OK
+malformed and range-invalid compaction values are rejected ...               OK
+learning snapshots are immutable captures ...                                OK
+learning settings do not change schedule options ...                         OK
+evaluation hammer settings exclude interactive learning ...                  OK
+filter vocabulary accepts '' ...                                             OK
+filter vocabulary accepts 'knn' ...                                          OK
+filter vocabulary accepts 'mepo' ...                                         OK
+filter vocabulary accepts 'mash' ...                                         OK
+filter vocabulary accepts 'mesh' ...                                         OK
+filter vocabulary accepts 'none' ...                                         OK
+filter vocabulary rejects unknown names ...                                  OK
+format vocabulary is validated at set time ...                               OK
+type encoding vocabulary is validated at set time ...                        OK
+lambda vocabulary is validated at set time ...                               OK
+snapshot parses values and computes slices ...                               OK
+snapshot assigns reconstruction timeouts ...                                 OK
+hh_params reports all four provenance layers ...                             OK
+timeout = 23 (set) -- overall wall-clock budget in seconds
+max_proofs = 4 (default) -- maximum number of reconstructed proofs
+provers = e vampire zipperposition (default) -- provers eligible for scheduling
+slices = 0 (default) -- schedule length (0 means 24 times cores)
+cores = 3 (config) -- worker count (0 means detected processor count)
+filter = none (env) -- schedule-wide premise filter override (empty means per-slice)
+max_facts = 17 (set) -- fact cap (empty means the per-slice default)
+format = tf0 (set) -- schedule-wide format override (empty means per-slice)
+type_enc = mono_native (set) -- schedule-wide type encoding override (empty means per-slice)
+lam_trans = lifting (set) -- schedule-wide lambda translation override (empty means per-slice)
+mono_iters = 4 (set) -- monomorphization rounds
+mono_instances = 77 (set) -- new monomorphization-instance cap
+minimize = off (set) -- minimize reconstructed proofs
+preplay_timeout = 2.5 (set) -- proof reconstruction timeout in seconds
+minimize_timeout = 3.5 (set) -- proof minimization timeout in seconds
+cache = yes (set) -- enable the result cache
+cache_dir = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-001/config-setup/fixture/state/cache (default) -- result cache directory
+cache_max_entries = 100000 (default) -- maximum cached result count
+debug_dir = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-001/config-setup/fixture/debug (set) -- directory for retained prover output
+set_timeout updates the runtime option ...                                   OK
+hh_unset restores config precedence ...                                      OK
+provers are registry-validated at snapshot time ...                          OK
+learning validation is independent of schedule validation ...                OK
+schedule validation is independent of learning validation ...                OK
+registered prover lists round-trip ...                                       OK
+new option defaults preserve per-slice values ...                            OK
+configuration executable discovery ...                                       OK
+configuration overrides the built-in default ...                             OK
+environment is effective after config removal ...                            OK
+learning environment overrides are independent ...                           OK
+prover environment executable discovery ...                                  OK
+PATH executable discovery ...                                                OK
+missing direct executable does not enter PATH search ...                     OK
+missing direct executable preserves later PATH names ...                     OK
+missing direct executable preserves installation names ...                   OK
+direct executable is discovered after appearing ...                          OK
+removed direct executable becomes absent ...                                 OK
+state-directory installation discovery ...                                   OK
+newest system installation is preferred ...                                  OK
+install search precedes user installation ...                                OK
+older installation is not selected ...                                       OK
+legacy flat installation discovery ...                                       OK
+versioned installation precedes the legacy layout ...                        OK
+dump reports provenance ...                                                  OK
+proc stat identifies zombies conservatively ...                              OK
+HO classifier hand-labelled fixtures ...                                     OK
+HO classifier beta-eta invariant ...                                         OK
+fresh-symbol classifier fixtures ...                                         OK
+fresh-symbol classifier beta invariant ...                                   OK
+SRCFILES corpus parser ...                                                   OK
+coverage check records discrepancy ...                                       OK
+hhEval: adding 1 theories absent from sigobj/SRCFILES
+stdlib corpus explicitly adds discrepancy ...                                OK
+journal null-field round trip ...                                            OK
+journal populated-field round trip ...                                       OK
+journal append flushes both lines ...                                        OK
+resume complete journal ...                                                  OK
+resume ignores a truncated final journal record ...                          OK
+resume partial journal ...                                                   OK
+resume empty journal ...                                                     OK
+resume retries harness errors ...                                            OK
+resume retries cells whose prover never ran ...                              OK
+resume ignores a truncated journal record mid-file ...                       OK
+condition serialization ...                                                  OK
+ensemble selector spelling round trips ...                                   OK
+selector grammar rejects suffixes and missing counts ...                     OK
+Sched condition serialization ...                                            OK
+PerSlice Sched condition serialization ...                                   OK
+PerSlice is rejected for non-Sched engines ...                               OK
+Sched condition requires reconstruction ...                                  OK
+Sched journal round trip ...                                                 OK
+Sched journal emits engine, HO, fresh, and exact winner fields ...           OK
+checked-in v1 journal remains readable ...                                   OK
+real Phase 1 v2 journal excerpt remains readable ...                         OK
+actual Phase 2 S30-v3 journal excerpt remains readable ...                   OK
+resume accepts mixed v1/v2/v3/v4 journals ...                                OK
+run header writer ...                                                        OK
+resume rejects changed conditions with the same ID ...                       OK
+resume rejects changed sampling and corpus ...                               OK
+resume rejects changed runtime hammer options ...                            OK
+resume rejects headers without hammer settings ...                           OK
+sample one selects every goal ...                                            OK
+sample selection is deterministic ...                                        OK
+invalid sample factor is rejected ...                                        OK
+goal partitions are disjoint and exhaustive ...                              OK
+invalid goal partitions are rejected ...                                     OK
+empty and duplicate worker goal inventories are rejected ...                 OK
+worker script preserves runtime hammer options ...                           OK
+worker script preserves the default monomorph cap ...                        OK
+worker script is in isolated evaluation scratch ...                          OK
+worker script loads hhEval ...                                               OK
+worker script initializes the simp-data exporter ...                         OK
+worker script loads its selected theory inventory ...                        OK
+worker script establishes an isolated current theory ...                     OK
+worker script reflects condition settings ...                                OK
+worker script calls eval_thy ...                                             OK
+report writes both output files ...                                          OK
+report condition counts and quantiles ...                                    OK
+report second prover counts ...                                              OK
+report schedule counts and total-time quantiles ...                          OK
+report portfolio union and unique solves ...                                 OK
+report includes per-theory markdown table ...                                OK
+report HO subset arithmetic and slice contributions ...                      OK
+report seen/fresh arithmetic and filter keys ...                             OK
+report labels every one-shot ensemble filter ...                             OK
+slice contributions distinguish filter-only collisions ...                   OK
+report schedule distributions ...                                            OK
+report schedule versus union comparison ...                                  OK
+hhEval smoke retains twelve legacy prover goals and one schedule goal ...    OK
+hhEval smoke covers every pinned prover four times ...                       OK
+hhEval smoke adds one goal for every ensemble filter ...                     OK
+hhEval reads a complete immutable Phase 2 anchor manifest ...                OK
+hhEval accepts the complete certified f258 anchor tuple ...                  OK
+hhEval rejects every mixed or unknown anchor tuple ...                       OK
+hhEval validates the exact tracked journal certificate ...                   OK
+hhEval rejects an altered certificate member digest ...                      OK
+hhEval rejects an unsafe certificate member path ...                         OK
+hhEval rejects a duplicate certificate member ...                            OK
+hhEval rejects a malformed certificate separator ...                         OK
+hhEval anchor fixture retains faithful accepted journal rows ...             OK
+hhEval anchor fixture records exact historical provenance ...                OK
+hhEval manifest profiles match Task13 internally paired rows ...             OK
+hhEval requires zero Task13 premise and key divergence ...                   OK
+hhEval manifest first eight rows match Task13 full commands ...              OK
+hhEval rejects an unproven extra historical anchor ...                       OK
+hhEval compares identical immutable anchor inventories ...                   OK

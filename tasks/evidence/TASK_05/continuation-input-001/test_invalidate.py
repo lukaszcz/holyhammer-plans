@@ -1,0 +1,42 @@
+import hashlib, json, tempfile, types, unittest
+from pathlib import Path
+from unittest.mock import patch
+HERE=Path(__file__).resolve().parent
+p=HERE/'invalidate.py'; b=p.read_bytes()
+assert hashlib.sha256(b).hexdigest()=='b9ca7d0c15560897e69adfc67d821d9201cf0e9f5ca141573d655035a868e3cb'
+m=types.ModuleType('invalidate'); m.__file__=str(p)
+exec(compile(b,str(p),'exec'),m.__dict__)
+class Tests(unittest.TestCase):
+ def setup_fixture(self, root):
+  work=root/'work'; here=root/'input'; here.mkdir(); output=root/'output'
+  gen={}
+  for name in m.NAMES:
+   path=work/m.BASE/name; path.parent.mkdir(parents=True,exist_ok=True)
+   path.write_bytes(name.encode()); gen[m.BASE+name]={'kind':'file','sha256':m.sha(path.read_bytes())}
+  so=work/m.BASE/'hhMonotonic.so'; so.write_bytes(b'library')
+  frozen={'commit':'commit','tree':'tree','status':'status','source':'source',
+          'generated':gen,'untracked_sha256':m.sha(b'library')}
+  data=json.dumps(frozen).encode(); (here/'INPUT.json').write_bytes(data)
+  runner=root/'runner.py'; runner.write_text('')
+  return work,here,output,runner,frozen,data
+ def execute(self, drift=False):
+  with tempfile.TemporaryDirectory() as temp:
+   work,here,output,runner,frozen,data=self.setup_fixture(Path(temp))
+   if drift: (work/m.BASE/m.NAMES[0]).write_bytes(b'changed')
+   fake={'git':lambda *args: ({'rev-parse':lambda: (frozen['tree'] if args[1]=='HEAD^{tree}' else frozen['commit']).encode(), 'status':lambda:b'status'}[args[0]]()),
+         'source_authority':lambda:'source','generated_inventory':lambda:frozen['generated'],
+         'digest':lambda p:m.sha(p.read_bytes())}
+   def fake_exec(code,g): g.update(fake)
+   with patch.multiple(m,WORK=work,HERE=here,OUTPUT=output,RUNNER=runner,
+       INPUT_SHA=m.sha(data),RUNNER_SHA=m.sha(b'')), patch('builtins.exec',side_effect=fake_exec):
+    if drift:
+     with self.assertRaises(ValueError): m.main()
+     self.assertTrue((output/'FAILED.json').exists())
+     self.assertTrue(all((work/m.BASE/n).exists() for n in m.NAMES))
+    else:
+     m.main(); self.assertTrue((output/'COMPLETED.json').exists())
+     self.assertTrue(all(not (work/m.BASE/n).exists() for n in m.NAMES))
+     self.assertEqual((output/'original-00').read_bytes(),m.NAMES[0].encode())
+ def test_success_preserves_before_removal(self): self.execute()
+ def test_drift_stops_before_any_removal(self): self.execute(True)
+if __name__=='__main__': unittest.main()

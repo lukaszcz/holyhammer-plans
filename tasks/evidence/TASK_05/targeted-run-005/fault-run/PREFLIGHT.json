@@ -1,0 +1,29 @@
+{
+  "authority_sha256": "f2cc04a26ec464b5c778cb3cb8bc013d5613bbda3be832329015dbeb26f18639",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/task05-debug-fault/run.py",
+    "--stage",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/task05_debug_fault_001",
+    "--manifest-sha256",
+    "314c4a29932b9f5be380e48729c1bfb94ce1bda35f0bfa95dc73d5b18863d95c",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-005/fault-run/modes"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/task05_debug_fault_001",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HOL4_EPROVER_EXECUTABLE": "/home/lukasz/.hol4/hammer/provers/e-3.2/arm64-linux/eprover",
+    "HOL4_Z3_EXECUTABLE": "/home/lukasz/.local/bin/z3_tptp-4.11.2",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002",
+    "HOME": "/home/lukasz",
+    "LC_ALL": "C",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "TZ": "UTC"
+  },
+  "fixture": {},
+  "timeout": 900
+}

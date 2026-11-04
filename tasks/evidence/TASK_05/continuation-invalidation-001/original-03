@@ -1,0 +1,17 @@
+$(HOLDIR)/sigobj/Context
+$(HOLDIR)/sigobj/Exn
+$(HOLDIR)/sigobj/Overlay
+$(HOLDIR)/sigobj/Parse
+$(HOLDIR)/sigobj/Theory
+$(HOLDIR)/sigobj/boolTheory
+$(HOLDIR)/sigobj/testutils
+$(HOLDIR)/src/holyhammer/hhConfig
+$(HOLDIR)/src/holyhammer/hhLearn
+$(HOLDIR)/src/holyhammer/hhLearnSession
+$(HOLDIR)/src/holyhammer/hhPosixFS
+$(HOLDIR)/src/holyhammer/hhReadiness
+$(HOLDIR)/src/holyhammer/hhReadinessMetrics
+$(HOLDIR)/src/holyhammer/hhSelftestDirectory
+$(HOLDIR)/src/holyhammer/hhTheoryInventory
+$(HOLDIR)/src/holyhammer/readiness-lifecycle-selftest
+$(HOLDIR)/src/holyhammer/readiness-lifecycle-selftest.sml

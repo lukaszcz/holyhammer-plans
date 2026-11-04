@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/task05-debug-fault/run.py", line 199, in <module>
+    main()
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/task05-debug-fault/run.py", line 174, in main
+    raise RuntimeError(mode + ' child failed: ' + str(code))
+RuntimeError: before child failed: 1

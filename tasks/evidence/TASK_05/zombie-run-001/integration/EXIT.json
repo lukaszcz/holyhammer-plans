@@ -1,0 +1,59 @@
+{
+  "clock_monitor": {
+    "detected_jump": false,
+    "error": null,
+    "final_sample": true,
+    "initial_sample": true,
+    "max_delta_limit_ns": 5000000,
+    "max_delta_ns": 6069,
+    "max_gap_limit_ns": 2000000000,
+    "max_gap_ns": 54244830,
+    "max_sample_limit_ns": 20000000,
+    "max_sample_ns": 11650,
+    "poll_seconds": 0.05,
+    "reference": "CLOCK_MONOTONIC_RAW",
+    "samples": 3118,
+    "stable": true
+  },
+  "error": null,
+  "group_clean": true,
+  "interrupted_signal": null,
+  "observed_live_or_unknown_descendants": [],
+  "pid": 341,
+  "reaped_descendants": [
+    {
+      "normal_zero_exit": false,
+      "pid": 5119,
+      "raw_wait_status": 9,
+      "status": -9
+    },
+    {
+      "normal_zero_exit": false,
+      "pid": 5120,
+      "raw_wait_status": 9,
+      "status": -9
+    },
+    {
+      "normal_zero_exit": true,
+      "pid": 5131,
+      "raw_wait_status": 0,
+      "status": 0
+    },
+    {
+      "normal_zero_exit": true,
+      "pid": 5143,
+      "raw_wait_status": 0,
+      "status": 0
+    },
+    {
+      "normal_zero_exit": true,
+      "pid": 5155,
+      "raw_wait_status": 0,
+      "status": 0
+    }
+  ],
+  "returncode": 1,
+  "surviving_group_after_leader": true,
+  "timeout": false,
+  "wall_seconds": "156.19349177088588"
+}

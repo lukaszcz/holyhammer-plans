@@ -1,0 +1,62 @@
+{
+  "configure": {
+    "input_sha256": "f352f7764ebafbc0f77263531967a3e0b95ed8a46dffe7adf4138753c59d957c",
+    "invalidation_completed_sha256": "c8153c67a5afbcaf121211d0e80ae73d832ed18d5c4bf06dd6c723d77709a712"
+  },
+  "launch_capacity": {
+    "cgroups": [
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "6483165184",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "71130296320",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1003.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "71131320320",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice"
+      },
+      {
+        "cpu.max": null,
+        "memory.current": null,
+        "memory.high": null,
+        "memory.max": null,
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "disk_available": 169249505280,
+    "initial": true,
+    "memory_available": 63216996352,
+    "monotonic_ns": 6235352815125765,
+    "rlimits": {
+      "RLIMIT_AS": [
+        -1,
+        -1
+      ],
+      "RLIMIT_DATA": [
+        -1,
+        -1
+      ],
+      "RLIMIT_NOFILE": [
+        1024,
+        1048576
+      ],
+      "RLIMIT_NPROC": [
+        468518,
+        468518
+      ]
+    },
+    "stage": "integration",
+    "wall_ns": 1793760886585381538
+  }
+}

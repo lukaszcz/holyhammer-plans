@@ -1,0 +1,112 @@
+{
+  ".hol/locks/hhDebugFault.uo.lock": {
+    "kind": "file",
+    "mode": 384,
+    "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  ".hol/locks/hhProver.ui.lock": {
+    "kind": "file",
+    "mode": 384,
+    "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  ".hol/locks/hhProver.uo.lock": {
+    "kind": "file",
+    "mode": 384,
+    "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  ".hol/locks/selftest.exe.lock": {
+    "kind": "file",
+    "mode": 384,
+    "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  ".hol/locks/selftest.uo.lock": {
+    "kind": "file",
+    "mode": 384,
+    "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8"
+  },
+  ".hol/make-deps/hhDebugFault.sml.d": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".hol/make-deps/hhProver.sig.d": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".hol/make-deps/hhProver.sml.d": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "4dded6c43f46fa12fe518ac96c7894311fb34f47d02b68d1aae0911f57ff4f1a"
+  },
+  ".hol/make-deps/selftest.sml.d": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "6375486134e00e646c06ebaeda1d1d6829cd654ceee79d0de40c77f1122fae28"
+  },
+  ".hol/objs/hhDebugFault.ui": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".hol/objs/hhDebugFault.uo": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "96dfb85e7856127dff72a9e31daa5041b4c5ba5bc611f449f64ab975f9bf5935"
+  },
+  ".hol/objs/hhProver.ui": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "4ebbfb60e6a979b8e90b885b51cb733b256e6e655ae6c45fabc959ebd6cd85f5"
+  },
+  ".hol/objs/hhProver.uo": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "ee0598d8dc7349849ffc66ddbf09b2037ac55a20a5bdc2ad5b27c797674913fd"
+  },
+  ".hol/objs/selftest.ui": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  ".hol/objs/selftest.uo": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "4842fc80595b001ebf745a095ce680c44d048081fc28e7e0a3ba937ffc59e5ca"
+  },
+  "Holmakefile": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "826c88b060b050465f6e2d45734231f128ab5861611a77e384f8ac6aa026542e"
+  },
+  "MANIFEST.json": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "f2c7306acdbe0932e02f5c242d772e89495c6acdfef6d15366e3e3ca4c7cd3c3"
+  },
+  "hhDebugFault.sml": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "88728b5664f807254a8cef7fb3d58f26ddd993e905f24ff514808adffdebae43"
+  },
+  "hhProver.sig": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "8fe75d5080912e33600aaa9b7bf8c376d6f9fc6e32435d4ee8136c7bf3f627b4"
+  },
+  "hhProver.sml": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "0f2ac2dd47155263057b35c4816ea95734f9e88cdebc4b39784a564810fc016c"
+  },
+  "selftest.exe": {
+    "kind": "file",
+    "mode": 509,
+    "sha256": "42cb72cf071a19b31d2158105a47251bdbc2bddae5e532c3cf8bc300b70e32fa"
+  },
+  "selftest.sml": {
+    "kind": "file",
+    "mode": 436,
+    "sha256": "5f677f0b55194ce07a4ed2e64f0962579e8b93a24a05b8cb818d37fb1b52d99e"
+  }
+}

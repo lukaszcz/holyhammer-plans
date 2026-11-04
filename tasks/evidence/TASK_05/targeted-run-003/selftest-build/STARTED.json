@@ -1,0 +1,15 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/targeted-runner-003/launch.py",
+    "--phase",
+    "selftest-build",
+    "--runner-sha256",
+    "7948e270dd2d52d77395fbf1e4d43e4972e37e73d1fb0b5a264e220fdf888e50",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/targeted-selftest-build-authority-003.json",
+    "--authority-sha256",
+    "2f25963665d23cd5aecf2b3316a03576b83965aede15381305580c5a2a4e9f50"
+  ],
+  "no_child": true,
+  "phase": "selftest-build"
+}

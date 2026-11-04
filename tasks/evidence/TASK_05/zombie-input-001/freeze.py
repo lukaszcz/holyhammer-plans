@@ -1,0 +1,72 @@
+import hashlib,json,sys,stat
+from pathlib import Path
+root=Path('/home/lukasz/work/HOL/worktrees/holyhammer')
+p=root/'.agent-files/tasks/evidence/TASK_05/current-build-runner-002/runner.py'
+b=p.read_bytes(); expected='80ead27b58eaace02c804ac77d0bdf380b8feca106f1fe8faa9cf4bc313ad1d3'
+if hashlib.sha256(b).hexdigest()!=expected: raise ValueError('runner drift')
+g={'__name__':'frozen_runner','__file__':str(p)}
+exec(compile(b,str(p),'exec'),g)
+g['COMMIT']='c829302f76a441cc0f6be39025fad4ec53485a2b'
+g['TREE']='602148c95654908a3712e7f09a6ee24cf1266a1f'
+status=g['git']('status','--porcelain=v1','--untracked-files=all').decode()
+if status != '?? src/holyhammer/hhMonotonic.so\n': raise ValueError(status)
+before=g['source_authority'](); tools=g['tool_identities']()
+generated=g['generated_inventory']()
+untracked=g['WORKTREE']/'src/holyhammer/hhMonotonic.so'
+st=untracked.lstat()
+if not stat.S_ISREG(st.st_mode) or untracked.is_symlink():
+ raise ValueError('untracked library is not a regular file')
+library={'sha256':g['digest'](untracked),'mode':stat.S_IMODE(st.st_mode),
+         'resolved':str(untracked.resolve(strict=True))}
+failed=root/'.agent-files/tasks/evidence/TASK_05/current-build-run-002/integration'
+provenance={name:g['digest'](failed/name) for name in
+            ('STARTED.json','PREFLIGHT.json','RECHECK.json','PID.json','EXIT.json',
+             'FAILED.json','output.log','SAMPLES.json')}
+continuation=root/'.agent-files/tasks/evidence/TASK_05/continuation-run-001/integration'
+for name in ('STARTED.json','PREFLIGHT.json','RECHECK.json','PID.json',
+             'EXIT.json','FAILED.json','output.log','SAMPLES.json'):
+ provenance['continuation_'+name]=g['digest'](continuation/name)
+provenance['continuation_authority']=g['digest'](root/'.agent-files/tasks/evidence/TASK_05/continuation-authority-001.json')
+evidence=root/'.agent-files/tasks/evidence/TASK_05'
+for key,path in {'holdir_input':evidence/'holdir-input-001/INPUT.json',
+                 'holdir_completed':evidence/'holdir-invalidation-001/COMPLETED.json',
+                 'holdir_preserved':evidence/'holdir-invalidation-001/PRESERVED.json'}.items():
+ provenance[key]=g['digest'](path)
+zombie_run=evidence/'holdir-run-001/integration'
+for name in ('STARTED.json','PREFLIGHT.json','RECHECK.json','PID.json',
+             'EXIT.json','FAILED.json','output.log','SAMPLES.json'):
+ provenance['zombie_'+name]=g['digest'](zombie_run/name)
+provenance['zombie_authority']=g['digest'](evidence/'holdir-authority-001.json')
+provenance['freeze_sha256']=g['digest'](Path(__file__))
+provenance['configure_completed']=g['digest'](failed.parent/'configure/COMPLETED.json')
+provenance['authority']=g['digest'](root/'.agent-files/tasks/evidence/TASK_05/current-build-authority-002.json')
+result={'commit':g['COMMIT'],'tree':g['TREE'],'status':status,
+        'untracked':library, 'provenance':provenance, 'source':before,
+        'tools':tools,'env':g['execution_env'](),
+        'next_env':dict(g['execution_env'](),HOLDIR=str(g['WORKTREE'])),
+        'bootstrap':g['bootstrap_identities']('integration'),
+        'generated':generated}
+if g['source_authority']()!=before or g['tool_identities']()!=tools:
+ raise ValueError('source/tool drift during freeze')
+if g['git']('status','--porcelain=v1','--untracked-files=all').decode()!=status:
+ raise ValueError('status drift during freeze')
+st2=untracked.lstat()
+if (not stat.S_ISREG(st2.st_mode) or untracked.is_symlink() or
+    g['digest'](untracked)!=library['sha256'] or
+    stat.S_IMODE(st2.st_mode)!=library['mode'] or
+    str(untracked.resolve(strict=True))!=library['resolved']):
+ raise ValueError('so drift')
+for name, digest in provenance.items():
+ path=(evidence/'holdir-authority-001.json' if name=='zombie_authority' else
+       zombie_run/name.removeprefix('zombie_') if name.startswith('zombie_') else
+       evidence/'holdir-input-001/INPUT.json' if name=='holdir_input' else
+       evidence/'holdir-invalidation-001/COMPLETED.json' if name=='holdir_completed' else
+       evidence/'holdir-invalidation-001/PRESERVED.json' if name=='holdir_preserved' else
+       Path(__file__) if name=='freeze_sha256' else
+       root/'.agent-files/tasks/evidence/TASK_05/continuation-authority-001.json' if name=='continuation_authority' else
+       continuation/name.removeprefix('continuation_') if name.startswith('continuation_') else
+       failed.parent/'configure/COMPLETED.json' if name=='configure_completed' else
+       root/'.agent-files/tasks/evidence/TASK_05/current-build-authority-002.json' if name=='authority' else failed/name)
+ if g['digest'](path)!=digest: raise ValueError('provenance drift: '+name)
+out=Path(__file__).with_name('INPUT.json')
+with out.open('x') as f: json.dump(result,f,sort_keys=True,indent=2); f.write('\n')

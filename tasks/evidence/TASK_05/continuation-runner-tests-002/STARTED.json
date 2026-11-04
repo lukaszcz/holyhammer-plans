@@ -1,0 +1,24 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/continuation-runner-001/test_entry.py",
+    "--runner-sha256",
+    "2991779bd656326bcfc29a2c1b95a7f0d25b704273b88bf24e10aa985e367eae",
+    "--test-sha256",
+    "43f43119bfb67f7b0679c2e3c14d5866c8d214180a8f0008f62a7ac28c559665",
+    "--entry-sha256",
+    "51d65261c1ed696dcf24765927c64f2b01d737dbd5b2e3660a509abff5e23415",
+    "--output",
+    ".agent-files/tasks/evidence/TASK_05/continuation-runner-tests-002"
+  ],
+  "monotonic_ns": 6233821603899190,
+  "python": "/usr/bin/python3.12",
+  "sources": {
+    "entry": "51d65261c1ed696dcf24765927c64f2b01d737dbd5b2e3660a509abff5e23415",
+    "freeze": "1f2d56b4b09a9b3d071776089e9bc947c57c3b40ac415a3015972351da712b52",
+    "launcher": "85689c1f79bd67a72e45e3e59e660d190495ff4667aa212a18e1342ef917defa",
+    "owner": "47dc8f5d7f0937ccb9a0aafc5c7c564e9b5522d9280ccc9b86409dd80916c8f9",
+    "runner": "2991779bd656326bcfc29a2c1b95a7f0d25b704273b88bf24e10aa985e367eae",
+    "tests": "43f43119bfb67f7b0679c2e3c14d5866c8d214180a8f0008f62a7ac28c559665"
+  },
+  "wall_ns": 1793759355374155581
+}

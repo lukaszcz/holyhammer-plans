@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/holdir-runner-001/launch.py",
+    "--runner-sha256",
+    "a6458870c8686e6b79350958c80aff13f5e7eea1885ed606eb9bd194936a0ef2",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/holdir-authority-001.json",
+    "--authority-sha256",
+    "d76c8be9bf4b2489b16fe78f0d5de486624483d7cf9182a9c6f7519ed0c82a92",
+    "--stage",
+    "integration"
+  ],
+  "monotonic_ns": 6234460127588252,
+  "scope": "attempt reserved; no child launched",
+  "stage": "integration",
+  "wall_ns": 1793759993897844675
+}

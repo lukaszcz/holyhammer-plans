@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/e-runner-001/launch.py",
+    "--runner-sha256",
+    "f3a2a22c0f9cec69a6dec0e2097e7a19deed8da7e7cfc2427a945a4de169080e",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/e-authority-001.json",
+    "--authority-sha256",
+    "a92ecb4481801c71896c068efde46f79f64ec7c8e9936a51a58e499dd9fc848c",
+    "--stage",
+    "integration"
+  ],
+  "monotonic_ns": 6237539443728754,
+  "scope": "attempt reserved; no child launched",
+  "stage": "integration",
+  "wall_ns": 1793763073213984461
+}

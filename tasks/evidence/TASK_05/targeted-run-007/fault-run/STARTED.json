@@ -1,0 +1,15 @@
+{
+  "argv": [
+    ".agent-files/tasks/evidence/TASK_05/targeted-runner-007/launch.py",
+    "--phase",
+    "fault-run",
+    "--runner-sha256",
+    "57061cf2042bea00f82535450e71fdce1ec876c4ad86f756f9809eac8ff3b5c9",
+    "--authority",
+    ".agent-files/tasks/evidence/TASK_05/targeted-fault-run-authority-003.json",
+    "--authority-sha256",
+    "fcf9e9ced2fa04a114d2610b872326d7e7b52739df9fb9e8a3e86873a87b3647"
+  ],
+  "no_child": true,
+  "phase": "fault-run"
+}

@@ -1,0 +1,1499 @@
+{
+  "schema": "hhEval-summary-v1",
+  "conditions": [
+    {
+      "cond": "deps-e",
+      "regime": "bushy",
+      "selector": "deps",
+      "filter": "deps",
+      "prover": "e",
+      "timeout": 5,
+      "metrics": {
+        "goals": 5,
+        "attempted": 4,
+        "proved": 2,
+        "proved_pct": 50.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 25.0,
+        "t_prover_p50": 0.20000000000000001,
+        "t_prover_p90": 1.0,
+        "t_prover_max": 1.0
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": null
+        },
+        {
+          "subset": "non-HO",
+          "metrics": null
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": null
+        },
+        {
+          "subset": "fresh",
+          "metrics": null
+        }
+      ]
+    },
+    {
+      "cond": "deps-vampire",
+      "regime": "bushy",
+      "selector": "deps",
+      "filter": "deps",
+      "prover": "vampire",
+      "timeout": 5,
+      "metrics": {
+        "goals": 5,
+        "attempted": 4,
+        "proved": 3,
+        "proved_pct": 75.0,
+        "reconstructed": 2,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.69999999999999996,
+        "t_prover_p90": 2.0,
+        "t_prover_max": 2.0
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": null
+        },
+        {
+          "subset": "non-HO",
+          "metrics": null
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": null
+        },
+        {
+          "subset": "fresh",
+          "metrics": null
+        }
+      ]
+    },
+    {
+      "cond": "filter-collision",
+      "regime": "chainy",
+      "selector": "perslice",
+      "filter": "per-slice",
+      "prover": "collision",
+      "timeout": 19,
+      "metrics": {
+        "goals": 2,
+        "attempted": 2,
+        "proved": 2,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.40000000000000002,
+        "t_prover_p90": 0.40000000000000002,
+        "t_prover_max": 0.40000000000000002
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        },
+        {
+          "subset": "non-HO",
+          "metrics": {
+            "goals": 2,
+            "attempted": 2,
+            "proved": 2,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 50.0,
+            "t_prover_p50": 0.40000000000000002,
+            "t_prover_p90": 0.40000000000000002,
+            "t_prover_max": 0.40000000000000002
+          }
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": {
+            "goals": 2,
+            "attempted": 2,
+            "proved": 2,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 50.0,
+            "t_prover_p50": 0.40000000000000002,
+            "t_prover_p90": 0.40000000000000002,
+            "t_prover_max": 0.40000000000000002
+          }
+        },
+        {
+          "subset": "fresh",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        }
+      ],
+      "engine": "sched",
+      "provers": [
+        "collision"
+      ],
+      "requested_slices": 1,
+      "cores": 1,
+      "max_proofs": 1
+    },
+    {
+      "cond": "report-mash",
+      "regime": "chainy",
+      "selector": "mash96",
+      "filter": "mash",
+      "prover": "e",
+      "timeout": 17,
+      "metrics": {
+        "goals": 1,
+        "attempted": 1,
+        "proved": 1,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 100.0,
+        "t_prover_p50": 0.20000000000000001,
+        "t_prover_p90": 0.20000000000000001,
+        "t_prover_max": 0.20000000000000001
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        },
+        {
+          "subset": "non-HO",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        },
+        {
+          "subset": "fresh",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        }
+      ]
+    },
+    {
+      "cond": "report-mepo",
+      "regime": "chainy",
+      "selector": "mepo96",
+      "filter": "mepo",
+      "prover": "e",
+      "timeout": 17,
+      "metrics": {
+        "goals": 1,
+        "attempted": 1,
+        "proved": 1,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 100.0,
+        "t_prover_p50": 0.20000000000000001,
+        "t_prover_p90": 0.20000000000000001,
+        "t_prover_max": 0.20000000000000001
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        },
+        {
+          "subset": "non-HO",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        },
+        {
+          "subset": "fresh",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        }
+      ]
+    },
+    {
+      "cond": "report-mesh",
+      "regime": "chainy",
+      "selector": "mesh96",
+      "filter": "mesh",
+      "prover": "e",
+      "timeout": 17,
+      "metrics": {
+        "goals": 1,
+        "attempted": 1,
+        "proved": 1,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 100.0,
+        "t_prover_p50": 0.20000000000000001,
+        "t_prover_p90": 0.20000000000000001,
+        "t_prover_max": 0.20000000000000001
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        },
+        {
+          "subset": "non-HO",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          }
+        },
+        {
+          "subset": "fresh",
+          "metrics": {
+            "goals": 0,
+            "attempted": 0,
+            "proved": 0,
+            "proved_pct": null,
+            "reconstructed": 0,
+            "reconstructed_pct": null,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          }
+        }
+      ]
+    },
+    {
+      "cond": "sched-main",
+      "regime": "bushy",
+      "selector": "deps",
+      "filter": "deps",
+      "prover": "zipperposition",
+      "timeout": 5,
+      "metrics": {
+        "goals": 4,
+        "attempted": 4,
+        "proved": 3,
+        "proved_pct": 75.0,
+        "reconstructed": 2,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.80000000000000004,
+        "t_prover_p90": 1.2,
+        "t_prover_max": 1.2
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": null
+        },
+        {
+          "subset": "non-HO",
+          "metrics": null
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": null
+        },
+        {
+          "subset": "fresh",
+          "metrics": null
+        }
+      ],
+      "engine": "sched",
+      "provers": [
+        "e",
+        "vampire",
+        "zipperposition"
+      ],
+      "requested_slices": 3,
+      "cores": 2,
+      "max_proofs": 1
+    },
+    {
+      "cond": "subset-fixture",
+      "regime": "bushy",
+      "selector": "deps",
+      "filter": "deps",
+      "prover": "e",
+      "timeout": 6,
+      "metrics": {
+        "goals": 2,
+        "attempted": 2,
+        "proved": 2,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.10000000000000001,
+        "t_prover_p90": 0.10000000000000001,
+        "t_prover_max": 0.10000000000000001
+      },
+      "subsets": [
+        {
+          "subset": "HO",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.10000000000000001,
+            "t_prover_p90": 0.10000000000000001,
+            "t_prover_max": 0.10000000000000001
+          }
+        },
+        {
+          "subset": "non-HO",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 0,
+            "reconstructed_pct": 0.0,
+            "t_prover_p50": 0.10000000000000001,
+            "t_prover_p90": 0.10000000000000001,
+            "t_prover_max": 0.10000000000000001
+          }
+        }
+      ],
+      "fresh_subsets": [
+        {
+          "subset": "seen",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.10000000000000001,
+            "t_prover_p90": 0.10000000000000001,
+            "t_prover_max": 0.10000000000000001
+          }
+        },
+        {
+          "subset": "fresh",
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 0,
+            "reconstructed_pct": 0.0,
+            "t_prover_p50": 0.10000000000000001,
+            "t_prover_p90": 0.10000000000000001,
+            "t_prover_max": 0.10000000000000001
+          }
+        }
+      ]
+    }
+  ],
+  "portfolios": [
+    {
+      "key": "bushy/5s",
+      "regime": "bushy",
+      "selectors": [
+        "deps"
+      ],
+      "timeout": 5,
+      "condition_ids": [
+        "deps-e",
+        "deps-vampire"
+      ],
+      "metrics": {
+        "goals": 6,
+        "attempted": 5,
+        "proved": 4,
+        "proved_pct": 80.0,
+        "reconstructed": 2,
+        "reconstructed_pct": 40.0,
+        "t_prover_p50": 0.69999999999999996,
+        "t_prover_p90": 2.0,
+        "t_prover_max": 2.0
+      },
+      "provers": [
+        {
+          "prover": "e",
+          "unique_proved": 1,
+          "unique_reconstructed": 0
+        },
+        {
+          "prover": "vampire",
+          "unique_proved": 2,
+          "unique_reconstructed": 1
+        }
+      ]
+    },
+    {
+      "key": "bushy/6s",
+      "regime": "bushy",
+      "selectors": [
+        "deps"
+      ],
+      "timeout": 6,
+      "condition_ids": [
+        "subset-fixture"
+      ],
+      "metrics": {
+        "goals": 2,
+        "attempted": 2,
+        "proved": 2,
+        "proved_pct": 100.0,
+        "reconstructed": 1,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.10000000000000001,
+        "t_prover_p90": 0.10000000000000001,
+        "t_prover_max": 0.10000000000000001
+      },
+      "provers": [
+        {
+          "prover": "e",
+          "unique_proved": 2,
+          "unique_reconstructed": 1
+        }
+      ]
+    },
+    {
+      "key": "chainy/17s",
+      "regime": "chainy",
+      "selectors": [
+        "mash96",
+        "mepo96",
+        "mesh96"
+      ],
+      "timeout": 17,
+      "condition_ids": [
+        "report-mash",
+        "report-mepo",
+        "report-mesh"
+      ],
+      "metrics": {
+        "goals": 3,
+        "attempted": 3,
+        "proved": 3,
+        "proved_pct": 100.0,
+        "reconstructed": 3,
+        "reconstructed_pct": 100.0,
+        "t_prover_p50": 0.20000000000000001,
+        "t_prover_p90": 0.20000000000000001,
+        "t_prover_max": 0.20000000000000001
+      },
+      "provers": [
+        {
+          "prover": "e",
+          "unique_proved": 3,
+          "unique_reconstructed": 3
+        }
+      ]
+    }
+  ],
+  "slice_contributions": [
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "collision",
+      "nfacts": 77,
+      "filter": "mepo",
+      "wins": 1,
+      "reconstructed": 1
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "collision",
+      "nfacts": 77,
+      "filter": "mesh",
+      "wins": 1,
+      "reconstructed": 0
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "e",
+      "nfacts": 3,
+      "filter": "deps",
+      "wins": 4,
+      "reconstructed": 2
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "e",
+      "nfacts": 96,
+      "filter": "mash",
+      "wins": 1,
+      "reconstructed": 1
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "e",
+      "nfacts": 64,
+      "filter": "mepo",
+      "wins": 1,
+      "reconstructed": 1
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "e",
+      "nfacts": 96,
+      "filter": "mepo",
+      "wins": 1,
+      "reconstructed": 1
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "e",
+      "nfacts": 96,
+      "filter": "mesh",
+      "wins": 1,
+      "reconstructed": 1
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "vampire",
+      "nfacts": 2,
+      "filter": "deps",
+      "wins": 1,
+      "reconstructed": 0
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "vampire",
+      "nfacts": 3,
+      "filter": "deps",
+      "wins": 2,
+      "reconstructed": 2
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "vampire",
+      "nfacts": 64,
+      "filter": "mepo",
+      "wins": 1,
+      "reconstructed": 0
+    },
+    {
+      "format": "fof",
+      "type_enc": "",
+      "lam_trans": "",
+      "prover": "zipperposition",
+      "nfacts": 64,
+      "filter": "mepo",
+      "wins": 1,
+      "reconstructed": 1
+    }
+  ],
+  "theories": [
+    {
+      "theory": "arithmetic",
+      "conditions": [
+        {
+          "cond": "deps-e",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "e",
+          "timeout": 5,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 0,
+            "proved_pct": 0.0,
+            "reconstructed": 0,
+            "reconstructed_pct": 0.0,
+            "t_prover_p50": null,
+            "t_prover_p90": null,
+            "t_prover_max": null
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ]
+        },
+        {
+          "cond": "deps-vampire",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "vampire",
+          "timeout": 5,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 0,
+            "reconstructed_pct": 0.0,
+            "t_prover_p50": 0.69999999999999996,
+            "t_prover_p90": 0.69999999999999996,
+            "t_prover_max": 0.69999999999999996
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ]
+        },
+        {
+          "cond": "sched-main",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "zipperposition",
+          "timeout": 5,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.80000000000000004,
+            "t_prover_p90": 0.80000000000000004,
+            "t_prover_max": 0.80000000000000004
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ],
+          "engine": "sched",
+          "provers": [
+            "e",
+            "vampire",
+            "zipperposition"
+          ],
+          "requested_slices": 3,
+          "cores": 2,
+          "max_proofs": 1
+        }
+      ]
+    },
+    {
+      "theory": "collision",
+      "conditions": [
+        {
+          "cond": "filter-collision",
+          "regime": "chainy",
+          "selector": "perslice",
+          "filter": "per-slice",
+          "prover": "collision",
+          "timeout": 19,
+          "metrics": {
+            "goals": 2,
+            "attempted": 2,
+            "proved": 2,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 50.0,
+            "t_prover_p50": 0.40000000000000002,
+            "t_prover_p90": 0.40000000000000002,
+            "t_prover_max": 0.40000000000000002
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            },
+            {
+              "subset": "non-HO",
+              "metrics": {
+                "goals": 2,
+                "attempted": 2,
+                "proved": 2,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 50.0,
+                "t_prover_p50": 0.40000000000000002,
+                "t_prover_p90": 0.40000000000000002,
+                "t_prover_max": 0.40000000000000002
+              }
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": {
+                "goals": 2,
+                "attempted": 2,
+                "proved": 2,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 50.0,
+                "t_prover_p50": 0.40000000000000002,
+                "t_prover_p90": 0.40000000000000002,
+                "t_prover_max": 0.40000000000000002
+              }
+            },
+            {
+              "subset": "fresh",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            }
+          ],
+          "engine": "sched",
+          "provers": [
+            "collision"
+          ],
+          "requested_slices": 1,
+          "cores": 1,
+          "max_proofs": 1
+        }
+      ]
+    },
+    {
+      "theory": "ensemble",
+      "conditions": [
+        {
+          "cond": "report-mash",
+          "regime": "chainy",
+          "selector": "mash96",
+          "filter": "mash",
+          "prover": "e",
+          "timeout": 17,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            },
+            {
+              "subset": "non-HO",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            },
+            {
+              "subset": "fresh",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            }
+          ]
+        },
+        {
+          "cond": "report-mepo",
+          "regime": "chainy",
+          "selector": "mepo96",
+          "filter": "mepo",
+          "prover": "e",
+          "timeout": 17,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            },
+            {
+              "subset": "non-HO",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            },
+            {
+              "subset": "fresh",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            }
+          ]
+        },
+        {
+          "cond": "report-mesh",
+          "regime": "chainy",
+          "selector": "mesh96",
+          "filter": "mesh",
+          "prover": "e",
+          "timeout": 17,
+          "metrics": {
+            "goals": 1,
+            "attempted": 1,
+            "proved": 1,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 100.0,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 0.20000000000000001,
+            "t_prover_max": 0.20000000000000001
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            },
+            {
+              "subset": "non-HO",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.20000000000000001,
+                "t_prover_p90": 0.20000000000000001,
+                "t_prover_max": 0.20000000000000001
+              }
+            },
+            {
+              "subset": "fresh",
+              "metrics": {
+                "goals": 0,
+                "attempted": 0,
+                "proved": 0,
+                "proved_pct": null,
+                "reconstructed": 0,
+                "reconstructed_pct": null,
+                "t_prover_p50": null,
+                "t_prover_p90": null,
+                "t_prover_max": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theory": "list",
+      "conditions": [
+        {
+          "cond": "deps-e",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "e",
+          "timeout": 5,
+          "metrics": {
+            "goals": 4,
+            "attempted": 3,
+            "proved": 2,
+            "proved_pct": 66.666666666666671,
+            "reconstructed": 1,
+            "reconstructed_pct": 33.333333333333336,
+            "t_prover_p50": 0.20000000000000001,
+            "t_prover_p90": 1.0,
+            "t_prover_max": 1.0
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ]
+        },
+        {
+          "cond": "deps-vampire",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "vampire",
+          "timeout": 5,
+          "metrics": {
+            "goals": 4,
+            "attempted": 3,
+            "proved": 2,
+            "proved_pct": 66.666666666666671,
+            "reconstructed": 2,
+            "reconstructed_pct": 66.666666666666671,
+            "t_prover_p50": 0.40000000000000002,
+            "t_prover_p90": 2.0,
+            "t_prover_max": 2.0
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ]
+        },
+        {
+          "cond": "sched-main",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "e",
+          "timeout": 5,
+          "metrics": {
+            "goals": 3,
+            "attempted": 3,
+            "proved": 2,
+            "proved_pct": 66.666666666666671,
+            "reconstructed": 1,
+            "reconstructed_pct": 33.333333333333336,
+            "t_prover_p50": 0.40000000000000002,
+            "t_prover_p90": 1.2,
+            "t_prover_max": 1.2
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": null
+            },
+            {
+              "subset": "non-HO",
+              "metrics": null
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": null
+            },
+            {
+              "subset": "fresh",
+              "metrics": null
+            }
+          ],
+          "engine": "sched",
+          "provers": [
+            "e",
+            "vampire",
+            "zipperposition"
+          ],
+          "requested_slices": 3,
+          "cores": 2,
+          "max_proofs": 1
+        }
+      ]
+    },
+    {
+      "theory": "subset",
+      "conditions": [
+        {
+          "cond": "subset-fixture",
+          "regime": "bushy",
+          "selector": "deps",
+          "filter": "deps",
+          "prover": "e",
+          "timeout": 6,
+          "metrics": {
+            "goals": 2,
+            "attempted": 2,
+            "proved": 2,
+            "proved_pct": 100.0,
+            "reconstructed": 1,
+            "reconstructed_pct": 50.0,
+            "t_prover_p50": 0.10000000000000001,
+            "t_prover_p90": 0.10000000000000001,
+            "t_prover_max": 0.10000000000000001
+          },
+          "subsets": [
+            {
+              "subset": "HO",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.10000000000000001,
+                "t_prover_p90": 0.10000000000000001,
+                "t_prover_max": 0.10000000000000001
+              }
+            },
+            {
+              "subset": "non-HO",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 0,
+                "reconstructed_pct": 0.0,
+                "t_prover_p50": 0.10000000000000001,
+                "t_prover_p90": 0.10000000000000001,
+                "t_prover_max": 0.10000000000000001
+              }
+            }
+          ],
+          "fresh_subsets": [
+            {
+              "subset": "seen",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 1,
+                "reconstructed_pct": 100.0,
+                "t_prover_p50": 0.10000000000000001,
+                "t_prover_p90": 0.10000000000000001,
+                "t_prover_max": 0.10000000000000001
+              }
+            },
+            {
+              "subset": "fresh",
+              "metrics": {
+                "goals": 1,
+                "attempted": 1,
+                "proved": 1,
+                "proved_pct": 100.0,
+                "reconstructed": 0,
+                "reconstructed_pct": 0.0,
+                "t_prover_p50": 0.10000000000000001,
+                "t_prover_p90": 0.10000000000000001,
+                "t_prover_max": 0.10000000000000001
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "schedule_distributions": [
+    {
+      "cond": "filter-collision",
+      "slices_run": [
+        {
+          "value": 1,
+          "count": 2
+        }
+      ],
+      "stop_reasons": [
+        {
+          "value": "MaxProofs",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "cond": "sched-main",
+      "slices_run": [
+        {
+          "value": 2,
+          "count": 1
+        },
+        {
+          "value": 3,
+          "count": 3
+        }
+      ],
+      "stop_reasons": [
+        {
+          "value": "Exhausted",
+          "count": 1
+        },
+        {
+          "value": "MaxProofs",
+          "count": 2
+        },
+        {
+          "value": "Timeout",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "schedule_vs_union": [
+    {
+      "condition": "sched-main",
+      "portfolio": "bushy/5s",
+      "schedule": {
+        "goals": 4,
+        "attempted": 4,
+        "proved": 3,
+        "proved_pct": 75.0,
+        "reconstructed": 2,
+        "reconstructed_pct": 50.0,
+        "t_prover_p50": 0.80000000000000004,
+        "t_prover_p90": 1.2,
+        "t_prover_max": 1.2
+      },
+      "union": {
+        "goals": 6,
+        "attempted": 5,
+        "proved": 4,
+        "proved_pct": 80.0,
+        "reconstructed": 2,
+        "reconstructed_pct": 40.0,
+        "t_prover_p50": 0.69999999999999996,
+        "t_prover_p90": 2.0,
+        "t_prover_max": 2.0
+      },
+      "proved_delta": -1,
+      "reconstructed_delta": 0
+    }
+  ]
+}

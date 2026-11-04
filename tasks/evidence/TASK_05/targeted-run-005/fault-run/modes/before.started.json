@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol",
+    "--gcthreads=1",
+    "--maxheap=1024",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state",
+    "selftest"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/task05_debug_fault_001",
+  "env": {
+    "HH_DEBUG_FAULT_DIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-005/fault-run/modes/before",
+    "HH_DEBUG_FAULT_MODE": "before",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002",
+    "PATH": "/usr/bin:/bin"
+  }
+}

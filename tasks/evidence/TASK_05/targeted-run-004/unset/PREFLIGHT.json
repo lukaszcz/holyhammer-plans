@@ -1,0 +1,26 @@
+{
+  "authority_sha256": "f46de1fffc9f996a5bcfd5ddc7b5fe0f519690b0c7244f082e7a3989217abfc2",
+  "command": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/selftest.exe"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HHCONFIG_ENV_DEFAULT_TEST": "environment-eval",
+    "HHCONFIG_TEST_ROOT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-004/config-setup/fixture",
+    "HHCONFIG_TEST_UNSET_OS_HOLDIR": "1",
+    "HOL4_EPROVER_EXECUTABLE": "/home/lukasz/.hol4/hammer/provers/e-3.2/arm64-linux/eprover",
+    "HOL4_HAMMER_EVAL_DIR": "environment-eval",
+    "HOL4_SCRATCH": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-004/config-setup/fixture/unset-holdir-scratch",
+    "HOL4_THEORY_INVENTORY": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-004/config-setup/fixture/inventory.json",
+    "HOL4_Z3_EXECUTABLE": "/home/lukasz/.local/bin/z3_tptp-4.11.2",
+    "HOME": "/home/lukasz",
+    "LC_ALL": "C",
+    "PATH": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/targeted-run-004/config-setup/fixture/path",
+    "TZ": "UTC"
+  },
+  "fixture": {},
+  "timeout": 180
+}

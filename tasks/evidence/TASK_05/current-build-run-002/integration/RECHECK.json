@@ -1,0 +1,76 @@
+{
+  "configure": {
+    "bootstrap": {
+      "bin/Holmake": {
+        "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/Holmake",
+        "sha256": "f3510d1fecdeeddd35dc57b5dcb4ff605060d0254dc1ee3d8242da3989f29bd5"
+      },
+      "bin/build": {
+        "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/build",
+        "sha256": "0291d21c5d959e3df7317303d198c854d90c05c128036e85b4e06089f91c98ee"
+      },
+      "bin/hol": {
+        "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol",
+        "sha256": "12773bb444d383c58f6bb187da58d54c1a65eb7e02f513fb5bb03d611caf1777"
+      }
+    },
+    "completed_sha256": "d17875a26647915a22ceb9bd9d17fb2ea02792984c05fed08d3406405bd31cb6",
+    "generated_sha256": "a3682022707bd7fd8d225322a0fbb32c05b8ea5021060aa6a7c3c5632165d881"
+  },
+  "launch_capacity": {
+    "cgroups": [
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "8140677120",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "88396582912",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice/user-1003.slice"
+      },
+      {
+        "cpu.max": "max 100000",
+        "memory.current": "88398528512",
+        "memory.high": "max",
+        "memory.max": "max",
+        "path": "/sys/fs/cgroup/user.slice"
+      },
+      {
+        "cpu.max": null,
+        "memory.current": null,
+        "memory.high": null,
+        "memory.max": null,
+        "path": "/sys/fs/cgroup"
+      }
+    ],
+    "disk_available": 185748463616,
+    "initial": true,
+    "memory_available": 54484615168,
+    "monotonic_ns": 6232914259524448,
+    "rlimits": {
+      "RLIMIT_AS": [
+        -1,
+        -1
+      ],
+      "RLIMIT_DATA": [
+        -1,
+        -1
+      ],
+      "RLIMIT_NOFILE": [
+        1024,
+        1048576
+      ],
+      "RLIMIT_NPROC": [
+        468518,
+        468518
+      ]
+    },
+    "stage": "integration",
+    "wall_ns": 1793758448029779956
+  }
+}

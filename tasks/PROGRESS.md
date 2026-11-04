@@ -4,8 +4,8 @@
 - TASK_02 — done: specification reconciliation and policies accepted.
 - TASK_03 — done: direct provider fixture and scoped reference evidence accepted.
 - TASK_04 — done: qualified reference, baseline observations and checked states.
-- TASK_05 — unblocked (not started): revalidate independent support on current checkout.
-- TASK_06 — blocked: TASK_05; revalidate changed scheduling and reconstruction.
+- TASK_05 — done: prover/translation foundation and current-source checks accepted.
+- TASK_06 — unblocked (in progress): revalidate scheduling and reconstruction.
 - TASK_07 — blocked: TASK_06 acceptance; direct-path implementation is being
   prepared without discarding current work.
 - TASK_08 — blocked: TASK_07; revalidate freshness on the current checkout.
@@ -32,7 +32,7 @@
 
 ## 2. Next unblocked task
 
-TASK05: revalidate the prover and translation foundation on the current checkout.
+TASK06: revalidate scheduling and reconstruction on the current checkout.
 
 ## 3. Completion log
 
@@ -45,7 +45,7 @@ the current checkout.
 - TASK_02 — main `c1dcf4c37`, nested `5d309d49b`; historical `docs/task02-autonomous-policies`; [handoff](handoffs/TASK_02.md).
 - TASK_03 — main `1be65e985`; historical `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
 - TASK_04 — main `c5b9c88ac`, historical `task04-baseline-contract`; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md).
-- TASK_05 — `80b71ee98`, `62591f531`; [review](evidence/TASK_05/REVIEW.md).
+- TASK_05 — main `061f00517`; [handoff](handoffs/TASK_05.md), [evidence](evidence/TASK_05/HANDOFF.md).
 - TASK_06 — `401edeb13`, startup correction `8100da38f`; [review](evidence/TASK_06/REVIEW.md).
 - TASK_07 — historical `d335ae47a`, reaccepted repair `5de0f1d9d`; [handoff](handoffs/TASK_07.md).
 - TASK_08 — `ae77dddeb`, reaccepted `aecfd3d0b`; [handoff](handoffs/TASK_08.md).

@@ -1,0 +1,23 @@
+{
+  "authority_sha256": "8863c0f74e6908d3b210e90b67c091d73ef1c08700cccd8c5234ac5b8d3d6888",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "concurrent.py"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/debug-output-test",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HOL4_EPROVER_EXECUTABLE": "/home/lukasz/.hol4/hammer/provers/e-3.2/arm64-linux/eprover",
+    "HOL4_Z3_EXECUTABLE": "/home/lukasz/.local/bin/z3_tptp-4.11.2",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002",
+    "HOME": "/home/lukasz",
+    "LC_ALL": "C",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "TZ": "UTC"
+  },
+  "fixture": {},
+  "timeout": 600
+}

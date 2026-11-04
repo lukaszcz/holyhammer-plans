@@ -1,0 +1,18 @@
+hhLamTrans does not pollute the term grammar ...                             OK
+environment overrides the built-in default ...                               OK
+effective timeout default is 30 ...                                          OK
+default cores and slices are computed ...                                    OK
+empty option defaults map to NONE ...                                        OK
+empty filter default keeps per-slice filters ...                             OK
+learning defaults and state/base paths ...                                   OK
+child has no HOLDIR environment variable ...                                 OK
+evaluation coverage uses the compiled HOL root ...                           OK
+default learning snapshot opens no journal ...                               OK
+proc stat identifies zombies conservatively ...                              OK
+HO classifier hand-labelled fixtures ...                                     OK
+HO classifier beta-eta invariant ...                                         OK
+fresh-symbol classifier fixtures ...                                         OK
+fresh-symbol classifier beta invariant ...                                   OK
+SRCFILES corpus parser ...                                                   [2CFAILED!
+FAILED: SRCFILES corpus parser
+
