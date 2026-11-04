@@ -1,0 +1,127 @@
+{
+  "analysis_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/analyze_baseline.py",
+    "--evidence-root",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-analysis-002/ANALYSIS.json"
+  ],
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/analyze_baseline.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/analyze_baseline.py",
+      "sha256": "0a988ae74e498623363b8167032b257fe5afd7892cfec4a0bd9ecddb3bfd3e22"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/build.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/build.py",
+      "sha256": "6c6a6df68b48883a0b96402bb71038ac255fdf9cd33cc5489f6969fd87979080"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/dispatch.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/dispatch.py",
+      "sha256": "4c9fe1072d0c110be0816747f70761c106758cb28f9a54e4065b23a19de6306d"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/freeze_runtime.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/freeze_runtime.py",
+      "sha256": "d7141f15502ce8ec8bfcc529329314afebb00108833b359830341e4935c53180"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/AUDIT.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/AUDIT.json",
+      "sha256": "4ae0e40db4967083b388c59e2764ca62feb80d939d26ced296dec803890e90ab"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/PROPOSAL.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/PROPOSAL.json",
+      "sha256": "67c8fac7ba394a09f78cc9dafd7f35031f6f175648babe3a1366ac3a2e5e36dd"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/PROVIDERS.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/PROVIDERS.json",
+      "sha256": "8c9d617560be62c38c93b4329dce996f637f103539c0157b2e1e5f2d0c67a9ed"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/readiness-goals.tsv": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/readiness-goals.tsv",
+      "sha256": "b4320edf78c6a72d1328556b8e9522d5af537afe9444a9e2fbac50b743535dcd"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/theories": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/inputs-profile005/theories",
+      "sha256": "5ee406f3c1dfd8938b8f93aae3b1ed10f716472e870149783e999284fcec5dd0"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/prepare.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/prepare.py",
+      "sha256": "72ed0898d4c80388d907084378728529749817f6d8a84d2de6df52d9235b8d33"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/preserve.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/preserve.py",
+      "sha256": "5095b0434547e078c3fc32a41d3d407c0e8fdca0a7fc258eccae0ffccf125f0b"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/run_tests.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/run_tests.py",
+      "sha256": "230c43da6ae3079cfe6ce7a2f9529569db762553e7250386f0b8962b2a674462"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_analyze_baseline.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_analyze_baseline.py",
+      "sha256": "3664ed926fd2bb650e33d101adc70f2abf02ffc1d8a1c6982cebd079066df4db"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_build.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_build.py",
+      "sha256": "0af975790369a189376fcd7d09a98f79b219d8594ff5f96fa6d4d6e60863a88c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_dispatch.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_dispatch.py",
+      "sha256": "13d28ffbc4434e2edea94b656784eaa4f91b4fbb348bec88c794b9510601dc96"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_prepare.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_prepare.py",
+      "sha256": "dcb7ef462a957bcab06f1b72172efd705e13009392d6e4c1c370b5874c63bc15"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_preserve.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_preserve.py",
+      "sha256": "a4f7eedf83967fdb0d4a652c45677d9aead6d923bf2a2bb0b28724634d86f2e5"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_recovery.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/test_recovery.py",
+      "sha256": "a1496bb79c6002354306432a6bacdd5c895816ba42613941f59f58ee391eb6d6"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-analysis-002/run.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-analysis-002/run.py",
+      "sha256": "ed7669c8962911c9c1b37e69b16bb7a337cd25c077d2eaf0ab231b198356225b"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-plan-freeze-run-003/matched/plan.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-plan-freeze-run-003/matched/plan.json",
+      "sha256": "d4d9039ecfadb28a7f86c6bcb4b596b1bbb19291aad3820831ff505d1cf26979"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-plan-freeze-run-003/natural/plan.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-plan-freeze-run-003/natural/plan.json",
+      "sha256": "0a32b3aff19f7188f8bcc460e71c709e7f0bef89e9382c02334926eaf39d40ff"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-row-supervisor-006/AUTHORITY.json": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-row-supervisor-006/AUTHORITY.json",
+      "sha256": "9e301a15947a3c3198249ef3afcc29ed02f8bb4062be1c00ea6fdb285b078e0b"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-row-supervisor-006/run.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-row-supervisor-006/run.py",
+      "sha256": "a8c341df70b56f672b0ef96823976635cc1861ead91ab91e7092798c86f507c4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/contract_math.py": {
+      "resolved": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/contract_math.py",
+      "sha256": "6693c422747c005eede8eb9cf1a9aae3df55df8462908f5ffd07371a2201f10c"
+    },
+    "/usr/bin/python3": {
+      "resolved": "/usr/bin/python3.12",
+      "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+    }
+  },
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "env": {
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "TZ": "UTC"
+  },
+  "source_commit": "a9f267976124905e64252aef09d44f0f07396246",
+  "tests_argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task04-build-worktree/tools/task04-reference/run_tests.py",
+    "--source-commit",
+    "a9f267976124905e64252aef09d44f0f07396246"
+  ]
+}

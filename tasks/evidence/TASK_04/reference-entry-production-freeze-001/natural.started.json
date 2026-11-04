@@ -1,0 +1,28 @@
+{
+  "authority_sha256": "e0b3aa50f613ecc4430c1da09432f3f3d819456954b880752de668dadc35d422",
+  "command": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol",
+    "--gcthreads=1",
+    "--maxheap",
+    "1024",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/bin/hol.state.min",
+    "RunSelftest"
+  ],
+  "env": {
+    "HHQUAL_CURRENT": "Task04Qualification",
+    "HHQUAL_ENTRY": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/AI/machine_learning/task04-reference-entry-production-001/RunEntry.sml",
+    "HHQUAL_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/goals.tsv",
+    "HHQUAL_MATCHED_AUDIT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/natural.matched.jsonl",
+    "HHQUAL_NATURAL_AUDIT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/natural.natural.jsonl",
+    "HHQUAL_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/load-paths.txt",
+    "HHQUAL_PROVIDERS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/providers.tsv",
+    "HHQUAL_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001/theories.txt",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001",
+    "HOME": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-freeze-001",
+    "PATH": "/usr/bin:/bin"
+  },
+  "matched_sha256": null,
+  "plan_sha256": "c816a823561d7614a5c7301540eb82d24f2adcf202848b3e852c83e46e7e09e8",
+  "stage": "natural"
+}

@@ -1,10 +1,172 @@
 # TASK_04 — baseline and immutable contract handoff
 
-**Current status:** the historical runtime and some original fixed inputs are
-unlocated; the completion and retention statements below describe that past
-epoch. Current Task31 acceptance needs applicable verified evidence or fresh
-qualified inputs and observations under the unchanged contract. The user has
-waived recovery of unavailable historical artifacts as a prerequisite.
+**Current epoch:** profile005 reference qualification, six exploratory rows,
+and the checked nonempty-state workload were independently reviewed. The
+associated tooling landed in main commit `c5b9c88ac`; the raw evidence is
+retained separately under the nested `.agent-files/tasks/evidence/TASK_04/`.
+Historical bytes not found are not a prerequisite under the user's waiver;
+historical timings and cohort counts apply only to their recorded identities.
+
+## Fixed contract
+
+The existing `tasks/evidence/TASK_04/CONTRACT.md` and `contract-v1.json` remain
+normative. For each method/state, require candidate median AND empirical p95
+at most 1.10 times its matched natural-public-kNN reference, separately for
+parent cold, charged post-load cold and each goal's warm public boundary.
+Parse positive finite raw seconds as Decimal at precision 50; even-n median
+averages the two middle observations, and p95 is the one-indexed sorted element
+`ceil(95*n/100)` without interpolation, epsilon or trimming. Final normal
+state matrix remains E/R/G/M = 0/1,024/4,096/8,192, four methods, 24 fresh
+processes per candidate arm balanced over eight first-goal rotations, and 20
+warm rounds per goal per process = 480 warm calls per goal/arm. All pairwise
+reference-block validity and per-goal cold/warm guards remain in force. The
+six rows below are an initial screen, not the final matrix or a tail guarantee.
+The source-identical natural public path is the end-to-end reference; the
+explicit TSV path is a diagnostic, not an inflated warm denominator.
+
+## Current reference and qualification
+
+Current profile005 is a separately predeclared workload, not a reconstruction
+of the historical corpus: 279 ordered requested theories, eight ordered goals
+at limit 128, fresh `Task04Qualification` context, 29,773 raw bindings,
+27,946 admitted candidates, 1,600 same-sequent distinct-binding groups and zero
+stale bindings. Full ordered natural/matched audits agree byte-for-byte at
+SHA256 `b2bb819b08734fa0d72466dafa7323b45bbf33148bc24e81d4e716a381ea187d`.
+The matched TSV is SHA256
+`e1fcdcc3fac3b70d07cbc2a3bbe6d0748767689799e9b0bf30f57a710c10d7e0`.
+`reference-entry-production-freeze-001/`, `baseline-exact-entry-run-002/`,
+`baseline-bootstrap-trace-run-003/` and `baseline-provider-trace-run-004/`
+retain the frozen inputs, 4096 MiB actual-entry checks and separate startup/
+provider trace. The latter checks 279 provider resolutions and 1,002 source
+callback occurrences, but was not tracing the unmodified timing process;
+its source/runtime equivalence and audit evidence constrain that inference.
+The actual equal-score heap comparison is inferred from deterministic
+source-equivalent replay with identical inputs and machine-real environment,
+not claimed as direct instrumentation of the live comparator.
+
+The fixed 32-row executable router at commit `2282ba959`,
+`tools/task04-reference/dispatch.py` in the task04 build worktree, was tested
+with injected callables (`fixed-dispatch-tests-001/`); it establishes routing
+primitives, not 32 executed HOL selector calls. Full 279-theory/eight-goal
+kNN parity is separate. Bounded current-product MePo/MeSh/NB oracle evidence is
+in `current-product-oracle-run-007/`; independently preserved historical fixture
+sources are in [preserved non-kNN oracle sources](../evidence/TASK_04/profile005-preserved-nonknn-oracles-001/MANIFEST.json). Their bounded scope
+is not full current-product or state parity. Full real 32-row dispatch and
+method/state semantic comparisons remain required by their implementation and
+final-certification tasks.
+
+## Six initial reference observations
+
+The independently reviewed frozen schedule is natural 000–002, then matched
+000–002, with five real warm rounds per goal in each fresh process. Each row
+has its raw events, full audit, resource/clock/owner controls, sealed receipt
+and no automatic retry under `baseline-observations-001/`. The observation
+supervisor authority is SHA256
+`9e301a15947a3c3198249ef3afcc29ed02f8bb4062be1c00ea6fdb285b078e0b`.
+The following values come from the independently reviewed
+[baseline analysis report](../evidence/TASK_04/baseline-analysis-002/REPORT.md)
+and its exact Decimal
+[analysis data](../evidence/TASK_04/baseline-analysis-002/ANALYSIS.json). They
+do not assert final acceptance.
+
+| Diagnostic | Natural median | Matched TSV median |
+| --- | ---: | ---: |
+| Parent process to first result | 37.079 s | 35.999 s |
+| Theory load and attachment | 27.242 s | 28.899 s |
+| Post-load to first result | 2.466 s | 0.424 s |
+| First-call setup component | 2.288 s | 0.319 s |
+| Eight-goal batch | 0.711 s | 3.042 s |
+
+Per-goal warm medians span about 0.055–0.117 s natural and 0.365–0.419 s
+matched. These rows demonstrate real setup differences: TSV attachment includes
+pre-extracted data and matched warm calls rebuild frequencies, so neither its
+shorter post-load interval nor its slower warm interval is a substitute for
+natural end-to-end semantics. Exact per-goal observations, exploratory p95,
+noise and additional component/RSS/I/O findings belong in the reviewed
+aggregation, not an inference from this abbreviated table. Times are for this
+runtime and observation epoch only.
+
+The actual TASK04 min-heap/4096 MiB clock probe (`baseline-clock-probe-run-001/`)
+observed the pinned CLOCK_MONOTONIC wrapper continue through an artificial
+process-local +100-second realtime shift. It does not change the system clock,
+prove all possible clock failures, or calibrate this runtime's per-call clock
+cost. Whole-process resource figures include the post-selection audit; `/proc`
+I/O counters are cumulative, GNU time filesystem I/O is in blocks, and
+per-component RSS and a scoring/dependency split are not separately established.
+OS caches and unrelated host interference remain unknown.
+
+The retained provider's `bin/hol` SHA256 is
+`4cf5b16f290c822bfd0c0cfbea56684665a617173c2ce95d3d361fa48e9abfe5`,
+`bin/hol.state.min` is
+`891f0614087b58c64ceaac176f004b598ce089c99c1fc725391fb9866e6037bc`,
+and the actual adapter `driver.py` is
+`9b0d5e9ba700dc915385ad9eb758a43d9c7f9a6019027ae625aa346a4e929274`
+(source commit `5d02403f8`). The plans bind the rest of the runtime and
+provider graph; do not infer portability from these three hashes alone.
+
+## Current nonempty semantic workload
+
+The HOL exporter supplies the checked/fresh/fit assertions. Its
+[current state completion receipt](../evidence/TASK_04/profile005-state-run-004/COMPLETED.json) (SHA256
+`1b173f7a152b73cc78b58d0e4220468dc9b58b90d4b17b08fa00186f3f94b7ce`)
+retains the untimed current-profile realization of the unchanged v1 checked
+LIST_CONJ recipe: 11,869 eligible source facts, 8,513 ordered attempts and the
+first 8,192 structurally fresh checked observations. `validated.json` has
+SHA256 `0410e715058dd7b1d574b329a14335d6d04481fa186f01397d2ef23afa5cb536`;
+`prefix-0.json`, `prefix-1024.json`, `prefix-4096.json` and `prefix-8192.json`
+freeze the ordered E/R/G/M inputs. The largest prefix has 870,500 feature
+occurrences, 75,600 premise occurrences, 9,575,993 feature-premise incidences
+and 8,525 distinct premises; per-observation features range 9–395 and premises
+2–20. These are the new epoch's counts, not the historical counts.
+
+The HOL exporter supplies the kernel-checked/fresh/fit assertions; the
+independent Python validation checks input-byte binding, eligibility arithmetic,
+attempt order, cyclic support, dimensions and prefixes. Printed goals are
+diagnostic text, not a portable canonical serialization. The v1 128 MiB
+semantic UTF-8 limit remains binding, but this diagnostic JSON's size does not
+prove a future learned representation's payload. TASK10/14 must reconstruct
+and check these fixed records, define/count the actual semantic payload, prove
+supported inputs fit, and test transactional at/over-limit behavior; they may
+not silently prune or choose easier records after seeing results.
+
+## Exact retained workflow
+
+All paths below are local retained identities, not claims of portable relocation.
+Keep the provider runtime and its source/heap/loader closure intact until a
+reviewed preservation or rebuild replaces it. The independently reviewed
+[baseline analysis](../evidence/TASK_04/baseline-analysis-002/REPORT.md) checks
+all six sealed rows. The verifier below repeats complete three-row checks for
+each arm, including every supervisor seal and driver receipt, executes the two
+`--max-rows 0` driver resumes, and compares retained artifacts before and after.
+Its output directory must be new; the recorded closure invocation uses
+`$E/baseline-resume-workflow-003`. That invocation passed and was
+independently reviewed; its [completion receipt](../evidence/TASK_04/baseline-resume-workflow-003/COMPLETED.json)
+and [source postcheck](../evidence/TASK_04/baseline-resume-postcheck-001/RESULT.json)
+retain the zero-new-row outcome and unchanged artifact identities. A new
+invocation must choose a fresh, previously nonexistent output directory.
+
+```sh
+E=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04
+PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3.12 -B \
+  "$E/baseline-resume-runner-003/run.py" --zero-new-rows \
+  --output /tmp/task04-resume-NEW
+```
+
+The verifier records the exact driver commands and executes them from the
+retained provider adapter directory. The individual `--max-rows 0` driver
+commands are deliberately not the sole completeness check: they cannot launch
+new samples, but would accept a partial set without the verifier's six-seal
+check. The verifier rechecks resource headroom before running and retains its
+command, status and before/after artifact hashes.
+
+The accepted 600-second child timeout, 4096 MiB maxheap/one GC thread,
+>=8 GiB effective memory and >=4 GiB outside-heap headroom apply. The separate
+720-second whole-driver bound includes validation and may stop a child early;
+such an event is a retained failure. Do not overlap agent-controlled trials,
+builds or bulk work. Preserve source/runtime/clock/inputs, all six raw rows and
+failed prelaunch attempts; changes or partial rows require a new reviewed
+epoch, never overwriting or silently replacing an observation. Next tasks retain
+independent prover preservation and real selector/state integration obligations.
 
 ## Historical handoff
 

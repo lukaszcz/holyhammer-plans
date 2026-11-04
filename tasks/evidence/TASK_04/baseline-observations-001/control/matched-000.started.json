@@ -1,0 +1,167 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/AI/machine_learning/task04_baseline/driver.py",
+    "run",
+    "--plan",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-plan-freeze-run-003/matched/plan.json",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-observations-001/rows/matched",
+    "--max-rows",
+    "1"
+  ],
+  "authority_sha256": "9e301a15947a3c3198249ef3afcc29ed02f8bb4062be1c00ea6fdb285b078e0b",
+  "counters_before": {
+    "/sys/fs/cgroup/cpu.pressure": {
+      "status": "present",
+      "value": "some avg10=0.40 avg60=0.57 avg300=0.22 total=307572108621\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n"
+    },
+    "/sys/fs/cgroup/cpu.stat": {
+      "status": "present",
+      "value": "usage_usec 54234966947000\nuser_usec 45143406078000\nsystem_usec 9091560869000\nnice_usec 7592840428000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n"
+    },
+    "/sys/fs/cgroup/io.pressure": {
+      "status": "present",
+      "value": "some avg10=16.60 avg60=15.07 avg300=7.42 total=163324992566\nfull avg10=14.42 avg60=12.96 avg300=6.50 total=136071565220\n"
+    },
+    "/sys/fs/cgroup/memory.events": {
+      "status": "absent"
+    },
+    "/sys/fs/cgroup/memory.pressure": {
+      "status": "present",
+      "value": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1753681041\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1653905784\n"
+    },
+    "/sys/fs/cgroup/user.slice/cpu.pressure": {
+      "status": "present",
+      "value": "some avg10=0.01 avg60=0.02 avg300=0.00 total=303034232241\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=5325133110\n"
+    },
+    "/sys/fs/cgroup/user.slice/cpu.stat": {
+      "status": "present",
+      "value": "usage_usec 54223251146356\nuser_usec 45258344185737\nsystem_usec 8964906960619\nnice_usec 7592351464000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n"
+    },
+    "/sys/fs/cgroup/user.slice/io.pressure": {
+      "status": "present",
+      "value": "some avg10=12.64 avg60=11.45 avg300=5.48 total=129539451747\nfull avg10=11.40 avg60=10.20 avg300=4.92 total=107370668037\n"
+    },
+    "/sys/fs/cgroup/user.slice/memory.events": {
+      "status": "present",
+      "value": "low 0\nhigh 0\nmax 1992494\noom 2716\noom_kill 4518\noom_group_kill 569\nsock_throttled 17290\n"
+    },
+    "/sys/fs/cgroup/user.slice/memory.pressure": {
+      "status": "present",
+      "value": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1233913526\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1096482879\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/cpu.pressure": {
+      "status": "present",
+      "value": "some avg10=0.01 avg60=0.02 avg300=0.00 total=302879338821\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=5338692415\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/cpu.stat": {
+      "status": "present",
+      "value": "usage_usec 54182215016998\nuser_usec 45221525199140\nsystem_usec 8960689817858\nnice_usec 7592349530000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/io.pressure": {
+      "status": "present",
+      "value": "some avg10=12.64 avg60=11.45 avg300=5.48 total=129206854481\nfull avg10=11.40 avg60=10.20 avg300=4.93 total=107039417397\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/memory.events": {
+      "status": "present",
+      "value": "low 0\nhigh 0\nmax 1992494\noom 2716\noom_kill 4513\noom_group_kill 569\nsock_throttled 17290\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/memory.pressure": {
+      "status": "present",
+      "value": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1233589577\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1095701035\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/cpu.pressure": {
+      "status": "present",
+      "value": "some avg10=0.00 avg60=0.00 avg300=0.00 total=6057782673\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=3740552179\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/cpu.stat": {
+      "status": "present",
+      "value": "usage_usec 2593018197285\nuser_usec 2097441134762\nsystem_usec 495577062523\nnice_usec 100737355000\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/io.pressure": {
+      "status": "present",
+      "value": "some avg10=0.22 avg60=0.59 avg300=0.32 total=21353384869\nfull avg10=0.21 avg60=0.57 avg300=0.31 total=19505277282\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/memory.events": {
+      "status": "present",
+      "value": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 8\noom_group_kill 0\nsock_throttled 9061\n"
+    },
+    "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/memory.pressure": {
+      "status": "present",
+      "value": "some avg10=0.00 avg60=0.00 avg300=0.00 total=512914167\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=499739830\n"
+    }
+  },
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001/src/AI/machine_learning/task04_baseline",
+  "driver_trial_timeout_seconds": 600,
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "machine_before": {
+    "cache": "fresh process; no eviction; OS/filesystem caches unknown",
+    "interference": "no exclusive-host claim; agent trials serialized",
+    "observable": {
+      "/proc/cpuinfo": "processor\t: 0\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 1\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 2\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 3\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 4\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 5\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 6\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 7\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 8\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 9\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 10\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 11\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 12\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 13\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 14\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 15\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 16\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 17\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 18\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 19\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 20\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 21\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 22\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 23\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 24\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 25\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 26\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 27\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 28\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 29\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 30\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\nprocessor\t: 31\nBogoMIPS\t: 2000.00\nFeatures\t: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti\nCPU implementer\t: 0x41\nCPU architecture: 8\nCPU variant\t: 0x0\nCPU part\t: 0xd4f\nCPU revision\t: 1\n\n",
+      "/proc/meminfo": "MemTotal:       129534636 kB\nMemFree:        46113520 kB\nMemAvailable:   62616740 kB\nBuffers:         4185316 kB\nCached:         31219508 kB\nSwapCached:            0 kB\nActive:         41532844 kB\nInactive:       20573000 kB\nActive(anon):   40784628 kB\nInactive(anon): 12702412 kB\nActive(file):     748216 kB\nInactive(file):  7870588 kB\nUnevictable:       25332 kB\nMlocked:           25332 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             49900 kB\nWriteback:             8 kB\nAnonPages:      26726760 kB\nMapped:           434108 kB\nShmem:          26779624 kB\nKReclaimable:    9001456 kB\nSlab:           20039148 kB\nSReclaimable:    9001456 kB\nSUnreclaim:     11037692 kB\nKernelStack:       24016 kB\nShadowCallStack:    6232 kB\nPageTables:       112896 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:    64767316 kB\nCommitted_AS:   66348140 kB\nVmallocTotal:   135288315904 kB\nVmallocUsed:       58248 kB\nVmallocChunk:          0 kB\nPercpu:            59264 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:    436224 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:          216352 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\n",
+      "/proc/self/cgroup": "0::/user.slice/user-1003.slice/session-10394.scope\n",
+      "/sys/fs/cgroup/cpuset.cpus.effective": "0-31\n",
+      "/sys/fs/cgroup/user.slice/cpu.max": "max 100000\n",
+      "/sys/fs/cgroup/user.slice/cpuset.cpus.effective": "0-31\n",
+      "/sys/fs/cgroup/user.slice/memory.current": "78722613248\n",
+      "/sys/fs/cgroup/user.slice/memory.high": "max\n",
+      "/sys/fs/cgroup/user.slice/memory.max": "max\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/cpu.max": "max 100000\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/memory.current": "78720020480\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/memory.high": "max\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/memory.max": "max\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/cpu.max": "max 100000\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/memory.current": "5995302912\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/memory.high": "max\n",
+      "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope/memory.max": "max\n"
+    },
+    "uname": [
+      "Linux",
+      "ip-172-31-27-25",
+      "7.0.0-1011-aws",
+      "#11~24.04.1-Ubuntu SMP PREEMPT Mon Aug 10 15:07:40 UTC 2026",
+      "aarch64",
+      "aarch64"
+    ]
+  },
+  "outer_timeout_seconds": 720,
+  "plan_sha256": "d4d9039ecfadb28a7f86c6bcb4b596b1bbb19291aad3820831ff505d1cf26979",
+  "resources_before": {
+    "cgroup_controls": {
+      "/sys/fs/cgroup": {},
+      "/sys/fs/cgroup/user.slice": {
+        "memory.current": "78721941504",
+        "memory.high": "max",
+        "memory.max": "max"
+      },
+      "/sys/fs/cgroup/user.slice/user-1003.slice": {
+        "memory.current": "78719610880",
+        "memory.high": "max",
+        "memory.max": "max"
+      },
+      "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope": {
+        "memory.current": "5995302912",
+        "memory.high": "max",
+        "memory.max": "max"
+      }
+    },
+    "cgroup_headroom": null,
+    "disk_available": {
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task03-provider-build-001": 190690238464,
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/baseline-observations-001": 190690238464
+    },
+    "memory_available": 64119541760,
+    "unobservable_cgroups": []
+  },
+  "scope": "one scheduled row",
+  "supervisor_sha256": "a8c341df70b56f672b0ef96823976635cc1861ead91ab91e7092798c86f507c4"
+}

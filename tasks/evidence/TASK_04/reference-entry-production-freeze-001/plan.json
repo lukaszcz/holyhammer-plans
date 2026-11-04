@@ -1,0 +1,20 @@
+{
+  "authority": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_04/reference-entry-production-authority-001/AUTHORITY.json",
+  "authority_sha256": "e0b3aa50f613ecc4430c1da09432f3f3d819456954b880752de668dadc35d422",
+  "goals": [
+    "integral/gauge'",
+    "gcd/IS_GCD_MINUS_R",
+    "seq/SEQ",
+    "bool/BOOL_CASES_AX",
+    "sigma_algebra/IN_PROD_SETS",
+    "transfer/right_unique_EQ",
+    "HolSmt/real_div_smt_rdiv",
+    "divides/ALL_DIVIDES_0"
+  ],
+  "prepared": {
+    "goals.tsv": "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec",
+    "load-paths.txt": "9b528e3ec7996b903dc36b2611fcdc9820fff9b4746edc8698cc66c563db28b3",
+    "providers.tsv": "acd9f2e8c5985329ea64acf27f66e0e7c80316192075b5cb804a454eab289ada",
+    "theories.txt": "5ee406f3c1dfd8938b8f93aae3b1ed10f716472e870149783e999284fcec5dd0"
+  }
+}
