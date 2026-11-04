@@ -5,9 +5,8 @@
 - TASK_03 — done: direct provider fixture and scoped reference evidence accepted.
 - TASK_04 — done: qualified reference, baseline observations and checked states.
 - TASK_05 — done: prover/translation foundation and current-source checks accepted.
-- TASK_06 — unblocked (in progress): revalidate scheduling and reconstruction.
-- TASK_07 — blocked: TASK_06 acceptance; direct-path implementation is being
-  prepared without discarding current work.
+- TASK_06 — done: scheduling, reconstruction and service-free seam accepted.
+- TASK_07 — unblocked (in progress): adapt direct selection to current support.
 - TASK_08 — blocked: TASK_07; revalidate freshness on the current checkout.
 - TASK_09 — blocked: TASK_08; revalidate direct selection.
 - TASK_10 — blocked: TASK_09; sparse delta absent from current checkout.
@@ -32,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK06: revalidate scheduling and reconstruction on the current checkout.
+TASK07: adapt direct kNN selection to the current support seam.
 
 ## 3. Completion log
 
@@ -46,7 +45,7 @@ the current checkout.
 - TASK_03 — main `1be65e985`; historical `e1047fab7`, `task03-reference-harness`; [handoff](handoffs/TASK_03.md).
 - TASK_04 — main `c5b9c88ac`, historical `task04-baseline-contract`; [handoff](handoffs/TASK_04.md), [contract v1](evidence/TASK_04/CONTRACT.md).
 - TASK_05 — main `061f00517`; [handoff](handoffs/TASK_05.md), [evidence](evidence/TASK_05/HANDOFF.md).
-- TASK_06 — `401edeb13`, startup correction `8100da38f`; [review](evidence/TASK_06/REVIEW.md).
+- TASK_06 — main `b286adca1`; [handoff](handoffs/TASK_06.md), [evidence](evidence/TASK_06/HANDOFF.md).
 - TASK_07 — historical `d335ae47a`, reaccepted repair `5de0f1d9d`; [handoff](handoffs/TASK_07.md).
 - TASK_08 — `ae77dddeb`, reaccepted `aecfd3d0b`; [handoff](handoffs/TASK_08.md).
 - TASK_09 — historical `40e1f1e88`, current reacceptance `22629cf1d`; [verification](evidence/TASK_09/current/VERIFICATION.md).
