@@ -1,0 +1,4 @@
+Use: non-existent file /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/escape-diagnostic-001/stage/selftest.sml
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/escape-diagnostic-001/stage/selftest.sml : Fail "Use: non-existent file /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/escape-diagnostic-001/stage/selftest.sml"
+error in load selftest : Fail "Use: non-existent file /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/escape-diagnostic-001/stage/selftest.sml"
+Uncaught exception at poly/poly-init2.ML:42: Fail "Use: non-existent file /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/escape-diagnostic-001/stage/selftest.sml"

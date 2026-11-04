@@ -1,0 +1,6 @@
+/tmp/task06-narrow-N2KcScAk/service-free-001/hhSchedule.sml:3: error: Functor (hhScheduleCore) has not been declared
+Found near hhScheduleCore(struct val fork = Thread.fork end)
+error in quse /tmp/task06-narrow-N2KcScAk/service-free-001/hhSchedule.sml : Fail "Static Errors"
+error in load /tmp/task06-narrow-N2KcScAk/service-free-001/hhSchedule : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

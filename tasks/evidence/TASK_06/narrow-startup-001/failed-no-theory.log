@@ -1,0 +1,3 @@
+error in quse /tmp/task06-narrow-N2KcScAk/selftest.sml : HOL_ERR (HOL_ERROR {message = "no current theory when proving: T", origins = [{origin_function = "TAC_PROOF", origin_structure = "Tactical", source_location = Loc_Unknown}]})
+error in load selftest : HOL_ERR (HOL_ERROR {message = "no current theory when proving: T", origins = [{origin_function = "TAC_PROOF", origin_structure = "Tactical", source_location = Loc_Unknown}]})
+Uncaught exception at /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/1/Tactical.sml:43: HOL_ERR (HOL_ERROR {message = "no current theory when proving: T", origins = [{origin_function = "TAC_PROOF", origin_structure = "Tactical", source_location = Loc_Unknown}]})

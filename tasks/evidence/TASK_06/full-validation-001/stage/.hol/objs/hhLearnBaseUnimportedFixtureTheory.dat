@@ -1,0 +1,11 @@
+(theory
+ ("hhLearnBaseUnimportedFixture"
+  ("hol" . "8003d734baacea33e6e1089865875e75d17d9212"))
+ (core-data
+  (tables
+   (string-table "min" "=" "fun" "bool" "T" "stored_only"
+    "hhLearnBaseUnimportedFixture")
+   (id-table (0 . 1) (0 . 2) (0 . 3) (3 . 4))
+   (type-table (2) (1 0 0) (1 0 1)) (term-table (0 2) (3 0))) exports (nil)
+  (nil) ((5 (((6 0))) (2 0) ("%1%1B0"))))
+ (incorporate (incorporate-types) incorporate-consts) (loadable-thydata))

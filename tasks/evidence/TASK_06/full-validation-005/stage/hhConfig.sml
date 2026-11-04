@@ -1,0 +1,842 @@
+(* ========================================================================= *)
+(* FILE          : hhConfig.sml                                              *)
+(* DESCRIPTION   : HolyHammer configuration and executable discovery         *)
+(* ========================================================================= *)
+
+structure hhConfig :> hhConfig =
+struct
+
+type hh_options =
+  {timeout : int,
+   max_proofs : int,
+   provers : string list,
+   slices : int,
+   cores : int,
+   filter : string,
+   max_facts : int option,
+   format : string,
+   type_enc : string,
+   lam_trans : string,
+   mono_iters : int,
+   mono_instances : int option,
+   minimize : bool,
+   preplay_timeout : real,
+   minimize_timeout : real,
+   cache : bool,
+   cache_dir : string,
+   cache_max_entries : int,
+   debug_dir : string option}
+
+type learning_options =
+  {automatic : bool,
+   state_dir : string,
+   base_dir : string,
+   commit_interval : Time.time,
+   compaction_journal_bytes : IntInf.int,
+   compaction_snapshot_factor : IntInf.int,
+   derived_cache : bool}
+
+val ERR = Feedback.mk_HOL_ERR "hhConfig"
+
+fun join a b = OS.Path.concat (a, b)
+
+fun is_dir path = OS.FileSys.isDir path handle OS.SysErr _ => false
+
+fun readable path =
+  OS.FileSys.access (path, [OS.FileSys.A_READ])
+  handle OS.SysErr _ => false
+
+fun executable path =
+  OS.FileSys.access (path, [OS.FileSys.A_READ, OS.FileSys.A_EXEC]) andalso
+  not (is_dir path)
+  handle OS.SysErr _ => false
+
+fun ensure_dir path =
+  if path = "" orelse is_dir path then ()
+  else
+    let
+      val parent = OS.Path.dir path
+      val _ =
+        if parent = "" orelse parent = path then () else ensure_dir parent
+    in
+      OS.FileSys.mkDir path
+      handle OS.SysErr _ =>
+        if is_dir path then () else raise Fail ("cannot create " ^ path)
+    end
+
+(* HHCONFIG_TEST_ROOT and HHCONFIG_TEST_NO_HOLDIR are used only by the
+   hermetic selftest. *)
+fun test_root () = OS.Process.getEnv "HHCONFIG_TEST_ROOT"
+
+fun home_dir () =
+  case test_root () of
+      SOME root => join root "home"
+    | NONE =>
+      (case OS.Process.getEnv "HOME" of
+           SOME home => home
+         | NONE => raise Fail "HOME is not set")
+
+fun holdir () =
+  case test_root () of
+      SOME root =>
+        if OS.Process.getEnv "HHCONFIG_TEST_NO_HOLDIR" = SOME "1" then NONE
+        else SOME (join root "holdir")
+    | NONE => OS.Process.getEnv "HOLDIR"
+
+fun state_dir () =
+  let
+    val dir =
+      case OS.Process.getEnv "HOL4_HAMMER_DIR" of
+          SOME path => path
+        | NONE => join (join (home_dir ()) ".hol4") "hammer"
+    val _ = ensure_dir dir
+  in
+    dir
+  end
+
+fun trim_left s =
+  let
+    fun loop i =
+      if i < String.size s andalso Char.isSpace (String.sub (s, i)) then
+        loop (i + 1)
+      else i
+    val i = loop 0
+  in
+    String.extract (s, i, NONE)
+  end
+
+fun trim_right s =
+  let
+    fun loop i =
+      if i > 0 andalso Char.isSpace (String.sub (s, i - 1)) then
+        loop (i - 1)
+      else i
+    val i = loop (String.size s)
+  in
+    String.substring (s, 0, i)
+  end
+
+fun trim s = trim_right (trim_left s)
+
+fun before_comment s =
+  let
+    fun find i =
+      if i = String.size s then i
+      else if String.sub (s, i) = #"#" then i else find (i + 1)
+    val i = find 0
+  in
+    String.substring (s, 0, i)
+  end
+
+fun split_assignment s =
+  let
+    fun find i =
+      if i = String.size s then NONE
+      else if String.sub (s, i) = #"=" then SOME i else find (i + 1)
+  in
+    case find 0 of
+        NONE => NONE
+      | SOME i =>
+        let
+          val key = trim (String.substring (s, 0, i))
+          val value = trim (String.extract (s, i + 1, NONE))
+        in
+          if key = "" then NONE else SOME (key, value)
+        end
+  end
+
+fun read_config path =
+  if not (readable path) then []
+  else
+    let
+      val input = TextIO.openIn path
+      fun loop acc =
+        case TextIO.inputLine input of
+            NONE => List.rev acc
+          | SOME line =>
+            let
+              val item = split_assignment (before_comment line)
+            in
+              loop (case item of NONE => acc | SOME x => x :: acc)
+            end
+      val result = loop []
+      val _ = TextIO.closeIn input
+    in
+      result
+    end
+
+fun lookup key [] = NONE
+  | lookup key ((key', value) :: rest) =
+      if key = key' then SOME value else lookup key rest
+
+fun member key entries = Option.isSome (lookup key entries)
+
+fun first_hits entries =
+  let
+    fun loop seen [] = List.rev seen
+      | loop seen ((key, value) :: rest) =
+          if member key seen then loop seen rest
+          else loop (seen @ [(key, value)]) rest
+  in
+    loop [] entries
+  end
+
+fun config_entries () =
+  let
+    val user = join (join (home_dir ()) ".hol4") "hammer/config"
+    val system =
+      case holdir () of
+          NONE => []
+        | SOME dir => read_config (join (join dir "etc") "hammer-config")
+  in
+    first_hits (read_config user @ system)
+  end
+
+fun default_eval_dir () =
+  case holdir () of
+      SOME directory => join (join (join directory "src") "holyhammer") "eval"
+    | NONE => join (state_dir ()) "eval"
+
+fun default_learning_base_dir state =
+  case holdir () of
+      SOME directory => join (join (join directory "src") "holyhammer")
+                             "basedata"
+    | NONE => join state "basedata"
+
+type option_spec =
+  {name : string,
+   default : unit -> string,
+   expected : string,
+   doc : string,
+   valid : string -> bool}
+
+fun int_value value =
+  (case Int.scan StringCvt.DEC Substring.getc
+        (Substring.full (trim value)) of
+       SOME (number, rest) =>
+         if Substring.size rest = 0 then SOME number else NONE
+     | NONE => NONE)
+  handle Overflow => NONE
+
+fun intinf_value value =
+  case IntInf.scan StringCvt.DEC Substring.getc
+        (Substring.full (trim value)) of
+      SOME (number, rest) =>
+        if Substring.size rest = 0 then SOME number else NONE
+    | NONE => NONE
+
+fun real_value value =
+  case Real.scan Substring.getc (Substring.full (trim value)) of
+      SOME (number, rest) =>
+        if Substring.size rest = 0 then SOME number else NONE
+    | NONE => NONE
+
+fun bool_value value =
+  case String.map Char.toLower (trim value) of
+      "true" => SOME true
+    | "yes" => SOME true
+    | "on" => SOME true
+    | "1" => SOME true
+    | "false" => SOME false
+    | "no" => SOME false
+    | "off" => SOME false
+    | "0" => SOME false
+    | _ => NONE
+
+fun positive_int value =
+  case int_value value of SOME number => number > 0 | NONE => false
+
+fun positive_intinf value =
+  case intinf_value value of SOME number => number > 0 | NONE => false
+
+fun nonnegative_int value =
+  case int_value value of SOME number => number >= 0 | NONE => false
+
+fun positive_real value =
+  case real_value value of
+      SOME number => Real.isFinite number andalso number > 0.0
+    | NONE => false
+
+fun optional_positive_int value =
+  trim value = "" orelse positive_int value
+
+fun valid_format value =
+  trim value = "" orelse hhTypeEnc.valid_format (trim value)
+
+fun valid_type_enc value =
+  (ignore (hhTypeEnc.of_string (trim value)); true) handle Fail _ => false
+
+fun valid_lam_trans value =
+  trim value = "" orelse hhLamTrans.valid_mode (trim value)
+
+fun one_of choices value =
+  List.exists (fn choice => trim value = choice) choices
+
+fun valid_filter value =
+  one_of ["", "knn", "mepo", "mash", "mesh", "none"] value
+
+val builtin_prover =
+  fn name =>
+    List.exists (fn item => name = item)
+      ["e", "vampire", "zipperposition", "z3"]
+
+val prover_validator = ref builtin_prover
+
+fun register_prover_validator validator = prover_validator := validator
+
+fun prover_names value = String.tokens Char.isSpace (trim value)
+
+fun valid_provers value =
+  let val names = prover_names value
+  in not (null names) andalso List.all (!prover_validator) names end
+
+val option_specs : option_spec list =
+  [{name = "timeout", default = fn () => "30",
+    expected = "a positive integer",
+    doc = "overall wall-clock budget in seconds", valid = positive_int},
+   {name = "max_proofs", default = fn () => "4",
+    expected = "a positive integer",
+    doc = "maximum number of reconstructed proofs", valid = positive_int},
+   {name = "provers", default = fn () => "e vampire zipperposition",
+    expected = "a nonempty space-separated list of registered prover names",
+    doc = "provers eligible for scheduling", valid = valid_provers},
+   {name = "slices", default = fn () => "0",
+    expected = "a non-negative integer",
+    doc = "schedule length (0 means 24 times cores)",
+    valid = nonnegative_int},
+   {name = "cores", default = fn () => "0",
+    expected = "a non-negative integer",
+    doc = "worker count (0 means detected processor count)",
+    valid = nonnegative_int},
+   {name = "filter", default = fn () => "",
+    expected = "empty, knn, mepo, mash, mesh, or none",
+    doc = "schedule-wide premise filter override (empty means per-slice)",
+    valid = valid_filter},
+   {name = "max_facts", default = fn () => "",
+    expected = "empty or a positive integer",
+    doc = "fact cap (empty means the per-slice default)",
+    valid = optional_positive_int},
+   {name = "format", default = fn () => "",
+    expected = "empty or a supported TPTP format",
+    doc = "schedule-wide format override (empty means per-slice)",
+    valid = valid_format},
+   {name = "type_enc", default = fn () => "",
+    expected = "empty or a supported type encoding",
+    doc = "schedule-wide type encoding override (empty means per-slice)",
+    valid = valid_type_enc},
+   {name = "lam_trans", default = fn () => "",
+    expected = "empty or a supported lambda translation",
+    doc = "schedule-wide lambda translation override (empty means per-slice)",
+    valid = valid_lam_trans},
+   {name = "mono_iters", default = fn () => "3",
+    expected = "a positive integer", doc = "monomorphization rounds",
+    valid = positive_int},
+   {name = "mono_instances", default = fn () => "100",
+    expected = "a positive integer",
+    doc = "new monomorphization-instance cap",
+    valid = positive_int},
+   {name = "minimize", default = fn () => "true",
+    expected = "a Boolean (true/false, yes/no, on/off, or 1/0)",
+    doc = "minimize reconstructed proofs", valid = Option.isSome o bool_value},
+   {name = "preplay_timeout", default = fn () => "1.0",
+    expected = "a positive real number",
+    doc = "proof reconstruction timeout in seconds", valid = positive_real},
+   {name = "minimize_timeout", default = fn () => "1.0",
+    expected = "a positive real number",
+    doc = "proof minimization timeout in seconds", valid = positive_real},
+   {name = "cache", default = fn () => "false",
+    expected = "a Boolean (true/false, yes/no, on/off, or 1/0)",
+    doc = "enable the result cache", valid = Option.isSome o bool_value},
+   {name = "cache_dir", default = fn () => join (state_dir ()) "cache",
+    expected = "a nonempty path", doc = "result cache directory",
+    valid = fn value => trim value <> ""},
+   {name = "cache_max_entries", default = fn () => "100000",
+    expected = "a positive integer", doc = "maximum cached result count",
+    valid = positive_int},
+   {name = "debug_dir", default = fn () => "",
+    expected = "a path or empty", doc = "directory for retained prover output",
+    valid = fn _ => true}]
+
+val learning_option_specs : option_spec list =
+  [{name = "learning.automatic", default = fn () => "true",
+    expected = "a Boolean (true/false, yes/no, on/off, or 1/0)",
+    doc = "automatically acquire and write interactive learning evidence",
+    valid = Option.isSome o bool_value},
+   {name = "learning.base_dir", default = fn () => "",
+    expected = "a path or empty",
+    doc = "generated learning-base override (empty means installation data)",
+    valid = fn _ => true},
+   {name = "learning.commit_interval", default = fn () => "30",
+    expected = "a positive integer number of seconds",
+    doc = "maximum interval before pending learning is committed",
+    valid = positive_int},
+   {name = "learning.compaction_journal_bytes",
+    default = fn () => "67108864",
+    expected = "a positive integer number of bytes",
+    doc = "journal-size compaction threshold", valid = positive_intinf},
+   {name = "learning.compaction_snapshot_factor", default = fn () => "4",
+    expected = "a positive integer",
+    doc = "journal-to-canonical-snapshot compaction factor",
+    valid = positive_intinf},
+   {name = "learning.derived_cache", default = fn () => "true",
+    expected = "a Boolean (true/false, yes/no, on/off, or 1/0)",
+    doc = "read and publish disposable derived learning caches",
+    valid = Option.isSome o bool_value}]
+
+val all_option_specs = option_specs @ learning_option_specs
+
+val defaults =
+  ("eval.dir", default_eval_dir) ::
+  map (fn ({name, default, ...} : option_spec) => (name, default))
+    all_option_specs
+
+val runtime = ref ([] : (string * string) list)
+
+fun default key =
+  case List.find (fn (key', _) => key = key') defaults of
+      NONE => NONE
+    | SOME (_, value) => SOME (value ())
+
+fun env_name key =
+  "HOL4_HAMMER_" ^
+  String.map (fn c =>
+    if c = #"." then #"_" else Char.toUpper c) key
+
+fun value_with_source key =
+  case lookup key (!runtime) of
+      SOME value => SOME (value, "set")
+    | NONE =>
+      (case lookup key (config_entries ()) of
+           SOME value => SOME (value, "config")
+         | NONE =>
+           (case OS.Process.getEnv (env_name key) of
+                SOME value => SOME (value, "environment")
+              | NONE =>
+                (case default key of
+                     SOME value => SOME (value, "default")
+                   | NONE => NONE)))
+
+val queried = ref ([] : string list)
+
+fun remember key =
+  if List.exists (fn key' => key = key') (!queried) then ()
+  else queried := !queried @ [key]
+
+fun get key =
+  let val _ = remember key
+  in Option.map #1 (value_with_source key) end
+
+fun get_int key =
+  case get key of
+      NONE => NONE
+    | SOME value => Int.fromString (trim value)
+
+fun get_bool key =
+  let
+    val lower = String.map Char.toLower
+  in
+    case Option.map lower (get key) of
+        SOME "true" => SOME true
+      | SOME "yes" => SOME true
+      | SOME "on" => SOME true
+      | SOME "1" => SOME true
+      | SOME "false" => SOME false
+      | SOME "no" => SOME false
+      | SOME "off" => SOME false
+      | SOME "0" => SOME false
+      | _ => NONE
+  end
+
+fun get_path key =
+  case get key of
+      SOME "~" => SOME (home_dir ())
+    | SOME value =>
+      if String.isPrefix "~/" value then
+        SOME (join (home_dir ())
+                    (String.extract (value, 2, NONE)))
+      else SOME value
+    | NONE => NONE
+
+fun unique [] = []
+  | unique (x :: xs) =
+      if List.exists (fn y => x = y) xs then unique xs else x :: unique xs
+
+fun dump () =
+  let
+    val config_keys = map #1 (config_entries ())
+    val default_keys = map #1 defaults
+    val keys = unique (config_keys @ default_keys @ !queried)
+    fun render key =
+      case value_with_source key of
+          NONE => NONE
+        | SOME (value, source) => SOME (key, source ^ ": " ^ value)
+  in
+    List.mapPartial render keys
+  end
+
+fun option_spec key =
+  List.find (fn ({name, ...} : option_spec) => name = key) all_option_specs
+
+fun valid_keys () =
+  String.concatWith ", "
+    (map (fn ({name, expected, ...} : option_spec) =>
+       name ^ " (" ^ expected ^ ")") all_option_specs)
+
+fun unknown_option caller key =
+  raise ERR caller
+    ("unknown HolyHammer option '" ^ key ^ "'; valid keys: " ^ valid_keys ())
+
+fun checked_spec caller key =
+  case option_spec key of
+      SOME spec => spec
+    | NONE => unknown_option caller key
+
+fun invalid_value caller key value expected =
+  raise ERR caller
+    ("invalid value '" ^ value ^ "' for HolyHammer option '" ^ key ^
+     "'; expected " ^ expected ^ "; valid keys: " ^ valid_keys ())
+
+fun check_value caller
+      ({name, expected, valid, ...} : option_spec) value =
+  if valid value then () else invalid_value caller name value expected
+
+fun remove_key key entries =
+  List.filter (fn (key', _) => key <> key') entries
+
+fun hh_set (key, value) =
+  let
+    val spec = checked_spec "hh_set" key
+    val _ = check_value "hh_set" spec value
+  in
+    runtime := (key, value) :: remove_key key (!runtime)
+  end
+
+fun hh_unset key =
+  let val _ = checked_spec "hh_unset" key
+  in runtime := remove_key key (!runtime) end
+
+fun effective_option caller ({name, default, ...} : option_spec) =
+  case value_with_source name of
+      SOME result => result
+    | NONE =>
+        let val value = default ()
+        in (value, "default") end
+
+fun hh_get key =
+  let
+    val spec = checked_spec "hh_get" key
+    val (value, _) = effective_option "hh_get" spec
+  in
+    value
+  end
+
+fun parameter_source "environment" = "env"
+  | parameter_source source = source
+
+fun hh_params () =
+  map (fn (spec as {name, ...} : option_spec) =>
+    let val (value, source) = effective_option "hh_params" spec
+    in (name, value, parameter_source source) end) option_specs
+
+fun print_params () =
+  let
+    fun print_one ((key, value, source), {doc, ...} : option_spec) =
+      print (key ^ " = " ^ value ^ " (" ^ source ^ ") -- " ^ doc ^ "\n")
+  in
+    List.app print_one (ListPair.zip (hh_params (), option_specs))
+  end
+
+val reconstruction_timeouts = ref (fn (_ : real, _ : real) => ())
+
+fun register_reconstruction_timeouts setter =
+  reconstruction_timeouts := setter
+
+fun required caller key parse =
+  let
+    val spec = checked_spec caller key
+    val (value, _) = effective_option caller spec
+    val _ = check_value caller spec value
+  in
+    case parse value of
+        SOME result => result
+      | NONE =>
+          invalid_value caller key value (#expected spec)
+  end
+
+fun optional_string value =
+  if trim value = "" then NONE else SOME value
+
+fun detected_cores () =
+  Int.max
+    (case Thread.numPhysicalProcessors () of
+         SOME number => number
+       | NONE => Thread.numProcessors (), 1)
+
+fun snapshot () =
+  let
+    val timeout = required "snapshot" "timeout" int_value
+    val max_proofs = required "snapshot" "max_proofs" int_value
+    val provers = required "snapshot" "provers" (SOME o prover_names)
+    val configured_slices = required "snapshot" "slices" int_value
+    val configured_cores = required "snapshot" "cores" int_value
+    val cores = if configured_cores = 0 then detected_cores ()
+                else configured_cores
+    val slices = if configured_slices = 0 then 24 * cores
+                 else configured_slices
+    val filter = required "snapshot" "filter" (SOME o trim)
+    val max_facts =
+      required "snapshot" "max_facts"
+        (fn value =>
+          if trim value = "" then SOME NONE
+          else Option.map SOME (int_value value))
+    val format = required "snapshot" "format" (SOME o trim)
+    val type_enc = required "snapshot" "type_enc" (SOME o trim)
+    val lam_trans = required "snapshot" "lam_trans" (SOME o trim)
+    val mono_iters = required "snapshot" "mono_iters" int_value
+    (* NONE means "no explicit cap": the per-prover value wins. *)
+    val mono_instances =
+      let
+        val spec = checked_spec "snapshot" "mono_instances"
+        val (value, source) = effective_option "snapshot" spec
+        val _ = check_value "snapshot" spec value
+      in
+        if source = "default" then NONE else int_value value
+      end
+    val minimize = required "snapshot" "minimize" bool_value
+    val preplay_timeout =
+      required "snapshot" "preplay_timeout" real_value
+    val minimize_timeout =
+      required "snapshot" "minimize_timeout" real_value
+    val cache = required "snapshot" "cache" bool_value
+    val cache_dir = required "snapshot" "cache_dir" SOME
+    val cache_max_entries =
+      required "snapshot" "cache_max_entries" int_value
+    val debug_dir =
+      required "snapshot" "debug_dir" (SOME o optional_string)
+    val result : hh_options =
+      {timeout = timeout, max_proofs = max_proofs, provers = provers,
+       slices = slices, cores = cores, filter = filter,
+       max_facts = max_facts, format = format, type_enc = type_enc,
+       lam_trans = lam_trans, mono_iters = mono_iters,
+       mono_instances = mono_instances, minimize = minimize,
+       preplay_timeout = preplay_timeout,
+       minimize_timeout = minimize_timeout, cache = cache,
+       cache_dir = cache_dir, cache_max_entries = cache_max_entries,
+       debug_dir = debug_dir}
+    val _ = (!reconstruction_timeouts)
+      (preplay_timeout, minimize_timeout)
+  in
+    result
+  end
+
+fun expand_path value =
+  let val path = trim value in
+    if path = "~" then home_dir ()
+    else if String.isPrefix "~/" path then
+      join (home_dir ()) (String.extract (path, 2, NONE))
+    else path
+  end
+
+fun learning_snapshot () =
+  let
+    val automatic =
+      required "learning_snapshot" "learning.automatic" bool_value
+    val state = state_dir ()
+    val base_override =
+      required "learning_snapshot" "learning.base_dir" SOME
+    val base =
+      if trim base_override = "" then default_learning_base_dir state
+      else expand_path base_override
+    val commit_seconds =
+      required "learning_snapshot" "learning.commit_interval" int_value
+    val compaction_journal_bytes =
+      required "learning_snapshot" "learning.compaction_journal_bytes"
+        intinf_value
+    val compaction_snapshot_factor =
+      required "learning_snapshot" "learning.compaction_snapshot_factor"
+        intinf_value
+    val derived_cache =
+      required "learning_snapshot" "learning.derived_cache" bool_value
+    val result : learning_options =
+      {automatic = automatic, state_dir = state, base_dir = base,
+       commit_interval = Time.fromSeconds (Int.toLarge commit_seconds),
+       compaction_journal_bytes = compaction_journal_bytes,
+       compaction_snapshot_factor = compaction_snapshot_factor,
+       derived_cache = derived_cache}
+  in
+    result
+  end
+
+fun uname key =
+  case List.find (fn (key', _) => key = key') (Posix.ProcEnv.uname ()) of
+      SOME (_, value) => value
+    | NONE => ""
+
+fun lower s = String.map Char.toLower s
+
+fun platform () =
+  let
+    val machine = lower (uname "machine")
+    val system = lower (uname "sysname")
+    val arch =
+      if machine = "x86_64" orelse machine = "amd64" then "x86_64"
+      else if machine = "aarch64" orelse machine = "arm64" then "arm64"
+      else machine
+    val os =
+      if system = "linux" then "linux"
+      else if system = "darwin" then "darwin"
+      else system
+  in
+    arch ^ "-" ^ os
+  end
+
+fun first_some f [] = NONE
+  | first_some f (x :: xs) =
+      case f x of NONE => first_some f xs | result => result
+
+fun path_exec names =
+  let
+    fun direct name =
+      if String.isSubstring "/" name then
+        if executable name then SOME name else NONE
+      else NONE
+    fun in_dir dir name =
+      let val path = join dir name
+      in if executable path then SOME path else NONE end
+    fun on_path name =
+      if String.isSubstring "/" name then direct name
+      else (case OS.Process.getEnv "PATH" of
+               NONE => NONE
+             | SOME path =>
+               first_some (fn dir => in_dir
+                 (if dir = "" then "." else dir) name)
+                 (String.fields (fn c => c = #":") path))
+  in
+    first_some on_path names
+  end
+
+fun all_digits s =
+  String.size s > 0 andalso
+  List.all Char.isDigit (String.explode s)
+
+fun without_zeroes s =
+  let
+    fun first i =
+      if i + 1 < String.size s andalso String.sub (s, i) = #"0" then
+        first (i + 1)
+      else i
+  in
+    String.extract (s, first 0, NONE)
+  end
+
+fun token_compare (left, right) =
+  if all_digits left andalso all_digits right then
+    let
+      val left' = without_zeroes left
+      val right' = without_zeroes right
+    in
+      case Int.compare (String.size left', String.size right') of
+          EQUAL => String.compare (left', right')
+        | order => order
+    end
+  else String.compare (left, right)
+
+fun version_compare (left, right) =
+  let
+    val left_tokens = String.tokens (not o Char.isAlphaNum) left
+    val right_tokens = String.tokens (not o Char.isAlphaNum) right
+  in
+    List.collate token_compare (left_tokens, right_tokens)
+  end
+
+fun insert_version item [] = [item]
+  | insert_version (item as (version, _))
+      ((head as (head_version, _)) :: rest) =
+      if version_compare (version, head_version) = GREATER then
+        item :: head :: rest
+      else head :: insert_version item rest
+
+fun sort_versions versions =
+  List.foldl (fn (item, result) => insert_version item result) [] versions
+
+fun directory_names path =
+  let
+    val stream = OS.FileSys.openDir path
+    fun loop names =
+      case OS.FileSys.readDir stream of
+          NONE => List.rev names
+        | SOME name => loop (name :: names)
+    val names = loop []
+    val _ = OS.FileSys.closeDir stream
+  in
+    names
+  end
+  handle OS.SysErr _ => []
+
+fun install_exec root prover names =
+  let
+    val prefix = prover ^ "-"
+    fun candidate name =
+      String.isPrefix prefix name andalso is_dir (join root name)
+    fun version name = String.extract (name, String.size prefix, NONE)
+    val versions =
+      sort_versions (map (fn name => (version name, name))
+                         (List.filter candidate (directory_names root)))
+    val plat = platform ()
+    fun in_version (_, name) = path_exec_in (join (join root name) plat) names
+  in
+    case first_some in_version versions of
+        SOME path => SOME path
+      (* Legacy flat layout: the binary sits directly in provers/, as the
+         pre-download-provers instructions told users to install it. *)
+      | NONE => path_exec_in root names
+  end
+
+and path_exec_in dir names =
+  if is_dir dir then
+    first_some (fn name =>
+      if String.isSubstring "/" name then NONE
+      else let val path = join dir name
+           in if executable path then SOME path else NONE end) names
+  else NONE
+
+fun prover_env prover =
+  case prover of
+      "e" => "HOL4_EPROVER_EXECUTABLE"
+    | "eprover" => "HOL4_EPROVER_EXECUTABLE"
+    | _ => "HOL4_" ^
+      String.map (fn c =>
+        if c = #"." orelse c = #"-" then #"_" else Char.toUpper c) prover ^
+      "_EXECUTABLE"
+
+fun find_exec_with_env prover env_var names =
+  let
+    val config_key = "prover." ^ prover ^ ".executable"
+    fun configured () =
+      case lookup config_key (config_entries ()) of
+          SOME path => if executable path then SOME path else NONE
+        | NONE => NONE
+    fun environment () =
+      case OS.Process.getEnv env_var of
+          SOME path => if executable path then SOME path else NONE
+        | NONE => NONE
+    fun installed root = install_exec root prover names
+    fun system_install () =
+      case holdir () of
+          NONE => NONE
+        | SOME dir => installed (join (join (join dir "src") "holyhammer")
+                                   "provers")
+    fun state_install () = installed (join (state_dir ()) "provers")
+    fun user_install () =
+      installed (join (join (join (home_dir ()) ".hol4") "hammer")
+                 "provers")
+  in
+    first_some (fn source => source ())
+      [configured, environment, fn () => path_exec names,
+       system_install, state_install, user_install]
+  end
+
+fun find_exec prover names =
+  find_exec_with_env prover (prover_env prover) names
+
+end

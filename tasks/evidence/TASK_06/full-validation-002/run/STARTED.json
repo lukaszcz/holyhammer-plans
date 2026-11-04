@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".agent-files/task06-replay-backend/tools/task06-replay-backend/full_controller.py",
+    "--phase",
+    "run",
+    "--stage",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-002/stage",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-002",
+    "--controller-sha256",
+    "c236b09b3dbbf5d554a321417b4cd8c00ed42c93f966e3004652b5d20137b4fc",
+    "--authority-sha256",
+    "1420be3877be7d948f39dd458c18d135969d7d7f145fd9131d731990bdcd35d0"
+  ],
+  "no_child": true
+}

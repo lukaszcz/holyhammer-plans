@@ -1,0 +1,1 @@
+learning-user-bootstrap.uo: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Context.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-004/stage/learning-fixtures/hhLearnUserRestartFixtureTheory.uo 

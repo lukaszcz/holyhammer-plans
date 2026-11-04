@@ -1,0 +1,36 @@
+{
+  "after": {
+    "freeze.py": "a8ffd971d5b72d465fab79227ebc5855561ac0e221def1333f421734402ff04a",
+    "launch.py": "86aa3a6f25079f421ff80840f52a329e49a28189bafd61def657182b09468cbf",
+    "mount-run.sh": "2ce2364b4537f0e034eafe7109c27184b7775396b6d887dbcaff5b2b0ba2f499",
+    "run.py": "41b5151f17aba59c69263977ea8f1d5f25f48ed0987cb285c98cdbec0d06a388",
+    "test-capability.py": "da2aa10dcecb0580fdcda7e92b52046c7377e1ffd45393ed809c42e7a4833a6e",
+    "test-runner.py": "17c0de4f3951e27b84e6c0806f1a981c56f8b613b2fb47bc9e5729effe80d656",
+    "test-unit-receipt.py": "b2114a21e250fce7ef1b2a121a6864621e0f10e6e1c034dd15608fffbcbdb944"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task06-overlay-runner-worktree/developers/task31/task06-overlay-runner/test-runner.py"
+  ],
+  "before": {
+    "freeze.py": "a8ffd971d5b72d465fab79227ebc5855561ac0e221def1333f421734402ff04a",
+    "launch.py": "86aa3a6f25079f421ff80840f52a329e49a28189bafd61def657182b09468cbf",
+    "mount-run.sh": "2ce2364b4537f0e034eafe7109c27184b7775396b6d887dbcaff5b2b0ba2f499",
+    "run.py": "41b5151f17aba59c69263977ea8f1d5f25f48ed0987cb285c98cdbec0d06a388",
+    "test-capability.py": "da2aa10dcecb0580fdcda7e92b52046c7377e1ffd45393ed809c42e7a4833a6e",
+    "test-runner.py": "17c0de4f3951e27b84e6c0806f1a981c56f8b613b2fb47bc9e5729effe80d656",
+    "test-unit-receipt.py": "b2114a21e250fce7ef1b2a121a6864621e0f10e6e1c034dd15608fffbcbdb944"
+  },
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task06-overlay-runner-worktree/developers/task31/task06-overlay-runner",
+  "env": {
+    "HOME": "/tmp",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "RUNNER_SHA256": "41b5151f17aba59c69263977ea8f1d5f25f48ed0987cb285c98cdbec0d06a388"
+  },
+  "exit": 0,
+  "interpreter_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+  "stderr_sha256": "af55efa5c3ceb122f8184c380aa405d3f3b4e7e0c1e892773d0eff31d0645c8a",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

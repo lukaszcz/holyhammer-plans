@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task06-overlay-runner-worktree/developers/task31/task06-overlay-runner/launch.py",
+    "--runner-sha256",
+    "41b5151f17aba59c69263977ea8f1d5f25f48ed0987cb285c98cdbec0d06a388",
+    "--authority",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/overlay-freeze-001/AUTHORITY.json",
+    "--authority-sha256",
+    "0b37b5cecf9901b74661b7749c57fd1dadc79694dfc13609725c8c48f97d729e",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/overlay-integration-001",
+    "--scratch",
+    "/tmp/task06-overlay-integration-001"
+  ],
+  "child_started": false
+}

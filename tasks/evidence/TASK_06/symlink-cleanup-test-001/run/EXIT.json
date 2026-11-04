@@ -1,0 +1,28 @@
+{
+  "clock_monitor": {
+    "detected_jump": false,
+    "error": null,
+    "final_sample": true,
+    "initial_sample": true,
+    "max_delta_limit_ns": 5000000,
+    "max_delta_ns": 1739,
+    "max_gap_limit_ns": 2000000000,
+    "max_gap_ns": 50092186,
+    "max_sample_limit_ns": 20000000,
+    "max_sample_ns": 1796,
+    "poll_seconds": 0.05,
+    "reference": "CLOCK_MONOTONIC_RAW",
+    "samples": 26,
+    "stable": true
+  },
+  "error": null,
+  "group_clean": true,
+  "interrupted_signal": null,
+  "observed_live_or_unknown_descendants": [],
+  "pid": 9,
+  "reaped_descendants": [],
+  "returncode": 1,
+  "surviving_group_after_leader": false,
+  "timeout": false,
+  "wall_seconds": "1.2026773188263178"
+}

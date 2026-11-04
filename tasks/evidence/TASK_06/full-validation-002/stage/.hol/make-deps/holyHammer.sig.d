@@ -1,0 +1,1 @@
+holyHammer.ui: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Abbrev.uo hhLearnSession.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/mlThmData.uo 

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".agent-files/task06-replay-backend/tools/task06-replay-backend/service_controller.py",
+    "--phase",
+    "run",
+    "--stage",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/service-free-final-002/stage",
+    "--output",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/service-free-final-002",
+    "--controller-sha256",
+    "ce31dd4d466ee3f0328a6187733d7549d11ff658b5a0c06ee3181f9fbf0ff367",
+    "--authority-sha256",
+    "7438bfcdbae062ef4ce95f719005efa8889f2590968704d36412f0ca37dca17d"
+  ],
+  "no_child": true
+}

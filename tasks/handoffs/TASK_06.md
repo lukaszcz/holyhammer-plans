@@ -58,3 +58,11 @@ to the producing problem's exported names. This call does not require a
 learning service in the tested support closure. Existing public
 `holyHammer` learning entry points remain present; no retirement or completed
 direct-selection work is implied. The final source and evidence were independently reviewed before landing.
+
+After reviewed space cleanup, the large compiled executables from the six
+full-validation stages and five overlay-upper helpers were removed. Their
+recorded hashes, source, manifests, loader descriptors, raw logs and owner
+receipts remain, but the 006 stage and raw overlay executables are no longer
+available for direct rehash or exact replay. See
+`evidence/TASK_06/retention-audit-001/RECOMMENDATION.md` and its per-file
+removal receipts for exact scope and reconstruction limitations.

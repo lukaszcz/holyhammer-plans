@@ -1,0 +1,29 @@
+Scanning learning-fixtures
+Scanned 2 directories
+Building 5 theory files
+Starting work on hhLearnUserRestartFixtureTheory
+Starting work on hhLearnBaseFixtureParentTheory
+Starting work on hhMonotonic.so
+Starting work on hhLearnBaseUnimportedFixtureTheory
+hhMonotonic.so  work/.../TASK_06/full-validation-002/stage  (0s)             OK
+Starting work on eval-restart-process.exe
+hhLearnUserRestartFixtureTheory work/.../learning-fixtures  (0s)   [1/5]     OK
+Starting work on learn-base-process.exe
+Finished work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-002/stage/learning-fixtures [#theories: 1] (0.086s) 
+hhLearnBaseFixtureParentTheory              work/.../stage  (0s)   [2/5]     OK
+Starting work on hhLearnBaseFixtureTheory
+hhLearnBaseUnimportedFixtureTheory          work/.../stage  (0s)   [3/5]     OK
+Starting work on hhLearnBaseEmptyFixtureTheory
+hhLearnBaseFixtureTheory                    work/.../stage  (0s)   [4/5]     OK
+Starting work on phase4-process.exe
+hhLearnBaseEmptyFixtureTheory               work/.../stage  (0s)   [5/5]     OK
+Starting work on readiness-lifecycle-selftest.exe
+learn-base-process.exe  work/.../full-validation-002/stage  (4s)             OK
+Starting work on readiness-native-selftest.exe
+eval-restart-process.exe                    work/.../stage  (8s)             OK
+Starting work on readiness-process.exe
+phase4-process.exe      work/.../full-validation-002/stage  (9s)             OK
+readiness-lifecycle-selftest.exe            work/.../stage (10s)             OK
+readiness-native-selftest.exe               work/.../stage  (9s)             OK
+readiness-process.exe   work/.../full-validation-002/stage  (6s)             OK
+Finished work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-002/stage [#theories: 4] (49.398s) 

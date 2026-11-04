@@ -1,0 +1,17 @@
+(theory
+ ("hhLearnBaseFixture"
+  ("hhLearnBaseFixtureParent" . "485c5ff1c87f7ec9d7c8a835dcfc4315b7b648a7"))
+ (core-data
+  (tables
+   (string-table "min" "fun" "bool" "/\\" "=" "T"
+    "hhLearnBaseFixtureParent" "fixture_constant" "binder_clash"
+    "hhLearnBaseFixture")
+   (id-table (0 . 1) (2 . 3) (0 . 2) (0 . 4) (2 . 5) (6 . 7))
+   (type-table "'a" "'b" (0 1 0) (0 0 2) (2) (0 4 4) (0 4 5) (0 0 4)
+    (0 0 7) (0 0 0) (0 9 4) (0 9 10))
+   (term-table ("capture_f" 3) ("capture_x" 0) ("capture_x" 1)
+    ("fixture_a" 0) (1 6) (3 8) (3 6) (3 11) (4 4) (5 4))) exports (nil)
+  (nil)
+  ((8 (((9 0) (6 2 3)) "DISK_THM") (2 0)
+    ("%9%9%8B6B4%3%3B5B4%1$0%2B0|%1$0%2B0|B7B4" "%1$0%2B0|%1$0%2B0|B7"))))
+ (incorporate (incorporate-types) incorporate-consts) (loadable-thydata))

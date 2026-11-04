@@ -1,0 +1,8 @@
+<<HOL message: Created theory "task06_resolver_final">>
+  starting hh-schedule-supplied-resolver slice (0 facts)
+  hh-schedule-supplied-resolver slice: Theorem (0.0465038288385 s)
+  proof found by hh-schedule-supplied-resolver:
+    metisTools.METIS_TAC [boolTheory.TRUTH]
+  verified proof:  
+    metisTools.METIS_TAC [boolTheory.TRUTH]
+supplied resolver exports and replays without a service OK

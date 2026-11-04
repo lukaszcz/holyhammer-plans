@@ -1,0 +1,3 @@
+# Keep the user fixture's sealed parents independent of the default HOL heap.
+HOLHEAP = $(HOLDIR)/bin/hol.state0
+all: hhLearnUserRestartFixtureTheory.uo

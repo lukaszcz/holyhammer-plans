@@ -1,0 +1,1 @@
+hhSlice.uo: hhSlice.ui /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Lib.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/aiLib.uo hhConfig.uo hhLamTrans.uo hhProver.uo hhTypeEnc.uo 

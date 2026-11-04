@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source: hhLearnBaseFixtureScript.sml</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1f2328; --muted:#6e7781;
+          --pre-bg:#f6f8fa; --pre-border:#d0d7de; --hl:#fff8c5; }
+  html { background: var(--bg); }
+  body { font-family: system-ui, -apple-system, sans-serif;
+         color: var(--fg); margin: 1.5rem auto; max-width: 80rem;
+         padding: 0 1rem 3rem; line-height: 1.4; }
+  h1 { font-size: 1.2rem; font-weight: 600; margin: 0 0 0.8rem; }
+  pre {
+    background: var(--pre-bg); border: 1px solid var(--pre-border);
+    border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas,
+                 monospace;
+    font-size: 0.9rem; line-height: 1.5;
+  }
+  .line-num { display: inline-block; width: 4em;
+              padding-right: 1em; text-align: right;
+              color: var(--muted); user-select: none; }
+  .line:target { background: var(--hl); }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0d1117; --fg:#c9d1d9; --muted:#8b949e;
+            --pre-bg:#161b22; --pre-border:#30363d; --hl:#4d3a00; }
+  }
+</style>
+</head>
+<body>
+<h1>hhLearnBaseFixtureScript.sml</h1>
+<pre><span class="line" id="L1"><span class="line-num">1</span>open HolKernel Parse boolLib hhLearnBaseFixtureParentTheory</span>
+<span class="line" id="L2"><span class="line-num">2</span></span>
+<span class="line" id="L3"><span class="line-num">3</span>val _ = Theory.new_theory &quot;hhLearnBaseFixture&quot;</span>
+<span class="line" id="L4"><span class="line-num">4</span>val xa = Term.mk_var (&quot;capture_x&quot;, Type.alpha)</span>
+<span class="line" id="L5"><span class="line-num">5</span>val xb = Term.mk_var (&quot;capture_x&quot;, Type.beta)</span>
+<span class="line" id="L6"><span class="line-num">6</span>val f = Term.mk_var</span>
+<span class="line" id="L7"><span class="line-num">7</span>  (&quot;capture_f&quot;, Type.alpha --&gt; Type.beta --&gt; Type.alpha)</span>
+<span class="line" id="L8"><span class="line-num">8</span>val clash = Term.mk_abs (xa, list_mk_comb (f, [xa, xb]))</span>
+<span class="line" id="L9"><span class="line-num">9</span>val proposition = boolSyntax.mk_eq (clash, clash)</span>
+<span class="line" id="L10"><span class="line-num">10</span>val binder_proof = Thm.CONJ (Thm.CONJ ordered_dependencies alias_source)</span>
+<span class="line" id="L11"><span class="line-num">11</span>  (Thm.ASSUME proposition)</span>
+<span class="line" id="L12"><span class="line-num">12</span>val _ = Theory.save_thm (&quot;binder_clash&quot;, binder_proof)</span>
+<span class="line" id="L13"><span class="line-num">13</span>val _ = Theory.export_theory ()</span>
+</pre>
+</body>
+</html>

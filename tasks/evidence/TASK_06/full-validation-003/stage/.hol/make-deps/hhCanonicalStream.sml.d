@@ -1,0 +1,1 @@
+hhCanonicalStream.uo: hhCanonicalStream.ui /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Exn.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/SHA1.uo hhPreparation.uo 

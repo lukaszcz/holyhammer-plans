@@ -1,0 +1,1 @@
+hhLearnBase.ui: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Context.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Thm.uo hhLearnCache.uo hhLearnData.uo 

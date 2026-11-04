@@ -1,0 +1,19 @@
+(theory
+ ("hhLearnBaseFixtureParent"
+  ("hol" . "8003d734baacea33e6e1089865875e75d17d9212"))
+ (core-data
+  (tables
+   (string-table "bool" "/\\" "min" "fun" "=" "T"
+    "hhLearnBaseFixtureParent" "fixture_constant" "ordered_dependencies"
+    "fixture_definition" "fixture_axiom" "alias_source")
+   (id-table (0 . 1) (2 . 3) (2 . 0) (2 . 4) (0 . 5) (6 . 7))
+   (type-table "'a" (2) (1 1 1) (1 1 2) (1 0 1) (1 0 4))
+   (term-table ("fixture_a" 0) (0 3) (3 5) (3 3) (4 1) (5 1))) exports
+  (nil) (nil)
+  ((8 (((6 2) (6 0 1))) (2 0) ("%5%5%4B3B1"))
+   (9 (((6 0))) (1 0) ("%5%4B3")) (10 (((6 1))) (0 0) ("%5"))
+   (11 (((6 3))) (2 0) ("%0%0B2"))))
+ (incorporate (incorporate-types) incorporate-consts
+  ("fixture_constant" . 1))
+ (loadable-thydata ("userdef.deltas" (tag-knm 6 . 9))
+  ("grammardelta" (OO "fixture_constant" (tag-tm . "%5")))))

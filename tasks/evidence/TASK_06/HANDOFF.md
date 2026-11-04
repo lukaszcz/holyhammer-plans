@@ -60,3 +60,12 @@ retirement is claimed. Historical `REVIEW.md` and old scratch diagnostics are
 historical evidence, not current acceptance. Failed full-validation, inventory,
 namespace and service-fixture attempts are retained beside their corrections.
 This map does not itself mark TASK06 complete.
+
+After reviewed space cleanup, the large compiled executables in all six
+full-validation stages, including 006, and five generated overlay-upper
+helpers were removed. The original executable bytes are no longer available
+for direct rehash or exact replay; their recorded hashes, source, descriptors,
+raw test logs, authorities and owner receipts remain. See
+`retention-audit-001/RECOMMENDATION.md`, `verified-before-removal.json`,
+`removed.jsonl` and `REMOVAL-COMPLETE.json` for exact paths, verification and
+reconstruction limits. Any rebuild is a new artifact and may differ in bytes.
