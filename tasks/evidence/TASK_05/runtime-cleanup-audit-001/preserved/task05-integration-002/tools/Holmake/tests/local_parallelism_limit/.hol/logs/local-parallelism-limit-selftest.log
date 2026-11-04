@@ -1,0 +1,29 @@
+n=1: targets run with total-1 cap ...                                        Starting work on t1
+t1                                                          (0s)             OK
+Starting work on t2
+t2                                                          (0s)             OK
+Starting work on t3
+t3                                                          (0s)             OK
+Starting work on t4
+t4                                                          (0s)             OK
+Starting work on t5
+t5                                                          (0s)             OK
+Starting work on t6
+t6                                                          (0s)             OK
+OK
+n=2: targets run with total-2 cap ...                                        Starting work on t1
+Starting work on t2
+t1                                                          (0s)             OK
+Starting work on t3
+t2                                                          (0s)             OK
+Starting work on t4
+t3                                                          (0s)             OK
+Starting work on t5
+t4                                                          (0s)             OK
+Starting work on t6
+t5                                                          (0s)             OK
+t6                                                          (0s)             OK
+OK
+invalid value warns and is ignored ...                                       Starting work on all
+all                                                         (0s)             OK
+OK

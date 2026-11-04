@@ -1,0 +1,96 @@
+<<HOL message: Created theory "quantHeuristics_scratch">>
+QUANT_INSTANTIATE_CONV [] “∃x. x = 2” ...                                    (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. f x = f 2” ...                                (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. f x = 2” ...                                  (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. P x ∧ x = 2” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. ¬¬(P x ∧ x = 2)” ...                          (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. P1 x ∧ x = 2 ∧ P2 x ∧ P3 x ∧ ...              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. P ∧ x = 2” ...                                (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x1 x2. P1 x2 ⇒ x1 = 2 ∧ P2 (x1, ...              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. P x ∨ x = 2” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. x = 2 ∨ Q x” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. f x = f 2 ∧ Q” ...                            (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∀x. x = 2” ...                                    (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∀x. x = 2 ⇒ P x” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∀x. Q x ∧ x = 2 ⇒ P x” ...                        (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. (∃y. x = f y) ∧ P x” ...                      (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. ¬(Q3 x ∨ Q x ∨ Q2 x ∨ x ≠ 2) ...              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. (∀y. x = f y) ∧ P x” ...                      (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. (∀y2 y y3. x = f y y2 y3) ∧  ...              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. Q x ∧ (∃y. x = f y) ∧ P x” ...                (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. if b x then x = 2 ∧ Q x else ...              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃!x. x = 2 ∧ P x” ...                             (0.000s)      OK
+QUANT_INSTANTIATE_CONV [] “∃x. x = 40 ∨ x = 39 ∨ x = 38 ∨ x ...              [GC = 0.012] (0.046s)      OK
+INST_QUANT_CONV [("x", `2:num`, [])] “∀z x. x = 2 ⇒ P (x,z) ...              (0.002s)      OK
+INST_QUANT_CONV [("x", `2:num`, [])] “∀z. ∃x. x = 2 ∧ P (x, ...              (0.001s)      OK
+INST_QUANT_CONV [("x", `3:num`, [])] “∀z. ∃x. x = 2 ∧ P (x,z)” ...           (0.001s)      OK
+QUANT_INSTANTIATE_CONV [pair_default_qp] “∃p. x = FST p ∧ Q ...              (0.002s)      OK
+QUANT_INSTANTIATE_CONV [pair_default_qp] “∃p. x = SND p ∧ Q ...              (0.002s)      OK
+QUANT_INSTANTIATE_CONV [pair_default_qp] “∃v. (v,X) = Z” ...                 (0.000s)      OK
+QUANT_INSTANTIATE_CONV [pair_default_qp] “∀x. a ∧ (λ(a1,t3, ...              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [pair_default_qp] “∃v. (v,X) = (a,b) ...              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_SOME x ⇒ P x” ...                 (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_SOME x ⇒ P x” ...                 (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. ¬IS_SOME x ⇒ P x” ...                (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_SOME x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_SOME x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_NONE x” ...                       (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_NONE x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [num_qp] “∀x. x + 7 = 2 + 7” ...                      (0.000s)      OK
+QUANT_INSTANTIATE_CONV [num_qp] “∀x. x ≠ 0 ⇒ P x” ...                        (0.000s)      OK
+QUANT_INSTANTIATE_CONV [num_qp] “∀x. x = y” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [num_qp] “∀x. y = x” ...                              (0.000s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∀l. ¬NULL l ⇒ P l” ...                     (0.000s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∀x. x = y::ys” ...                         (0.000s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∀x. x = []” ...                            (0.001s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∃l. ¬NULL l” ...                           (0.000s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∃x xs. QQ ∧ x::xs = y::ys ...              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [list_qp] “∃x. PP ⇒ x ≠ [] ∧ P x” ...                 (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_SOME x ⇒ P x” ...                 (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_SOME x ⇒ P x” ...                 (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. ¬IS_SOME x ⇒ P x” ...                (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_SOME x” ...                       (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_SOME x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∃x. IS_NONE x” ...                       (0.000s)      OK
+QUANT_INSTANTIATE_CONV [option_qp] “∀x. IS_NONE x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ISL x ⇒ P x” ...                        (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ISR x ⇒ P x” ...                        (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∃x. ISL x ⇒ P x” ...                        (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∃x. ISR x ⇒ P x” ...                        (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ¬ISR x ⇒ P x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ¬ISL x ⇒ P x” ...                       (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀p_1 p_2. x ≠ OUTR p_2 ∨ I ...              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∃x. ISL x” ...                              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ISL x” ...                              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∃x. ISR x” ...                              (0.001s)      OK
+QUANT_INSTANTIATE_CONV [sum_qp] “∀x. ISR x” ...                              (0.001s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[context_qp]) [] “(∀x. P x ...              (0.001s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[context_qp]) [] “(∀x. Q x ...              (0.000s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[std_qp]) [] “¬P [] ⇒ ∀x.  ...              (0.005s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[std_qp]) [] “(∀x. P x ⇒ x ...              (0.006s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[std_qp]) [] “(∀x. P x ⇒ I ...              (0.007s)      OK
+SIMP_CONV (bool_ss++QUANT_INST_ss[std_qp]) [] “(∀x. P x ⇒ I ...              (0.010s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. P x ∧ x = 5 ∧ Q x ⇒ Z x” ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. P x ∧ x = 5 ∧ Q x” ...                    (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. P x ∨ x ≠ 5 ∨ Q x” ...                    (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. P x ∧ x” ...                              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. P x ∨ ¬x” ...                             (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. x = 5” ...                                (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. 5 ≠ x” ...                                (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃!x. P x ∧ x = 5 ∧ Q x” ...                   (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “some x. P x ∧ x = 5 ∧ Q x” ...                (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “@x. P x ∧ x = 5 ∧ Q x” ...                    (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x y z. P x ∨ x ≠ f y z ∨ Q  ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. P x ∧ 5 = x ∧ Q x” ...                    (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. P x ∧ ∀z. 5 = x ∧ Q x z” ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. P x ∧ ∃z. 5 = x ∧ Q x z” ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. ¬(P x ∧ 5 = x ∧ Q x)” ...                 (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. ¬(P x ∧ ∀z. 5 = x ∧ Q x  ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∀x. ¬(P x ∧ ∃z. 5 = x ∧ Q x  ...              (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. (x,y) = X” ...                            (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. (y,x) = X” ...                            (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. (3,(y,x),z) = X” ...                      (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. 3::4::l = y::x::l'” ...                   (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃l'. 3::4::l = y::x::l'” ...                  (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃y. 3::4::l = y::x::l'” ...                   (0.000s)      OK
+SIMPLE_QUANT_INSTANTIATE_CONV “∃x. SOME x = f” ...                           (0.000s)      OK

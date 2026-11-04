@@ -1,0 +1,5 @@
+<<HOL message: Created theory "suspCycle">>
+<<HOL message: Stashing suspended theorem useful with pending subgoals: F, x.>>
+resume useful[F] with MATCH_ACCEPT_TAC (cj 1 useful) ...                     (0.000s)      OK
+Exporting theory "suspCycle" ... done.
+Theory "suspCycle" took 0.00972s to build

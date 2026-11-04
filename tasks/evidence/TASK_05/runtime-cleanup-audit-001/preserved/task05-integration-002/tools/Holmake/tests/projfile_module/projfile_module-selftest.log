@@ -1,0 +1,30 @@
+HMProject.find_root walks up to project root ...                             OK
+HMProject.find_root returns NONE outside any project ...                     OK
+HMProject.load reads name ...                                                OK
+HMProject.load resolves exclude to absolute ...                              OK
+HMProject.load resolves externals to absolute ...                            OK
+HMProject.discover_dirs includes every non-excluded dir ...                  OK
+HMProject.discover_dirs respects exclude and dot-dir skips ...               OK
+HMProject.discover reports pruned nested project roots ...                   OK
+a nested root under an [exclude]d subtree is not reported ...                OK
+holproject.local.toml overrides project file ...                             OK
+discover_dirs follows the overridden external ...                            OK
+load picks up [projects.<id>].exclude ...                                    OK
+discover_dirs honors per-external exclude ...                                OK
+external's own [exclude] is inherited into its config ...                    OK
+discover_dirs honors inherited external exclude ...                          OK
+consumer and inherited excludes union, not override ...                      OK
+external-of-external is not recursed into ...                                OK
+inherited external_includes resolved against the external's root ...         OK
+$(HOLDIR) is expanded in inherited external_includes ...                     OK
+consumer and inherited external_includes union, not override ...             OK
+malformed external holproject.toml aborts load with file path ...            OK
+external with no holproject.toml aborts load with external's path ...        OK
+HMProject.load reads holmake = false ...                                     OK
+external_includes still resolved under holmake = false ...                   OK
+default holmake = true when key is absent ...                                OK
+wrong-type holmake key aborts load with file path ...                        OK
+holmake = false: project-mode-only keys listed in dead_keys ...              OK
+holmake = false: exclude/externals stripped from returned config ...         OK
+Unrecognised keys are labelled by where they sat ...                         OK
+...and each label names the key set it missed ...                            OK

@@ -1,0 +1,9 @@
+cache-dir populates cache directory structure ...                            OK
+cache-dir fetches from populated cache ...                                   OK
+cache-dir falls back on corrupt manifest ...                                 OK
+cache-dir falls back when all data files missing ...                         OK
+cache-dir falls back on partial cache hit ...                                OK
+cache-dir on empty cache dir is a clean miss ...                             OK
+--no-cache disables caching ...                                              OK
+cached dependency doesn't break dependent build ...                          OK
+cross-directory false cache hit is detected ...                              OK

@@ -1,0 +1,29 @@
+Checking strings present in test.json                                 OK
+JSONPrinter compact nested-value round trip                           OK
+JSONPrinter escapes quote                                             OK
+JSONPrinter escapes backslash                                         OK
+JSONPrinter escapes backspace                                         OK
+JSONPrinter escapes form feed                                         OK
+JSONPrinter escapes newline                                           OK
+JSONPrinter escapes carriage return                                   OK
+JSONPrinter escapes tab                                               OK
+JSONPrinter escapes other controls                                    OK
+JSONPrinter prints negative integers                                  OK
+JSONPrinter prints floats                                             OK
+JSONPrinter preserves UTF-8                                           OK
+JSONPrinter.print emits compact JSON                                  OK
+JSONPrinter.printFmt emits formatted JSON                             OK
+JSONPrinter rejects infinite floats                                   OK
+JSONPrinter rejects NaN floats                                        OK
+JSONParser checks before malformed multi-megabyte input               OK
+JSONParser cancels during valid input                                 OK
+JSONParser observes cancellation pending at final string callback     OK
+JSONPrinter cancels while building valid output                       OK
+JSONPrinter observes cancellation pending at final output callback    OK
+JSONPrinter bounds large plain-string output construction             OK
+JSONPrinter preserves escapes across byte-chunk boundaries            OK
+JSONPrinter propagates cancellation throughout large escaped strings  OK
+JSONPrinter span interruption keeps exact payload and output prefix   OK
+JSON pull cursor uses exact compact formatting and bounded chunks     OK
+JSON lazy sources restart and close without constructing future rows  OK
+JSON pull cursor preserves callback payload and closes after abort    OK

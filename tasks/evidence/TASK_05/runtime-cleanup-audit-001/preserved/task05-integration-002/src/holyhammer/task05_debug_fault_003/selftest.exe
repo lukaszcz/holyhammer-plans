@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol --gcthreads=1 run --holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state0  selftest
+exit 0

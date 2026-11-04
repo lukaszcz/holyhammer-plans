@@ -1,0 +1,36 @@
+Testing captured mlFeature extraction ...                                    <<HOL message: Created theory "mlFeature_capture_selftest">>
+OK
+
+training set: 6113 examples
+  objective: head_
+  length: 6113
+  means: 0.741371
+  standard deviations: 0.437881
+testing set: 679 examples
+  objective: head_
+  length: 679
+  means: 0.712813
+  standard deviations: 0.452450
+
+learning rate: 0.02
+ncore: 1
+0 train: 0.617880 test: 0.308061
+1 train: 0.137193 test: 0.076440
+Tree neural network training time: 0.734927
+
+training set: 6113 examples
+  objective: head_
+  length: 6113
+  means: 0.741371
+  standard deviations: 0.437881
+testing set: 679 examples
+  objective: head_
+  length: 679
+  means: 0.712813
+  standard deviations: 0.452450
+
+learning rate: 0.02
+ncore: 2
+0 train: 0.615705 test: 0.304446
+1 train: 0.136284 test: 0.077644
+Tree neural network training time: 0.423878

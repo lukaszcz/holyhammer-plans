@@ -1,0 +1,6 @@
+Holmake --dirs sub1 sub2 builds both ...                    OK
+Re-running --dirs is a no-op ...                            OK
+--dirs with a clean token errors ...                        OK
+--dirs with no positional dirs errors ...                   OK
+--dirs rejects non-directory arguments ...                  OK
+--dirs rejects non-existent arguments ...                   OK

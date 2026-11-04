@@ -1,0 +1,132 @@
+<<HOL message: Created theory "scratch">>
+Parsing []:num list ...                                                      OK
+Parsing [1] ...                                                              OK
+Parsing [1;] ...                                                             OK
+Parsing [1;2] ...                                                            OK
+Parsing [1;2;] ...                                                           OK
+Parsing [1;2;3] ...                                                          OK
+Parsing [1; 2; 3;] ...                                                       OK
+Parsing [1; 2 ; 3 ; ] ...                                                    OK
+Parsing [ 1 ; 2 ; 3 ; 4 ; ] ...                                              OK
+Testing printing of ‘MEM a l’ ...                                            OK
+Testing printing of ‘~MEM a l’ ...                                           OK
+Testing printing of ‘x NOTIN {1; 2; 3}’ ...                                  OK
+Testing printing of ‘case l of [] => 0 | h::t => h + ...’ ...                OK
+Testing printing of ‘[1; 2]’ ...                                             OK
+Testing printing of ‘[aaaa; bbbbb; cccc; dddd; eeee; ...’ ...                OK
+Testing printing of ‘f\n [aaaa; bbbb; cccc; dddd; ee ...’ ...                OK
+Testing printing of ‘SINGL 3’ ...                                            OK
+FIRSTN_CONV TAKE 3 [1; 2; 3; 4; 5] ...                                       (0.000s)      OK
+FIRSTN_CONV TAKE 4 [1; 2; 3; 4] ...                                          (0.000s)      OK
+FIRSTN_CONV TAKE 0 [1; 2] ...                                                (0.000s)      OK
+FIRSTN_CONV TAKE 0 [] ...                                                    (0.000s)      OK
+BUTFIRSTN_CONV DROP 3 [1; 2; 3; 4] ...                                       (0.000s)      OK
+BUTFIRSTN_CONV DROP 0 [1; 2] ...                                             (0.000s)      OK
+BUTFIRSTN_CONV DROP 3 [1; 2; 3] ...                                          (0.000s)      OK
+BUTFIRSTN_CONV DROP 0 [] ...                                                 (0.000s)      OK
+LASTN_CONV LASTN 3 [1; 2; 3; 4] ...                                          (0.000s)      OK
+LASTN_CONV LASTN 0 [1; 2] ...                                                (0.000s)      OK
+LASTN_CONV LASTN 3 [1; 2; 3] ...                                             (0.000s)      OK
+LASTN_CONV LASTN 0 [] ...                                                    (0.000s)      OK
+LIST_EQ_SIMP_CONV (l1 ++ [])::t = p ++ q ...                                 (0.000s)      OK
+LIST_EQ_SIMP_CONV [a; b] = [a; b] ...                                        (0.000s)      OK
+LIST_EQ_SIMP_CONV [x1; x2] ++ l1 ++ l2 ++ [x3] ++ l3 = x1:: ...              (0.000s)      OK
+LIST_EQ_SIMP_CONV [x1; x2] ++ l1 ++ l2 ++ [x3] ++ [x4; x5;  ...              (0.000s)      OK
+LIST_EQ_SIMP_CONV l1 ++ l2 ++ [x3] ++ l3 = l1 ++ l2' ++ x3' ...              (0.000s)      OK
+LIST_EQ_SIMP_CONV [x1; x2; x3] ++ l2 ++ [x3] ++ l3 = [x1; x ...              (0.000s)      OK
+LIST_EQ_SIMP_CONV x::l = l ++ l ...                                          (0.000s)      OK
+LIST_EQ_SIMP_CONV [a; b; c; d] = SNOC d l ...                                (0.000s)      OK
+LIST_EQ_SIMP_CONV [a; b; c; d] = SNOC d (SNOC c l) ...                       (0.000s)      OK
+LIST_EQ_SIMP_CONV SNOC x l = l' ++ [y] ...                                   (0.000s)      OK
+LIST_EQ_SIMP_CONV SNOC x l = l ++ [c] ...                                    (0.000s)      OK
+LIST_EQ_SIMP_CONV SNOC x l = l ++ [x] ...                                    (0.000s)      OK
+LIST_EQ_SIMP_CONV SNOC a b = SNOC c d ...                                    (0.000s)      OK
+LIST_EQ_SIMP_CONV l ++ [x] = SNOC y l' ...                                   (0.000s)      OK
+APPEND_CONV [1; 2; 3] ++ [4; 5; 6] ...                                       (0.000s)      OK
+APPEND_CONV [] ++ [1] ...                                                    (0.000s)      OK
+APPEND_CONV [1; 2] ++ [] ...                                                 (0.000s)      OK
+APPEND_CONV [x; y] ++ [y; x] ...                                             (0.000s)      OK
+EL_CONV 1 fEL [3; 4; 5] 1 ...                                                (0.000s)      OK
+EL_CONV 2 fEL [3 + 1; 4; 4 * 2] 0 ...                                        (0.000s)      OK
+EL_CONV 3 ...                                                                (0.000s)      OK
+EL_CONV 4 ...                                                                (0.000s)      OK
+EL_CONV 5 fEL [a; b; c] 1 ...                                                (0.000s)      OK
+EL_CONV 6 fEL [a; b; c; d] 3 ...                                             (0.000s)      OK
+FLAT_CONV 1 FLAT [] ...                                                      (0.000s)      OK
+FLAT_CONV 2 FLAT [[1]; [2]; [3]; [1]] ...                                    (0.000s)      OK
+FLAT_CONV 3 FLAT [[]; []; []] ...                                            (0.000s)      OK
+FLAT_CONV 4 FLAT [[1 + 2]; []; [2 * 4]] ...                                  (0.000s)      OK
+FLAT_CONV 5 FLAT [[1 + 2; 3; 3 * 8]; []; []; [1 + 21]; [3;  ...              (0.000s)      OK
+FLAT_CONV 6 ...                                                              (0.000s)      OK
+FOLDR_CONV 1 FOLDR f 0 [1; 2; 3; x] ...                                      (0.000s)      OK
+FOLDR_CONV 2 FOLDR f (3 + 2) [1 * 4; 3 - 1] ...                              (0.000s)      OK
+FOLDR_CONV 3 FOLDR $+ 0 [0; 1; 2; 3] ...                                     (0.000s)      OK
+FOLDR_CONV 4 FOLDR $- 0 [3; 2; 1] ...                                        (0.000s)      OK
+FOLDR_CONV 5 FOLDR $* 1 [] ...                                               (0.000s)      OK
+list_compset++ - oHD-NONE ...                                                (0.000s)      OK
+list_compset++ - oHD-SOME ...                                                (0.000s)      OK
+list_compset++ - oEL-NONE1 ...                                               (0.000s)      OK
+list_compset++ - oEL-NONE2 ...                                               (0.000s)      OK
+list_compset++ - oEL-SOME1 ...                                               (0.000s)      OK
+list_compset++ - oEL-SOME2 ...                                               (0.000s)      OK
+list_compset++ - MAP-NIL ...                                                 (0.000s)      OK
+list_compset++ - MAP-CONS ...                                                (0.000s)      OK
+list_compset++ - MAP2i-NIL1 ...                                              (0.000s)      OK
+list_compset++ - MAP2i-CONS ...                                              (0.000s)      OK
+list_compset++ - FOLDL1 ...                                                  (0.000s)      OK
+list_compset++ - FOLDR1 ...                                                  (0.000s)      OK
+list_compset++ - GENLIST ...                                                 (0.000s)      OK
+list_compset++ - CONS-eq-NIL ...                                             (0.000s)      OK
+list_compset++ - LUPDATE(1) ...                                              (0.000s)      OK
+list_compset++ - LUPDATE(2) ...                                              (0.000s)      OK
+list_compset++ - SHORTLEX(1) ...                                             (0.000s)      OK
+list_compset++ - SHORTLEX(2) ...                                             (0.000s)      OK
+list_compset++ - SHORTLEX(3) ...                                             (0.000s)      OK
+list_compset++ - LLEX(1) ...                                                 (0.000s)      OK
+list_compset++ - l2n_empty ...                                               (0.000s)      OK
+list_compset++ - l2n_base_v ...                                              (0.000s)      OK
+list_compset++ - l2n_base_3 ...                                              (0.000s)      OK
+list_compset++ - l2n_base_2_v ...                                            (0.000s)      OK
+list_compset++ - l2n_base_8_v ...                                            (0.000s)      OK
+list_compset++ - l2n_base_10_v ...                                           (0.000s)      OK
+list_compset++ - l2n_base_16_v ...                                           (0.000s)      OK
+list_compset++ - l2n_base_256_v ...                                          (0.000s)      OK
+list_compset++ - l2n_base_2 ...                                              (0.000s)      OK
+list_compset++ - l2n_base_8 ...                                              (0.000s)      OK
+list_compset++ - l2n_base_10 ...                                             (0.001s)      OK
+list_compset++ - l2n_base_16 ...                                             (0.000s)      OK
+list_compset++ - l2n_base_256 ...                                            (0.000s)      OK
+list_compset++ - n2l_base_v ...                                              (0.000s)      OK
+list_compset++ - n2l_base_3 ...                                              (0.000s)      OK
+list_compset++ - n2l_base_2_v ...                                            (0.000s)      OK
+list_compset++ - n2l_base_8_v ...                                            (0.000s)      OK
+list_compset++ - n2l_base_10_v ...                                           (0.000s)      OK
+list_compset++ - n2l_base_16_v ...                                           (0.000s)      OK
+list_compset++ - n2l_base_256_v ...                                          (0.000s)      OK
+list_compset++ - n2l_base_2 ...                                              (0.000s)      OK
+list_compset++ - n2l_base_8 ...                                              (0.001s)      OK
+list_compset++ - n2l_base_10 ...                                             (0.002s)      OK
+list_compset++ - n2l_base_16 ...                                             (0.001s)      OK
+list_compset++ - n2l_base_256 ...                                            [GC = 0.068] (0.000s)      OK
+Cases_on ‘m’ using bit_cases ...                                             (0.000s)      OK
+Cases_on ‘m’ using EVEN_OR_ODD ...                                           (0.000s)      OK
+Cases_on ‘m’ using assumption ...                                            (0.000s)      OK
+Cases_on ‘l’ using SNOC_CASES ...                                            (0.000s)      OK
+Induct_on ‘l’ using SNOC_INDUCT ...                                          (0.000s)      OK
+Induct_on ‘RTC’ using RTC_INDUCT_RIGHT1 ...                                  (0.000s)      OK
+Induct_on ‘n’ using numeralTheory.bit_induction ...                          (0.000s)      OK
+simplify with MAP_CONG; get eta-redex? ...                                   (0.001s)      OK
+Parse "EL i (l:'a list)" ...                                                 (0.000s)      OK
+Parse "EL i (l:bool list)" ...                                               (0.000s)      OK
+Parse "(l:'a list)❲i❳" ...                                                   (0.000s)      OK
+Parse "l❲2 ↦ T; 3 ↦ F❳" ...                                                  (0.000s)      OK
+Parse "l❲2 ↦ T; 3 ↦ F❳❲i❳" ...                                               (0.000s)      OK
+Testing printing of ‘l❲i❳’ ...                                               OK
+Testing printing of ‘l❲2 ↦ T; 3 ↦ F❳’ ...                                    OK
+Testing printing of ‘l❲2 ↦ T; 3 ↦ F❳❲i❳’ ...                                 OK
+ALL_EL_CONV EVERY (λx. x) [] ...                                             (0.000s)      OK
+ALL_EL_CONV EVERY (λx. x) [T; T; T] ...                                      (0.000s)      OK
+ALL_EL_CONV EVERY (λx. x) [F; T; T] ...                                      (0.000s)      OK
+ALL_EL_CONV EVERY (λx. x) [T; F; T] ...                                      (0.000s)      OK
+ALL_EL_CONV EVERY (λx. x) [T; T; F] ...                                      (0.000s)      OK
+ALL_EL_CONV short-circuits on first F ...                                    OK

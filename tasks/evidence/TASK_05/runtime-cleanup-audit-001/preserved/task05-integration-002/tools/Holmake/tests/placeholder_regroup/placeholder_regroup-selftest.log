@@ -1,0 +1,6 @@
+Graph builds with --dirs A B ...                                             OK
+Graph builds with --dirs B A ...                                             OK
+Rebuild decisions agree under both root orders ...                           OK
+Theory builds with the placeholder order (--dirs B A) ...                    OK
+All of foo's script products are present ...                                 OK
+Nothing is left needing a rebuild ...                                        OK

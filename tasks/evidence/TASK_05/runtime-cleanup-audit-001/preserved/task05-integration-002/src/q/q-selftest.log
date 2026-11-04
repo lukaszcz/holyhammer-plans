@@ -1,0 +1,53 @@
+<<HOL message: Created theory "scratch">>
+Testing Q.EXISTS ...  ...                                                    (0.000s)      OK
+Testing Q.REFINE_EXISTS_TAC ...                                              OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = zero ...                             (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = SUC zero ...                         (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = zero ...                             (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b. f a b ...                                    (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m c. n + m = c ...                              (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃c c. P c ...                                      (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m l. n + m + l = zero ...                       (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b c d. a + b = c + d ...                        (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b c d e. f a b = g c d e ...                    (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃x x' y x. P x x' y ...                            (0.000s)      OK
+Q.MATCH_RENAME_TAC 1 ...                                                     OK
+Q.MATCH_RENAME_TAC 2 ...                                                     OK
+Q.MATCH_RENAME_TAC 3 ...                                                     OK
+Q.MATCH_ABBREV_TAC 1 ...                                                     OK
+Q.MATCH_ABBREV_TAC 2 ...                                                     OK
+Q.MATCH_GOALSUB_RENAME_TAC 1 ...                                             (0.000s)      OK
+Q.MATCH_GOALSUB_ABBREV_TAC 1 ...                                             OK
+Q.MATCH_GOALSUB_RENAME_TAC 2 ...                                             OK
+Q.MATCH_GOALSUB_RENAME_TAC 3 ...                                             OK
+Q.MATCH_ASMSUB_RENAME_TAC 1 ...                                              OK
+Q.MATCH_ASMSUB_ABBREV_TAC 1 ...                                              OK
+Q.PAT_ABBREV_TAC (gh252) ...                                                 OK
+Q.PAT_ABBREV_TAC (gh262) 1 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 2 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 3 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 4 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 5 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 6 ...                                               OK
+Q.SPEC_THEN 1 ...                                                            OK
+Q.SPEC_THEN 2 ...                                                            OK
+Q.SPEC_THEN 3 ...                                                            OK
+Q.SPECL_THEN 1 ...                                                           OK
+Q.SPECL_THEN 2 ...                                                           OK
+Q.SPECL_THEN 3 ...                                                           OK
+Q.SPECL_THEN 4 ...                                                           OK
+Q.GENL variable order ...                                                    OK
+Q.MATCH_RENAME_TAC on overloads ...                                          (0.003s)      OK
+Q.RENAME1 on overloads ...                                                   (0.000s)      OK
+Q.kRENAME_TAC(1) ...                                                         (0.000s)      OK
+Q.kRENAME_TAC(2) ...                                                         [GC = 0.004] (0.001s)      OK
+PAT_ABBREV_TAC respects Parse.hide ...                                       (0.000s)      OK
+PAT_ABBREV_TAC handles underscores ...                                       (0.000s)      OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(1) ...                     OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(2) ...                     OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(3) ...                     OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(1) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(2) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(3) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(4) ...                    OK
+Q.RENAME_TAC (* a|sg *) correctly fails on sub-term ...                      (0.000s)      OK

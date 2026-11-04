@@ -1,0 +1,12 @@
+Per-target lock files created during build ...                               Scanning $(HOLDIR)/tools/Holmake/tests/dirlock/shared
+Scanned 2 directories
+Building 2 theory files
+Starting work on sharedTheory
+sharedTheory            tools/Holmake/tests/dirlock/shared  (0s)   [1/2]     OK
+Starting work on dirATheory
+Finished tools/Holmake/tests/dirlock/shared [#theories: 1]             (0.076s) 
+dirATheory                tools/Holmake/tests/dirlock/dirA  (0s)   [2/2]     OK
+Finished tools/Holmake/tests/dirlock/dirA [#theories: 1]               (0.079s) 
+OK
+Concurrent Holmakes on shared dep both succeed ...                           OK
+Concurrent Holmakes on already-built dirs succeed ...                        OK

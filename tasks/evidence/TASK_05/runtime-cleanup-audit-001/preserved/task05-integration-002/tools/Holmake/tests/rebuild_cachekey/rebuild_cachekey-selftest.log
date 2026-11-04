@@ -1,0 +1,12 @@
+Setup: initial build of baseTheory+childTheory ...                           OK
+Setup: cachekey stamps exist for base and child ...                          OK
+Second Holmake with no changes: baseTheory.dat mtime preserved ...           OK
+Second Holmake with no changes: childTheory.dat mtime preserved ...          OK
+Touch baseScript.sml (no byte change): baseTheory.dat mtime preserved ...    OK
+Touch baseScript.sml: childTheory.dat mtime preserved (no cascade) ...       OK
+Edit-and-revert without intermediate build: baseTheory.dat mtime preserve ...OK
+Edit-and-revert: childTheory.dat mtime preserved ...                         OK
+Adding a theorem to baseScript.sml: baseTheory.dat rebuilt ...               OK
+Adding a theorem: childTheory.dat cascade-rebuilt ...                        OK
+--rebuild=mtime: touch baseScript.sml does advance baseTheory.dat mtime ...  OK
+Deleting baseTheory.dat forces a rebuild despite valid stamp ...             OK

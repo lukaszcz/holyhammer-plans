@@ -1,0 +1,9 @@
+Plain: clean build of both directories ...                                   OK
+Plain: rebuild decision is the same under both root orders ...               OK
+Plain: no frozen node over a pending dependency (--dirs A B) ...             OK
+Plain: no frozen node over a pending dependency (--dirs B A) ...             OK
+Plain: consumer is recompiled when its producer changes ...                  OK
+Theories: clean build of base, mid and top ...                               OK
+Theories: no frozen node over a pending dependency ...                       OK
+Theories: -j1 rebuilds mid after its ancestor base ...                       OK
+Theories: -j4 does not read a theory being rebuilt ...                       OK

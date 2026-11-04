@@ -1,0 +1,18 @@
+<<HOL message: Created theory "scratch">>
+
+Defn with IFF ...                                                            (0.001s)      OK
+Parse quantified eqn ...                                                     (0.001s)      OK
+Constant as parameter (=) ...                                                (0.007s)      OK
+Constant as parameter (<=>) ...                                              [GC = 0.009] (0.008s)      OK
+Type-constrainted constant as parameter ...                                  (0.008s)      OK
+Constant as parameter under quantifier ...                                   (0.001s)      OK
+Case expression with multiple underscores ...                                (0.009s)      OK
+Case expression with underscores of different types ...                      (0.009s)      OK
+Case expression with variables of different types ...                        (0.009s)      OK
+Definition with overloaded = ...                                             (0.009s)      OK
+Printing after definition on unoverloaded name ...                           OK
+Excess vars on RHS of def reported correctly(=,no !) ...                     (0.001s)      OK
+Excess vars on RHS of def reported correctly(=,!) ...                        (0.008s)      OK
+Excess vars on RHS of def reported correctly(<=>,no !) ...                   (0.008s)      OK
+Excess vars on RHS of def reported correctly(<=>,!) ...                      (0.008s)      OK
+Better message for use of q-fied eqn in wfrec def ...                        (0.009s)      OK

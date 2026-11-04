@@ -1,0 +1,1 @@
+selftest.uo: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/Exn.uo hhDebugFault.uo hhProver.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj/testutils.uo 

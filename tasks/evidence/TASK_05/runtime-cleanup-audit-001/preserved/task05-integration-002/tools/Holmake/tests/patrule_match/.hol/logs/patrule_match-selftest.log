@@ -1,0 +1,7 @@
+Simple pattern matches and substitutes stem into deps ...                    (0.000s)      OK
+$* (stem) and $^ (all deps) expand in the recipe ...                         (0.000s)      OK
+Multi-target rule matches via the second target form ...                     (0.000s)      OK
+Target with no matching pattern returns NONE ...                             (0.000s)      OK
+Third (later) rule still reached when earlier ones don't match ...           (0.000s)      OK
+Stem can contain a directory separator ...                                   (0.000s)      OK
+Pattern target can have a literal directory prefix ...                       (0.000s)      OK

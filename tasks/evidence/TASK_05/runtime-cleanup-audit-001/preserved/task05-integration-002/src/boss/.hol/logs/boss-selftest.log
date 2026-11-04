@@ -1,0 +1,69 @@
+<<HOL message: Created theory "scratch">>
+
+EVAL on `option_CASE NONE n f` ...                                           OK
+EVAL on `option_CASE (SOME x) n f` ...                                       OK
+EVAL on `list_CASE (h::t) n f` ...                                           OK
+EVAL on `sum_CASE (INL 3) (\n. n) f` ...                                     OK
+EVAL on `INL x = INR y` ...                                                  OK
+EVAL on `INL x = INL x'` ...                                                 OK
+new_type_definition error message ...                                        OK
+Q.MATCH_ABBREV_TAC with underscores ...                                      OK
+qhdtm_x_assum (1) ...                                                        OK
+match_goal 0 ...                                                             OK
+match_goal 1 ...                                                             OK
+match_goal 2 ...                                                             OK
+match_goal 3 ...                                                             OK
+match_goal 4 ...                                                             OK
+Checking simpls for sum$sum ...                                              OK
+Checking simpls for pair$prod ...                                            OK
+Checking simpls for option$option ...                                        OK
+Checking simpls for one$one ...                                              OK
+Checking simpls for num$num ...                                              OK
+Checking simpls for list$list ...                                            OK
+Checking simpls for bool$itself ...                                          OK
+Checking simpls for min$fun ...                                              OK
+Checking simpls for cv$cv ...                                                OK
+Checking simpls for min$bool ...                                             OK
+Record constructor injectivity (simp) ...                                    (0.000s)      OK
+Record constructor injectivity (EVAL) ...                                    (0.000s)      OK
+Std simp left-normalises list ...                                            (0.000s)      OK
+Simp -* APPEND_ASSOC leaves list unchanged ...                               (0.000s)      OK
+Simp -* list.APPEND_ASSOC leaves list unchanged ...                          (0.000s)      OK
+Simp -* list.APPEND_ASSOC.1 leaves list unchanged ...                        (0.000s)      OK
+Simp Excl APPEND_ASSOC leaves list unchanged ...                             (0.000s)      OK
+Simp Excl list.APPEND_ASSOC leaves list unchanged ...                        (0.000s)      OK
+simp Excl on arith d.p. leaves input unchanged ...                           (0.000s)      OK
+find num->num includes SUC ...                                               (0.000s)      OK
+find 'a includes SUC ...                                                     (0.000s)      OK
+find 'a->'a includes SUC ...                                                 (0.000s)      OK
+find 'b->'b includes SUC ...                                                 (0.000s)      OK
+find 'a -> 'b -> 'c doesn't include SUC ...                                  (0.000s)      OK
+find_thy [bool,relation] 'a -> 'a doesn't include SUC ...                    (0.000s)      OK
+find_thy [bool,relation] 'a -> 'a includes RTC ...                           (0.000s)      OK
+find_thy [bool,relation] num -> num doesn't include RTC ...                  (0.000s)      OK
+find 'a finds new constant ...                                               (0.000s)      OK
+TFL nested recursion + Unicode parameter name ...                            (0.027s)      OK
+tmCases_on (.doc file example) ...                                           (0.000s)      OK
+tmCases_on (bound l) ...                                                     (0.000s)      OK
+resolve_then/IRULE hyp order preserved ...                                   (0.000s)      OK
+fs with ordering failure ...                                                 (0.003s)      OK
+gs with ordering works ...                                                   (0.001s)      OK
+rgs with ordering works ...                                                  (0.001s)      OK
+gvs with ordering works ...                                                  (0.001s)      OK
+list ind on `!xs. NULL xs` ...                                               OK
+OLEAST deep intro on `THE (OLEAST n. n > SUC 3) < 8` ...                     OK
+is_rev rule ind on `!xs ys. is_rev xs ys ==> !zs. is_rev ys zs ==> zs = x ...OK
+OK
+is_rev rule ind on `(!xs. f xs = xs) /\ !xs. f2 xs = xs` ...                 OK
+standard simp on h::t = [] ...                                               (0.000s)      OK
+after setting parents, same raises UNCHANGED ...                             (0.000s)      OK
+adjusted simp_conv on set comprehension ...                                  (0.000s)      OK
+stored simp_conv still fine on h::t = [] ...                                 (0.000s)      OK
+Tactic simp[] on set comprehension ...                                       (0.001s)      OK
+CONG_TAC on a set comprehension with numeral ...                             (0.001s)      OK
+CONG_TAC with MAP congruence used ...                                        (0.002s)      OK
+CONG_TAC (SOME 0) = ALL_TAC ...                                              (0.000s)      OK
+CONG_TAC NONE failure 1 ...                                                  (0.000s)      OK
+simp[] ?- “p ∧ T” ...                                                        (0.000s)      OK
+above w/simpset_updates removing ...                                         (0.001s)      OK
+Back to original ...                                                         (0.001s)      OK

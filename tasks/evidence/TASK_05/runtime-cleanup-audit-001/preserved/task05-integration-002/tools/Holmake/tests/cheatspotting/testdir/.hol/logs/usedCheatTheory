@@ -1,0 +1,12 @@
+<<HOL message: Created theory "usedCheat">>
+<<HOL message: *** Proof of 
+  p ∧ q ⇒ r
+*** failed (used CHEAT).
+>>
+<<HOL message: 
+Exception raised at Tactical.TAC_PROOF: unsolved goals
+>>
+<<HOL message: Heap saved to usedCheat.anon_1.dumpedheap; resume with: bin/hol --holstate=usedCheat.anon_1.dumpedheap>>
+Saved theorem _______ "th"
+Exporting theory "usedCheat" ... done.
+Theory "usedCheat" took 0.02404s to build

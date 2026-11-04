@@ -1,0 +1,10 @@
+Holmake: --dirs does not accept clean targets (found: clean)
+Holmake: --dirs given but no root directories supplied
+Holmake: --dirs: $(HOLDIR)/tools/Holmake/tests/dirs/testdir/sub1/A.sml is not a readable directory
+Holmake: --dirs: $(HOLDIR)/tools/Holmake/tests/dirs/testdir/no-such-dir is not a readable directory
+Holmake --dirs sub1 sub2 builds both ...                    OK
+Re-running --dirs is a no-op ...                            OK
+--dirs with a clean token errors ...                        OK
+--dirs with no positional dirs errors ...                   OK
+--dirs rejects non-directory arguments ...                  OK
+--dirs rejects non-existent arguments ...                   OK

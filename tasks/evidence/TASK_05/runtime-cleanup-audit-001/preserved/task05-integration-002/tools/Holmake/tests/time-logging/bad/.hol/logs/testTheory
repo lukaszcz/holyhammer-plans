@@ -1,0 +1,6 @@
+<<HOL message: Created theory "test">>
+on line 5, characters 32-42:
+No rule for [⇔]
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/time-logging/bad/testScript.sml : HOL_ERR (HOL_ERROR {message = "No rule for [\226\135\148]", origins = [{origin_function = "Absyn", origin_structure = "Absyn", source_location = Loc (LocA (4, 32), LocA (4, 42))}]})
+error in load /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/time-logging/bad/testScript : HOL_ERR (HOL_ERROR {message = "No rule for [\226\135\148]", origins = [{origin_function = "Absyn", origin_structure = "Absyn", source_location = Loc (LocA (4, 32), LocA (4, 42))}]})
+Uncaught exception at /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/parse/TermParse.sml:60: HOL_ERR (HOL_ERROR {message = "No rule for [\226\135\148]", origins = [{origin_function = "Absyn", origin_structure = "Absyn", source_location = Loc (LocA (4, 32), LocA (4, 42))}]})

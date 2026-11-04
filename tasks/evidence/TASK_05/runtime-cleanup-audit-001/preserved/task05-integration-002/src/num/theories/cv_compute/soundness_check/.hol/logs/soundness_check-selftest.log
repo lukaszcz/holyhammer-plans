@@ -1,0 +1,32 @@
+<<HOL message: Created theory "scratch">>
+compute w/bogus characteristic eqns ...                                      (0.000s)      OK
+Compute match-up/compute: cv_if on pair ...                                  (0.000s)      OK
+Compute match-up/rewrite: cv_if on pair ...                                  (0.000s)      OK
+Compute match-up/compute: cv_mod on pair(1) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_mod on pair(1) ...                              (0.000s)      OK
+Compute match-up/compute: cv_mod on pair(2) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_mod on pair(2) ...                              (0.000s)      OK
+Compute match-up/compute: cv_div on pair(1) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_div on pair(1) ...                              (0.000s)      OK
+Compute match-up/compute: cv_div on pair(2) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_div on pair(2) ...                              (0.000s)      OK
+Compute match-up/compute: cv_mul on pair(1) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_mul on pair(1) ...                              (0.000s)      OK
+Compute match-up/compute: cv_mul on pair(2) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_mul on pair(2) ...                              (0.000s)      OK
+Compute match-up/compute: cv_mul on pair(3) ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_mul on pair(3) ...                              (0.000s)      OK
+Compute match-up/compute: cv_lt num/num = T ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_lt num/num = T ...                              (0.000s)      OK
+Compute match-up/compute: cv_lt num/num = F ...                              (0.000s)      OK
+Compute match-up/rewrite: cv_lt num/num = F ...                              (0.000s)      OK
+Compute match-up/compute: cv_lt num/pair ...                                 (0.000s)      OK
+Compute match-up/rewrite: cv_lt num/pair ...                                 (0.000s)      OK
+Compute match-up/compute: cv_lt pair/pair ...                                (0.000s)      OK
+Compute match-up/rewrite: cv_lt pair/pair ...                                (0.000s)      OK
+Compute match-up/compute: cv_lt pair/num + T ...                             (0.000s)      OK
+Compute match-up/rewrite: cv_lt pair/num + T ...                             (0.000s)      OK
+Compute match-up/compute: cv_lt pair/num + F ...                             (0.000s)      OK
+Compute match-up/rewrite: cv_lt pair/num + F ...                             (0.000s)      OK
+Duplicate variables in compute code eqns ...                                 (0.000s)      OK
+Test for gh2029 soundness issue with bad cv-polymorphism ...                 (0.012s)      OK

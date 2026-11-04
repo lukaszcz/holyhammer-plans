@@ -1,0 +1,15 @@
+Cleaning test directory ...                                                  OK
+--heap-size=2 should fail (heap too small) ...                               Building 1 theory file
+Starting work on fooTheory
+fooTheory                                                   (0s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** fooTheory (status 1)
+ Run out of store - interrupting threads
+ Failed to recover - exiting
+ Full log: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/heap-size/test/.hol/logs/fooTheory
+OK
+Cleaning test directory ...                                                  OK
+Without --heap-size should succeed ...                                       Building 1 theory file
+Starting work on fooTheory
+fooTheory                                                   (0s)   [1/1]     OK
+OK

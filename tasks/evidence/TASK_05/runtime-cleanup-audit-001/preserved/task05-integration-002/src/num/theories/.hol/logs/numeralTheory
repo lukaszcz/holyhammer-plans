@@ -1,0 +1,62 @@
+<<HOL message: Created theory "numeral">>
+Developing rewrites for numeral addition
+Proved triviality ___ "PRE_ADD"
+Saved theorem _______ "numeral_suc"
+Saved theorem _______ "numeral_distrib"
+Saved theorem _______ "numeral_iisuc"
+Saved theorem _______ "numeral_add"
+Proved triviality ___ "double_add_not_SUC"
+Developing numeral rewrites for relations
+Saved theorem _______ "numeral_eq"
+Proved triviality ___ "double_less"
+Proved triviality ___ "double_1suc_less"
+Proved triviality ___ "double_2suc_less"
+Saved theorem _______ "numeral_lt"
+Saved theorem _______ "numeral_lte"
+Developing numeral rewrites for subtraction
+   (includes initiality theorem for bit functions)
+Saved theorem _______ "numeral_pre"
+Saved theorem _______ "bit_initiality"
+Proved triviality ___ "bit_cases"
+Proved triviality ___ "old_style_bit_initiality"
+Saved theorem _______ "bit_induction"
+Proved triviality ___ "iSUB_ZERO"
+Saved theorem _______ "iSUB_THM"
+Proved triviality ___ "less_less_eqs"
+Proved triviality ___ "sub_facts"
+Proved triviality ___ "SUB_elim"
+Proved triviality ___ "iSUB_correct"
+Saved theorem _______ "numeral_sub"
+Saved theorem _______ "iDUB_removal"
+Developing numeral rewrites for multiplication
+Saved theorem _______ "numeral_mult"
+Developing numeral treatment of exponentiation
+Saved theorem _______ "numeral_exp"
+Even-ness and odd-ness of numerals
+Saved theorem _______ "numeral_evenodd"
+Factorial for numerals
+Saved theorem _______ "numeral_fact"
+funpow for numerals
+Saved theorem _______ "numeral_funpow"
+min and max for numerals
+Saved theorem _______ "numeral_MIN"
+Saved theorem _______ "numeral_MAX"
+DIVMOD for numerals
+Saved theorem _______ "divmod_POS"
+Saved theorem _______ "DIVMOD_NUMERAL_CALC"
+Saved theorem _______ "numeral_div2"
+<<HOL message: Initialising SRW simpset ... done>>
+Saved theorem _______ "texp_help_thm"
+Saved theorem _______ "texp_help0"
+Saved theorem _______ "numeral_texp_help"
+Saved theorem _______ "TWO_EXP_THM"
+Saved theorem _______ "onecount_characterisation"
+Proved triviality ___ "SUC_LE1"
+Proved triviality ___ "SUC_SUB1"
+Proved triviality ___ "TWO_NE0"
+Saved theorem _______ "exactlog_characterisation"
+Saved theorem _______ "DIV2_BIT1"
+Saved theorem _______ "enumeral_mult"
+Saved theorem _______ "internal_mult_characterisation"
+Exporting theory "numeral" ... done.
+Theory "numeral" took 0.70687s to build

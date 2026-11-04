@@ -1,0 +1,21 @@
+<<HOL message: Created theory "scratch">>
+LLABEL_RES_THEN(1) ...                                                       (0.000s)      OK
+LLABEL_RES_THEN(2) ...                                                       (0.000s)      OK
+LLABEL_RES_THEN(3) ...                                                       (0.000s)      OK
+LLABEL_RES_THEN(4) ...                                                       (0.000s)      OK
+LLABEL_RES_THEN(5) ...                                                       (0.000s)      OK
+LLABEL_RES_THEN(6) ...                                                       (0.000s)      OK
+RULE_ASSUM_TAC doesn't hit hide ...                                          (0.000s)      OK
+SUBST_ALL_TAC doesn't hit hide ...                                           (0.000s)      OK
+SUBST_ALL_TAC/CONJ_VALIDATE doesn't hit hide ...                             (0.000s)      OK
+RULE_ASSUM_TAC hits unignored hide ...                                       (0.000s)      OK
+CONJ_VALIDATE(1) ...                                                         (0.000s)      OK
+suspend (1) ...                                                              (0.000s)      OK
+suspend (2) ...                                                              (0.000s)      OK
+extract_suspended_goal (1) ...                                               (0.000s)      OK
+extract_suspended_goal (2) ...                                               (0.000s)      OK
+extract_suspended_goal fails (1) ...                                         (0.000s)      OK
+prim_resume (1a) ...                                                         (0.000s)      OK
+prim_resume (1b) ...                                                         (0.000s)      OK
+prim_resume resconj+closure ...                                              (0.000s)      OK
+UNABBREV_TAC missing abbrev gives clear error ...                            UNABBREV_TAC "MISSING_ABBR" with no such abbrev ...                          (0.000s)      OK

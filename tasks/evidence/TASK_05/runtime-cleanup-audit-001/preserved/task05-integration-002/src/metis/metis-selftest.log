@@ -1,0 +1,31 @@
+<<HOL message: Created theory "scratch">>
+PRETTIFY_CONV p ∧ q ...                                                      (0.000s)      OK
+PRETTIFY_CONV λp. p ∧ q ...                                                  (0.000s)      OK
+PRETTIFY_CONV $var$(%%genvar%%118) ...                                       (0.000s)      OK
+PRETTIFY_CONV λ$var$(%%genvar%%118). $var$(%%genvar%%118) ∧ ...              (0.000s)      OK
+PRETTIFY_CONV λq $var$(%%genvar%%118) $var$(%%genvar%%119). ...              (0.000s)      OK
+PRETTIFY_VARS_CONV∃ $var$(%%genvar%%120) x. (x ∨ p ∨ q) ∧ (x ∨ ¬p ∨ ¬q) ∧ ...(0.000s)      OK
+SKI_CONV λx. f x ∘ g = S (S (K $o) f) (K g) ...                              (0.000s)      OK
+SKI_CONV λx y. f x y = S (S (K S) (S (K K) f)) (K I) ...                     (0.000s)      OK
+SKI_CONV $? = (λP. P ($@ P)) = $? = S I $@ ...                               (0.000s)      OK
+SKI_CONV $==> = (λa b. ¬a ∨ b) = $==> = S (S (K S) (S (K K) (S (K $\/) $¬ ...(0.000s)      OK
+SKI_CONV $! = (λP. K T = P) = $! = S (K ($= (K T))) I ...                    (0.000s)      OK
+SKI_CONV ∀x y. P x y = $! (S (K $!) (S (S (K S) (S (K K) P)) (K I))) ...     (0.000s)      OK
+SKI_CONV ∀x y. P y x = $! (S (K $!) (S (K (S P)) K)) ...                     (0.000s)      OK
+SKI_CONV P = Q ⇔ ∀x. P x ⇔ Q x = P = Q ⇔ $! (S (S (K $<=>) P) Q) ...         (0.000s)      OK
+SKICo_CONV λx. f x ∘ g = C ($o ∘ f) g ...                                    (0.000s)      OK
+SKICo_CONV λx y. f x y = C ($o ∘ f) I ...                                    (0.000s)      OK
+SKICo_CONV $? = (λP. P ($@ P)) = $? = S I $@ ...                             (0.000s)      OK
+SKICo_CONV $==> = (λa b. ¬a ∨ b) = $==> = C ($o ∘ $\/ ∘ $¬) I ...            (0.000s)      OK
+SKICo_CONV $! = (λP. K T = P) = $! = $= (K T) ...                            (0.000s)      OK
+SKICo_CONV ∀x y. P x y = $! ($! ∘ C ($o ∘ P) I) ...                          (0.000s)      OK
+SKICo_CONV ∀x y. P y x = $! ($! ∘ C P) ...                                   (0.000s)      OK
+SKICo_CONV P = Q ⇔ ∀x. P x = Q x = P = Q ⇔ $! (S ($= ∘ P) Q) ...             (0.000s)      OK
+SIMPLIFY_CONV (∀x y. P x ∨ P y ∧ F) ⇒ ∃z. P z = (∀x. P x) ⇒ ∃z. P z ...      (0.000s)      OK
+NNF_CONV (∀x. P x) ⇒ ((∃y. Q y) ⇔ ∃z. P z ∧ Q z) = ((∃y. Q y) ∨ ∀z. ¬P z  ...(0.000s)      OK
+NNF_CONV ((x ⇎ y) ⇎ z) ⇔ (x ⇎ (y ⇎ z)) = (((x ∨ y) ∧ (¬x ∨ ¬y) ∨ z) ∧ ((x ...(0.000s)      OK
+SKOLEMIZE_CONV ∀x. (∃y. Q y ∨ ∀z. ¬P z ∨ ¬Q z) ∨ ¬P x = ∃y. ∀x. (Q (y x)  ...(0.000s)      OK
+TAUTOLOGY_CONV p ∨ r ∨ ¬p ∨ ¬q = T ...                                       (0.000s)      OK
+CONTRACT_CONV (p ∨ r) ∨ p ∨ ¬q = r ∨ p ∨ ¬q ...                              (0.000s)      OK
+Check correct failure on outdated const in thms ...                          (0.005s)      OK
+Check correct failure on outdated const in goal ...                          (0.000s)      OK

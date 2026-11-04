@@ -1,0 +1,71 @@
+<<HOL message: Created theory "scratch">>
+Testing printing of ‘UNIV 3’ ...                                             OK
+Testing printing of ‘{}’ ...                                                 OK
+Testing printing of ‘{1; 2}’ ...                                             OK
+Testing printing of ‘{} 2’ ...                                               OK
+Testing printing of ‘{1; 2} 3’ ...                                           OK
+Testing printing of ‘0’ ...                                                  OK
+Testing printing of ‘{x | x < 10}’ ...                                       OK
+Testing printing of ‘{x | x < 10} y’ ...                                     OK
+Testing printing of ‘{x + y | x < y}’ ...                                    OK
+Testing printing of ‘{x + y | x > 6}’ ...                                    OK
+Testing printing of ‘{x + y | x | x < y}’ ...                                OK
+Testing printing of ‘{(case x of 0 => y | SUC n => y ...’ ...                OK
+Testing printing of ‘{x | x < (case y of 0 => 3 | SUC ...’ ...               OK
+Testing printing of ‘univ(:'a)’ ...                                          OK
+Testing printing of ‘univ(:num)’ ...                                         OK
+Testing printing of ‘univ(:num) x’ ...                                       OK
+Testing printing of ‘{longfunctionname longarg1 longa ...’ ...               OK
+Testing printing of ‘{longfunctionname longarg1 longa ...’ ...               OK
+Testing printing of ‘UNIV’ ...                                               OK
+Testing printing of ‘{ 3 <.. 5 }’ ...                                        OK
+Testing printing of ‘{x | x < 6}’ ...                                        OK
+Test p/printing of GSPEC forms without user-printer escape (#688)
+Testing printing of ‘lbound 6’ ...                                           OK
+Testing printing of ‘{i | n < i}’ ...                                        OK
+Testing loads with Unicode trace off
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, )]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+> val it = (): unit
+val it = (): unit
+val myload = fn: string -> unit
+val it = (): unit
+val it = (): unit
+> ** OK
+Testing printing of ‘equiv_class (feq f) s x’ ...                            OK
+Setting grammar ancestry to be ["pred_set"]
+Testing printing of ‘{}’ ...                                                 OK
+Testing printing of ‘{1; 2}’ ...                                             OK
+Testing printing of ‘{} 2’ ...                                               OK
+Testing printing of ‘{1; 2} 3’ ...                                           OK
+Testing printing of ‘0’ ...                                                  OK
+Testing printing of ‘{x | x < 10}’ ...                                       OK
+Testing printing of ‘{x | x < 10} y’ ...                                     OK
+Testing printing of ‘{x + y | x < y}’ ...                                    OK
+Testing printing of ‘{x + y | x > 6}’ ...                                    OK
+Testing printing of ‘{x + y | x | x < y}’ ...                                OK
+Testing printing of ‘{(case x of 0 => y | SUC n => y ...’ ...                OK
+Testing printing of ‘{x | x < (case y of 0 => 3 | SUC ...’ ...               OK
+Testing printing of ‘univ(:'a)’ ...                                          OK
+Testing printing of ‘univ(:num)’ ...                                         OK
+Testing printing of ‘univ(:num) x’ ...                                       OK
+Testing printing of ‘{longfunctionname longarg1 longa ...’ ...               OK
+Testing printing of ‘{longfunctionname longarg1 longa ...’ ...               OK
+IMAGE (\x. x + 1) {3; 4} = {4; 5} ...                                        OK
+IMAGE (K 0) {3; 4} = {0} ...                                                 OK
+IMAGE (\x. x MOD 8) {11; 22} = {3; 6} ...                                    OK
+{x | T} = univ(:num) ...                                                     OK
+{x | F} = {} ...                                                             OK
+{x + y | F} = {} ...                                                         OK
+{(x,y) | F} = {} ...                                                         OK
+{x + y | x | F} = {} ...                                                     OK
+MAX_SET {} = 0 ...                                                           OK
+MAX_SET {1} = 1 ...                                                          OK
+MAX_SET {1; 2} = 2 ...                                                       OK
+MAX_SET {2; 1} = 2 ...                                                       OK
+MAX_SET {2; 4; 3} = 4 ...                                                    OK

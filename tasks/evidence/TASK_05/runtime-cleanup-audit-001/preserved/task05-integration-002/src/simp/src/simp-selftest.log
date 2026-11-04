@@ -1,0 +1,70 @@
+<<HOL message: Created theory "scratch">>
+AC looping (if test appears to hang, it has failed) ...                      (0.000s)      OK
+Permuted AC arguments ...                                                    (0.000s)      OK
+Bounded rewrites (if test appears to hang, it has failed) ...                (0.000s)      OK
+Abbreviations + ASM_SIMP_TAC ...                                             (0.000s)      OK
+Bounded rewrites branch, and bypass permutative loop check ...               (0.000s)      OK
+Bounded rewrites override mk_rewrites loop check ...                         (0.000s)      OK
+Loop detection doesn't trigger on bound variable ...                         (0.000s)      OK
+Bounded rwts on variables don't get decremented prematurely ...              (0.000s)      OK
+Bound on rewrites applies to all derived theorems jointly. ...               (0.000s)      OK
+Congruence for conditional expressions ...                                   (0.000s)      OK
+SimpL on operator returning non-boolean ...                                  (0.000s)      OK
+remove_ssfrags throws UNCHANGED ...                                          (0.000s)      OK
+Satisfy ...                                                                  (0.000s)      OK
+Abbrev-simplification with abstraction ...                                   (0.000s)      OK
+assume T=F and F=T (if hangs, it's failed) ...                               (0.000s)      OK
+CONJ_ss with T=F and F=T assumptions (if hangs, it's failed) ...             (0.000s)      OK
+Cond_rewr.mk_cond_rewrs on ``hyp ==> (T = e)`` ...                           OK
+Cond_rewr.mk_cond_rewrs on “hyp ==> b” ...                                   OK
+Cond_rewr.mk_cond_rewrs on “hyp ==> ~b” ...                                  OK
+Cond_rewr.mk_cond_rewrs on “hyp ==> b=e” ...                                 OK
+Cond_rewr.mk_cond_rewrs on “a <> b ==> (a = ~b) ...                          OK
+Cond_rewr.mk_cond_rewrs on x = Abbrev x ...                                  OK
+Cond_rewr.mk_cond_rewrs on bounded x <=> Abbrev x ...                        OK
+rewrite deletion: bool_ss -* COND_CLAUSES (1) ...                            (0.000s)      OK
+rewrite deletion: bool_ss -* COND_CLAUSES (2) ...                            (0.000s)      OK
+rewrite deletion: bool_ss -* COND_CLAUSES.1 ...                              (0.000s)      OK
+rewrite deletion: bool_ss -* COND_CLAUSES.2 ...                              (0.000s)      OK
+rewrite deletion: bool_ss -* BETA_CONV ...                                   (0.000s)      OK
+rewrite deletion: bool_ss -* UNWIND_EXISTS_CONV ...                          (0.000s)      OK
+rewrite deletion: rmfrags ["UNWIND"] bool_ss -* BETA_CONV ...                (0.000s)      OK
+rewrite deletion: rmfrags ["UNWIND"] (bool_ss -* BETA_CONV) ...              (0.000s)      OK
+deletion via Excl: bool_ss & "COND_CLAUSES.1" ...                            (0.000s)      OK
+deletion via Excl: bool_ss & "BETA_CONV" ...                                 (0.000s)      OK
+deletion via ExclSF: booleta_ss & ETA_ss ...                                 (0.000s)      OK
+deletion via ExclSF: booleta_ss & UNWIND_ss ...                              (0.000s)      OK
+deletion via ExclSF: booleta_ss & UNWIND_ss ...                              (0.000s)      OK
+deletion via ExclSF: booleta_ss & CONG_ss ...                                (0.000s)      OK
+Fragment removal: UNWIND ...                                                 (0.000s)      OK
+Fragment removal: UNWIND on (bool_ss -* ["BETA_CONV"]) 1 ...                 (0.000s)      OK
+Fragment removal: UNWIND on (bool_ss -* ["BETA_CONV"]) 2 ...                 (0.000s)      OK
+req0 fires ...                                                               (0.000s)      OK
+req0 fires trivially ...                                                     (0.000s)      OK
+reqD fires ...                                                               (0.000s)      OK
+reqD fails ...                                                               (0.000s)      OK
+req0 succeeds (cond_rwt) ...                                                 (0.000s)      OK
+req0 fails (cond_rwt) ...                                                    (0.000s)      OK
+req0/Once fails ...                                                          (0.000s)      OK
+reqD/Once succeeds ...                                                       (0.000s)      OK
+req0/Twice succeeds ...                                                      (0.000s)      OK
+SF ETA_ss succeeds ...                                                       (0.000s)      OK
+SF ETA_ss & DNF_ss succeeds ...                                              (0.000s)      OK
+SF DISJ_ss & DNF_ss succeeds ...                                             (0.000s)      OK
+Abbrev var not rewritten ...                                                 (0.000s)      OK
+simp_tac + Excl ...                                                          (0.000s)      OK
+fs + Excl ...                                                                (0.000s)      OK
+gs + Excl ...                                                                (0.000s)      OK
+gs oldestfirst ...                                                           (0.000s)      OK
+gs oldestfirst ...                                                           (0.000s)      OK
+fs + Excl (in assumptions) ...                                               (0.000s)      OK
+gs + Excl (in assumptions) ...                                               (0.000s)      OK
+NoAsms ...                                                                   (0.000s)      OK
+IgnAsm ...                                                                   (0.000s)      OK
+IgnAsm (sub-match) ...                                                       (0.000s)      OK
+Rewrite competition: ASM vs arg ...                                          (0.000s)      OK
+Rewrite competition: ARG1 vs arg2 ...                                        (0.000s)      OK
+Rewrite competition: ASM1 vs asm2 ...                                        (0.000s)      OK
+Rewrite competition: ss1 vs SS2 ...                                          (0.000s)      OK
+Rewrite competition: ARG vs ss ...                                           (0.000s)      OK
+Rewrite competition: ASM vs ss ...                                           (0.000s)      OK

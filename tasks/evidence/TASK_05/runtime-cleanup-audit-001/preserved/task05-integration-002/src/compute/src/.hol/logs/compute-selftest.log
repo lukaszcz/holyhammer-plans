@@ -1,0 +1,26 @@
+<<HOL message: Created theory "scratch">>
+Checking monitoring output goes to Feedback MESG ...                         OK
+OK
+OK
+Checking seal prevents adding rules for existing constants ...               OK
+Checking seal allows adding rules for new constants ...                      OK
+Checking copy creates modifiable compset ...                                 OK
+Checking copy preserves evaluation behavior ...                              OK
+Checking bool_compset is sealed ...                                          OK
+Checking theorems with existing RHS constants work on sealed compsets ...    Proof of 
+
+foo_const ⇔ T
+
+failed.
+First unsolved sub-goal is
+
+foo_const
+
+OK
+Checking set_skip fails for existing constants in sealed compset ...         OK
+Checking set_skip works for new constants in sealed compset ...              OK
+Checking set_skip works after copy ...                                       OK
+Checking a reflexive add_conv result is not retried ...                      OK
+Checking a reflexive add_conv result falls through to rewrites ...           OK
+Checking an add_conv raising UNCHANGED falls through to rewrites ...         OK
+Checking a progressing add_conv result is used ...                           OK

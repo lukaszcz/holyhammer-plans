@@ -1,0 +1,8 @@
+Undeclared enclosing project is named, with the stanza ...                   OK
+...and its directories got no implicit INCLUDES ...                          OK
+A misspelled [project.<id>] key is reported as unknown ...                   OK
+...and the enclosing project is still reported missing ...                   OK
+Declaring [projects.parent] silences both warnings ...                       OK
+...and the enclosing project's dirs are now reachable ...                    OK
+A file using every recognised key is silent ...                              OK
+An ownerless dir outside every ancestor project is fine ...                  OK

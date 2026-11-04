@@ -1,0 +1,7 @@
+ifeq: $(patsubst ...) with inner commas in arg1 ...                          (0.000s)      OK
+ifneq: $(patsubst ...) inner commas, else branch ...                         (0.000s)      OK
+ifeq: ${patsubst ...} braces nest like parens ...                            (0.000s)      OK
+ifeq: $(if ...) with two inner commas in arg1 ...                            (0.000s)      OK
+ifeq: empty second argument parses ...                                       (0.000s)      OK
+ifeq: plain (a,a) still works ...                                            (0.000s)      OK
+ifeq: no comma in args still errors ...                                      missingcomma ...                                                             (0.000s)      OK
