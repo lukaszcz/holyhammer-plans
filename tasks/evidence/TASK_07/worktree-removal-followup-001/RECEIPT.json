@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-11-04T22:48:16.194685+00:00",
+  "kind": "after-the-fact verification; this did not perform removal",
+  "worktree_status": {
+    "task07-cache-exact-worktree": {
+      "exists": false,
+      "symlink": false,
+      "listed": false
+    },
+    "task07-current-direct-worktree": {
+      "exists": false,
+      "symlink": false,
+      "listed": false
+    }
+  },
+  "preserved_refs": {
+    "refs/heads/task07-cache-exact-fix": "75fb0df9c0ae4e1d3131d61b1e0ceaf43ef2a1b9",
+    "refs/heads/task07-current-direct": "d68dd44f11e321e424774759e428af0f1c49e3f2"
+  },
+  "manifest_sha256": "dd07169bf52f574a97527894ba664736cf888bc0a5ace3d1e3432974376bee65",
+  "limitations": "Prior absolute paths are absent. Source blobs and Git modes remain recoverable through the refs and verified manifest; runtime bytes, full filesystem metadata and immediately usable historical path-based authorities are not preserved by this receipt."
+}

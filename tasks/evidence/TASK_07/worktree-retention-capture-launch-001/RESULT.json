@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys;p=pathlib.Path(sys.argv[1]);b=p.read_bytes();\nif hashlib.sha256(b).hexdigest()!=sys.argv[2]:raise SystemExit(\"source differs\")\nsys.argv=[str(p),*sys.argv[3:]];exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/worktree-retention-prep-001/capture.py",
+    "b816c04f0509325cea53056b086d21b43a9f27a9918701369b2f8195d9ab9636",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/worktree-retention-manifest-001"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "HOME": "/tmp",
+    "PYTHONOPTIMIZE": "0"
+  },
+  "before": {
+    "source": "b816c04f0509325cea53056b086d21b43a9f27a9918701369b2f8195d9ab9636",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "after": {
+    "source": "b816c04f0509325cea53056b086d21b43a9f27a9918701369b2f8195d9ab9636",
+    "interpreter": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "exit": 0,
+  "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "manifest_sha256": "dd07169bf52f574a97527894ba664736cf888bc0a5ace3d1e3432974376bee65"
+}

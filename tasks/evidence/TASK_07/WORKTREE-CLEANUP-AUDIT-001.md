@@ -34,5 +34,32 @@ source checkout. No deletion is authorized by this audit alone.
 Afterward, `git worktree list --porcelain` no longer listed
 `.agent-files/task07-feature-witness`, while `refs/heads/task07-feature-witness`
 still resolved to `ea3de7cc97c06af9722cbab240137ca372a2e642`. This is an
-after-the-fact verification of the completed removal; no other worktree was
-removed as part of this audit.
+after-the-fact verification of the completed removal; the two further removals described below occurred after that check.
+
+A subsequent read-only [capture](worktree-retention-manifest-001/MANIFEST.json)
+verified 416 authority-listed 75fb source paths against three pinned authorities
+and 379 d68 paths against two pinned authorities. For each path it records the
+original SHA-256, filesystem mode and resolved path, plus the Git blob and Git
+mode; the actual bytes matched both the retained authority and the Git blob.
+Both checked branches were clean and had no skip-worktree or assume-unchanged
+index flags before and after. Source tests and the hash-checked capture launch
+are retained under `worktree-retention-tests-001/` and
+`worktree-retention-capture-launch-001/`. The Git blobs are already retained by
+the named branch refs; no duplicate source archive was created. This does not
+preserve runtime bytes or arbitrary filesystem metadata, and existing absolute
+path-based authority checks cannot run while the worktree is absent. A checkout
+at the original path with the preserved branch can restore the recorded source
+bytes and modes, but a future full authority revalidation may still require
+other runtime/dependency state. An independent audit subsequently verified the manifest entries, pinned authorities, clean trees, branch refs and index flags.
+
+
+After that audit, the cache-exact and current-direct worktrees were removed.
+A separate [after-the-fact verification](worktree-removal-followup-001/RECEIPT.json)
+confirmed that both paths are absent and no longer listed by Git, while their
+branch refs still point to the commits in the table. The 212 MiB figures above
+are historical observations, not measured unique space reclaimed. The retained
+source manifest and branch blobs preserve the recorded source identities;
+absolute paths, runtime bytes and arbitrary filesystem metadata are not
+preserved. Historical commands and authority checks naming those paths cannot
+be rerun directly until suitable worktrees and required runtime state are
+reconstructed and revalidated. The population-comparison worktree remains.
