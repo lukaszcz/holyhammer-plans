@@ -1,0 +1,3 @@
+INCLUDES = ..
+selftest.exe: selftest.uo
+	$(HOLMOSMLC) -o $@ $<

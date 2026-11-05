@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness",
+    "DriverTests.test_nested_pid_is_published_only_after_complete_write",
+    "DriverTests.test_fixture_owner_parent_exits_and_nested_worker_retirement",
+    "DriverTests.test_acquisition_cause_precedes_restore_with_real_lineage"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data",
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py": "a3d398fc12b7df779c6144571cc0795fa236bdd8ee892f3036d61fe71cd67008",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness_fixture_owner.py": "cdaed3907078ed4e5d64483dc8df68e0e7da89a28e5adb786709ee9424a56226",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness": "d35f49c8459d1425812b90e41f18a5ef9f8b733e03f6708b153423ea89813b41",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "after": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py": "a3d398fc12b7df779c6144571cc0795fa236bdd8ee892f3036d61fe71cd67008",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness_fixture_owner.py": "cdaed3907078ed4e5d64483dc8df68e0e7da89a28e5adb786709ee9424a56226",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness": "d35f49c8459d1425812b90e41f18a5ef9f8b733e03f6708b153423ea89813b41",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "exit": 0,
+  "stdout": "b24b2c863ee77e70b812b206435cc51a28202d168821203972f4193237053d91\n5814586c975b24034e489c7bc743ab9c58c84d72669c03194894b4101108fed8\n",
+  "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 2.783s\n\nOK\n",
+  "timeout": false
+}

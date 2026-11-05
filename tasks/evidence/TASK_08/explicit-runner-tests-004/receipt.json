@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_runner"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004",
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/README.md": "6dff7a645175b2c36d6d6acd2ba9825885068a54679fb82395af1e7c44d422c5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/authority.py": "1696551dbd58b648b87169b60917421ea520dfbbcc2d1c63b6c7a3eb2c0e7158",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/candidate-paths.txt": "36760b43c23f8b68a267b3d70f34e9af3f87c07d62c726536629e68b052b14ac",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/closure-check.py": "d4fb9b81bdba6f2534b5b404d20b3d0d79b44bc00b2ad54f52e7eac6e0bdd4a8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/direct-closure.py": "ffa66ca3578e7aa4c595be07c2c0e71faaedf5b9db31afb50e8f389a222d4a93",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/evidence.py": "38f3b0e7705096f6a2db9bf79034164b53487e621ab44e27215e94db4e8a7284",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/launch.py": "f242024b4676a7409c8395c44051e206dcad52e76d1addf3995c3bfe0d846ef6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/run.sh": "796e0fec66f246ec7b073cd29e3e8119bf1d2e3de553db454a540dd3e43f7ff3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/test_runner.py": "cc0c8d5f2192da3250867f583c651e3dd417afcb94d4d9ee0ab189a20e5e795f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/bin/git": "068c11a6747b848c3ed35599f714250864d2bd94b4165d27770ce5c36e83894f"
+  },
+  "after": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/README.md": "6dff7a645175b2c36d6d6acd2ba9825885068a54679fb82395af1e7c44d422c5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/authority.py": "1696551dbd58b648b87169b60917421ea520dfbbcc2d1c63b6c7a3eb2c0e7158",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/candidate-paths.txt": "36760b43c23f8b68a267b3d70f34e9af3f87c07d62c726536629e68b052b14ac",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/closure-check.py": "d4fb9b81bdba6f2534b5b404d20b3d0d79b44bc00b2ad54f52e7eac6e0bdd4a8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/direct-closure.py": "ffa66ca3578e7aa4c595be07c2c0e71faaedf5b9db31afb50e8f389a222d4a93",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/evidence.py": "38f3b0e7705096f6a2db9bf79034164b53487e621ab44e27215e94db4e8a7284",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/launch.py": "f242024b4676a7409c8395c44051e206dcad52e76d1addf3995c3bfe0d846ef6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/run.sh": "796e0fec66f246ec7b073cd29e3e8119bf1d2e3de553db454a540dd3e43f7ff3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/test_runner.py": "cc0c8d5f2192da3250867f583c651e3dd417afcb94d4d9ee0ab189a20e5e795f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-runner-proposal-004/verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/bin/git": "068c11a6747b848c3ed35599f714250864d2bd94b4165d27770ce5c36e83894f"
+  },
+  "exit": 0,
+  "stdout": "",
+  "stderr": "test_actual_fixture_and_both_graphs (test_runner.Tests.test_actual_fixture_and_both_graphs) ... ok\ntest_closure_source_tampering_rejected (test_runner.Tests.test_closure_source_tampering_rejected) ... ok\ntest_exact_lower_candidate_source_mapping (test_runner.Tests.test_exact_lower_candidate_source_mapping) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.012s\n\nOK\n"
+}

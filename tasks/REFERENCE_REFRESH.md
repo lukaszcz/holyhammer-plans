@@ -2,7 +2,7 @@
 
 **Current status:** this amendment's narrow waiver remains adopted, but its
 historical execution/acceptance status below does not unblock work on current
-main. TASK01 through TASK07 are accepted, and TASK08 is in progress; later local
+main. TASK01 through TASK08 are accepted, and TASK09 is in progress; later local
 successors await predecessor evidence. See [current progress](PROGRESS.md). The prior
 reference cohort and candidate results remain evidence for their own runtime.
 The newer user-authorized historical-availability amendment also waives

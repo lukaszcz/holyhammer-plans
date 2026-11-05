@@ -1,0 +1,106 @@
+{
+  "src/AI/machine_learning/mlFeature.sig": {
+    "mode": 436,
+    "sha256": "d0d4eba59bfba6e88d8f0d142413d5b1e0f2169b5c259ee5b4618caa993fce93"
+  },
+  "src/AI/machine_learning/mlFeature.sml": {
+    "mode": 436,
+    "sha256": "2ac0ece89d5c8725da15bad545937065b6e946e56fd08a35a624a0a5bccb731a"
+  },
+  "src/AI/machine_learning/mlThmData.sig": {
+    "mode": 436,
+    "sha256": "bb1c2763b71e299e9d7d3e7080efbf52c2f29df3c32fd5bf736706bf0d9166cb"
+  },
+  "src/AI/machine_learning/mlThmData.sml": {
+    "mode": 436,
+    "sha256": "1668a0186f0b62cc1be206375dda47cdc0a2777f066f700e177f6d349d5ba383"
+  },
+  "src/AI/machine_learning/selftest.sml": {
+    "mode": 436,
+    "sha256": "d8c837d668ffdd004ab84134a5230862b5f3113efe61612cbc4b58be700be0e1"
+  },
+  "src/holyhammer/Holmakefile": {
+    "mode": 436,
+    "sha256": "9af02a768e87bb6efe51a51bef521d1f25bdd2ca42fe85b001d0060d7972a6cb"
+  },
+  "src/holyhammer/README-direct-knn.md": {
+    "mode": 436,
+    "sha256": "ff2196adb539f4e0e656a2d91c3aa6cf643b3c09b1fe2e258f28ee2da9313ee8"
+  },
+  "src/holyhammer/hh08FreshLoadScript.sml": {
+    "mode": 436,
+    "sha256": "60a264dd6e50271a0683f23c5eb888ebae5a2f81fc9302d49e19899cc4f13ac1"
+  },
+  "src/holyhammer/hhDirectKnn.sig": {
+    "mode": 436,
+    "sha256": "d36f59775ea775b3e4da47175a1835c9653597b1cd57413f747d02246a922f26"
+  },
+  "src/holyhammer/hhDirectKnn.sml": {
+    "mode": 436,
+    "sha256": "1eef6d949bb86973f431fb3c35378400d07bd02ad57e76db13c094bcc4dad27f"
+  },
+  "src/holyhammer/hhReconstruct.sig": {
+    "mode": 436,
+    "sha256": "988fc05b615ba5a33790d7748295d78754e7e4b9ff9afe8b83d32e9b27e7232b"
+  },
+  "src/holyhammer/hhReconstruct.sml": {
+    "mode": 436,
+    "sha256": "87435014c74ad6788f64bc5f4335c56fe20c23da853bf604caca32e09c70cfcc"
+  },
+  "src/holyhammer/hhSchedule.sig": {
+    "mode": 436,
+    "sha256": "900a09f39bf7971369cb90f7dca8771a4b9135dbc5cee63d88a5973cd5865864"
+  },
+  "src/holyhammer/hhSchedule.sml": {
+    "mode": 436,
+    "sha256": "822fa32a64713e23790ba3e0e238fb128407ec14da523328a3e799e816d40fc1"
+  },
+  "src/holyhammer/hhScheduleCore.sml": {
+    "mode": 436,
+    "sha256": "020a894df3c48d2629578a8b5b08df02307202f8466ffbe40c1cdb67cca4b920"
+  },
+  "src/holyhammer/holyHammer.sml": {
+    "mode": 436,
+    "sha256": "b84b742fe0e587d5533d478b723fa9ee336e15f1ef78d94736900742fd2e2fb4"
+  },
+  "src/holyhammer/reference-direct/DirectReference.sml": {
+    "mode": 436,
+    "sha256": "12c2fabf5669a0c5f930345467e7f47a79646923f66e0cbf7e4684002cb4ab2d"
+  },
+  "src/holyhammer/reference-direct/Holmakefile": {
+    "mode": 436,
+    "sha256": "05a4b23bd6325bf1ac8fa5c494de52bf531c7f7d63e8a354655d4a4182084842"
+  },
+  "src/holyhammer/reference-direct/instrumentation/Task07Probe.sml": {
+    "mode": 436,
+    "sha256": "e42bd3f2add24155a33628e4ea0fc3c28d6baca5cd9b81e15ac65d450d4534c2"
+  },
+  "src/holyhammer/reference-direct/instrumentation/positive-controls.sml": {
+    "mode": 436,
+    "sha256": "a1027b3b94b060f9ef78a84f47b99730a1238e1d756eefe764f928971f230ca4"
+  },
+  "src/holyhammer/reference-direct/instrumentation/prepare.py": {
+    "mode": 436,
+    "sha256": "29d34e4ca2586dd0a596ec2c48c1ff4ba3d7cad1182893a4080f440d2286804a"
+  },
+  "src/holyhammer/reference-direct/instrumentation/test_prepare.py": {
+    "mode": 436,
+    "sha256": "daeceb10f5b222e7d478d7a7d30ce1768eeebc99939c610745e9f1ae09c63755"
+  },
+  "src/holyhammer/reference-direct/profile-selftest.sml": {
+    "mode": 436,
+    "sha256": "f0b51a59f58c4b8ff9ec0d8cce66bf49b6f14cf8e31d183f9929661da56bb31c"
+  },
+  "src/holyhammer/selftest.sml": {
+    "mode": 436,
+    "sha256": "1c773285365f52d07f26ae8da2e96f62eb4b486f5b174368078b63ea85cfa83d"
+  },
+  "src/holyhammer/task07_direct_test/Holmakefile": {
+    "mode": 436,
+    "sha256": "ed95f5d2e3b562a66e5de380e7022844bc2475557a4381128768df88a9d2c4c2"
+  },
+  "src/holyhammer/task07_direct_test/selftest.sml": {
+    "mode": 436,
+    "sha256": "95ac65fe8983c1045821aaf2228f88e9be95a040b8d7ef9699d51919fd8b43c3"
+  }
+}

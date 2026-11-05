@@ -1,0 +1,40 @@
+TASK07 CapEff 0x1fffffffff9 CapBnd 0x1fffffffff9
+TASK07 DAC denial confirmed
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+<<HOL message: Created theory "task08_explicit_fixture">>
+task08 hh_pb rejects unknown explicit name ...                               OK
+  starting task08-explicit-pb slice (2 facts)
+  task08-explicit-pb slice: Theorem (0.0472882250324 s)
+  proof found by task08-explicit-pb:
+    metisTools.METIS_TAC [task08_explicit_callback]
+  verified proof:  
+    metisTools.METIS_TAC [task08_explicit_callback]
+task08 hh_pb rejects callback rebinding ...                                  OK
+task08 main_hh rejects unknown explicit name ...                             OK
+  starting task08-explicit-main slice (2 facts)
+  task08-explicit-main slice: Theorem (0.0281230267137 s)
+  proof found by task08-explicit-main:
+    metisTools.METIS_TAC [task08_explicit_callback]
+  verified proof:  
+    metisTools.METIS_TAC [task08_explicit_callback]
+task08 main_hh rejects callback rebinding ...                                OK
+task08 main_hh_lemmas rejects unknown explicit name ...                      OK
+  starting task08-explicit-lemmas slice (2 facts)
+  task08-explicit-lemmas slice: Theorem (0.0283667743206 s)
+  proof found by task08-explicit-lemmas:
+    metisTools.METIS_TAC [task08_explicit_callback]
+  verified proof:  
+    metisTools.METIS_TAC [task08_explicit_callback]
+task08 main_hh_lemmas rejects callback rebinding ...                         OK

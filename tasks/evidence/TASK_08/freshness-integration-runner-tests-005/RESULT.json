@@ -1,0 +1,43 @@
+{
+  "after": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/README.md": "e1a531572f4427aebfc3e8b6f7fa6bc0b9787416d164c6998fe67397c4927361",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/authority.py": "a5d61cf90cd986d2a05e693074330299ba76eb938886617c3902b07bed0dded4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/candidate-paths.txt": "5ac2afb62c7c668fbd9b7ce41325e35532ca9c8cec2c073c27d0f5d224541f96",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/closure-check.py": "53a0af8f2dc3c6d01952d709e88727b2f1931ea4dba2459cc1b072b0e7ffd3f0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/evidence.py": "95373044ea4bca8032f10e4a72669cce7baffeaf15e09a0f33b9842827860845",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/launch.py": "8fa60a9ebe9468019ddf91c709e7c74ad048f257915fc550bc3142706183d1ee",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/run.sh": "f0684ef02f855d7203ff706d54b00fc8eb75584c36c8aeb372d84efb39f715c2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/test_runner.py": "828454e8e5de2066537fba003a782d4e8f498101389b27e189f228700547ff9f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "/usr/bin/python3": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_runner"
+  ],
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/README.md": "e1a531572f4427aebfc3e8b6f7fa6bc0b9787416d164c6998fe67397c4927361",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/authority.py": "a5d61cf90cd986d2a05e693074330299ba76eb938886617c3902b07bed0dded4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/candidate-paths.txt": "5ac2afb62c7c668fbd9b7ce41325e35532ca9c8cec2c073c27d0f5d224541f96",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/closure-check.py": "53a0af8f2dc3c6d01952d709e88727b2f1931ea4dba2459cc1b072b0e7ffd3f0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/dac-probe.sml": "a173dcdca217739e2a679c5ae4522c7dc8101a3c75a98499dacdba7c598c1b8b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/dac-smoke.py": "28d784ae883f8b09ea971d6c57393c328ea215bec91e7a8fb5640df8ac1ef471",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/entry.py": "ee3323a4d58cd3f731d1c2fdce2b6b736a47a9a86d7fe58c350a075f6d3c83b6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/evidence.py": "95373044ea4bca8032f10e4a72669cce7baffeaf15e09a0f33b9842827860845",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/launch.py": "8fa60a9ebe9468019ddf91c709e7c74ad048f257915fc550bc3142706183d1ee",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/run.sh": "f0684ef02f855d7203ff706d54b00fc8eb75584c36c8aeb372d84efb39f715c2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/test_runner.py": "828454e8e5de2066537fba003a782d4e8f498101389b27e189f228700547ff9f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004/verify_sources.py": "c347bdda77ac0dd5d0c69ec16dc95812c515a89f0135d18ba64751fd6f94fac8",
+    "/usr/bin/python3": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/freshness-integration-runner-004",
+  "exit": 0,
+  "output": "test_candidate_path_change_is_detected (test_runner.RunnerTests.test_candidate_path_change_is_detected) ... ok\ntest_context_mutation_is_after_other_tests_before_cleanup (test_runner.RunnerTests.test_context_mutation_is_after_other_tests_before_cleanup) ... ok\ntest_dynamic_theory_requires_exact_generated_sources (test_runner.RunnerTests.test_dynamic_theory_requires_exact_generated_sources) ... ok\ntest_exact_candidate_diff (test_runner.RunnerTests.test_exact_candidate_diff) ... ok\ntest_graph_requires_changed_sources_and_signatures (test_runner.RunnerTests.test_graph_requires_changed_sources_and_signatures) ... ok\ntest_integration_command_and_markers (test_runner.RunnerTests.test_integration_command_and_markers) ... ok\ntest_overlay_sources_and_graph_substitution (test_runner.RunnerTests.test_overlay_sources_and_graph_substitution) ... ok\ntest_selftest_execution_and_evidence_substitution (test_runner.RunnerTests.test_selftest_execution_and_evidence_substitution) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.034s\n\nOK\n"
+}

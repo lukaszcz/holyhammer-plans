@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import hashlib,pathlib,sys;p=pathlib.Path(sys.argv[1]);b=p.read_bytes();\nif hashlib.sha256(b).hexdigest()!=sys.argv[2]: raise SystemExit(\"source mismatch\")\nsys.argv=[str(p),*sys.argv[3:]];exec(compile(b,str(p),\"exec\"),{\"__name__\":\"__main__\",\"__file__\":str(p)})",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-fixture-proposal-004/derive.py",
+    "aea62e90daf72b8f4c586b6a393086fdec73a623ea2038de2c1ffbefa87a553b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-explicit-fix/src/holyhammer/selftest.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/explicit-fixture-stage-004/selftest.sml"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "LC_ALL": "C",
+    "PYTHONOPTIMIZE": "0",
+    "HOME": "/tmp"
+  },
+  "before": {
+    "derive": "aea62e90daf72b8f4c586b6a393086fdec73a623ea2038de2c1ffbefa87a553b",
+    "source": "b836aba0f485030fd2c25113553a327ca2a0ab62bc3d28051d2869c7cb38d616",
+    "python": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  }
+}

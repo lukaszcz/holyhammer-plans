@@ -7,8 +7,8 @@
 - TASK_05 — done: prover/translation foundation and current-source checks accepted.
 - TASK_06 — done: scheduling, reconstruction and service-free seam accepted.
 - TASK_07 — done: direct selection and corrected cache accepted.
-- TASK_08 — unblocked (in progress): revalidate freshness on the current checkout.
-- TASK_09 — blocked: TASK_08; revalidate direct selection.
+- TASK_08 — done: freshness and explicit binding handoff accepted.
+- TASK_09 — unblocked (in progress): revalidate direct selection.
 - TASK_10 — blocked: TASK_09; sparse delta absent from current checkout.
 - TASK_11 — blocked: TASK_10; revalidate against current checkout.
 - TASK_12 — blocked: TASK_11; adapters absent from current checkout.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK08: revalidate freshness on the current checkout.
+TASK09: revalidate direct selection and its performance screen.
 
 ## 3. Completion log
 
@@ -47,7 +47,7 @@ the current checkout.
 - TASK_05 — main `061f00517`; [handoff](handoffs/TASK_05.md), [evidence](evidence/TASK_05/HANDOFF.md).
 - TASK_06 — main `b286adca1`; [handoff](handoffs/TASK_06.md), [evidence](evidence/TASK_06/HANDOFF.md).
 - TASK_07 — main `96c5db29c6`; [handoff](handoffs/TASK_07.md), [evidence](evidence/TASK_07/HANDOFF.md).
-- TASK_08 — `ae77dddeb`, reaccepted `aecfd3d0b`; [handoff](handoffs/TASK_08.md).
+- TASK_08 — main `8617a50f02`; [handoff](evidence/TASK_08/HANDOFF.md).
 - TASK_09 — historical `40e1f1e88`, current reacceptance `22629cf1d`; [verification](evidence/TASK_09/current/VERIFICATION.md).
 - TASK_10 — `13c532509`; [review](evidence/TASK_10/REVIEW.md).
 - TASK_11 — historical `5e825cdfb` / `0120d8a6b`, shared repair `003065a55` reaccepted; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [handoff](handoffs/TASK_11.md).

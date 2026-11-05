@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data",
+  "environment": {
+    "PATH": "/usr/bin:/bin:/usr/local/bin",
+    "LC_ALL": "C",
+    "PYTHONOPTIMIZE": "0",
+    "HOME": "/tmp"
+  },
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py": "a3d398fc12b7df779c6144571cc0795fa236bdd8ee892f3036d61fe71cd67008",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness_fixture_owner.py": "cdaed3907078ed4e5d64483dc8df68e0e7da89a28e5adb786709ee9424a56226",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness": "d35f49c8459d1425812b90e41f18a5ef9f8b733e03f6708b153423ea89813b41",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/local/bin/poly": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311"
+  },
+  "after": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness-driver-test.py": "a3d398fc12b7df779c6144571cc0795fa236bdd8ee892f3036d61fe71cd67008",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/src/holyhammer/test-data/readiness_fixture_owner.py": "cdaed3907078ed4e5d64483dc8df68e0e7da89a28e5adb786709ee9424a56226",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task08-readiness-race-fix/tools/hammer-readiness": "d35f49c8459d1425812b90e41f18a5ef9f8b733e03f6708b153423ea89813b41",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/local/bin/poly": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311"
+  },
+  "exit": 0,
+  "stdout": "4c98f3f4dadaa7677931f00dfc4912045c43769c925e12c2158f66456e77371f\n1616863ab237da64937acaa52ceb64c90cb3c9b2bfaaa05bb2920568333b8e20\n4d608a588843e6a260a74922797b1531acdd54c47d10282e8509e197290c2801\ndff47a02ff74200b88e8d3733217b1d49e6aff7e3d8ebfcd165c9413db87b9aa\nc27ec773e27666db8f1d100e8c14516d6b8b10e206ed29ea1ce3a139330a9c57\npaired/resume and four readiness setups prepared; no queries run\n/tmp/tmpfa4gu6dw/native-receipt/seal.json\npaired/resume and four readiness setups prepared; no queries run\n8a6d18298c0b420c8107a36d7459032b91c0c044a865a92542deb49e685848b6\npaired/resume and four readiness setups prepared; no queries run\n/tmp/tmpl_0gd8cs/native-receipt/seal.json\n/tmp/tmpl_0gd8cs/native-receipt/seal.json\n5c9af9ef01fb13a28c2ddf77bf42601805bf144ad5b1b9d0989b41e4dd88afd6\npaired/resume and four readiness setups prepared; no queries run\n/tmp/tmp4wvyb1nn/native-receipt/seal.json\n/tmp/tmp4wvyb1nn/native-receipt/seal.json\nbb09a2bad496328e18415639f8f0ac45a318e9208bd594c25d4ba9738e1bbc43\npaired/resume and four readiness setups prepared; no queries run\n/tmp/tmpmkv48phr/native-receipt/seal.json\n/tmp/tmpmkv48phr/native-receipt/seal.json\nb015f1a54214003c7f77e2d4bf641e283ee9897f204496fee06a1f42434f1a05\n02f5f07e2e6985843f360983c2229dc1b2143a39c863b9f03e4909fbe889db79\n7f055329377608ddc38ea271405d825fdd6621d4386b3d138146b06dbb0855ab\ne01b8d73fa63e2b565fbdcbe00c1e13b90105e938a207a12101254090bd4b6c0\n8a57d22c65b735da204a5cacda92870035c5577f9caf9ec38711a6bd75db86c1\n4baa520f4b1635462500cfa2ddf98a04282caa76a7fcd0d97474a6b95612891b\n5349ebf1aae86d5a28c0455671d2f6f2aa4cd48085e7266b2ed901e44403596e\n0d124f8708cc3c13886fc7beb339da1e3a3e66aa08ab00ee8c310b7364976b0f\nafbf42f4e256ee4a2770a42ea7cd5ef6fe35a4eeacdfec051a24a016459fe8db\ncb3fb684b1d48cc8a03d9549fd870e9454552d2d3d0dd9386aeb1a81f3b8acc8\nf66b6cb19c3eac51f131a49ab1b5b8f50fda6d29a52b9abf0953848dafae6960\n112a51b6c06213ba7f3794f43c7514ddac2a0056170e457e8a598749bb094793\n99afd3fc9a42cbf5b236f2826695f866a3254f70e2adc99a5dbf39aed1f8496b\naceb6adeb3c6f476a429c0c7e043914001bf3f0aa89a52f17f673139b1b97161\n63dca4887908b37ad2d78a75be14d25f86d484a514a8cbf445fbd39098822649\n764fc4bb3ea9d43ffb69a5471a3fb1b3d2762ccbf45c671bcd4b80c06342a884\nba6f5fb09cff5b2ca73e8ea4c85e330f3c1372a714d69697cede41c81702d17e\n8a25ffae61eee237dc844eca81b80b135ab29ab1373157aee12e97a1779910f5\n1608141e33a35b8996729b7ba9b6d3ac7dbcd408e8e1871fbce93c82b857362e\n0f8cdeffe70b98e9bca149e93e92449817758c4cc917efc1ef49d8722d9b0aad\n7caf0a05c7326f36ab623812708e5964f1ec1fbde723c2a68db1fda3ef2ca6b9\n/tmp/tmpcxtcg3et/phase4-seal/evaluation/restarted/resume.json\n84997ef3a7fc00e07226aa04c49260d9ec372629710179601a9f156b48154daf\nbcbe9861800da6897dc60f0a2d3f63443c3cbef1b4772980d7f3e7402abe5efb\nb18da76d925b496284a157643c823880efd9ce6d4afefb4de1aedd888f8c8172\n447f4603c4ee9733e9a2696962e93a8a3cca6128c10f1be251726b3f21d5896d\n9065a027f572cd37cea8c360658f1840581ce859e341242d047dbe7cfec3ed20\n8fbbba022e8fbdd08d7e79c877dfdb5a40afde2823653786d3599b76ed35a487\n3798f72abf2455f5a0794ce5506da8a805a85bc37d40183d95f2b98c526f59b3\n1ae1c2e5e907a40981aad16e88041c3b2525454dc85cb8694353811fbc7163d2\nc90476bf4ad41168fa6acce1ac756bbb8b9a9307b8d74119b9a5f368645dba28\n8bf6018801c0f5fed5384b7e79843d8b18f4985e5395e9c903dbdd2f027f1d67\n43f91bc936871f93ce96ffd32810b3bf7accbc2a4ef776b2cfe36d63d4ec1b97\n9c39dc86998a277a2168511fbd2819efd48f33faa70e4774e931dc00c1c2d732\ncb244434bc791f390ae81bb0a5cdac43e995d6bfce88d1bcdbc3e8243444a659\n572008dd910971d4026e02a332b1394d9408c2faaba3b8d5a1708338a54afda4\n5773689f990d7486e7aa70a83e887f9bc5dabe20a85d8dcefaa7befe7a9796d6\n3cdf3356fdced927810375acb5cf3c63ca3f0d6024f20bb008f7e66fffa3f3fa\nb2274333aa8ece9decebb3377343d847b5c8280baf46665a60d64ae4d277360c\n2c90df7b52a6d037a840e66f42ddd0fa9123236cd66e2057485eb7b099917a80\n",
+  "stderr": "................................................\n----------------------------------------------------------------------\nRan 48 tests in 33.600s\n\nOK\n",
+  "timeout": false
+}

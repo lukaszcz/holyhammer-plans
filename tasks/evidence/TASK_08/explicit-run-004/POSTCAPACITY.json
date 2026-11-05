@@ -1,0 +1,59 @@
+{
+  "cgroup": "0::/user.slice/user-1003.slice/session-10394.scope\n",
+  "cgroup_controls": [
+    {
+      "memory.current": "7280652288",
+      "memory.high": "max",
+      "memory.max": "max",
+      "path": "/sys/fs/cgroup/user.slice/user-1003.slice/session-10394.scope"
+    },
+    {
+      "memory.current": "58973351936",
+      "memory.high": "max",
+      "memory.max": "max",
+      "path": "/sys/fs/cgroup/user.slice/user-1003.slice"
+    },
+    {
+      "memory.current": "58974638080",
+      "memory.high": "max",
+      "memory.max": "max",
+      "path": "/sys/fs/cgroup/user.slice"
+    }
+  ],
+  "cgroup_unavailable": "FileNotFoundError(2, 'No such file or directory')",
+  "free": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08": 127770873856,
+    "/tmp": 127770873856
+  },
+  "memory": {
+    "available": 79315460096
+  },
+  "monotonic_ns": 6309636563849540,
+  "rlimits": {
+    "RLIMIT_AS": [
+      -1,
+      -1
+    ],
+    "RLIMIT_CPU": [
+      -1,
+      -1
+    ],
+    "RLIMIT_DATA": [
+      -1,
+      -1
+    ],
+    "RLIMIT_FSIZE": [
+      -1,
+      -1
+    ],
+    "RLIMIT_NOFILE": [
+      1024,
+      1048576
+    ],
+    "RLIMIT_NPROC": [
+      468518,
+      468518
+    ]
+  },
+  "wall_ns": 1793835170334106203
+}
