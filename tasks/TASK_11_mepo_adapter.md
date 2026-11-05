@@ -1,9 +1,8 @@
 # TASK_11 — Implement the lightweight MePo adapter
 
-**Current status:** completion, unblocking and measurements quoted below are
-historical for their recorded source/runtime, not current-task acceptance.
-Unavailable historical artifacts need not be recovered; qualify any new inputs
-and evidence under the unchanged task and performance gates.
+**Current status:** accepted in main commit `7ce9c76345`; see the
+[current handoff](evidence/TASK_11/current-direct-001/HANDOFF.md). The older
+completion and measurements below remain historical for their recorded runtime.
 
 Milestone: M3. Depends on: TASK_09. May run separately from TASK_10.
 

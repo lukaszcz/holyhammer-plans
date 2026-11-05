@@ -10,9 +10,9 @@
 - TASK_08 — done: freshness and explicit binding handoff accepted.
 - TASK_09 — done: direct selection, semantics and M2 screen accepted.
 - TASK_10 — done: sparse delta and bounded updates accepted.
-- TASK_11 — unblocked (in progress): implement MePo adapter.
-- TASK_12 — unblocked (not started): implement NB/MaSh adapter.
-- TASK_13 — blocked: TASK_11 and TASK_12; revalidate composite semantics.
+- TASK_11 — done: direct MePo adapter and engineering screen accepted.
+- TASK_12 — unblocked (in progress): implement NB/MaSh adapter.
+- TASK_13 — blocked: TASK_12; revalidate composite semantics.
 - TASK_14 — blocked: TASK_13; revalidate verified observation hooks.
 - TASK_15 — blocked: TASK_14; requalify integrated runtime.
 - TASK_16 — blocked: TASK_15; reconcile persistence design with current checkout.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK11: finish MePo adapter. TASK12 is also unblocked.
+TASK12: implement the NB/MaSh adapter.
 
 ## 3. Completion log
 
@@ -50,7 +50,7 @@ the current checkout.
 - TASK_08 — main `8617a50f02`; [handoff](evidence/TASK_08/HANDOFF.md).
 - TASK_09 — main `242b57f72e`; [handoff](handoffs/TASK_09.md).
 - TASK_10 — main `989274ce38`; [handoff](handoffs/TASK_10.md).
-- TASK_11 — historical `5e825cdfb` / `0120d8a6b`, shared repair `003065a55` reaccepted; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [handoff](handoffs/TASK_11.md).
+- TASK_11 — main `7ce9c76345`; [handoff](evidence/TASK_11/current-direct-001/HANDOFF.md).
 - TASK_12 — landing `91dac2adc`, correction `7b57a9992`; [verification](evidence/TASK_12/VERIFICATION.md).
 - TASK_13 — reaccepted `755780060`; composite semantics/reuse and 480 gates pass; [verification](evidence/TASK_13/repair/VERIFICATION.md).
 - TASK_14 — landing `4e7d85490`, correction `723c03278`; [verification](evidence/TASK_14/repair/VERIFICATION.md).
