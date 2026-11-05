@@ -1,0 +1,39 @@
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "Task12CostFixture">>
+TASK12_COST	compact-library-setup	1	36.760975
+TASK12_COST	add-one-to-32	100	0.000781
+TASK12_COST	reset-32	100	1E~6
+TASK12_COST	attach-32	10	0.08005
+TASK12_COST	numeric-nb-rank-128	20	0.278978
+TASK12_COST	public-mash-setup	1	10.142509
+TASK12_COST	public-mash-rank-128	20	0.942479
+TASK12_COST	pool-count	27672

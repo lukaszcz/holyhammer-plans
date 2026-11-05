@@ -1,0 +1,133 @@
+{
+  "scope": "end-of-process snapshots; VmHWM is the reported peak RSS",
+  "natural": [
+    [
+      "VmHWM:\t 3243024 kB",
+      "VmRSS:\t 3241720 kB",
+      "rchar: 32165325",
+      "wchar: 632593",
+      "read_bytes: 880640",
+      "write_bytes: 1183744"
+    ],
+    [
+      "VmHWM:\t 3321104 kB",
+      "VmRSS:\t 3311200 kB",
+      "rchar: 28780895",
+      "wchar: 595990",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3138884 kB",
+      "VmRSS:\t 3130348 kB",
+      "rchar: 28780896",
+      "wchar: 596151",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ]
+  ],
+  "0": [
+    [
+      "VmHWM:\t 3719360 kB",
+      "VmRSS:\t 3719360 kB",
+      "rchar: 349335536",
+      "wchar: 596486",
+      "read_bytes: 77824",
+      "write_bytes: 552960"
+    ],
+    [
+      "VmHWM:\t 2841928 kB",
+      "VmRSS:\t 2794220 kB",
+      "rchar: 349333980",
+      "wchar: 596118",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 2849164 kB",
+      "VmRSS:\t 2809728 kB",
+      "rchar: 349333979",
+      "wchar: 596191",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ]
+  ],
+  "1024": [
+    [
+      "VmHWM:\t 3218120 kB",
+      "VmRSS:\t 2947476 kB",
+      "rchar: 373070011",
+      "wchar: 595987",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3284156 kB",
+      "VmRSS:\t 3267448 kB",
+      "rchar: 373070011",
+      "wchar: 595843",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3149724 kB",
+      "VmRSS:\t 3104700 kB",
+      "rchar: 373070012",
+      "wchar: 596053",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ]
+  ],
+  "4096": [
+    [
+      "VmHWM:\t 3225232 kB",
+      "VmRSS:\t 3006236 kB",
+      "rchar: 444750979",
+      "wchar: 596836",
+      "read_bytes: 8192",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3261408 kB",
+      "VmRSS:\t 3104624 kB",
+      "rchar: 444750980",
+      "wchar: 596650",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3434284 kB",
+      "VmRSS:\t 3433244 kB",
+      "rchar: 444750980",
+      "wchar: 596831",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ]
+  ],
+  "8192": [
+    [
+      "VmHWM:\t 3416420 kB",
+      "VmRSS:\t 3266044 kB",
+      "rchar: 554081755",
+      "wchar: 595693",
+      "read_bytes: 8192",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3367088 kB",
+      "VmRSS:\t 3183864 kB",
+      "rchar: 554081756",
+      "wchar: 595481",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ],
+    [
+      "VmHWM:\t 3544864 kB",
+      "VmRSS:\t 3544864 kB",
+      "rchar: 554081755",
+      "wchar: 595607",
+      "read_bytes: 0",
+      "write_bytes: 544768"
+    ]
+  ]
+}

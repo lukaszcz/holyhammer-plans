@@ -1,5 +1,8 @@
 # TASK_12 — Implement lightweight NB/MaSh scoring over the delta
 
+Current status: accepted in main commit `bd689b7d0f`; see
+[handoff](handoffs/TASK_12.md).
+
 Milestone: M3. Depends on: TASK_10.
 
 ## Context
