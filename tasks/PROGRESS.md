@@ -9,8 +9,8 @@
 - TASK_07 — done: direct selection and corrected cache accepted.
 - TASK_08 — done: freshness and explicit binding handoff accepted.
 - TASK_09 — done: direct selection, semantics and M2 screen accepted.
-- TASK_10 — unblocked (not started): implement sparse delta.
-- TASK_11 — unblocked (not started): implement MePo adapter.
+- TASK_10 — unblocked (in progress): implement sparse delta.
+- TASK_11 — unblocked (in progress): implement MePo adapter.
 - TASK_12 — blocked: TASK_10; implement NB/MaSh adapter.
 - TASK_13 — blocked: TASK_11 and TASK_12; revalidate composite semantics.
 - TASK_14 — blocked: TASK_13; revalidate verified observation hooks.

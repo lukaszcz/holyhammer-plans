@@ -7,7 +7,9 @@ source and runtime.
 
 The landed source is commit `242b57f72e1f9562fc3994369a0f65d6013689c3`; its
 tree is identical to tested candidate commit
-`1b374c4fc0b3b956aa095bf61923e94adbde3483` in `.agent-files/task09-direct-gate`.
+`1b374c4fc0b3b956aa095bf61923e94adbde3483` on branch `task09-direct-gate`.
+Its clean worktree was removed after landing; it can be recreated from that
+commit if an older evidence command needs its recorded path.
 The runtime uses retained integration layers over
 `.agent-files/task05-integration-002`; the in-view `hol.state.min`
 SHA-256 is `c840f64bb88981f229abd52fc9bc647798db2ca9304ff25ed5d89d7af6dde524`.
