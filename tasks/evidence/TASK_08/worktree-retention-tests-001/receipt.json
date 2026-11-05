@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_capture"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/worktree-retention-prep-001",
+  "before": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/worktree-retention-prep-001/capture.py": "38449593f4aa56f741ffb28228d3f2f7254332fce5fd6ed25cb57a860bd0be09",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/worktree-retention-prep-001/test_capture.py": "401905cf44b20692fad00f0648ba0b0fded3d56a4a53710a4c477b56a125fc99",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/bin/git": "068c11a6747b848c3ed35599f714250864d2bd94b4165d27770ce5c36e83894f"
+  },
+  "after": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/worktree-retention-prep-001/capture.py": "38449593f4aa56f741ffb28228d3f2f7254332fce5fd6ed25cb57a860bd0be09",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_08/worktree-retention-prep-001/test_capture.py": "401905cf44b20692fad00f0648ba0b0fded3d56a4a53710a4c477b56a125fc99",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+    "/usr/bin/git": "068c11a6747b848c3ed35599f714250864d2bd94b4165d27770ce5c36e83894f"
+  },
+  "exit": 0,
+  "stdout": "",
+  "stderr": "test_receipt_snapshot_and_preserving_ref_are_required (test_capture.Tests.test_receipt_snapshot_and_preserving_ref_are_required) ... fatal: Needed a single revision\nok\ntest_tracked_bytes_are_bound_and_dirty_tree_rejected (test_capture.Tests.test_tracked_bytes_are_bound_and_dirty_tree_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.071s\n\nOK\n"
+}

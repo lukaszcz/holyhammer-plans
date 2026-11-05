@@ -1,6 +1,7 @@
 # TASK08 worktree and runtime cleanup proposal
 
-This is a read-only proposal; no removal has been performed. On 2026-11-05
+This began as a read-only proposal; the three worktrees were later removed as
+recorded in the retrospective follow-up below. On 2026-11-05
 the three worktrees below had zero entries in `git status --porcelain=v1
 --untracked-files=all --ignored=matching`. Approximate disk observations were
 212 MiB each; actual unique space released may be smaller.
@@ -35,3 +36,33 @@ remain unexcluded. Do not remove that scratch or claim global cleanup based on
 those checks. Preserve run003 failure, final evidence, any dynamically generated
 `hh08FreshLoadTheory` files and task-owned mounts until a separate, reviewed
 retention and mount/process audit permits removal.
+
+## Source retention capture and independent audit
+
+The [source manifest](worktree-retention-manifest-001/MANIFEST.json) records
+417 final, 417 initial and 3 readiness-fixture source entries from two pinned
+authorities and the pinned successful source-test receipt. It records SHA-256,
+actual mode, realpath, symlink and Git blob/mode, and verifies the preserved
+refs, clean state and index flags. The readiness receipt binds source bytes but
+does not itself bind modes. Source-bound capture tests and the hash-checked
+launch are retained in `worktree-retention-tests-001/` and
+`worktree-retention-capture-launch-001/`; the manifest SHA-256 is
+`e9404a22f48aa79230b0eb8d7811536e45dada7ee6f5842c99ef381f91337f6b`.
+An independent reviewer verified all 837 entries, authority/receipt hashes,
+refs and clean state with no mismatches. Before any removal, recheck no active
+consumer and all source/ref/worktree identities; TASK09 has reported no current
+consumer of these three source worktrees, but does need the final integration
+upper. The manifest does not preserve runtime, arbitrary filesystem metadata,
+or direct replay at the original paths. The source worktrees were removed afterward, as recorded below.
+
+
+## Completed worktree removal
+
+After independent retention review and a fresh no-consumer/clean-state check,
+the three source worktrees were removed while their refs were preserved. The
+[retrospective receipt](worktree-removal-followup-001/RECEIPT.json) verifies
+those paths are absent and unlisted, their refs retain the commits in the table,
+and the final integration upper remains present. This verification does not
+preserve or validate runtime bytes, filesystem metadata or the former absolute
+paths; any path-based replay needs reconstruction and renewed validation.
+The receipt was recorded after removal. No scratch/runtime deletion is claimed.
