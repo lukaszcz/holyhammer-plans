@@ -1,5 +1,8 @@
 # TASK_10 — Implement the pure sparse learning delta
 
+Current status: accepted in main commit `989274ce38`; see
+[handoff](handoffs/TASK_10.md).
+
 Milestone: M3. Depends on: TASK_09. May run separately from TASK_11.
 
 ## Context

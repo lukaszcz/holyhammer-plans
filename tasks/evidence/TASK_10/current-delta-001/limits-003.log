@@ -1,0 +1,19 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+exact total incidence boundary accepted ...                                  OK
+incidence overflow preserves usable prior ...                                OK
+HHREF {"task":"TASK10","kind":"incidence-limit","observations":4096,"documents":4096,"active":4096,"incidences":16777216,"semantic_bytes":19459331,"reachable_words":114984761,"delta_words":113063536,"status":["VmHWM:\t 2252904 kB","VmRSS:\t 1020764 kB"]}
+HHREF {"task":"TASK10","kind":"incidence-limit-times","add_seconds":{"median":0.001243,"p95":0.004484,"max":0.917431,"sum":11.764461},"reject_seconds":0.00042}
+exact observation/document/cell-increment boundaries ...                     OK
+observation overflow keeps prior; duplicate still usable ...                 OK
+HHREF {"task":"TASK10","kind":"observation-limit","observations":8192,"documents":8192,"active":8192,"incidences":8192,"semantic_bytes":1662093,"reachable_words":2601192,"delta_words":679967,"status":["VmHWM:\t 2252904 kB","VmRSS:\t  142944 kB"]}
+HHREF {"task":"TASK10","kind":"observation-limit-times","add_seconds":{"median":9E-6,"p95":1.2E-5,"max":0.000265,"sum":0.078194},"reject_seconds":7E-6}
+exact semantic-byte boundary accepted ...                                    OK
+provenance overflow preserves exact prior; reset recovers ...                OK
+HHREF {"task":"TASK10","kind":"payload-limit","observations":1,"documents":1,"active":1,"incidences":0,"semantic_bytes":134217728,"reachable_words":18698489,"delta_words":16777264,"status":["VmHWM:\t 2252904 kB","VmRSS:\t  405084 kB"]}
+HHREF {"task":"TASK10","kind":"payload-limit-times","capture_and_add_seconds":0.360562,"reject_seconds":3E-6}

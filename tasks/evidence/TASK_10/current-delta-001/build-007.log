@@ -1,0 +1,11 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDeltaSelftest.sml:94: error: Value or constructor (read_disk_tag) has not been declared in structure Tag
+Found near Tag.read_disk_tag ((("min", 0), []), [])
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDeltaSelftest.sml : Fail "Static Errors"
+error in load $(HOLDIR)/src/holyhammer/hhLearnDeltaSelftest : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

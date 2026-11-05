@@ -1,0 +1,24 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+delta: empty state ...                                                       OK
+delta: independent oracle exact on overlapping proofs ...                    OK
+delta: reorder/duplicate provenance does not change counts ...               OK
+delta: equal proof merges provenance once ...                                OK
+delta: affected-only update has no library work ...                          OK
+delta: broken/ineligible evidence never verifies ...                         OK
+delta: exact distinct feature boundary and duplicates ...                    OK
+delta: duplicate premises do not inflate incidence charge ...                OK
+delta: incidence overflow verifies no partial observation ...                OK
+delta: changed closure deactivates, retains and explains ...                 OK
+delta: exact context restore reactivates oracle counts ...                   OK
+delta: schema mismatch and missing PURE premise deactivate ...               OK
+delta: incompatible addition is retained inactive ...                        OK
+delta: reset clears inactive data and rejects old token ...                  OK
+delta: feature hash collision is not exact identity ...                      OK
+delta: alpha-equivalent goals have exact identity ...                        OK
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/delta-test/selftest.sml : HOL_ERR (HOL_ERROR {message = "no current theory (kernel state uninitialised)", origins = [{origin_function = "current_theory", origin_structure = "Theory", source_location = Loc_Unknown}]})
+error in load selftest : HOL_ERR (HOL_ERROR {message = "no current theory (kernel state uninitialised)", origins = [{origin_function = "current_theory", origin_structure = "Theory", source_location = Loc_Unknown}]})
+Uncaught exception at /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/postkernel/Theory.sml:357: HOL_ERR (HOL_ERROR {message = "no current theory (kernel state uninitialised)", origins = [{origin_function = "current_theory", origin_structure = "Theory", source_location = Loc_Unknown}]})

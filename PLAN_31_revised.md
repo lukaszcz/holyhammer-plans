@@ -3,7 +3,7 @@
 Current status: the user authorizes Task31 to proceed without recovering
 unavailable historical artifacts. Current inputs and evidence must still be
 independently specified and qualified against applicable task requirements.
-TASK01 through TASK09 are accepted. TASK10 and TASK11 are unblocked; later
+TASK01 through TASK10 are accepted. TASK11 and TASK12 are unblocked; later
 tasks await accepted predecessor evidence.
 See [current progress](tasks/PROGRESS.md) and
 the [preservation audit](tasks/evidence/TASK_01/CURRENT_REAUDIT.md). Current

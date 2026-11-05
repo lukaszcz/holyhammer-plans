@@ -9,9 +9,9 @@
 - TASK_07 — done: direct selection and corrected cache accepted.
 - TASK_08 — done: freshness and explicit binding handoff accepted.
 - TASK_09 — done: direct selection, semantics and M2 screen accepted.
-- TASK_10 — unblocked (in progress): implement sparse delta.
+- TASK_10 — done: sparse delta and bounded updates accepted.
 - TASK_11 — unblocked (in progress): implement MePo adapter.
-- TASK_12 — blocked: TASK_10; implement NB/MaSh adapter.
+- TASK_12 — unblocked (not started): implement NB/MaSh adapter.
 - TASK_13 — blocked: TASK_11 and TASK_12; revalidate composite semantics.
 - TASK_14 — blocked: TASK_13; revalidate verified observation hooks.
 - TASK_15 — blocked: TASK_14; requalify integrated runtime.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK10: implement the sparse learning delta. TASK11 is also unblocked.
+TASK11: finish MePo adapter. TASK12 is also unblocked.
 
 ## 3. Completion log
 
@@ -49,7 +49,7 @@ the current checkout.
 - TASK_07 — main `96c5db29c6`; [handoff](handoffs/TASK_07.md), [evidence](evidence/TASK_07/HANDOFF.md).
 - TASK_08 — main `8617a50f02`; [handoff](evidence/TASK_08/HANDOFF.md).
 - TASK_09 — main `242b57f72e`; [handoff](handoffs/TASK_09.md).
-- TASK_10 — `13c532509`; [review](evidence/TASK_10/REVIEW.md).
+- TASK_10 — main `989274ce38`; [handoff](handoffs/TASK_10.md).
 - TASK_11 — historical `5e825cdfb` / `0120d8a6b`, shared repair `003065a55` reaccepted; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [handoff](handoffs/TASK_11.md).
 - TASK_12 — landing `91dac2adc`, correction `7b57a9992`; [verification](evidence/TASK_12/VERIFICATION.md).
 - TASK_13 — reaccepted `755780060`; composite semantics/reuse and 480 gates pass; [verification](evidence/TASK_13/repair/VERIFICATION.md).

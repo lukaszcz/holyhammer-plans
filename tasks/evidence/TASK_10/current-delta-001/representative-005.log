@@ -1,0 +1,36 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "ReferenceContext">>
+Loading 27672 theorems
+HHREF {"task":"TASK10","kind":"E","observations":0,"documents":0,"active":0,"incidences":0,"semantic_bytes":0,"reachable_words":25590188,"delta_words":0,"status":["VmHWM:\t 1905348 kB","VmRSS:\t  504036 kB"]}
+HHREF {"task":"TASK10","kind":"1024","observations":1024,"documents":1024,"active":1024,"incidences":1179744,"semantic_bytes":9897334,"reachable_words":28557952,"delta_words":2967764,"status":["VmHWM:\t 1905348 kB","VmRSS:\t  516236 kB"]}
+HHREF {"task":"TASK10","kind":"prefix","n":1024,"capture_seconds":{"median":0.001054,"p95":0.002407,"max":0.011724,"sum":1.192368},"add_seconds":{"median":0.00029,"p95":0.000962,"max":0.422603,"sum":0.79609},"premise_updates":9527,"cell_updates":1179744,"df_updates":108128}
+duplicate at prefix is no-work and stable ...                                OK
+HHREF {"task":"TASK10","kind":"4096","observations":4096,"documents":4096,"active":4096,"incidences":4406764,"semantic_bytes":43120961,"reachable_words":37530371,"delta_words":11940183,"status":["VmHWM:\t 2242208 kB","VmRSS:\t  592452 kB"]}
+HHREF {"task":"TASK10","kind":"prefix","n":4096,"capture_seconds":{"median":0.001027,"p95":0.002678,"max":0.116352,"sum":6.071282},"add_seconds":{"median":0.000264,"p95":0.000817,"max":0.422603,"sum":1.782324},"premise_updates":37274,"cell_updates":4406764,"df_updates":407447}
+duplicate at prefix is no-work and stable ...                                OK
+HHREF {"task":"TASK10","kind":"8192","observations":8192,"documents":8192,"active":8192,"incidences":9842098,"semantic_bytes":92220658,"reachable_words":51210914,"delta_words":25620726,"status":["VmHWM:\t 2806864 kB","VmRSS:\t  706068 kB"]}
+HHREF {"task":"TASK10","kind":"prefix","n":8192,"capture_seconds":{"median":0.001137,"p95":0.003095,"max":0.116352,"sum":12.316649},"add_seconds":{"median":0.000289,"p95":0.000829,"max":0.422603,"sum":3.34671},"premise_updates":77762,"cell_updates":9842098,"df_updates":883430}
+duplicate at prefix is no-work and stable ...                                OK
+frozen M-size dimensions and affected work ...                               OK
+full-profile sparse totals conserve observed incidences ...                  OK
+M plus one rejects transactionally ...                                       OK
+M inactive retention ...                                                     OK
+M reactivation restores exact counts and usage ...                           OK
+M reset is complete ...                                                      OK
+HHREF {"task":"TASK10","kind":"lifecycle","context_seconds":1.747328,"changed_context_seconds":1.960825,"limit_reject_seconds":2.3E-5,"deactivate_seconds":4.364147,"reactivate_seconds":4.583473,"reset_seconds":3E-6}
