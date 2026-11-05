@@ -1,0 +1,13 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+<<HOL message: Created theory "task09_public_e_fixture">>
+task09 real E executable matches frozen path ...                             OK
+TASK09_REAL_E /home/lukasz/.hol4/hammer/provers/e-3.2/arm64-linux/eprover
+  starting e slice (128 facts)
+  e slice: Theorem (0.0738172037527 s)
+  proof found by e:
+    metisTools.METIS_TAC []
+  verified proof:  
+    metisTools.METIS_TAC []
+task09 real E direct public proof is kernel checked ...                      OK

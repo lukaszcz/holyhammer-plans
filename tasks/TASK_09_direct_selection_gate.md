@@ -1,5 +1,7 @@
 # TASK_09 — Accept the direct-selection milestone
 
+**Current status:** accepted; see [handoff](handoffs/TASK_09.md).
+
 Milestone: M2 exit. Depends on: TASK_08.
 
 ## Context

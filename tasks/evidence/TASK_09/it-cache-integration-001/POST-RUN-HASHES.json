@@ -1,0 +1,25 @@
+{
+  "e_sha256": "3a471eff44535f9ac18f3f80e48fbce7589922d79e493c1baa8545ae449b3ebc",
+  "head": "1b374c4fc0b3b956aa095bf61923e94adbde3483",
+  "heaps": {
+    "hol.state": "c26e7a92e423bd2e84c8efd75bf2f755c0047677d5d245aedacb6ed0cff6a289",
+    "hol.state.min": "c840f64bb88981f229abd52fc9bc647798db2ca9304ff25ed5d89d7af6dde524",
+    "hol.state0": "2961eb052d2903ba8f9d75f3c7d5bdd11c3709a29445a183733682966eb1bc53"
+  },
+  "logs": {
+    "COMMAND.json": "0b0be6f53c0416b27b99c9b407a8390671870a35dc965d9bc8433fa78d0c37b7",
+    "EXIT.json": "0cc132c0e90668bec1a6157a62df0fe2a883bce93a05b2f527382cf27ba9f03d",
+    "INPUTS.json": "123c968e56a337ef20c7aedd12166db655e1a99a9f1195703ce335795d934b62",
+    "heaps-after.sha256": "756717a64fbcaa8c35afce5bcb4f6ca0fc9d5fd77d23d3f6d193f7d190eb4c1c",
+    "holyhammer-selftest.log": "195badb05cc2d1db3fcdb3c9b9747e169b4f8aaab4c31f19b38d9b20548169f6",
+    "machine_learning-selftest.log": "ca5516e0cc4ce36f5d7d94f8f602891ad4c02432deb21d53574cecc8d1b5d97e",
+    "output.log": "db97661f7ddc1ec090a9396acb2e456e072d32e2ce6055667f7309563a1ba4b3",
+    "sml_inspection-selftest.log": "799261e26719f51a8b6079a680a67b49eb6206290a1c5bc0272dc8a099d7d81a"
+  },
+  "scope": "retrospective hashes, not a successful owner receipt",
+  "sources": {
+    "src/AI/machine_learning/selftest.sml": "f4d4c62fd75dd32fcee7c6425fe78f2f121e04fb7807e64fa8437c1524f35abf",
+    "src/AI/sml_inspection/selftest.sml": "7d3106f53a2d2bc98c44b5e0ff94e2bcbd0289acdd3f8a2810d3dff97a6d3197",
+    "src/AI/sml_inspection/smlExecute.sml": "ec26e83453816098d171697d6fd049081e50363fb063a33e676ec7023d45ddd0"
+  }
+}

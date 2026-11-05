@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Run the prescribed integration directly over the passing runtime overlay."""
+import fcntl,hashlib,json,os,shlex,subprocess,sys,types
+from pathlib import Path
+R=Path('/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09');W=R.parents[3];runtime=W/'.agent-files/task05-integration-002';candidate=W/'.agent-files/task09-direct-gate';out=R/'it-cache-integration-001';out.mkdir(mode=0o700);(out/'DRIVER.py').write_bytes(Path(__file__).read_bytes());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+commit='1b374c4fc0b3b956aa095bf61923e94adbde3483';assert subprocess.check_output(['/usr/bin/git','rev-parse','HEAD'],cwd=candidate,text=True).strip()==commit;assert not subprocess.check_output(['/usr/bin/git','status','--porcelain=v1','--untracked-files=all'],cwd=candidate)
+prior=R/'warm-combined-integration-run-002/COMPLETED.json';assert sha(prior)=='26d48a03db10675521c543f95065781f1fda0f683dd23529e2cfbcc04c1727cc';authpath=R/'warm-combined-integration-freeze-002/AUTHORITY.json';assert json.loads(prior.read_bytes())['authority_sha256']==sha(authpath);prior_auth=json.loads(authpath.read_bytes());previous=R/'warm-combined-integration-run-002/upper';changed=['src/AI/sml_inspection/smlExecute.sml','src/AI/sml_inspection/selftest.sml','src/AI/machine_learning/selftest.sml'];sources={n:sha(candidate/n) for n in changed}
+for name,digest in prior_auth['sources'].items():assert sha(previous/name)==digest
+E=Path('/home/lukasz/.hol4/hammer/provers/e-3.2/arm64-linux/eprover');assert sha(E)=='3a471eff44535f9ac18f3f80e48fbce7589922d79e493c1baa8545ae449b3ebc'
+basepath=R.parent/'TASK_05/z3style-runner-001/runner.py';raw=basepath.read_bytes();assert hashlib.sha256(raw).hexdigest()=='5d2ff56af737c5a2b9330f2ff3e7d3ac3b3f695059bd84e291b7daf32ec2a9cb';base=types.ModuleType('it_integrate_owner');base.__file__=str(basepath);sys.modules[base.__name__]=base;exec(compile(raw,str(basepath),'exec'),base.__dict__);base.WORKTREE=runtime
+control='47dc8f5d7f0937ccb9a0aafc5c7c564e9b5522d9280ccc9b86409dd80916c8f9';base.write_json(out/'INPUTS.json',{'commit':commit,'prior_completion':sha(prior),'prior_authority':sha(authpath),'changed_sources':sources,'e_sha256':sha(E),'scope':'uninstrumented prescribed integration; loader/semantic/performance qualification separate'})
+for d in ('upper','overlay-work','merged','tmp'): (out/d).mkdir(mode=0o700)
+fd=os.open(R.parent/'TASK_07/profile-build-candidate-ledger-003/.outer.lock',os.O_RDONLY);fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+# First verify the in-view prior sources and retained heap, then stage only the
+# three changed files and run the repository-prescribed integration sequence.
+q=shlex.quote;check_prior='; '.join('cmp '+q(str(previous/n))+' '+q(str(runtime/n)) for n in sorted(prior_auth['sources']))
+copy_new='; '.join('cp '+q(str(candidate/n))+' '+q(str(runtime/n))+'; cmp '+q(str(candidate/n))+' '+q(str(runtime/n)) for n in changed)
+verify_final='; '.join('cmp '+q(str(candidate/n))+' '+q(str(runtime/n)) for n in sorted(prior_auth['sources']))
+checks='''grep -F 'TASK09 batched namespace classification OK' "$1/src/AI/sml_inspection/ai-sml-selftest.log" >/dev/null; grep -F 'TASK09 batched namespace extraction and fallback OK' "$1/src/AI/machine_learning/ai-ml-selftest.log" >/dev/null; grep -F 'task09 checked resolver preserves empty and mixed slices' "$1/src/holyhammer/selftest.log" >/dev/null; grep -E '^runner smoke e[ .]*OK[[:space:]]*$' "$1/src/holyhammer/selftest.log" >/dev/null'''
+echeck='test ! -e "$1/etc/hammer-config"; test ! -e /tmp/home/.hol4/hammer/config; test "$(sha256sum "$HOL4_EPROVER_EXECUTABLE" | cut -d " " -f1)" = 3a471eff44535f9ac18f3f80e48fbce7589922d79e493c1baa8545ae449b3ebc'
+inner='set -eu; mkdir /tmp/home /tmp/state /tmp/scratch; '+echeck+'; "$HOL4_EPROVER_EXECUTABLE" --version; '+check_prior+'; test "$(sha256sum "$1/bin/hol.state.min" | cut -d " " -f1)" = c840f64bb88981f229abd52fc9bc647798db2ca9304ff25ed5d89d7af6dde524; '+copy_new+'; cd "$1"; "$1/bin/build" -t --seq=tools/sequences/upto-parallel; '+verify_final+'; '+echeck+'; '+checks+'; cp "$1/src/AI/sml_inspection/ai-sml-selftest.log" "$2/sml_inspection-selftest.log"; cp "$1/src/AI/machine_learning/ai-ml-selftest.log" "$2/machine_learning-selftest.log"; cp "$1/src/holyhammer/selftest.log" "$2/holyhammer-selftest.log"; sha256sum "$1/bin/hol.state" "$1/bin/hol.state0" "$1/bin/hol.state.min" > "$2/heaps-after.sha256"'
+outer='set -eu; mount -t overlay overlay -o "$1" "$2"; trap \'umount "$2"\' EXIT; shift 2; "$@"'
+options='lowerdir='+str(previous)+':/tmp/task07-profile-candidate-overlay-003/upper:/tmp/task09-warm-continuation-run-002/upper:/tmp/task09-warm-integration-run-002/upper:'+str(runtime)+',upperdir='+str(out/'upper')+',workdir='+str(out/'overlay-work')
+bw=['/usr/bin/bwrap','--die-with-parent','--unshare-pid','--cap-drop','CAP_DAC_OVERRIDE','--cap-drop','CAP_DAC_READ_SEARCH','--ro-bind','/','/','--bind',str(out/'merged'),str(runtime),'--bind',str(out),str(out),'--bind',str(out/'tmp'),'/tmp','--proc','/proc','--dev-bind','/dev/null','/dev/null','--dev-bind','/dev/urandom','/dev/urandom','--chdir',str(runtime),'/usr/bin/setpriv','--bounding-set=-dac_override,dac_read_search','--no-new-privs','/bin/sh','-c',inner,'sh',str(runtime),str(out)]
+# setpriv expects a minus on both bounding-set entries.
+bw[bw.index('--bounding-set=-dac_override,dac_read_search')]='--bounding-set=-dac_override,-dac_read_search'
+cmd=['/usr/bin/unshare','--user','--map-root-user','--mount','--propagation','private','/bin/sh','-c',outer,'sh',options,str(out/'merged'),*bw];env={'PATH':'/usr/local/bin:/usr/bin:/bin','LC_ALL':'C','TZ':'UTC','HOME':'/tmp/home','TMPDIR':'/tmp','HOLDIR':str(runtime),'HOL4_HAMMER_DIR':'/tmp/state','HOL4_SCRATCH':'/tmp/scratch','HOL4_EPROVER_EXECUTABLE':str(E)};base.write_json(out/'COMMAND.json',{'argv':cmd,'env':env,'cwd':str(runtime),'timeout':7200});base.write_json(out/'PREFLIGHT.json',base.capacity('it-integration',True));cwd=os.getcwd()
+try:
+ os.chdir(runtime);base.run_owned(base.owner_module(control),'it-integration',cmd,env,out,7200)
+finally:os.chdir(cwd);os.close(fd)
+for name,digest in sources.items():
+ if sha(candidate/name)!=digest:raise ValueError('candidate source drift')
+if sha(prior)!='26d48a03db10675521c543f95065781f1fda0f683dd23529e2cfbcc04c1727cc' or sha(E)!='3a471eff44535f9ac18f3f80e48fbce7589922d79e493c1baa8545ae449b3ebc':raise ValueError('input drift')
+names=['INPUTS.json','COMMAND.json','PREFLIGHT.json','PID.json','SAMPLES.json','EXIT.json','output.log','sml_inspection-selftest.log','machine_learning-selftest.log','holyhammer-selftest.log','heaps-after.sha256'];base.write_json(out/'COMPLETED.json',{'output_hashes':{n:sha(out/n) for n in names},'scope':'uninstrumented prescribed integration; fresh loader/semantic/performance qualification separate'})

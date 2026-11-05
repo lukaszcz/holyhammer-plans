@@ -1,0 +1,146 @@
+Testing captured mlFeature extraction ...                                    <<HOL message: Created theory "mlFeature_capture_selftest">>
+OK
+Testing ancestor theorem-data cache freshness ...                            <<HOL message: Created theory "mlThmData_cache_selftest">>
+Loading 4355 theorems
+Loading 4356 theorems
+Loading 4356 theorems
+Loading 4356 theorems
+Loading 4356 theorems
+OK
+
+training set: 6113 examples
+  objective: head_
+  length: 6113
+  means: 0.740226
+  standard deviations: 0.438511
+testing set: 679 examples
+  objective: head_
+  length: 679
+  means: 0.723122
+  standard deviations: 0.447456
+
+learning rate: 0.02
+ncore: 1
+0 train: 0.717238 test: 0.726862
+1 train: 0.424826 test: 0.114147
+Tree neural network training time: 0.883158
+
+training set: 6113 examples
+  objective: head_
+  length: 6113
+  means: 0.740226
+  standard deviations: 0.438511
+testing set: 679 examples
+  objective: head_
+  length: 679
+  means: 0.723122
+  standard deviations: 0.447456
+
+learning rate: 0.02
+ncore: 2
+0 train: 0.719253 test: 0.690179
+1 train: 0.428604 test: 0.115751
+Tree neural network training time: 0.510002
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (invalid) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (name) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (invalid) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (name) has not been declared
+Found near (task09 invalid name)
+TASK09 batched namespace extraction and fallback OK

@@ -1,0 +1,52 @@
+{
+  "command_sha256": "fb893d7552561450b30047f16295ecffaa3e03171d98eeace5f4e82b1986dad8",
+  "entry_sha256": "cbb92229373346d38d185f57f8f6a2066544471e563d46fcbbed64767fec407a",
+  "exit_sha256": "1cc29aafb47930f605e0b08a9fa534a27f0de49dd9a6af174bba3f654ace5a58",
+  "line_counts": {
+    "direct-audit.jsonl": 56921,
+    "direct-metrics.jsonl": 336086,
+    "direct-rankings.jsonl": 64,
+    "goal-identities.jsonl": 8,
+    "matrix.jsonl": 64,
+    "module-loads.jsonl": 4,
+    "natural-audit.jsonl": 56921,
+    "preload.jsonl": 6,
+    "provider-loads.jsonl": 279,
+    "public-rankings.jsonl": 64,
+    "reference-metrics.jsonl": 336086
+  },
+  "log_sha256": "d0a8fe01306d0a677fe81378e5f7c6378f4f5903081d2ec734f0139b71b12632",
+  "outputs": {
+    "bootstrap.json": "e8bbe869c4ea9176cfd47ebf8bd30bb8db5c507b74a741700c851a448ff32b32",
+    "direct-audit.jsonl": "3aa15732a211f4a0882c4012209de2d930aa9caab662ac90ffa3d8650223a92c",
+    "direct-metrics.jsonl": "c13a31115f33709369f8d78b43fef6544c859712325f6e20fb7fb23ef7bd1a12",
+    "direct-rankings.jsonl": "4c115a699f162d621a5bfff9a02175daa58bbfd25a39adb99376d3c7ba529170",
+    "goal-identities.jsonl": "d3e7be3416b42ccfcd15ebcdd8080693386802b4d37361ad6e687e94b6d12cda",
+    "matrix.jsonl": "31e7292675884e394f144b4351f7b86ebc847ab8bfe59b7584aa8584516ac50b",
+    "module-loads.jsonl": "d6a312f1732daf62d148a104ff41c09a6dc11da3d444f6e842170a6b8d93d816",
+    "natural-audit.jsonl": "3aa15732a211f4a0882c4012209de2d930aa9caab662ac90ffa3d8650223a92c",
+    "preload.jsonl": "f39b621fdbfc72c08e6be57670d7e57db413542662b407c204ff1e7a7e2f2311",
+    "provider-loads.jsonl": "72e99f27d754a7b043eaac8a441fdbf6881b1cb69d21b600b042b60bedd25ed8",
+    "public-rankings.jsonl": "4c115a699f162d621a5bfff9a02175daa58bbfd25a39adb99376d3c7ba529170",
+    "reference-metrics.jsonl": "c13a31115f33709369f8d78b43fef6544c859712325f6e20fb7fb23ef7bd1a12"
+  },
+  "prior_plan_sha256": "65857c9c887cf22698d4b0e20653c0366ad33dc1b2faedb974df615eb3fdd76a",
+  "qualified_candidate_equality": [
+    "goal-identities.jsonl",
+    "matrix.jsonl",
+    "public-rankings.jsonl",
+    "direct-rankings.jsonl",
+    "natural-audit.jsonl",
+    "direct-audit.jsonl",
+    "reference-metrics.jsonl",
+    "direct-metrics.jsonl"
+  ],
+  "retained_reference_equal": [
+    "direct-audit to reference-audit",
+    "direct-metrics to reference-metrics",
+    "goal-identities",
+    "matrix"
+  ],
+  "scope": "direct candidate SML entry; prior Python loader-map verifier not rerun",
+  "source_sha256": "ec26e83453816098d171697d6fd049081e50363fb063a33e676ec7023d45ddd0"
+}

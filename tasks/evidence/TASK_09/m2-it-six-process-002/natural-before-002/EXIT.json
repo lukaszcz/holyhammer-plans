@@ -1,0 +1,35 @@
+{
+  "clock_monitor": {
+    "detected_jump": false,
+    "error": null,
+    "final_sample": true,
+    "initial_sample": true,
+    "max_delta_limit_ns": 5000000,
+    "max_delta_ns": 4045,
+    "max_gap_limit_ns": 2000000000,
+    "max_gap_ns": 50109555,
+    "max_sample_limit_ns": 20000000,
+    "max_sample_ns": 5871,
+    "poll_seconds": 0.05,
+    "reference": "CLOCK_MONOTONIC_RAW",
+    "samples": 2385,
+    "stable": true
+  },
+  "error": null,
+  "group_clean": true,
+  "interrupted_signal": null,
+  "observed_live_or_unknown_descendants": [],
+  "pid": 327,
+  "reaped_descendants": [
+    {
+      "normal_zero_exit": true,
+      "pid": 332,
+      "raw_wait_status": 0,
+      "status": 0
+    }
+  ],
+  "returncode": 0,
+  "surviving_group_after_leader": false,
+  "timeout": false,
+  "wall_seconds": "119.34042889159173"
+}

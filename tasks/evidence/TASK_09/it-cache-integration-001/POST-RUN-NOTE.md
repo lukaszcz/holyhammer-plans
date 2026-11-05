@@ -1,0 +1,5 @@
+The prescribed `bin/build -t --seq=tools/sequences/upto-parallel` and its selftests completed successfully; `output.log` reports `Hol built successfully`, and the copied selftest logs contain the AI, checked-resolver, and non-skipped E smoke markers. The sequential command copied those logs and the heap hashes only after its in-view post-build source, E, configuration, and marker checks passed.
+
+The outer owner nevertheless exited 1: its EXIT trap referenced `$2` after `shift 2`, making `umount` receive `--die-with-parent` instead of the mount path. `EXIT.json` records a clean process group and stable clock. A later check found no matching process or mount in the current namespace. The original failed owner result is retained; this note does not convert it to a successful owner receipt or prove other namespaces are empty.
+
+The candidate remained clean at commit `1b374c4fc0b3b956aa095bf61923e94adbde3483`, and the three changed source hashes still matched `INPUTS.json` when checked after the run. Runtime loader and performance qualification remain separate.

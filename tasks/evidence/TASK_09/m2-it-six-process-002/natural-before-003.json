@@ -1,0 +1,114 @@
+{
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol",
+    "--gcthreads=1",
+    "--maxheap",
+    "4096",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state.min",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/boot"
+  ],
+  "arm": "natural",
+  "audit_compare": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/audit_compare.py",
+    "sha256": "0355bc384aeca7a209f61a7c12e1a2edc8b3d559bd4336622e9968c1db7435a5"
+  },
+  "controller": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/controller.py",
+    "sha256": "9508884383ea645c727108a77bb044bd1d3b23ef0d34fb46204364996ac59852"
+  },
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002",
+  "env": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HHQUAL_ENTRY": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-preflight-stage-001/reference-entry.sml",
+    "HHQUAL_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-slot-preflight-natural-001/load-paths.txt",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002",
+    "HOME": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/work",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin",
+    "TASK07_BOOTSTRAP": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/bootstrap.json",
+    "TASK07_COUNTS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/profile-current-inputs-001/counts.txt",
+    "TASK07_FEATURE_SOURCE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlFeature.sml",
+    "TASK07_FEATURE_STEM": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlFeature",
+    "TASK07_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/goals.tsv",
+    "TASK07_GOAL_IDENTITIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/goal-identities.jsonl",
+    "TASK07_KNN_SOURCE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlNearestNeighbor.sml",
+    "TASK07_KNN_STEM": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlNearestNeighbor",
+    "TASK07_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-slot-preflight-natural-001/load-paths.txt",
+    "TASK07_PRELOAD_TRACE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/preload.jsonl",
+    "TASK07_PROVIDERS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/providers.tsv",
+    "TASK07_PROVIDER_LOADS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/provider-loads.jsonl",
+    "TASK07_SELFTEST_SOURCE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/qualifier/RunSelftest.sml",
+    "TASK07_SELFTEST_STEM": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/qualifier/RunSelftest",
+    "TASK07_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/theories.txt",
+    "TASK07_THMDATA_SOURCE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlThmData.sml",
+    "TASK07_THMDATA_STEM": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/reference/module/mlThmData",
+    "TASK09_ARM": "natural",
+    "TASK09_AUDIT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/audit.jsonl",
+    "TASK09_TIMING_HELPER": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-preflight-stage-001/reference-helper.sml",
+    "TMPDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/work",
+    "TZ": "UTC"
+  },
+  "goal_identities": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/direct-comparison-candidate-004/goal-identities.jsonl",
+    "sha256": "d3e7be3416b42ccfcd15ebcdd8080693386802b4d37361ad6e687e94b6d12cda"
+  },
+  "goals": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/goals.tsv",
+    "sha256": "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec"
+  },
+  "inputs": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/goals.tsv": "c50180dd6b54efc52aa343a137ae945db0e68344551c84227dde6feb254fe4ec",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/providers.tsv": "4208ce98e34b1e6924e8d7730d59dfdeff6808c38eea9cba67c821728d5f2fbe",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/population-work-current-candidate-001/qualification/theories.txt": "bc5b5ff4408d60e51295f07102e0f11dda9114d059bc57544caf30818272354c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_07/profile-current-inputs-001/counts.txt": "725d04c333e885289ebc76554bcdbad7d9849c7795dcde0cdf1ca521b897547d",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/direct-comparison-candidate-004/goal-identities.jsonl": "d3e7be3416b42ccfcd15ebcdd8080693386802b4d37361ad6e687e94b6d12cda",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/direct-comparison-candidate-004/public-rankings.jsonl": "4c115a699f162d621a5bfff9a02175daa58bbfd25a39adb99376d3c7ba529170",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-source-map.json": "cc4f7cf4ffbf7fb81828c256b42ea76130504ef32f3fe22d5461df3faa45bb4a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/audit_compare.py": "0355bc384aeca7a209f61a7c12e1a2edc8b3d559bd4336622e9968c1db7435a5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/controller.py": "9508884383ea645c727108a77bb044bd1d3b23ef0d34fb46204364996ac59852",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/trial.py": "56a9a6e2d2219ea305d59c9084accfeaaa2af01ad8e36bd40e252ec25bfb7f8e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-preflight-stage-001/reference-entry.sml": "409c7453365a557452d2e5da90eaca3925186fb2300a79446391bf17e4379e23",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-preflight-stage-001/reference-helper.sml": "c23c43f3990f70d492c7c9c746384c024ba94619a172b45b868115241114a2db",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-phase-authority-001/natural.json": "b8514c71fd24b35be93e5903b0f4693fd8e89d648cd9987103ff57fb3125132b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-slot-preflight-natural-001/load-paths.txt": "9ac4eb003a9f4783dbcfd9615a3b9d6b619419cf516f6814a8089c3d79484cb7"
+  },
+  "output_hashes": {
+    "bootstrap": "1a15468f0b6ff3530587f8d7a49bf12c81a9e43e8606c01efe7cef1a8769e900",
+    "goal_identities": "d3e7be3416b42ccfcd15ebcdd8080693386802b4d37361ad6e687e94b6d12cda",
+    "preload": "45465f5780808368a467409cdc9cb35e5ba213d486bd08a49c696cdbd3a4d58f",
+    "provider_loads": "72e99f27d754a7b043eaac8a441fdbf6881b1cb69d21b600b042b60bedd25ed8"
+  },
+  "outputs": {
+    "audit": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/audit.jsonl",
+    "bootstrap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/bootstrap.json",
+    "goal_identities": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/goal-identities.jsonl",
+    "log": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/raw.log",
+    "preload": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/preload.jsonl",
+    "provider_loads": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/provider-loads.jsonl",
+    "result": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-before-003/result/RESULT.json"
+  },
+  "phase": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-phase-authority-001/natural.json",
+    "sha256": "b8514c71fd24b35be93e5903b0f4693fd8e89d648cd9987103ff57fb3125132b"
+  },
+  "qualified_audit": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/direct-comparison-develop-004/reference-audit.jsonl",
+    "sha256": "3aa15732a211f4a0882c4012209de2d930aa9caab662ac90ffa3d8650223a92c"
+  },
+  "rankings": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/direct-comparison-candidate-004/public-rankings.jsonl",
+    "sha256": "4c115a699f162d621a5bfff9a02175daa58bbfd25a39adb99376d3c7ba529170"
+  },
+  "slot": "natural-before-003",
+  "source_map": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/m2-it-six-process-002/natural-source-map.json",
+    "sha256": "cc4f7cf4ffbf7fb81828c256b42ea76130504ef32f3fe22d5461df3faa45bb4a"
+  },
+  "trial": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/timing-controller-proposal-001/trial.py",
+    "sha256": "56a9a6e2d2219ea305d59c9084accfeaaa2af01ad8e36bd40e252ec25bfb7f8e"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "candidate_commit": "1b374c4fc0b3b956aa095bf61923e94adbde3483",
+  "integration_exit_sha256": "0cc132c0e90668bec1a6157a62df0fe2a883bce93a05b2f527382cf27ba9f03d",
+  "maps": {
+    "candidate": {
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/AI/sml_inspection/smlExecute.sig": {
+        "new": "7a55b8b9c5116922c6e9f8d6dcdd4fb2b94b182f4e62a883922c8b46926028aa",
+        "old": "f0a640908ed4ae8e7e96b56fc71ef0771e4b625b9f2970a269ec06f3ab4196f4"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/AI/sml_inspection/smlExecute.sml": {
+        "new": "ec26e83453816098d171697d6fd049081e50363fb063a33e676ec7023d45ddd0",
+        "old": "d00deeb975fa1b636341ffddb1cdccd2a6ad8889e5589284ad9b6c7fc342e65b"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhDirectKnn.sig": {
+        "new": "ab07e891f8d995eeafda22ee29b7464a2c8bd07267cfca92a8344d27343abcc7",
+        "old": "d36f59775ea775b3e4da47175a1835c9653597b1cd57413f747d02246a922f26"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhDirectKnn.sml": {
+        "new": "75ba0dc9db5b99f19ba3e550368e4907ef159df6d39921395a90eb46d4e54140",
+        "old": "d085ad59160d04a1705926a77976a47c8a67c276a95cf83bbf3b9d6f37b4f14b"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhSchedule.sig": {
+        "new": "56710fec537d6d52be8d5841dbb6cc1b2529f4b85fad558d0655268b83ccb747",
+        "old": "6f99b00da257656e4a6907dc7465928787f40bd9895de799e69ea81ff2e37a77"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhScheduleCore.sml": {
+        "new": "0374f48a0e52fed6bb4f6785e21deea0009c83205d55c32a3d43794df23a7728",
+        "old": "7962544d62a02cff741791df3abea36a5885a2bae2848e1580e1ed9881166d5a"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/holyHammer.sml": {
+        "new": "60c433e42c0f5c79c81cfc76426069b72091f884f7d21c70fb66dee5d1333082",
+        "old": "fb2c20cb3756d31e0636997cd508ccc84274e8e7cc293be45076cd9aa4ed1d69"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_09/warm-timing-descriptor-build-001/candidate/module/mlThmData.sml": {
+        "new": "c4c0b893359172f9e0d63b116627376f54256a3c4e761104e226f6dc57ddf7bd",
+        "old": "1668a0186f0b62cc1be206375dda47cdc0a2777f066f700e177f6d349d5ba383"
+      }
+    },
+    "natural": {
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/AI/sml_inspection/smlExecute.sig": {
+        "new": "7a55b8b9c5116922c6e9f8d6dcdd4fb2b94b182f4e62a883922c8b46926028aa",
+        "old": "f0a640908ed4ae8e7e96b56fc71ef0771e4b625b9f2970a269ec06f3ab4196f4"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/AI/sml_inspection/smlExecute.sml": {
+        "new": "ec26e83453816098d171697d6fd049081e50363fb063a33e676ec7023d45ddd0",
+        "old": "d00deeb975fa1b636341ffddb1cdccd2a6ad8889e5589284ad9b6c7fc342e65b"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhDirectKnn.sig": {
+        "new": "ab07e891f8d995eeafda22ee29b7464a2c8bd07267cfca92a8344d27343abcc7",
+        "old": "d36f59775ea775b3e4da47175a1835c9653597b1cd57413f747d02246a922f26"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhDirectKnn.sml": {
+        "new": "75ba0dc9db5b99f19ba3e550368e4907ef159df6d39921395a90eb46d4e54140",
+        "old": "d085ad59160d04a1705926a77976a47c8a67c276a95cf83bbf3b9d6f37b4f14b"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhSchedule.sig": {
+        "new": "56710fec537d6d52be8d5841dbb6cc1b2529f4b85fad558d0655268b83ccb747",
+        "old": "6f99b00da257656e4a6907dc7465928787f40bd9895de799e69ea81ff2e37a77"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhScheduleCore.sml": {
+        "new": "0374f48a0e52fed6bb4f6785e21deea0009c83205d55c32a3d43794df23a7728",
+        "old": "7962544d62a02cff741791df3abea36a5885a2bae2848e1580e1ed9881166d5a"
+      },
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/holyHammer.sml": {
+        "new": "60c433e42c0f5c79c81cfc76426069b72091f884f7d21c70fb66dee5d1333082",
+        "old": "fb2c20cb3756d31e0636997cd508ccc84274e8e7cc293be45076cd9aa4ed1d69"
+      }
+    }
+  },
+  "order": [
+    "natural-before-001",
+    "candidate-001",
+    "natural-before-002",
+    "candidate-002",
+    "natural-before-003",
+    "candidate-003"
+  ],
+  "plans": {
+    "candidate-001": "5637e3cc7bfccc8df0ad83dac0dce21a96a93670db8e7a5fcb2efde6cfab200a",
+    "candidate-002": "f9471638361c98678e110106a642fcbbc783f320dbcdfe7e94ccc56611c3fae4",
+    "candidate-003": "500ad9d4142e06bc66dab008153e62205a441b600fe77fd56367bc00bf505f3c",
+    "natural-before-001": "257cfefe0484c280c6739af8b7ac8ec584829755c214a9e22775c079c93bb949",
+    "natural-before-002": "a05142df8628795f027f18547b3ad4ccef1823cbd2e060ef3aebf7515fd8df3f",
+    "natural-before-003": "73e28b10e29b410d5eb516d5a2d3e19ec8a80d2d0eb41f35981a2661381dabcf"
+  },
+  "scope": "six-process interleaved M2; integration inner build succeeded but wrapper cleanup failed"
+}
