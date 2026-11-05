@@ -12,7 +12,7 @@
 - TASK_10 — done: sparse delta and bounded updates accepted.
 - TASK_11 — done: direct MePo adapter and engineering screen accepted.
 - TASK_12 — done: direct NB/MaSh and engineering screen accepted.
-- TASK_13 — unblocked (not started): implement MeSh and request reuse.
+- TASK_13 — unblocked (in progress): implement MeSh and request reuse.
 - TASK_14 — blocked: TASK_13; revalidate verified observation hooks.
 - TASK_15 — blocked: TASK_14; requalify integrated runtime.
 - TASK_16 — blocked: TASK_15; reconcile persistence design with current checkout.
