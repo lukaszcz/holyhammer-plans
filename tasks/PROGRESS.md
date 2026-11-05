@@ -8,7 +8,7 @@
 - TASK_06 — done: scheduling, reconstruction and service-free seam accepted.
 - TASK_07 — done: direct selection and corrected cache accepted.
 - TASK_08 — done: freshness and explicit binding handoff accepted.
-- TASK_09 — unblocked (in progress): revalidate direct selection.
+- TASK_09 — unblocked (in progress): repair failed warm performance screen.
 - TASK_10 — blocked: TASK_09; sparse delta absent from current checkout.
 - TASK_11 — blocked: TASK_10; revalidate against current checkout.
 - TASK_12 — blocked: TASK_11; adapters absent from current checkout.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK09: revalidate direct selection and its performance screen.
+TASK09: repair the warm regression and rerun its performance screen.
 
 ## 3. Completion log
 
