@@ -16,8 +16,14 @@ and p95 comparisons pass: the median ratios are 0.671 and 0.776 respectively.
 One reference-block warm p95 drift diagnostic, for `divides/ALL_DIVIDES_0`,
 exceeds the final protocol threshold. Those final-only thresholds are
 reported as diagnostics at M2, not added as an M2 gate. A separate noise
-assessment is required; this screen is not final performance qualification or
-task completion.
+assessment remains limited by three candidate processes and sequential correlation;
+this screen is not final performance qualification or task completion.
+
+For each goal, every candidate process median exceeds every one of the six
+natural process medians. Natural before/after block medians differ by at most
+0.97% across the eight goals; the single p95 drift diagnostic above is 26.8%.
+This supports the observed median failure despite measured block drift, without
+a causal or statistical significance claim.
 
 The tested candidate source checkpoint is `fb9f07b1e003568a4d97251b1ee2c8bc2752633a`.
 The [same-current semantic comparison](../warm-profile-compare-result-001/REPORT.json)
