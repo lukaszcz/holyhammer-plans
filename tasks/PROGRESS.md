@@ -51,7 +51,7 @@ the current checkout.
 - TASK_09 — main `242b57f72e`; [handoff](handoffs/TASK_09.md).
 - TASK_10 — main `989274ce38`; [handoff](handoffs/TASK_10.md).
 - TASK_11 — main `7ce9c76345`; [handoff](evidence/TASK_11/current-direct-001/HANDOFF.md).
-- TASK_12 — main `bd689b7d0f`; [handoff](handoffs/TASK_12.md).
+- TASK_12 — main `bd689b7d0f`, correction `93ac3e401c`; [handoff](handoffs/TASK_12.md).
 - TASK_13 — reaccepted `755780060`; composite semantics/reuse and 480 gates pass; [verification](evidence/TASK_13/repair/VERIFICATION.md).
 - TASK_14 — landing `4e7d85490`, correction `723c03278`; [verification](evidence/TASK_14/repair/VERIFICATION.md).
 - TASK_15 — M3 reaccepted `2b90a7cd9`, runtime `755780060`; 840 gates pass; [verification](evidence/TASK_15/current/VERIFICATION.md).

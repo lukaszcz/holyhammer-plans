@@ -1,0 +1,25 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+<<HOL message: Created theory "hhStatureTest">>
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/scheduler-test/selftest.sml : SysErr ("Read-only file system", SOME EROFS)
+System error 'Read-only file system' in loading >$(HOLDIR)/src/holyhammer/scheduler-test/selftest.sml< -- 
+error in load selftest : Fail "System error 'Read-only file system' in loading >$(HOLDIR)/src/holyhammer/scheduler-test/selftest.sml< -- "
+Uncaught exception at poly/poly-init2.ML:42: Fail "System error 'Read-only file system' in loading >$(HOLDIR)/src/holyhammer/scheduler-test/selftest.sml< -- "

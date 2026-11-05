@@ -204,3 +204,19 @@ task's scratch/workers or old experiment was cleaned. All launched tasks ended.
 No TASK12 blocker remains. TASK13 may begin under its own semantic/performance
 gates; it and all later tasks are NOT complete. No persistence, final balanced
 certification or old TASK32/effectiveness work was started or claimed.
+
+## Restoration and reset correction
+
+A follow-up corrects exact context restoration and rejects publication of
+older reset epochs in the same live lineage. The revision registry retains
+bounded exact binding witnesses under weak snapshot keys. Publication assumes
+caller-serialized ownership: equal-epoch forks and copying observations into
+an explicitly new lineage are outside the epoch fence.
+
+The initial kernel/library build and root selftest passed, but the full build
+stopped at the scheduler selftest because its state directory was read-only.
+After correcting that recipe, the scheduler and NB targets passed. A subsequent
+incremental `bin/build -t --seq=tools/sequences/upto-parallel` passed, reusing
+the root and scheduler results and rerunning NB. The source identities,
+commands, and logs are in [restoration-fix-001](../evidence/TASK_12/restoration-fix-001/README.md).
+The correction landed in main commit `93ac3e401c`.
