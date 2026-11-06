@@ -1,0 +1,202 @@
+{
+  "0": {
+    "gates": 20,
+    "max_ratio": "0.78397963941560460055952751010258004351880634131178",
+    "max_ratio_boundary": "0:warm:transfer/right_unique_EQ:p95",
+    "pass": true,
+    "slots": [
+      {
+        "postload": 18.54830386179912,
+        "process_first": 46.83769769128412,
+        "resources": {
+          "VmHWM": 3681808,
+          "VmRSS": 3681808,
+          "rchar": 353897254,
+          "read_bytes": 2220032,
+          "wchar": 910576,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.269938,
+        "whole_process_after_start": 94.31007166299969
+      },
+      {
+        "postload": 18.81049317931497,
+        "process_first": 46.02119772601873,
+        "resources": {
+          "VmHWM": 3446864,
+          "VmRSS": 3446864,
+          "rchar": 353897253,
+          "read_bytes": 8192,
+          "wchar": 910531,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2748795,
+        "whole_process_after_start": 95.26981137506664
+      },
+      {
+        "postload": 18.77114847659564,
+        "process_first": 46.468096510507166,
+        "resources": {
+          "VmHWM": 3563700,
+          "VmRSS": 3563700,
+          "rchar": 353897252,
+          "read_bytes": 0,
+          "wchar": 910654,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2758365,
+        "whole_process_after_start": 93.93271642085165
+      }
+    ]
+  },
+  "1024": {
+    "gates": 20,
+    "max_ratio": "0.78397963941560460055952751010258004351880634131178",
+    "max_ratio_boundary": "1024:warm:transfer/right_unique_EQ:p95",
+    "pass": true,
+    "slots": [
+      {
+        "postload": 18.923045855870367,
+        "process_first": 46.39954132400453,
+        "resources": {
+          "VmHWM": 3609196,
+          "VmRSS": 3607980,
+          "rchar": 377629189,
+          "read_bytes": 0,
+          "wchar": 910479,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2777235,
+        "whole_process_after_start": 95.07906029280275
+      },
+      {
+        "postload": 18.803554878312767,
+        "process_first": 46.59554888866842,
+        "resources": {
+          "VmHWM": 3599464,
+          "VmRSS": 3599464,
+          "rchar": 377629187,
+          "read_bytes": 0,
+          "wchar": 910281,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2759775,
+        "whole_process_after_start": 95.14283935911953
+      },
+      {
+        "postload": 18.98030508812642,
+        "process_first": 46.299101267941296,
+        "resources": {
+          "VmHWM": 3212728,
+          "VmRSS": 3142364,
+          "rchar": 377629188,
+          "read_bytes": 131072,
+          "wchar": 910475,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.27423149999999996,
+        "whole_process_after_start": 95.32922370638698
+      }
+    ]
+  },
+  "4096": {
+    "gates": 20,
+    "max_ratio": "0.83293829654958035436742306496736089524401616412807",
+    "max_ratio_boundary": "4096:warm:transfer/right_unique_EQ:p95",
+    "pass": true,
+    "slots": [
+      {
+        "postload": 19.12571620712888,
+        "process_first": 47.00078638549894,
+        "resources": {
+          "VmHWM": 3675760,
+          "VmRSS": 3675420,
+          "rchar": 449310156,
+          "read_bytes": 0,
+          "wchar": 911358,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.280719,
+        "whole_process_after_start": 96.2876874031499
+      },
+      {
+        "postload": 19.07930197949827,
+        "process_first": 46.55899515002966,
+        "resources": {
+          "VmHWM": 3737664,
+          "VmRSS": 3735976,
+          "rchar": 449310156,
+          "read_bytes": 0,
+          "wchar": 911163,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.276759,
+        "whole_process_after_start": 94.18053147289902
+      },
+      {
+        "postload": 19.055817792756734,
+        "process_first": 46.40451554954052,
+        "resources": {
+          "VmHWM": 3585244,
+          "VmRSS": 3582596,
+          "rchar": 449310157,
+          "read_bytes": 409600,
+          "wchar": 911328,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.274539,
+        "whole_process_after_start": 95.072490433231
+      }
+    ]
+  },
+  "8192": {
+    "gates": 20,
+    "max_ratio": "0.81834783960211377059372085794218215728940006216972",
+    "max_ratio_boundary": "8192:warm:transfer/right_unique_EQ:p95",
+    "pass": true,
+    "slots": [
+      {
+        "postload": 20.014511637795447,
+        "process_first": 47.64254225231707,
+        "resources": {
+          "VmHWM": 3821332,
+          "VmRSS": 3818296,
+          "rchar": 558640932,
+          "read_bytes": 213082112,
+          "wchar": 910105,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2795665,
+        "whole_process_after_start": 97.66990973148495
+      },
+      {
+        "postload": 19.569823947008253,
+        "process_first": 47.0286981202662,
+        "resources": {
+          "VmHWM": 3789820,
+          "VmRSS": 3788952,
+          "rchar": 558640933,
+          "read_bytes": 32583680,
+          "wchar": 909879,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.2786815,
+        "whole_process_after_start": 94.4931561825797
+      },
+      {
+        "postload": 19.18726733005321,
+        "process_first": 46.636771377176046,
+        "resources": {
+          "VmHWM": 3826788,
+          "VmRSS": 3825720,
+          "rchar": 558640933,
+          "read_bytes": 0,
+          "wchar": 910067,
+          "write_bytes": 1511424
+        },
+        "warm_batch_sum_median": 0.275395,
+        "whole_process_after_start": 94.89006272424012
+      }
+    ]
+  }
+}

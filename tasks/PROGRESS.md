@@ -14,8 +14,8 @@
 - TASK_12 — done: direct NB/MaSh and engineering screen accepted.
 - TASK_13 — done: MeSh and request-local reuse accepted.
 - TASK_14 — done: verified foreground observation hooks accepted.
-- TASK_15 — unblocked (not started): validate integrated runtime.
-- TASK_16 — blocked: TASK_15; reconcile persistence design with current checkout.
+- TASK_15 — done: integrated engineering gate accepted.
+- TASK_16 — unblocked (not started): reconcile persistence design with current checkout.
 - TASK_17 — blocked: TASK_16; prior-source epoch 024 passed 144/144 performance
   comparisons but does not qualify the divergent current checkout.
 - TASK_18 — blocked: TASK_17; revalidate learning lifecycle.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK15: validate the integrated runtime.
+TASK16: reconcile the persistence design with the current checkout.
 
 ## 3. Completion log
 
@@ -54,7 +54,7 @@ the current checkout.
 - TASK_12 — main `bd689b7d0f`, correction `93ac3e401c`; [handoff](handoffs/TASK_12.md).
 - TASK_13 — main `5057a051b5`; [handoff](handoffs/TASK_13.md), [screen](evidence/TASK_13/projected-screen-009/README.md).
 - TASK_14 — main `f35562d298`; [handoff](handoffs/TASK_14.md), [evidence](evidence/TASK_14/current-001/README.md).
-- TASK_15 — M3 reaccepted `2b90a7cd9`, runtime `755780060`; 840 gates pass; [verification](evidence/TASK_15/current/VERIFICATION.md).
+- TASK_15 — main `03ff7e6fd1`; [handoff](handoffs/TASK_15.md), [MaSh](evidence/TASK_15/focused-mash-001/), [MePo](evidence/TASK_15/focused-mepo-001/).
 - TASK_16 — `89d594b61`; 144 startup gates and design criteria pass; [review](evidence/TASK_16/REVIEW-v23.md).
 - TASK_17 — correction `567578fe6`, evidence `0f1d31623`; persistence verified; [acceptance](evidence/TASK_17/VERIFICATION.md).
 - TASK_18 — lifecycle `0c7afc6ef` / `c5566dcd1`, repairs `aa88cdfe8` / `003065a55` reaccepted by benchmark006; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [current ledger](evidence/TASK_18/reference-refresh/CURRENT.md).

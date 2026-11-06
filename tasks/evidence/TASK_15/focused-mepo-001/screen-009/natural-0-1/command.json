@@ -1,0 +1,12 @@
+[
+  "unshare",
+  "--user",
+  "--map-root-user",
+  "--mount",
+  "--propagation",
+  "private",
+  "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task13-current/.task13-check/profile.sh",
+  "natural",
+  "0",
+  "1"
+]

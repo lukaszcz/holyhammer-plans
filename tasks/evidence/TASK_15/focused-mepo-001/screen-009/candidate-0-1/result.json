@@ -1,0 +1,22 @@
+{
+  "exit": 0,
+  "timed_out": false,
+  "start_marker": true,
+  "markers": {
+    "start": 1,
+    "preload": 1,
+    "posttheory": 1
+  },
+  "started_at": 6415458.272644083,
+  "first_at": 6415497.371070364,
+  "finished_at": 6415502.670904903,
+  "elapsed": 44.39826081972569,
+  "process_first": 39.09842628054321,
+  "charged_postload": 11.601460097495139,
+  "clock": {
+    "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+    "monotonic": true,
+    "adjustable": false,
+    "resolution": 1e-09
+  }
+}

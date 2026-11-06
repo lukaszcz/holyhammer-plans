@@ -1,0 +1,12 @@
+[
+  "unshare",
+  "--user",
+  "--map-root-user",
+  "--mount",
+  "--propagation",
+  "private",
+  "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_15/focused-mash-001/profile.sh",
+  "run",
+  "8192",
+  "2"
+]
