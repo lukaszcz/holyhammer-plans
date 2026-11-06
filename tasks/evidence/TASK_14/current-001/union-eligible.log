@@ -1,0 +1,13 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+<<HOL message: Created theory "ObservationDemo">>
+documented human observation accepted in memory ...                          OK
+documented checked receipt accepted in memory ...                            OK
+documented duplicate is explicit ...                                         OK
+documented reset clears volatile state ...                                   OK
+documented old acquisition cannot undo reset ...                             OK
+selected=arithmeticTheory.ABS_DIFF_EQ_0
+saved baseline proof is unioned rather than counted twice ...                [2CFAILED!
+saved baseline proof is unioned rather than counted twice
+

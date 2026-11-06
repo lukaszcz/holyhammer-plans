@@ -1,0 +1,37 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+<<HOL message: Created theory "hhStatureTest">>
+  starting task12-explicit-mesh-mash slice (8 facts)
+  task12-explicit-mesh-mash slice: GaveUp (0.0960595393553 s)
+  starting task12-explicit-mesh-mash slice (8 facts)
+  task12-explicit-mesh-mash slice: GaveUp (0.116302552633 s)
+  ATPs could not find a proof
+explicit MeSh/MaSh mix uses its two distinct legs ...                        OK
+public mixed fixture attaches its learned document ...                       OK
+  starting task12-public-mesh-mash slice (128 facts)
+  task12-public-mesh-mash slice: GaveUp (0.117640174925 s)
+  starting task12-public-mesh-mash slice (128 facts)
+  task12-public-mesh-mash slice: GaveUp (0.0991272153333 s)
+  ATPs could not find a proof
+public mixed fixture distinguishes the direct leg ...                        OK
+public mixed selection preserves learned observations ...                    OK
+public MeSh/MaSh mix uses the published direct leg ...                       OK
+completed rescans preserve direct MaSh learning ...                          OK

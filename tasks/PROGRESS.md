@@ -13,8 +13,8 @@
 - TASK_11 — done: direct MePo adapter and engineering screen accepted.
 - TASK_12 — done: direct NB/MaSh and engineering screen accepted.
 - TASK_13 — done: MeSh and request-local reuse accepted.
-- TASK_14 — unblocked (not started): implement verified observation hooks.
-- TASK_15 — blocked: TASK_14; requalify integrated runtime.
+- TASK_14 — done: verified foreground observation hooks accepted.
+- TASK_15 — unblocked (not started): validate integrated runtime.
 - TASK_16 — blocked: TASK_15; reconcile persistence design with current checkout.
 - TASK_17 — blocked: TASK_16; prior-source epoch 024 passed 144/144 performance
   comparisons but does not qualify the divergent current checkout.
@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK14: implement verified observation hooks.
+TASK15: validate the integrated runtime.
 
 ## 3. Completion log
 
@@ -53,7 +53,7 @@ the current checkout.
 - TASK_11 — main `7ce9c76345`; [handoff](evidence/TASK_11/current-direct-001/HANDOFF.md).
 - TASK_12 — main `bd689b7d0f`, correction `93ac3e401c`; [handoff](handoffs/TASK_12.md).
 - TASK_13 — main `5057a051b5`; [handoff](handoffs/TASK_13.md), [screen](evidence/TASK_13/projected-screen-009/README.md).
-- TASK_14 — landing `4e7d85490`, correction `723c03278`; [verification](evidence/TASK_14/repair/VERIFICATION.md).
+- TASK_14 — main `f35562d298`; [handoff](handoffs/TASK_14.md), [evidence](evidence/TASK_14/current-001/README.md).
 - TASK_15 — M3 reaccepted `2b90a7cd9`, runtime `755780060`; 840 gates pass; [verification](evidence/TASK_15/current/VERIFICATION.md).
 - TASK_16 — `89d594b61`; 144 startup gates and design criteria pass; [review](evidence/TASK_16/REVIEW-v23.md).
 - TASK_17 — correction `567578fe6`, evidence `0f1d31623`; persistence verified; [acceptance](evidence/TASK_17/VERIFICATION.md).

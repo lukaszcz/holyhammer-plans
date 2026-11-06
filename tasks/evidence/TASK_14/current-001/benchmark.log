@@ -1,0 +1,23 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+Finished src/AI/machine_learning                                       (0.000s) 
+Finished src/AI/machine_learning/reference                             (0.000s) 
+Finished src/holyhammer/observation-bench                              (0.000s) 
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "ReferenceContext">>
+HHREF {"event":"setup","method":"nb","capture_seconds":37.862404,"postload_seconds":51.990422,"entry_seconds":68.087799,"candidates":27672}
+error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/observation-bench/selftest.sml : HOL_ERR (HOL_ERROR {message = "unsupported premise filter: nb", origins = [{origin_function = "run", origin_structure = "hhSelection", source_location = Loc_Unknown}]})
+error in load selftest : HOL_ERR (HOL_ERROR {message = "unsupported premise filter: nb", origins = [{origin_function = "run", origin_structure = "hhSelection", source_location = Loc_Unknown}]})
+Uncaught exception at /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhSelection.sml:18: HOL_ERR (HOL_ERROR {message = "unsupported premise filter: nb", origins = [{origin_function = "run", origin_structure = "hhSelection", source_location = Loc_Unknown}]})

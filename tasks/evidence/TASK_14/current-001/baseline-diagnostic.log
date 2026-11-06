@@ -1,0 +1,15 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+Finished src/holyhammer                                                (0.000s) 
+Finished src/holyhammer/observation-workflow                           (0.000s) 
+<<HOL message: Created theory "ObservationDemo">>
+documented human observation accepted in memory ...                          OK
+documented checked receipt accepted in memory ...                            OK
+documented duplicate is explicit ...                                         OK
+documented reset clears volatile state ...                                   OK
+documented old acquisition cannot undo reset ...                             OK
+saved status=accepted population=4355/4355 differing=3
+saved baseline proof is unioned rather than counted twice ...                [2CFAILED!
+saved baseline proof is unioned rather than counted twice
+

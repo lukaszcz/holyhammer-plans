@@ -1,0 +1,72 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+Finished src/holyhammer                                                (0.000s) 
+Finished src/holyhammer/observation-workflow                           (0.000s) 
+<<HOL message: Created theory "ObservationDemo">>
+documented human observation accepted in memory ...                          OK
+documented checked receipt accepted in memory ...                            OK
+documented duplicate is explicit ...                                         OK
+documented reset clears volatile state ...                                   OK
+documented old acquisition cannot undo reset ...                             OK
+observations: kernel proof entry derives complete evidence and updates ...   OK
+observations: actual public NB ranking changes without library retraining ...OK
+observations: ordinary neighbors and dependencies are unchanged ...          OK
+observations: duplicate delivery reports no counts and preserves model ...   OK
+observations: unverified oracle theorem cannot create counts ...             OK
+observations: disabled reconstruction creates no learning event ...          OK
+observations: failed proof production leaves exact published state ...       OK
+observations: acquisition exception cannot publish partial counts ...        OK
+observations: actual minimized/replayed receipt consumer is accepted ...     OK
+observations: checked duplicate is explicit and statistically inert ...      OK
+Exporting theory "ObservationDemo" ... done.
+Theory "ObservationDemo" took 0.02137s to build
+<<HOL message: Created theory "ObservationChanged">>
+observations: changed theory retains evidence inactive with reasons ...      OK
+observations: foreign-context checked delivery is rejected ...               OK
+observations: changed context hands only current facts to provers ...        OK
+observations: exact theory restoration reactivates counts and ranking ...    OK
+observations: namespace addition conservatively deactivates evidence ...     OK
+observations: Context restore alone does not restore namespace ...           OK
+observations: different namespace revision still cannot reactivate ...       OK
+observations: exact namespace restoration reactivates original evidence ...  OK
+observations: dependency resolver exception rejects without partial count ...OK
+observations: partially resolvable proof never trains on its valid subset ...OK
+Exporting theory "ObservationDemo" ... done.
+Theory "ObservationDemo" took 0.04134s to build
+<<HOL message: Created theory "ObservationRebind">>
+Saved theorem _______ "same_binding"
+observations: new revision can learn while prior evidence is inactive ...    OK
+Saved theorem _______ "same_binding"
+observations: same-name redefinition deactivates old proof evidence ...      OK
+observations: redefined bindings never hand stale premises to prover ...     OK
+observations: exact redefinition rollback reactivates only its own revisi ...OK
+observations: original revision restores while later evidence stays inact ...OK
+observations: reset clears all evidence, not ordinary library data ...       OK
+observations: old human and checked acquisition epochs cannot resurrect ...  OK
+observations: low-level publication cannot bypass reset epoch ...            OK
+observations: fresh explicit acquisition after reset can learn again ...     OK
+observations: explicit human scan exercises real captured source bindings ...OK
+observations: repeated human scan admits no duplicate counts ...             OK
+observations: relearn is reset plus explicit scan, still volatile ...        OK
+observations: first exact-restored delivery activates immediately ...        OK
+observations: outstanding recaptures share canonical revision ownership ...  OK
+observations: next ranking preserves both exact-restored observations ...    OK
+observations: reset revokes all outstanding canonical leases ...             OK
+observations: first delayed delivery is explicitly retained inactive ...     OK
+observations: first-delivery capture token survives exact namespace rollb ...OK
+observations: delayed incompatible acquisition cannot bypass later reset ... OK
+Exporting theory "ObservationDemo" ... done.
+Theory "ObservationDemo" took 0.02146s to build
+<<HOL message: Created theory "ObservationRawScan">>
+Saved ORACLE thm ____ "inherited_oracle"
+observations: complete empty human evidence is eligible ...                  OK
+observations: complete empty checked evidence merges without counts ...      OK
+observations: inherited premise oracles are permitted at public hook ...     OK
+observations: additional oracle alongside inherited oracle rejects ...       OK
+observations: saved aliases retain distinct authenticated identities ...     OK
+observations: saved subject requires its exact captured theorem ...          OK
+observations: scan returns outcomes for statement aliases and proofs ...     OK
+saved baseline proof is unioned rather than counted twice ...                [2CFAILED!
+saved baseline proof is unioned rather than counted twice
+
