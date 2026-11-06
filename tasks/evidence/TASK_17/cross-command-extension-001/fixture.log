@@ -1,0 +1,44 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+<<HOL message: Created theory "task17_codec_fixture">>
+codec fixture: positive certified activation ...                             [32m[1mOK[0m
+codec fixture: mixed source retains incompatible owner ...                   [32m[1mOK[0m
+codec fixture: fast projection equals forced general path ...                [32m[1mOK[0m
+codec fixture: one-owner projection equals general union ...                 [32m[1mOK[0m
+codec fixture: fast projection has fresh lineage and reset fence ...         [32m[1mOK[0m
+codec fixture: inactive fast projection equals general path ...              [32m[1mOK[0m
+codec fixture: inactive-only owner projection stays empty ...                [32m[1mOK[0m
+codec fixture: cross-witness duplicate provenance retained ...               [32m[1mOK[0m
+codec fixture: shared origin preserves projection representative ...         [32m[1mOK[0m
+codec fixture: inactive owners coexist with active same-key owner ...        [32m[1mOK[0m
+codec fixture: denied certificate retained inactive ...                      [32m[1mOK[0m
+codec fixture: interruption restores codec hooks ...                         [32m[1mOK[0m
+codec fixture: grouped exact premise and document counts ...                 [32m[1mOK[0m
+codec fixture: grouped NB ranking survives restore ...                       [32m[1mOK[0m
+codec fixture: single-owner encoder matches general bytes ...                [32m[1mOK[0m
+codec fixture: exact representative survives both projections ...            [32m[1mOK[0m
+codec fixture: whole-wire scan budget and final encode bound ...             [32m[1mOK[0m
+codec fixture: scan-budget exception restores hooks ...                      [32m[1mOK[0m
+codec fixture: valid CRC, invalid or duplicate references ...                [32m[1mOK[0m
+codec fixture: encoder bytes agree at observation quota ...                  [32m[1mOK[0m
+codec fixture: duplicate and provenance at observation quota ...             [32m[1mOK[0m
+codec fixture: ordinary context cannot issue authority ...                   [32m[1mOK[0m
+codec fixture: fresh ordinary context promotes ...                           [32m[1mOK[0m
+codec fixture: extension preserves promotion eligibility ...                 [32m[1mOK[0m
+codec fixture: restore rejects old ordinary promotion ...                    [32m[1mOK[0m
+codec fixture: witnessed rebase permits promotion ...                        [32m[1mOK[0m
+codec fixture: cross-command extensions cannot issue early ...               [32m[1mOK[0m
+codec fixture: pending context cannot promote before commit ...              [32m[1mOK[0m
+codec fixture: pending extension promotes after commit ...                   [32m[1mOK[0m
+codec fixture: cross-command extensions survive commit ...                   [32m[1mOK[0m
+codec fixture: fresh context can capture authority ...                       [32m[1mOK[0m
+codec fixture: mutate and restore invalidates capture fence ...              [32m[1mOK[0m
+codec fixture: extension cannot refresh a stale authority ...                [32m[1mOK[0m
+codec fixture: witnessed rebase establishes new fence ...                    [32m[1mOK[0m
+codec fixture: actual namespace rebind invalidates authority ...             [32m[1mOK[0m
+codec fixture: context extension cannot launder namespace drift ...          [32m[1mOK[0m
+codec fixture: ABA context initially authorizes ...                          [32m[1mOK[0m
+codec fixture: observed namespace ABA invalidates authority ...              [32m[1mOK[0m

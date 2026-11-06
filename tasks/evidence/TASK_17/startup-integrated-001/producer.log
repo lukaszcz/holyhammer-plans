@@ -1,0 +1,22 @@
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+TIME	loaded_theories	21.123
+<<HOL message: Created theory "Task07Profile">>
+TIME	bootstrap_observe	0.020
+TIME	persistence_context	0.000
+TIME	capture_authority	0.054
+TIME	public_initialize	29.903
+FIXTURE	91634996	9842098
+TIME	fixture_build	19.447
+WIRE	107733488
+TIME	encode	2.479
+TIME	save	26.790
+PROCESS_WALL=87.12 RSS_KIB=3558348

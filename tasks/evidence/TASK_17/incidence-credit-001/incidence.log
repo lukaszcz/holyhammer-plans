@@ -1,0 +1,12 @@
+incidence limit accepted exactly ...                                         [32m[1mOK[0m
+additional incidence rejected without mutation ...                           [32m[1mOK[0m
+TIME	build	5.289
+boundary snapshot has durable save receipt ...                               [32m[1mOK[0m
+boundary snapshot restores exact active semantic counts ...                  [32m[1mOK[0m
+boundary reset clears retained records ...                                   [32m[1mOK[0m
+BOUNDARY	incidence	13988832	16777216	33723331
+TIME	encode	1.985
+TIME	save_including_validation	12.714
+TIME	read_and_decode	12.137
+TIME	reset	0.000
+PROCESS_WALL=34.00 RSS_KIB=444304

@@ -1,0 +1,15 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+multi-owner duplicate and new proof are retained ...                         [32m[1mOK[0m
+real filesystem saves and validates the grouped snapshot ...                 [32m[1mOK[0m
+filesystem roundtrip preserves complete owner data ...                       [32m[1mOK[0m
+exact learned counts match an independent in-memory oracle ...               [32m[1mOK[0m
+selector ranking equals both in-memory and replay oracles ...                [32m[1mOK[0m
+malformed load preserves the installed and saved state ...                   [32m[1mOK[0m
+invalid save validation preserves the prior generation ...                   [32m[1mOK[0m
+pre-publication failure preserves the old snapshot ...                       [32m[1mOK[0m
+post-publication failure leaves a complete reset snapshot ...                [32m[1mOK[0m
+reset projection restores baseline and fences stale updates ...              [32m[1mOK[0m

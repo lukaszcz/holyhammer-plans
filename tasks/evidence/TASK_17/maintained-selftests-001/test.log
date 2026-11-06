@@ -1,0 +1,13 @@
+SHA-256 empty                                                              OK
+SHA-256 abc                                                                OK
+SHA-256 multiple blocks                                                    OK
+SHA-256 55 bytes                                                           OK
+SHA-256 56 bytes                                                           OK
+SHA-256 63 bytes                                                           OK
+SHA-256 64 bytes                                                           OK
+SHA-256 65 bytes                                                           OK
+SHA-256 127 bytes                                                          OK
+SHA-256 128 bytes                                                          OK
+SHA-256 1000000 bytes                                                      OK
+SHA-256 all byte values                                                    OK
+SHA-256 rejects 16 MiB plus one                                            OK

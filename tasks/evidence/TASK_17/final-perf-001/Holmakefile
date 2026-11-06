@@ -1,0 +1,7 @@
+INCLUDES = /tmp/task17-authority-fix-kernel/src/holyhammer
+hhLocalWitness.uo: hhGlobalObserver.uo
+hhAuthority.uo: hhLocalWitness.uo hhGlobalObserver.uo
+hhLearnDelta.uo: hhAuthority.uo
+hhPersistenceTestBridge.uo: hhLearnDelta.uo hhAuthority.uo
+restartSelftest.uo: hhLearnDelta.uo hhDeltaIO.uo hhAuthority.uo \
+  hhPersistenceTestBridge.uo

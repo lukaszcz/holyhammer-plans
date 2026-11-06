@@ -1,0 +1,4 @@
+PASS failed run retained with matching receipts
+PASS fresh restart uses a different retained output directory
+PASS build and run receive the same overridden heap
+fixture root: /tmp/task17-simple-runner.Trl8BECX

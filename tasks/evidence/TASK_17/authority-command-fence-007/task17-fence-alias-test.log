@@ -1,0 +1,11 @@
+observed read-only command leaves generation unchanged ...                   OK
+<<HOL message: Created theory "LocalLineage">>
+failed journal acquisition can be retried ...                                OK
+interrupted journal acquisition rolls back ...                               OK
+interrupted recorder handoff can be retried ...                              OK
+Saved theorem _______ "test_saved"
+/tmp/task17-namespace-generation/selftest.sml:24: error: Value or constructor (set) has not been declared in structure mlThmData
+Found near mlThmData.set [("test_saved", ... ... "test_saved")]
+error in quse /tmp/task17-namespace-generation/selftest.sml : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

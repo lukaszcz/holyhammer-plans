@@ -1,0 +1,558 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/tmp/task17-authority-fix-kernel/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/tmp/task17-authority-fix-kernel/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/tmp/task17-authority-fix-kernel/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+OK each Context value owns its exact snapshot key
+OK context witness accepts only the selected slot
+OK restoring a Context retains its snapshot key
+OK context restore preserves exact slot witness
+OK context witness rejects restored foreign slot witnesses
+OK NB: admission order
+OK NB: baseline population
+OK NB: baseline independent document frequencies
+OK NB: baseline independent sparse counts (including zeros)
+OK NB: baseline query 0 independent formula, all five parts
+OK NB: baseline query 0 production scores/order/duplicate pool
+OK NB: baseline query 1 independent formula, all five parts
+OK NB: baseline query 1 production scores/order/duplicate pool
+OK NB: baseline query 2 independent formula, all five parts
+OK NB: baseline query 2 production scores/order/duplicate pool
+OK NB: baseline query 3 independent formula, all five parts
+OK NB: baseline query 3 production scores/order/duplicate pool
+OK NB: baseline query 4 independent formula, all five parts
+OK NB: baseline query 4 production scores/order/duplicate pool
+OK NB: baseline query 5 independent formula, all five parts
+OK NB: baseline query 5 production scores/order/duplicate pool
+OK NB: baseline query 6 independent formula, all five parts
+OK NB: baseline query 6 production scores/order/duplicate pool
+OK NB: baseline query 7 independent formula, all five parts
+OK NB: baseline query 7 production scores/order/duplicate pool
+OK NB: baseline query 8 independent formula, all five parts
+OK NB: baseline query 8 production scores/order/duplicate pool
+OK NB: baseline query 9 independent formula, all five parts
+OK NB: baseline query 9 production scores/order/duplicate pool
+OK NB: canonical pool equals independent generic pool
+OK NB: generic reordered tie keeps source order literal rank
+OK NB: generic duplicate tie retains repeats literal rank
+OK NB: generic subset and unknown filtering literal rank
+OK NB: baseline hand-counted B
+OK NB: pure target retains self prior only
+OK NB: zero feature row has T=1000, no zero sparse cells
+OK NB: distinct-score ordering literal rank
+OK NB: distinct-score capacity truncation literal rank
+OK NB: zero capacity literal rank
+OK NB: negative capacity literal rank
+OK NB: empty pool literal rank
+OK NB: unknown-only pool literal rank
+OK NB: hand prior
+OK NB: hand positive
+OK NB: hand absent
+OK NB: hand negative
+OK NB: known zero weight removes exactly that negative term
+OK NB: cancelled duplicate weight remains a present query key
+OK NB: unknown zero or nonzero weights do not remove negatives
+OK NB: generic attachment retains exact baseline object
+OK NB: baseline/delta exact union population
+OK NB: baseline/delta exact union independent document frequencies
+OK NB: baseline/delta exact union independent sparse counts (including zeros)
+OK NB: baseline/delta exact union query 0 independent formula, all five parts
+OK NB: baseline/delta exact union query 0 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 1 independent formula, all five parts
+OK NB: baseline/delta exact union query 1 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 2 independent formula, all five parts
+OK NB: baseline/delta exact union query 2 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 3 independent formula, all five parts
+OK NB: baseline/delta exact union query 3 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 4 independent formula, all five parts
+OK NB: baseline/delta exact union query 4 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 5 independent formula, all five parts
+OK NB: baseline/delta exact union query 5 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 6 independent formula, all five parts
+OK NB: baseline/delta exact union query 6 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 7 independent formula, all five parts
+OK NB: baseline/delta exact union query 7 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 8 independent formula, all five parts
+OK NB: baseline/delta exact union query 8 production scores/order/duplicate pool
+OK NB: baseline/delta exact union query 9 independent formula, all five parts
+OK NB: baseline/delta exact union query 9 production scores/order/duplicate pool
+OK NB: updated hand-counted A
+OK NB: updated hand-counted B
+OK NB: unchanged row counts survive global IDF update
+OK NB: unchanged row receives new N/DF, not old weighted negatives
+OK NB: IDF-only update really changes unchanged row score
+OK NB: old immutable model after attachment population
+OK NB: old immutable model after attachment independent document frequencies
+OK NB: old immutable model after attachment independent sparse counts (including zeros)
+OK NB: old immutable model after attachment query 0 independent formula, all five parts
+OK NB: old immutable model after attachment query 0 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 1 independent formula, all five parts
+OK NB: old immutable model after attachment query 1 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 2 independent formula, all five parts
+OK NB: old immutable model after attachment query 2 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 3 independent formula, all five parts
+OK NB: old immutable model after attachment query 3 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 4 independent formula, all five parts
+OK NB: old immutable model after attachment query 4 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 5 independent formula, all five parts
+OK NB: old immutable model after attachment query 5 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 6 independent formula, all five parts
+OK NB: old immutable model after attachment query 6 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 7 independent formula, all five parts
+OK NB: old immutable model after attachment query 7 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 8 independent formula, all five parts
+OK NB: old immutable model after attachment query 8 production scores/order/duplicate pool
+OK NB: old immutable model after attachment query 9 independent formula, all five parts
+OK NB: old immutable model after attachment query 9 production scores/order/duplicate pool
+OK NB: repeated attachment retains exact baseline
+OK NB: duplicate delta input is union, not addition population
+OK NB: duplicate delta input is union, not addition independent document frequencies
+OK NB: duplicate delta input is union, not addition independent sparse counts (including zeros)
+OK NB: duplicate delta input is union, not addition query 0 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 0 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 1 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 1 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 2 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 2 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 3 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 3 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 4 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 4 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 5 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 5 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 6 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 6 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 7 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 7 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 8 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 8 production scores/order/duplicate pool
+OK NB: duplicate delta input is union, not addition query 9 independent formula, all five parts
+OK NB: duplicate delta input is union, not addition query 9 production scores/order/duplicate pool
+OK NB: empty attachment shares baseline
+OK NB: empty attachment population
+OK NB: empty attachment independent document frequencies
+OK NB: empty attachment independent sparse counts (including zeros)
+OK NB: empty attachment query 0 independent formula, all five parts
+OK NB: empty attachment query 0 production scores/order/duplicate pool
+OK NB: empty attachment query 1 independent formula, all five parts
+OK NB: empty attachment query 1 production scores/order/duplicate pool
+OK NB: zero IDF population
+OK NB: zero IDF independent document frequencies
+OK NB: zero IDF independent sparse counts (including zeros)
+OK NB: zero IDF query 0 independent formula, all five parts
+OK NB: zero IDF query 0 production scores/order/duplicate pool
+OK NB: zero IDF query 1 independent formula, all five parts
+OK NB: zero IDF query 1 production scores/order/duplicate pool
+OK NB: zero IDF query 2 independent formula, all five parts
+OK NB: zero IDF query 2 production scores/order/duplicate pool
+OK NB: zero IDF query 3 independent formula, all five parts
+OK NB: zero IDF query 3 production scores/order/duplicate pool
+OK NB: ubiquitous feature contributes no likelihood terms
+OK NB: document-only dynamic IDF population
+OK NB: document-only dynamic IDF independent document frequencies
+OK NB: document-only dynamic IDF independent sparse counts (including zeros)
+OK NB: document-only dynamic IDF query 0 independent formula, all five parts
+OK NB: document-only dynamic IDF query 0 production scores/order/duplicate pool
+OK NB: document-only dynamic IDF query 1 independent formula, all five parts
+OK NB: document-only dynamic IDF query 1 production scores/order/duplicate pool
+OK NB: document-only dynamic IDF query 2 independent formula, all five parts
+OK NB: document-only dynamic IDF query 2 production scores/order/duplicate pool
+OK NB: document-only attachment retains row and baseline
+OK NB: before new-feature evidence literal rank
+OK NB: after new-feature evidence literal rank
+OK NB: single-use incremental flip population
+OK NB: single-use incremental flip independent document frequencies
+OK NB: single-use incremental flip independent sparse counts (including zeros)
+OK NB: single-use incremental flip query 0 independent formula, all five parts
+OK NB: single-use incremental flip query 0 production scores/order/duplicate pool
+OK NB: single-use incremental flip query 1 independent formula, all five parts
+OK NB: single-use incremental flip query 1 production scores/order/duplicate pool
+OK NB: single-use incremental flip query 2 independent formula, all five parts
+OK NB: single-use incremental flip query 2 production scores/order/duplicate pool
+OK NB: single-use incremental flip query 3 independent formula, all five parts
+OK NB: single-use incremental flip query 3 production scores/order/duplicate pool
+OK NB: count-one negative contributes zero
+OK NB: rank flip retained baseline
+OK NB: empty population/candidate/count tables population
+OK NB: empty population/candidate/count tables independent document frequencies
+OK NB: empty population/candidate/count tables independent sparse counts (including zeros)
+OK NB: empty population/candidate/count tables query 0 independent formula, all five parts
+OK NB: empty population/candidate/count tables query 0 production scores/order/duplicate pool
+OK NB: empty population/candidate/count tables query 1 independent formula, all five parts
+OK NB: empty population/candidate/count tables query 1 production scores/order/duplicate pool
+OK NB: empty population/candidate/count tables query 2 independent formula, all five parts
+OK NB: empty population/candidate/count tables query 2 production scores/order/duplicate pool
+OK NB: empty candidate universe literal rank
+OK NB: empty learned document counts in population
+OK NB: document-only update shares empty baseline
+OK NB: same context reuses immutable delta
+OK NB: aggregated counts match replay with alias/unknown
+OK NB: distinct saved binding identities
+OK NB: anonymous and saved aliases are separate documents
+OK NB: alias premises target admitted candidate once
+OK NB: attachment keeps baseline
+OK NB: duplicate evidence is not retrained
+OK NB: reset restores baseline counts
+OK NB: incompatible evidence stays inactive
+OK NB: recontexted counts match replay
+OK NB: mismatched captured theorem is rejected
+OK NB: baseline duplicate counts match replay
+OK NB: saved baseline proof is not counted twice
+OK NB: anonymous proof of saved statement adds a use
+OK NB: cross-run heap ties and duplicate names literal rank
+OK NB: run/merge ties at boundary literal rank
+OK NB: reverse caller tie order literal rank
+OK NB: distinct scores and identical A/T rows literal rank
+OK NB: tied capacity truncation literal rank
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge equals independent generic blend
+OK MeSh: pure merge preserves conclusion-equivalent first names
+OK MeSh: weighted unknown fallback uses the supplied curve
+OK MeSh: weighted merge preserves callback failures
+OK MeSh: weighted merge preserves callback failures
+OK MeSh: weighted merge preserves callback failures
+OK MeSh: weighted merge preserves callback failures
+OK MeSh: pure merge propagates key errors
+OK MeSh: request weight cache starts empty
+OK MeSh: request weights retain exact values and reuse ranks
+OK MeSh: weight cache is local to each request
+OK MeSh: failed weights are not cached
+OK MeSh: steep rank zero
+OK MeSh: steep rank three
+OK MeSh: smooth rank zero
+OK MeSh: smooth rank five
+OK MeSh: generic rank weighting preserves duplicates/order
+OK MeSh: named curves agree with supplied formula
+OK MeSh: empty average
+OK MeSh: average retains left-to-right addition
+OK MeSh: ceil SUM before integer division
+OK MeSh: empty scaled average
+OK MeSh: negative scaled average uses ceil then div
+OK MeSh: empty normalization
+OK MeSh: normalizes entire list by top-N mean only
+OK MeSh: zero mean is not silently sanitized
+OK MeSh: zero cutoff preserves legacy division by zero
+OK MeSh: top-N normalization legacy literal
+OK MeSh: top-N normalization independent oracle
+OK MeSh: unknown abstention legacy literal
+OK MeSh: unknown abstention independent oracle
+OK MeSh: known omission is zero legacy literal
+OK MeSh: known omission is zero independent oracle
+OK MeSh: reverse insertion ties and dedup legacy literal
+OK MeSh: reverse insertion ties and dedup independent oracle
+OK MeSh: proximity fallout is known, not unknown legacy literal
+OK MeSh: proximity fallout is known, not unknown independent oracle
+OK MeSh: no channels legacy literal
+OK MeSh: no channels independent oracle
+OK MeSh: single channel ignores weights and scores legacy literal
+OK MeSh: single channel ignores weights and scores independent oracle
+OK MeSh: single cutoff before dedup, no refill legacy literal
+OK MeSh: single cutoff before dedup, no refill independent oracle
+OK MeSh: single unknown cutoff before dedup legacy literal
+OK MeSh: single unknown cutoff before dedup independent oracle
+OK MeSh: multiple unknown-only channels do not nominate legacy literal
+OK MeSh: multiple unknown-only channels do not nominate independent oracle
+OK MeSh: full selected tail contributes outside nomination cutoff legacy literal
+OK MeSh: full selected tail contributes outside nomination cutoff independent oracle
+OK MeSh: first selected duplicate wins its contribution legacy literal
+OK MeSh: first selected duplicate wins its contribution independent oracle
+OK MeSh: selected beats simultaneous unknown flag legacy literal
+OK MeSh: selected beats simultaneous unknown flag independent oracle
+OK MeSh: zero channel weights keep reverse-insertion ties legacy literal
+OK MeSh: zero channel weights keep reverse-insertion ties independent oracle
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: bounded independent blend oracle at every cutoff
+OK MeSh: same conclusion/different hypotheses collapse
+OK MeSh: alpha aliases collapse despite different hypotheses
+OK MeSh: distinct/unresolved conclusions do not collapse
+OK MeSh: identical unresolved names still equal without lookup
+OK MeSh: legacy proposition alias literal
+OK MeSh: independent conclusion-only alias oracle
+OK MeSh: legacy alias unknown abstains
+OK MeSh: single-channel conclusion dedup after cutoff
+OK MeSh: legacy chained/proximity/learner merge
+OK MeSh: proximity cutoff is exactly 100, remainder in input order
+OK MeSh: chained intersection uses chained order, then reverse tie
+OK MeSh: proximity intersection uses fact order, not unknown order
+OK MeSh: conclusion-aware merge removes all used aliases
+OK MeSh: zero capacity still removes used unknowns
+OK MeSh: dependency order, name dedup, no recursive expansion
+OK MeSh: truncate only after expansion
+OK MeSh: dependency expansion retains conclusion aliases by name
+OK MeSh: empty admission
+OK MeSh: nonpositive dependency bound
+OK MeSh: nonpositive dependency bound
+OK MeSh: exact 51/50 slack including negative div
+OK MeSh: finish excludes before truncating, refills, keeps order
+OK MeSh: finish does not deduplicate
+OK MeSh: exclude helper
+OK MeSh: finish all induction
+OK MeSh: finish negative bound
+OK MeSh: completed legs final literal
+OK MeSh: late exclusion loses refill (legacy counterexample)
+OK MeSh: final MeSh uses remaining MaSh unknowns
+OK MeSh: final MeSh deduplicates conclusion aliases
+OK MeSh: empty completed legs
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap matches legacy order and exceptions
+OK array heap rejects mismatched storage lengths
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN matches legacy order, ties and duplicates
+OK buffered kNN preserves signed-zero tie order
+OK buffered kNN keeps original phase counters nondecreasing
+OK buffered kNN preserves missing-weight errors
+OK unmatched missing query weight does not fail
+OK missing buffered weight leaves later phase counters unchanged
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy numeric ranking, components and ties
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK matched legacy reordered, duplicate and partial pools
+OK independent concurrent numeric queries do not share scratch
+PARALLEL_FIXTURE_PROCESSORS=32
+OK parallel numeric totals equal scalar bit-for-bit
+OK parallel numeric ranking preserves scalar tie order
+OK parallel numeric mixed pool preserves duplicates and ties
+OK nested shard failure joins every started branch
+OK public NB rejects negative count before capture
+<<HOL message: Created theory "Task12PublicNB">>
+Saved theorem _______ "truth_alias"
+OK overlapped kNN keeps profiler counters nondecreasing
+OK two and four shard rankings preserve ties and duplicates
+OK two and four shard rankings preserve ties and duplicates
+OK two and four shard rankings preserve ties and duplicates
+OK two and four shard rankings preserve ties and duplicates
+OK overlapped MaSh equals serial legs and merge
+OK both overlapped leg failures join the other leg
+OK kNN does not initialize NB
+OK MePo does not initialize NB
+OK failed MaSh acquisition publishes no context
+OK interrupted MaSh acquisition publishes no context
+OK MaSh-only initialization publishes one descriptor
+OK failed MaSh reuse preserves published model
+OK failed acquisition publishes no library
+OK stale context publishes no library
+OK numeric worker failure joins the caller branch
+OK callback failure joins the numeric worker
+OK interrupted callback joins the numeric worker
+OK numeric worker completes with a deferred interrupt
+OK MaSh to NB switch preserves compatible learned evidence
+OK overlapped initialization equals sequential attachment
+OK NB to MaSh switch preserves compatible learned evidence
+OK failed cached acquisition retains published model
+OK failed completion publishes no replacement library
+OK public NB over-requests and excludes induction facts
+OK public MaSh handles empty and negative limits
+OK full mixed pool retains aliases omitted by kNN admission
+OK mixed direct filters preserve standalone rankings and pool
+OK MaSh/none retains full binding pool without MePo
+OK mixed resolver handles both aliases
+Exporting theory "Task12PublicNB" ... done.
+Theory "Task12PublicNB" took 0.01362s to build
+<<HOL message: Created theory "Task12AliasProjection">>
+Saved theorem _______ "candidate_a"
+Saved theorem _______ "candidate_b"
+Saved theorem _______ "source"
+OK fixture actually depends on distinct saved alias
+OK captured document shortcut preserves exact identity
+OK captured documents canonicalize all feature orders
+OK supplied feature rows remain validated
+OK ineligible baseline proof keeps full public dependencies
+OK distinct saved baseline premise remains ineligible
+OK learning-only structural alias contributes once
+OK context extension preserves compatible evidence
+OK context extension rejects changed binding
+OK one-shot and captured feature extraction agree
+OK feature extraction agrees after context change
+OK feature extraction agrees after context restore
+OK alpha public fixture has distinct feature inputs
+OK install alpha public namespace bindings
+OK MeSh mix keeps direct MeSh and the direct MaSh leg
+LEGACY_MASH=pred_setTheory.UNIV_DEF,namespace_tagTheory.TRUTH,boolTheory.T_DEF,pred_setTheory.UNIV_BOOL,boolTheory.TRUTH,boolTheory.EXCLUDED_MIDDLE,boolTheory.FORALL_SIMP,boolTheory.OR_CLAUSES,boolTheory.EQ_SYM_EQ,boolTheory.EQ_CLAUSES,pred_setTheory.EXTENSION,pred_setTheory.NOT_IN_EMPTY,pred_setTheory.IN_UNIV,pred_setTheory.IN_INSERT,combinTheory.MONOID_CONJ_T,boolTheory.CONJ_ASSOC,boolTheory.AND_CLAUSES,boolTheory.REFL_CLAUSE,combinTheory.ASSOC_DEF,combinTheory.RIGHT_ID_DEF,combinTheory.LEFT_ID_DEF,combinTheory.MONOID_DEF,boolTheory.OR_DEF,boolTheory.F_DEF,boolTheory.BOOL_CASES_AX,boolTheory.IMP_ANTISYM_AX,boolTheory.IMP_F,boolTheory.NOT_F,satTheory.EQT_Imp1,boolTheory.IMP_CLAUSES,namespace_tagTheory.notnotT,boolTheory.NOT_CLAUSES,boolTheory.DATATYPE_TAG_THM,boolTheory.DATATYPE_TAG_DEF,normalFormsContextTheory.AND_T,satTheory.NOT_NOT,satTheory.AND_INV_IMP,satTheory.OR_DUAL2,satTheory.OR_DUAL3,satTheory.AND_INV2,satTheory.dc_eq,satTheory.dc_neg,normalFormsContextTheory.T_AND,boolTheory.DATATYPE_BOOL,boolTheory.EQ_REFL,coreboolSupportTheory.T_eqF,coreboolSupportTheory.notT,pred_setTheory.GSPECIFICATION,boolTheory.EXISTS_DEF,pred_setTheory.SPECIFICATION,normalFormsContextTheory.NOT_FALSE,boolTheory.BOOL_EQ_DISTINCT,normalFormsContextTheory.OR_T,normalFormsContextTheory.T_OR,pred_setTheory.GSPECIFICATION_applied,pred_setTheory.GSPEC_T,pairTheory.PAIR_EQ,boolTheory.BOUNDED_THM,boolTheory.BOUNDED_DEF,relationTheory.RUNIV,boolTheory.FALSITY,boolTheory.AND1_THM,boolTheory.AND2_THM,markerTheory.ReqD_def,markerTheory.IfCases_def,markerTheory.Req0_def,markerTheory.NoAsms,coreboolSupportTheory.notT_and,coreboolSupportTheory.notnotT_and,boolTheory.COND_DEF,boolTheory.bool_case_ID,boolTheory.COND_CLAUSES,boolTheory.SELECT_AX,boolTheory.F_IMP,boolTheory.OR_INTRO_THM1,boolTheory.OR_INTRO_THM2,arithmeticTheory.EVEN,prim_recTheory.num_Axiom,SubAndCondContextTheory.CASES_ELIM,BoolconvContextTheory.BOOLCONV_AND,listTheory.NULL_DEF,InductiveDefinitionContextTheory.MONO_EXISTS,boolTheory.BETA_THM,boolTheory.MONO_AND,boolTheory.MONO_OR,ind_typeTheory.CONSTR_REC,ind_typeTheory.FCONS,boolTheory.bool_case_eq,normalFormsContextTheory.TH_COND',normalFormsContextTheory.TH_COND,boolTheory.boolAxiom,coreboolSupportTheory.IF_THEN_T_IMP,boolTheory.IMP_DISJ_THM,boolTheory.AND_IMP_INTRO,boolTheory.BOOL_FUN_CASES_THM,BoolconvContextTheory.BOOLCONV_OR,namespace_tagTheory.NOT_CLAUSES,sumTheory.ISR,sumTheory.sum_Axiom,boolTheory.ETA_AX,markerTheory.FRAG_def,markerTheory.IgnAsm_def,sumTheory.ISL,markerTheory.using_def,markerTheory.ExcludeFrag_def,BoolconvContextTheory.BOOLCONV_BEQ,BoolconvContextTheory.BOOLCONV_NOT,markerTheory.Exclude_def,oneTheory.one_DEF,boolTheory.bool_case_thm,BoolconvContextTheory.BOOLCONV_IMP,markerTheory.Case_def,namespace_tagTheory.FORALL_BOOL,optionTheory.IS_SOME_DEF,listTheory.EVERY_DEF,listTheory.SHORTLEX_def,normalFormsContextTheory.COND_IMP,coreboolSupportTheory.COND_BOOL_CLAUSES,normalFormsContextTheory.COND_OR,optionTheory.option_TY_DEF,WhileTheory.LEAST_T,WhileTheory.LEAST_ELIM,arithmeticTheory.NOT_ZERO_LT_ZERO,boolTheory.EXISTS_SIMP,boolTheory.IMP_CONG,folMappingContextTheory.HIDE_LITERAL,folMappingContextTheory.SHOW_LITERAL
+CURRENT_MASH=pred_setTheory.UNIV_DEF,namespace_tagTheory.TRUTH,pred_setTheory.UNIV_BOOL,boolTheory.TRUTH,boolTheory.EXCLUDED_MIDDLE,boolTheory.FORALL_SIMP,boolTheory.OR_CLAUSES,boolTheory.EQ_SYM_EQ,boolTheory.EQ_CLAUSES,pred_setTheory.EXTENSION,pred_setTheory.NOT_IN_EMPTY,pred_setTheory.IN_UNIV,pred_setTheory.IN_INSERT,combinTheory.MONOID_CONJ_T,boolTheory.CONJ_ASSOC,boolTheory.AND_CLAUSES,boolTheory.REFL_CLAUSE,combinTheory.ASSOC_DEF,combinTheory.RIGHT_ID_DEF,combinTheory.LEFT_ID_DEF,combinTheory.MONOID_DEF,boolTheory.OR_DEF,boolTheory.F_DEF,boolTheory.BOOL_CASES_AX,boolTheory.IMP_ANTISYM_AX,boolTheory.IMP_F,boolTheory.NOT_F,satTheory.EQT_Imp1,boolTheory.IMP_CLAUSES,namespace_tagTheory.notnotT,boolTheory.DATATYPE_TAG_THM,boolTheory.DATATYPE_TAG_DEF,normalFormsContextTheory.AND_T,satTheory.NOT_NOT,satTheory.AND_INV_IMP,satTheory.OR_DUAL2,satTheory.OR_DUAL3,satTheory.AND_INV2,satTheory.dc_eq,satTheory.dc_neg,normalFormsContextTheory.T_AND,boolTheory.DATATYPE_BOOL,boolTheory.EQ_REFL,coreboolSupportTheory.T_eqF,boolTheory.NOT_CLAUSES,coreboolSupportTheory.notT,pred_setTheory.GSPECIFICATION,boolTheory.EXISTS_DEF,pred_setTheory.SPECIFICATION,boolTheory.T_DEF,normalFormsContextTheory.NOT_FALSE,boolTheory.BOOL_EQ_DISTINCT,normalFormsContextTheory.OR_T,normalFormsContextTheory.T_OR,pred_setTheory.GSPECIFICATION_applied,pred_setTheory.GSPEC_T,pairTheory.PAIR_EQ,boolTheory.BOUNDED_THM,boolTheory.BOUNDED_DEF,relationTheory.RUNIV,boolTheory.FALSITY,boolTheory.AND1_THM,boolTheory.AND2_THM,markerTheory.ReqD_def,markerTheory.IfCases_def,markerTheory.Req0_def,markerTheory.NoAsms,coreboolSupportTheory.notT_and,coreboolSupportTheory.notnotT_and,boolTheory.COND_DEF,boolTheory.bool_case_ID,boolTheory.COND_CLAUSES,boolTheory.SELECT_AX,boolTheory.F_IMP,boolTheory.OR_INTRO_THM1,boolTheory.OR_INTRO_THM2,arithmeticTheory.EVEN,prim_recTheory.num_Axiom,SubAndCondContextTheory.CASES_ELIM,BoolconvContextTheory.BOOLCONV_AND,listTheory.NULL_DEF,InductiveDefinitionContextTheory.MONO_EXISTS,boolTheory.BETA_THM,boolTheory.MONO_AND,boolTheory.MONO_OR,ind_typeTheory.CONSTR_REC,ind_typeTheory.FCONS,boolTheory.bool_case_eq,normalFormsContextTheory.TH_COND',normalFormsContextTheory.TH_COND,boolTheory.boolAxiom,coreboolSupportTheory.IF_THEN_T_IMP,boolTheory.IMP_DISJ_THM,boolTheory.AND_IMP_INTRO,boolTheory.BOOL_FUN_CASES_THM,BoolconvContextTheory.BOOLCONV_OR,namespace_tagTheory.NOT_CLAUSES,sumTheory.ISR,sumTheory.sum_Axiom,boolTheory.ETA_AX,markerTheory.FRAG_def,markerTheory.IgnAsm_def,sumTheory.ISL,markerTheory.using_def,markerTheory.ExcludeFrag_def,BoolconvContextTheory.BOOLCONV_BEQ,BoolconvContextTheory.BOOLCONV_NOT,markerTheory.Exclude_def,oneTheory.one_DEF,boolTheory.bool_case_thm,BoolconvContextTheory.BOOLCONV_IMP,markerTheory.Case_def,namespace_tagTheory.FORALL_BOOL,optionTheory.IS_SOME_DEF,listTheory.SHORTLEX_def,normalFormsContextTheory.COND_IMP,coreboolSupportTheory.COND_BOOL_CLAUSES,listTheory.EVERY_DEF,normalFormsContextTheory.COND_OR,optionTheory.option_TY_DEF,WhileTheory.LEAST_T,WhileTheory.LEAST_ELIM,arithmeticTheory.NOT_ZERO_LT_ZERO,boolTheory.EXISTS_SIMP,boolTheory.IMP_CONG,folMappingContextTheory.HIDE_LITERAL,folMappingContextTheory.SHOW_LITERAL
+TRACE rows=3756 compact=3441 legacy_unknown=0 learner=pred_setTheory.UNIV_DEF,namespace_tagTheory.TRUTH,boolTheory.TRUTH,Task12PublicNBTheory.truth_alias,pred_setTheory.UNIV_BOOL,combinTheory.MONOID_CONJ_T,boolTheory.EQ_CLAUSES,satTheory.EQT_Imp1
+TRACE compact_nb=boolTheory.TRUTH,coreboolSupportTheory.notnotT,normalFormsContextTheory.AND_T,normalFormsContextTheory.T_AND,satTheory.EQT_Imp1,normalFormsContextTheory.NOT_FALSE,normalFormsContextTheory.NOT_TRUE,coreboolSupportTheory.T_eqF
+TRACE knn=pred_setTheory.UNIV_DEF,pred_setTheory.UNIV_BOOL,combinTheory.MONOID_CONJ_T,boolTheory.EQ_CLAUSES,boolTheory.TRUTH,boolTheory.DATATYPE_TAG_THM,boolTheory.DATATYPE_TAG_DEF,boolTheory.DATATYPE_BOOL
+OK public MaSh matches legacy with strict proof metadata
+OK deterministic alias pool has both exact bindings
+OK restricted MaSh selects the exact saved alias
+OK public alpha-equivalent rows keep distinct features
+OK captured dependency index matches public first-binding resolver
+OK captured dependency view rejects stale context
+OK learned state retains full baseline and unrelated alias prior
+OK verified learning changes the target score
+OK verified learning changes the public MaSh ranking
+error in quse /tmp/task17-authority-fix-kernel/src/holyhammer/nb-test/selftest.sml : Fail "FAILED learned public MaSh retains selected alias visibility"
+error in load selftest : Fail "FAILED learned public MaSh retains selected alias visibility"
+Uncaught exception at /tmp/task17-authority-fix-kernel/src/holyhammer/nb-test/selftest.sml:5: Fail "FAILED learned public MaSh retains selected alias visibility"

@@ -1,0 +1,45 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+<<HOL message: Created theory "task17_codec_fixture">>
+codec fixture: positive certified activation ...                             OK
+codec fixture: mixed source retains incompatible owner ...                   OK
+codec fixture: fast projection equals forced general path ...                OK
+codec fixture: one-owner projection equals general union ...                 OK
+codec fixture: fast projection has fresh lineage and reset fence ...         OK
+codec fixture: inactive fast projection equals general path ...              OK
+codec fixture: inactive-only owner projection stays empty ...                OK
+codec fixture: cross-witness duplicate provenance retained ...               OK
+codec fixture: shared origin preserves projection representative ...         OK
+codec fixture: inactive owners coexist with active same-key owner ...        OK
+codec fixture: denied certificate retained inactive ...                      OK
+codec fixture: interruption restores codec hooks ...                         OK
+codec fixture: grouped exact premise and document counts ...                 OK
+codec fixture: grouped NB ranking survives restore ...                       OK
+codec fixture: single-owner encoder matches general bytes ...                OK
+codec fixture: exact representative survives both projections ...            OK
+codec fixture: whole-wire scan budget and final encode bound ...             OK
+codec fixture: incidence credit is shared and wire bounded ...               OK
+codec fixture: scan-budget exception restores hooks ...                      OK
+codec fixture: valid CRC, invalid or duplicate references ...                OK
+codec fixture: encoder bytes agree at observation quota ...                  OK
+codec fixture: duplicate and provenance at observation quota ...             OK
+codec fixture: ordinary context cannot issue authority ...                   OK
+codec fixture: fresh ordinary context promotes ...                           OK
+codec fixture: extension preserves promotion eligibility ...                 OK
+codec fixture: restore rejects old ordinary promotion ...                    OK
+codec fixture: witnessed rebase permits promotion ...                        OK
+codec fixture: cross-command extensions cannot issue early ...               OK
+codec fixture: pending context cannot promote before commit ...              OK
+codec fixture: pending extension promotes after commit ...                   OK
+codec fixture: cross-command extensions survive commit ...                   OK
+codec fixture: fresh context can capture authority ...                       OK
+codec fixture: mutate and restore invalidates capture fence ...              OK
+codec fixture: extension cannot refresh a stale authority ...                OK
+codec fixture: witnessed rebase establishes new fence ...                    OK
+codec fixture: actual namespace rebind invalidates authority ...             OK
+codec fixture: context extension cannot launder namespace drift ...          OK
+codec fixture: ABA context initially authorizes ...                          OK
+codec fixture: observed namespace ABA invalidates authority ...              OK

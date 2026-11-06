@@ -1,0 +1,801 @@
+*** Using kernel spec --stdknl from earlier build command;
+    use one of --expk, --stdknl, --otknl, --trknl to override
+*** Reduced build sequence (tools/sequences/upto-parallel); skipping help-doc build.
+Cleaning out /tmp/task17-authority-fix-kernel/sigobj
+/tmp/task17-authority-fix-kernel/sigobj cleaned
+*** Build log exists; new logging will concatenate onto this file
+Building directory tools/check-builds [06 Nov, 15:24:04]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/Holmake/tests/recursiveclean [06 Nov, 15:24:04]
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/recursiveclean built successfully.
+Building directory tools/Holmake/tests/dashn_works [06 Nov, 15:24:04]
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/dashn_works built successfully.
+Building directory tools/set_mtime [06 Nov, 15:24:04]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/mlyacc/mlyacclib [06 Nov, 15:24:04]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/poly [06 Nov, 15:24:04]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML [06 Nov, 15:24:05]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/monads [06 Nov, 15:24:05]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/rawtheory [06 Nov, 15:24:05]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/json [06 Nov, 15:24:05]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/poly/concurrent [06 Nov, 15:24:05]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/testsrc [06 Nov, 15:24:05]
+Scanning $(HOLDIR)/tools/Holmake/core
+Scanning $(HOLDIR)/tools/Holmake/toml
+Scanning $(HOLDIR)/tools/h4pedant
+Scanned 4 directories
+Starting work on all
+all                                                         (2s)             OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/portableML/testsrc built successfully.
+Building directory src/prekernel [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/0 [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/thm [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/tracing [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/tracing/no [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/postkernel [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/postkernel/prooftrace [06 Nov, 15:24:08]
+*** Doing nothing when no mlton
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/parse [06 Nov, 15:24:08]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/Holmake/tests/badincludes [06 Nov, 15:24:09]
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/badincludes built successfully.
+Building directory src/opentheory [06 Nov, 15:24:09]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/bool [06 Nov, 15:24:09]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/1 [06 Nov, 15:24:09]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/proofman [06 Nov, 15:24:09]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/proofman/tests [06 Nov, 15:24:09]
+Scanning $(HOLDIR)/tools/cmp
+Scanned 2 directories
+Starting work on gh725
+gh725                                                       (0s)             OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/proofman/tests built successfully.
+Building directory src/proofman/interactive_tests [06 Nov, 15:24:09]
+Self-test directory /tmp/task17-authority-fix-kernel/src/proofman/interactive_tests built successfully.
+Building directory tools/Holmake/tests/preexec [06 Nov, 15:24:09]
+Executing /tmp/task17-authority-fix-kernel/tools/Holmake/tests/preexec/.hol_preexec:
+  HOLORIG=/tmp/task17-authority-fix-kernel/tools/Holmake/tests/preexec /bin/rm -f sibling/sibling-tgt
+Executing /tmp/task17-authority-fix-kernel/tools/Holmake/tests/preexec/sibling/.hol_preexec:
+  HOLORIG=/tmp/task17-authority-fix-kernel/tools/Holmake/tests/preexec echo test > sibling-tgt
+Scanning $(HOLDIR)/tools/Holmake/tests/preexec/sibling
+Scanned 2 directories
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/preexec built successfully.
+Building directory tools/Holmake/tests/parallel_tests [06 Nov, 15:24:09]
+Scanning $(HOLDIR)/tools/Holmake/tests/altquote1
+Scanning $(HOLDIR)/tools/Holmake/tests/brokenstrings
+Scanning $(HOLDIR)/tools/Holmake/tests/cache_reflink
+Scanning $(HOLDIR)/tools/Holmake/tests/cachefetch
+Scanning $(HOLDIR)/tools/Holmake/tests/cachekey
+Scanning $(HOLDIR)/tools/Holmake/tests/cachekey_transitive_parent
+Scanning $(HOLDIR)/tools/cmp
+Scanning $(HOLDIR)/tools/Holmake/tests/cheatspotting
+Scanning $(HOLDIR)/tools/Holmake/tests/clinevars
+Scanning $(HOLDIR)/tools/Holmake/tests/commandmacros/subdir
+Scanning $(HOLDIR)/tools/Holmake/tests/commandmacros
+Scanning $(HOLDIR)/tools/Holmake/tests/condifeq
+Scanning $(HOLDIR)/tools/Holmake/tests/coproduct
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_expansion/consumer
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_expansion/producer
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_expansion
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_rule/description
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_rule/tutorial
+Scanning $(HOLDIR)/tools/Holmake/tests/cross_dir_rule
+Scanning $(HOLDIR)/tools/Holmake/tests/dashC_lastmaker
+Scanning $(HOLDIR)/tools/Holmake/tests/dashC_works
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain1/dir2/dir1
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain1/dir2
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain1/dir3
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain2
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain2/dir1/dir2
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain2/dir1
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain_heap
+Scanning $(HOLDIR)/tools/Holmake/tests/depchain_heap/dir2
+Scanning $(HOLDIR)/tools/Holmake/tests/depchainloop
+Scanning $(HOLDIR)/tools/Holmake/tests/deps_of_depthys
+Scanning $(HOLDIR)/tools/Holmake/tests/dircolumn
+Scanning $(HOLDIR)/tools/Holmake/tests/dirlock
+Scanning $(HOLDIR)/tools/Holmake/tests/dirs
+Scanning $(HOLDIR)/tools/Holmake/tests/doublecrnl
+Scanning $(HOLDIR)/tools/Holmake/tests/dumpheap
+Scanning $(HOLDIR)/tools/Holmake/tests/dupcommands/sub1
+Scanning $(HOLDIR)/tools/Holmake/tests/dupcommands/sub2
+Scanning $(HOLDIR)/tools/Holmake/tests/dupcommands
+Scanning $(HOLDIR)/tools/Holmake/tests/empty_script
+Scanning $(HOLDIR)/tools/Holmake/tests/errorbudget
+Scanning $(HOLDIR)/tools/Holmake/tests/gh1353
+Scanning $(HOLDIR)/tools/Holmake/tests/gh1979
+Scanning $(HOLDIR)/tools/Holmake/tests/gh1993
+Scanning $(HOLDIR)/tools/Holmake/tests/gh1993-lib
+Scanning $(HOLDIR)/tools/Holmake/tests/gh569_error
+Scanning $(HOLDIR)/tools/Holmake/tests/gh569_info
+Scanning $(HOLDIR)/tools/Holmake/tests/gh604
+Scanning $(HOLDIR)/tools/Holmake/tests/gh679
+Scanning $(HOLDIR)/tools/Holmake/tests/h4pedant_config
+Scanning $(HOLDIR)/tools/Holmake/tests/heap-size
+Scanning $(HOLDIR)/tools/Holmake/tests/heap_lifecycle
+Scanning $(HOLDIR)/tools/Holmake/tests/holdep
+Scanning $(HOLDIR)/tools/Holmake/tests/hollogs/base
+Scanning $(HOLDIR)/tools/Holmake/tests/hollogs
+Scanning $(proj1)/subdir
+Scanning $(proj1)
+Scanning $(proj2)/heaptest
+Scanning $(proj2)
+Scanning $(proj2)/proj2A
+Scanning $(HOLDIR)/tools/Holmake/tests/ignore_errors/j1
+Scanning $(HOLDIR)/tools/Holmake/tests/ignore_errors/j4
+Scanning $(HOLDIR)/tools/Holmake/tests/indepchildren/base
+Scanning $(HOLDIR)/tools/Holmake/tests/indepchildren/intermediate
+Scanning $(HOLDIR)/tools/Holmake/tests/indepchildren/dir1
+Scanning $(HOLDIR)/tools/Holmake/tests/indepchildren/dir2
+Scanning $(HOLDIR)/tools/Holmake/tests/indepchildren
+Scanning $(HOLDIR)/tools/Holmake/tests/issue1903
+Scanning $(HOLDIR)/tools/Holmake/tests/json-strings
+Scanning $(HOLDIR)/tools/Holmake/tests/lastmaker_propagation
+Scanning $(HOLDIR)/tools/Holmake/tests/local_parallelism_limit
+Scanning $(HOLDIR)/tools/Holmake/tests/longcmdlock
+Scanning $(HOLDIR)/tools/Holmake/tests/noprereqs/dir1
+Scanning $(HOLDIR)/tools/Holmake/tests/noprereqs/dir2
+Scanning $(HOLDIR)/tools/Holmake/tests/noprereqs/dir3
+Scanning $(HOLDIR)/tools/Holmake/tests/noprereqs/dir4
+Scanning $(HOLDIR)/tools/Holmake/tests/nullary_tgt
+Scanning $(HOLDIR)/tools/Holmake/tests/pathsquash
+Scanning $(HOLDIR)/tools/Holmake/tests/patrule_e2e
+Scanning $(HOLDIR)/tools/Holmake/tests/patrule_match
+Scanning $(HOLDIR)/tools/Holmake/tests/patrule_parse
+Scanning $(HOLDIR)/tools/Holmake/tests/phony_tgt
+Scanning $(HOLDIR)/tools/Holmake/tests/placeholder_regroup
+Scanning $(HOLDIR)/tools/Holmake/tests/projclean_loop
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_basic
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_holmake_false
+Scanning $(HOLDIR)/tools/Holmake/tests/testsupport
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_holpath_override
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_module
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_name_clash
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_nested
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_open_resolution
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_synthetic
+Scanning $(HOLDIR)/tools/Holmake/tests/projfile_undeclared_parent
+Scanning $(HOLDIR)/tools/Holmake/tests/qfreadTheoremsyntax
+Scanning $(HOLDIR)/tools/Holmake/tests/quote-filter
+Scanning $(HOLDIR)/tools/Holmake/tests/rebuild_cachekey
+Scanning $(HOLDIR)/tools/Holmake/tests/retry_oos
+Scanning $(HOLDIR)/tools/Holmake/tests/scan_order_staleness
+Scanning $(HOLDIR)/tools/Holmake/tests/target_times
+Scanning $(HOLDIR)/tools/Holmake/tests/theorytarget
+Scanning $(HOLDIR)/tools/Holmake/tests/time-logging
+Scanning $(HOLDIR)/tools/Holmake/tests/use-fnf
+Scanning $(HOLDIR)/tools/Holmake/tests/varextension
+Scanning $(HOLDIR)/tools/Holmake/tests/wildcard
+Scanned 106 directories
+Starting work on test
+Starting work on test1
+Starting work on test2
+Starting work on test1
+test1       $(HOLDIR)/tools/Holmake/tests/dupcommands/sub1  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/dupcommands/sub1                (0.000s) 
+Starting work on test2
+test    $(HOLDIR)/tools/Holmake/tests/commandmacros/subdir  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/commandmacros/subdir            (0.000s) 
+Starting work on test
+test1          $(HOLDIR)/tools/Holmake/tests/commandmacros  (0s)             OK
+Starting work on check
+test2          $(HOLDIR)/tools/Holmake/tests/commandmacros  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/commandmacros                   (0.003s) 
+Starting work on all
+test2       $(HOLDIR)/tools/Holmake/tests/dupcommands/sub2  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/dupcommands/sub2                (0.000s) 
+Starting work on final_test
+all                                        $(proj1)/subdir  (0s)             OK
+Finished $(proj1)/subdir                                               (0.000s) 
+Starting work on all
+final_test       $(HOLDIR)/tools/Holmake/tests/dupcommands  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/dupcommands                     (0.000s) 
+Starting work on gen_call_count_test
+check                $(HOLDIR)/tools/Holmake/tests/hollogs  (0s)             OK
+Starting work on check
+gen_call_count_test $(HOLDIR)/.../tests/indepchildren/base  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/indepchildren/base              (0.000s) 
+Starting work on test_callcount
+check                $(HOLDIR)/tools/Holmake/tests/hollogs  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/hollogs                         (0.001s) 
+Starting work on all
+test_callcount $(HOLDIR)/tools/Holmake/tests/indepchildren  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/indepchildren                   (0.000s) 
+Starting work on all
+all             $(HOLDIR)/tools/Holmake/tests/varextension  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/varextension                    (0.000s) 
+Starting work on test1
+test1               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on test2
+test                  $(HOLDIR)/tools/Holmake/tests/holdep  (0s)             OK
+Starting work on test
+test2               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on test3
+test3               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on test4
+test4               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on test5
+test                  $(HOLDIR)/tools/Holmake/tests/holdep  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/holdep                          (0.002s) 
+Starting work on test6
+test5               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on test7
+all             $(HOLDIR)/tools/Holmake/tests/quote-filter  (0s)             OK
+test6               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Starting work on all
+Starting work on test8
+test7               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+test8               $(HOLDIR)/tools/Holmake/tests/wildcard  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/wildcard                        (0.001s) 
+all             $(HOLDIR)/tools/Holmake/tests/quote-filter  (0s)             OK
+Finished $(HOLDIR)/tools/Holmake/tests/quote-filter                    (0.002s) 
+all                                      $(proj2)/heaptest  (0s)             OK
+Starting work on all
+all                                      $(proj2)/heaptest  (0s)             OK
+Finished $(proj2)/heaptest                                             (0.006s) 
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/parallel_tests built successfully.
+Building directory tools/Holmake/tests/repl [06 Nov, 15:24:09]
+Holmake: HOL state-file already set; ignoring earlier spec
+Scanning $(HOLDIR)/tools/cmp
+Scanned 2 directories
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/repl built successfully.
+Building directory src/1/theory_tests [06 Nov, 15:24:09]
+Holmake: HOL state-file already set; ignoring earlier spec
+Self-test directory /tmp/task17-authority-fix-kernel/src/1/theory_tests built successfully.
+Building directory src/compute/src [06 Nov, 15:24:10]
+Starting work on compute-selftest.log
+compute-selftest.log                                        (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/HolSat/sat_solvers/minisat [06 Nov, 15:24:10]
+Building minisat (release)
+Compiling: File.C
+In file included from File.C:1:
+File.h: In member function ‘void File::flush()’:
+File.h:124:14: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  124 |         write(fd, buf, pos);
+      |         ~~~~~^~~~~~~~~~~~~~
+File.h: In member function ‘int File::putCharQ(int)’:
+File.h:101:18: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  101 |             write(fd, buf, File_BufSize),
+      |             ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+Compiling: Main.C
+In file included from SolverTypes.h:25,
+                 from Solver.h:23,
+                 from Main.C:20:
+Global.h: In function ‘int memReadStat(int)’:
+Global.h:127:15: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  127 |         fscanf(in, "%d", &value);
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~
+Compiling: Proof.C
+In file included from Proof.h:24,
+                 from Proof.C:20:
+File.h: In member function ‘void File::flush()’:
+File.h:124:14: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  124 |         write(fd, buf, pos);
+      |         ~~~~~^~~~~~~~~~~~~~
+File.h: In member function ‘int File::putCharQ(int)’:
+File.h:101:18: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  101 |             write(fd, buf, File_BufSize),
+      |             ~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+Compiling: Solver.C
+Linking minisat
+/usr/bin/ld: Proof.o: in function `Proof::Proof()':
+Proof.C:(.text+0x730): warning: the use of `tempnam' is dangerous, better use `mkstemp'
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/HolSat/sat_solvers/zc2hs [06 Nov, 15:24:12]
+ln -fs ../minisat/Proof.o
+ln -fs ../minisat/File.o
+ln -fs ../minisat/File.h
+ln -fs ../minisat/Proof.h
+ln -fs ../minisat/Global.h
+ln -fs ../minisat/Sort.h
+ln -fs ../minisat/SolverTypes.h
+In file included from zc2hs.cpp:12:
+Global.h: In function ‘int memReadStat(int)’:
+Global.h:127:15: warning: ignoring return value of ‘int fscanf(FILE*, const char*, ...)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  127 |         fscanf(in, "%d", &value);
+      |         ~~~~~~^~~~~~~~~~~~~~~~~~
+/usr/bin/ld: Proof.o: in function `Proof::Proof()':
+Proof.C:(.text+0x730): warning: the use of `tempnam' is dangerous, better use `mkstemp'
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/HolSat [06 Nov, 15:24:13]
+Building 1 theory file
+Starting work on satTheory
+satTheory                                                   (0s)   [1/1]     OK
+Starting work on holsat-selftest.log
+holsat-selftest.log                                         (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/taut [06 Nov, 15:24:15]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/Holmake/tests/incs_vs_sigobj/dir2 [06 Nov, 15:24:15]
+Scanning $(HOLDIR)/tools/Holmake/tests/incs_vs_sigobj/dir1
+Scanned 2 directories
+Building 1 theory file
+Starting work on fooTheory
+Finished tools/Holmake/tests/incs_vs_sigobj/dir1                       (0.000s) 
+fooTheory          tools/Holmake/tests/incs_vs_sigobj/dir2  (0s)   [1/1]     OK
+Finished tools/Holmake/tests/incs_vs_sigobj/dir2 [#theories: 1]        (0.029s) 
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/incs_vs_sigobj/dir2 built successfully.
+Building directory src/marker [06 Nov, 15:24:15]
+Building 1 theory file
+Starting work on markerTheory
+markerTheory                                                (0s)   [1/1]     OK
+Starting work on marker-selftest.log
+marker-selftest.log                                         (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/q [06 Nov, 15:24:16]
+HOLMOSMLC -o selftest.exe selftest.uo
+{ { { { ./selftest.exe 2>&1 ; echo $? >&3; } | tee q-selftest.log >&4; } 3>&1; } |  { read xs; if [ $xs != "0" ] ; then /bin/rm -f q-selftest.log ; fi ; exit $xs; } } 4>&1
+<<HOL message: Created theory "scratch">>
+Testing Q.EXISTS ...  ...                                                    (0.000s)      OK
+Testing Q.REFINE_EXISTS_TAC ...                                              OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = zero ...                             (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = SUC zero ...                         (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m. n + m = zero ...                             (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b. f a b ...                                    (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m c. n + m = c ...                              (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃c c. P c ...                                      (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃n m l. n + m + l = zero ...                       (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b c d. a + b = c + d ...                        (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃a b c d e. f a b = g c d e ...                    (0.000s)      OK
+Q.LIST_REFINE_EXISTS_TAC: ∃x x' y x. P x x' y ...                            (0.000s)      OK
+Q.MATCH_RENAME_TAC 1 ...                                                     OK
+Q.MATCH_RENAME_TAC 2 ...                                                     OK
+Q.MATCH_RENAME_TAC 3 ...                                                     OK
+Q.MATCH_ABBREV_TAC 1 ...                                                     OK
+Q.MATCH_ABBREV_TAC 2 ...                                                     OK
+Q.MATCH_GOALSUB_RENAME_TAC 1 ...                                             (0.000s)      OK
+Q.MATCH_GOALSUB_ABBREV_TAC 1 ...                                             OK
+Q.MATCH_GOALSUB_RENAME_TAC 2 ...                                             OK
+Q.MATCH_GOALSUB_RENAME_TAC 3 ...                                             OK
+Q.MATCH_ASMSUB_RENAME_TAC 1 ...                                              OK
+Q.MATCH_ASMSUB_ABBREV_TAC 1 ...                                              OK
+Q.PAT_ABBREV_TAC (gh252) ...                                                 OK
+Q.PAT_ABBREV_TAC (gh262) 1 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 2 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 3 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 4 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 5 ...                                               OK
+Q.PAT_ABBREV_TAC (gh262) 6 ...                                               OK
+Q.SPEC_THEN 1 ...                                                            OK
+Q.SPEC_THEN 2 ...                                                            OK
+Q.SPEC_THEN 3 ...                                                            OK
+Q.SPECL_THEN 1 ...                                                           OK
+Q.SPECL_THEN 2 ...                                                           OK
+Q.SPECL_THEN 3 ...                                                           OK
+Q.SPECL_THEN 4 ...                                                           OK
+Q.GENL variable order ...                                                    OK
+Q.MATCH_RENAME_TAC on overloads ...                                          [GC = 0.004] (0.004s)      OK
+Q.RENAME1 on overloads ...                                                   (0.000s)      OK
+Q.kRENAME_TAC(1) ...                                                         (0.000s)      OK
+Q.kRENAME_TAC(2) ...                                                         (0.000s)      OK
+PAT_ABBREV_TAC respects Parse.hide ...                                       (0.000s)      OK
+PAT_ABBREV_TAC handles underscores ...                                       (0.000s)      OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(1) ...                     OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(2) ...                     OK
+(Interactive) PAT_ASSUM quiet about tyvar guesses(3) ...                     OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(1) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(2) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(3) ...                    OK
+(Interactive) RENAME_TAC quiet about tyvar guesses(4) ...                    OK
+Q.RENAME_TAC (* a|sg *) correctly fails on sub-term ...                      (0.000s)      OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/combin [06 Nov, 15:24:17]
+Building 1 theory file
+Starting work on combinTheory
+combinTheory                                                (1s)   [1/1]     OK
+Starting work on combin-selftest.log
+combin-selftest.log                                         (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/lite [06 Nov, 15:24:19]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/refute [06 Nov, 15:24:19]
+Building 1 theory file
+Starting work on canonContextTheory
+canonContextTheory                                          (1s)   [1/1]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/simp/src/poly [06 Nov, 15:24:20]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/simp/src [06 Nov, 15:24:20]
+Building 1 theory file
+Starting work on boolSimpsContextTheory
+boolSimpsContextTheory                                      (0s)   [1/1]     OK
+Starting work on simp-selftest.log
+simp-selftest.log                                           (2s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/metis [06 Nov, 15:24:24]
+Building 4 theory files
+Starting work on folMappingContextTheory
+Starting work on normalFormsTheory
+normalFormsTheory                                           (0s)   [1/4]     OK
+Starting work on folToolsContextTheory
+Starting work on normalFormsContextTheory
+folToolsContextTheory                                       (0s)   [2/4]     OK
+folMappingContextTheory                                     (1s)   [3/4]     OK
+normalFormsContextTheory                                    (2s)   [4/4]     OK
+Starting work on metis-selftest.log
+metis-selftest.log                                          (3s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/meson/src [06 Nov, 15:24:32]
+Building 2 theory files
+Starting work on Canon_Port_ContextTheory
+Starting work on mesonLibContextTheory
+mesonLibContextTheory                                       (1s)   [1/2]     OK
+Canon_Port_ContextTheory                                    (1s)   [2/2]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/IndDef [06 Nov, 15:24:34]
+Building 1 theory file
+Starting work on InductiveDefinitionContextTheory
+InductiveDefinitionContextTheory                            (0s)   [1/1]     OK
+Starting work on inddef-selftest.log
+inddef-selftest.log                                         (1s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/basicProof [06 Nov, 15:24:36]
+Starting work on selftest.log
+selftest.log                                                (2s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/basicProof/theory_tests [06 Nov, 15:24:40]
+Building 17 theory files
+Starting work on dimDelCommute1Theory
+Starting work on dimDelCommute2Theory
+Starting work on exclSimpsTheory
+Starting work on staleSimpTheory
+Starting work on suspCrossATheory
+Starting work on suspCrossThmTheory
+Starting work on suspCycleTheory
+Starting work on suspFastTheory
+Starting work on suspNestedTheory
+Starting work on suspRerunTheory
+Starting work on suspSibATheory
+Starting work on suspTestTheory
+suspCrossATheory                                            (0s)  [1/17]     OK
+Starting work on suspCrossBTheory
+suspNestedTheory                                            (0s)  [2/17]     OK
+suspSibATheory                                              (0s)  [3/17]     OK
+Starting work on suspSibBTheory
+Starting work on suspSibCTheory
+suspRerunTheory                                             (0s)  [4/17]     OK
+suspCycleTheory                                             (0s)  [5/17]     OK
+suspCrossThmTheory                                          (0s)  [6/17]     OK
+suspCrossBTheory                                            (0s)  [7/17]     OK
+suspSibBTheory                                              (0s)  [8/17]     OK
+suspSibCTheory                                              (0s)  [9/17]     OK
+Starting work on suspSibDTheory
+suspSibDTheory                                              (0s) [10/17]     OK
+staleSimpTheory                                             (2s) [11/17]     OK
+Starting work on staleSimp2Theory
+exclSimpsTheory                                             (2s) [12/17]     OK
+suspFastTheory                                              (2s) [13/17]F-CHEAT
+suspTestTheory                                              (2s) [14/17]     OK
+dimDelCommute1Theory                                        (2s) [15/17]     OK
+dimDelCommute2Theory                                        (2s) [16/17]     OK
+staleSimp2Theory                                            (2s) [17/17]     OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/basicProof/theory_tests built successfully.
+Building directory src/relation [06 Nov, 15:24:46]
+Building 2 theory files
+Starting work on relationTheory
+relationTheory                                              (6s)   [1/2]     OK
+Starting work on bisimulationTheory
+Starting work on relation-selftest.log
+relation-selftest.log                                       (0s)             OK
+bisimulationTheory                                          (5s)   [2/2]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/quotient/src [06 Nov, 15:25:00]
+Building 1 theory file
+Starting work on quotientTheory
+quotientTheory                                              (5s)   [1/1]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/coretypes [06 Nov, 15:25:07]
+Building 6 theory files
+Starting work on pairTheory
+Starting work on oneTheory
+oneTheory                                                   (2s)   [1/6]     OK
+pairTheory                                                  (5s)   [2/6]     OK
+Starting work on sumTheory
+Starting work on pairToolsContextTheory
+pairToolsContextTheory                                      (0s)   [3/6]     OK
+Starting work on posetTheory
+sumTheory                                                   (4s)   [4/6]     OK
+Starting work on optionTheory
+posetTheory                                                 (5s)   [5/6]     OK
+optionTheory                                                (5s)   [6/6]     OK
+Starting work on selftest.log
+selftest.log                                                (5s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/tfl/src [06 Nov, 15:25:31]
+Starting work on tflselftest.log
+tflselftest.log                                             (5s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/theories [06 Nov, 15:25:38]
+Building 8 theory files
+Starting work on numTheory
+numTheory                                                   (0s)   [1/8]     OK
+Starting work on prim_recTheory
+prim_recTheory                                              (3s)   [2/8]     OK
+Starting work on arithmeticTheory
+arithmeticTheory                                            (7s)   [3/8]     OK
+Starting work on WhileTheory
+Starting work on numeralTheory
+Starting work on NumConvContextTheory
+NumConvContextTheory                                        (1s)   [4/8]     OK
+numeralTheory                                               (5s)   [5/8]     OK
+Starting work on basicSizeTheory
+Starting work on cvTheory
+WhileTheory                                                 (5s)   [6/8]     OK
+basicSizeTheory                                             (3s)   [7/8]     OK
+cvTheory                                                    (5s)   [8/8]     OK
+Starting work on num-selftest.log
+num-selftest.log                                            (1s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/theories/cv_compute [06 Nov, 15:26:07]
+Starting work on selftest.log
+selftest.log                                                (3s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/reduce/conv [06 Nov, 15:26:11]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/reduce/src [06 Nov, 15:26:11]
+Building 3 theory files
+Starting work on BoolconvContextTheory
+Starting work on normalizerTheory
+Starting work on reduceTheory
+BoolconvContextTheory                                       (0s)   [1/3]     OK
+reduceTheory                                                (1s)   [2/3]     OK
+Starting work on reduce-selftest.log
+normalizerTheory                                            (3s)   [3/3]     OK
+reduce-selftest.log                                         (6s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/arith/src [06 Nov, 15:26:20]
+Building 1 theory file
+Starting work on SubAndCondContextTheory
+SubAndCondContextTheory                                     (0s)   [1/1]     OK
+Starting work on arith-selftest.log
+arith-selftest.log                                          (7s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num [06 Nov, 15:26:30]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/theories/cv_compute/soundness_check [06 Nov, 15:26:30]
+Building 2 theory files
+Starting work on cv_compute_unsoundTheory
+Starting work on gh2029contextTheory
+cv_compute_unsoundTheory                                    (1s)   [1/2]     OK
+gh2029contextTheory                                         (7s)   [2/2]     OK
+Starting work on soundness_check-selftest.log
+soundness_check-selftest.log                                (7s)             OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/num/theories/cv_compute/soundness_check built successfully.
+Building directory src/num/termination [06 Nov, 15:26:48]
+Starting work on numheap
+numheap                                                     (8s)             OK
+Starting work on numterm-selftest.log
+numterm-selftest.log                                        (1s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/num/extra_theories [06 Nov, 15:26:57]
+Building 6 theory files
+Starting work on logrootTheory
+Starting work on dividesTheory
+Starting work on numpairTheory
+numpairTheory                                               (0s)   [1/6]     OK
+dividesTheory                                               (1s)   [2/6]     OK
+Starting work on gcdTheory
+logrootTheory                                               (2s)   [3/6]     OK
+Starting work on bitTheory
+Starting work on num-extra-theories-selftest.log
+num-extra-theories-selftest.log                             (0s)             OK
+gcdTheory                                                   (1s)   [4/6]     OK
+bitTheory                                                   (1s)   [5/6]     OK
+Starting work on numeral_bitTheory
+numeral_bitTheory                                           (1s)   [6/6]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/unwind [06 Nov, 15:27:03]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/pred_set/src [06 Nov, 15:27:03]
+Building 10 theory files
+Starting work on pred_setTheory
+Starting work on hurdUtilsContextTheory
+hurdUtilsContextTheory                                      (0s)  [1/10]     OK
+pred_setTheory                                             (11s)  [2/10]     OK
+Starting work on permutesTheory
+Starting work on set_relationTheory
+Starting work on fixedPointTheory
+Starting work on gcdsetTheory
+Starting work on pred_set-selftest.log
+fixedPointTheory                                            (2s)  [3/10]     OK
+gcdsetTheory                                                (2s)  [4/10]     OK
+pred_set-selftest.log                                       (4s)             OK
+permutesTheory                                              (6s)  [5/10]     OK
+Starting work on iterateTheory
+set_relationTheory                                          (7s)  [6/10]     OK
+Starting work on wellorderTheory
+iterateTheory                                               (4s)  [7/10]     OK
+wellorderTheory                                             (7s)  [8/10]     OK
+Starting work on cardinalTheory
+cardinalTheory                                              (9s)  [9/10]     OK
+Starting work on ordinalBasicTheory
+ordinalBasicTheory                                          (7s) [10/10]     OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/datatype/record [06 Nov, 15:27:52]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/datatype [06 Nov, 15:27:52]
+Building 3 theory files
+Starting work on EnumTypeContextTheory
+Starting work on ind_typeTheory
+Starting work on bnfPrelimsTheory
+EnumTypeContextTheory                                       (0s)   [1/3]     OK
+ind_typeTheory                                              (0s)   [2/3]     OK
+Starting work on datatype-selftest.log
+bnfPrelimsTheory                                            (2s)   [3/3]     OK
+datatype-selftest.log                                       (4s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/datatype/theory_tests [06 Nov, 15:27:58]
+Building 17 theory files
+Starting work on foo260Theory
+Starting work on fooTheory
+Starting work on gh224aTheory
+Starting work on inheritCase1Theory
+Starting work on loadBNFPrelimsTheory
+Starting work on loadDatatypeATheory
+Starting work on monofldATheory
+Starting work on ndatatype_ind0Theory
+Starting work on recordEnumSimpsATheory
+Starting work on with_basic_sizesTheory
+ndatatype_ind0Theory                                        (0s)  [1/17]     OK
+foo260Theory                                                (0s)  [2/17]     OK
+Starting work on bar260Theory
+fooTheory                                                   (1s)  [3/17]     OK
+inheritCase1Theory                                          (1s)  [4/17]     OK
+Starting work on barTheory
+Starting work on inheritCase2Theory
+gh224aTheory                                                (1s)  [5/17]     OK
+Starting work on gh224bTheory
+monofldATheory                                              (1s)  [6/17]     OK
+Starting work on monofldBTheory
+recordEnumSimpsATheory                                      (1s)  [7/17]     OK
+Starting work on recordEnumSimpsBTheory
+loadDatatypeATheory                                         (1s)  [8/17]     OK
+Starting work on loadDatatypeBTheory
+inheritCase2Theory                                          (0s)  [9/17]     OK
+gh224bTheory                                                (0s) [10/17]     OK
+monofldBTheory                                              (0s) [11/17]     OK
+barTheory                                                   (0s) [12/17]     OK
+with_basic_sizesTheory                                      (1s) [13/17]     OK
+loadDatatypeBTheory                                         (0s) [14/17]     OK
+loadBNFPrelimsTheory                                        (1s) [15/17]     OK
+bar260Theory                                                (0s) [16/17]     OK
+recordEnumSimpsBTheory                                      (1s) [17/17]     OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/datatype/theory_tests built successfully.
+Building directory src/monad [06 Nov, 15:28:00]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/list/src [06 Nov, 15:28:00]
+Building 7 theory files
+Starting work on listTheory
+listTheory                                                  (9s)   [1/7]     OK
+Starting work on rich_listTheory
+Starting work on listCardinalityTheory
+Starting work on listRangeTheory
+listCardinalityTheory                                       (2s)   [2/7]     OK
+listRangeTheory                                             (3s)   [3/7]     OK
+rich_listTheory                                             (8s)   [4/7]     OK
+Starting work on indexedListsTheory
+Starting work on numposrepTheory
+Starting work on nlistTheory
+indexedListsTheory                                          (3s)   [5/7]     OK
+nlistTheory                                                 (4s)   [6/7]     OK
+numposrepTheory                                             (4s)   [7/7]     OK
+Starting work on list-selftest.log
+list-selftest.log                                           (3s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/quantHeuristics [06 Nov, 15:28:29]
+Building 2 theory files
+Starting work on ConseqConvTheory
+ConseqConvTheory                                            (0s)   [1/2]     OK
+Starting work on quantHeuristicsTheory
+quantHeuristicsTheory                                       (4s)   [2/2]     OK
+Starting work on selftest.log
+selftest.log                                                (3s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/pattern_matches [06 Nov, 15:28:39]
+Building 1 theory file
+Starting work on patternMatchesTheory
+patternMatchesTheory                                        (5s)   [1/1]     OK
+Starting work on pattern-selftest.log
+pattern-selftest.log                                       (20s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/pattern_matches/interactive_tests [06 Nov, 15:29:07]
+Starting work on test
+test                                                       (13s)             OK
+Starting work on test
+test                                                        (0s)             OK
+Self-test directory /tmp/task17-authority-fix-kernel/src/pattern_matches/interactive_tests built successfully.
+Building directory src/HolSat/vector_def_CNF [06 Nov, 15:29:19]
+Building 1 theory file
+Starting work on defCNFTheory
+defCNFTheory                                                (3s)   [1/1]     OK
+Starting work on vectorcnf-selftest.log
+vectorcnf-selftest.log                                      (2s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/boss/ml_evaluation [06 Nov, 15:29:25]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/opentheory/reader [06 Nov, 15:29:26]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/boss [06 Nov, 15:29:26]
+Building 1 theory file
+Starting work on holTheory
+holTheory                                                   (6s)   [1/1]     OK
+Starting work on /tmp/task17-authority-fix-kernel/bin/hol.state
+Starting work on boss-selftest.log
+hol.state                                              bin  (9s)             OK
+boss-selftest.log                                           (7s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/AI [06 Nov, 15:29:41]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/AI/sml_inspection [06 Nov, 15:29:41]
+Starting work on ai-sml-selftest.log
+ai-sml-selftest.log                                         (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/AI/proof_search [06 Nov, 15:29:42]
+Starting work on ai-proof-search-selftest.log
+ai-proof-search-selftest.log                                (0s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/AI/machine_learning [06 Nov, 15:29:43]
+Starting work on ai-ml-feature-snapshot-selftest.log
+Starting work on ai-ml-selftest.log
+ai-ml-feature-snapshot-selftest.log                         (2s)             OK
+ai-ml-selftest.log                                         (24s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/tactictoe/src [06 Nov, 15:30:08]
+Starting work on tactictoe-selftest.log
+tactictoe-selftest.log                                      (1s)             OK
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/holyhammer [06 Nov, 15:30:10]
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Building 6 theory files
+Starting work on hhLearnUserRestartFixtureTheory
+Starting work on hhLearnBaseFixtureParentTheory
+Starting work on hhMonotonic.so
+Starting work on hh08FreshLoadTheory
+Starting work on hhLearnBaseUnimportedFixtureTheory
+Starting work on learn-base-process.exe
+Starting work on readiness-lifecycle-selftest.exe
+Starting work on readiness-native-selftest.exe
+Starting work on readiness-process.exe
+hhMonotonic.so                              src/holyhammer  (0s)             OK
+Starting work on eval-restart-process.exe
+Starting work on phase4-process.exe
+hhLearnUserRestartFixtureTheory  src/.../learning-fixtures  (0s)   [1/6]     OK
+hhLearnBaseFixtureParentTheory              src/holyhammer  (0s)   [2/6]     OK
+Starting work on hhLearnBaseFixtureTheory
+Finished src/holyhammer/learning-fixtures [#theories: 1]               (0.084s) 
+Starting work on hhLearnBaseEmptyFixtureTheory
+hh08FreshLoadTheory                         src/holyhammer  (0s)   [3/6]     OK
+hhLearnBaseUnimportedFixtureTheory          src/holyhammer  (0s)   [4/6]     OK
+hhLearnBaseEmptyFixtureTheory               src/holyhammer  (0s)   [5/6]     OK
+hhLearnBaseFixtureTheory                    src/holyhammer  (0s)   [6/6]     OK
+learn-base-process.exe                      src/holyhammer  (4s)             OK
+readiness-process.exe                       src/holyhammer  (6s)             OK
+eval-restart-process.exe                    src/holyhammer  (9s)             OK
+readiness-native-selftest.exe               src/holyhammer  (9s)             OK
+readiness-lifecycle-selftest.exe            src/holyhammer (10s)             OK
+Starting work on selftest.log
+phase4-process.exe                          src/holyhammer (10s)             OK
+selftest.log                                src/holyhammer(107s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** selftest.log in $(HOLDIR)/src/holyhammer (status 1)
+ Full log: /tmp/task17-authority-fix-kernel/src/holyhammer/.hol/logs/selftest.log
+*** FATAL: Build failed in directory /tmp/task17-authority-fix-kernel/src/holyhammer (exited with code 1)

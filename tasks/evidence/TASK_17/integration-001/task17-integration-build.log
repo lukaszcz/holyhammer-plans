@@ -1,0 +1,79 @@
+*** Using kernel spec --stdknl from earlier build command;
+    use one of --expk, --stdknl, --otknl, --trknl to override
+*** Reduced build sequence (tools/sequences/upto-parallel); skipping help-doc build.
+Cleaning out /tmp/task17-authority-fix-kernel/sigobj
+/tmp/task17-authority-fix-kernel/sigobj cleaned
+Building directory tools/check-builds [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/Holmake/tests/recursiveclean [06 Nov, 15:20:48]
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/recursiveclean built successfully.
+Building directory tools/Holmake/tests/dashn_works [06 Nov, 15:20:48]
+Self-test directory /tmp/task17-authority-fix-kernel/tools/Holmake/tests/dashn_works built successfully.
+Building directory tools/set_mtime [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory tools/mlyacc/mlyacclib [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/poly [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/monads [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/rawtheory [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/json [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/poly/concurrent [06 Nov, 15:20:48]
+Uploading files to /tmp/task17-authority-fix-kernel/sigobj
+Building directory src/portableML/testsrc [06 Nov, 15:20:48]
+Scanning $(HOLDIR)/tools/Holmake/core
+Scanning $(HOLDIR)/tools/Holmake/toml
+Scanning $(HOLDIR)/tools/h4pedant
+Scanned 4 directories
+Starting work on all
+all                                                         (2s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** all (status 1)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhDeltaIO.sig:26: Line-length > 80:      failed cleanup action, including descriptor close. Async interruption is masked
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhDeltaIO.sig:33: Line-length > 80:      they need to consume the returned result before a pending async interrupt. *)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:230: Line-length > 80:                 namespace = namespace, namespace_generation = namespace_generation,
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:232: Line-length > 80:                 identities = identities, background_oracles = background_oracles}
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:257: Line-length > 80:       compatibility = compatibility, schema = schema, facts = existing @ rev added}
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:267: Line-length > 80:     val namespace_generation = if namespace_ok then namespace_generation else NONE
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:325: Line-length > 80:            sequence "features" (unique codec_string_compare features)]) else NONE
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:332: Line-length > 80:   case codec_string_compare (d, e) of EQUAL => list_compare codec_string_compare (ps, qs)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:452: Line-length > 80:   observations = dempty observation_compare, documents = dempty codec_string_compare,
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:468: Line-length > 80:   if codec_string_compare (#schema document,schema) <> EQUAL then SOME "feature schema changed"
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:469: Line-length > 80:   else if codec_string_compare (#compatibility document,compatibility) <> EQUAL then
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:663: Line-length > 80:                                   else raise CodecFailure (Resource "wire")) 0 xs
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:765: Line-length > 80:       in long_type_stats := (count+1,bytes+IntInf.toInt (after_bytes-before_bytes)) end
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:903: Line-length > 80:     val (recipe_key,_) = new_key_index index_charge (numeric_key_hash index_charge) count 200000000
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:950: Line-length > 80:                  if tysame (d,typ x') then r else raise Fail "application domain"
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1055: Line-length > 80:       val (node_key,_) = new_key_index index_charge (numeric_key_hash index_charge) count 200000000
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1126: Line-length > 80:     fun cmp ((a,b,c),(x,y,z)) = case (if a=x then EQUAL else if a then GREATER else LESS) of EQUAL =>
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1151: Line-length > 80:         if same (c,compatibility) andalso name<>"" then goal_for compatibility active statement
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1156: Line-length > 80:       if same (c,compatibility) andalso same (s,schema) then (u, fields "features" f)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1158: Line-length > 80:     val _ = if ordered codec_string_compare fs andalso length fs <= #features limits
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1262: Line-length > 80:        | SOME w => word 1 ^ refstr (dfind w (!all_strings))) | _ => raise Fail "descriptor shape"
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1301: Line-length > 80:     val _ = if take 8 = "HHDLTA01" then () else raise CodecFailure (Unsupported "wire version")
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1305: Line-length > 80:     val _ = if ordered codec_string_compare (Vector.foldr op:: [] strings) then ()
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1313: Line-length > 80:     val checked_premises = Array.array (Vector.length strings,NONE : string option)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1396: Line-length > 80:       val _ = if null origins orelse not (ordered Int.compare (map #1 origin_refs))
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1406: Line-length > 80:           SOME {compatibility=c,schema=sc,subject=sub,features=fs,raw_count=n} =>
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1408: Line-length > 80:                same_opt (sub,subject_fact) andalso fs=features then n else raise Fail "inconsistent document fields"
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1417: Line-length > 80:           SOME c => if same (c,compatibility) then () else raise Fail "premise context"
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1450: Line-length > 80:       val original = map (make (key,compatibility,subject_fact,premises)) origins
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1502: Line-length > 80:     val loaded = Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1513: Line-length > 80:             val _ = if #active (usage projection) = #observations (usage projection)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1514: Line-length > 80:                     then () else raise CodecFailure (Internal "inactive projection")
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1737: Line-length > 80:       else (charge (size key); case w of NONE => () | SOME s => charge(size s))))
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:1954: Line-length > 80:   | NONE => writable andalso compatible_descriptor andalso not(dmem key originals)
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:2003: Line-length > 80:             if active andalso dmem origin (#provenance (source_entry group source))
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:2020: Line-length > 80:         {owner=stamp_owner,source=stamp_source,origin=stamp_origin,time=next_time}
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sml:2030: Line-length > 80:       stamps=stamps',next_time=next_time+(if Option.isSome stamp_target then 1 else 0)},
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sig:35: Line-length > 80:      Capture fails closed after a context mutation or restore, even if the snapshot
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhLearnDelta.sig:142: Line-length > 80:   val decode_snapshot : {context : context, authority : hhAuthority.witness option}
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhDeltaIOSelftest.sml:392: Line-length > 80:                 cause = F.Limit "Resources", owned_temporary = NONE, ...} => true
+ /tmp/task17-authority-fix-kernel/src/holyhammer/hhDeltaIOSelftest.sml:564: Line-length > 80:           (!complete andalso !handed_off andalso exact new andalso no_temps () andalso
+ Full log: /tmp/task17-authority-fix-kernel/src/portableML/testsrc/.hol/logs/all
+*** FATAL: Build failed in directory /tmp/task17-authority-fix-kernel/src/portableML/testsrc (exited with code 1)

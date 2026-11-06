@@ -1,0 +1,12 @@
+semantic payload limit accepted exactly ...                                  [32m[1mOK[0m
+additional payload rejected without mutation ...                             [32m[1mOK[0m
+TIME	build	0.611
+boundary snapshot has durable save receipt ...                               [32m[1mOK[0m
+boundary snapshot restores exact active semantic counts ...                  [32m[1mOK[0m
+boundary reset clears retained records ...                                   [32m[1mOK[0m
+BOUNDARY	payload	134217728	0	134217920
+TIME	encode	2.235
+TIME	save_including_validation	1.944
+TIME	read_and_decode	1.896
+TIME	reset	0.000
+PROCESS_WALL=8.64 RSS_KIB=1824388

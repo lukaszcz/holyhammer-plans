@@ -1,0 +1,15 @@
+TASK17 filesystem review correction, frozen inputs before run
+
+Sources: source/hhDeltaIO.sig c6de6ec9a39d80ba7674eeca224f1019eb6d2eecca1a0040e647d77adfaaebe6
+source/hhDeltaIO.sml 2f9a3c3ef9148f97d9372b03480cb9c03f37e93dddd3abf75f7e8091dd072365
+source/hhDeltaIOSelftest.sml 5fe9281368a943434092e9407d29e148cfa7c948990b053ceb2f59abc7d8c87c
+source/selftest.sml 7d3230e27da15814295feaf16c7949c546615562fee0f90d1f4aa19be4826268
+Runtime /tmp/task16-fast-current: bin/hol b4549ef10c7fa60ba3d1c8c7253a4607320b75f98de1056090efbd24098320a9; bin/Holmake ed443164f5c533d6fbb2eb5680c5f0c5ee20b4c53d692d1654673d4064ea3727; bin/hol.state 0b804557b26356522815100ef7dfcdd38109a4217a92fa7dc34f2ebcaa9b19f8.
+
+Working directory: /tmp/hh17-fs-harness. Source files copied from task17-fs/src/holyhammer and frozen during run. Holmakefile and selftest driver retained in source/.
+Build command: bwrap --die-with-parent --ro-bind / / --dev /dev --bind /tmp /tmp --bind /tmp/task16-fast-current /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002 --chdir /tmp/hh17-fs-harness /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/Holmake --nolmbc selftest.uo
+Run command: bwrap --die-with-parent --ro-bind / / --dev /dev --bind /tmp /tmp --bind /tmp/task16-fast-current /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002 --chdir /tmp/hh17-fs-harness /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol run selftest
+
+The earlier epoch's passing test log is initial-harness.log. Its source hashes were: signature b4a88e683d72d9c0a382d7c29e77df03fc95e3c6d51628d0e5bbaef153c8b9d1, implementation 85a6dab6c04726380410943fcbc17b2198af67c2492d66767a6484da012d82f5, selftest 2ce540377c582848a231f4c3ffcdf16f1f4bddcb92c12a15fe845d7a903435d4.
+
+Result: build exited 0; selftest exited 0 and finished all cases with OK, including callback failure after Saved/PublishedUncertain/NotPublished, raised Interrupt after Saved, actual pending async handoff, and trusted final-symlink load/save policy. Logs hh17-fs-review-build.log and hh17-fs-review-test.log. No source changes during harness execution. Runtime is the qualified prebuilt TASK16 runtime, not evidence for a current-source kernel rebuild.

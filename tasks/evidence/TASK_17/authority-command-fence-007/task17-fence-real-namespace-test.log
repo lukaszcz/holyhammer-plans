@@ -1,0 +1,18 @@
+observed read-only command leaves generation unchanged ...                   OK
+<<HOL message: Created theory "LocalLineage">>
+failed journal acquisition can be retried ...                                OK
+interrupted journal acquisition rolls back ...                               OK
+interrupted recorder handoff can be retried ...                              OK
+Saved theorem _______ "test_saved"
+authority reads leave namespace generation unchanged ...                     OK
+observed local lineage certifies its descriptor ...                          OK
+AUTH=HH-AUTH-2:fc881b2e16dd9dc8bb2b52967de741b213b6083d8d682261d552a3f0d3fcd792
+different compatibility is denied ...                                        OK
+current certificate cannot authorize another source descriptor ...           OK
+saved compatibility certifies under matching portable lineage ...            OK
+different schema is denied ...                                               OK
+namespace generation detects A to B to A ...                                 OK
+mutation revokes captured authority ...                                      OK
+Saved theorem _______ "test_saved"
+delete and recreate changes lineage ...                                      OK
+unobserved mutation makes namespace generation unavailable ...               OK

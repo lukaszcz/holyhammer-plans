@@ -1,0 +1,29 @@
+TASK17_RUN_DIR=/tmp/task17-codec-fast-perf-001/hh17-persistence.MfK3RG8K
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+TASK17_CASE n=8192
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "Task17PersistenceBenchmark">>
+Loading 27672 theorems
+frozen target dimensions ...                                                 OK
+durable save receipt ...                                                     OK
+readback equals published wire ...                                           OK
+active rebound and exact retained accounting ...                             OK
+rebound premise rows are exact ...                                           OK
+retained wire preserves all origins and representatives ...                  OK
+reset clears retained and projected evidence ...                             OK
+HHREF {"task":"TASK17","kind":"persistence","n":8192,"facts":27672,"wire_bytes":108318864,"semantic_bytes":92220658,"incidences":9842098,"fixture_build_seconds":18.70399,"source_context_seconds":2.544496,"rebound_context_seconds":2.562607,"encode_seconds":2.448436,"publish_seconds":26.12403,"save_seconds":28.572466,"read_seconds":0.08386,"decode_seconds":24.279133,"load_seconds":24.362993,"reset_seconds":2E-6,"save_status":["VmHWM:\t 2951176 kB","VmRSS:\t 2951176 kB"],"load_status":["VmHWM:\t 3232504 kB","VmRSS:\t 3127484 kB"],"reset_status":["VmHWM:\t 3328732 kB","VmRSS:\t 3127304 kB"]}
+TASK17_PROCESS_MAX_RSS_KB=3328732
+TASK17_RUN_DIR=/tmp/task17-codec-fast-perf-001/hh17-persistence.MfK3RG8K

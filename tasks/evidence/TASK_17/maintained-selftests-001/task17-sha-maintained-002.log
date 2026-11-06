@@ -1,0 +1,8 @@
+Holmake: *** Switching to execute /home/lukasz/work/HOL/worktrees/holyhammer/bin/Holmake
+Holmake: *** (As we are in/under its HOLDIR)
+Starting work on postkernel-selftest.log
+postkernel-selftest.log                                     (0s)        FAIL<7F>
+*** Holmake aborted - 1 target failed:
+*** postkernel-selftest.log (status 7F)
+ ./selftest.exe: 3: /home/lukasz/dev/HOL/worktrees/holyhammer/bin/hol: not found
+ Full log: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task17-integration/src/postkernel/.hol/logs/postkernel-selftest.log

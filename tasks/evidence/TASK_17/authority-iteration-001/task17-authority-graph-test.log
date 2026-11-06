@@ -1,0 +1,6 @@
+<<HOL message: Created theory "AuthoritySeamTest">>
+local inventory is context-owned ...                                         OK
+successful local update is journaled ...                                     OK
+context restore cannot rewind restore fence ...                              OK
+failed journal append revokes journal ...                                    OK
+graph inventory includes non-ancestor nodes ...                              OK

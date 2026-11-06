@@ -1,0 +1,9 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanned 2 directories
+Starting work on scheduler-selftest.log
+scheduler-selftest.log                                     (22s)             OK
+Starting work on nb-selftest.log
+nb-selftest.log                                            (23s)        FAIL<1>
+*** Holmake aborted - 1 target failed:
+*** nb-selftest.log (status 1)
+ Full log: /tmp/task17-authority-fix-kernel/src/holyhammer/.hol/logs/nb-selftest.log

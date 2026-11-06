@@ -1,0 +1,101 @@
+TASK17_RUN_DIR=/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+Finished $(HOLDIR)/src/AI/machine_learning/reference                   (0.000s) 
+Finished /tmp/task17-final-perf-001/hh17-persistence.g2wce5sm          (0.000s) 
+TASK17_CASE n=1024
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:96:44-51: parse error: expected identifier
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:116:52: parse error: expected an expression
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:117:45: parse error: expected an expression
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:65: warning: (before) has infix status but was not preceded by op.
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:66: warning: (=) has infix status but was not preceded by op.
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:67: warning: (=) has infix status but was not preceded by op.
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:66: error: Type error in function application.
+   Function: = : ''a * ''a -> bool
+   Argument: wanted : int
+   Reason: Can't unify int to ''a * ''a (Incompatible types)
+Found near #observations before = wanted andalso #active before = wanted
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:66: error: Type error in function application.
+   Function: before :
+      {active: int,
+        documents: int,
+        incidences: int, observations: int, payload_bytes: int}
+   Argument: (#observations, = wanted) :
+      ({observations: 'a, ...} -> 'a) * bool
+   Reason: Value being applied does not have a function type
+Found near #observations before = wanted andalso #active before = wanted
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:67: error: Type error in function application.
+   Function: = : ''a * ''a -> bool
+   Argument: wanted : int
+   Reason: Can't unify int to ''a * ''a (Incompatible types)
+Found near #observations before = wanted andalso #active before = wanted
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:67: error: Type error in function application.
+   Function: before :
+      {active: int,
+        documents: int,
+        incidences: int, observations: int, payload_bytes: int}
+   Argument: (#active, = wanted) : ({active: 'a, ...} -> 'a) * bool
+   Reason: Value being applied does not have a function type
+Found near #observations before = wanted andalso #active before = wanted
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:96: error: Type error in function application.
+   Function: = : int * int -> bool
+   Argument: (#incidences after, #incidences) :
+      int * ({incidences: 'a, ...} -> 'a)
+   Reason:
+      Can't unify int to {incidences: 'a, ...} -> 'a (Incompatible types)
+Found near
+  (#incidences after = #incidences) before ()
+     andalso
+     D.document_counts projection = D.document_counts state
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:96: error: Type error in function application.
+   Function: before :
+      {active: int,
+        documents: int,
+        incidences: int, observations: int, payload_bytes: int}
+   Argument: ((#incidences after = #incidences), ()) : bool * unit
+   Reason: Value being applied does not have a function type
+Found near
+  (#incidences after = #incidences) before ()
+     andalso
+     D.document_counts projection = D.document_counts state
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:116: error: Type error in function application.
+   Function: before :
+      {active: int,
+        documents: int,
+        incidences: int, observations: int, payload_bytes: int}
+   Argument: (#payload_bytes, ()) : ({payload_bytes: 'a, ...} -> 'a) * unit
+   Reason: Value being applied does not have a function type
+Found near
+  [
+     ("kind", Reference.quote "persistence"),
+     integer "n" wanted,
+     integer "facts" (length facts),
+     ... ... (... ...),
+     ... ...,
+     ...
+     ]
+/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml:117: error: Type error in function application.
+   Function: before :
+      {active: int,
+        documents: int,
+        incidences: int, observations: int, payload_bytes: int}
+   Argument: (#incidences, ()) : ({incidences: 'a, ...} -> 'a) * unit
+   Reason: Value being applied does not have a function type
+Found near
+  [
+     ("kind", Reference.quote "persistence"),
+     integer "n" wanted,
+     integer "facts" (length facts),
+     ... ... (... ...),
+     ... ...,
+     ...
+     ]
+error in quse /tmp/task17-final-perf-001/hh17-persistence.g2wce5sm/selftest.sml : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
+Command exited with non-zero status 1
+TASK17_PROCESS_MAX_RSS_KB=244944
+TASK17_RUN_DIR=/tmp/task17-final-perf-001/hh17-persistence.g2wce5sm

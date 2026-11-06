@@ -1,0 +1,15 @@
+<<HOL message: Created theory "LocalLineage">>
+failed journal acquisition can be retried ...                                OK
+interrupted journal acquisition rolls back ...                               OK
+interrupted recorder handoff can be retried ...                              OK
+Saved theorem _______ "test_saved"
+observed local lineage certifies its descriptor ...                          OK
+AUTH=HH-AUTH-2:5ba5c51834e013f1cde49e22145af824a79e7a701f6b93e0b44b132b9843a657
+different compatibility is denied ...                                        OK
+current certificate cannot authorize another source descriptor ...           OK
+saved compatibility certifies under matching portable lineage ...            OK
+different schema is denied ...                                               OK
+namespace change revokes captured authority ...                              OK
+mutation revokes captured authority ...                                      OK
+Saved theorem _______ "test_saved"
+delete and recreate changes lineage ...                                      OK
