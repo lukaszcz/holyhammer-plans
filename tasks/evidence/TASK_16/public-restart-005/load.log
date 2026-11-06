@@ -1,0 +1,54 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Fri Nov 06 09:36:02 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+[In non-standard heap: /tmp/public-restart.state]
+> val boot = valOf (TheoryReader.bootstrap_seal ExpectedImports.names);
+val boot = ?: TheoryReader.bootstrap_receipt
+> val _ = (GlobalObserver.start boot; HOL_REPL.observedNamespace := SOME GlobalObserver.namespace; HOL_REPL.observedRead := GlobalObserver.read_char; HOL_REPL.observedEnd := GlobalPublicFixture.after; HOL_REPL.observedBegin := GlobalObserver.begin_command; QUse.observedNamespace := SOME GlobalObserver.namespace; QUse.observedRead := GlobalObserver.read_char; QUse.observedBoundary := GlobalObserver.boundary; QUse.observedViolation := GlobalObserver.note_unobserved);
+> new_theory "PublicRestart";
+<<HOL message: Created theory "PublicRestart">>
+val it = (): unit
+> QUse.use "observed-script.sml";
+val task16_script_theorem = ⊢ T: thm
+val task16_script_integer = 3: int
+val it = (): unit
+> val task16_pair_a = 4; val task16_pair_b = 5;
+val task16_pair_a = 4: int
+val task16_pair_b = 5: int
+> val task16_global_observation = LIST_CONJ [arithmeticTheory.ADD1, arithmeticTheory.ADD_COMM];
+val task16_global_observation = ⊢ (∀[0;32mm[0m. SUC [0;32mm[0m = [0;32mm[0m + 1) ∧ ∀[0;32mm[0m [0;32mn[0m. [0;32mm[0m + [0;32mn[0m = [0;32mn[0m + [0;32mm[0m:
+   thm
+> val cap = holyHammer.hh_learning_capture ();
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val cap = ?: holyHammer.learning_capture
+> val _ = GlobalPublicFixture.request := 2;
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+PUBLIC_RESTORE_ACTIVE=1
+> val task16_global_observation = TRUTH;
+val task16_global_observation = ⊢ T: thm
+> val _ = GlobalPublicFixture.request := 3;
+REBOUND_REJECTED
+> 

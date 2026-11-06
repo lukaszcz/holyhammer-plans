@@ -1,0 +1,61 @@
+*** Using kernel spec --stdknl from earlier build command;
+    use one of --expk, --stdknl, --otknl, --trknl to override
+*** Reduced build sequence (tools/sequences/kernel); skipping help-doc build.
+Cleaning out /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj cleaned
+Building directory tools/check-builds [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory tools/set_mtime [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory tools/mlyacc/mlyacclib [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML/poly [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML/monads [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML/rawtheory [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML/json [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/portableML/poly/concurrent [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/prekernel [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/0 [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/thm [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/tracing [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/tracing/no [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/postkernel [06 Nov, 13:53:35]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/postkernel/prooftrace [06 Nov, 13:53:36]
+*** Doing nothing when no mlton
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/parse [06 Nov, 13:53:36]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/opentheory [06 Nov, 13:53:36]
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/bool [06 Nov, 13:53:36]
+Building 1 theory file
+Starting work on boolTheory
+boolTheory                                                  (5s)   [1/1]     OK
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/1 [06 Nov, 13:53:42]
+Building 1 theory file
+Starting work on coreboolSupportTheory
+coreboolSupportTheory                                       (6s)   [1/1]     OK
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Building directory src/proofman [06 Nov, 13:53:50]
+Starting work on /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state.min
+Starting work on /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/bin/hol.state0
+hol.state.min                                          bin  (2s)             OK
+hol.state0                                             bin  (8s)             OK
+Uploading files to /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/sigobj
+Skipping help documentation build (--no-helpdocs).
+
+Hol built successfully.

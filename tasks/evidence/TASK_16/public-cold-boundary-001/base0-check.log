@@ -1,0 +1,23 @@
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/all-binding-witness[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/max-current-source[0m
+Scanned 5 directories
+BASE_EVENT	bool
+BASE_EVENT	coreboolSupport
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1030: warning: (before) has infix status but was not preceded by op.
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1032: warning: (before) has infix status but was not preceded by op.
+MODULE_EVENT	bool
+MODULE_EVENT	coreboolSupport
+MODULE_EVENT	marker
+MODULE_EVENT	sat
+MODULE_EVENT	folMappingContext
+MODULE_EVENT	combin
+MODULE_EVENT	normalForms
+MODULE_EVENT	folToolsContext
+MODULE_EVENT	canonContext
+MODULE_EVENT	boolSimpsContext
+MODULE_EVENT	normalFormsContext
+MODULE_EVENT	InductiveDefinitionContext
+MODULE_EVENT	Canon_Port_Context
+MODULE_EVENT	mesonLibContext

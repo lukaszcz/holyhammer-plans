@@ -1,0 +1,3 @@
+INCLUDES = .. ../../AI/machine_learning/reference
+all: selftest.uo
+selftest.uo: ../hhLearnDelta.uo Prototype.uo NamespaceWitness.uo FixtureAuthority.uo

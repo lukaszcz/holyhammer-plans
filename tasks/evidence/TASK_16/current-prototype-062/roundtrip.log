@@ -1,0 +1,50 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+Finished src/AI/machine_learning/reference                             (0.000s) 
+Finished src/holyhammer                                                (0.000s) 
+Finished src/holyhammer/delta-bench                                    (0.000s) 
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1030: warning: (before) has infix status but was not preceded by op.
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1032: warning: (before) has infix status but was not preceded by op.
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "ReferenceContext">>
+Loading 27672 theorems
+HHREF {"task":"TASK10","kind":"E","observations":0,"documents":0,"active":0,"incidences":0,"semantic_bytes":0,"reachable_words":25590377,"delta_words":0,"status":["VmHWM:\t 1981396 kB","VmRSS:\t  510332 kB"]}
+HHREF {"task":"TASK10","kind":"1024","observations":1024,"documents":1024,"active":1024,"incidences":1179744,"semantic_bytes":9897334,"reachable_words":28558141,"delta_words":2967764,"status":["VmHWM:\t 1981396 kB","VmRSS:\t  523912 kB"]}
+prototype exact restored usage ...                                           [32m[1mOK[0m
+prototype exact entries ...                                                  [32m[1mOK[0m
+prototype full original entries and provenance ...                           [32m[1mOK[0m
+prototype exact counts and document frequency ...                            [32m[1mOK[0m
+HHREF {"task":"TASK10","kind":"persistence","n":1024,"wire_bytes":11859422,"save_seconds":0.230088,"rebind_context_seconds":2.733898,"load_seconds":2.55036}
+HHREF {"task":"TASK10","kind":"prefix","n":1024,"capture_seconds":{"median":0.00119,"p95":0.002588,"max":0.011132,"sum":1.31899},"add_seconds":{"median":0.0003895,"p95":0.001022,"max":0.010856,"sum":0.490182},"premise_updates":9527,"cell_updates":1179744,"df_updates":108128}
+duplicate at prefix is no-work and stable ...                                [32m[1mOK[0m
+HHREF {"task":"TASK10","kind":"4096","observations":4096,"documents":4096,"active":4096,"incidences":4406764,"semantic_bytes":43120961,"reachable_words":37530560,"delta_words":11940183,"status":["VmHWM:\t 1981396 kB","VmRSS:\t  598368 kB"]}
+HHREF {"task":"TASK10","kind":"prefix","n":4096,"capture_seconds":{"median":0.001188,"p95":0.003123,"max":0.449079,"sum":7.362952},"add_seconds":{"median":0.0003855,"p95":0.001014,"max":0.017908,"sum":1.901352},"premise_updates":37274,"cell_updates":4406764,"df_updates":407447}
+duplicate at prefix is no-work and stable ...                                [32m[1mOK[0m
+HHREF {"task":"TASK10","kind":"8192","observations":8192,"documents":8192,"active":8192,"incidences":9842098,"semantic_bytes":92220658,"reachable_words":51211103,"delta_words":25620726,"status":["VmHWM:\t 1981396 kB","VmRSS:\t  712300 kB"]}
+fixed maximum snapshot equals reconstructed encoding ...                     [32m[1mOK[0m
+prototype exact restored usage ...                                           [32m[1mOK[0m
+prototype exact entries ...                                                  [32m[1mOK[0m
+prototype full original entries and provenance ...                           [32m[1mOK[0m
+prototype exact counts and document frequency ...                            [32m[1mOK[0m
+HHREF {"task":"TASK10","kind":"persistence","n":8192,"wire_bytes":108286043,"save_seconds":2.156712,"rebind_context_seconds":3.27598,"load_seconds":26.582277}
+HHREF {"task":"TASK10","kind":"prefix","n":8192,"capture_seconds":{"median":0.001325,"p95":0.003639,"max":0.449079,"sum":14.631014},"add_seconds":{"median":0.000437,"p95":0.001077,"max":0.018309,"sum":4.215021},"premise_updates":77762,"cell_updates":9842098,"df_updates":883430}
+duplicate at prefix is no-work and stable ...                                [32m[1mOK[0m
+frozen M-size dimensions and affected work ...                               [32m[1mOK[0m
+full-profile sparse totals conserve observed incidences ...                  [32m[1mOK[0m
+M plus one rejects transactionally ...                                       [32m[1mOK[0m
+M inactive retention ...                                                     [32m[1mOK[0m
+M reactivation restores exact counts and usage ...                           [32m[1mOK[0m
+M reset is complete ...                                                      [32m[1mOK[0m
+HHREF {"task":"TASK10","kind":"lifecycle","context_seconds":2.554113,"changed_context_seconds":4.198327,"limit_reject_seconds":4.1E-5,"deactivate_seconds":4.653381,"reactivate_seconds":4.526221,"reset_seconds":2E-6}

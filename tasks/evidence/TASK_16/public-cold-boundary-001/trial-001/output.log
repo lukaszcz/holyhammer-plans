@@ -1,0 +1,26 @@
+PUBLIC_BEFORE_HOL_EXEC_NS	6439216820954641	2	time:[4026531834]	clock_gettime(CLOCK_MONOTONIC)
+REPLAY_COUNT=44
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1030: warning: (before) has infix status but was not preceded by op.
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/hhLearnDelta.sml:1032: warning: (before) has infix status but was not preceded by op.
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+PUBLIC_POSTTHEORY
+<<HOL message: Created theory "Task07Profile">>
+PUBLIC_FIRST_RESOLVED	integral/gauge'
+PUBLIC_POST_ORACLE_OK
+PUBLIC_RESOURCE	VmHWM:	 3501244 kB
+PUBLIC_RESOURCE	VmRSS:	 3443296 kB
+PUBLIC_RESOURCE	rchar: 372789711
+PUBLIC_RESOURCE	wchar: 33207
+PUBLIC_RESOURCE	read_bytes: 23781376
+PUBLIC_RESOURCE	write_bytes: 544768
+PUBLIC_CPU	user_ticks	11759
+PUBLIC_CPU	system_ticks	484

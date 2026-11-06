@@ -1,0 +1,27 @@
+interrupted initialization propagates ...                                    OK
+interrupted initialization publishes no anchor ...                           OK
+failed initialization publishes no anchor ...                                OK
+ordinary theorem aliases resolve through scoped compiler ...                 OK
+foo=0167278cdde9116d528d651135e7dec21b1b8f973f5c3deb2ce0ed656735f48e bar=2f3861b755f79131a71e7d3298c96c424700f1cae2cc64c57e93ede1f1c7d888
+rebinding invalidates only affected receipt ...                              OK
+restoration cannot restore old binding lineage ...                           OK
+global bypass and restoration cannot alter scoped receipt ...                OK
+untracked global binding is explicitly ineligible ...                        OK
+untracked source fails closed ...                                            OK
+binding name injection rejected ...                                          OK
+pinned evaluator survives global value/fixity rebinding ...                  OK
+pinned evaluator survives global structure rebinding ...                     OK
+capture propagates Interrupt ...                                             OK
+fresh propagates Interrupt ...                                               OK
+bind propagates Interrupt ...                                                OK
+ordinary resolve failure remains fail-closed ...                             OK
+receipts remain usable after interrupted queries ...                         OK
+post-entry Interrupt propagates ...                                          OK
+post-entry Interrupt rolls back binding and lineage ...                      OK
+post-entry failure rolls back newly created binding ...                      OK
+post-entry Interrupt removes newly created binding ...                       OK
+partial multi-entry restore propagates Interrupt ...                         OK
+interrupted partial restore rolls back entries and versions ...              OK
+partial multi-entry restore propagates failure ...                           OK
+failed partial restore rolls back entries and versions ...                   OK
+subsequent full restore invalidates both changed receipts ...                OK

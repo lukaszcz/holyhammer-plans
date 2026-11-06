@@ -1,0 +1,5 @@
+The stage/hhLearnDelta.sml prefix was compared byte-for-byte with the reviewed
+epoch059 stage source. It is identical through the final structure end; this
+fixture adds only prototype_fixture_entries before that end. The accessor is
+read-only and exposes all observation/document fields, provenance history,
+reason and effective premises solely for exact test comparison.

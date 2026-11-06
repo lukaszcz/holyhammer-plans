@@ -1,0 +1,49 @@
+--- ../tasks/evidence/TASK_16/namespace-lineage-002/NamespaceWitness.sml	2026-11-06 06:39:55.115043643 +0000
++++ ../tasks/evidence/TASK_16/namespace-lineage-003/NamespaceWitness.sml	2026-11-06 06:43:00.477194578 +0000
+@@ -20,6 +20,9 @@
+   (* Regression-only fault injection; not part of a production API. *)
+   val test_fail_next_resolve : exn -> unit
+   val test_fail_resolve_after : int -> exn -> unit
++  val test_fail_restore_after : int -> exn -> unit
++  val test_restore_bumps : unit -> int
++  val test_version : string -> int
+ end =
+ struct
+   exception Untrusted of string
+@@ -65,6 +68,18 @@
+   fun find n = List.find (fn e => name e=n) (!entries)
+   fun version n = case List.find (fn (k,_) => k=n) (!versions) of
+       NONE => 0 | SOME (_,v) => v
++  fun test_version n = version n
++  val restore_failure : (int * exn) option ref = ref NONE
++  val restore_bumps = ref 0
++  fun test_restore_bumps () = !restore_bumps
++  fun test_fail_restore_after n e =
++    (restore_bumps := 0; restore_failure := SOME (n,e))
++  fun test_restore_checkpoint () =
++    (restore_bumps := !restore_bumps + 1;
++     case !restore_failure of
++         SOME (0,e) => (restore_failure := NONE; raise e)
++       | SOME (n,e) => restore_failure := SOME (n-1,e)
++       | NONE => ())
+   fun bump n = let val v = version n + 1
+                in versions := (n,v) :: List.filter (fn (k,_) => k<>n)
+                                                 (!versions); v end
+@@ -211,11 +226,13 @@
+           SOME (E {value=w,id=j,version=k,...}) =>
+             if PolyML.pointerEq (value,w) andalso id=j andalso v=k then e
+             else let val v' = bump n
+-                 in E {name=n,value=value,version=v',
+-                       id=digest ["restore-v1",n,Int.toString v',id]} end
++                     val new_id = digest ["restore-v1",n,Int.toString v',id]
++                     val _ = test_restore_checkpoint ()
++                 in E {name=n,value=value,version=v',id=new_id} end
+         | NONE => let val v' = bump n
+-                  in E {name=n,value=value,version=v',
+-                        id=digest ["restore-v1",n,Int.toString v',id]} end
++                      val new_id = digest ["restore-v1",n,Int.toString v',id]
++                      val _ = test_restore_checkpoint ()
++                  in E {name=n,value=value,version=v',id=new_id} end
+       val _ = app (fn e => if List.exists (fn s => name s=name e) saved
+                             then () else ignore (bump (name e))) current
+     in entries := map restored saved end)

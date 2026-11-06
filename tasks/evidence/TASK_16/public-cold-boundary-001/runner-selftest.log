@@ -1,0 +1,75 @@
+integrated bwrap: {"charged_postload_upper_ns": 11270341, "cleanup_verified": true, "clock": {"implementation": "clock_gettime(CLOCK_MONOTONIC)", "resolution": 1e-09, "time_namespace": "time:[4026531834]"}, "clock_ticks_per_second": 100, "command": ["/usr/bin/bwrap", "--die-with-parent", "--unshare-pid", "--ro-bind", "/", "/", "--proc", "/proc", "/usr/bin/python3", "-B", "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_16/public-cold-boundary-001/pre-exec.py", "/usr/bin/python3", "-B", "-c", "import os,sys; print(\"PUBLIC_TEST_PID\\t%d\" % os.getpid(),flush=True); sys.stdout.write(\"PUBLIC_POSTTHEORY\\nPUBLIC_FIRST_RESOLVED\\tintegral/gauge'\\nPUBLIC_POST_ORACLE_OK\\nPUBLIC_RESOURCE\\tVmHWM: 1\\nPUBLIC_RESOURCE\\tVmRSS: 1\\nPUBLIC_RESOURCE\\trchar: 1\\nPUBLIC_RESOURCE\\twchar: 1\\nPUBLIC_RESOURCE\\tread_bytes: 1\\nPUBLIC_RESOURCE\\twrite_bytes: 1\\nPUBLIC_CPU\\tuser_ticks\\t2\\nPUBLIC_CPU\\tsystem_ticks\\t1\\n\"); sys.stdout.flush()"], "environment": {"LANG": "C", "LC_ALL": "C", "PATH": "/usr/bin:/bin", "TZ": "UTC"}, "error": null, "exit": 0, "finished_ns": 6438780514697893, "first_resolved_ns": 6438780501501532, "group_remains_after_grace": false, "hol_cpu_ticks": {"system_ticks": 1, "user_ticks": 2}, "hol_proc_resources": {"VmHWM:": 1, "VmRSS:": 1, "rchar:": 1, "read_bytes:": 1, "wchar:": 1, "write_bytes:": 1}, "input_after": true, "input_before": true, "log_truncated": false, "markers": {"first": 1, "oracle": 1, "post": 1, "preexec": 1}, "ok": true, "post_oracle_ns": 6438780501502510, "post_theory_ns": 6438780501499853, "post_theory_to_result_ns": 1679, "preexec_clock": "clock_gettime(CLOCK_MONOTONIC)", "preexec_namespace": "time:[4026531834]", "preexec_ns": 6438780490231191, "preexec_pid": 2, "preexec_receipt_ns": 6438780490266213, "process_to_result_ns": 25193515, "resources": {"input_blocks": 0, "maxrss_kib": 14332, "output_blocks": 0, "scope": "direct launcher child; not HOL CPU/RSS; blocks are operations", "system_seconds": 0.0013289999999999999, "user_seconds": 0.0}, "started_ns": 6438780476308017, "stream_error": null, "timed_out": false}
+{
+  "after_failure": {
+    "input_after_error": "OSError: injected after-check failure",
+    "ok": false
+  },
+  "cleanup_failure": {
+    "error": "OSError: injected cleanup failure",
+    "input_after": true,
+    "ok": false
+  },
+  "descendants": {
+    "cleanup_verified": true,
+    "group_remains_after_grace": true,
+    "input_after": true,
+    "ok": false
+  },
+  "good": {
+    "cleanup_verified": true,
+    "input_after": true,
+    "ok": true,
+    "resources": {
+      "input_blocks": 0,
+      "maxrss_kib": 14020,
+      "output_blocks": 0,
+      "scope": "direct launcher child; not HOL CPU/RSS; blocks are operations",
+      "system_seconds": 0.004226,
+      "user_seconds": 0.00951
+    }
+  },
+  "interrupt": {
+    "cleanup_verified": true,
+    "error": "KeyboardInterrupt: ",
+    "input_after": true,
+    "ok": false
+  },
+  "invalid_utf8": {
+    "input_after": true,
+    "ok": false,
+    "stream_error": null
+  },
+  "missing_oracle": {
+    "exit": 0,
+    "input_after": true,
+    "markers": {
+      "first": 1,
+      "oracle": 0,
+      "post": 1,
+      "preexec": 1
+    },
+    "ok": false
+  },
+  "oversized_stream": {
+    "input_after": true,
+    "ok": false,
+    "stream_error": "ValueError: output line exceeds bound"
+  },
+  "popen_failure": {
+    "error": "FileNotFoundError: [Errno 2] No such file or directory: '/definitely/not/a/program'",
+    "input_after": true,
+    "ok": false
+  },
+  "precheck_failure": {
+    "error": "OSError: injected pre-check failure",
+    "input_after": true,
+    "ok": false
+  },
+  "timeout": {
+    "cleanup_verified": true,
+    "input_after": true,
+    "ok": false,
+    "timed_out": true
+  }
+}
+runner markers, resources, descendant cleanup and failures: PASS

@@ -1,0 +1,69 @@
+Poly/ML 5.9.2 Release
+TRACE_ENABLED	6448045583390453
+TRACE_ENABLED	6448045583425213
+TRACE_UNION	122	1
+TRACE_COUNT	context	1
+TRACE_HEAP_UNION	1712	12
+TRACE_HEAP_EVENT	bool:check
+TRACE_HEAP_EVENT	bool:load
+TRACE_HEAP_EVENT	bool:read
+TRACE_HEAP_EVENT	bool:hash
+TRACE_HEAP_EVENT	bool:event
+TRACE_HEAP_EVENT	bool:append
+TRACE_HEAP_EVENT	coreboolSupport:check
+TRACE_HEAP_EVENT	coreboolSupport:load
+TRACE_HEAP_EVENT	coreboolSupport:read
+TRACE_HEAP_EVENT	coreboolSupport:hash
+TRACE_HEAP_EVENT	coreboolSupport:event
+TRACE_HEAP_EVENT	coreboolSupport:append
+TRACE_HEAP_INIT	Context.sml
+TRACE_HEAP_INIT	TheoryReader.sml
+TRACE_HEAP_COUNT	reader	12
+HEAP_TRACE_REACTIVATION_UNIT_PASS
+val clock =
+   "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_16/trace-producer-007/clock.so":
+   string
+val trace_check_owner = fn: unit -> unit
+val trace_clock = ref (SOME fn): (unit -> int) option ref
+val trace_count = fn: string -> unit
+val trace_counts = ref [("context", 1)]: (string * int) list ref
+val trace_depth = ref 0: int ref
+val trace_enable = fn: string -> unit
+val trace_enabled = ref false: bool ref
+val trace_enter = fn: unit -> bool
+val trace_event = fn: string -> string -> (unit -> 'a) -> 'a
+val trace_events = ref []: string list ref
+val trace_finished = ref true: bool ref
+val trace_guard = fn: unit -> unit
+val trace_heap =
+   ref
+      (SOME
+          (1712, 12,
+           ["bool:check", "bool:load", "bool:read", "bool:hash",
+            "bool:event", "bool:append", "coreboolSupport:check", ...],
+           ["Context.sml", "TheoryReader.sml"], [("reader", 12)])):
+   (IntInf.int * int * string list * string list * (string * int) list)
+   option ref
+val trace_heap_active = ref false: bool ref
+val trace_heap_begin = fn: string -> unit
+val trace_heap_finish = fn: unit -> unit
+val trace_heap_init = ref ["TheoryReader.sml", "Context.sml"]:
+   string list ref
+val trace_heap_report = fn: unit -> unit
+val trace_inflight = ref 0: int ref
+val trace_last_end = ref 6448045583427171: int ref
+val trace_leave = fn: unit -> unit
+val trace_lock = ?: Mutex.mutex
+val trace_locked = fn: (unit -> 'a) -> 'a
+val trace_next = ref 1: int ref
+val trace_now = fn: unit -> int
+val trace_owner = ref NONE: Thread.thread option ref
+val trace_pause = fn: unit -> bool
+val trace_record = fn: int -> unit
+val trace_report = fn: unit -> unit
+val trace_resume = fn: bool -> unit
+val trace_root_start = ref 6448045583427049: int ref
+val trace_stop = fn: unit -> int
+val trace_total = ref 122: IntInf.int ref
+val trace_window = fn: string -> (unit -> 'a) -> 'a
+val trace_wrong_thread = ref false: bool ref
