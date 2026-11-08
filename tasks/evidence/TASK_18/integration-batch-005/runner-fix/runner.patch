@@ -1,0 +1,69 @@
+--- frozen005/run.py
++++ future-batch/run.py
+@@ -48,6 +48,36 @@
+         'tracked source changed'
+ 
+ 
++def require_completed(phases):
++    for phase in phases:
++        result = read(HERE / (phase + '.result.json'))
++        assert result.get('completed') is True and result.get('exit') == 0, \
++            'prerequisite lacks completed success: ' + phase
++
++
++def finish_phase(name, result, start, plan):
++    native_exit = result['exit']
++    result.update(native_exit=native_exit, completed=False)
++    try:
++        if native_exit == 0 and 'command' in result:
++            assert len(result['produced']) == len(result['command']['outputs'])
++        verify_source()
++        if native_exit == 0 and name == 'integration':
++            put(HERE / 'runtime-final.json',
++                {rel: pin(A / rel) for rel in plan['runtime10']})
++    except BaseException as error:
++        result['exit'] = native_exit if native_exit != 0 else 1
++        result['postguard'] = dict(ok=False, error=type(error).__name__,
++            message=str(error))
++    else:
++        result['postguard'] = dict(ok=True)
++        result['completed'] = native_exit == 0
++    result.update(grant=start['grant'], started_ns=start['started_ns'],
++        finished_ns=time.monotonic_ns())
++    put(HERE / (name + '.result.json'), result)
++    return result
++
++
+ def main(name, grant):
+     grant = Path(grant).resolve(strict=True)
+     verify_source()
+@@ -88,8 +118,7 @@
+         names = list(plan['phases'])
+         assert name in names, 'undeclared phase'
+         previous = ['prebuild'] + names[:names.index(name)]
+-        for phase in previous:
+-            assert read(HERE / (phase + '.result.json'))['exit'] == 0
++        require_completed(previous)
+         before = read(HERE / 'prebuild.result.json')
+         assert before['grant'] == pin(grant), 'grant drift'
+         command = plan['phases'][name]
+@@ -109,16 +138,9 @@
+             resources=pin(HERE / (name + '.resources')),
+             produced={rel: pin(A / rel) for rel in command['outputs']
+                       if (A / rel).is_file()})
+-        if process.returncode == 0:
+-            assert len(result['produced']) == len(command['outputs'])
+-    result.update(grant=start['grant'], started_ns=start['started_ns'],
+-        finished_ns=time.monotonic_ns())
+-    put(HERE / (name + '.result.json'), result)
+-    verify_source()
+-    assert result['exit'] == 0, 'failed phase retained; stop without retry'
+-    if name == 'integration':
+-        put(HERE / 'runtime-final.json',
+-            {rel: pin(A / rel) for rel in plan['runtime10']})
++    result = finish_phase(name, result, start, plan)
++    assert result['completed'] and result['exit'] == 0, \
++        'failed phase retained; stop without retry'
+     print(json.dumps(dict(phase=name, exit=result['exit'])))
+ 
+ 

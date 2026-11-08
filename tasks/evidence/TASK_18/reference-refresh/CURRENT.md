@@ -231,8 +231,43 @@ only document caching; a new three-document wire sharing two raw atoms fixes
 that test while retaining strict parity/hash-reduction assertions. Product and
 limits remain unchanged. Evidence is in `feature-hash-001/`. Both merged
 implementation worktrees/branches were removed after verified retention.
-The affected normal tool/heap/library integration batch is next; neither new
-change has a performance acceptance result yet.
+The affected integration005 passes against frozen `d91f2fd63c`: six normal
+tool rebuilds, state0/min/num/full heaps and the explicit up-to-parallel build
+all exit0. The main HolyHammer aggregate passes in 870 s, clearing the earlier
+selected-diagnostics failure; scheduler, NB, observation, namespace, persistence,
+codec and integration suites also pass. Integration takes 1538.011 s with peak
+RSS 2,343,024 KiB. The source/runtime/log closure is undergoing independent
+execution review. Ten predecessor runtime files were archived and fully read
+back before overwrite; the final ten outputs are recorded separately. A receipt-publication flaw in its orchestration helper
+was reviewed and fixed for future batches with six passing synthetic cases;
+the current caller checks actual runner exit status and preserves the frozen
+original. The corrected helper passes independent review. No current receipt
+is retroactively promoted and no performance acceptance is inferred.
+
+The next benchmark prefix is source-approved after adding its missing normal
+loader descriptors. Exactly three of its 13 generated files change for the
+reader API; clock, monotonic FFI, thread guards and accounting helpers remain
+byte-identical. Its approved native export/link/zero build now owns the released integration
+lane. A candidate-only M004 draft preserves fixed inputs and semantic coverage;
+its actual runtime pins cannot be frozen until those builds finish.
+M004 of the integrated `d91f2fd63c` candidate completes all four phases and
+passes independent execution review: full M8192 projection, 160 ordered warm
+rankings, actual 14 preloads (38,185,000 ns), clean source/module/runtime seals
+and all clock guards. Parent/post cold is **48.770427983 / 23.772869327 s**;
+public restore is 14.890402 s and first ranking 2.991855 s. There is no material
+latency improvement. Mask scopes fall only from 3,934,946 to 3,857,857, showing
+that few old drains were empty. The actual state and workload remain unchanged.
+See `task18-lifecycle/.agent-files/task18-candidate-diagnostic-004/` and
+`current-M-after-batch-001/`; its append-only status erratum distinguishes the
+passing functional build from outstanding numerical acceptance.
+
+Further source work targets actual repeated work: an explicit opt-in observer
+batching policy with eager legacy behavior, and decoder admission membership
+using already exact rebound IDs. These remain isolated, unintegrated changes.
+A bounded comparator-source analysis checks whether transient substring copies
+can be avoided without changing its metering. Subsequent feasibility variants
+will use focused checks before another broad integration milestone. Numerical
+acceptance remains unsatisfied; TASK18 and its successor tasks are not done.
 
 The full aggregate and numerical acceptance gates remain outstanding. No task
 is marked done from these partial implementation batches.

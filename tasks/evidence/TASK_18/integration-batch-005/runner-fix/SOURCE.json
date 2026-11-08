@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_SOURCE_REVIEW_READY",
+  "scope": "Auxiliary future runner only; no product or frozen005 edits",
+  "original_runner": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-integration-batch-005/run.py",
+  "original_unchanged": true,
+  "files": {
+    "run.original.py": "425b7cbd76cdf95d7f680a2cd59d2686c5f4622fd9f25e51870147d4d21f7594",
+    "run.corrected.py": "01307456b6aecf264b9add01b0b0ff48e764693a77571b5cbd7d0f9da63aa964",
+    "runner.patch": "886b6af8f7577d405f712893e5c44172f5e02414c368fd8ee52aee943af894ba",
+    "test_runner.py": "17dc9e814de6a76210219ef5307de12d6159bc6334fa5f2462a8f5a0dfc436c4",
+    "WORKFLOW-ERRATUM.md": "b292e356c54d2cb7c72c17f39a326941a56511cbee0e44b0f5b8fc73a55a9805",
+    "ORIGINAL-STATUS.json": "b1d0315c9b44ca5656d930d910ad86b9ab902fe8e39d413a84972ec00bb80a0a"
+  },
+  "synthetic_tests": {
+    "command": "python3 test_runner.py",
+    "passed": 6,
+    "failed": 0,
+    "native_or_subprocess_calls": 0
+  },
+  "static": "Added lines below80/no tabs/no trailing whitespace PASS; corrected runner and tests import/compile PASS. One inherited unchanged line is80columns.",
+  "native": "NOT RUN; no active native task owned by this agent"
+}
