@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`bce9f1a62a`, including the reviewed reader/observer batch (`952ebea4ae`),
+`5b1f827887`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -372,9 +372,21 @@ R1024 (3,140,404 bytes) were published, with G/M absent. Exact failure result:
 The failure remains frozen, no retry or M diagnostic ran. Independent source
 inspection identified duplicate retained structural keys in writer planning;
 a bounded memory repair is being designed under the unchanged workload,
-wire/semantic/work quotas and32MiB scratch ceiling. The independent repair
-worktree is `task18-encoder-memory`; writer/layout indexes will reference
-shared typed records by ID, with exact fallback and bounded scratch. A bounded
+wire/semantic/work quotas and32MiB scratch ceiling. The repair uses shared typed records and bounded optional ID-only indexes
+for writer/layout deduplication, exact fallback, evictable source caches,
+charged chunk storage and a direct bounded serializer. It is integrated as
+`5b1f827887` after independent source/execution review and304 actual passing
+checks (all298 existing ordered labels plus five index cases and one numeric
+serializer oracle). Source002 product is
+`9072eb149e432a437602b2c699985e2684240d3eb30b43abe422acec3779ec40`;
+actual execution result is
+`7e91799d470de5c453c601ebcf46b39180ffbc52957ac2fc73a38d1932ff18d7`.
+Review found a missing source helper in source001; it was fixed before any
+native run. Its prepared native001 is explicitly NOT_STARTED, not a failed
+compile. The real native002 exits0 and passes all304; actual stage/readback/
+cleanup evidence remains in the independent repair worktree. All review
+findings are closed. The corrected realistic producer002 is now authorized
+under the same inputs and released prefix; G/M acceptance remains pending. A bounded
 read-only accounting of actual R reports parse retained4,669,462 bytes,
 peak4,718,686 bytes; it does not establish G/M fit. Evidence:
 `encoder-memory-001/`. No new corpus or qualification framework is introduced.
