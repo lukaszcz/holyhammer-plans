@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`8dbd1abefd`, including the reviewed reader/observer batch (`952ebea4ae`),
+`c28ea7724e`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -281,7 +281,7 @@ preserved exact streams but gave704/704 and34/34 deliveries. No assertion was
 weakened, no gain or 76-check pass is claimed, and none of its five changed
 files was merged at that point. Failures, diagnostics and source reviews remain retained in
 `observer-batching-001/`; its worktree and branch were removed after verified retention.
-A new cursor-storage repair is isolated in `task18-cursor-coalescing`:
+The later cursor-storage repair was developed in `task18-cursor-coalescing`:
 opt-in copied-byte queues can coalesce physical spans while retaining eager
 behavior, current reader record types, the strict-fewer test and complete
 observer accounting. This is a different implementation, not reacceptance
@@ -290,8 +290,21 @@ pass, including the unchanged strict-fewer exact-transcript test (653 eager
 versus two deferred deliveries). The complete11-file component, including
 normal persistence regression wiring, is integrated as `8dbd1abefd`.
 Updated core APIs require a new private reader prefix before the next
-feasibility measurement; normal005 outputs remain untouched. The normal
-build/workflow and numerical performance gates are still pending.
+feasibility measurement; normal005 outputs remain untouched. Normal regression wiring for the
+existing capture33 and MePo25 runners is integrated as `c28ea7724e` after
+independent delta review. The merged cursor/wiring worktree and branch were
+removed after231 files were read back and retained as immutable replay
+hardlinks. The new13-source prefix preparation passes source review: only
+four core outputs change. Actual export/link/zero plus five restart checks
+pass independent execution review (`coalesced-reader-prefix-001/`). M008
+also passes all four phases and independent review on the same8192/160
+workload with legacy V1 state: parent/post cold **46.896003899 /
+21.866422944 s**, restore14.396588 s and first ranking3.099089 s. Mask
+scopes fall from3857857 to1988822 while ordinary scopes remain279.
+This single diagnostic is not full latency acceptance. Evidence:
+`task18-lifecycle/.agent-files/task18-candidate-diagnostic-008/` and
+`current-M-after-batch-005/`. Normal build/workflow and numerical gates
+remain pending.
 
 M005 measures A92's independently reviewed membership and private-budget
 fixes using the existing qualified reader prefix and unchanged fixed workload.
@@ -324,7 +337,22 @@ writer remains unchanged until compatibility coverage passes. Architecture
 approval is not source, execution or performance acceptance. The fixed first
 compiler/V1 checkpoint passes195/195 unchanged legacy checks and independent
 review (`structured-codec-001/CHECKPOINT-001-REVIEW.md`); v2 certificate,
-preflight and admission integration remain under implementation. The encoder
+preflight and admission have since been connected to outer02 dispatch.
+Full source review found five fix groups: a contradictory mixed-descriptor
+positive fixture, an optional feature cache outside shared scratch, two late
+array charges, late untrusted-arity planning charges and uncharged raw stamps.
+All five groups are corrected and independently reviewed. Public V2 native
+execution passes all294 assertions, including the unchanged202-check legacy/
+encoder prefix, compatibility, resource-bound, cancellation, Context.restore
+and namespace ABA cases. The first execution's incomplete NB baseline failed
+its strong rank oracle; the fixture now supplies the actual complete captured
+fact universe, and the unchanged rank assertion passes. Both executions remain
+retained. The final public result is
+`98d85ce47810007088e2f612e89614e06d336ef70e3ac835d57284f9f9fcd643`;
+independent execution review approves that functional scope in
+`structured-codec-001/PUBLIC-EXECUTION-REVIEW.md`. Integration with the captured
+metadata prefix, the public default V2 writer and realistic-state performance
+remain pending. No timing gain or TASK18 completion is claimed. The encoder
 component passes202 checks (195 legacy plus seven encoder) and independent
 source/execution review; its exact fragment is integrated in the isolated
 codec worktree. Its detached implementation worktree was removed after63

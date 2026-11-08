@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-08T19:09:50.389762+00:00",
+  "scope": "One actual24-module binding and four serial M008 phases; stop on failure",
+  "source_revision": "c28ea7724e588affb1db70a860fb7408e2949f37",
+  "source_sha256": "985b0f25370c8156a054bdf48c9fa3acff068c0dc34e5b1f5327e28c638b2fc5",
+  "source_review_sha256": "fcd35128fdb1d4d559305c6e492c30f67994e15143f3b6f43ada3fae60eae6cb",
+  "prefix_release": "task18-coalesced-reader-runtime-001/RESULT.json 0fb437f1aaf727bd853be24f2c034eb3aeda2e573c17dfd636bd55fc2b4922e4",
+  "native_lane": "exclusive, empty",
+  "limits": "unchanged4GiB/GC1/600s, same fixedstate/workload and guards",
+  "acceptance": "queued reader feasibility with V1 state only; no fullTask18 acceptance"
+}
