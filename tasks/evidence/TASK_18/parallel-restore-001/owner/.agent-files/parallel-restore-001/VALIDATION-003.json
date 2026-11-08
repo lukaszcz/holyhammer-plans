@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "build_exit": 0,
+  "run_exit": 0,
+  "ok_checks": 574,
+  "existing_checks": 560,
+  "new_checks": 14,
+  "new_check_labels": [
+    "full numeric acquisition runs once in its calling thread",
+    "full overlapping numeric compilation preserves exact baseline",
+    "full preparation failure does not demand acquisition",
+    "full numeric failure still finishes caller acquisition",
+    "full worker error precedes the completed caller error",
+    "full acquisition errors return without publishing a capture",
+    "full acquisition checks freshness after joining numeric work",
+    "empty full preparation retains generic caller acquisition",
+    "learning load controls skip setup before file acquisition",
+    "public full initialization retains caller callback demand",
+    "failed fresh file restore preserves completed publication",
+    "fresh file restore matches sequential full ranking",
+    "warm file restore reuses the completed full baseline",
+    "failed warm file restore preserves loaded publication"
+  ],
+  "source_files_sha256": {
+    "src/holyhammer/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "src/holyhammer/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "src/holyhammer/holyHammer.sml": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea",
+    "src/holyhammer/nb-test/selftest.sml": "16b2f35e422649fca75f977d0ea95f1c48da9c4145de51cd7cf30767a56fa595"
+  },
+  "source_patch_sha256": "aae243f8ddb28390a6242f3e861ff39724a40c42288fa12b43cff75405dc02dc",
+  "runtime": "A bf5745860d, bin/hol.state full heap, maxheap4096, GC1; entry/direct identities and exact commands in native-003/INPUTS.json",
+  "load_provenance": "native-003/LOAD_ORDER.json; own staged hhNBData FIRST and holyHammer NEXT normal metadata",
+  "evidence": "native-003 logs/resources/actual stage/metadata/RESULT.json retained; task-owned /tmp stage removed after exact readback",
+  "prior_failures": "native-001 and native-002 preserved unchanged; FIX002 predicate precedence and FIX003 exact boundary generation independently approved",
+  "limitations": "Focused functional checks only; no timing improvement or whole-task acceptance claim. Integration remains root-owned.",
+  "native_lane": "released immediately after run exit; no active native jobs"
+}

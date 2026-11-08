@@ -1,0 +1,21 @@
+{
+  "prepared_utc": "2026-11-08T10:46:45.674455+00:00",
+  "working_directory": "/tmp",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-reuse/E/native001/resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "env",
+    "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR=/tmp",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-reuse/E/native001/driver.sh"
+  ],
+  "product_sha256": "5b559f5470a8afd8f1065555c62e8b0d10b3edba31d87647a90b48ac2935ae5d",
+  "native_execution": "not started"
+}

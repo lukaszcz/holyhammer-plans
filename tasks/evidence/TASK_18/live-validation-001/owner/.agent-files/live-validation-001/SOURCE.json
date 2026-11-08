@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_FROZEN_FOR_REVIEW; NATIVE_UNRUN",
+  "baseline": "f46c352c28 current-source overlay",
+  "files": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "a81bcc06ee69976524f426b9f6726c0425c96cf1c016fe215a9b5ef28400bd70",
+      "base_sha256": "8ade0c0d801f94aeb7a4c3393aef46c7228fdf5ba75afa9d4033c9f979cf76b7"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "ef1cb99e92905c668941ac423d3dc1568129df37454002b7271619583b4db0b0",
+      "base_sha256": "a3a64dd436c4d654519650f6e50c29ba4ca4253b1d4fe3d35cd50c73dbe7cebb"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "bd67fc891605f41ae81978fd3d8e4998eb20d77ef7d8678b69d37b5acf50f20c",
+      "base_sha256": "5936c7e106bb54b3ae1a97460de759c845f257a0fb84756d8d5de68d41c965c0"
+    }
+  ],
+  "patch_sha256": "288a7a01da1979fa8367518fc2322faf47bdeee17264d8c39eeafffeb16dc92d",
+  "patch_lines": 497,
+  "static_checks": {
+    "whitespace": "PASS",
+    "changed_lines_under_80": "PASS",
+    "existing_fixture_injection_anchors": "PASS",
+    "identity_reuse_owned_decode_range_unchanged": "PASS"
+  },
+  "added_assertion_sites": 11,
+  "native_tests": "UNRUN; existing 140 assertions and additions prepared only",
+  "public_ABI": "UNCHANGED",
+  "runtime_global_cache": "NONE"
+}

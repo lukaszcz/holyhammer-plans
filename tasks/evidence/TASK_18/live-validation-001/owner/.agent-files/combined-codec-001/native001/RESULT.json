@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "native_exit": 0,
+  "assertions": 158,
+  "old_assertions": 140,
+  "live_assertions": 11,
+  "identity_assertions": 7,
+  "combined_product_sha256": "1e3a0c2dd96d195cd2abd8551ca99d4a5ae6697b1d0c825cff7c766942685b53",
+  "combined_tests_sha256": "0867fe0557eae4cfced6a44b62601add394c9adcac944b35039c0cde1f2dafc4",
+  "merge_receipt_sha256": "05bd80c063e2331cb07f3640f083580c2aa28bcb40a25c14c659b8032fe32ece",
+  "stage_verified": true,
+  "stage_manifest_sha256": "131ff86220ce66f44e401dbb1b366327561b70a2f29e6928c31595c44c707002",
+  "actual_transformed_D_sha256": "72d8f5fbf6dd202fd92a7a84557cfb0a943f633cc99c860245ccf9eecbea7192",
+  "actual_stage_selftest_sha256": "0867fe0557eae4cfced6a44b62601add394c9adcac944b35039c0cde1f2dafc4",
+  "log_sha256": "7e586662c7f6070b2c47528ebae0b6821464a2fd92c3b781e489818019e91591",
+  "resources_sha256": "014e41cc699b716ef3db8a6f2b49589d38175aff08cd66feccb347c9787944f4",
+  "input_runtime_guards": "PASS before/after",
+  "original_151_source_evidence": "UNCHANGED",
+  "resources": {
+    "User time (seconds)": "13.09",
+    "System time (seconds)": "2.21",
+    "Elapsed (wall clock) time (h:mm:ss or m:ss)": "0:15.09",
+    "Maximum resident set size (kbytes)": "1353604"
+  },
+  "scope": "Combined live memo+identity reuse; not Counts/broad integration/performance evidence",
+  "native_lane": "released"
+}

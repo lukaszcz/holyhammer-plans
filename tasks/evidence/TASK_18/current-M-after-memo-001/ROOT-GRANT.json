@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-08T11:34:15.500458+00:00",
+  "source_revision": "9737b3fe3268cf8486df6913c089718166c790f2",
+  "source_review": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-candidate-diagnostic-002/SOURCE-REVIEW.md",
+  "source_review_sha256": "d1b091388517eca5d2b8a498f92f52b823274a5558a2cf4b512892af2813d916",
+  "authorization": "Bind once, then execute exactly role-state, role-export, M-diagnostic, M-verification in the recorded order; sole native lane; stop first failed started phase; no retry.",
+  "scope": "DIAGNOSTIC ONLY. Broad integration remains incomplete. No reference sampling, producer, prefix qualification, profile, or acceptance claim.",
+  "validation": "Reviewed 574 restore and 158 combined codec checks passed; full nonempty M public-path integration and measured costs are the purpose of this run.",
+  "limits": "Existing recorded 4 GiB heap, one GC thread, 600s per process and 8 GiB resource floors unchanged; source/runtime/input freeze maintained until exit."
+}

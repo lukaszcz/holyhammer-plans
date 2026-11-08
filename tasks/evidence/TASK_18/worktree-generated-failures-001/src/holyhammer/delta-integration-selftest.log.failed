@@ -1,0 +1,25 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+multi-owner duplicate and new proof are retained ...                         OK
+real filesystem saves and validates the grouped snapshot ...                 OK
+filesystem roundtrip preserves complete owner data ...                       OK
+exact learned counts match an independent in-memory oracle ...               OK
+selector ranking equals both in-memory and replay oracles ...                OK
+malformed load preserves the installed and saved state ...                   OK
+invalid save validation preserves the prior generation ...                   OK
+pre-publication failure preserves the old snapshot ...                       OK
+post-publication failure leaves a complete reset snapshot ...                OK
+reset projection restores baseline and fences stale updates ...              OK
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+poly: : error: Value or constructor (new_theory) has not been declared
+Found near new_theory "Task17Restart"
+error in quse /tmp/hh-delta-restart.LA0C7wQ1/restartSelftest.sml : Fail "Static Errors"
+error in load restartSelftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

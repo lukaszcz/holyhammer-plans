@@ -1,0 +1,29 @@
+{
+  "modules": {
+    "holyHammer": {
+      "first_dependencies": [
+        "hhNBData"
+      ],
+      "before_sha256": "92aec7a27dd17017548bcbf00da52aecca8a1087bc0d5e57b5f5569bd9816806",
+      "loaded_sha256": "9d9b6cceb31d95afb7b0297fbbbadc7c2aedb63343cae1508b0946c528ef12a2",
+      "source": "/tmp/task18-parallel-nb-003-hntrq1yv/holyHammer.sml",
+      "source_sha256": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea"
+    },
+    "selftest": {
+      "first_dependencies": [
+        "hhNBData",
+        "holyHammer"
+      ],
+      "before_sha256": "5ffcfa1b7b7a5297f89c3ead9e27a1736cce7482cc673dc356e41d324a0d436e",
+      "loaded_sha256": "75f75276acb8b1f6175e6f77f47ee9a47c66f03c37ac8090983ca4191060f058",
+      "source": "/tmp/task18-parallel-nb-003-hntrq1yv/selftest.sml",
+      "source_sha256": "16b2f35e422649fca75f977d0ea95f1c48da9c4145de51cd7cf30767a56fa595"
+    },
+    "hhNBData": {
+      "normal_metadata_sha256": "9aa0bef19b1541fde450eb02b46ff48fca25c1da9880997a68a6e869c9828b32",
+      "source": "/tmp/task18-parallel-nb-003-hntrq1yv/hhNBData.sml",
+      "source_sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619"
+    }
+  },
+  "rule": "Captured004 normal metadata plus first-load prefixes; Meta caches module basenames. Stage hhNBData and holyHammer therefore precede all A consumers."
+}

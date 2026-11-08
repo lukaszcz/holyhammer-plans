@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "passing_checks": 147,
+  "new_identity_reuse_checks": 7,
+  "expected_checks": 147,
+  "source_readback_matches": true,
+  "stage_verified": true,
+  "stage_bytes": 322733,
+  "original_temp_stage_removed": true,
+  "scope": "Single existing delta-codec-test fixture run, reviewed identity001 source; no broad build/profile/qualification.",
+  "formal_source_review": "ReviewerB source-approved identity001, no findings; reviewed product/test hashes in source-identity.json",
+  "runtime_recorded_identities_unchanged": true,
+  "native_lane_released": true
+}

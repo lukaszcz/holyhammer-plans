@@ -3,8 +3,9 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`f46c352c28`, including the reviewed reader/observer batch (`952ebea4ae`)
-and its independently reviewed interrupt-fixture repair. Earlier fixes
+`9737b3fe32`, including the reviewed reader/observer batch (`952ebea4ae`),
+interrupt-fixture repair (`f46c352c28`), compatible identity reuse
+(`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
 decoder spans and Context/NB behavior. Their combined candidate passes 255 focused
 renderer/normalization checks, 117 codec checks, 10 delta-integration checks,
@@ -103,7 +104,7 @@ verified and removed. See `RELOCATION-owner-003.json`, the source-overlay
 archive receipt and `REVIEW-003.md`. The failed aggregate remains a failure;
 its rerun is batched with the remaining performance changes.
 
-The new paired diagnostic at
+The new paired diagnostic of source `952ebea4ae` at
 `task18-lifecycle/.agent-files/task18-paired-runtime-plan-001/` completed all
 nine predeclared phases with independent semantic/arithmetic review. Reference
 E reports parent/post-load cold **37.511584266 / 10.231235647 s**; candidate
@@ -117,6 +118,59 @@ loader, bound source revision and frozen execution interval; the post-run
 metadata audit is explicitly an inference, not a historical per-module load
 trace or a retroactive seal. These are diagnostic timings with a remaining
 performance failure, not replacement 512/66 acceptance evidence.
+
+Compatible identity reuse is integrated as `bf5745860d` after independent
+source/execution review and 147 passing codec checks (140 existing, seven
+new). Full validation still precedes reuse of unchanged saved/subject/document
+strings; changed components follow the original reconstruction path.
+Evidence and actual compiled-stage bytes are retained in `identity-reuse-001/`;
+the implementation worktree and branch were removed after verified retention.
+Private restore overlap passes independent source/execution review and all
+574 checks (560 existing, 14 new). Public acquisition callbacks retain their
+sequential order; only the internal file decoder overlaps pure numeric work,
+with all workers joined before publication. An earlier test-parentheses error
+and an existing large fixture allocation failure remain retained; the final
+fixture builds exactly the same 67,108,865-byte input in bounded chunks under
+the unchanged 4 GiB cap. Evidence is in `parallel-restore-001/`.
+
+The bounded live-constructor memo passes its 151 focused checks and, after
+merging identity reuse, all 158 combined checks. Independent review verifies
+the exact merged source and execution. The memo is decoder-local; all old
+readbacks, precharges, neutral validation and context checks remain. Evidence
+is in `live-validation-001/`. Both implementation worktrees and branches were
+removed after source, review and native-history retention/readback.
+
+The four-phase candidate-M diagnostic at
+`task18-lifecycle/.agent-files/task18-candidate-diagnostic-002/` completed and
+passes independent execution review against source `9737b3fe32`. The binder
+sealed the actual 24 files for six HH modules before the new candidate image.
+All 8,192 restored observations, 160 ordered warm rankings and 279 scopes pass.
+Parent/post-load cold is **49.711733853 / 24.590010259 s**; public restore is
+14.559631 s, first ranking 2.761415 s and charged imports 7.190694 s. This is
+essentially unchanged performance, not a passing comparison or acceptance.
+
+The independently reviewed four-phase diagnostic profile at
+`task18-lifecycle/.agent-files/task18-coarse-restore-profile-003/` also passes
+full M semantics. Its eight exclusive buckets total 14.772453 s: row validation
+5.810832 s, active projection 2.273294 s, inert projection 0.443374 s, counts
+0.099544 s, source keys 0.086947 s, outer IO/CRC 0.513149 s, inner framing/CRC
+0.493434 s and owner/model/context work 5.051879 s. Separate inclusive windows
+measure serial preparation 2.279719 s, numeric work 1.529933 s and attachment
+0.828939 s; these are not additive buckets. Numeric work overlaps the second
+CRC by 0.088759 s and finishes before inner decoding. Goal scope validation
+accounts for only 0.135409 s, so a scope-summary optimization is not justified.
+The constructor memo reaches its private indexing budget and then disables;
+its safety checks pass, but no latency improvement is established.
+
+A private clock change is independently source-approved and undergoing focused
+native validation. Nested positive-mask boundaries keep their ownership and
+cleanup checks while avoiding clock reads that cannot change either accounting
+predicate. The accounting union and all task thresholds remain unchanged.
+A changed embedded clock requires a new paired reference/candidate diagnostic;
+unchanged FFI and dependency evidence will be reused.
+
+The full aggregate and numerical acceptance gates remain outstanding. No task
+is marked done from these partial implementation batches.
 
 The unused
 `task18-tests` worktree was removed after integration and verified retention

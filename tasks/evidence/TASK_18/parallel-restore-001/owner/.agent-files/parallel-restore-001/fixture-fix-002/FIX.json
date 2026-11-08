@@ -1,0 +1,16 @@
+{
+  "change": "Parenthesize existing bool predicate on RHS of full_acquire_owned assignment; test-only, intended predicate unchanged.",
+  "before_test_sha256": "322b71e539c69d92a1ef6d078c99aaa4489d05accfdf1d21c426e221aed57075",
+  "after_test_sha256": "2e183c7ce8d814c786421b7ff0eea70b28b4954afb44e8a0128f0e3895ebfe8e",
+  "product_files_unchanged": {
+    "src/holyhammer/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "src/holyhammer/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "src/holyhammer/holyHammer.sml": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea"
+  },
+  "prior_preparation": "../PREPARATION-001.json",
+  "current_preparation": "../PREPARATION.json",
+  "failed_evidence": "../native-001 (unchanged)",
+  "assignment_audit": "All seven new assignment sites inspected; only full_acquire_owned combined assignment and andalso without grouping. Others end at semicolon/closing callback or assign a bool literal.",
+  "checks": "Added-line whitespace/80 columns PASS; existing/new expect labels unchanged. No native retry. Expected 560+14=574 remains pending.",
+  "patch": "fixture.patch"
+}

@@ -1,0 +1,326 @@
+--- a/src/holyhammer/hhNBData.sig
++++ b/src/holyhammer/hhNBData.sig
+@@ -15,6 +15,19 @@
+   val make_full :
+     {context : hhLearnDelta.context, facts : (string * Thm.thm) list,
+      definitions : string list} -> library * (string * int list) list
++  (* Prepare all HOL-derived inputs serially, then overlap pure numeric
++     compilation (bound 6) with acquire IN THE CALLER THREAD. The caller
++     serializes HOL/namespace mutation; acquire must not mutate HOL or
++     selector caches or retain background work. Every started branch joins
++     before return/failure; a worker error precedes a caller error, following
++     smlParallel.fork_join. Fork startup failure does not demand acquire.
++     Context freshness is checked after the join; publication remains the
++     caller's responsibility. make_full retains its original demand/error
++     order. *)
++  val make_full_acquiring :
++    {context : hhLearnDelta.context, facts : (string * Thm.thm) list,
++     definitions : string list} -> (hhLearnDelta.context -> 'a) ->
++    (library * (string * int list) list) * 'a
+   (* The equivalence predicate is a trusted caller-supplied witness and must
+      not ignore relevant changes. Production uses only the private service
+      token comparison, with context/payload mutation serialized. Preserves
+--- a/src/holyhammer/hhNBData.sml
++++ b/src/holyhammer/hhNBData.sml
+@@ -240,12 +240,30 @@
+ 
+ (* The caller supplies the complete ordered, current binding capture. Its
+    features are extracted once here and shared with the public kNN leg. *)
+-fun make_full {context, facts, definitions} =
+-  let val prepared = prepare_inputs
+-        {context = context, inputs = Captured, facts = facts,
+-         definitions = definitions}
++fun prepare_full {context, facts, definitions} = prepare_inputs
++  {context = context, inputs = Captured, facts = facts,
++   definitions = definitions}
++fun make_full args =
++  let val prepared = prepare_full args
+       val baseline = hhNB.compile_indexed_bounded 7 (#training prepared)
+   in (finish prepared baseline, #rows prepared) end
++
++fun make_full_acquiring args acquire =
++  let
++    val snapshot = Context.snapshot ()
++    val generation = Context.mutation_serial ()
++    val prepared = prepare_full args
++    (* Resolver closures belong to the caller. Indexed compilation only
++       consumes the frozen numeric inputs and never invokes those closures. *)
++    val training = #training prepared
++    val (baseline, acquired) = smlParallel.fork_join
++      (fn () => hhNB.compile_indexed_bounded 6 training)
++      (fn () => acquire (#context prepared))
++    val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) andalso
++      generation = Context.mutation_serial () andalso
++      PolyML.pointerEq (snapshot,Context.snapshot ()) then () else
++        raise ERR "make_full_acquiring" "capture environment changed"
++  in ((finish prepared baseline, #rows prepared), acquired) end
+ 
+ fun prepare_current_with {compatibility, schema, rows, existing_context} =
+   let
+--- a/src/holyhammer/holyHammer.sml
++++ b/src/holyhammer/holyHammer.sml
+@@ -578,7 +578,7 @@
+ fun mash_fresh view = if mash_current view then () else
+   raise ERR "mash" "captured theorem inventory is stale"
+ 
+-fun mash_initialize_fresh acquire =
++fun mash_initialize_fresh parallel_restore acquire =
+   Thread_Attributes.uninterruptible (fn _ => fn () =>
+     let
+       val snapshot = Context.snapshot ()
+@@ -611,8 +611,16 @@
+       val (delta_context, commit) = hhNBData.reserve_context
+         {compatibility = "holyHammer.nb/session-v1",
+          schema = "mlFeature.sfea_of_goal/true", facts = facts}
+-      val (library, rows) = hhNBData.make_full
++      val inputs =
+         {context = delta_context, facts = facts, definitions = definitions}
++      (* Only the private file decoder may run before numeric setup finishes.
++         Public acquisition callbacks retain their sequential demand order. *)
++      val (library, rows, restored) = if parallel_restore then
++          let val ((library,rows),state) =
++            hhNBData.make_full_acquiring inputs acquire
++          in (library,rows,SOME state) end
++        else let val (library,rows) = hhNBData.make_full inputs
++          in (library,rows,NONE) end
+       (* make_full has one row per distinct qualified saved-document name.
+          Reuse the NB baseline's identical document frequencies; retain the
+          general calculation if that invariant ever stops holding. *)
+@@ -622,7 +630,8 @@
+           mlFeature.learn_tfidf_symfreq_nofilter population frequencies
+         else mlFeature.learn_tfidf rows
+       val data = (weights, rows)
+-      val state = acquire delta_context
++      val state = case restored of NONE => acquire delta_context
++        | SOME state => state
+       val _ = guard_retained state
+       val _ = check ()
+       val _ = publication_epochs state
+@@ -661,13 +670,14 @@
+       val _ = lineage_epochs := marks
+     in () end) ()
+ 
+-fun mash_initialize acquire =
++fun mash_initialize_with parallel_restore acquire =
+   Thread_Attributes.uninterruptible (fn _ => fn () =>
+     (rebase_live_context ();
+      case !previous_mash of
+         SOME (view as {snapshot, namespace, pool, context, library,
+                        state = _, model = _, resolve}) =>
+-          if not (mash_current view) then mash_initialize_fresh acquire
++          if not (mash_current view) then
++            mash_initialize_fresh parallel_restore acquire
+           else let
+             val state = acquire (hhNBData.context library)
+             val _ = guard_retained state
+@@ -685,7 +695,9 @@
+             val _ = published_delta := published
+             val _ = lineage_epochs := marks
+           in () end
+-      | NONE => mash_initialize_fresh acquire)) ()
++      | NONE => mash_initialize_fresh parallel_restore acquire)) ()
++
++fun mash_initialize acquire = mash_initialize_with false acquire
+ 
+ fun mash_view () =
+   let
+@@ -1240,7 +1252,8 @@
+             val _ = replacing_learning := true
+             val outcome = Exn.capture (fn () =>
+               if List.exists (fn x => x = "mash" orelse x = "mesh") methods
+-              then mash_initialize acquire else nb_initialize acquire) ()
++              then mash_initialize_with true acquire
++              else nb_initialize acquire) ()
+             val _ = replacing_learning := false
+             val _ = Exn.release outcome
+             val (context, stored) = valOf (!loaded)
+--- a/src/holyhammer/nb-test/selftest.sml
++++ b/src/holyhammer/nb-test/selftest.sml
+@@ -268,6 +268,96 @@
+       {context=full_context,facts=[("unused",unused_captured_theorem)],
+        definitions=[]})) = SOME "stale captured theorem: unused")
+ in () end
++(* Full preparation keeps HOL work in this thread. The new acquisition API
++   overlaps only indexed numeric compilation and returns no partial library. *)
++val full_acquire_args = {context=full_context,facts=ordered_full_facts,
++                        definitions=map #1 ordered_full_facts}
++val full_acquire_thread = Thread.self ()
++val full_acquire_calls = ref 0
++val full_acquire_owned = ref true
++val ((acquired_full_library,acquired_full_rows),acquired_full_value) =
++  hhNBData.make_full_acquiring full_acquire_args (fn ctx =>
++    (full_acquire_calls := !full_acquire_calls+1;
++     full_acquire_owned := (Thread.equal (Thread.self (),full_acquire_thread)
++       andalso PolyML.pointerEq (ctx,full_context));
++     "caller result"))
++val _ = expect "full numeric acquisition runs once in its calling thread"
++  (!full_acquire_calls=1 andalso !full_acquire_owned andalso
++   acquired_full_value="caller result" andalso
++   acquired_full_rows=ordered_full_rows)
++val acquired_full_model = hhNBData.empty acquired_full_library
++val original_full_model = hhNBData.empty ordered_full_library
++val acquired_full_stats = hhNB.baseline_statistics
++  (hhNBData.baseline acquired_full_library)
++val _ = expect "full overlapping numeric compilation preserves exact baseline"
++  (hhNB.population acquired_full_model=hhNB.population original_full_model
++   andalso #population acquired_full_stats= #population ordered_full_stats
++   andalso aiLib.dlist (#frequencies acquired_full_stats)=
++     aiLib.dlist (#frequencies ordered_full_stats)
++   andalso List.all (fn name =>
++     hhNB.counts acquired_full_model name=hhNB.counts original_full_model name)
++     (map #1 ordered_full_rows) andalso
++   List.all (fn (_,features) => let
++     val query = {pool=map #1 ordered_full_rows @ ["missing","full-a"],
++       goal_features=map (fn f => (f,1.0)) features,n=5}
++   in hhNB.rank acquired_full_model query=hhNB.rank original_full_model query
++   end) ordered_full_rows)
++val full_prepare_called = ref false
++val full_prepare_failure = captured_input_error (fn () => ignore
++  (hhNBData.make_full_acquiring
++    {context=full_context,facts=("full-a",Thm.REFL boolSyntax.T)::full_facts,
++     definitions=map #1 full_facts}
++    (fn _ => full_prepare_called := true)))
++val _ = expect "full preparation failure does not demand acquisition"
++  (not (!full_prepare_called) andalso
++   full_prepare_failure=SOME "captured statement differs: full-a")
++val full_bad_numeric_args = {context=full_context,facts=duplicate_full_facts,
++                            definitions=map #1 duplicate_full_facts}
++val full_numeric_called = ref false
++val full_numeric_failure = captured_input_error (fn () => ignore
++  (hhNBData.make_full_acquiring full_bad_numeric_args
++    (fn _ => full_numeric_called := true)))
++val _ = expect "full numeric failure still finishes caller acquisition"
++  (!full_numeric_called andalso full_numeric_failure=
++   SOME "duplicate candidate name or statement identity")
++val full_both_called = ref false
++val full_both_failure = captured_input_error (fn () => ignore
++  (hhNBData.make_full_acquiring full_bad_numeric_args
++    (fn _ => (full_both_called := true; raise Fail "full caller"))))
++val _ = expect "full worker error precedes the completed caller error"
++  (!full_both_called andalso full_both_failure=
++   SOME "duplicate candidate name or statement identity")
++val full_capture_count = hhNBData.capture_count ()
++val full_callback_failure =
++  ((hhNBData.make_full_acquiring full_acquire_args
++      (fn _ => raise Fail "full acquire"); false)
++   handle Fail "full acquire" => true)
++val full_callback_interrupt =
++  ((hhNBData.make_full_acquiring full_acquire_args
++      (fn _ => raise Interrupt); false) handle Interrupt => true)
++val _ = expect "full acquisition errors return without publishing a capture"
++  (full_callback_failure andalso full_callback_interrupt andalso
++   hhNBData.capture_count ()=full_capture_count)
++fun full_stale_acquire mutation = let
++  val snapshot = Context.snapshot ()
++  val outcome = captured_input_error (fn () => ignore
++    (hhNBData.make_full_acquiring full_acquire_args
++      (fn _ => mutation snapshot)))
++  val _ = Context.restore snapshot
++in outcome=SOME "capture environment changed" end
++val _ = expect "full acquisition checks freshness after joining numeric work"
++  (full_stale_acquire (fn _ => Context.Data.write context_slot_a 19) andalso
++   full_stale_acquire Context.restore andalso
++   hhNBData.capture_count ()=full_capture_count)
++val empty_full_calls = ref 0
++val ((empty_acquired,empty_acquired_rows),empty_acquired_value) =
++  hhNBData.make_full_acquiring
++    {context=full_context,facts=[],definitions=[]}
++    (fn _ => (empty_full_calls := !empty_full_calls+1; 37))
++val _ = expect "empty full preparation retains generic caller acquisition"
++  (!empty_full_calls=1 andalso empty_acquired_value=37 andalso
++   null empty_acquired_rows andalso
++   null (hhNB.names (hhNBData.baseline empty_acquired)))
+ (* General callers may supply repeated document keys. Such data is not the
+    one-document-per-name full capture and must use the original row path. *)
+ val duplicate_docs = [{identity="shared",features=[1]},
+@@ -1078,8 +1168,13 @@
+       name_bytes = #name_bytes revision_limits + 1}))
+ val limit_rejected = let
+   val before_count = hhNBData.capture_count ()
+-  val oversized = CharVector.tabulate
+-    (#name_bytes revision_limits + 1, fn _ => #"x")
++  val n = #name_bytes revision_limits + 1
++  val chunk = CharVector.tabulate (1048576, fn _ => #"x")
++  val oversized = String.concat
++    (List.tabulate (n div size chunk, fn _ => chunk) @
++     [String.substring (chunk,0,n mod size chunk)])
++  val _ = if size oversized = n then () else
++    raise Fail "revision limit fixture size"
+   val (_, commit) = hhNBData.reserve_context
+     {compatibility = oversized, schema = "test", facts = []}
+   val failed = (commit (); false) handle HOL_ERR _ => true
+@@ -1112,3 +1207,74 @@
+ val _ = hhNBData.revision_usage ()
+ val _ = expect "revision history does not retain discarded snapshots"
+   (not (isSome (!discarded_key)))
++
++(* Exercise the private restore mode through its actual public file boundary.
++   Keep these publication-changing cases after the existing model fixtures. *)
++val _ = let
++  val path = OS.FileSys.tmpName ()
++  val original = Context.snapshot ()
++  fun write bytes = let val output = BinIO.openOut path in
++    BinIO.output (output,Byte.stringToBytes bytes); BinIO.closeOut output end
++  fun load methods = holyHammer.hh_learning_load
++    {path=path,recorder=NONE,methods=methods}
++  fun loaded_empty result = case result of
++      holyHammer.LearningLoaded {observations=0,active=0,inactive=0} => true
++    | _ => false
++  fun load_failed result = case result of
++      holyHammer.LearningLoadError _ => true | _ => false
++  val outcome = Exn.capture (fn () => let
++    val captures = hhNBData.capture_count ()
++    val skipped = holyHammer.hh_learning_load
++      {path=path ^ ".missing",recorder=NONE,methods=["knn","mepo"]}
++    val missing = holyHammer.hh_learning_load
++      {path=path ^ ".missing",recorder=NONE,methods=["mesh"]}
++    val _ = expect "learning load controls skip setup before file acquisition"
++      ((case skipped of holyHammer.LearningSkipped => true | _ => false)
++       andalso (case missing of holyHammer.LearningMissing => true | _ => false)
++       andalso hhNBData.capture_count ()=captures)
++    val _ = Context.Data.write context_slot_a 1001
++    val caller = Thread.self ()
++    val calls = ref 0
++    val owned = ref true
++    val _ = holyHammer.mash_initialize (fn ctx =>
++      (calls := !calls+1; owned := Thread.equal (Thread.self (),caller);
++       hhLearnDelta.empty ctx))
++    val reference = holyHammer.mash 8 ([],boolSyntax.T)
++    val _ = expect "public full initialization retains caller callback demand"
++      (!calls=1 andalso !owned)
++    val before_failure = Context.snapshot ()
++    val captures = hhNBData.capture_count ()
++    val dirty = holyHammer.hh_learning_dirty ()
++    val _ = write "invalid learned snapshot"
++    val _ = Context.Data.write context_slot_a 1002
++    val failed = load ["mesh"]
++    val _ = Context.restore before_failure
++    val _ = expect "failed fresh file restore preserves completed publication"
++      (load_failed failed andalso hhNBData.capture_count ()=captures andalso
++       holyHammer.hh_learning_dirty ()=dirty andalso
++       holyHammer.mash 8 ([],boolSyntax.T)=reference)
++    val bytes = hhLearnDelta.encode_snapshot NONE
++      (hhLearnDelta.empty full_context)
++    val _ = write bytes
++    val _ = Context.Data.write context_slot_a 1003
++    val captures = hhNBData.capture_count ()
++    val restored = load ["mesh"]
++    val _ = expect "fresh file restore matches sequential full ranking"
++      (loaded_empty restored andalso hhNBData.capture_count ()=captures+1
++       andalso holyHammer.mash 8 ([],boolSyntax.T)=reference andalso
++       not (holyHammer.hh_learning_dirty ()))
++    val captures = hhNBData.capture_count ()
++    val reused = load ["mash"]
++    val _ = expect "warm file restore reuses the completed full baseline"
++      (loaded_empty reused andalso hhNBData.capture_count ()=captures andalso
++       holyHammer.mash 8 ([],boolSyntax.T)=reference)
++    val _ = write "invalid learned snapshot"
++    val rejected = load ["mash"]
++    val _ = expect "failed warm file restore preserves loaded publication"
++      (load_failed rejected andalso hhNBData.capture_count ()=captures andalso
++       holyHammer.mash 8 ([],boolSyntax.T)=reference andalso
++       not (holyHammer.hh_learning_dirty ()))
++  in () end) ()
++  val _ = Context.restore original
++  val _ = OS.FileSys.remove path
++in Exn.release outcome end

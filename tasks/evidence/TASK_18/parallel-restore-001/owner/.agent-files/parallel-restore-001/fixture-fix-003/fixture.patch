@@ -1,0 +1,18 @@
+--- a/src/holyhammer/nb-test/selftest.sml
++++ b/src/holyhammer/nb-test/selftest.sml
+@@ -1168,8 +1168,13 @@
+       name_bytes = #name_bytes revision_limits + 1}))
+ val limit_rejected = let
+   val before_count = hhNBData.capture_count ()
+-  val oversized = CharVector.tabulate
+-    (#name_bytes revision_limits + 1, fn _ => #"x")
++  val n = #name_bytes revision_limits + 1
++  val chunk = CharVector.tabulate (1048576, fn _ => #"x")
++  val oversized = String.concat
++    (List.tabulate (n div size chunk, fn _ => chunk) @
++     [String.substring (chunk,0,n mod size chunk)])
++  val _ = if size oversized = n then () else
++    raise Fail "revision limit fixture size"
+   val (_, commit) = hhNBData.reserve_context
+     {compatibility = oversized, schema = "test", facts = []}
+   val failed = (commit (); false) handle HOL_ERR _ => true

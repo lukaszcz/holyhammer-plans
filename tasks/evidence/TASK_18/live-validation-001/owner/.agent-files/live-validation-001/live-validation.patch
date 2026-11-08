@@ -1,0 +1,497 @@
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -1339,7 +1339,95 @@
+   fun spend_reference bytes used =
+     if !used < bytes div 4 then used := !used+1
+     else raise CodecFailure (Resource "reference work")
+-  fun goal arities fuel descriptors active s = let
++  datatype live_type_key = LiveVar of string
++    | LiveType of string * string * int list
++  type live_constant_key = string * string * int
++  type live_validation =
++    {type_entry : IntInf.int ->
++       ((unit -> unit) -> live_type_key option) ->
++       (live_type_key * (int * hol_type) option) option,
++     constant_entry : IntInf.int ->
++       ((unit -> unit) -> live_constant_key option) ->
++       (live_constant_key * term option) option,
++     remember_type : live_type_key -> IntInf.int -> hol_type -> int option,
++     remember_constant : live_constant_key -> IntInf.int -> term -> unit}
++  (* Optional, decoder-owned constructor results. These budgets cover cache
++     bookkeeping only; parser/validation debits still run in their original
++     places. Exhaustion or context drift permanently bypasses this cache. *)
++  fun new_live_validation current max_count max_bytes : live_validation = let
++    exception Bypass
++    val enabled = ref true
++    val steps = ref (Int.max (0,max_bytes div 8))
++    val scan = ref (Int.max (0,max_bytes))
++    val entries = ref 0 and bytes = ref 0
++    fun step () = if !steps > 0 then steps := !steps-1 else raise Bypass
++    fun text (a,b) = let
++      val _ = step ()
++      val n = Int.min (size a,size b)
++      fun chunks i = if i=n then Int.compare (size a,size b) else let
++        val amount = Int.min (2048,n-i)
++        val _ = if amount <= !scan then scan := !scan-amount
++                else raise Bypass
++        val order = Substring.compare
++          (Substring.substring(a,i,amount),Substring.substring(b,i,amount))
++      in if order=EQUAL then chunks (i+amount) else order end
++    in if PolyML.pointerEq(a,b) then EQUAL else chunks 0 end
++    fun numbers ([],[]) = EQUAL
++      | numbers ([],_) = LESS | numbers (_,[]) = GREATER
++      | numbers (a::aa,b::bb) =
++          (step (); case Int.compare(a,b) of EQUAL => numbers(aa,bb)
++             | order => order)
++    fun types (LiveVar a,LiveVar b) = text(a,b)
++      | types (LiveVar _,_) = (step (); LESS)
++      | types (_,LiveVar _) = (step (); GREATER)
++      | types (LiveType(a,b,x),LiveType(c,d,y)) =
++          (case text(a,c) of EQUAL =>
++             (case text(b,d) of EQUAL => numbers(x,y) | order => order)
++           | order => order)
++    fun constants ((a,b,i),(c,d,j)) =
++      case text(a,c) of EQUAL =>
++        (case text(b,d) of EQUAL => (step (); Int.compare(i,j))
++           | order => order)
++      | order => order
++    val type_results = ref (dempty types)
++    val constant_results = ref (dempty constants)
++    fun disable () = (enabled := false; type_results := dempty types;
++                      constant_results := dempty constants)
++    fun guard () = if !enabled then
++      if current () then true else (disable (); false) else false
++    fun optional otherwise action = if guard () then let
++      val result = action () handle Bypass => (disable (); otherwise)
++    in if guard () then result else otherwise end else otherwise
++    fun fits amount = amount >= 0 andalso
++      amount <= IntInf.fromInt (Int.max(0,max_bytes))
++    fun room amount = !entries < max_count andalso amount >= 0 andalso
++      amount <= IntInf.fromInt (max_bytes - !bytes)
++    fun account amount = (entries := !entries+1;
++                          bytes := !bytes + IntInf.toInt amount)
++    fun type_entry amount make = optional NONE (fn () =>
++      if not (fits amount) then NONE else case make step of NONE => NONE
++      | SOME key => let val found = Redblackmap.peek(!type_results,key)
++          in if guard () then SOME(key,found) else NONE end)
++    fun constant_entry amount make = optional NONE (fn () =>
++      if not (fits amount) then NONE else case make step of NONE => NONE
++      | SOME key => let val found = Redblackmap.peek(!constant_results,key)
++          in if guard () then SOME(key,found) else NONE end)
++    fun remember_type key amount native = optional NONE (fn () =>
++      if room amount then let
++        val id = !entries
++        val next = dadd key (id,native) (!type_results)
++        val _ = type_results := next
++        val _ = account amount
++      in SOME id end else NONE)
++    fun remember_constant key amount native = optional () (fn () =>
++      if room amount then let
++        val next = dadd key native (!constant_results)
++        val _ = constant_results := next
++      in account amount end else ())
++  in {type_entry=type_entry,constant_entry=constant_entry,
++      remember_type=remember_type,remember_constant=remember_constant} end
++  fun goal_with_live live arities fuel descriptors active s = let
++    val live : live_validation option = live
+     datatype rty = V of int * string
+                  | T of int * string * string * rty list * IntInf.int
+     datatype rtm = Free of string * rty | Bound of int * rty
+@@ -1386,6 +1474,9 @@
+        Constant instances are checked once; no native goal is assembled. *)
+     val native_types = Array.array
+       (if active then count else 0, NONE : hol_type option)
++    val live_type_ids = Array.array
++      (if active andalso Option.isSome live then count else 0,
++       NONE : int option)
+     fun get i = let val n = nat i in
+       if n < count then case Array.sub(recipes,n) of SOME v => v
+         | NONE => raise Fail "forward" else raise Fail "node index" end
+@@ -1417,39 +1508,76 @@
+           ([],[]) => true
+         | (x::xx,y::yy) => same_native (x,y) andalso same_args (xx,yy)
+         | _ => false)
++    (* An unfolded-node upper bound also covers key child cells and the
++       native value retained by the optional memo. Do not unfold its DAG. *)
++    fun retained_cost t names =
++      foldl (fn (s,n) => n + IntInf.fromInt (size s))
++        (64 + 64 * type_work t) names
++    fun memo_id t = let
++      val i = case t of V (i,_) => i | T (i,_,_,_,_) => i
++    in if i >= 0 andalso i < Array.length live_type_ids then
++         Array.sub(live_type_ids,i) else NONE end
++    fun memo_type t step = case t of
++        V (_,name) => (step (); SOME (LiveVar name))
++      | T (_,thy,name,args,_) => let
++          fun ids [] acc = SOME (LiveType(thy,name,rev acc))
++            | ids (t::ts) acc = (step (); case memo_id t of
++                NONE => NONE | SOME i => ids ts (i::acc))
++        in step (); ids args [] end
+     fun validate_type id t = let
+       val _ = charge ()
+-      val result = case t of
+-          V (_,n) => let
+-            val result = input_hol "type variable" (fn () => Type.mk_vartype n)
+-            val _ = if Type.is_vartype result andalso
++      val args' = case t of V _ => []
++        | T (_,_,_,args,_) => map native_type args
++      val amount = retained_cost t (case t of V (_,n) => [n]
++        | T (_,thy,name,_,_) => [thy,name])
++      val entry = case live of NONE => NONE | SOME memo =>
++        #type_entry memo amount (memo_type t)
++      val found = case entry of SOME (_,SOME result) => SOME result
++        | _ => NONE
++      val result = case found of SOME (_,native) => native | NONE =>
++        (case t of
++          V (_,n) => input_hol "type variable" (fn () => Type.mk_vartype n)
++        | T (_,thy,name,_,_) => input_hol "type constructor" (fn () =>
++            Type.mk_thy_type {Thy=thy, Tyop=name, Args=args'}))
++      (* Keep the original readback and its scan/expansion debits on hits.
++         Only the already successful kernel constructor is omitted. *)
++      val _ = case t of
++          V (_,n) => if Type.is_vartype result andalso
+               same (Type.dest_vartype result,n) then ()
+               else raise Fail "type variable readback"
+-          in result end
+-        | T (_,thy,name,args,_) => let
+-            val args' = map native_type args
+-            val result = input_hol "type constructor" (fn () =>
+-              Type.mk_thy_type {Thy=thy, Tyop=name, Args=args'})
++        | T (_,thy,name,_,_) => let
+             val _ = if Type.is_vartype result then
+                 raise Fail "type constructor readback" else ()
+             val {Thy,Tyop,Args} = Type.dest_thy_type result
+             val _ = if same (Thy,thy) andalso same (Tyop,name) andalso
+               same_args (Args,args') then ()
+               else raise Fail "type constructor readback"
+-          in result end
++          in () end
++      val shared = case found of SOME (i,_) => SOME i | NONE =>
++        (case (live,entry) of (SOME memo,SOME (key,_)) =>
++           #remember_type memo key amount result | _ => NONE)
+       val _ = Array.update (native_types,id,SOME result)
++      val _ = if Array.length live_type_ids=0 then () else
++        Array.update(live_type_ids,id,shared)
+     in () end
+     fun validate_constant thy name typ = let
+       (* Kernel ground/type matching can unfold even a cached compact type.
+          Retain the corrected saturating precharge before every such call. *)
+       val _ = charge_type typ
+       val hty = native_type typ
+-      val native = input_hol "constant" (fn () =>
+-        Term.mk_thy_const {Thy=thy,Name=name,Ty=hty})
++      val amount = retained_cost typ [thy,name]
++      val entry = case live of NONE => NONE | SOME memo =>
++        #constant_entry memo amount (fn step =>
++          (step (); Option.map (fn i => (thy,name,i)) (memo_id typ)))
++      val native = case entry of SOME (_,SOME native) => native | _ =>
++        input_hol "constant" (fn () =>
++          Term.mk_thy_const {Thy=thy,Name=name,Ty=hty})
+       val {Thy=live_thy,Name=live_name,Ty=live_type} =
+         Term.dest_thy_const native
+       val _ = if same (live_thy,thy) andalso same (live_name,name) andalso
+         same_native (live_type,hty) then () else raise Fail "constant readback"
++      val _ = case (live,entry) of (SOME memo,SOME (key,NONE)) =>
++        #remember_constant memo key amount native | _ => ()
+     in () end
+     fun node (wire, i) = let
+       val parts = map span_text (span_frames wire)
+@@ -1576,8 +1704,11 @@
+        comparator establish its term and hypothesis invariants; live symbol
+        constructors above preserve their exact requested names and types. *)
+   in () end
++  fun goal arities fuel descriptors active s =
++    goal_with_live NONE arities fuel descriptors active s
+   val goal_stats = ref (0,0,0)
+-  fun new_goal_cache arities fuel max_count max_bytes = let
++  fun new_goal_cache current arities fuel max_count max_bytes = let
++    val live = SOME (new_live_validation current max_count max_bytes)
+     fun cmp ((a,b,c),(x,y,z)) =
+       case (if a=x then EQUAL else if a then GREATER else LESS) of EQUAL =>
+       (case codec_string_compare (b,y) of EQUAL =>
+@@ -1600,7 +1731,8 @@
+          else bump_full () end
+     fun run descriptor active s = let val key = (active,descriptor,s)
+       in if contains key then bump_hit () else
+-        (bump_miss (); goal arities fuel [descriptor] active s; remember key)
++        (bump_miss ();
++         goal_with_live live arities fuel [descriptor] active s; remember key)
+       end
+     (* One active validation also proves the neutral property for the same
+        exact goal. The shared bounded cache retains both ordinary keys; if a
+@@ -1608,7 +1740,8 @@
+     fun combined source target s =
+       if contains (false,source,s) then run target true s
+       else if contains (true,target,s) then run source false s
+-      else (bump_miss (); goal arities fuel [source,target] true s;
++      else (bump_miss ();
++            goal_with_live live arities fuel [source,target] true s;
+             remember (false,source,s); remember (true,target,s))
+   in {run=run,combined=combined} end
+   fun saved goal_for active compatibility s = case fields "saved-premise" s of
+@@ -1773,6 +1906,12 @@
+   in canonical_decimal Int.maxInt original wire start (start+n) end
+   fun decode certify ctx wire = let
+     val Context {names=target_names,...} = ctx
++    val entry_environment = Context.snapshot ()
++    val entry_generation = Context.mutation_serial ()
++    fun live_current () =
++      PolyML.pointerEq(entry_environment,Context.snapshot ()) andalso
++      entry_generation=Context.mutation_serial () andalso
++      PolyML.pointerEq(entry_environment,Context.snapshot ())
+     val _ = if size wire >= 16 andalso size wire <= limit then ()
+             else raise Fail "wire length"
+     val stop = size wire - 8
+@@ -1816,7 +1955,7 @@
+     val fuel = new_work (size wire)
+     val reference_fuel = ref 0
+     val _ = goal_stats := (0,0,0)
+-    val goal_cache = new_goal_cache arities fuel 4096 33554432
++    val goal_cache = new_goal_cache live_current arities fuel 4096 33554432
+     val goal_for = #run goal_cache
+     val check_control = control_checker ()
+     val previous = ref (NONE : (int * int list) option)
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -365,6 +365,93 @@
+    D.document_counts (D.snapshot_projection after_native_failure)=
+      D.document_counts (D.snapshot_projection loaded))
+ 
++(* Different goal texts share live instances without sharing whole-goal
++   validation. Constructor counters are distinct from mandatory readbacks. *)
++val live_texts = map (fn n => D.test_goal_text
++  ([mk_var ("live_h" ^ Int.toString n,bool)],T)) [0,1,2]
++fun live_options enabled entries bytes current =
++  {enabled=enabled,entries=entries,bytes=bytes,current=current}
++fun live_run enabled texts = D.test_live_goals
++  (live_options enabled 4096 33554432 (fn () => true)) texts
++val live_plain = live_run false live_texts
++val live_shared = live_run true live_texts
++type live_counts = {types:int,constants:int,type_checks:int,
++  constant_checks:int,debits:IntInf.int list}
++fun live_checks (a:live_counts,b:live_counts) =
++  #type_checks a = #type_checks b andalso
++  #constant_checks a = #constant_checks b andalso #debits a = #debits b
++val _ = check "codec fixture: distinct goals reuse exact live instances"
++  (#types live_plain=3 andalso #constants live_plain=3 andalso
++   #types live_shared=1 andalso #constants live_shared=1 andalso
++   live_checks (live_plain,live_shared))
++val live_poly_texts = map D.test_goal_text
++  [([],mk_eq(T,T)),([],mk_eq(cache_x,cache_x)),
++   ([mk_var("live_poly_h",bool)],mk_eq(T,T))]
++val live_poly_plain = live_run false live_poly_texts
++val live_poly_shared = live_run true live_poly_texts
++val _ = check "codec fixture: polymorphic live instances keep exact keys"
++  (#constants live_poly_plain=5 andalso #constants live_poly_shared=3 andalso
++   #types live_poly_shared < #types live_poly_plain andalso
++   live_checks (live_poly_plain,live_poly_shared))
++val live_wide_type = Type.mk_vartype (String.implode
++  (List.tabulate(1024,fn _ => #"w")))
++val live_wide_var = mk_var("live_wide_x",live_wide_type)
++val live_wide_texts = map (fn n => D.test_goal_text
++  ([mk_var("live_wide_h" ^ Int.toString n,bool)],
++   mk_eq(live_wide_var,live_wide_var))) [0,1]
++val live_wide_plain = live_run false live_wide_texts
++val live_wide_small = D.test_live_goals
++  (live_options true 4096 512 (fn () => true)) live_wide_texts
++val _ = check "codec fixture: weighted live keys fall back before retention"
++  (#constants live_wide_small=2 andalso
++   live_checks(live_wide_plain,live_wide_small))
++val live_full = D.test_live_goals
++  (live_options true 1 33554432 (fn () => true)) live_texts
++val live_zero = D.test_live_goals
++  (live_options true 0 33554432 (fn () => true)) live_texts
++val _ = check "codec fixture: full live memo uses ordinary construction"
++  (#types live_full=1 andalso #constants live_full=3 andalso
++   #types live_zero=3 andalso #constants live_zero=3 andalso
++   live_checks(live_full,live_plain) andalso live_checks(live_zero,live_plain))
++val live_many = map (fn n => D.test_goal_text
++  ([mk_var("live_many" ^ Int.toString n,bool)],T))
++  (List.tabulate(10,fn i => i))
++val live_small = D.test_live_goals
++  (live_options true 4096 135 (fn () => true)) live_many
++val live_many_plain = live_run false live_many
++val _ = check "codec fixture: live bookkeeping budget falls back safely"
++  (#types live_small > 1 andalso #types live_small < #types live_many_plain
++   andalso #constants live_small=10 andalso
++   live_checks(live_small,live_many_plain))
++fun live_drift () = let
++  val pending = ref false and armed = ref true and failures = ref 0
++  fun current () = if !pending then
++    (pending := false; failures := !failures+1; false) else true
++  val _ = D.test_native_probe (fn at =>
++    if at="constant-check" andalso !armed then
++      (armed := false; pending := true) else ())
++  val result = Exn.capture (fn () => D.test_live_goals
++    (live_options true 4096 33554432 current) live_texts) ()
++  val _ = D.test_native_probe (fn _ => ())
++in case result of Exn.Res counters => !failures=1 andalso
++     #types counters=3 andalso #constants counters=3 andalso
++     live_checks(counters,live_plain)
++   | Exn.Exn e => raise e end
++val _ = check "codec fixture: live fence failure permanently disables reuse"
++  (live_drift ())
++fun live_cancel stage = let
++  val _ = D.test_native_probe
++    (fn at => if at=stage then raise Interrupt else ())
++  val result = Exn.capture (fn () => live_run true live_texts) ()
++  val _ = D.test_native_probe (fn _ => ())
++  val recovered = live_run true live_texts
++in (case result of Exn.Exn Interrupt => true | _ => false) andalso
++   #types recovered=1 andalso #constants recovered=1 andalso
++   live_checks(recovered,live_plain) end
++val _ = check
++  "codec fixture: interrupted live memo never escapes its decoder"
++  (List.all live_cancel ["type","type-store","constant","constant-check"])
++
+ (* Fixed language corpus: expectations precede both implementations' runs.
+    The old oracle is the corrected 2647f4c8e4 validator, fixture-only. *)
+ fun goal_seq tag fields = let
+@@ -373,6 +460,28 @@
+ fun raw_goal nodes hyps result = goal_seq "goal-dag"
+   [goal_seq "nodes" (map (fn tag::fields => goal_seq tag fields
+     | [] => "") nodes),goal_seq "hyp" hyps,result]
++fun live_shared_hyp text = let
++  val (nodes,result) = case D.test_frames false 0 text of
++      ["goal-dag",ns,_,r] => (case D.test_frames false 0 ns of
++          "nodes"::xs => (map (D.test_frames false 0) xs,r)
++        | _ => raise Fail "shared nodes")
++    | _ => raise Fail "shared goal"
++  fun shift n = let val i = valOf (Int.fromString n)
++    in Int.toString (if i=0 then 0 else i+1) end
++  fun node ("t"::thy::name::args) = "t"::thy::name::map shift args
++    | node ["C",thy,name,t] = ["C",thy,name,shift t]
++    | node ["F",name,t] = ["F",name,shift t]
++    | node ["A",f,x] = ["A",shift f,shift x]
++    | node _ = raise Fail "shared fixture node"
++in raw_goal (hd nodes :: ["F","live_prepaid_h","0"] :: map node (tl nodes))
++     ["1"] (shift result) end
++val live_prepaid_texts = [shared_small,live_shared_hyp shared_small]
++val live_prepaid = live_run true live_prepaid_texts
++val live_prepaid_plain = live_run false live_prepaid_texts
++val _ = check "codec fixture: live constant hits retain unfolded precharge"
++  (#constants live_prepaid=1 andalso #constant_checks live_prepaid=2 andalso
++   #debits live_prepaid=[33,33] andalso
++   live_checks(live_prepaid,live_prepaid_plain))
+ val gb = ["t","min","bool"]
+ val gt = ["C","bool","T","0"]
+ fun unknown_type thy name = raw_goal
+@@ -457,6 +566,14 @@
+       actual) ^ " public error=" ^ !oracle_last_error ^ "\n")
+ in check ("codec language: " ^ name) passed end
+ val _ = app language_case goal_language_cases
++(* Warm shared native types/instances before each malformed next goal. Both
++   paths must report the same error at the original validation position. *)
++fun live_outcome enabled text =
++  (ignore (live_run enabled (live_poly_texts @ [text])); NONE)
++  handle D.CodecFailure error => SOME error
++val _ = check "codec fixture: live hits retain malformed-goal error ordering"
++  (List.all (fn (_,text,_,_) =>
++    live_outcome true text=live_outcome false text) goal_language_cases)
+ val odd_type = Type.mk_vartype ""
+ val odd_x = mk_var ("",odd_type)
+ val odd_function = mk_var ("f",odd_type --> bool)
+@@ -1682,4 +1799,47 @@
+   (classification_stale andalso
+    classification_parity (classification_end_fresh,3))
+ 
++(* Production decode owns one memo, and drops it even when a cache hit's
++   mandatory readback callback restores the exact environment pointer. *)
++val live_decode_source = ctx "live-decoder-source"
++val live_decode_proofs = [TRUTH,CONJ TRUTH TRUTH,REFL T,CONJ TRUTH (REFL T)]
++fun live_add (proof,state) = let
++  val obs = case D.human live_decode_source
++    {subject=D.Anonymous,theorem=proof,features=["live"],dependencies=SOME [],
++     original_count=0,definition=false,provenance="live shared validation"} of
++       D.Verified value => value | _ => raise Fail "live proof rejected"
++in #state (D.add {epoch=D.epoch state,observation=obs} state) end
++val live_decode_state = foldl live_add (D.empty live_decode_source)
++  live_decode_proofs
++val live_decode_wire = D.encode_snapshot first live_decode_state
++val live_decode_target = ctx "live-decoder-target"
++val live_decode_loaded = D.decode_snapshot
++  {context=live_decode_target,authority=second} live_decode_wire
++val _ = check "codec fixture: shared live validation preserves decoded state"
++  (#active (D.usage (D.snapshot_projection live_decode_loaded))=4 andalso
++   D.encode_retained live_decode_loaded=live_decode_wire)
++val live_decode_snapshot = Context.snapshot ()
++val live_decode_builds = ref 0 and live_decode_checks = ref 0
++val live_decode_mutated = ref false
++val _ = D.test_native_probe (fn at =>
++  if at="constant" then live_decode_builds := !live_decode_builds+1
++  else if at="constant-check" then
++    (live_decode_checks := !live_decode_checks+1;
++     if !live_decode_checks > !live_decode_builds andalso
++        not (!live_decode_mutated) then
++       (live_decode_mutated := true; Context.restore live_decode_snapshot)
++     else ()) else ())
++val live_decode_mutation = Exn.capture (fn () => D.decode_snapshot
++  {context=live_decode_target,authority=second} live_decode_wire) ()
++val _ = D.test_native_probe (fn _ => ())
++val live_decode_fresh = D.decode_snapshot
++  {context=ctx "live-decoder-fresh",authority=second} live_decode_wire
++val _ = check "codec fixture: a live hit cannot hide context restoration"
++  (!live_decode_mutated andalso
++   (case live_decode_mutation of
++       Exn.Exn (D.CodecFailure (D.Unauthorized _)) => true
++     | Exn.Exn Interrupt => raise Interrupt | _ => false) andalso
++   #active (D.usage (D.snapshot_projection live_decode_fresh))=4 andalso
++   D.encode_retained live_decode_fresh=live_decode_wire)
++
+ end
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -106,12 +106,12 @@
+   '        ((!test_combined_probe) (); #combined goal_cache').replace(
+   '#combined goal_cache compatibility now text\n',
+   '#combined goal_cache compatibility now text)\n', 1)
+-anchor = 'fun goal arities fuel descriptors active s = let'
++anchor = 'fun goal_with_live live arities fuel descriptors active s = let'
+ assert s.count(anchor) == 1
+ s = s.replace(anchor, 'val test_active_goals = ref 0\n  ' + anchor +
+   '\n    val _ = if active then test_active_goals := !test_active_goals + 1\n'
+   '            else ()')
+-anchor = '  fun goal arities fuel descriptors active s = let'
++anchor = '  fun goal_with_live live arities fuel descriptors active s = let'
+ assert s.count(anchor) == 1
+ s = s.replace(anchor, '  val test_use_legacy_goal = ref false\n'
+   '  val test_native_probe = ref (fn (_ : string) => ())\n'
+@@ -288,7 +288,7 @@
+ legacy = legacy.replace(legacy_anchor, legacy_anchor +
+   '\n    val nat = oracle_nat and frames = oracle_frames\n'
+   '    val fields = oracle_fields')
+-anchor = '  fun goal arities fuel descriptors active s = let'
++anchor = '  fun goal_with_live live arities fuel descriptors active s = let'
+ replace_once(anchor, oracle + legacy + anchor.replace('= let',
+   '= if !test_use_legacy_goal then\n'
+   '    legacy_goal arities fuel descriptors active s else let'))
+@@ -350,6 +350,10 @@
+   val test_legacy_rows_restore : (unit -> 'a) -> 'a
+   val test_set_row_probe : (string * bool -> unit) -> unit
+   val test_native_goal : bool -> Abbrev.goal -> int * int * int * int * int * int
++  val test_live_goals :
++    {enabled:bool,entries:int,bytes:int,current:unit -> bool} -> string list ->
++    {types:int,constants:int,type_checks:int,constant_checks:int,
++     debits:IntInf.int list}
+   val test_native_probe : (string -> unit) -> unit
+   val test_native_stores : unit -> int * int
+   val test_native_debits : unit -> IntInf.int list
+@@ -405,6 +409,18 @@
+    Codec.test_type_hits := 0; Codec.test_const_hits := 0;
+    Codec.test_type_stores := 0; Codec.test_const_stores := 0;
+    Codec.test_type_debits := [])
++fun test_live_goals {enabled,entries,bytes,current} texts =
++  codec_guard 1000000 (fn () => let
++    val _ = reset_native_stats ()
++    val cache = Codec.new_goal_cache
++      (fn () => enabled andalso current ())
++      (ref (dempty codec_string_compare)) (Codec.new_work 1000000)
++      entries bytes
++    val _ = app (#run cache "cache-target" true) texts
++  in {types= !Codec.test_type_builds,constants= !Codec.test_const_builds,
++      type_checks= !Codec.test_type_stores,
++      constant_checks= !Codec.test_const_stores,
++      debits=rev (!Codec.test_type_debits)} end) ()
+ fun test_native_text bytes text = codec_guard bytes (fn () =>
+   (reset_native_stats ();
+    Codec.goal (ref (dempty codec_string_compare)) (Codec.new_work bytes)

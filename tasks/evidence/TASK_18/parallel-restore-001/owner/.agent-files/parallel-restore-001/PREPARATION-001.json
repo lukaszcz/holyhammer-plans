@@ -1,0 +1,15 @@
+{
+  "baseline": "f46c352c28",
+  "static": "PASS: added-line whitespace/80 columns, existing tests retained, existing NB initialize tail and MaSh warm reuse byte-identical, default/public mode sequential, overlap mode exclusive to hh_learning_load, holyHammer.sig unchanged",
+  "new_checks": 14,
+  "existing_checks": 560,
+  "expected_total_checks": 574,
+  "native": "NOT RUN: source review and root lane grant required",
+  "files": {
+    "src/holyhammer/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "src/holyhammer/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "src/holyhammer/holyHammer.sml": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea",
+    "src/holyhammer/nb-test/selftest.sml": "322b71e539c69d92a1ef6d078c99aaa4489d05accfdf1d21c426e221aed57075"
+  },
+  "limitations": "No timing or performance gain claimed. Existing smlParallel.fork_join controls join, startup and worker-before-caller errors; no custom workers or test hooks."
+}

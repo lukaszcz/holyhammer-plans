@@ -1,0 +1,67 @@
+{
+  "cwd": "/tmp/task18-parallel-nb-003-hntrq1yv",
+  "environment": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  },
+  "reviewed_source_files": {
+    "src/holyhammer/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "src/holyhammer/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "src/holyhammer/holyHammer.sml": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea",
+    "src/holyhammer/nb-test/selftest.sml": "16b2f35e422649fca75f977d0ea95f1c48da9c4145de51cd7cf30767a56fa595"
+  },
+  "staged_inputs": {
+    "/tmp/task18-parallel-nb-003-hntrq1yv/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "/tmp/task18-parallel-nb-003-hntrq1yv/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "/tmp/task18-parallel-nb-003-hntrq1yv/holyHammer.sig": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e",
+    "/tmp/task18-parallel-nb-003-hntrq1yv/holyHammer.sml": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea",
+    "/tmp/task18-parallel-nb-003-hntrq1yv/selftest.sml": "16b2f35e422649fca75f977d0ea95f1c48da9c4145de51cd7cf30767a56fa595",
+    "/tmp/task18-parallel-nb-003-hntrq1yv/Holmakefile": "dbda3a84f9fafb75ae12ec5002d5ccc8eab6ff2136ee827b39f426375fafe440"
+  },
+  "entry_and_direct_dependency_readbacks": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": "a1a5b6c43754557a4ad7dd5b33ee2ddf1af5fc5c53482f826061750847de83d6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": "41d91449481e4ca0ac1266fd44e047dfc36c687d6642627c5e0e82c2bb221e3d",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": "95ac982c768a61b68d57cbf315970f16b3b89cc9bcf3c0f0f722462a62ba4e32",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/AI/sml_inspection/smlParallel.sml": "c92cdf766c6c1027edbaf39f6a9fa7f6528307df3667833536e4220c86b5f2be",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/smlParallel.uo": "807d0831242eba12468da1eb3ba120e98743ee9b005e67bc4a8a69f0c794472d",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNB.sml": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/hhNB.uo": "e1f31716dc32edfbb70ec6a646edc0d759660f3ec3b7894b5f1e4e341b990c84",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml": "5b559f5470a8afd8f1065555c62e8b0d10b3edba31d87647a90b48ac2935ae5d",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/hhLearnDelta.uo": "badb073afe912f723a0443a8e9458a54761caba8a1e0f1a43a9c4fcbfc3bf552"
+  },
+  "commands": {
+    "build": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-parallel-restore/.agent-files/parallel-restore-001/native-003/build.resources",
+      "timeout",
+      "-k",
+      "1s",
+      "120s",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "--heap-size=4096",
+      "--no_prereqs",
+      "selftest.uo"
+    ],
+    "run": [
+      "/usr/bin/time",
+      "-v",
+      "-o",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-parallel-restore/.agent-files/parallel-restore-001/native-003/run.resources",
+      "timeout",
+      "-k",
+      "1s",
+      "120s",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "--gcthreads=1",
+      "--maxheap=4096",
+      "run",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "selftest"
+    ]
+  },
+  "scope": "Focused test only; no runtime copy or qualification inventory."
+}

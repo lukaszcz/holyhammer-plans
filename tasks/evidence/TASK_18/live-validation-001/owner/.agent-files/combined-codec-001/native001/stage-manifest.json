@@ -1,0 +1,133 @@
+{
+  "original": "/tmp/hh-delta-codec-test.A0pAIkUH",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-validation/.agent-files/combined-codec-001/native001/stage",
+  "verified": true,
+  "bytes": 339299,
+  "files": [
+    {
+      "path": ".hol/locks/hhAuthority.ui.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": ".hol/locks/hhAuthority.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": ".hol/locks/hhLearnDelta.ui.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": ".hol/locks/hhLearnDelta.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": ".hol/locks/selftest.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "path": ".hol/make-deps/hhAuthority.sig.d",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".hol/make-deps/hhAuthority.sml.d",
+      "bytes": 32,
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b"
+    },
+    {
+      "path": ".hol/make-deps/hhLearnDelta.sig.d",
+      "bytes": 406,
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f"
+    },
+    {
+      "path": ".hol/make-deps/hhLearnDelta.sml.d",
+      "bytes": 1340,
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31"
+    },
+    {
+      "path": ".hol/make-deps/lastmaker",
+      "bytes": 85,
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024"
+    },
+    {
+      "path": ".hol/make-deps/legacy-goal.sml.d",
+      "bytes": 381,
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2"
+    },
+    {
+      "path": ".hol/make-deps/selftest.sml.d",
+      "bytes": 1128,
+      "sha256": "28e77db84a32cad6b02963dbc12c63b21c220ec26ae1929ce0f241a733dc87b9"
+    },
+    {
+      "path": ".hol/objs/hhAuthority.ui",
+      "bytes": 121,
+      "sha256": "a3b8ee6e090f113e231115e3a0a6fbc11a35de4685d64eb445d2bce75765ac52"
+    },
+    {
+      "path": ".hol/objs/hhAuthority.uo",
+      "bytes": 167,
+      "sha256": "18b463d94eaf3fc976164881fdfd029519db7a184346e2a2cc0082f2a3f8140d"
+    },
+    {
+      "path": ".hol/objs/hhLearnDelta.ui",
+      "bytes": 278,
+      "sha256": "eef39d7de6a7b077cb02742a86ad49be0ed63ae3f70bc1a8c0247a64abe459f6"
+    },
+    {
+      "path": ".hol/objs/hhLearnDelta.uo",
+      "bytes": 583,
+      "sha256": "1de3dce16732311554cd087beb5c07c63ad653ab63fb082bce9026fe0edf87a9"
+    },
+    {
+      "path": ".hol/objs/selftest.ui",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".hol/objs/selftest.uo",
+      "bytes": 515,
+      "sha256": "deb1dcaf2020d8553c9925f090552a3bdca073e7404013cb5832a3e71d9d8495"
+    },
+    {
+      "path": "Holmakefile",
+      "bytes": 282,
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c"
+    },
+    {
+      "path": "hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "path": "hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "path": "hhLearnDelta.sig",
+      "bytes": 13163,
+      "sha256": "8821f9a64a0c15c5d4e0cbb5f5f876d73ceb3f4a2fc67a88ddd6778e80b746d9"
+    },
+    {
+      "path": "hhLearnDelta.sml",
+      "bytes": 195854,
+      "sha256": "72d8f5fbf6dd202fd92a7a84557cfb0a943f633cc99c860245ccf9eecbea7192"
+    },
+    {
+      "path": "legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "path": "selftest.sml",
+      "bytes": 107528,
+      "sha256": "0867fe0557eae4cfced6a44b62601add394c9adcac944b35039c0cde1f2dafc4"
+    }
+  ]
+}

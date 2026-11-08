@@ -1,0 +1,4 @@
+INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/learning-fixtures
+
+holyHammer.uo: holyHammer.sml hhNBData.uo
+selftest.uo: selftest.sml hhNBData.uo holyHammer.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNBSelftest.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhMeshSelftest.uo

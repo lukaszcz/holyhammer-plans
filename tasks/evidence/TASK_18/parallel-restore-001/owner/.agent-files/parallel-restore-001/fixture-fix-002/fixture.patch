@@ -1,0 +1,13 @@
+--- a/src/holyhammer/nb-test/selftest.sml
++++ b/src/holyhammer/nb-test/selftest.sml
+@@ -278,8 +278,8 @@
+ val ((acquired_full_library,acquired_full_rows),acquired_full_value) =
+   hhNBData.make_full_acquiring full_acquire_args (fn ctx =>
+     (full_acquire_calls := !full_acquire_calls+1;
+-     full_acquire_owned := Thread.equal (Thread.self (),full_acquire_thread)
+-       andalso PolyML.pointerEq (ctx,full_context);
++     full_acquire_owned := (Thread.equal (Thread.self (),full_acquire_thread)
++       andalso PolyML.pointerEq (ctx,full_context));
+      "caller result"))
+ val _ = expect "full numeric acquisition runs once in its calling thread"
+   (!full_acquire_calls=1 andalso !full_acquire_owned andalso
