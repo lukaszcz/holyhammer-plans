@@ -20,16 +20,19 @@ exit successfully; all 137 sealed inputs, output receipts and the completed
 zero-HOL-child restart verify. This remains insufficient performance, with
 no full engineering acceptance. [Independent execution audit](../candidate-diagnostic-010/EXECUTION-REVIEW.md)
 approves this diagnostic scope, with no findings.
-Two new independent implementation agents are addressing nested canonical
-rendering allocations and repeated document lookups during decoder admission;
-they reuse the existing tests and fixed input rather than requalifying them.
+The direct canonical goal buffer is integrated privately as `70f9253af1`
+after 325 checks and independent source/execution approval. The decoder
+admission lookup change is still under test: its first run passed the old
+322 checks and three new checks, then exposed a stale-context error in a new
+fixture. That failed run is retained; the fixture is being corrected without
+changing the product or old checks. These changes have no M timing result yet.
 
 Earlier entries below retain their recorded source/runtime scope.
 
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`f5ab53747f`, including the reviewed reader/observer batch (`952ebea4ae`),
+`70f9253af1`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
