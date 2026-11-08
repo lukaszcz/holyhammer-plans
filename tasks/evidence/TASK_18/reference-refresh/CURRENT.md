@@ -282,10 +282,16 @@ weakened, no gain or 76-check pass is claimed, and none of its five changed
 files is merged. Failures, diagnostics and source reviews remain retained in
 `observer-batching-001/`; its worktree and branch were removed after verified retention.
 
-The next M005 feasibility diagnostic measures A92's independently reviewed
-membership and private-budget fixes using the existing qualified reader
-prefix and unchanged fixed workload. No observer merge, prefix rebuild or
-broad integration build is needed for this diagnostic.
+M005 measures A92's independently reviewed membership and private-budget
+fixes using the existing qualified reader prefix and unchanged fixed workload.
+All four phases and independent execution review pass: full8192 projection,
+160 ordered warm calls,14 preloads, source/runtime bindings and clock guards.
+Parent/post cold is **48.962369056 / 23.819008765 s**; public restore is
+14.876090 s and first ranking3.021670 s. There is no material improvement.
+No observer merge, prefix rebuild or broad integration build was performed.
+Evidence: `task18-lifecycle/.agent-files/task18-candidate-diagnostic-005/`
+and `current-M-after-batch-002/`. Larger repeated restore operations are now
+under bounded source analysis before the next implementation choice.
 
 The functional aggregate passes for its recorded source/runtime. Numerical
 acceptance remains unsatisfied; TASK18 and its successor tasks are not done.
