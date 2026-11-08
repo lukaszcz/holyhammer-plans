@@ -1,0 +1,1 @@
+legacy-goal.uo: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/KernelSig.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/Redblackmap.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/Term.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/Type.uo 

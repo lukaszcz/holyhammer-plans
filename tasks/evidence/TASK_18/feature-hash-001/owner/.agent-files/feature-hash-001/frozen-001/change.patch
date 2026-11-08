@@ -1,0 +1,289 @@
+--- A1cc3/src/holyhammer/hhLearnDelta.sml
++++ candidate/src/holyhammer/hhLearnDelta.sml
+@@ -1225,6 +1225,39 @@
+       loop (i+1) ((value*263 + Char.ord (String.sub (owner,start+i)))
+         mod hash_modulo)
+   in loop 0 0 end
++  (* Decoder-local exact hash results. Only owned atom strings are retained;
++     comparison work has a private bound and never consumes codec debits. *)
++  fun new_feature_hash max_count max_bytes budget = let
++    exception Budget
++    val remaining = ref (IntInf.max (0,budget))
++    val enabled = ref true
++    fun compare (a,b) = let
++      val cost = IntInf.fromInt (1 + Int.min (size a,size b))
++      val _ = if cost <= !remaining then remaining := !remaining-cost
++              else raise Budget
++    in String.compare (a,b) end
++    val cache = ref (dempty compare : (string,int) Redblackmap.dict)
++    val count = ref 0 and bytes = ref 0
++    fun disable () = (enabled := false; cache := dempty compare)
++    fun hash (span as {len,...}:frame_span) =
++      if len>4096 orelse not (!enabled) orelse max_count<=0 orelse
++         max_bytes<64 then span_hash span else let
++        val key = span_text span
++        val found = Redblackmap.peek (!cache,key)
++          handle Budget => (disable (); NONE)
++      in case found of SOME value => value
++        | NONE => let
++            val value = span_hash span
++            val amount = size key + 64
++            val _ = if !enabled andalso !count<max_count andalso
++                amount<=max_bytes- !bytes then
++              ((cache := dadd key value (!cache);
++                count := !count+1; bytes := !bytes+amount)
++               handle Budget => disable ())
++              else ()
++          in value end
++      end
++  in hash end
+   fun nat s = let
+     fun original () = case Int.fromString s of SOME n =>
+         if n >= 0 andalso Int.toString n = s then n else raise Fail "integer"
+@@ -1779,7 +1812,8 @@
+         then goal_for compatibility active statement
+         else raise Fail "saved compatibility/name"
+     | _ => raise Fail "saved shape"
+-  fun document goal_for active key compatibility schema subject features = let
++  fun document_with_hash feature_hash goal_for active key
++      compatibility schema subject features = let
+     val wire = {owner=key,start=0,len=size key}
+     val (subj, fs) = case span_fields "document" wire of [c,s,u,f] =>
+       if same (span_text c,compatibility) andalso same (span_text s,schema)
+@@ -1787,7 +1821,7 @@
+       else raise Fail "document context" | _ => raise Fail "document shape"
+     val _ = if ordered span_compare fs andalso length fs <= #features limits
+             then () else raise Fail "features"
+-    val actual = unique Int.compare (map span_hash fs)
++    val actual = unique Int.compare (map feature_hash fs)
+     val _ = if actual = features then () else raise Fail "feature hashes"
+     val _ = case (span_frames subj,subject) of
+         ([tag,g],NONE) => if span_text tag="anonymous" then
+@@ -1801,6 +1835,9 @@
+           end else raise Fail "subject"
+       | _ => raise Fail "subject"
+   in length fs end
++  fun document goal_for active key compatibility schema subject features =
++    document_with_hash span_hash goal_for active key compatibility schema
++      subject features
+   fun canonical_int s = let
+     fun original () = case Int.fromString s of SOME n =>
+           if Int.toString n = s then n else raise Fail "noncanonical integer"
+@@ -1990,6 +2027,8 @@
+     val reference_fuel = ref 0
+     val _ = goal_stats := (0,0,0)
+     val goal_cache = new_goal_cache live_current arities fuel 4096 33554432
++    val feature_hash = new_feature_hash 65536 16777216
++      (64 * IntInf.fromInt (size wire))
+     val goal_for = #run goal_cache
+     val check_control = control_checker ()
+     val previous = ref (NONE : (int * int list) option)
+@@ -2153,7 +2192,8 @@
+             val combined = not (Option.isSome subject_ref) andalso
+               authorized descriptor_id (compatibility,schema,witness)
+                 now_schema andalso targets_available premise_refs
+-            val n = document (if combined then combined_goal else goal_for)
++            val n = document_with_hash feature_hash
++              (if combined then combined_goal else goal_for)
+               combined key compatibility schema subject_fact features
+             val _ = Array.update (documents,key_id,SOME
+               {compatibility=compatibility,schema=schema,subject=subject_fact,
+--- A1cc3/src/holyhammer/delta-codec-test/run.sh
++++ candidate/src/holyhammer/delta-codec-test/run.sh
+@@ -54,6 +54,9 @@
+ anchor = 'fun add_with_count update '
+ assert s.count(anchor) == 1
+ s = s.replace(anchor,
++  'val test_feature_hash_calls = ref 0\n' +
++  'val test_feature_hash_probe = ref (fn () => ())\n' +
++  'val test_plain_feature_hash = ref false\n' +
+   'val test_premise_proofs = ref true\n' +
+   'val test_active_probe = ref (fn () => ())\n'
+   'val test_combined_probe = ref (fn () => ())\n'
+@@ -127,6 +130,15 @@
+   'val checked_here = !test_premise_proofs andalso\n' +
+   '               (case Array.sub (checked_premises,i) of\n' +
+   '                  SOME c => c=now | NONE => false)')
++anchor = 'fun span_hash ({owner,start,len}:frame_span) = let'
++assert s.count(anchor) == 1
++s = s.replace(anchor, anchor +
++  '\n    val _ = test_feature_hash_calls := !test_feature_hash_calls + 1' +
++  '\n    val _ = (!test_feature_hash_probe) ()')
++anchor = 'val feature_hash = new_feature_hash 65536 16777216'
++assert s.count(anchor) == 1
++s = s.replace(anchor, 'val feature_hash = if !test_plain_feature_hash then' +
++  '\n      span_hash else new_feature_hash 65536 16777216')
+ def replace_once(anchor, value):
+     global s
+     assert s.count(anchor) == 1, anchor
+@@ -360,6 +372,16 @@
+     span_document_input -> span_document_result * int * int * int list *
+       (string * bool * string) list
+   val test_span_hash : string -> int -> int -> int
++  val test_feature_document : bool -> int -> int -> int -> int ->
++    span_document_input -> span_document_input ->
++    span_document_result * int * int * int list *
++      (string * bool * string) list
++  val test_feature_hashes : {entries:int,bytes:int,budget:IntInf.int} ->
++    (string * int * int) list -> int list * int
++  val test_feature_hash_interrupt : unit -> bool
++  val test_without_feature_hashes : (unit -> 'a) -> 'a
++  val test_reset_feature_hash_calls : unit -> unit
++  val test_feature_hash_calls_count : unit -> int
+   val test_nat : bool -> string -> int
+   val test_decimal_slice : bool -> string -> int -> int -> int
+   val test_canonical_int : bool -> string -> int
+@@ -821,7 +843,8 @@
+    features:int list}
+ datatype span_document_result = SpanDocumentValue of int
+   | SpanDocumentError of codec_error | SpanDocumentInterrupt
+-fun test_span_document old initial step_limit scan_limit interrupt_at
++fun test_span_document_with feature_hash old initial step_limit
++    scan_limit interrupt_at
+     ({key,compatibility,schema,subject,features}:span_document_input) = let
+   val used = ref initial and steps = ref 0 and scan = ref 0
+   val events = ref [] and goals = ref []
+@@ -838,13 +861,51 @@
+        if n>scan_limit - !scan then
+          raise CodecFailure (Resource "comparison scan") else ();
+        scan := !scan+n))
+-  in (if old then Codec.oracle_document else Codec.document)
++  in (if old then Codec.oracle_document
++      else Codec.document_with_hash feature_hash)
+        goal true key compatibility schema subject features end)) ()
+   val outcome = case result of Exn.Res n => SpanDocumentValue n
+     | Exn.Exn (CodecFailure error) => SpanDocumentError error
+     | Exn.Exn Interrupt => SpanDocumentInterrupt
+     | Exn.Exn error => raise error
+ in (outcome,!used,!steps,rev (!events),rev (!goals)) end
++fun test_span_document old initial steps scan interrupt input =
++  test_span_document_with Codec.span_hash old initial steps scan interrupt
++    input
++fun test_feature_document old initial steps scan interrupt warm input = let
++  val feature_hash = Codec.new_feature_hash 65536 16777216 64000000
++  val _ = test_span_document_with feature_hash false 0 1000000
++    2147483647 0 warm
++in test_span_document_with feature_hash old initial steps scan interrupt
++     input end
++fun test_feature_hashes {entries,bytes,budget} spans = let
++  val hash = Codec.new_feature_hash entries bytes budget
++  val _ = test_feature_hash_calls := 0
++  val results = map (fn (owner,start,len) => hash
++    {owner=owner,start=start,len=len}) spans
++in (results,!test_feature_hash_calls) end
++fun test_feature_hash_interrupt () = let
++  val hash = Codec.new_feature_hash 65536 16777216 1000000
++  val span = {owner="prefixatom-suffix",start=6,len=4}
++  val _ = test_feature_hash_calls := 0
++  val _ = test_feature_hash_probe := (fn () => raise Interrupt)
++  val stopped = (hash span; false) handle Interrupt => true
++  val _ = test_feature_hash_probe := (fn () => ())
++  val first = hash span
++  val second = hash span
++in stopped andalso first=hash_string "atom" andalso second=first andalso
++   !test_feature_hash_calls=2 end
++fun test_without_feature_hashes action =
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original => let
++      val previous = !test_plain_feature_hash
++      val _ = test_plain_feature_hash := true
++      val result = Exn.capture (fn () =>
++        Thread_Attributes.with_attributes original (fn _ => action ())) ()
++      val _ = test_plain_feature_hash := previous
++    in Exn.release result end)
++fun test_reset_feature_hash_calls () = test_feature_hash_calls := 0
++fun test_feature_hash_calls_count () = !test_feature_hash_calls
+ fun test_span_hash owner start len =
+   Codec.span_hash {owner=owner,start=start,len=len}
+ fun test_span_bounds () = let
+--- A1cc3/src/holyhammer/delta-codec-test/selftest.sml
++++ candidate/src/holyhammer/delta-codec-test/selftest.sml
+@@ -2160,4 +2160,88 @@
+      SOME (D.Malformed _) => true | _ => false)
+      (span_feature_corrupt :: identity_reuse_bad_wires))
+ 
++(* The factory is internal to each decode. Test-only counters observe calls
++   to the unchanged span hash, independently of its exact returned value. *)
++val feature_hash_limits = {entries=65536,bytes=16777216,budget=64000000}
++fun feature_span text = ("prefix" ^ text ^ "suffix",6,size text)
++fun feature_hash_run limits texts = D.test_feature_hashes limits
++  (map feature_span texts)
++fun feature_hash_result texts = map hash_string texts
++val feature_hash_small = ["a","b","a","",""]
++val feature_hash_first =
++  feature_hash_run feature_hash_limits feature_hash_small
++val feature_hash_fresh =
++  feature_hash_run feature_hash_limits feature_hash_small
++val _ = check "codec feature hash: exact hits are local to each factory"
++  (feature_hash_first=(feature_hash_result feature_hash_small,3) andalso
++   feature_hash_fresh=feature_hash_first)
++val feature_hash_collisions = ["",span_collision,"",span_collision]
++val _ = check "codec feature hash: colliding atoms keep separate exact keys"
++  (feature_hash_run feature_hash_limits feature_hash_collisions=
++     (feature_hash_result feature_hash_collisions,2))
++val feature_hash_cap_inputs = ["a","b","a","c","c","b"]
++val _ = check "codec feature hash: entry and owned-byte caps retain old hits"
++  (feature_hash_run {entries=2,bytes=16777216,budget=1000000}
++     feature_hash_cap_inputs=(feature_hash_result feature_hash_cap_inputs,4)
++   andalso feature_hash_run {entries=65536,bytes=65,budget=1000000}
++     ["a","bb","a"]=(feature_hash_result ["a","bb","a"],2) andalso
++   feature_hash_run {entries=0,bytes=16777216,budget=1000000}
++     ["a","a"]=(feature_hash_result ["a","a"],2))
++val feature_hash_long = String.implode (List.tabulate (4096,fn _ => #"q"))
++val feature_hash_oversize = feature_hash_long ^ "q"
++val feature_hash_sizes = [feature_hash_long,feature_hash_long,
++  feature_hash_oversize,feature_hash_oversize]
++val _ = check "codec feature hash: 4096-byte atoms cache and \
++              \larger ones bypass"
++  (feature_hash_run feature_hash_limits feature_hash_sizes=
++     (feature_hash_result feature_hash_sizes,3))
++val _ = check "codec feature hash: private budget and interruption fall back"
++  (feature_hash_run {entries=65536,bytes=16777216,budget=0}
++     ["a","a","a"]=(feature_hash_result ["a","a","a"],3) andalso
++   feature_hash_run {entries=65536,bytes=16777216,budget=2}
++     ["a","b","a"]=(feature_hash_result ["a","b","a"],3) andalso
++   D.test_feature_hash_interrupt ())
++val feature_hash_warm = span_case span_anonymous NONE
++  (mk_fast_set String.compare (List.concat span_raw_cases))
++fun feature_document_run old initial steps scan interrupt input =
++  D.test_feature_document old initial steps scan interrupt feature_hash_warm
++    input
++fun feature_document_parity initial steps scan interrupt input =
++  feature_document_run true initial steps scan interrupt input =
++  feature_document_run false initial steps scan interrupt input
++val _ = check "codec feature hash: warm hits preserve results and raw counts"
++  (List.all (feature_document_parity 0 1000000 2147483647 0)
++     span_valid_cases andalso
++   (case feature_document_run false 0 1000000 2147483647 0
++       span_collision_input of
++      (D.SpanDocumentValue 2,_,_,_,_) => true | _ => false))
++val _ = check "codec feature hash: warm errors and public debits stay exact"
++  (List.all (fn input : D.span_document_input =>
++     feature_document_parity 0 1000000 2147483647 0 input andalso
++     List.all (fn initial => feature_document_parity initial 1000000
++       2147483647 0 input)
++       [2147483647-size (#key input),2147483648-size (#key input)] andalso
++     List.all (fn limit => feature_document_parity 0 limit 2147483647 0 input)
++       [0,1,2,3,4,8,16] andalso
++     List.all (fn limit => feature_document_parity 0 1000000 limit 0 input)
++       [0,1,7,64,2048,4096] andalso
++     List.all (fn at => feature_document_parity 0 1000000 2147483647 at input)
++       [1,2,3,4,8]) span_all_cases)
++fun feature_decode ordinary = let
++  fun decode () = D.decode_snapshot
++    {context=identity_reuse_same,authority=second} identity_reuse_wire
++  val _ = D.test_reset_feature_hash_calls ()
++  val result = if ordinary then D.test_without_feature_hashes decode
++               else decode ()
++in (result,D.test_feature_hash_calls_count ()) end
++val (feature_decoded,feature_decoded_calls) = feature_decode false
++val (feature_reference,feature_reference_calls) = feature_decode true
++val (feature_decoded_fresh,feature_decoded_fresh_calls) = feature_decode false
++val _ = check "codec feature hash: decoded state matches fresh plain hashing"
++  (same_stored feature_decoded feature_reference andalso
++   same_stored feature_decoded_fresh feature_reference andalso
++   D.encode_retained feature_decoded=identity_reuse_wire andalso
++   feature_decoded_calls<feature_reference_calls andalso
++   feature_decoded_fresh_calls=feature_decoded_calls)
++
+ end

@@ -1,0 +1,21 @@
+{
+  "status": "STATIC_PASS_NATIVE_UNRUN",
+  "base_commit": "1cc3e923861ba945fca4048de2a5f91ca4761c7a",
+  "exact_root_three_file_baseline": true,
+  "existing_checks": 173,
+  "new_checks": 8,
+  "expected_checks": 181,
+  "unchanged_span_hash_body": true,
+  "unchanged_document_parse_and_debit_body_except_hash_callback": true,
+  "unchanged_public_signature": true,
+  "plain_document_wrapper_preserved": true,
+  "all_fixture_injection_anchors": true,
+  "python_ast": true,
+  "shell_syntax": true,
+  "all_added_lines_below80": true,
+  "no_tabs_or_trailing_whitespace": true,
+  "staged_python_transform_sha256": "64da3b186f4c5d53ee0007afa06d96e3d2a63e52fdcbb5bdab574d7a828b28ce",
+  "native_started": false,
+  "runtimes_copied": false,
+  "policy": "Decoder-local owned exact string keys,65536entries/16MiB charged payload+64B/key,4096B maximum atom. Private comparison budget64*wirebytes; exhaustion falls back. Original span hash only on miss; public parsing/order/rawcount/numeric/collision/fence/debit paths retained."
+}

@@ -1,0 +1,171 @@
+{
+  "status": "STOPPED_FIRST_NATIVE_FAILURE_LANE_RELEASED",
+  "inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/INPUTS.json",
+    "sha256": "efa6d7e1754c0ebbb14f77fde56632e56aa49e5327ffa5410293999ef99f9db2",
+    "bytes": 5410
+  },
+  "quse": {
+    "build_exit": 0,
+    "run_exit": 1,
+    "checks_passed": 1,
+    "first_error": "Value or constructor (quse_bulk_effect) has not been declared",
+    "core_load_markers": 4,
+    "logs": [
+      {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/quse-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/quse-build.resources",
+        "sha256": "012734e116971b7e48e91ff0b55c4b5bfb5b63f476e053bc5313d478b469bf3c",
+        "bytes": 941
+      },
+      {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/quse-run.log",
+        "sha256": "04be36d757efe49190947ceb99270c377d8e42fa51cc6aebc44ff808fff95b55",
+        "bytes": 8950
+      },
+      {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/quse-run.resources",
+        "sha256": "0027cb71f910f581f96a43d3e64632e15002fd87e8fd30bfe1517ef0b0ffb4b5",
+        "bytes": 1007
+      }
+    ]
+  },
+  "cursor": "NOT_RUN",
+  "NONE": "NOT_RUN",
+  "diagnosis": "Nested fixture use route did not expose its declared mock function in the namespace used by new QUse; direct top-level selftest wiring is the proposed harness correction, not a product change. No retry performed.",
+  "retained_stage": {
+    "original": "/tmp/hh-pending-drain-001-qrdes1o4",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage",
+    "files": [
+      {
+        "relative_path": "core/HOLSource.sig",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/core/HOLSource.sig",
+        "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+        "bytes": 5485
+      },
+      {
+        "relative_path": "core/HOLSource.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/core/HOLSource.sml",
+        "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+        "bytes": 8442
+      },
+      {
+        "relative_path": "core/quse.sig",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/core/quse.sig",
+        "sha256": "be5021bf50ff8fbe04621cce983a0b4c37855250cf5c55a8a98897852ecaca3e",
+        "bytes": 2427
+      },
+      {
+        "relative_path": "core/quse.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/core/quse.sml",
+        "sha256": "d3c79ab3d40d220df09227c760540839b703a3dc976d040a8834099d7cec5ec4",
+        "bytes": 13060
+      },
+      {
+        "relative_path": "cursor/HOLSource-under-test.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/cursor/HOLSource-under-test.sml",
+        "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+        "bytes": 8442
+      },
+      {
+        "relative_path": "cursor/Holmakefile",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/cursor/Holmakefile",
+        "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+        "bytes": 29
+      },
+      {
+        "relative_path": "cursor/fixture.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/cursor/fixture.sml",
+        "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+        "bytes": 16246
+      },
+      {
+        "relative_path": "cursor/selftest.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/cursor/selftest.sml",
+        "sha256": "ef2dec0b5fc71a054698e4af3781892767fcef6febb2b7cc86eabd7be24b4e84",
+        "bytes": 856
+      },
+      {
+        "relative_path": "none/Holmakefile",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/none/Holmakefile",
+        "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+        "bytes": 29
+      },
+      {
+        "relative_path": "none/fixture.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/none/fixture.sml",
+        "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+        "bytes": 3571
+      },
+      {
+        "relative_path": "none/selftest.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/none/selftest.sml",
+        "sha256": "c23d27722485de0f9182335fb1ac0a825e551aab348261b9b172a39315b0cfca",
+        "bytes": 852
+      },
+      {
+        "relative_path": "quse/.hol/locks/selftest.uo.lock",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/locks/selftest.uo.lock",
+        "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+        "bytes": 2
+      },
+      {
+        "relative_path": "quse/.hol/make-deps/fixture.sml.d",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/make-deps/fixture.sml.d",
+        "sha256": "4dbf92e621cf21086311da85d3ee9afd387b591bdb6b99a90d383590af3ebbed",
+        "bytes": 377
+      },
+      {
+        "relative_path": "quse/.hol/make-deps/lastmaker",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/make-deps/lastmaker",
+        "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+        "bytes": 85
+      },
+      {
+        "relative_path": "quse/.hol/make-deps/selftest.sml.d",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+        "sha256": "0865482d499e54f3d68e3465ccc4c604dfb19a153aec90ad12b1b70504420d97",
+        "bytes": 291
+      },
+      {
+        "relative_path": "quse/.hol/objs/selftest.ui",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/objs/selftest.ui",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      {
+        "relative_path": "quse/.hol/objs/selftest.uo",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/.hol/objs/selftest.uo",
+        "sha256": "c539ddfcd9d881795d41cae519429c85a69341591b6314f5b04a12dc7c7e7819",
+        "bytes": 206
+      },
+      {
+        "relative_path": "quse/Holmakefile",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/Holmakefile",
+        "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+        "bytes": 29
+      },
+      {
+        "relative_path": "quse/fixture.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/fixture.sml",
+        "sha256": "57def97a22ca38117481b4f4f28f7bfa92774d4df5217d3c02a6d27df9101f3f",
+        "bytes": 13868
+      },
+      {
+        "relative_path": "quse/selftest.sml",
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/native-001/retained-stage/quse/selftest.sml",
+        "sha256": "c73840887c47d80cf1abb3098afd1b59b7e818de4bdb7abe2f3bf9b6726326bf",
+        "bytes": 852
+      }
+    ],
+    "all_bytes_readback_identical": true
+  },
+  "postrun_frozen_source_and_runtime6_unchanged": true,
+  "native_lane": "One quse runtime process returned1; no child outstanding; root notified immediately and A freeze released.",
+  "source_fixes": false,
+  "tmp_cleanup": "Exact fully retained stage removed after readback."
+}

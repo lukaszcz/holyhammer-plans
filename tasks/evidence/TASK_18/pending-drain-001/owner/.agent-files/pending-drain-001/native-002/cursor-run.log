@@ -1,0 +1,24 @@
+PENDING-LOADED /tmp/hh-pending-drain-002-uf9yrjza/core/HOLSource.sig
+PENDING-LOADED /tmp/hh-pending-drain-002-uf9yrjza/core/HOLSource.sml
+PENDING-LOADED /tmp/hh-pending-drain-002-uf9yrjza/core/quse.sig
+PENDING-LOADED /tmp/hh-pending-drain-002-uf9yrjza/core/quse.sml
+source cursor string API preserves the legacy char oracle ...                OK
+source cursor input parser stays outside observer work ...                   OK
+source cursor file API preserves consumed bytes exactly ...                  OK
+source cursor stream API preserves consumed bytes exactly ...                OK
+source cursor attach is once-only and retains its first sink ...             OK
+source cursor late attach never publishes earlier consumption ...            OK
+source cursor failing delivery is consumed before retry ...                  OK
+source cursor Interrupt retains cause and balanced work scope ...            OK
+source cursor pre-commit interruption retains the old span ...               OK
+source cursor post-commit interruption retains the new span ...              OK
+source cursor work-after-advance fault cannot replay old bytes ...           OK
+conditional drain omits empty work but retains pending delivery ...          OK
+ordinary empty drain preserves post-work Interrupt ...                       OK
+conditional pending drain preserves post-work Interrupt once ...             OK
+conditional drain rejects reentrant empty delivery ...                       OK
+source cursor busy setup failure leaves its guard reusable ...               OK
+source cursor busy setup Interrupt leaves its guard reusable ...             OK
+source cursor uncertain prefetch progress poisons with original cause ...    OK
+conditional drain validates equal cursors before quiet return ...            OK
+conditional drain retains work and original prefetch poison ...              OK

@@ -1,0 +1,73 @@
+{
+  "status": "FROZEN_READY_FOR_INDEPENDENT_REVIEW",
+  "source_revision": "519dc0b7e29ded3a5d01771fa2f4826a853a157f",
+  "base": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/BASE.json",
+    "sha256": "a4a3630178da092b82461a9d828f35d4ce351ac8e568989365a08029e30ee51d",
+    "bytes": 2438
+  },
+  "changed_files": [
+    {
+      "relative_path": "tools/parsing/HOLSource.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/tools/parsing/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative_path": "tools/parsing/HOLSource.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/tools/parsing/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative_path": "tools-poly/poly/quse.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/tools-poly/poly/quse.sml",
+      "sha256": "d3c79ab3d40d220df09227c760540839b703a3dc976d040a8834099d7cec5ec4",
+      "bytes": 13060
+    },
+    {
+      "relative_path": "src/holyhammer/source-cursor-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative_path": "src/holyhammer/quse-bulk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "57def97a22ca38117481b4f4f28f7bfa92774d4df5217d3c02a6d27df9101f3f",
+      "bytes": 13868
+    }
+  ],
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/pending-drain.patch",
+    "sha256": "9e580acc0f57302e57d410fd5fb7cde6bbafbbb9da0015c6ef29cb87eac623ea",
+    "bytes": 12237
+  },
+  "source_proof": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-pending-drain/.agent-files/pending-drain-001/SOURCE-PROOF.json",
+    "sha256": "0a13ac1ed073e3cbcf4a0df000337b4c1ed002c784f7b1f04fb803ec64112f93",
+    "bytes": 881
+  },
+  "scope": "Three core files plus two focused fixtures; no product/runtime changes in A. Unconditional public drain preserved; explicit opt-in conditional drain for observed Cursor namespace callbacks only.",
+  "contract": "Conditional work omission requires nonbusy valid cursor, consumed=i and no poison. Pending or poisoned cursor uses original drain work/cleanup. All errors retain attempt/on_error.",
+  "unchanged": "QUse.sig, passive/NONE fixture, legacy HOLSource readers/character path, Plain fallback, explicit finish/mark/EOF drain, first-callback gate and owner cleanup.",
+  "prepared_coverage": {
+    "existing_QUse": 17,
+    "existing_cursor": 14,
+    "new_cursor": 6,
+    "existing_NONE": 16,
+    "total": 53,
+    "latched_enter_strengthened": "Actual consumed declaration prefix checked before failure; original cause/no later callbacks/writes/end1 assertions retained.",
+    "new_cases": [
+      "empty old-work versus quiet new-work and nonempty delivery",
+      "old empty drain postwork Interrupt",
+      "pending conditional drain postwork Interrupt/consume-once",
+      "reentrant empty drain rejected before quiet return",
+      "equal malformed cursor rejected before quiet return through existing private fixture",
+      "poison retains work and original read failure"
+    ]
+  },
+  "native": "NOT_RUN_WAIT_ROOT_GRANT",
+  "private_prefix_or_rebuild": false,
+  "new_framework": false
+}

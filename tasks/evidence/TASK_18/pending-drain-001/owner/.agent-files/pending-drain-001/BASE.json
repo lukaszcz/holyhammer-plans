@@ -1,0 +1,54 @@
+{
+  "source_revision": "519dc0b7e29ded3a5d01771fa2f4826a853a157f",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "path": "tools/parsing/HOLSource.sig",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/parsing/HOLSource.sig",
+      "sha256": "3c32c65a3f9853939f596f54be847d55398f82828ec2b5d0f2c1e7d353b6a4fa",
+      "bytes": 5208
+    },
+    {
+      "path": "tools/parsing/HOLSource.sml",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/parsing/HOLSource.sml",
+      "sha256": "b4179703cb00af9014b1eabd75c8a37cffcd9f7af4d596fd30ff4cb5c08928af",
+      "bytes": 7846
+    },
+    {
+      "path": "tools-poly/poly/quse.sig",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly/poly/quse.sig",
+      "sha256": "be5021bf50ff8fbe04621cce983a0b4c37855250cf5c55a8a98897852ecaca3e",
+      "bytes": 2427
+    },
+    {
+      "path": "tools-poly/poly/quse.sml",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly/poly/quse.sml",
+      "sha256": "da08953688864cea58b26d36dec08266094f4dd8950f513cf3a554516beb2871",
+      "bytes": 12969
+    },
+    {
+      "path": "src/holyhammer/source-cursor-selftest.sml",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "7403c5810d5a1ff219f1d6149227e055dc949c09aab40c91d50f61b1e884a14b",
+      "bytes": 11160
+    },
+    {
+      "path": "src/holyhammer/quse-bulk-selftest.sml",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "25091082e16817ad259b2cb83bb303d7766afc06009bef0ef5c6bda3e98d5ea3",
+      "bytes": 13486
+    },
+    {
+      "path": "src/holyhammer/quse-passive-selftest.sml",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    }
+  ],
+  "scope": "Thin source/test/AGENTS overlay only; no runtime copy"
+}

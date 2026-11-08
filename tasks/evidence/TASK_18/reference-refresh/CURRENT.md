@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`1cc3e92386`, including the reviewed reader/observer batch (`952ebea4ae`),
+`d91f2fd63c`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -218,12 +218,21 @@ hash-memo suite. Component evidence and exact merge are retained in
 `document-spans-001/` and `document-spans-integration-001/`. The implementation
 worktree/branch were removed after verified retention; frozen paths remain
 available through small hardlinked artifact directories.
-A separate opt-in pending drain preserves old callback behavior and passes
-source review. Its first native attempt failed in the harness loading route,
-with a mock global hidden by nested fixture loading. That attempt is retained;
-a glue-only top-level selftest correction is in preparation. No reader product
-change is inferred from that harness failure. Neither that reader change nor
-the feature-hash memo is integrated or performance accepted yet.
+The separate opt-in pending drain is integrated as `2a720be177` after
+independent source/glue/execution review and 53 passing native checks. Existing
+unconditional drain callbacks remain intact. Its first harness attempt failed
+because nested fixture loading hid a mock global; that failure is retained.
+The corrected direct top-level fixture route changes no product/assertion
+bytes. Evidence is in `pending-drain-001/`.
+The decoder-local exact feature-hash memo is integrated as `d91f2fd63c` after
+independent source/execution review and 181 passing checks (173 combined prior
+checks plus eight new). A reviewer caught that its initial sample exercised
+only document caching; a new three-document wire sharing two raw atoms fixes
+that test while retaining strict parity/hash-reduction assertions. Product and
+limits remain unchanged. Evidence is in `feature-hash-001/`. Both merged
+implementation worktrees/branches were removed after verified retention.
+The affected normal tool/heap/library integration batch is next; neither new
+change has a performance acceptance result yet.
 
 The full aggregate and numerical acceptance gates remain outstanding. No task
 is marked done from these partial implementation batches.

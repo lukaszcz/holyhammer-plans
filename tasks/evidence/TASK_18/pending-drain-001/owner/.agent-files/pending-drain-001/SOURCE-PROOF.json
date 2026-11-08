@@ -1,0 +1,21 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "checks": {
+    "unconditional_drain_current_byte_identical": true,
+    "ordinary_pull_and_character_body_byte_identical": true,
+    "prefetch_and_poison_handling_byte_identical": true,
+    "legacy_reader_API_byte_identical": true,
+    "quiet_path_checks_busy_then_bounds_then_empty_and_unpoisoned": true,
+    "old_drain_always_calls_work_new_errors_keep_attempt_on_error": true,
+    "latched_callback_guard_byte_identical": true,
+    "owned_finish_and_mark_byte_identical": true,
+    "only_cursor_namespace_uses_opt_in_under_existing_outer_work": true,
+    "plain_fallback_unchanged_except_alias_tuple": true,
+    "existing_private_fault_fixture_seams_unique": true,
+    "all_original_frontend_check_labels_retained": true
+  },
+  "max_added_columns": 79,
+  "new_native_cases_prepared": 6,
+  "native_total_prepared": 53,
+  "native": "NOT_RUN"
+}

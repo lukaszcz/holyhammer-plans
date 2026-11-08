@@ -1,0 +1,25 @@
+{
+  "status": "SOURCE_FROZEN_NO_NATIVE",
+  "only_live_changes": [
+    "src/holyhammer/delta-codec-test/selftest.sml",
+    ".agent-files/feature-hash-001/SOURCE.json",
+    ".agent-files/feature-hash-001/change.patch"
+  ],
+  "before_test_sha256": "e94078c0d6413d1cb82e67aaa74df2edac49cbf46b6761edadff5724d08596a6",
+  "after_test_sha256": "ee8d7b82cf8802a15ef951770667f2f090a4cd2de436ad7478cc786ccf79b416",
+  "unchanged_product_driver_sha256": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-feature-hash/src/holyhammer/hhLearnDelta.sml": "69996478793ada777e6b7c95c4a01ac1a95bdb116f3f7798f7cb53708365afe8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-feature-hash/src/holyhammer/delta-codec-test/run.sh": "49c0e5f8d51eb8bfcd3c3062d3ee9042bd351edae2a4bd663081f92e7c170837"
+  },
+  "prefix_proof": "Everything preceding fun feature_decode, including 173 existing checks and first7 feature-hash checks, remains byte-identical; new setup inserted immediately before last test function. Original identity_reuse_wire unchanged.",
+  "fixture_proof": "Anonymous TRUTH, anonymous CONJ TRUTH TRUTH, and Saved a arithmetic theorem yield distinct document subjects/goals; every document has exactly feature-shared and feature-other atoms. Existing human/context/add/encode helpers are used; document cache cannot remove hash misses across distinct documents. Plain decoder therefore hashes shared atoms separately; decoder-local feature memo can reuse exact atoms. Public full-state comparison, retained wire equality, strict fewer-call assertion and fresh decoder equality preserved.",
+  "checks": {
+    "existing": 173,
+    "new": 8,
+    "expected": 181,
+    "same_check_count": true,
+    "added_lines_below80": true,
+    "whitespace": "PASS"
+  },
+  "native": "NOT RUN; root owns final pin/review and sole lane"
+}

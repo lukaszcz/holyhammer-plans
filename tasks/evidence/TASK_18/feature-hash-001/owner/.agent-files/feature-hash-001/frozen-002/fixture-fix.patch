@@ -1,0 +1,31 @@
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -2227,9 +2227,18 @@
+        [0,1,7,64,2048,4096] andalso
+      List.all (fn at => feature_document_parity 0 1000000 2147483647 at input)
+        [1,2,3,4,8]) span_all_cases)
++(* Distinct goals and subjects share atoms across three distinct documents.
++   Repeated rows of one document would only exercise the document memo. *)
++val feature_decode_features = ["feature-shared","feature-other"]
++val feature_decode_cases =
++  [(D.Anonymous,TRUTH,[],feature_decode_features,"feature truth"),
++   (D.Anonymous,CONJ TRUTH TRUTH,[],feature_decode_features,"feature conj"),
++   (D.Saved "a",theorem_a,["alias"],feature_decode_features,"feature saved")]
++val feature_decode_wire = D.encode_snapshot first
++  (identity_reuse_state identity_reuse_source feature_decode_cases)
+ fun feature_decode ordinary = let
+   fun decode () = D.decode_snapshot
+-    {context=identity_reuse_same,authority=second} identity_reuse_wire
++    {context=identity_reuse_same,authority=second} feature_decode_wire
+   val _ = D.test_reset_feature_hash_calls ()
+   val result = if ordinary then D.test_without_feature_hashes decode
+                else decode ()
+@@ -2240,7 +2249,7 @@
+ val _ = check "codec feature hash: decoded state matches fresh plain hashing"
+   (same_stored feature_decoded feature_reference andalso
+    same_stored feature_decoded_fresh feature_reference andalso
+-   D.encode_retained feature_decoded=identity_reuse_wire andalso
++   D.encode_retained feature_decoded=feature_decode_wire andalso
+    feature_decoded_calls<feature_reference_calls andalso
+    feature_decoded_fresh_calls=feature_decoded_calls)
+ 
