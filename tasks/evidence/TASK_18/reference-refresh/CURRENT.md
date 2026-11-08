@@ -1,5 +1,22 @@
 # TASK18 current status: IN PROGRESS
 
+Latest diagnostic: ordinary candidate009 passes full M semantics, but reports
+46.368 s parent cold, 21.461 s charged post-load cold and 15.351 s public
+restore. No replacement engineering screen has passed. Independent
+[execution review](../compact-arena-001/CANDIDATE-009-EXECUTION-REVIEW.md)
+confirms its scope.
+
+The separately instrumented coarse003 run passes full M semantics and its
+independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
+Its 15.272 s restore includes 3.555 s row validation and 1.011 s length
+preflight; overlapping CPU/GC and NB measurements are not additive. This is
+cost diagnosis only. Two independent implementation agents are repairing
+repeated atom hashing and allocation during length-only planning, with
+independent source and execution review before integration. Existing fixed
+M input and unchanged runtime dependencies are reused.
+
+Earlier entries below retain their recorded source/runtime scope.
+
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
