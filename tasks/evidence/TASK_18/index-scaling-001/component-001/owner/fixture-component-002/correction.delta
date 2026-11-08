@@ -1,0 +1,20 @@
+--- 001/scaling-hook.sml
++++ 002/scaling-hook.sml
+@@ -49,7 +49,7 @@
+     val index=make meter
+     val _ = remember (#remember index) 512
+     val initial= #capacity index ()=256 andalso #indexed index ()=512
+-    val _ = #remember (#remember index) 512
++    val _ = #remember index 512
+     val once= #capacity index ()=512 andalso #indexed index ()=513
+     val _ = List.app (#remember index) (List.tabulate(512,fn i => i+513))
+     val twice= #capacity index ()=1024 andalso #indexed index ()=count
+@@ -65,7 +65,7 @@
+     val _ = remember (#remember index) 512
+     val reserved=V.scratch_limit-scratch meter-48
+     val _ = V.reserve meter reserved
+-    val _ = #remember (#remember index) 512
++    val _ = #remember index 512
+     val ok= #capacity index ()=256 andalso #indexed index ()=513 andalso
+       scratch meter=V.scratch_limit andalso
+       prefix_resolves (#find index) 513 andalso

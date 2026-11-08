@@ -1,0 +1,64 @@
+{
+  "status": "WORKTREE_AND_BRANCH_REMOVED_FINITE_REPLAY_RESTORED",
+  "A_revision": "017d5236d271ca29958e85830dfe99f2bd95a1f8",
+  "records": 34,
+  "bytes": 130777,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/index-fixture-component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "Verified 34 files; no writes\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-index-fixtures"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-index-fixtures"
+      ],
+      "exit": 0,
+      "stdout": "Deleted branch task18-index-fixtures (was 4412c61b66).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/index-fixture-component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "stdout": "Verified 34 files; restored immutable hardlinks\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/index-fixture-component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "Verified 34 files; no writes\n",
+      "stderr": ""
+    }
+  ],
+  "no_runtime_copied": true,
+  "no_native_run": true
+}

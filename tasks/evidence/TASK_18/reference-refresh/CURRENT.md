@@ -404,13 +404,32 @@ execution result is
 The two new fixture selector typos were corrected before execution, retaining
 both fixture epochs. A grouped-pattern issue in a live product draft was
 fixed before its first source freeze; that frozen helper was correct.
-Evidence: `index-scaling-001/`. Corrected producer003 is building from the
-final committed source under the same inputs and released prefix. The original encoder-memory worktree and
+Evidence: `index-scaling-001/`. Producer003 was INVALID_SETUP: the new
+output directory was missing, so its first E save failed without testing M.
+Result `9427ff68884abc147c5a8dc94646b78d967b12b54dd71684dc5abb926147d48a`
+and independent review preserve this execution mistake. Corrected producer004
+reused the exact verified003 executable/binding/build receipts, with an
+explicitly created and checked fresh output directory; no rebuild occurred.
+It saves E/R/G then fails at M after encoding returns, with the original
+producer's generic `checkpoint save failed: M`. Its actual underlying save
+cause is unknown; no decoder-scratch inference is accepted. Result
+`b59011722d6f8c2733374db6f8c300d3639edc98973b71bcb5ae949789dbcbc3`
+and `V2-PRODUCER-004-EXECUTION-REVIEW.md` retain this valid failure.
+A minimal producer005 variant changes only failure reporting and preserves
+rejected encoded M bytes separately from a published checkpoint. Its passing
+recipe, proof construction, authority and workload are unchanged; the tiny
+source delta is independently approved. Its new role build/export pass and
+the diagnostic producer is running. Actual M acceptance remains pending. The original encoder-memory worktree and
 branch were removed after123 finite records/4,821,975 bytes were retained and
 read back (`encoder-memory-001/component-001/`). Only immutable replay paths
 remain. Producer003 preparation changes only epoch paths. Its current
 execution is a new attempt after the source repair, not a retry of failed002;
-full M and numerical acceptance remain pending. A bounded
+full M and numerical acceptance remain pending. The merged scaling worktree
+and branch were removed after84 finite records/3,550,369 bytes were retained
+and read back (`index-scaling-001/component-001/`). The separate fixture
+worktree/branch were removed after34 files/130,777 bytes were retained in
+`index-fixture-component-001/`. Only immutable provenance replay paths remain;
+no runtime copies or unrelated cleanup were performed. A bounded
 read-only accounting of actual R reports parse retained4,669,462 bytes,
 peak4,718,686 bytes; it does not establish G/M fit. Evidence:
 `encoder-memory-001/`. No new corpus or qualification framework is introduced.

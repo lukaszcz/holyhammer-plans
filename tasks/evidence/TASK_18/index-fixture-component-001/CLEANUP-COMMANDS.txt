@@ -1,0 +1,15 @@
+PREPARATION ONLY. Root coordinates cleanup after merged306 closure.
+Run from /home/lukasz/work/HOL/worktrees/holyhammer.
+
+Verify finite retained bytes without writing:
+python3 -B .agent-files/tasks/evidence/TASK_18/index-fixture-component-001/restore_paths.py
+
+Root-only removal, NOT executed by this agent:
+git worktree remove --force .agent-files/task18-index-fixtures
+git branch -D task18-index-fixtures
+
+Restore only immutable declared historical hardlinks after removal:
+python3 -B .agent-files/tasks/evidence/TASK_18/index-fixture-component-001/restore_paths.py --restore
+
+Restoration refuses live .git, symlinks, differing files and Git metadata.
+Never edit or build inside the restored immutable provenance tree.

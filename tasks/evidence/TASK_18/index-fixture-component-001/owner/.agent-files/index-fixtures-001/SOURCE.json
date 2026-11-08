@@ -1,0 +1,17 @@
+{
+  "status": "FROZEN_REVIEW_PENDING_NO_NATIVE",
+  "branch_base": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "helper_source_sha256": "f44987db18fbd7b9f478989ff17d31d191a9190c17f6ecb97b182e91e8b75931",
+  "files": {
+    "hook-fragment.sml": "1d40cf5a381289a336d72c63e0920fbf3934e5bdf78796b7684c563e1f52a7ab",
+    "selftest-fragment.sml": "f0908828925e330d8cf5e7b0fe5eb0440ea46e5b4742d6180aa6249b0a94212c",
+    "INJECTION.txt": "c18ea2ea3ebc6fa317c48f85f1e937a43f7e76a10b85ff548978817168545c21",
+    "helper-contract.sml": "58455dfcbb275f1ea89a73ea535f09bf9223e054f031a98c4abad72c021fcf13",
+    "HELPER-SOURCE.json": "f44987db18fbd7b9f478989ff17d31d191a9190c17f6ecb97b182e91e8b75931",
+    "STATIC.json": "38cd91bb56f10e38181771c6b06592c372c17566bda222960f47e8d21a5772c1"
+  },
+  "AGENTS_sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+  "new_assertions": 5,
+  "full_harness_integration_by_owner": true,
+  "native_executed": false
+}

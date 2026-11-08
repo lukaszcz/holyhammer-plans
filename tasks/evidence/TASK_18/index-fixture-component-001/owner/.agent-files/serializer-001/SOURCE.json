@@ -1,0 +1,24 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_REVIEW_PENDING",
+  "native_executed": false,
+  "files": {
+    "serialize_v2.sml": "798c1e381e3a39a94a1fc52196759aa49a9309e3e13439e4723d3583223503e9",
+    "numeric-hook.sml": "c067b3828ddd3a849f580f3aa615e84113dc1cbb1d97e1033120318d616ca233",
+    "numeric-selftest.sml": "cc4127d5a5de5d6ece2263bda3d81deb6eb0848b0f0d442f7cf38502a3ef394d",
+    "writer-header.sml": "f3b7738f17c7df99151afed5346d05b7a5cce10f0b121be96634ca1200943957",
+    "writer-tail.sml": "58d9a12b02a54bf8a361c4abcf6b4aac15e08b844c54862cf4bf325a96774850",
+    "REVIEW.txt": "d32372e52e8af1dbea7b9d539d532acacc5b2841ab2d9ffef42a607b680a0ce7"
+  },
+  "combined_assertions_expected": 304,
+  "new_numeric_assertions": 1,
+  "private_crc_scratch_bytes": 4096,
+  "interface_snapshot_note": "Copied builder snapshots preserve earlier bodies; only the top type/API is the serializer contract. Owner tail now reserves CRC headroom.",
+  "old_five_fixture_source_sha256": "458c4296ded2d3e79ddacff1031ea431c39ccb60d485452e39f9436a9a64670b",
+  "old_doc_source_sha256": "7d4f176ff7e3a0b865d9590c3c323c77094bb2c39ca4c9a57c7058e9f9420bb3",
+  "static_checks": [
+    "all authored lines below 80 columns, no tabs or trailing whitespace",
+    "existing five fixture files and frozen documentation manifest unchanged",
+    "eight table field order and atom-reference domains matched to existing V2 syntax",
+    "numeric fixture exact field offset and total size independently summed"
+  ]
+}
