@@ -1,0 +1,496 @@
+{
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-budget",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-001/owner",
+  "files": [
+    {
+      "relative": ".agent-files/live-budget-001/BASE.json",
+      "sha256": "3e75b64a9e208d3ed0e9f6b2b64f450dcafe2601e95a00465895a273170689fb",
+      "bytes": 1608
+    },
+    {
+      "relative": ".agent-files/live-budget-001/EXECUTION-REVIEW.md",
+      "sha256": "058e8f21d7cfa7a56aceeb803fe48c73d063d52f910901fef46f5f7a639f71db",
+      "bytes": 2028
+    },
+    {
+      "relative": ".agent-files/live-budget-001/INVERSE-PROOF-002.json",
+      "sha256": "57e7bbfbad6bce992e0a9c992766fdd928e8eaf930b59d0196366693cd5d7be9",
+      "bytes": 824
+    },
+    {
+      "relative": ".agent-files/live-budget-001/REVIEW.md",
+      "sha256": "5cf531b13735bd2f02fe333f21df2803dfb3fff0b3e238dc1a177dad36b5ab6f",
+      "bytes": 3339
+    },
+    {
+      "relative": ".agent-files/live-budget-001/SOURCE-REVIEW.md",
+      "sha256": "80a599ceababefc406df23018ec7e634009fe808fd3ae4ddc746ac7327756f04",
+      "bytes": 2247
+    },
+    {
+      "relative": ".agent-files/live-budget-001/STATIC-RECEIPT-002.json",
+      "sha256": "682915886cec934863469d2de5694872d464e33179775895c1fb6c7046968596",
+      "bytes": 3240
+    },
+    {
+      "relative": ".agent-files/live-budget-001/STATIC-RECEIPT.json",
+      "sha256": "abcf9b71026bff2b4903e648d9a54a6dcd12cdaf6a2ff4d783c826c1665bd9c8",
+      "bytes": 2885
+    },
+    {
+      "relative": ".agent-files/live-budget-001/TRANSFORM-RECEIPT.json",
+      "sha256": "03beefa85f3ca18478382d60460a59747ed672a22ab72b649394ca67587fdd44",
+      "bytes": 206
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "49c0e5f8d51eb8bfcd3c3062d3ee9042bd351edae2a4bd663081f92e7c170837",
+      "bytes": 46756
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "ee8d7b82cf8802a15ef951770667f2f090a4cd2de436ad7478cc786ccf79b416",
+      "bytes": 125450
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/live-budget-001/baseline/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "69996478793ada777e6b7c95c4a01ac1a95bdb116f3f7798f7cb53708365afe8",
+      "bytes": 157597
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/BASE.json",
+      "sha256": "3e75b64a9e208d3ed0e9f6b2b64f450dcafe2601e95a00465895a273170689fb",
+      "bytes": 1608
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/REVIEW.md",
+      "sha256": "6fc168b0832cc35088054587fb0c112ae2ba356f2bdabac4b1ab732dc0146e93",
+      "bytes": 3257
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/STATIC-RECEIPT.json",
+      "sha256": "abcf9b71026bff2b4903e648d9a54a6dcd12cdaf6a2ff4d783c826c1665bd9c8",
+      "bytes": 2885
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/TRANSFORM-RECEIPT.json",
+      "sha256": "03beefa85f3ca18478382d60460a59747ed672a22ab72b649394ca67587fdd44",
+      "bytes": 206
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/frozen/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "bytes": 51349
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/frozen/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/frozen/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "bytes": 157921
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/source.patch",
+      "sha256": "e99515cebbfa37f23a5d9d4c2b50a53181aaaa6e64fe3ca2a92dbe58fdb70480",
+      "bytes": 12451
+    },
+    {
+      "relative": ".agent-files/live-budget-001/closed-001/source.sha256",
+      "sha256": "23c45e8fb4e0a47a141e16e03c2a34aafa24215c133b9a7d55c7c9e32de1752e",
+      "bytes": 741
+    },
+    {
+      "relative": ".agent-files/live-budget-001/frozen/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "bytes": 51349
+    },
+    {
+      "relative": ".agent-files/live-budget-001/frozen/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": ".agent-files/live-budget-001/frozen/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "bytes": 157921
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/EXIT.json",
+      "sha256": "08182ed6ca03ef3175c7462ce1599dc827323223415614549ecb3a3e270b73b5",
+      "bytes": 166
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/POSTRUN.json",
+      "sha256": "6d822edd95a2ecbe08fcf160c479d31878d870abc44211af7c8490eac77b0a08",
+      "bytes": 8389
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/PREPARED.json",
+      "sha256": "d7b834517e4fb0d51da25b81c5adfa0352411bb6b4c32ed7dc2ca7ff2121741c",
+      "bytes": 5992
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/RESULT.json",
+      "sha256": "c6e6944832b03f56df8888bb2e332aa5050050c1147c3c516a794e773177aed6",
+      "bytes": 741
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/STARTED.json",
+      "sha256": "71fafda5b459cb5ce7b3b1f5874a63e9180c31741ccf97b35ba7faff53ae1204",
+      "bytes": 783
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/driver.patch",
+      "sha256": "f3df93db2fcd0197b7345098fd137107dcdbfbe69989f3656e986916238e85d4",
+      "bytes": 1021
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/driver.sh",
+      "sha256": "58ff82db5ae0f45838fc3db10586db6523eabe8a814142d49d775df16e4aa7a9",
+      "bytes": 51716
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/evidence.sha256",
+      "sha256": "2bd1e394bc2fb9e7c8879b48bb93a39df88f8073140a68d03c78af5dabec9a11",
+      "bytes": 960
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/native.log",
+      "sha256": "57d44942e6ca2ffdb19df79cec146d411e4c82a7e90b4dedbb5bae1eb2c4e3c0",
+      "bytes": 21255
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/resources.log",
+      "sha256": "5ddaa3eb7a70a36534ce1d658075b53584919f43a783097240b8b79708f6b8de",
+      "bytes": 996
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/retain-stage.py",
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9",
+      "bytes": 1122
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/runtime-identity.json",
+      "sha256": "e0c057f070c11d3b3ac84ab74c9ddfb80118c75590be7fb5df70e4aa0337f67d",
+      "bytes": 949
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/delta-codec-test/run.sh",
+      "sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "bytes": 51349
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/delta-codec-test/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/source/hhLearnDelta.sml",
+      "sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "bytes": 157921
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/locks/selftest.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b",
+      "bytes": 32
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f",
+      "bytes": 406
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31",
+      "bytes": 1340
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2",
+      "bytes": 381
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "28e77db84a32cad6b02963dbc12c63b21c220ec26ae1929ce0f241a733dc87b9",
+      "bytes": 1128
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/hhAuthority.ui",
+      "sha256": "52676098ec18c91b8a0a1a7bd4b65fd34d30ab07e4740303ad9d579f071ac4ae",
+      "bytes": 121
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/hhAuthority.uo",
+      "sha256": "f930f08bb38bd7ae692958cffde181e820eb781cbb6a3f60bd8b2cc6d4097b18",
+      "bytes": 167
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "9ac561d6236dd4b2a911e63e49e9167b2680a6bfc1fadd54c0562f7667f0db50",
+      "bytes": 278
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "6252512fe0fcfc20f38a475e78494ebe0435d4a41e0ffd68d487e713e064ad7b",
+      "bytes": 583
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/.hol/objs/selftest.uo",
+      "sha256": "aba85a508acf77a6418189498d85ce25c76251c92d700214eca021a200774315",
+      "bytes": 515
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/Holmakefile",
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c",
+      "bytes": 282
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/hhLearnDelta.sig",
+      "sha256": "5e45e8351c4a10a29912136e85f3fea2994e8c3970395d78cc68be51e10e155a",
+      "bytes": 14590
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/hhLearnDelta.sml",
+      "sha256": "0d6ad6760593ae3bf60f43289cab90a455e630b5156c5446e0391840212d1188",
+      "bytes": 209158
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": ".agent-files/live-budget-001/native001/stage-manifest.json",
+      "sha256": "34003c9f70be382f846653e2551660da93d70234ed0bb0bedc27b2b77d5f0614",
+      "bytes": 4198
+    },
+    {
+      "relative": ".agent-files/live-budget-001/new-tests.sml",
+      "sha256": "180d81e50728e14fa928838875c92d822756ac071811925b5ae75e3b72de77ec",
+      "bytes": 3293
+    },
+    {
+      "relative": ".agent-files/live-budget-001/source-002.sha256",
+      "sha256": "aba1387653937272f528445b02cf9813c6b51675f08dc4bc309199249ed1d84b",
+      "bytes": 834
+    },
+    {
+      "relative": ".agent-files/live-budget-001/source.patch",
+      "sha256": "e99515cebbfa37f23a5d9d4c2b50a53181aaaa6e64fe3ca2a92dbe58fdb70480",
+      "bytes": 12451
+    },
+    {
+      "relative": ".agent-files/live-budget-001/source.sha256",
+      "sha256": "aba1387653937272f528445b02cf9813c6b51675f08dc4bc309199249ed1d84b",
+      "bytes": 834
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transform.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/hhLearnDelta.sig",
+      "sha256": "5e45e8351c4a10a29912136e85f3fea2994e8c3970395d78cc68be51e10e155a",
+      "bytes": 14590
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/hhLearnDelta.sml",
+      "sha256": "0d6ad6760593ae3bf60f43289cab90a455e630b5156c5446e0391840212d1188",
+      "bytes": 209158
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/live-budget-001/transformed-source/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": "src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "bytes": 51349
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "bytes": 128776
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "bytes": 157921
+    }
+  ],
+  "readback_verified": true,
+  "policy": "Root may remove Git worktree only after grant; restore only verified finite original evidence/source paths as hardlinks, no full checkout.",
+  "regular_files": 92,
+  "symlinks": 0,
+  "total_bytes": 2671372,
+  "finite_source_paths_outside_evidence": [
+    "src/holyhammer/AGENTS.md",
+    "src/holyhammer/delta-codec-test/hhAuthority.sig",
+    "src/holyhammer/delta-codec-test/hhAuthority.sml",
+    "src/holyhammer/delta-codec-test/legacy-goal.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/selftest.sml",
+    "src/holyhammer/hhLearnDelta.sig",
+    "src/holyhammer/hhLearnDelta.sml"
+  ],
+  "combined195_driver_independent": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-integration-001/native001/driver.sh": {
+      "sha256": "2f466313fce25180cff73b15cbfa8f4d8c33077f906cdbd3f0a3a5094765b7aa",
+      "old_worktree_dependency": false
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-integration-001/native001/PREPARED.json": {
+      "sha256": "5f90076f9426a9035cee5e5e94fae1f4c24426676c7d78dc5348531d6dd7d72b",
+      "old_worktree_dependency": false
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-integration-001/native001/STARTED.json": {
+      "sha256": "303efe229294231a3849a02349cc805a8fb52de00cd5a9af8fdf7cde9cd201f1",
+      "old_worktree_dependency": false
+    }
+  },
+  "no_runtime_copies": true
+}

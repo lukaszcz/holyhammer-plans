@@ -1,0 +1,47 @@
+{
+  "revision": "d91f2fd63c000308bd8ba0ccf1fc7f17f7b79898",
+  "files": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "69996478793ada777e6b7c95c4a01ac1a95bdb116f3f7798f7cb53708365afe8",
+      "bytes": 157597
+    },
+    {
+      "path": "src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "49c0e5f8d51eb8bfcd3c3062d3ee9042bd351edae2a4bd663081f92e7c170837",
+      "bytes": 46756
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "ee8d7b82cf8802a15ef951770667f2f090a4cd2de436ad7478cc786ccf79b416",
+      "bytes": 125450
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "path": "src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    }
+  ],
+  "current_A_differences_not_used": [],
+  "AGENTS_note": "Tracked symlink CLAUDE.md resolved to actual instruction bytes when copied."
+}

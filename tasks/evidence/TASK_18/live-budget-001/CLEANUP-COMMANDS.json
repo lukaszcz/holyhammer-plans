@@ -1,0 +1,26 @@
+{
+  "status": "PREPARED_ONLY_NOT_REMOVED",
+  "root_cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "branch": "task18-live-budget",
+  "worktree_head": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "commands": [
+    [
+      "git",
+      "worktree",
+      "remove",
+      "--force",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-budget"
+    ],
+    [
+      "git",
+      "branch",
+      "-D",
+      "task18-live-budget"
+    ],
+    [
+      "python3",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-001/restore_paths.py"
+    ]
+  ],
+  "postcondition": "After root executes removal+restore, write actual WORKTREE-REMOVED.json; no removal receipt is asserted prematurely."
+}

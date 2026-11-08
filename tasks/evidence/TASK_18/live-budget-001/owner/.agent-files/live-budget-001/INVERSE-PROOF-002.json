@@ -1,0 +1,23 @@
+{
+  "native_execution": false,
+  "transformation_repeated": false,
+  "only_changes": "REVIEW wording and derived private callback count/bound documentation",
+  "product_driver_test_bytes": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "byte_identical_to_closed001": true
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "byte_identical_to_closed001": true
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "byte_identical_to_closed001": true
+    }
+  ],
+  "old_freeze": "closed-001/source.sha256"
+}
