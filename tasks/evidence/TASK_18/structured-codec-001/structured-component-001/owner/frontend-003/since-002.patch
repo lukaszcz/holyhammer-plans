@@ -1,0 +1,73 @@
+--- frontend-002/src/holyhammer/hhLearnDelta.sml
++++ frontend-003/src/holyhammer/hhLearnDelta.sml
+@@ -2354,10 +2354,11 @@
+         val metadata = ref 0
+         fun field_size (Atom a) = size (atom a)
+           | field_size (Number n) = size (decimal n)
+-        fun emit tag fields = let
+-          val amount = 192+96*length fields
++        fun reserve_fields count = let
++          val amount = 192+96*count
+           val _ = reserve meter amount
+-          val _ = metadata := !metadata+amount
++        in metadata := !metadata+amount end
++        fun emit_reserved tag fields = let
+           val size = sequence_size tag (map field_size fields)
+           val id = !next
+           val _ = if id < 4194304 then ()
+@@ -2365,6 +2366,8 @@
+           val _ = next := id+1
+           val _ = definitions := (tag,fields,size):: !definitions
+         in id end
++        fun emit tag fields =
++          (reserve_fields (length fields); emit_reserved tag fields)
+         fun marked marks j make = let
+           val _ = step meter ()
+           val _ = reference (Array.length marks) j
+@@ -2378,8 +2381,11 @@
+         fun typ d j = (depth d; marked type_marks j (fn () =>
+           case Vector.sub(types,j) of Var n => emit "v" [Atom n]
+           | Oper (thy,name,args) => let
++              (* Parent fields and vector_map's lists exist while children
++                 render. Reserve them before traversal, not after the list. *)
++              val _ = reserve_fields (Vector.length args+2)
+               val ids = vector_map (fn child => Number (typ (d+1) child)) args
+-            in emit "t" (Atom thy::Atom name::ids) end))
++            in emit_reserved "t" (Atom thy::Atom name::ids) end))
+         fun term d j = (depth d; marked term_marks j (fn () =>
+           case Vector.sub(terms,j) of
+               Free (name,t) => let val t = typ 0 t
+@@ -4622,6 +4628,9 @@
+     val _ = if stamp_count<= #observations limits andalso
+       stamp_count<=(stop- !outer_position) div 16 then () else
+       raise CodecFailure (Resource "stamp count")
++    (* Raw tuples, accumulator and reversed list are initial metadata. Keep
++       their reservation through publication; no later phase reuses it. *)
++    val _ = Codec.V2Syntax.cells meter stamp_count 128
+     fun stamp () = let val owner=u () val row=u ()
+       val origin=u () val time=u ()
+     in (owner,row,origin,time) end
+--- frontend-002/src/holyhammer/delta-codec-test/selftest.sml
++++ frontend-003/src/holyhammer/delta-codec-test/selftest.sml
+@@ -3028,6 +3028,21 @@
+ val _ = check "codec v2 resources: deep backward recipes retain depth cap"
+   (size v2c_depth_wire<1048576 andalso
+    v2c_resource_reason "type depth" v2c_depth_wire)
++fun v2c_wide_type arity = v2c_change_terms
++  (v2c_change_types v2c_raw
++    [V2COper("min","bool",[]),
++     V2COper("v2_foreign","wide",List.tabulate(arity,fn _ => 0)),
++     V2COper("min","fun",[1,0])])
++  [V2CFree("predicate",2),V2CFree("argument",1),V2CApply(0,1)] [([],2)]
++val v2c_wide_control = v2c_decode v2c_target NONE
++  (v2c_raw_wire (v2c_wide_type 2))
++val _ = check "codec v2 resources: neutral wide-type control loads"
++  (#observations (D.snapshot_retained_usage v2c_wide_control)=1 andalso
++   D.snapshot_inactive_count v2c_wide_control=1)
++val v2c_wide_wire = v2c_raw_wire (v2c_wide_type 300000)
++val _ = check "codec v2 resources: wide parent metadata is bounded"
++  (size v2c_wide_wire<2097152 andalso
++   v2c_resource_reason "v2 scratch" v2c_wide_wire)
+ val v2c_logical_wire = v2c_raw_wire (v2c_formula 1800 8192)
+ val _ = check "codec v2 resources: expanded semantic bytes precede allocation"
+   (size v2c_logical_wire<1048576 andalso

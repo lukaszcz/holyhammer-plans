@@ -1,0 +1,15 @@
+{
+  "status": "RETENTION_READY_NO_GIT_MUTATION",
+  "file_count": 344,
+  "bytes": 14765078,
+  "runtime_copied": false,
+  "source_rechecked_and_retained_readback": true,
+  "retained_payload_write_bits_removed": true,
+  "original_worktree_present": true,
+  "replay_mode": "After explicit root removal, finite original-path hardlinks only; no .git, no full checkout, no historical /tmp recreation. stage manifests supply explicit historical tmp aliases.",
+  "pins": {
+    "RELOCATION.json": "6917c8f95a8172957cd94e246ad5970daec411a00912ef6e83f5daf667a45397",
+    "restore_paths.py": "dda35675a9df6320225dd998bc2b61b9258d4815077bb6d9d243c3f8717e9a8c",
+    "REMOVE-AND-RESTORE.txt": "51534c85a0e3babd0ff0629eab64f0966789ea6633113ad234bf5ca4258e9dfa"
+  }
+}

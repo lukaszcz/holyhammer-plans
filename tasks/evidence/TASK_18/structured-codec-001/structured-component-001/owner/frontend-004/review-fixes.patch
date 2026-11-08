@@ -1,0 +1,11 @@
+--- frontend-003/src/holyhammer/delta-codec-test/selftest.sml
++++ frontend-004/src/holyhammer/delta-codec-test/selftest.sml
+@@ -3039,7 +3039,7 @@
+ val _ = check "codec v2 resources: neutral wide-type control loads"
+   (#observations (D.snapshot_retained_usage v2c_wide_control)=1 andalso
+    D.snapshot_inactive_count v2c_wide_control=1)
+-val v2c_wide_wire = v2c_raw_wire (v2c_wide_type 300000)
++val v2c_wide_wire = v2c_raw_wire (v2c_wide_type 360000)
+ val _ = check "codec v2 resources: wide parent metadata is bounded"
+   (size v2c_wide_wire<2097152 andalso
+    v2c_resource_reason "v2 scratch" v2c_wide_wire)

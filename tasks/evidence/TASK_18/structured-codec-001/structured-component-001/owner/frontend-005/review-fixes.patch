@@ -1,0 +1,23 @@
+--- frontend-004/src/holyhammer/delta-codec-test/selftest.sml
++++ frontend-005/src/holyhammer/delta-codec-test/selftest.sml
+@@ -2596,11 +2596,18 @@
+ 
+ val v2c_ax = valOf (D.fact_identity v2c_target "a")
+ val v2c_bx = valOf (D.fact_identity v2c_target "b")
++val v2c_aliasx = valOf (D.fact_identity v2c_target "alias")
++val v2c_purex = valOf (D.fact_identity v2c_target "pure")
+ val v2c_baseline = hhNB.compile
+   {documents=[{identity="v2-base-a",features=[]},
+-              {identity="v2-base-b",features=[]}],
++              {identity="v2-base-b",features=[]},
++              {identity="v2-base-pure",features=[]}],
+    candidates=[{name="a",identity=v2c_ax,document="v2-base-a",pure=false},
+-               {name="b",identity=v2c_bx,document="v2-base-b",pure=false}],
++               {name="b",identity=v2c_bx,document="v2-base-b",pure=false},
++               {name="alias",identity=v2c_aliasx,document="v2-base-a",
++                pure=false},
++               {name="pure",identity=v2c_purex,document="v2-base-pure",
++                pure=true}],
+    observations=[]}
+ fun v2c_rank stored = let
+   val state=D.snapshot_projection stored

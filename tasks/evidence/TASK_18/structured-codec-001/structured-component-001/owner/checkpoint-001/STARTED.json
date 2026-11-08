@@ -1,0 +1,41 @@
+{
+  "status": "ROOT_GRANTED_STARTED",
+  "scope": "Compiler/V1 regression checkpoint only, V2 feature not complete",
+  "started_utc": "2026-11-08T17:16:21.771808+00:00",
+  "cwd": "/tmp",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "env",
+    "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR=/tmp",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/driver.sh"
+  ],
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/hhLearnDelta.sig": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/hhLearnDelta.sml": "3d89aa490446749a2eed07b5ca3f8d45f9324eede819ad9aaff617212557bb0f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/delta-codec-test/run.sh": "e221d0e6d2237d5fef9bc3ad1c066a4937d15f827205c75d26c33bba687915c4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/delta-codec-test/selftest.sml": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/delta-codec-test/hhAuthority.sig": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/delta-codec-test/hhAuthority.sml": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/source/delta-codec-test/legacy-goal.sml": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/driver.sh": "a78eb5c8e7b78e1781ea77ffc7d7abe3944bf046d47959b7b2716d38a34a4ff1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/driver.patch": "8c65033fceb0879d4634acdae5f76a4386b820e7a21ad2ab9cbc3a71bee6b9ca",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/retain-stage.py": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/checkpoint-001/INPUTS.json": "99c0b1f967b98cfa82aedf2f3d745deebc77cb3100b882b0a307734072d83e34"
+  },
+  "A_source_revision": "d9077801d89f4bbe6d991fb1f7be61e51cd8ab72",
+  "expected_assertions": 195,
+  "fullheap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+  "no_runtime_copy": true
+}

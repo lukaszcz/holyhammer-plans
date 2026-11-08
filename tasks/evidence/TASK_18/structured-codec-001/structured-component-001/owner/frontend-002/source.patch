@@ -1,0 +1,3448 @@
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -1498,7 +1498,10 @@
+       in account amount end else ())
+   in {type_entry=type_entry,constant_entry=constant_entry,
+       remember_type=remember_type,remember_constant=remember_constant} end
+-  fun goal_with_live live arities fuel descriptors active s = let
++  datatype checked_definition = CheckedDefinition of
++    unit ref * int * string list
++  fun new_recipe_graph live arities fuel descriptors
++      active eager count reserve_native expected_scope = let
+     val live : live_validation option = live
+     datatype rty = V of int * string
+                  | T of int * string * string * rty list * IntInf.int
+@@ -1527,13 +1530,6 @@
+           same_type_name (b,d) andalso
+           length x=length y andalso ListPair.allEq tysame (x,y)
+       | _ => false)
+-    val root_wire = {owner=s,start=0,len=size s}
+-    val (nodes, hyps, result) =
+-      case span_fields "goal-dag" root_wire of [a,b,c] =>
+-        (span_fields "nodes" a,map span_text (span_fields "hyp" b),
+-         span_text c) | _ => raise Fail "goal"
+-    val count = length nodes
+-    val _ = if count <= 4194304 then () else raise Fail "recipe limit"
+     val recipes = Array.array (count, NONE : recipe option)
+     val references = Array.array (count, NONE : (int * string list) option)
+     (* Frame decoding is canonical and injective, so a sequence of exact
+@@ -1596,16 +1592,18 @@
+             | ids (t::ts) acc = (step (); case memo_id t of
+                 NONE => NONE | SOME i => ids ts (i::acc))
+         in step (); ids args [] end
+-    fun validate_type id t = let
++    fun validate_type_hint hint id t = let
+       val _ = charge ()
+       val args' = case t of V _ => []
+         | T (_,_,_,args,_) => map native_type args
+       val amount = retained_cost t (case t of V (_,n) => [n]
+         | T (_,thy,name,_,_) => [thy,name])
++      val _ = reserve_native amount
+       val entry = case live of NONE => NONE | SOME memo =>
+         #type_entry memo amount (memo_type t)
+-      val found = case entry of SOME (_,SOME result) => SOME result
+-        | _ => NONE
++      val found = case hint of SOME native => SOME (~1,native)
++        | NONE => (case entry of SOME (_,SOME result) => SOME result
++          | _ => NONE)
+       val result = case found of SOME (_,native) => native | NONE =>
+         (case t of
+           V (_,n) => input_hol "type variable" (fn () => Type.mk_vartype n)
+@@ -1632,33 +1630,42 @@
+       val _ = if Array.length live_type_ids=0 then () else
+         Array.update(live_type_ids,id,shared)
+     in () end
+-    fun validate_constant thy name typ = let
++    fun validate_type id t = validate_type_hint NONE id t
++    fun validate_constant_hint hint thy name typ = let
+       (* Kernel ground/type matching can unfold even a cached compact type.
+          Retain the corrected saturating precharge before every such call. *)
+       val _ = charge_type typ
+       val hty = native_type typ
+       val amount = retained_cost typ [thy,name]
++      val _ = reserve_native amount
+       val entry = case live of NONE => NONE | SOME memo =>
+         #constant_entry memo amount (fn step =>
+           (step (); Option.map (fn i => (thy,name,i)) (memo_id typ)))
+-      val native = case entry of SOME (_,SOME native) => native | _ =>
+-        input_hol "constant" (fn () =>
+-          Term.mk_thy_const {Thy=thy,Name=name,Ty=hty})
++      val native = case hint of SOME native => native | NONE =>
++        (case entry of SOME (_,SOME native) => native | _ =>
++          input_hol "constant" (fn () =>
++            Term.mk_thy_const {Thy=thy,Name=name,Ty=hty}))
+       val {Thy=live_thy,Name=live_name,Ty=live_type} =
+         Term.dest_thy_const native
+       val _ = if same (live_thy,thy) andalso same (live_name,name) andalso
+         same_native (live_type,hty) then () else raise Fail "constant readback"
+       val _ = case (live,entry) of (SOME memo,SOME (key,NONE)) =>
+         #remember_constant memo key amount native | _ => ()
++    in native end
++    fun validate_constant thy name typ = let
++      val _ = validate_constant_hint NONE thy name typ
+     in () end
+-    fun node (wire, i) = let
+-      val parts = map span_text (span_frames wire)
++    fun node (wire, i) =
++      define (map span_text (span_frames wire),#len wire,i)
++    and define (arguments as (parts,_,_)) = let
+       val key = atom_key parts
+       val (_,added) = recipe_key key (fn () => ())
+       val _ = if added then () else raise Fail "duplicate recipe"
++    in define_body arguments end
++    and define_body (parts,wire_bytes,i) = let
+       val recipe = case parts of
+           ["v",name] => let val typ = V (i,name)
+-            val _ = if active then validate_type i typ else ()
++            val _ = if eager then validate_type i typ else ()
+           in Ty (typ,1) end
+         | "t"::thy::name::args => let
+             val ts = map ty args
+@@ -1672,17 +1679,17 @@
+                 | SOME n => if n=length ts then ()
+                             else raise Fail "foreign arity" end
+             val _ = app register descriptors
+-            val _ = if active then
++            val _ = if eager then
+               (case Type.op_arity {Thy=thy,Tyop=name} of
+                  SOME n => if n=length ts then () else raise Fail "type arity"
+                | NONE => raise Fail "missing type") else ()
+             val typ = type_recipe i thy name ts
+-            val _ = if active then validate_type i typ else ()
++            val _ = if eager then validate_type i typ else ()
+           in Ty (typ,depth) end
+         | ["F",name,t] => Tm (Free (name,ty t))
+         | ["B",n,t] => Tm (Bound (nat n,ty t))
+         | ["C",thy,name,t] => let val typ = ty t
+-            val _ = if active then validate_constant thy name typ else ()
++            val _ = if eager then validate_constant thy name typ else ()
+           in Tm (Const (i,thy,name,typ)) end
+         | ["A",f,x] => let val f' = tm f and x' = tm x
+             val result = case typ f' of T (_,"min","fun",[d,r],_) =>
+@@ -1701,9 +1708,38 @@
+         | ["F",_,t] => [t] | ["B",_,t] => [t]
+         | ["C",_,_,t] => [t] | ["A",x,y] => [x,y]
+         | ["L",t,b] => [t,b] | _ => raise Fail "node shape"
+-      val _ = Array.update(references,i,SOME (#len wire,refs))
++      val _ = Array.update(references,i,SOME (wire_bytes,refs))
+     in i+1 end
+-    val _ = foldl node 0 nodes
++    fun verified (CheckedDefinition (scope,i,parts)) =
++      case expected_scope of NONE =>
++          raise CodecFailure (Internal "unexpected recipe certificate")
++        | SOME expected =>
++            if PolyML.pointerEq(scope,expected) andalso i >= 0 andalso i<count
++            then define_body (parts,0,i)
++            else raise CodecFailure (Internal "recipe certificate scope")
++    fun integer_recipe i =
++      if i >= 0 andalso i < count then case Array.sub(recipes,i) of
++          SOME value => value | NONE => raise Fail "forward"
++      else raise Fail "node index"
++    fun arities_for descriptors ids =
++      app (fn i => case integer_recipe i of
++          Ty (T (_,thy,name,args,_),_) => app (fn descriptor => let
++            val key = sequence "qualified-type" [descriptor,thy,name]
++          in case Redblackmap.peek (!arities,key) of
++              NONE => arities := dadd key (length args) (!arities)
++            | SOME n => if n=length args then ()
++                else raise Fail "foreign arity" end) descriptors
++        | _ => ()) ids
++    fun activate i = case integer_recipe i of
++        Ty (t as V _,_) => validate_type_hint (Array.sub(native_types,i)) i t
++      | Ty (t as T (_,thy,name,args,_),_) =>
++          ((case Type.op_arity {Thy=thy,Tyop=name} of
++              SOME n => if n=length args then () else raise Fail "type arity"
++            | NONE => raise Fail "missing type");
++           validate_type_hint (Array.sub(native_types,i)) i t)
++      | Tm (Const (_,thy,name,t)) => validate_constant thy name t
++      | Tm _ => ()
++    fun scope_roots (hyps,result) = let
+     val work = ref 0
+     fun scope depth env t = let
+       val _ = work := !work + 1
+@@ -1722,8 +1758,7 @@
+       val _ = if tysame (typ t,type_recipe ~1 "min" "bool" []) then ()
+               else raise Fail "non-boolean goal"
+     in scope 0 [] t end
+-    val _ = app root hyps
+-    val _ = root result
++    in app root hyps; root result end
+     fun chain EQUAL f = f () | chain x _ = x
+     fun namecmp ((a,b),(c,d)) =
+       chain (codec_string_compare (b,d)) (fn () => codec_string_compare (a,c))
+@@ -1751,8 +1786,9 @@
+         | (Abs (t,x,_),Abs (u,y,_)) =>
+             chain (tycmp (t,u)) (fn () => termcmp (x,y))
+         | _ => raise Fail "term comparator")
+-    val _ = if ordered termcmp (map tm hyps) then ()
++    fun ordered_roots hyps = if ordered termcmp (map tm hyps) then ()
+             else raise Fail "noncanonical hypothesis order"
++    fun canonical_roots (hyps,result) = let
+     val seen = Array.array (count,false)
+     val next = ref 0
+     fun visit depth id = let val _ = charge ()
+@@ -1771,10 +1807,25 @@
+       in () end end
+     val _ = app (visit 0) (hyps @ [result])
+     val _ = if !next=count then () else raise Fail "unreachable recipes"
+-    (* Unique exact recipes plus this first-visit postorder determine the
+-       same structural numbering as goal_text. Typing/scope and the neutral
+-       comparator establish its term and hypothesis invariants; live symbol
+-       constructors above preserve their exact requested names and types. *)
++    in () end
++  in {node=node,define=define,verified=verified,
++      activate=activate,scope=scope_roots,
++      ordered=ordered_roots,canonical=canonical_roots,
++      arities=arities_for} end
++  fun goal_with_live live arities fuel descriptors active s = let
++    val root_wire = {owner=s,start=0,len=size s}
++    val (nodes, hyps, result) =
++      case span_fields "goal-dag" root_wire of [a,b,c] =>
++        (span_fields "nodes" a,map span_text (span_fields "hyp" b),
++         span_text c) | _ => raise Fail "goal"
++    val count = length nodes
++    val _ = if count <= 4194304 then () else raise Fail "recipe limit"
++    val graph = new_recipe_graph live arities fuel descriptors
++      active active count (fn _ => ()) NONE
++    val _ = foldl (#node graph) 0 nodes
++    val _ = (#scope graph) (hyps,result)
++    val _ = (#ordered graph) hyps
++    val _ = (#canonical graph) (hyps,result)
+   in () end
+   fun goal arities fuel descriptors active s =
+     goal_with_live NONE arities fuel descriptors active s
+@@ -1991,6 +2042,1700 @@
+        ordinary signed/canonical error and overflow fallback. *)
+     fun original () = canonical_int (String.substring (wire,start,n))
+   in canonical_decimal Int.maxInt original wire start (start+n) end
++  (* This frontend produces syntax only. It cannot manufacture a checked row
++     or a neutral/live certificate, and is not an admission entry point. *)
++  structure V2Syntax = struct
++    datatype typ = Var of int | Oper of int * int * int vector
++    datatype term = Free of int * int | Bound of int * int
++      | Const of int * int * int | Apply of int * int | Abs of int * int
++    type descriptor = {compatibility:int,schema:int,witness:int option}
++    type goal = {hypotheses:int vector,conclusion:int}
++    type binding = {descriptor:int,name:int,goal:int}
++    datatype subject = Anonymous of int | Saved of int
++    type document = {descriptor:int,subject:subject,raw:int vector,
++                     features:int vector}
++    type row = {document:int,premises:int vector,origins:int vector,
++                representative:int,bytes:int,incidences:int}
++    type arena = {atoms:string vector,descriptors:descriptor vector,
++                  types:typ vector,terms:term vector,goals:goal vector,
++                  bindings:binding vector,documents:document vector,
++                  rows:row vector}
++    datatype meter = Meter of
++      {scratch:int ref,peak:int ref,output:int ref,
++       work:work ref,aggregate:work ref,
++       payload:int ref,source:int ref}
++    val scratch_limit = 33554432
++    fun new_meter () = let val work = ref (new_work limit) in Meter
++      {scratch=ref 0,peak=ref 0,output=ref 0,work=work,aggregate=work,
++       payload=ref 0,source=ref 0} end
++    fun owner_meter
++        (Meter {scratch,peak,output,aggregate,payload,source,...}) = Meter
++      {scratch=scratch,peak=peak,output=output,payload=payload,source=source,
++       work=ref (new_work limit),aggregate=aggregate}
++    fun step (Meter {work,aggregate,...}) () = let
++      val Work {index,...} = !work
++      val Work {index=total,...} = !aggregate
++      val _ = spend_index (!work) 1
++    in if PolyML.pointerEq(index,total) then ()
++       else spend_index (!aggregate) 1 end
++    fun reconcile_work
++        (Work {index,expansion,...}) bytes = let
++      val Work {index_limit,expansion_limit,...} = new_work bytes
++      val _ = if !index <= index_limit then () else
++        raise CodecFailure (Resource "index work")
++      val _ = if !expansion <= expansion_limit then () else
++        raise CodecFailure (Resource "expansion work")
++    in Work {index=index,expansion=expansion,
++      index_limit=index_limit,expansion_limit=expansion_limit} end
++    fun owner_work (Meter {work,...}) bytes = let
++      val bounded = reconcile_work (!work) bytes
++      val _ = work := bounded
++    in bounded end
++    fun reconcile_total (Meter {aggregate,...}) bytes =
++      aggregate := reconcile_work (!aggregate) bytes
++    fun reserve (Meter {scratch,peak,...}) amount =
++      if amount < 0 orelse amount > scratch_limit - !scratch then
++        raise CodecFailure (Resource "v2 scratch")
++      else (scratch := !scratch+amount; peak := Int.max (!peak,!scratch))
++    fun optional_cells (meter as Meter {scratch,...}) count bytes = let
++      val amount = IntInf.fromInt count*IntInf.fromInt bytes+32
++    in if count<0 orelse amount>IntInf.fromInt(scratch_limit- !scratch)
++       then false else (reserve meter (IntInf.toInt amount); true) end
++    fun output (Meter {output,...}) amount =
++      if amount < 0 orelse amount > 2147483647 - !output then
++        raise CodecFailure (Resource "expanded bytes")
++      else (output := !output+amount; spend_bytes amount)
++    fun claim_source (Meter {source,...}) amount =
++      if amount<0 orelse amount>IntInf.fromInt(limit- !source) then
++        raise CodecFailure (Resource "wire")
++      else source := !source+IntInf.toInt amount
++    fun claim_payload (Meter {payload,...}) amount =
++      if amount<0 orelse amount> #payload_bytes limits- !payload then
++        raise CodecFailure (Resource "semantic state")
++      else payload := !payload+amount
++    fun release (Meter {scratch,...}) amount =
++      if amount >= 0 andalso amount <= !scratch then
++        scratch := !scratch-amount
++      else raise CodecFailure (Internal "v2 scratch release")
++    fun cells meter count bytes = let
++      val n = IntInf.fromInt count * IntInf.fromInt bytes + 32
++    in if count < 0 orelse n > IntInf.fromInt scratch_limit then
++         raise CodecFailure (Resource "v2 scratch")
++       else reserve meter (IntInf.toInt n) end
++    fun reference bound i = if i >= 0 andalso i < bound then i
++      else raise Fail "v2 reference"
++    fun ordered_vector compare values = let
++      fun loop i = i >= Vector.length values orelse
++        (compare (Vector.sub(values,i-1),Vector.sub(values,i))=LESS andalso
++         loop (i+1))
++    in Vector.length values < 2 orelse loop 1 end
++    (* CRC reads a checked slice directly; preflight never copies an entire
++       compressed owner merely to obtain a prefix for checksum validation. *)
++    fun checksum_view meter {owner,start,len} = let
++      val _ = reserve meter 4096
++      val table = Vector.tabulate (256,fn n => let
++        fun bits 0 w = w
++          | bits k w = bits (k-1) (Word32.xorb (Word32.>> (w,0w1),
++              if Word32.andb(w,0w1)=0w0 then 0w0 else 0wxedb88320))
++      in bits 8 (Word32.fromInt n) end)
++      fun loop i w = if i=len then Word32.notb w else let
++        val c = Char.ord (String.sub(owner,start+i))
++        val k = Word32.toInt (Word32.andb
++          (Word32.xorb(w,Word32.fromInt c),0wxff))
++      in loop (i+1) (Word32.xorb(Word32.>> (w,0w8),Vector.sub(table,k))) end
++      val value = loop 0 0wxffffffff
++      val _ = release meter 4096
++    in StringCvt.padLeft #"0" 8
++      (String.map Char.toLower (Word32.toString value)) end
++    fun parse meter {owner,start,len} : arena = let
++      val _ = if start >= 0 andalso start <= size owner andalso len >= 16
++        andalso len <= size owner-start andalso len <= limit then ()
++        else raise Fail "v2 owner bounds"
++      val stop = start+len-8
++      val position = ref start
++      fun u () = let
++        val _ = step meter ()
++        val i = !position
++        val _ = if 4 <= stop-i then () else raise Fail "v2 truncated"
++        val _ = position := i + 4
++        val a = Char.ord (String.sub(owner,i))
++        val b = Char.ord (String.sub(owner,i+1))
++        val c = Char.ord (String.sub(owner,i+2))
++        val d = Char.ord (String.sub(owner,i+3))
++      in ((a*256+b)*256+c)*256+d end
++      fun text () = let
++        val n = u ()
++        val _ = if n <= stop- !position then ()
++          else raise Fail "v2 text bounds"
++        val _ = if n <= scratch_limit-64 then reserve meter (n+64)
++          else raise CodecFailure (Resource "v2 scratch")
++        val value = String.substring(owner,!position,n)
++        val _ = position := !position+n
++      in value end
++      fun many maximum read = let
++        val n = u ()
++        val _ = if n <= maximum andalso n <= (stop- !position) div 4 then ()
++          else raise CodecFailure (Resource "v2 count")
++        (* Reserve the accumulator, reversal and vector before building any
++           list; parsed element payloads have separate reservations. *)
++        val _ = cells meter n 56
++        fun loop 0 acc = Vector.fromList (rev acc)
++          | loop k acc = loop (k-1) (read ()::acc)
++        val values = loop n []
++        val _ = release meter (48*n)
++      in values end
++      fun ref_to n () = reference n (u ())
++      fun option read = case u () of 0 => NONE | 1 => SOME (read ())
++        | _ => raise Fail "v2 option"
++      fun signed () = let
++        val value = text ()
++        val number = canonical_int value
++        val _ = release meter (size value+64)
++      in number end
++      val _ = if String.substring(owner,start,8)="HHDLTA02" then ()
++        else raise CodecFailure (Unsupported "v2 owner version")
++      val _ = position := start+8
++      val _ = if checksum_view meter {owner=owner,start=start,len=len-8}=
++        String.substring(owner,stop,8) then () else raise Fail "CRC"
++      val _ = if u ()=stop- !position then () else raise Fail "body length"
++      val atoms = many 4194304 text
++      val _ = if ordered_vector codec_string_compare atoms then ()
++        else raise Fail "v2 atoms"
++      val atom = ref_to (Vector.length atoms)
++      fun descriptor () = let
++        val _ = reserve meter 64
++        val c = atom ()
++        val s = atom ()
++        val witness = option atom
++      in {compatibility=c,schema=s,witness=witness}:descriptor end
++      val descriptors = many 8192 descriptor
++      val descriptor_id = ref_to (Vector.length descriptors)
++      val type_next = ref 0
++      fun typ () = let
++        val _ = reserve meter 64
++        val tag = u ()
++        val result = case tag of 0 => Var (atom ())
++          | 1 => let val thy = atom ()
++              val name = atom ()
++              val args = many 4194304 (ref_to (!type_next))
++            in Oper (thy,name,args) end
++          | _ => raise Fail "v2 type tag"
++        val _ = type_next := !type_next+1
++      in result end
++      val types = many 4194304 typ
++      val type_id = ref_to (Vector.length types)
++      val term_next = ref 0
++      fun term () = let
++        val _ = reserve meter 64
++        val tag = u ()
++        val result = case tag of
++            0 => let val n=atom () val t=type_id () in Free(n,t) end
++          | 1 => let val n=u () val t=type_id () in Bound(n,t) end
++          | 2 => let val thy=atom () val n=atom () val t=type_id ()
++            in Const(thy,n,t) end
++          | 3 => let val f=ref_to (!term_next) ()
++              val x=ref_to (!term_next) () in Apply(f,x) end
++          | 4 => let val t=type_id () val b=ref_to (!term_next) ()
++            in Abs(t,b) end
++          | _ => raise Fail "v2 term tag"
++        val _ = term_next := !term_next+1
++      in result end
++      val terms = many (4194304-Vector.length types) term
++      val term_id = ref_to (Vector.length terms)
++      fun goal () = let
++        val _ = reserve meter 48
++        val hypotheses = many 4194304 term_id
++        val conclusion = term_id ()
++      in {hypotheses=hypotheses,conclusion=conclusion}:goal end
++      val goals = many (#observations limits*21) goal
++      val goal_id = ref_to (Vector.length goals)
++      fun binding () = let
++        val _ = reserve meter 48
++        val d=descriptor_id ()
++        val n=atom ()
++        val g=goal_id ()
++      in {descriptor=d,name=n,goal=g}:binding end
++      val bindings = many (#observations limits*21) binding
++      val binding_id = ref_to (Vector.length bindings)
++      fun document () = let
++        val _ = reserve meter 80
++        val d = descriptor_id ()
++        val subject = case u () of 0 => Anonymous (goal_id ())
++          | 1 => Saved (binding_id ()) | _ => raise Fail "v2 subject tag"
++        val raw = many (#features limits) atom
++        val features = many (#features limits) signed
++        val _ = if ordered_vector Int.compare raw andalso
++          ordered_vector Int.compare features then ()
++          else raise Fail "v2 features"
++      in {descriptor=d,subject=subject,raw=raw,features=features}:document end
++      val documents = many (#documents limits) document
++      val document_id = ref_to (Vector.length documents)
++      fun row () = let
++        val _ = reserve meter 80
++        val d = document_id ()
++        val premises = many 20 binding_id
++        val origins = many 4194304 atom
++        val representative = atom ()
++        val bytes = u ()
++        val incidences = u ()
++        val _ = if ordered_vector Int.compare origins andalso
++          Vector.exists (fn i => i=representative) origins then ()
++          else raise Fail "v2 provenance set"
++        val _ = if bytes=8*(1+Vector.length premises) then ()
++          else raise Fail "v2 base bytes"
++      in {document=d,premises=premises,origins=origins,
++          representative=representative,bytes=bytes,incidences=incidences}:row
++      end
++      val rows = many (#observations limits) row
++      val _ = if !position=stop then () else raise Fail "v2 trailing"
++    in {atoms=atoms,descriptors=descriptors,types=types,terms=terms,
++        goals=goals,bindings=bindings,documents=documents,rows=rows} end
++    (* Output strings use the existing cumulative expanded-byte/output limits.
++       The 32MiB scratch ceiling instead covers graph/index metadata and
++       transient lists, so final compatibility values are not charged twice. *)
++    datatype field = Atom of int | Number of int
++    type materialized =
++      {goal:int -> string,binding:int -> string,document:int -> string,
++       goal_size:int -> int,binding_size:int -> int,document_size:int -> int,
++       nodes:int -> int list,release_nodes:int list -> unit}
++    fun materializer meter
++        ({atoms,types,terms,goals,bindings,documents,descriptors,...}:arena) =
++    let
++      val output_limit = #output captured_identity_limits
++      val _ = cells meter (Vector.length types+Vector.length terms) 32
++      val type_marks = Array.array (Vector.length types,(0,0))
++      val term_marks = Array.array (Vector.length terms,(0,0))
++      val _ = cells meter (Vector.length goals+Vector.length bindings+
++        Vector.length documents) 32
++      val goal_texts = Array.array (Vector.length goals,NONE : string option)
++      val binding_texts = Array.array
++        (Vector.length bindings,NONE : string option)
++      val document_texts = Array.array
++        (Vector.length documents,NONE : string option)
++      val _ = cells meter (Vector.length goals+Vector.length bindings+
++        Vector.length documents) 32
++      val goal_lengths = Array.array (Vector.length goals,NONE : int option)
++      val binding_lengths = Array.array
++        (Vector.length bindings,NONE : int option)
++      val document_lengths = Array.array
++        (Vector.length documents,NONE : int option)
++      val epoch = ref 0
++      fun atom i = Vector.sub (atoms,reference (Vector.length atoms) i)
++      fun output_size amount =
++        if amount >= 0 andalso amount <= IntInf.fromInt output_limit then
++          IntInf.toInt amount
++        else raise CodecFailure (Resource "v2 canonical output")
++      fun decimal n = (step meter (); Int.toString n)
++      fun frame_size n = IntInf.fromInt (size (Int.toString n)+1) +
++        IntInf.fromInt n
++      fun sequence_size tag lengths = output_size
++        (foldl (fn (n,total) => total+frame_size n)
++          (frame_size (size tag)) lengths)
++      fun sequence_checked tag fields = let
++        val n = sequence_size tag (map size fields)
++        val _ = output meter n
++      in sequence tag fields end
++      fun vector_map f values = let
++        fun loop i acc = if i=Vector.length values then rev acc else
++          let val value = f (Vector.sub(values,i))
++          in loop (i+1) (value::acc) end
++      in loop 0 [] end
++      fun memo cache i make = let
++        val _ = reference (Array.length cache) i
++      in case Array.sub(cache,i) of SOME value => value | NONE => let
++        val value = make ()
++        val _ = Array.update(cache,i,SOME value)
++      in value end end
++      fun goal_plan materialize i = let
++        val _ = epoch := !epoch+1
++        val generation = !epoch
++        val next = ref 0
++        val definitions = ref ([] : (string * field list * int) list)
++        val metadata = ref 0
++        fun field_size (Atom a) = size (atom a)
++          | field_size (Number n) = size (decimal n)
++        fun emit tag fields = let
++          val amount = 192+96*length fields
++          val _ = reserve meter amount
++          val _ = metadata := !metadata+amount
++          val size = sequence_size tag (map field_size fields)
++          val id = !next
++          val _ = if id < 4194304 then ()
++            else raise CodecFailure (Resource "v2 local recipes")
++          val _ = next := id+1
++          val _ = definitions := (tag,fields,size):: !definitions
++        in id end
++        fun marked marks j make = let
++          val _ = step meter ()
++          val _ = reference (Array.length marks) j
++          val (old,id) = Array.sub(marks,j)
++        in if old=generation then id else let
++          val id = make ()
++          val _ = Array.update(marks,j,(generation,id))
++        in id end end
++        fun depth d = if d <= 4096 then () else
++          raise CodecFailure (Resource "v2 recipe depth")
++        fun typ d j = (depth d; marked type_marks j (fn () =>
++          case Vector.sub(types,j) of Var n => emit "v" [Atom n]
++          | Oper (thy,name,args) => let
++              val ids = vector_map (fn child => Number (typ (d+1) child)) args
++            in emit "t" (Atom thy::Atom name::ids) end))
++        fun term d j = (depth d; marked term_marks j (fn () =>
++          case Vector.sub(terms,j) of
++              Free (name,t) => let val t = typ 0 t
++                in emit "F" [Atom name,Number t] end
++            | Bound (n,t) => let val t = typ 0 t
++                in emit "B" [Number n,Number t] end
++            | Const (thy,name,t) => let val t = typ 0 t
++                in emit "C" [Atom thy,Atom name,Number t] end
++            | Apply (f,x) => let
++                val f = term (d+1) f
++                val x = term (d+1) x
++              in emit "A" [Number f,Number x] end
++            | Abs (t,b) => let
++                val t = typ 0 t
++                val b = term (d+1) b
++              in emit "L" [Number t,Number b] end))
++        val {hypotheses,conclusion} = Vector.sub(goals,i)
++        val hyp_count = Vector.length hypotheses
++        val _ = cells meter hyp_count 96
++        val hypotheses = vector_map (term 0) hypotheses
++        val conclusion = term 0 conclusion
++        val ordered = rev (!definitions)
++        val nodes_size = sequence_size "nodes" (map #3 ordered)
++        val hypothesis_texts = map decimal hypotheses
++        val hyp_size = sequence_size "hyp" (map size hypothesis_texts)
++        val conclusion = decimal conclusion
++        val goal_length = sequence_size "goal-dag"
++          [nodes_size,hyp_size,size conclusion]
++        fun field (Atom n) = atom n | field (Number n) = decimal n
++        val value = if materialize then SOME (let
++          val nodes = map (fn (tag,fields,_) =>
++            sequence_checked tag (map field fields)) ordered
++        in sequence_checked "goal-dag"
++          [sequence_checked "nodes" nodes,
++           sequence_checked "hyp" hypothesis_texts,conclusion] end) else NONE
++        val _ = release meter (!metadata+32+96*hyp_count)
++      in {length=goal_length,text=value} end
++      fun goal_size i = memo goal_lengths i
++        (fn () => #length (goal_plan false i))
++      fun goal_text i = memo goal_texts i (fn () => let
++        val expected = goal_size i
++        val {length,text} = goal_plan true i
++        val _ = if expected=length then () else
++          raise CodecFailure (Internal "v2 goal size")
++      in valOf text end)
++      (* Borrow the materializer's epoch marks instead of retaining another
++         global visited array or a list of nodes for every goal. *)
++      fun graph_nodes i = let
++        val _ = reference (Vector.length goals) i
++        val _ = epoch := !epoch+1
++        val generation = !epoch
++        val pending = ref ([]:int list)
++        val charged = ref 0
++        fun visit marks offset d j children = let
++          val _ = step meter ()
++          val _ = if d <= 4096 then () else
++            raise CodecFailure (Resource "recipe depth")
++          val (old,_) = Array.sub(marks,j)
++        in if old=generation then () else
++          (children ();
++           reserve meter 64; charged := !charged+64;
++           pending := (offset+j):: !pending;
++           Array.update(marks,j,(generation,0))) end
++        fun typ d j = visit type_marks 0 d j (fn () =>
++          case Vector.sub(types,j) of Var _ => ()
++          | Oper (_,_,args) => Vector.app (typ (d+1)) args)
++        fun term d j = visit term_marks (Vector.length types) d j (fn () =>
++          case Vector.sub(terms,j) of Free (_,t) => typ (d+1) t
++          | Bound (_,t) => typ (d+1) t | Const (_,_,t) => typ (d+1) t
++          | Apply (f,x) => (term (d+1) f; term (d+1) x)
++          | Abs (t,b) => (typ (d+1) t; term (d+1) b))
++        val result = Exn.capture (fn () => let
++          val {hypotheses,conclusion} = Vector.sub(goals,i)
++          val _ = Vector.app (term 0) hypotheses
++          val _ = term 0 conclusion
++        in rev (!pending) end) ()
++      in case result of Exn.Res value => value | Exn.Exn error =>
++        (release meter (!charged); Exn.reraise error) end
++      fun release_nodes nodes = release meter (64*length nodes)
++      fun descriptor i = Vector.sub
++        (descriptors,reference (Vector.length descriptors) i)
++      fun binding_size i = memo binding_lengths i (fn () => let
++        val {descriptor=d,name,goal} = Vector.sub(bindings,i)
++        val {compatibility,...} = descriptor d
++      in sequence_size "saved-premise"
++        [size (atom compatibility),size (atom name),goal_size goal] end)
++      fun document_size i = memo document_lengths i (fn () => let
++        val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
++        val {compatibility,schema,...} = descriptor d
++        val subject_size = case subject of
++            Anonymous g => sequence_size "anonymous" [goal_size g]
++          | Saved b => sequence_size "saved" [binding_size b]
++        val features_size = sequence_size "features"
++          (vector_map (size o atom) raw)
++      in sequence_size "document" [size (atom compatibility),
++        size (atom schema),subject_size,features_size] end)
++      fun binding_text i = memo binding_texts i (fn () => let
++        val {descriptor=d,name,goal} = Vector.sub(bindings,i)
++        val {compatibility,...} = descriptor d
++        val statement = goal_text goal
++      in sequence_checked "saved-premise"
++        [atom compatibility,atom name,statement] end)
++      fun document_text i = memo document_texts i (fn () => let
++        val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
++        val {compatibility,schema,...} = descriptor d
++        val subject = case subject of
++            Anonymous g => sequence_checked "anonymous" [goal_text g]
++          | Saved b => sequence_checked "saved" [binding_text b]
++        val features = sequence_checked "features" (vector_map atom raw)
++      in sequence_checked "document"
++        [atom compatibility,atom schema,subject,features] end)
++    in {goal=goal_text,binding=binding_text,document=document_text,
++        goal_size=goal_size,binding_size=binding_size,
++        document_size=document_size,nodes=graph_nodes,
++        release_nodes=release_nodes}:materialized end
++    fun vector_list values = Vector.foldr op:: [] values
++    fun check_layout meter
++        ({atoms,types,terms,goals,bindings,documents,descriptors,rows}:arena) =
++    let
++      fun distinct values key_size key = let
++        val charged = ref 4096
++        val _ = reserve meter 4096
++        val (intern,_) = new_key_index (step meter)
++          (numeric_key_hash (step meter)) (Vector.length values) scratch_limit
++        fun one value = let
++          val n = key_size value
++          val amount = 128+32*n
++          val _ = reserve meter amount
++          val _ = charged := !charged+amount
++          val (_,added) = intern (key value) (fn () => ())
++        in if added then () else raise Fail "v2 duplicate table value" end
++        val _ = Vector.app one values
++      in !charged end
++      fun unique values size key =
++        let val charged = distinct values size key
++        in release meter charged end
++      val _ = unique descriptors (fn _ => 2)
++        (fn {compatibility,schema,...}:descriptor => [compatibility,schema])
++      val _ = unique types
++        (fn Var _ => 2 | Oper (_,_,args) => 3+Vector.length args)
++        (fn Var n => [0,n] | Oper (thy,name,args) =>
++          1::thy::name::vector_list args)
++      val _ = unique terms
++        (fn Const _ => 4 | _ => 3)
++        (fn Free (n,t) => [0,n,t] | Bound (n,t) => [1,n,t]
++          | Const (thy,n,t) => [2,thy,n,t] | Apply (f,x) => [3,f,x]
++          | Abs (t,b) => [4,t,b])
++      val _ = unique goals
++        (fn {hypotheses,...}:goal => 1+Vector.length hypotheses)
++        (fn {hypotheses,conclusion}:goal =>
++          conclusion::vector_list hypotheses)
++      val _ = unique bindings (fn _ => 3)
++        (fn {descriptor,name,goal}:binding => let
++          val {compatibility,...} = Vector.sub(descriptors,descriptor)
++        in [compatibility,name,goal] end)
++      fun vector_compare (left,right) = let
++        val n = Int.min(Vector.length left,Vector.length right)
++        fun loop i = if i=n then
++            Int.compare(Vector.length left,Vector.length right)
++          else (step meter (); case Int.compare
++            (Vector.sub(left,i),Vector.sub(right,i)) of
++              EQUAL => loop (i+1) | order => order)
++      in loop 0 end
++      fun subject_compare (Anonymous x,Anonymous y) = Int.compare(x,y)
++        | subject_compare (Saved x,Saved y) = Int.compare(x,y)
++        | subject_compare (Anonymous _,Saved _) = LESS
++        | subject_compare (Saved _,Anonymous _) = GREATER
++      fun doc_compare (left:document,right:document) =
++        (step meter (); case Int.compare(#descriptor left,#descriptor right) of
++           EQUAL => (case subject_compare (#subject left,#subject right) of
++             EQUAL => vector_compare (#raw left,#raw right) | order => order)
++         | order => order)
++      val _ = cells meter (Vector.length documents) 192
++      val temporary = ref (dempty doc_compare)
++      val _ = Vector.app (fn doc =>
++        if dmem doc (!temporary) then raise Fail "v2 duplicate document"
++        else temporary := dadd doc () (!temporary)) documents
++      val _ = temporary := dempty doc_compare
++      val _ = release meter (32+192*Vector.length documents)
++      val _ = cells meter (Vector.length types+Vector.length terms) 8
++      val type_heights = Array.array (Vector.length types,0)
++      val term_heights = Array.array (Vector.length terms,0)
++      fun maximum values lookup = Vector.foldl
++        (fn (i,n) => Int.max(n,lookup i)) 0 values
++      val _ = Vector.appi (fn (i,value) => let
++        val height = case value of Var _ => 1
++          | Oper (_,_,args) => 1+maximum args
++              (fn j => Array.sub(type_heights,j))
++        val _ = if height <= 4096 then () else
++          raise CodecFailure (Resource "type depth")
++      in Array.update(type_heights,i,height) end) types
++      fun th i = Array.sub(type_heights,i)
++      fun mh i = Array.sub(term_heights,i)
++      val _ = Vector.appi (fn (i,value) => let
++        val height = 1+(case value of Free (_,t) => th t
++          | Bound (_,t) => th t | Const (_,_,t) => th t
++          | Apply (f,x) => Int.max(mh f,mh x)
++          | Abs (t,b) => Int.max(th t,mh b))
++        val _ = if height <= 4097 then () else
++          raise CodecFailure (Resource "recipe depth")
++      in Array.update(term_heights,i,height) end) terms
++      val _ = release meter
++        (32+8*(Vector.length types+Vector.length terms))
++      (* Atom order is lexical; every other table is first-use postorder.
++         Shared nodes are visited once, with depth bounded above beforehand. *)
++      fun flags n = (cells meter n 8; Array.array(n,false))
++      val ua=flags (Vector.length atoms)
++      val ud=flags (Vector.length descriptors)
++      val ut=flags (Vector.length types)
++      val um=flags (Vector.length terms)
++      val ug=flags (Vector.length goals)
++      val ub=flags (Vector.length bindings)
++      val uk=flags (Vector.length documents)
++      val nd=ref 0 and nt=ref 0 and nm=ref 0
++      val ng=ref 0 and nb=ref 0 and nk=ref 0
++      fun atom i = Array.update(ua,i,true)
++      fun first seen next i children =
++        (step meter (); if Array.sub(seen,i) then () else
++          (children ();
++           if i= !next then () else raise Fail "v2 table order";
++           next := !next+1; Array.update(seen,i,true)))
++      fun descriptor i = first ud nd i (fn () => let
++        val {compatibility,schema,witness} = Vector.sub(descriptors,i)
++      in atom compatibility; atom schema; Option.app atom witness end)
++      fun typ i = first ut nt i (fn () => case Vector.sub(types,i) of
++          Var n => atom n
++        | Oper (thy,name,args) =>
++            (atom thy; atom name; Vector.app typ args))
++      fun term i = first um nm i (fn () => case Vector.sub(terms,i) of
++          Free (n,t) => (atom n; typ t) | Bound (_,t) => typ t
++        | Const (thy,n,t) => (atom thy; atom n; typ t)
++        | Apply (f,x) => (term f; term x) | Abs (t,b) => (typ t; term b))
++      fun goal i = first ug ng i (fn () => let
++        val {hypotheses,conclusion} = Vector.sub(goals,i)
++      in Vector.app term hypotheses; term conclusion end)
++      fun binding current i = let
++        val {descriptor=d,name,goal=g} = Vector.sub(bindings,i)
++        val {compatibility=c,...} = Vector.sub(descriptors,d)
++        val {compatibility=expected,...} = Vector.sub(descriptors,current)
++        val _ = if c=expected then () else raise Fail "v2 binding context"
++      in first ub nb i (fn () =>
++        (if d=current then () else raise Fail "v2 binding descriptor";
++         atom name; goal g)) end
++      fun document i = first uk nk i (fn () => let
++        val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
++      in descriptor d;
++         (case subject of Anonymous g => goal g | Saved b => binding d b);
++         Vector.app atom raw end)
++      val _ = Vector.app (fn {document=d,premises,origins,...}:row => let
++        val {descriptor=current,...} = Vector.sub(documents,d)
++      in document d; Vector.app (binding current) premises;
++         Vector.app atom origins end) rows
++      val _ = if List.all (fn used => Array.all (fn x => x) used)
++        [ua,ud,ut,um,ug,ub,uk] then () else raise Fail "v2 unused table value"
++      val _ = release meter (7*32+8*(Vector.length atoms+
++        Vector.length descriptors+Vector.length types+Vector.length terms+
++        Vector.length goals+Vector.length bindings+Vector.length documents))
++    in () end
++    (* The legacy string table contains controls/origins, saved identities and
++       document keys, not standalone goal strings. Binding/document grammar
++       tags are disjoint and their checked structured tables are injective.
++       Only arbitrary control atoms can equal a value from another category. *)
++    fun logical_size meter
++        ({atoms,descriptors,documents,bindings,rows,...}:arena)
++        ({binding,document,...}:materialized) = let
++      val _ = cells meter (Vector.length atoms) 8
++      val controls = Array.array (Vector.length atoms,false)
++      fun control i = Array.update(controls,i,true)
++      val _ = Vector.app (fn {compatibility,schema,witness}:descriptor =>
++        (control compatibility; control schema; Option.app control witness))
++        descriptors
++      val _ = Vector.app (fn {origins,...}:row =>
++        Vector.app control origins) rows
++      fun find text = let
++        fun search a b = if a=b then NONE else let
++          val _ = step meter ()
++          val middle = a+(b-a) div 2
++        in case codec_string_compare (text,Vector.sub(atoms,middle)) of
++            EQUAL => SOME middle | LESS => search a middle
++          | GREATER => search (middle+1) b end
++      in search 0 (Vector.length atoms) end
++      val strings = ref 0 and string_bytes = ref (4:IntInf.int)
++      fun add text = (strings := !strings+1;
++        string_bytes := !string_bytes+4+IntInf.fromInt(size text))
++      val _ = Vector.appi (fn (i,text) =>
++        if Array.sub(controls,i) then add text else ()) atoms
++      fun structured text = case find text of
++          SOME i => if Array.sub(controls,i) then () else add text
++        | NONE => add text
++      val _ = Vector.appi (fn (i,_) => structured (binding i)) bindings
++      val _ = Vector.appi (fn (i,_) => structured (document i)) documents
++      val _ = if !strings <= 4194304 then () else
++        raise CodecFailure (Resource "count")
++      val descriptor_bytes = Vector.foldl
++        (fn ({witness,...}:descriptor,n) => n+16+
++          (if Option.isSome witness then 4 else 0)) (4:IntInf.int) descriptors
++      fun row_size ({document=d,premises,origins,...}:row,n) = let
++        val {subject,features,...} = Vector.sub(documents,d)
++        val feature_bytes = Vector.foldl (fn (f,n) =>
++          n+4+IntInf.fromInt(size (Int.toString f))) (0:IntInf.int) features
++      in n+36+(case subject of Anonymous _ => 0 | Saved _ => 4)+feature_bytes+
++        4*IntInf.fromInt(Vector.length premises+Vector.length origins) end
++      val row_bytes = Vector.foldl row_size (4:IntInf.int) rows
++      val size = 20+ !string_bytes+descriptor_bytes+row_bytes
++      val _ = release meter (32+8*Vector.length atoms)
++    in if size <= IntInf.fromInt limit then IntInf.toInt size
++       else raise CodecFailure (Resource "wire") end
++    (* This pass computes the retained admission bytes from lengths and exact
++       structured IDs before constructing any complete compatibility key. *)
++    fun payload_preflight meter
++        ({atoms,documents,bindings,rows,...}:arena)
++        ({binding_size,document_size,...}:materialized) = let
++      val _ = cells meter (Vector.length bindings+Vector.length documents) 8
++      val seen_bindings = Array.array(Vector.length bindings,false)
++      val seen_documents = Array.array(Vector.length documents,false)
++      val key_charge = ref 4096
++      val _ = reserve meter 4096
++      val (proof,_) = new_key_index (step meter)
++        (numeric_key_hash (step meter)) (#observations limits) scratch_limit
++      fun framed n = IntInf.fromInt(size (Int.toString n)+1)+IntInf.fromInt n
++      fun check maximum n = if n <= IntInf.fromInt maximum then () else
++        raise CodecFailure (Resource "semantic state")
++      val payload = ref (0:IntInf.int)
++      val incidences = ref (0:IntInf.int)
++      fun row ({document=d,premises,origins,bytes,incidences=n,...}:row) = let
++        val amount = 128+32*(Vector.length premises+1)
++        val _ = reserve meter amount
++        val _ = key_charge := !key_charge+amount
++        val (_,added) = proof (d::vector_list premises) (fn () => ())
++        val _ = if added then () else raise Fail "v2 duplicate proof"
++        val {raw,...} = Vector.sub(documents,d)
++        val expected = Vector.length raw*Vector.length premises
++        val _ = if n=expected then () else raise Fail "incidences"
++        val _ = check (#incidences limits) (IntInf.fromInt n)
++        val _ = incidences := !incidences+IntInf.fromInt n
++        val _ = check (#total_incidences limits) (!incidences)
++        val origin_bytes = Vector.foldl (fn (i,total) =>
++          total+framed (size (Vector.sub(atoms,i)))) (0:IntInf.int) origins
++        fun premise (i,total) = if Array.sub(seen_bindings,i) then total else
++          (Array.update(seen_bindings,i,true); total+framed(binding_size i))
++        val premise_bytes = Vector.foldl premise (0:IntInf.int) premises
++        val doc_bytes = if Array.sub(seen_documents,d) then 0 else
++          (Array.update(seen_documents,d,true);
++           IntInf.fromInt(document_size d))
++        val _ = payload := !payload+IntInf.fromInt bytes+
++          origin_bytes+premise_bytes+doc_bytes
++        val _ = check (#payload_bytes limits) (!payload)
++      in () end
++      val _ = Vector.app row rows
++      val _ = release meter (!key_charge+32+
++        8*(Vector.length bindings+Vector.length documents))
++    in IntInf.toInt (!payload) end
++    (* Checked layout proves both categories unique, used and disjoint.
++       Their framed lengths are a necessary subset of every equivalent V1
++       string table, including when arbitrary controls equal these keys.
++       Every used goal occurs in a used binding or anonymous document; thus
++       the sum of unique goal lengths is also at most this source bound.
++       Nested renderer pieces are slices of those goal encodings. They keep
++       the existing expanded-byte charges before their actual allocation. *)
++    fun source_preflight meter ({bindings,documents,...}:arena)
++        ({binding_size,document_size,...}:materialized) = let
++      val amount = ref (0:IntInf.int)
++      fun add n = amount := !amount+4+IntInf.fromInt n
++      val _ = Vector.appi (fn (i,_) => add(binding_size i)) bindings
++      val _ = Vector.appi (fn (i,_) => add(document_size i)) documents
++    in claim_source meter (!amount) end
++    (* Control identities have their own legacy count/byte bounds. Compute
++       exact framing lengths before allocating any concatenated control key. *)
++    fun control_preflight meter ({atoms,descriptors,...}:arena) = let
++      fun compare ((a,b),(c,d)) = case Int.compare(a,c) of
++          EQUAL => Int.compare(b,d) | order => order
++      val seen = ref (dempty compare)
++      val bytes = ref (0:IntInf.int)
++      val count = ref 0
++      fun text i = if i= ~1 then "" else Vector.sub(atoms,i)
++      fun normalized i = if Vector.sub(atoms,i)="" then ~1 else i
++      fun framed s = IntInf.fromInt(size s+size(Int.toString(size s))+1)
++      fun add (a,b) = let
++        val key = (if a= ~1 then a else normalized a,
++          if b= ~1 then b else normalized b)
++        val _ = step meter ()
++      in if dmem key (!seen) then () else let
++        val amount = framed "control"+framed(text (#1 key))+
++          framed(text (#2 key))
++        val _ = if !count<8192 andalso amount<=16777216- !bytes then ()
++          else raise CodecFailure (Resource "control")
++        val _ = reserve meter 128
++        val _ = count := !count+1
++        val _ = bytes := !bytes+amount
++      in seen := dadd key () (!seen) end end
++      val _ = reserve meter 32
++      val _ = Vector.app (fn {compatibility,schema,witness}:descriptor =>
++        (add(compatibility,schema);
++         case witness of NONE => () | SOME i => add(i,~1))) descriptors
++      val _ = release meter (32+128* !count)
++    in () end
++    local
++      datatype prepared = Prepared of
++        {arena:arena,view:materialized,legacy_size:int,payload:int,meter:meter}
++    in
++      fun prepare meter arena = let
++        val _ = check_layout meter arena
++        val _ = control_preflight meter arena
++        val view = materializer meter arena
++        val payload = payload_preflight meter arena view
++        val _ = claim_payload meter payload
++        val _ = source_preflight meter arena view
++        val size = logical_size meter arena view
++      in Prepared {arena=arena,view=view,legacy_size=size,
++        payload=payload,meter=meter} end
++      fun with_prepared (Prepared value) f = f value
++    end
++  end
++
++  datatype v2_goal_property = V2Neutral of string | V2Live
++  datatype v2_goal_certificate = V2GoalCertificate of
++    {scope:unit ref,goal:int,property:v2_goal_property,context:context,
++     environment:Context.t,generation:IntInf.int}
++  (* The only issuer closes over one privately prepared arena and capture.
++     No wire field can supply the fresh scope reference or select a proof. *)
++  fun new_v2_certificates current ctx prepared =
++    V2Syntax.with_prepared prepared
++      (fn {arena,view,legacy_size,meter,...} => let
++      val {atoms,types,terms,goals,...}:V2Syntax.arena = arena
++      val Context {compatibility=now,...} = ctx
++      val environment = Context.snapshot ()
++      val generation = Context.mutation_serial ()
++      val namespace = hhAuthority.capture_namespace_fence ()
++      val scope = ref ()
++      val definition_scope = ref ()
++      val fuel = V2Syntax.owner_work meter legacy_size
++      val arities = ref (dempty codec_string_compare)
++      val count = Vector.length types+Vector.length terms
++      (* The typed graph is required semantic data with fixed per-node fields
++         and charged input edges, after exact logical/payload preflight. Its
++         optional indexes stay empty on verified structured definitions. *)
++      val _ = V2Syntax.reserve meter 4096
++      val graph = new_recipe_graph NONE arities fuel [] true false count
++        (fn _ => ()) (SOME definition_scope)
++      fun check_current () =
++        (current ();
++         if PolyML.pointerEq(environment,Context.snapshot ()) andalso
++           generation=Context.mutation_serial () andalso
++           PolyML.pointerEq(environment,Context.snapshot ()) andalso
++           (case namespace of NONE => true | SOME _ =>
++             namespace_generation_matches namespace) then ()
++         else raise CodecFailure
++           (Unauthorized "v2 validation capture changed");
++         current ())
++      fun atom i = Vector.sub(atoms,i)
++      fun number i = Int.toString i
++      fun values f vector = Vector.foldr (fn (x,xs) => f x::xs) [] vector
++      fun define i parts =
++        (check_current ();
++         ignore (#verified graph
++           (CheckedDefinition(definition_scope,i,parts)));
++         check_current ())
++      val _ = Vector.appi (fn (i,value) => define i
++        (case value of V2Syntax.Var n => ["v",atom n]
++         | V2Syntax.Oper (thy,name,args) =>
++             "t"::atom thy::atom name::values number args)) types
++      val offset = Vector.length types
++      fun term_id i = number (offset+i)
++      val _ = Vector.appi (fn (i,value) => define (offset+i)
++        (case value of
++            V2Syntax.Free (n,t) => ["F",atom n,number t]
++          | V2Syntax.Bound (n,t) => ["B",number n,number t]
++          | V2Syntax.Const (thy,n,t) => ["C",atom thy,atom n,number t]
++          | V2Syntax.Apply (f,x) => ["A",term_id f,term_id x]
++          | V2Syntax.Abs (t,b) => ["L",number t,term_id b])) terms
++      (* Register each source/current descriptor's exact symbolic arities
++         using atom IDs. This avoids retaining concatenated per-root keys;
++         the optional registry's allocation stays in charged scratch. *)
++      val registered = ref (dempty (list_compare Int.compare))
++      fun atom_id text = let
++        fun find a b = if a=b then NONE else let
++          val _ = V2Syntax.step meter ()
++          val middle = a+(b-a) div 2
++        in case codec_string_compare(text,atom middle) of
++            EQUAL => SOME middle | LESS => find a middle
++          | GREATER => find (middle+1) b end
++      in find 0 (Vector.length atoms) end
++      val now_id = case atom_id now of SOME i => i
++        | NONE => Vector.length atoms
++      fun register_arities descriptor ids = let
++        val descriptor_id = if same(descriptor,now) then now_id else
++          case atom_id descriptor of SOME i => i | NONE =>
++            raise CodecFailure (Internal "v2 descriptor atom")
++        fun one i = if i>=offset then () else
++          case Vector.sub(types,i) of V2Syntax.Var _ => ()
++          | V2Syntax.Oper (thy,name,args) => let
++              val _ = V2Syntax.step meter ()
++              val _ = V2Syntax.reserve meter 224
++              val key = [descriptor_id,thy,name]
++            in case Redblackmap.peek(!registered,key) of
++                NONE => registered := dadd key (Vector.length args)
++                  (!registered)
++              | SOME n =>
++                  (V2Syntax.release meter 224;
++                   if n=Vector.length args then () else
++                     raise Fail "foreign arity") end
++      in app one ids end
++      datatype symbol_certificate = SymbolCertificate of unit ref * int
++      (* One successful live property per exact global node, not a second
++         collection of kernel values or per-root copies of semantic graphs. *)
++      val proposed = if Option.isSome namespace then count else 0
++      val symbol_count = if V2Syntax.optional_cells meter proposed 32 then
++        proposed else 0
++      val symbols = Array.array
++        (symbol_count,
++         NONE : symbol_certificate option)
++      fun is_symbol i = i<offset orelse
++        (case Vector.sub(terms,i-offset) of V2Syntax.Const _ => true
++         | _ => false)
++      fun check_certificate expected (SymbolCertificate (saved,i)) =
++        if PolyML.pointerEq(saved,scope) andalso i=expected then
++          check_current ()
++        else raise CodecFailure (Internal "v2 symbol certificate scope")
++      fun activate i = if not (is_symbol i) then () else
++        if Array.length symbols=0 then
++          (check_current (); #activate graph i; check_current ())
++        else case Array.sub(symbols,i) of
++            SOME proof => check_certificate i proof
++          | NONE =>
++              (check_current (); #activate graph i; check_current ();
++               Array.update(symbols,i,SOME (SymbolCertificate(scope,i))))
++      fun issue goal property = V2GoalCertificate
++        {scope=scope,goal=goal,property=property,context=ctx,
++         environment=environment,generation=generation}
++      fun inspect (V2GoalCertificate
++          {scope=saved,goal,property,context,environment=prior,
++           generation=serial}) =
++        (check_current ();
++         if PolyML.pointerEq(saved,scope) andalso
++           PolyML.pointerEq(context,ctx) andalso
++           PolyML.pointerEq(prior,environment) andalso serial=generation
++         then (goal,property)
++         else raise CodecFailure (Internal "v2 goal certificate scope"))
++      fun neutral descriptor goal = let
++        val _ = check_current ()
++        val _ = V2Syntax.reference (Vector.length goals) goal
++        val ids = #nodes view goal
++        val _ = register_arities descriptor ids
++        val {hypotheses,conclusion} = Vector.sub(goals,goal)
++        val hs = values term_id hypotheses
++        val result = term_id conclusion
++        val _ = (#scope graph) (hs,result)
++        val _ = (#ordered graph) hs
++        val _ = #release_nodes view ids
++        val _ = check_current ()
++      in issue goal (V2Neutral descriptor) end
++      fun live proof = let
++        val (goal,_) = inspect proof
++        val _ = if live_context ctx then () else
++          raise CodecFailure (Unauthorized "v2 stale live context")
++        val ids = #nodes view goal
++        val _ = register_arities now ids
++        val _ = List.app activate ids
++        val _ = #release_nodes view ids
++        val _ = check_current ()
++      in issue goal V2Live end
++      fun use_neutral descriptor expected proof = let
++        val (goal,property) = inspect proof
++        val actual = case property of V2Neutral value => value | V2Live => now
++      in if goal=expected andalso same (actual,descriptor) then () else
++        raise CodecFailure (Internal "v2 neutral certificate property") end
++      fun use_live expected proof = let
++        val (goal,property) = inspect proof
++        val _ = if goal=expected then () else
++          raise CodecFailure (Internal "v2 live certificate goal")
++      in case property of V2Neutral _ =>
++           raise CodecFailure (Internal "v2 live certificate property")
++        | V2Live =>
++            (case namespace of SOME _ => check_current ()
++             | NONE => ignore (live proof)) end
++      val _ = check_current ()
++    in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
++        current=check_current,view=view,arena=arena} end)
++
++  (* Build the structured arena from retained canonical identities. This path
++     reads symbolic recipes only; it never reconstructs or inspects HOL terms.
++     Source caches use views of the immutable state strings. All table keys
++     use exact equality, independent of feature or platform hash collisions. *)
++  fun build_v2 meter witness
++      (State {observations,bytes=state_bytes,incidences=state_incidences,...})
++      : V2Syntax.arena = let
++    fun step () = V2Syntax.step meter ()
++    fun reserve n = V2Syntax.reserve meter n
++    fun fail why = raise Fail ("v2 encode " ^ why)
++    fun resource why = raise CodecFailure (Resource ("v2 encode " ^ why))
++    val _ = if state_bytes>=0 andalso state_bytes<= #payload_bytes limits
++      andalso state_incidences>=0 andalso
++      state_incidences<= #total_incidences limits then ()
++      else resource "state quotas"
++    fun compare_int (a,b) = (step (); Int.compare(a,b))
++    fun compare_text pair = (step (); codec_string_compare pair)
++    fun compare_span pair = (step (); span_compare pair)
++    fun view s = {owner=s,start=0,len=size s}:frame_span
++    (* Charge each frame before the scanner allocates its result list cell.
++       The fixed source limits also apply when an identity is already stored. *)
++    fun with_fields tag maximum wire use = let
++      val count = ref 0
++      val charged = ref 32
++      val _ = reserve 32
++      fun one (owner,start,len) = let
++        val _ = step ()
++        val _ = if !count <= maximum then () else resource "frame count"
++        val _ = count := !count+1
++        val _ = reserve 128
++        val _ = charged := !charged+128
++      in {owner=owner,start=start,len=len}:frame_span end
++      val values = scan_frames one wire
++      val result = case values of t::rest =>
++          if span_compare(t,view tag)=EQUAL then use rest else fail "frame tag"
++        | [] => fail "empty frame"
++      val _ = V2Syntax.release meter (!charged)
++    in result end
++    fun span_nat wire = let
++      val amount = #len wire+64
++      val _ = reserve amount
++      val value = span_text wire
++      val number = nat value
++      val _ = V2Syntax.release meter amount
++    in number end
++    fun vector values = let
++      val _ = V2Syntax.cells meter (length values) 8
++    in Vector.fromList values end
++    (* Reserve map nodes, exact key cells, value/list metadata and the final
++       arena vector conservatively before any new table entry is allocated. *)
++    fun table maximum guard = let
++      val index = ref (dempty (list_compare compare_int))
++      val count = ref 0
++      val entries = ref []
++      fun intern key make = let
++        val _ = step ()
++      in case Redblackmap.peek (!index,key) of SOME id => id | NONE => let
++        val id = !count
++        val _ = if id < maximum then () else resource "table count"
++        val _ = guard ()
++        val _ = V2Syntax.cells meter (length key) 64
++        val _ = reserve 256
++        val value = make ()
++        val _ = count := id+1
++        val _ = index := dadd key id (!index)
++        val _ = entries := value:: !entries
++      in id end end
++      fun finish () = (V2Syntax.cells meter (!count) 56;
++        Vector.fromList (rev (!entries)))
++    in {intern=intern,finish=finish,count=count} end
++    val atoms = ref (dempty compare_text)
++    val atom_count = ref 0
++    fun atom value = (step ();
++      case Redblackmap.peek (!atoms,value) of SOME id => id | NONE => let
++        val id = !atom_count
++        val _ = if id < 4194304 then () else resource "atom count"
++        val _ = if size value <= V2Syntax.scratch_limit-256 then
++            reserve (size value+256) else resource "atom bytes"
++        val _ = atom_count := id+1
++        val _ = atoms := dadd value id (!atoms)
++      in id end)
++    fun atom_span wire = let
++      (* The retained slice becomes the interned atom, or is discarded after
++         this call. Charge its temporary copy before taking the slice. *)
++      val amount = #len wire+64
++      val _ = reserve amount
++      val value = span_text wire
++      val id = atom value
++      val _ = V2Syntax.release meter amount
++    in id end
++    val nodes = ref 0
++    fun node_room () = if !nodes<4194304 then nodes := !nodes+1
++      else resource "combined recipe count"
++    val descriptors = table 8192 (fn () => ())
++    val types = table 4194304 node_room
++    val terms = table 4194304 node_room
++    val goals = table (#observations limits*21) (fn () => ())
++    val bindings = table (#observations limits*21) (fn () => ())
++    val documents = table (#documents limits) (fn () => ())
++    fun descriptor_compare ((c,s),(d,t)) = case compare_text(c,d) of
++        EQUAL => compare_text(s,t) | order => order
++    val descriptor_sources = ref (dempty descriptor_compare)
++    val goal_sources = ref (dempty compare_span)
++    fun binding_compare ((d,a),(e,b)) = case compare_int(d,e) of
++        EQUAL => compare_span(a,b) | order => order
++    val binding_sources = ref (dempty binding_compare)
++    val document_sources = ref (dempty compare_text)
++    val check_control = control_checker ()
++    fun descriptor compatibility schema =
++      case Redblackmap.peek (!descriptor_sources,(compatibility,schema)) of
++          SOME id => id
++        | NONE => let
++            val _ = reserve (size compatibility+size schema+256)
++            val _ = check_control (compatibility,schema)
++            val c = atom compatibility
++            val s = atom schema
++            val w = witness {compatibility=compatibility,schema=schema}
++            val w = Option.map (fn value => let
++              val _ = reserve (size value+256)
++              val _ = check_control(value,"")
++            in atom value end) w
++            val id = #intern descriptors [c,s] (fn () =>
++              {compatibility=c,schema=s,witness=w}:V2Syntax.descriptor)
++            val _ = descriptor_sources :=
++              dadd (compatibility,schema) id (!descriptor_sources)
++          in id end
++    datatype local_ref = TypeRef of int | TermRef of int
++    (* A canonical local goal-dag already lists its nodes in first-use
++       postorder. Processing that list in order preserves the global order,
++       including when an entire earlier subtree is shared with another goal. *)
++    fun goal wire = case Redblackmap.peek (!goal_sources,wire) of
++        SOME id => id
++      | NONE => with_fields "goal-dag" 3 wire (fn parts =>
++        case parts of [definitions,hypotheses,conclusion] =>
++          with_fields "nodes" 4194304 definitions (fn definitions => let
++            val count = length definitions
++            val _ = V2Syntax.cells meter count 16
++            val refs = Array.array(count,NONE:local_ref option)
++            val next = ref 0
++            fun previous wire = let val n=span_nat wire
++              in if n < !next then valOf (Array.sub(refs,n))
++                 else fail "forward local reference" end
++            fun typ wire = case previous wire of TypeRef id => id
++              | TermRef _ => fail "local type reference"
++            fun term wire = case previous wire of TermRef id => id
++              | TypeRef _ => fail "local term reference"
++            fun type_node key make = TypeRef (#intern types key make)
++            fun term_node key make = TermRef (#intern terms key make)
++            fun define wire = let
++              val value = let
++                  (* Nodes have varying tags; scan once, with the same bounded
++                     frame discipline as tagged containers. *)
++                  val n = ref 0
++                  val _ = reserve 32
++                  fun field (owner,start,len) = let
++                    val _ = step ()
++                    val _ = if !n <= 4194307 then ()
++                      else resource "node fields"
++                    val _ = n := !n+1
++                    val _ = reserve 128
++                  in {owner=owner,start=start,len=len}:frame_span end
++                  val fields = scan_frames field wire
++                  fun tag t = span_text t
++                  val value = case fields of
++                      [t,name] => if tag t="v" then let
++                        val name=atom_span name
++                      in type_node [0,name] (fn () => V2Syntax.Var name) end
++                      else fail "node shape"
++                    | t::thy::name::args => if tag t="t" then let
++                        val thy=atom_span thy
++                        val name=atom_span name
++                        val args=map typ args
++                      in type_node (1::thy::name::args)
++                        (fn () => V2Syntax.Oper(thy,name,vector args)) end
++                      else (case fields of
++                          [t,name,ty] => if tag t="F" then let
++                            val name=atom_span name val ty=typ ty
++                          in term_node [0,name,ty]
++                            (fn () => V2Syntax.Free(name,ty)) end
++                          else if tag t="B" then let
++                            val index=span_nat name val ty=typ ty
++                          in term_node [1,index,ty]
++                            (fn () => V2Syntax.Bound(index,ty)) end
++                          else if tag t="A" then let
++                            val f=term name val x=term ty
++                          in term_node [3,f,x]
++                            (fn () => V2Syntax.Apply(f,x)) end
++                          else if tag t="L" then let
++                            val t=typ name val body=term ty
++                          in term_node [4,t,body]
++                            (fn () => V2Syntax.Abs(t,body)) end
++                          else fail "node shape"
++                        | [t,thy,name,ty] => if tag t="C" then let
++                            val thy=atom_span thy val name=atom_span name
++                            val ty=typ ty
++                          in term_node [2,thy,name,ty]
++                            (fn () => V2Syntax.Const(thy,name,ty)) end
++                          else fail "node shape"
++                        | _ => fail "node shape")
++                    | _ => fail "node shape"
++                  val _ = V2Syntax.release meter (32+128* !n)
++                in value end
++              val _ = Array.update(refs,!next,SOME value)
++            in next := !next+1 end
++            val _ = app define definitions
++            fun root wire = let val n=span_nat wire
++              in if n<count then case Array.sub(refs,n) of
++                  SOME (TermRef id) => id | _ => fail "goal term"
++                 else fail "goal reference" end
++            val hs = with_fields "hyp" 4194304 hypotheses (map root)
++            val c = root conclusion
++            val id = #intern goals (c::hs) (fn () =>
++              {hypotheses=vector hs,conclusion=c}:V2Syntax.goal)
++            val _ = reserve 192
++            val _ = goal_sources := dadd wire id (!goal_sources)
++            val _ = V2Syntax.release meter (32+16*count)
++          in id end)
++        | _ => fail "goal shape")
++    fun binding did compatibility wire = let
++      val cid = atom compatibility
++    in case Redblackmap.peek (!binding_sources,(cid,wire)) of SOME id => id
++      | NONE => with_fields "saved-premise" 3 wire (fn parts =>
++          case parts of [c,name,statement] => let
++            val _ = if span_compare(c,view compatibility)=EQUAL andalso
++              #len name>0 then ()
++              else fail "saved compatibility/name"
++            val name=atom_span name
++            val g=goal statement
++            val id= #intern bindings [cid,name,g] (fn () =>
++              {descriptor=did,name=name,goal=g}:V2Syntax.binding)
++            val _ = reserve 192
++            val _ = binding_sources :=
++              dadd (cid,wire) id (!binding_sources)
++          in id end | _ => fail "saved shape") end
++    fun document ({key,compatibility,schema,subject_fact,features}:document) =
++      case Redblackmap.peek (!document_sources,key) of
++          SOME (id,old_features) => if old_features=features then id
++            else fail "document feature disagreement"
++        | NONE => let
++          val did = descriptor compatibility schema
++          val id = with_fields "document" 4 (view key) (fn parts =>
++            case parts of [c,s,subject,raw] => let
++              val _ = if span_compare(c,view compatibility)=EQUAL andalso
++                span_compare(s,view schema)=EQUAL then ()
++                else fail "document descriptor"
++              val subject = let
++                val tag = case subject_fact of NONE => "anonymous"
++                  | SOME _ => "saved"
++              in with_fields tag 1 subject (fn parts => case parts of
++                  [statement] => (case subject_fact of
++                      NONE => V2Syntax.Anonymous(goal statement)
++                    | SOME expected =>
++                        if span_compare(statement,view expected)=EQUAL then
++                          V2Syntax.Saved(binding did compatibility statement)
++                        else fail "saved subject")
++                | _ => fail "subject shape") end
++              val raw = with_fields "features" (#features limits) raw
++                (fn values => if ordered span_compare values then
++                    map atom_span values else fail "raw feature order")
++              val _ = if ordered Int.compare features andalso
++                length features<= #features limits then ()
++                else fail "numeric features"
++              val subject_key = case subject of V2Syntax.Anonymous g => [0,g]
++                | V2Syntax.Saved b => [1,b]
++            in #intern documents (did::subject_key @ raw) (fn () =>
++              {descriptor=did,subject=subject,raw=vector raw,
++                features=vector features}:V2Syntax.document) end
++            | _ => fail "document shape")
++          val _ = reserve (192+32*length features)
++          val _ = document_sources :=
++            dadd key (id,features) (!document_sources)
++        in id end
++    val total_incidences = ref 0
++    val total_bytes = ref 0
++    fun row (_,e:entry) = let
++      val _ = step ()
++      val Observation {document=doc,premises,provenance,
++                       incidences,...} = #observation e
++      val bytes = 8*(1+length premises)
++      val _ = if length premises<=20 andalso incidences>=0 andalso
++        incidences<= #incidences limits andalso
++        incidences<= #total_incidences limits- !total_incidences then ()
++        else resource "row bounds"
++      val _ = total_incidences := !total_incidences+incidences
++      val _ = if bytes<= #payload_bytes limits- !total_bytes then
++        total_bytes := !total_bytes+bytes else resource "payload bytes"
++      val d = document doc
++      val did = descriptor (#compatibility doc) (#schema doc)
++      val ps = map (binding did (#compatibility doc) o view) premises
++      val origin_count = Redblackmap.numItems (#provenance e)
++      val _ = if origin_count<=4194304 then ()
++        else resource "provenance count"
++      val _ = V2Syntax.cells meter origin_count 96
++      val origins = dlist (#provenance e)
++      val _ = if dmem provenance (#provenance e) then ()
++        else raise CodecFailure (Internal "representative provenance")
++      val os = map (atom o #1) origins
++      val representative=atom provenance
++      val _ = reserve 128
++    in {document=d,premises=vector ps,origins=vector os,
++        representative=representative,bytes=bytes,
++        incidences=incidences}:V2Syntax.row end
++    val count = Redblackmap.numItems observations
++    val _ = if count<= #observations limits then ()
++      else resource "observation count"
++    val _ = V2Syntax.cells meter count 128
++    val rows = map row (dlist observations)
++    (* Atom IDs alone are remapped. Every other table keeps first-use order. *)
++    val _ = V2Syntax.cells meter (!atom_count) 72
++    val sorted_atoms = dlist (!atoms)
++    val mapping = Array.array (!atom_count,0)
++    val _ = foldl (fn ((_,old),i) =>
++      (Array.update(mapping,old,i); i+1)) 0 sorted_atoms
++    fun a old = Array.sub(mapping,old)
++    fun av values = Vector.map a values
++    fun remap_descriptor {compatibility,schema,witness}:V2Syntax.descriptor =
++      {compatibility=a compatibility,schema=a schema,
++       witness=Option.map a witness}
++    fun remap_type (V2Syntax.Var n) = V2Syntax.Var(a n)
++      | remap_type (V2Syntax.Oper(thy,name,args)) =
++          V2Syntax.Oper(a thy,a name,args)
++    fun remap_term (V2Syntax.Free(n,t)) = V2Syntax.Free(a n,t)
++      | remap_term (V2Syntax.Const(thy,name,t)) =
++          V2Syntax.Const(a thy,a name,t)
++      | remap_term value = value
++    fun remap_binding {descriptor,name,goal}:V2Syntax.binding =
++      {descriptor=descriptor,name=a name,goal=goal}
++    fun remap_document {descriptor,subject,raw,features}:V2Syntax.document =
++      {descriptor=descriptor,subject=subject,raw=av raw,features=features}
++    fun remap_row {document,premises,origins,representative,bytes,incidences}
++        : V2Syntax.row =
++      {document=document,premises=premises,origins=av origins,
++       representative=a representative,bytes=bytes,incidences=incidences}
++  in {atoms=Vector.fromList (map #1 sorted_atoms),
++      descriptors=Vector.map remap_descriptor (#finish descriptors ()),
++      types=Vector.map remap_type (#finish types ()),
++      terms=Vector.map remap_term (#finish terms ()),
++      goals= #finish goals (),
++      bindings=Vector.map remap_binding (#finish bindings ()),
++      documents=Vector.map remap_document (#finish documents ()),
++      rows=Vector.fromList (map remap_row rows)} end
++
++  fun serialize_v2
++      ({atoms,descriptors,types,terms,goals,bindings,documents,rows}
++        :V2Syntax.arena) = let
++    fun values write xs = seq write (V2Syntax.vector_list xs)
++    fun refs xs = values word xs
++    fun option NONE = word 0 | option (SOME id) = word 1 ^ word id
++    fun descriptor {compatibility,schema,witness}:string =
++      word compatibility ^ word schema ^ option witness
++    fun typ (V2Syntax.Var n) = word 0 ^ word n
++      | typ (V2Syntax.Oper(thy,name,args)) =
++          word 1 ^ word thy ^ word name ^ refs args
++    fun term (V2Syntax.Free(n,t)) = word 0 ^ word n ^ word t
++      | term (V2Syntax.Bound(n,t)) = word 1 ^ word n ^ word t
++      | term (V2Syntax.Const(thy,name,t)) =
++          word 2 ^ word thy ^ word name ^ word t
++      | term (V2Syntax.Apply(f,x)) = word 3 ^ word f ^ word x
++      | term (V2Syntax.Abs(t,b)) = word 4 ^ word t ^ word b
++    fun goal {hypotheses,conclusion}:string = refs hypotheses ^ word conclusion
++    fun binding {descriptor,name,goal}:string =
++      word descriptor ^ word name ^ word goal
++    fun document {descriptor,subject,raw,features}:string =
++      word descriptor ^
++      (case subject of V2Syntax.Anonymous g => word 0 ^ word g
++        | V2Syntax.Saved b => word 1 ^ word b) ^ refs raw ^
++      values (text o Int.toString) features
++    fun row {document,premises,origins,representative,bytes,incidences}:string =
++      word document ^ refs premises ^ refs origins ^ word representative ^
++      word bytes ^ word incidences
++    val body = bounded_concat [values text atoms,values descriptor descriptors,
++      values typ types,values term terms,values goal goals,
++      values binding bindings,values document documents,values row rows]
++    val prefix=bounded_concat ["HHDLTA02",text body]
++  in envelope prefix (checksum prefix) end
++
++  fun encode_v2 witness state = phase "v2" (fn () =>
++    serialize_v2 (build_v2 (V2Syntax.new_meter ()) witness state))
++
++  (* Effective count IDs and all-premise IDs are distinct domains.
++     Only checked frontends can construct this private owner table. *)
++  type checked_row = observation list *
++    (observation list * (int * string) list * (int * string) list) option
++  datatype checked_table = CheckedTable of
++    {rows:checked_row list,
++     descriptors:(string * string * string option) vector,
++     source_id_count:int,rebound_id_count:int,
++     rebound_intern:(string,int) Redblackmap.dict}
++  fun restore_checked current ctx
++      (CheckedTable {rows,descriptors,source_id_count,rebound_id_count,
++                     rebound_intern}) : loaded = let
++    val _ = current ()
++    val restore_fuel = case !shared_restore of SOME r => r | NONE => ref 0
++    fun restore_charge n = if n >= 0 andalso n <= !restore_limit - !restore_fuel
++      then restore_fuel := !restore_fuel+n
++      else raise CodecFailure (Resource "restore work")
++    fun insert (o1,s) = let
++      val t = add {epoch=epoch s,observation=o1} s
++      in case #outcome t of Rejected _ =>
++           raise CodecFailure (Resource "semantic state")
++         | _ => #state t end
++    val Context {environment,generation,namespace,namespace_generation,
++                 compatibility,schema,names,identities,background_oracles} = ctx
++    fun fresh n = let val candidate = "fixture-inert-" ^ Int.toString n in
++      if Vector.exists (fn (c,_,_) => c=candidate) descriptors then fresh (n+1)
++      else candidate end
++    val inert_context = Context {environment=environment,generation=generation,
++      namespace=namespace,namespace_generation=namespace_generation,
++      compatibility=fresh 0, schema=schema, names=names, identities=identities,
++      background_oracles=background_oracles}
++    val loaded = Thread_Attributes.with_attributes
++      Thread_Attributes.no_interrupts
++      (fn original => let
++        val old_hook = !codec_restore_step
++        val _ = codec_restore_step := restore_charge
++        val result = Exn.capture (fn () =>
++          Thread_Attributes.with_attributes original (fn _ => let
++            val _ = (!codec_restore_probe) ()
++            val retained = foldl insert (empty inert_context)
++              (List.concat (map #1 rows))
++            val selected = List.concat (List.mapPartial
++              (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
++                map (fn obs => (obs,ps,all_ps)) os) projected) rows)
++            (* The unpublished projection only grows. Keep count cells local
++               and mutable during decoding, then publish ordered immutable
++               maps once. All quota and duplicate decisions stay in add. *)
++            val staged_counts = ref (dempty codec_string_compare)
++            val staged_df = ref (dempty Int.compare)
++            (* These IDs were interned from exact rebound text while the
++               rows were validated. Include pure premises in admission;
++               count-row metadata intentionally excludes them. No admission
++               reads the provisional premise map except this registry. *)
++            val seen_premises = Array.array (rebound_id_count,false)
++            fun batch_premises indexed_ps expected_ps ps unchanged = let
++              val _ = if PolyML.pointerEq (ps,expected_ps) orelse
++                list_compare codec_string_compare (ps,expected_ps)=EQUAL
++                then () else
++                  raise CodecFailure (Internal "restore admission premises")
++              fun register ((i,p),bytes) =
++                if Array.sub (seen_premises,i) then bytes else
++                  (Array.update (seen_premises,i,true); bytes + size (frame p))
++              val bytes = foldl register 0 indexed_ps
++            in (unchanged,bytes) end
++            (* Admission still owns document activity and first activation.
++               Only the unpublished numeric DF cells are deferred; no quota
++               or duplicate decision reads provisional DF. *)
++            fun batch_df amount fs unchanged = let
++              val _ = if amount = 1 then () else
++                raise CodecFailure (Internal "restore document increment")
++              fun document_feature f = let
++                val _ = (!codec_restore_step) 50
++              in case Redblackmap.peek (!staged_df,f) of
++                  SOME n => n := !n + 1
++                | NONE => staged_df := dadd f (ref 1) (!staged_df)
++              end
++              val _ = List.app document_feature fs
++            in unchanged end
++            (* A wire ID has one checked target binding throughout this
++               decode. Cache its count row only after add admits an active
++               observation. Different source IDs still meet in the exact
++               canonical identity map, including cross-descriptor aliases. *)
++            val staged_by_source = Array.array (source_id_count,NONE)
++            fun batch_counts indexed_ps expected_ps amount ps fs unchanged = let
++              val _ = if amount = 1 then () else
++                raise CodecFailure (Internal "restore count increment")
++              val _ = if PolyML.pointerEq (ps,expected_ps) orelse
++                list_compare codec_string_compare (ps,expected_ps)=EQUAL
++                then () else
++                  raise CodecFailure (Internal "restore count premises")
++              fun premise (i,p) = let
++                val (total, cells) =
++                  case Array.sub (staged_by_source,i) of
++                    SOME row => row
++                  | NONE => let
++                      val row = case Redblackmap.peek (!staged_counts,p) of
++                          SOME row => row
++                        | NONE => let
++                            val row = (ref 0, ref (dempty Int.compare))
++                            val _ = staged_counts :=
++                              dadd p row (!staged_counts)
++                          in row end
++                      val _ = Array.update (staged_by_source,i,SOME row)
++                      in row end
++                val _ = total := !total + 1
++                fun feature f = let
++                  val _ = (!codec_restore_step) 50
++                  in case Redblackmap.peek (!cells, f) of
++                      SOME n => n := !n + 1
++                    | NONE => cells := dadd f (ref 1) (!cells)
++                  end
++                val _ = List.app feature fs
++              in () end
++              val _ = List.app premise indexed_ps
++            in unchanged end
++            fun insert_active
++                ((o1 as Observation {premises,...},indexed_ps,all_ps),s) = let
++              val ps = map #2 indexed_ps
++              (* Only these decoder-local, fully rebound rows use this seam.
++                 The outer decoder retains its final live-context fence. *)
++              fun classified context _ =
++                if PolyML.pointerEq (context,ctx) then (NONE,ps)
++                else raise CodecFailure (Internal "restore context")
++              val t = add_with_registration
++                (batch_premises all_ps premises) (batch_counts indexed_ps ps)
++                (update_document_with_df batch_df)
++                classified
++                {epoch=epoch s,observation=o1} s
++              in case #outcome t of Rejected _ =>
++                   raise CodecFailure (Resource "semantic state")
++                 | _ => #state t end
++            val provisional = foldl insert_active (empty ctx) selected
++            val State {context,lineage,epoch,observations,documents,
++                       premise_ids,ndocs,active,bytes,incidences,...} =
++              provisional
++            fun freeze (p,(total,cells)) = (p,
++              {total = !total, frequencies = Redblackmap.fromOrderedList
++                Int.compare (map (fn (f,n) => (f,!n)) (dlist (!cells)))})
++            val counts = Redblackmap.fromOrderedList codec_string_compare
++              (map freeze (dlist (!staged_counts)))
++            val df = Redblackmap.fromOrderedList Int.compare
++              (map (fn (f,n) => (f,!n)) (dlist (!staged_df)))
++            (* Exact interning already provides lexicographic order. Filter
++               its document/premise union rather than sorting or interning
++               accepted premise text again. Partial marks cannot escape: any
++               rejected admission aborts this entire unpublished decode. *)
++            val premise_ids = Redblackmap.fromOrderedList codec_string_compare
++              (List.mapPartial (fn (p,i) =>
++                if Array.sub (seen_premises,i) then SOME (p,()) else NONE)
++                (dlist (rebound_intern)))
++            val projection = State {context=context,lineage=lineage,
++              epoch=epoch,observations=observations,documents=documents,
++              premise_ids=premise_ids,counts=counts,df=df,ndocs=ndocs,
++              active=active,bytes=bytes,incidences=incidences}
++            val _ = if #active (usage projection) =
++                       #observations (usage projection)
++                    then ()
++                    else raise CodecFailure (Internal "inactive projection")
++            val inactive = #observations (usage retained) -
++                           #observations (usage projection)
++          fun source_row ((original,projected), table) =
++              case (original,projected) of
++                (Observation {key=source,...} :: _,
++                 SOME (Observation {key=target,...} :: _,_,_)) =>
++                   dadd target source table
++              | _ => table
++            val source_keys = foldl source_row
++              (dempty observation_compare) rows
++            val witnesses = Vector.foldl (fn ((c,s,w), table) =>
++              dadd (sequence "descriptor-v1" [c,s]) w table)
++              (dempty codec_string_compare) descriptors
++          in Loaded {projection=projection,retained=retained,
++                     inactive=inactive,witnesses=witnesses,
++                     source_keys=source_keys} end)) ()
++        val _ = codec_restore_step := old_hook
++      in Exn.release result end)
++    val _ = current ()
++  in loaded end
++
++  (* Only the private, completely preflighted arena reaches this adapter.
++     Source IDs tag documents and bindings separately; rebound IDs name exact
++     canonical strings and have their independent admission-bound domain. *)
++  fun decode_v2_owner certify current ctx prepared =
++    V2Syntax.with_prepared prepared
++      (fn {arena,view,meter,legacy_size,...} => let
++      val {atoms,descriptors,bindings,documents,rows,...}
++        :V2Syntax.arena = arena
++      val Context {names=target_names,compatibility=now,
++        schema=now_schema,...} = ctx
++      val proofs = new_v2_certificates current ctx prepared
++      val nd = Vector.length documents
++      val nb = Vector.length bindings
++      val _ = V2Syntax.cells meter (nd+nb) 256
++      val neutral = Array.array(nb,NONE : v2_goal_certificate option)
++      val mapped = Array.array(nb,NONE : (string*bool) option option)
++      val active_saved = Array.array(nb,false)
++      val checked_docs = Array.array(nd,false)
++      val doc_neutral = Array.array(nd,NONE : v2_goal_certificate option)
++      val active_docs = Array.array(nd,NONE : v2_goal_certificate option)
++      val mapped_docs = Array.array(nd,NONE : (string*string option) option)
++      val _ = V2Syntax.cells meter (Vector.length atoms) 8
++      val origins_seen = Array.array(Vector.length atoms,false)
++      val _ = V2Syntax.cells meter (Vector.length descriptors) 8
++      val certified = Array.array(Vector.length descriptors,NONE : bool option)
++      val previous = ref (NONE : observation_key option)
++      val rebound = ref (dempty index_compare)
++      val rebound_intern = ref (dempty codec_string_compare)
++      val rebound_next = ref 0
++      val source_rebound = Array.array(nd+nb,NONE : (string*int) option)
++      val hash_feature = new_feature_hash 0 0
++        (64*IntInf.fromInt legacy_size)
++      fun atom i = Vector.sub(atoms,i)
++      fun descriptor i = let
++        val {compatibility,schema,witness} = Vector.sub(descriptors,i)
++      in (atom compatibility,atom schema,Option.map atom witness) end
++      fun authorized i = case Array.sub(certified,i) of SOME answer => answer
++        | NONE => let
++            val (compatibility,schema,witness) = descriptor i
++            val answer = case witness of NONE => false | SOME value =>
++              same (schema,now_schema) andalso certify
++                {compatibility=compatibility,schema=schema,witness=value}
++            val _ = #current proofs ()
++            val _ = Array.update(certified,i,SOME answer)
++          in answer end
++      fun binding_goal i = #goal (Vector.sub(bindings,i))
++      fun source_binding compatibility i = let
++        val {name,goal,...} = Vector.sub(bindings,i)
++        val _ = if atom name<>"" then () else raise Fail "saved name"
++      in case Array.sub(neutral,i) of
++          SOME proof => #use_neutral proofs compatibility goal proof
++        | NONE => let val proof = #neutral proofs compatibility goal
++          in Array.update(neutral,i,SOME proof) end
++      end
++      fun target i = case Array.sub(mapped,i) of
++          SOME (SOME value) => value
++        | SOME NONE => raise UnavailableBinding
++        | NONE => let
++            val {descriptor=d,name,goal} = Vector.sub(bindings,i)
++            val (compatibility,_,_) = descriptor d
++            val name = atom name
++            val candidate = if compatibility=now then #binding view i else
++              bounded_sequence "saved-premise" [now,name,#goal view goal]
++            val actual = Redblackmap.peek(target_names,name)
++            val answer = case actual of NONE => NONE
++              | SOME {identity,pure,...} => let
++                  val canonical = Susp.force identity
++                in if codec_string_compare(canonical,candidate)=EQUAL then
++                     SOME (canonical,pure) else NONE end
++            val _ = #current proofs ()
++            val _ = Array.update(mapped,i,SOME answer)
++          in case answer of SOME value => value
++            | NONE => raise UnavailableBinding end
++      fun rebind i = let
++        val value = target i
++        val _ = if Array.sub(active_saved,i) then #current proofs () else
++          (let
++             val {descriptor=d,...} = Vector.sub(bindings,i)
++             val (compatibility,_,_) = descriptor d
++           in if compatibility=now then source_binding now i
++              else ignore (#neutral proofs now (binding_goal i));
++              Array.update(active_saved,i,true) end)
++      in value end
++      fun available [] = true
++        | available (i::rest) =
++            ((ignore (target i); available rest)
++             handle UnavailableBinding => false)
++      fun rebound_id (source,text) =
++        case Array.sub(source_rebound,source) of
++            SOME (canonical,n) =>
++              if PolyML.pointerEq(canonical,text) orelse
++                codec_string_compare(canonical,text)=EQUAL then n else
++                raise CodecFailure (Internal "v2 rebind cache target")
++          | NONE => let
++              val n = case Redblackmap.peek(!rebound_intern,text) of
++                  SOME n => n
++                | NONE => let val n = !rebound_next
++                    val _ = if n < #observations limits*21 then () else
++                      raise CodecFailure (Resource "rebind intern entries")
++                    val _ = rebound_next := n+1
++                    val _ = rebound_intern := dadd text n (!rebound_intern)
++                  in n end
++              val _ = Array.update(source_rebound,source,SOME(text,n))
++            in n end
++      fun check_origin i = if Array.sub(origins_seen,i) then () else
++        (origin (atom i); Array.update(origins_seen,i,true))
++      fun source_document d compatibility = let
++        val {subject,raw,features,...} = Vector.sub(documents,d)
++        fun checked_goal () = case subject of V2Syntax.Anonymous goal =>
++            (case Array.sub(doc_neutral,d) of
++                SOME proof => #use_neutral proofs compatibility goal proof
++              | NONE => let val proof = #neutral proofs compatibility goal
++                in Array.update(doc_neutral,d,SOME proof) end)
++          | V2Syntax.Saved i => source_binding compatibility i
++      in if Array.sub(checked_docs,d) then checked_goal () else let
++        val hashes = unique Int.compare (map (fn i => let val text=atom i
++          in hash_feature {owner=text,start=0,len=size text} end)
++          (V2Syntax.vector_list raw))
++        val _ = if hashes=V2Syntax.vector_list features then () else
++          raise Fail "feature hashes"
++        val _ = checked_goal ()
++        val _ = Array.update(checked_docs,d,true)
++      in () end end
++      fun target_document d = case Array.sub(mapped_docs,d) of
++          SOME value => let
++            val {subject,...} = Vector.sub(documents,d)
++            val _ = case subject of V2Syntax.Saved i => ignore (rebind i)
++              | V2Syntax.Anonymous goal =>
++                  (case Array.sub(active_docs,d) of
++                      SOME proof => #use_live proofs goal proof
++                    | NONE => raise CodecFailure
++                        (Internal "v2 active document certificate"))
++          in #current proofs (); value end
++        | NONE => let
++            val {subject,descriptor=di,...} = Vector.sub(documents,d)
++            val (compatibility,_,_) = descriptor di
++            val original = #document view d
++            val (subject_fact,subj) = case subject of
++                V2Syntax.Anonymous goal => let
++                  val _ = case Array.sub(active_docs,d) of
++                      SOME proof => #use_live proofs goal proof
++                    | NONE => let
++                        val neutral = case Array.sub(doc_neutral,d) of
++                            SOME proof => proof
++                          | NONE => raise CodecFailure
++                              (Internal "v2 neutral document certificate")
++                        val proof = #live proofs neutral
++                      in Array.update(active_docs,d,SOME proof) end
++                in (NONE,sequence "anonymous" [#goal view goal]) end
++              | V2Syntax.Saved i => let val (canonical,_) = rebind i
++                in (SOME canonical,sequence "saved" [canonical]) end
++            val key = if compatibility=now then original else
++              case span_fields "document"
++                {owner=original,start=0,len=size original} of
++                  [_,schema,_,fs] => bounded_sequence "document"
++                    [now,span_text schema,subj,span_text fs]
++                | _ => raise CodecFailure (Internal "v2 document adapter")
++            val result = (key,subject_fact)
++            val _ = Array.update(mapped_docs,d,SOME result)
++          in result end
++      fun row ({document=d,premises,origins,representative,bytes,
++                incidences}:V2Syntax.row) = let
++        val _ = #current proofs ()
++        val {descriptor=di,subject,features,...} = Vector.sub(documents,d)
++        val (compatibility,schema,_) = descriptor di
++        val ids = V2Syntax.vector_list premises
++        val ps = map (#binding view) ids
++        val key = #document view d
++        val original_key = (key,ps)
++        val _ = if ordered codec_string_compare ps then () else
++          raise Fail "noncanonical proof sets"
++        val _ = case !previous of NONE => () | SOME prior =>
++          if observation_compare(prior,original_key)=LESS then () else
++            raise Fail "duplicate or unordered proof"
++        val _ = previous := SOME original_key
++        val _ = app (source_binding compatibility) ids
++        val _ = Vector.app check_origin origins
++        val _ = source_document d compatibility
++        val origin_ids = V2Syntax.vector_list origins
++        val ordered_origins = List.filter (fn i => i<>representative)
++          origin_ids @ [representative]
++        val subject_fact = case subject of V2Syntax.Anonymous _ => NONE
++          | V2Syntax.Saved i => SOME (#binding view i)
++        val fs = V2Syntax.vector_list features
++        fun make (key,c,subject,ps) p = Observation
++          {key=(key,ps),document={key=key,compatibility=c,schema=schema,
++            subject_fact=subject,features=fs},premises=ps,provenance=p,
++           bytes=bytes+size(frame p),incidences=incidences}
++        val original = map (make(key,compatibility,subject_fact,ps) o atom)
++          ordered_origins
++        val projected = if authorized di andalso available ids then
++          ((let
++            val (key',subject') = target_document d
++            val targets = map rebind ids
++            val ps' = map #1 targets
++            val effective = List.mapPartial (fn (i,(p,pure)) =>
++              if pure then NONE else SOME(nd+i,p)) (ListPair.zip(ids,targets))
++            val all_ids = ListPair.map (fn (i,(p,_)) =>
++              rebound_id(nd+i,p)) (ids,targets)
++            val final_key = (rebound_id(d,key'),all_ids)
++            val _ = track_collision rebound final_key (d,ids)
++          in SOME(map (make(key',now,subject',ps') o atom) ordered_origins,
++            effective,ListPair.zip(all_ids,ps')) end)
++          handle UnavailableBinding => NONE) else NONE
++        val _ = #current proofs ()
++      in (original,projected) end
++      val restored_rows = map row (V2Syntax.vector_list rows)
++      val total = Vector.foldl
++        (fn ({incidences,...}:V2Syntax.row,n) => n+incidences) 0 rows
++      val _ = grant_incidence total
++      val table = CheckedTable {rows=restored_rows,
++        descriptors=Vector.mapi (fn (i,_) => descriptor i) descriptors,
++        source_id_count=nd+nb,rebound_id_count= !rebound_next,
++        rebound_intern= !rebound_intern}
++      val _ = #current proofs ()
++      val loaded = restore_checked (#current proofs) ctx table
++      val _ = #current proofs ()
++    in loaded end)
++
+   fun decode certify ctx wire = let
+     val Context {names=target_names,...} = ctx
+     val entry_environment = Context.snapshot ()
+@@ -2298,170 +4043,10 @@
+             else raise Fail "unused string"
+     val _ = if Array.all (fn b => b) used_descriptors then ()
+             else raise Fail "unused descriptor"
+-    val restore_fuel = case !shared_restore of SOME r => r | NONE => ref 0
+-    fun restore_charge n = if n >= 0 andalso n <= !restore_limit - !restore_fuel
+-      then restore_fuel := !restore_fuel+n
+-      else raise CodecFailure (Resource "restore work")
+-    fun insert (o1,s) = let
+-      val t = add {epoch=epoch s,observation=o1} s
+-      in case #outcome t of Rejected _ =>
+-           raise CodecFailure (Resource "semantic state")
+-         | _ => #state t end
+-    val Context {environment,generation,namespace,namespace_generation,
+-                 compatibility,schema,names,identities,background_oracles} = ctx
+-    fun fresh n = let val candidate = "fixture-inert-" ^ Int.toString n in
+-      if Vector.exists (fn (c,_,_) => c=candidate) descriptors then fresh (n+1)
+-      else candidate end
+-    val inert_context = Context {environment=environment,generation=generation,
+-      namespace=namespace,namespace_generation=namespace_generation,
+-      compatibility=fresh 0, schema=schema, names=names, identities=identities,
+-      background_oracles=background_oracles}
+-    val loaded = Thread_Attributes.with_attributes
+-      Thread_Attributes.no_interrupts
+-      (fn original => let
+-        val old_hook = !codec_restore_step
+-        val _ = codec_restore_step := restore_charge
+-        val result = Exn.capture (fn () =>
+-          Thread_Attributes.with_attributes original (fn _ => let
+-            val _ = (!codec_restore_probe) ()
+-            val retained = foldl insert (empty inert_context)
+-              (List.concat (map #1 rows))
+-            val selected = List.concat (List.mapPartial
+-              (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
+-                map (fn obs => (obs,ps,all_ps)) os) projected) rows)
+-            (* The unpublished projection only grows. Keep count cells local
+-               and mutable during decoding, then publish ordered immutable
+-               maps once. All quota and duplicate decisions stay in add. *)
+-            val staged_counts = ref (dempty codec_string_compare)
+-            val staged_df = ref (dempty Int.compare)
+-            (* These IDs were interned from exact rebound text while the
+-               rows were validated. Include pure premises in admission;
+-               count-row metadata intentionally excludes them. No admission
+-               reads the provisional premise map except this registry. *)
+-            val seen_premises = Array.array (!rebound_next,false)
+-            fun batch_premises indexed_ps expected_ps ps unchanged = let
+-              val _ = if PolyML.pointerEq (ps,expected_ps) orelse
+-                list_compare codec_string_compare (ps,expected_ps)=EQUAL
+-                then () else
+-                  raise CodecFailure (Internal "restore admission premises")
+-              fun register ((i,p),bytes) =
+-                if Array.sub (seen_premises,i) then bytes else
+-                  (Array.update (seen_premises,i,true); bytes + size (frame p))
+-              val bytes = foldl register 0 indexed_ps
+-            in (unchanged,bytes) end
+-            (* Admission still owns document activity and first activation.
+-               Only the unpublished numeric DF cells are deferred; no quota
+-               or duplicate decision reads provisional DF. *)
+-            fun batch_df amount fs unchanged = let
+-              val _ = if amount = 1 then () else
+-                raise CodecFailure (Internal "restore document increment")
+-              fun document_feature f = let
+-                val _ = (!codec_restore_step) 50
+-              in case Redblackmap.peek (!staged_df,f) of
+-                  SOME n => n := !n + 1
+-                | NONE => staged_df := dadd f (ref 1) (!staged_df)
+-              end
+-              val _ = List.app document_feature fs
+-            in unchanged end
+-            (* A wire ID has one checked target binding throughout this
+-               decode. Cache its count row only after add admits an active
+-               observation. Different source IDs still meet in the exact
+-               canonical identity map, including cross-descriptor aliases. *)
+-            val staged_by_source = Array.array (Vector.length strings,NONE)
+-            fun batch_counts indexed_ps expected_ps amount ps fs unchanged = let
+-              val _ = if amount = 1 then () else
+-                raise CodecFailure (Internal "restore count increment")
+-              val _ = if PolyML.pointerEq (ps,expected_ps) orelse
+-                list_compare codec_string_compare (ps,expected_ps)=EQUAL
+-                then () else
+-                  raise CodecFailure (Internal "restore count premises")
+-              fun premise (i,p) = let
+-                val (total, cells) =
+-                  case Array.sub (staged_by_source,i) of
+-                    SOME row => row
+-                  | NONE => let
+-                      val row = case Redblackmap.peek (!staged_counts,p) of
+-                          SOME row => row
+-                        | NONE => let
+-                            val row = (ref 0, ref (dempty Int.compare))
+-                            val _ = staged_counts :=
+-                              dadd p row (!staged_counts)
+-                          in row end
+-                      val _ = Array.update (staged_by_source,i,SOME row)
+-                      in row end
+-                val _ = total := !total + 1
+-                fun feature f = let
+-                  val _ = (!codec_restore_step) 50
+-                  in case Redblackmap.peek (!cells, f) of
+-                      SOME n => n := !n + 1
+-                    | NONE => cells := dadd f (ref 1) (!cells)
+-                  end
+-                val _ = List.app feature fs
+-              in () end
+-              val _ = List.app premise indexed_ps
+-            in unchanged end
+-            fun insert_active
+-                ((o1 as Observation {premises,...},indexed_ps,all_ps),s) = let
+-              val ps = map #2 indexed_ps
+-              (* Only these decoder-local, fully rebound rows use this seam.
+-                 The outer decoder retains its final live-context fence. *)
+-              fun classified context _ =
+-                if PolyML.pointerEq (context,ctx) then (NONE,ps)
+-                else raise CodecFailure (Internal "restore context")
+-              val t = add_with_registration
+-                (batch_premises all_ps premises) (batch_counts indexed_ps ps)
+-                (update_document_with_df batch_df)
+-                classified
+-                {epoch=epoch s,observation=o1} s
+-              in case #outcome t of Rejected _ =>
+-                   raise CodecFailure (Resource "semantic state")
+-                 | _ => #state t end
+-            val provisional = foldl insert_active (empty ctx) selected
+-            val State {context,lineage,epoch,observations,documents,
+-                       premise_ids,ndocs,active,bytes,incidences,...} =
+-              provisional
+-            fun freeze (p,(total,cells)) = (p,
+-              {total = !total, frequencies = Redblackmap.fromOrderedList
+-                Int.compare (map (fn (f,n) => (f,!n)) (dlist (!cells)))})
+-            val counts = Redblackmap.fromOrderedList codec_string_compare
+-              (map freeze (dlist (!staged_counts)))
+-            val df = Redblackmap.fromOrderedList Int.compare
+-              (map (fn (f,n) => (f,!n)) (dlist (!staged_df)))
+-            (* Exact interning already provides lexicographic order. Filter
+-               its document/premise union rather than sorting or interning
+-               accepted premise text again. Partial marks cannot escape: any
+-               rejected admission aborts this entire unpublished decode. *)
+-            val premise_ids = Redblackmap.fromOrderedList codec_string_compare
+-              (List.mapPartial (fn (p,i) =>
+-                if Array.sub (seen_premises,i) then SOME (p,()) else NONE)
+-                (dlist (!rebound_intern)))
+-            val projection = State {context=context,lineage=lineage,
+-              epoch=epoch,observations=observations,documents=documents,
+-              premise_ids=premise_ids,counts=counts,df=df,ndocs=ndocs,
+-              active=active,bytes=bytes,incidences=incidences}
+-            val _ = if #active (usage projection) =
+-                       #observations (usage projection)
+-                    then ()
+-                    else raise CodecFailure (Internal "inactive projection")
+-            val inactive = #observations (usage retained) -
+-                           #observations (usage projection)
+-          fun source_row ((original,projected), table) =
+-              case (original,projected) of
+-                (Observation {key=source,...} :: _,
+-                 SOME (Observation {key=target,...} :: _,_,_)) =>
+-                   dadd target source table
+-              | _ => table
+-            val source_keys = foldl source_row
+-              (dempty observation_compare) rows
+-            val witnesses = Vector.foldl (fn ((c,s,w), table) =>
+-              dadd (sequence "descriptor-v1" [c,s]) w table)
+-              (dempty codec_string_compare) descriptors
+-          in Loaded {projection=projection,retained=retained,
+-                     inactive=inactive,witnesses=witnesses,
+-                     source_keys=source_keys} end)) ()
+-        val _ = codec_restore_step := old_hook
+-      in Exn.release result end)
+-  in loaded end
++  in restore_checked (fn () => ()) ctx (CheckedTable
++    {rows=rows,descriptors=descriptors,
++     source_id_count=Vector.length strings,rebound_id_count= !rebound_next,
++     rebound_intern= !rebound_intern}) end
+   fun projection (Loaded {projection,...}) = projection
+   fun retained_usage (Loaded {retained,...}) = usage retained
+   fun inactive_count (Loaded {inactive,...}) = inactive
+@@ -2574,7 +4159,7 @@
+ 
+ (* Each owner is an independent evidence namespace. Only certified owners
+    contribute to the projection; stamps preserve its latest representative. *)
+-type owner = {part : owner_part, writable : bool,
++type owner = {part : owner_part, writable : bool, format : int,
+               fence : hhAuthority.namespace_fence option}
+ fun context_fence (Context {namespace_generation,...}) = namespace_generation
+ type stamp = {owner : int, source : observation_key,
+@@ -2584,7 +4169,7 @@
+ type stamps = ((int * observation_key),stamp) Redblackmap.dict
+ datatype stored = Stored of
+   {context : context, owners : owner list, projection : state,
+-   stamps : stamps, next_time : int}
++   stamps : stamps, next_time : int, format : int}
+ fun bounded_add limit a b = if b < 0 orelse a > limit-b then
+   raise CodecFailure (Resource "aggregate owner quota") else a+b
+ fun totals owners = let
+@@ -2669,12 +4254,13 @@
+    projection. Only already-authorized records occur in each owner projection;
+    unproved records remain solely in retained storage. *)
+ fun stored_recontext ctx
+-    (Stored {owners,projection=old,stamps,next_time,...}) = let
++    (Stored {owners,projection=old,stamps,next_time,format,...}) = let
+   val start = Context.mutation_serial ()
+   val _ = if current_context ctx then ()
+           else raise CodecFailure (Unauthorized "stale context")
+   fun change ({part=Codec.Loaded {projection,retained,witnesses,
+-                                 source_keys,...},writable,fence}:owner) = let
++                                 source_keys,...},writable,fence,format}
++      :owner) = let
+     val valid = namespace_generation_matches fence
+     val reason = if valid then NONE else SOME "namespace provenance changed"
+     val projected = #state (recontext_with reason ctx projection)
+@@ -2687,7 +4273,7 @@
+     val inactive = #observations (usage retained) - #active (usage projected)
+   in {part=Codec.Loaded {projection=projected,retained=retained,
+         inactive=inactive,witnesses=witnesses,source_keys=source_keys},
+-      writable=writable,fence=fence}:owner end
++      writable=writable,fence=fence,format=format}:owner end
+   val updated = map change owners
+   val stamp_list = map #2 (dlist stamps)
+   fun inverse ({part=Codec.Loaded {source_keys,...},...}:owner) =
+@@ -2714,7 +4300,7 @@
+   val _ = if current_context ctx andalso start = Context.mutation_serial ()
+           then () else raise CodecFailure (Unauthorized "stale context")
+ in Stored {context=ctx,owners=updated,projection=publication,stamps=stamps,
+-           next_time=next_time} end
++           next_time=next_time,format=format} end
+ 
+ fun control owners stamps = let
+   val bytes = ref 0 and count = ref 0
+@@ -2749,8 +4335,10 @@
+   val oi = ordinal codec_string_compare origin (map #1 (dlist (#provenance e)))
+ in Codec.word owner ^ Codec.word ri ^ Codec.word oi ^ Codec.word time end
+ 
+-fun owner_wire ({part=Codec.Loaded {retained,witnesses,...},...}:owner) =
+-  Codec.encode (fn {compatibility,schema} =>
++fun owner_wire_as force
++    ({part=Codec.Loaded {retained,witnesses,...},format,...}:owner) =
++  (if force orelse format=2 then Codec.encode_v2 else Codec.encode)
++    (fn {compatibility,schema} =>
+     dfind (sequence "descriptor-v1" [compatibility,schema]) witnesses) retained
+ fun bounded_pieces make values = let
+   fun step (value,(used,pieces)) = let
+@@ -2761,18 +4349,22 @@
+   in (used+4+n,piece::pieces) end
+   val (_,pieces) = foldl step (0,[]) values
+ in rev pieces end
+-fun encode_groups owners stamps = let
++fun encode_groups_as force version owners stamps = let
+   val _ = ignore (totals owners)
+   val _ = control owners stamps
+   val _ = if length owners <= 64 then () else
+     raise CodecFailure (Resource "owner count")
+   val stamps = map #2 (dlist stamps)
+-  val pieces = bounded_pieces owner_wire owners
++  val pieces = bounded_pieces (owner_wire_as force) owners
+   val indexes = Vector.fromList (owner_indexes owners)
+   val body = Codec.bounded_concat [Codec.word 1,Codec.seq Codec.text pieces,
+     Codec.seq (stamp_wire indexes) stamps]
+-  val prefix = Codec.bounded_concat ["HHDLTA01",Codec.text body]
++  val structured = List.exists (fn (owner:owner) => #format owner=2) owners
++  val magic = if force orelse version=2 orelse structured then "HHDLTA02"
++    else "HHDLTA01"
++  val prefix = Codec.bounded_concat [magic,Codec.text body]
+ in Codec.envelope prefix (Codec.checksum prefix) end
++fun encode_groups owners stamps = encode_groups_as false 1 owners stamps
+ (* This conservative upper bound covers repeated table framing, feature-hash
+    text, proof references, descriptors and group/stamp overhead before the
+    exact wire length exists. The final check always uses that exact length. *)
+@@ -2785,16 +4377,18 @@
+   val _ = if Codec.scan_used () <= !limit then ()
+     else raise CodecFailure (Resource "comparison scan")
+ in wire end
+-fun encode_retained (Stored {owners,stamps,...}) = let
++fun encode_retained (Stored {owners,stamps,format,...}) = let
+   val (observations,_,_,payload) = totals owners
+   val bound = encoding_wire_bound payload observations (length owners)
+-in codec_guard bound (fn () => finish_wire (encode_groups owners stamps)) () end
++in codec_guard bound (fn () => finish_wire
++    (encode_groups_as false format owners stamps)) () end
+ (* The general path retains the grouped semantics for mixed descriptors. *)
+-fun encode_snapshot_with prefer_single authority
++fun encode_snapshot_format version prefer_single authority
+     (state as State {context,observations=source,...}) = let
+   val {observations,payload_bytes,...} = usage state
+   val bound = encoding_wire_bound payload_bytes observations 64
+ in codec_guard bound (fn () => let
++    val encode_owner = if version=2 then Codec.encode_v2 else Codec.encode
+     fun general () = let
+     val groups = ref (dempty codec_string_compare)
+     fun insert (obs as Observation {document,...}) = let
+@@ -2813,7 +4407,7 @@
+     val indexed = dlist (!groups)
+     val _ = if length indexed <= 64 then ()
+       else raise CodecFailure (Resource "owner count")
+-    fun piece (key,(witness,part)) = Codec.encode
++    fun piece (key,(witness,part)) = encode_owner
+       (fn {compatibility,schema} => if sequence "descriptor-v1"
+         [compatibility,schema]=key then witness else
+         raise CodecFailure (Internal "owner split descriptor")) part
+@@ -2858,19 +4452,29 @@
+         if codec_string_compare (c,compatibility) = EQUAL andalso
+            codec_string_compare (s,schema) = EQUAL then witness
+         else raise CodecFailure (Internal "owner split descriptor")
+-    in [Codec.encode certificate state] end
++    in [encode_owner certificate state] end
+     val descriptors = if prefer_single then
+         Redblackmap.foldl detect NoDescriptor source else SeveralDescriptors
+     val wires = case descriptors of OneDescriptor (c,s) => single c s
+       | _ => general ()
+     val body = Codec.bounded_concat [Codec.word 1,Codec.seq Codec.text wires,
+                                      Codec.word 0]
+-    val prefix = Codec.bounded_concat ["HHDLTA01",Codec.text body]
++    val magic = if version=2 then "HHDLTA02" else "HHDLTA01"
++    val prefix = Codec.bounded_concat [magic,Codec.text body]
+   in finish_wire (Codec.envelope prefix (Codec.checksum prefix)) end) () end
++fun encode_snapshot_with prefer_single authority state =
++  encode_snapshot_format 1 prefer_single authority state
+ fun encode_snapshot authority state =
+   encode_snapshot_with true authority state
++fun encode_snapshot_v2 authority state =
++  encode_snapshot_format 2 true authority state
++fun encode_retained_v2 (Stored {owners,stamps,...}) = let
++  val (observations,_,_,payload) = totals owners
++  val bound = encoding_wire_bound payload observations (length owners)
++in codec_guard bound
++  (fn () => finish_wire (encode_groups_as true 2 owners stamps)) () end
+ 
+-fun decode_snapshot {context = ctx,authority} wire =
++fun decode_snapshot_v1 {context = ctx,authority} wire =
+   codec_guard (size wire) (fn () => let
+     val generation_at_start = Context.mutation_serial ()
+     fun current () = if current_context ctx andalso
+@@ -2908,7 +4512,8 @@
+       val _ = if #observations (usage retained) > 0 andalso
+         Redblackmap.numItems witnesses = 1 then ()
+         else raise Fail "empty or mixed-descriptor owner"
+-    in {part=part,writable=false,fence=context_fence ctx}:owner end
++    in {part=part,writable=false,fence=context_fence ctx,format=1}
++      :owner end
+     val owner_count = u ()
+     val _ = if owner_count <= 64 andalso owner_count <= (stop- !pos) div 4
+       then () else raise CodecFailure (Resource "owner count")
+@@ -2949,7 +4554,139 @@
+     val projection = stamp_projection owners stamp_list (project owners ctx)
+     val _ = current ()
+   in Stored {context=ctx,owners=owners,projection=projection,
+-             stamps=stamps,next_time=max_time+1} end) ()
++             stamps=stamps,next_time=max_time+1,format=1} end) ()
++
++(* V2 obtains all exact owner lengths before replay. Legacy dispatch below
++   enters the original guard and parser without passing this preflight. *)
++fun decode_snapshot_v2 {context=ctx,authority} wire =
++  codec_guard Codec.limit (fn () => let
++    val generation = Context.mutation_serial ()
++    val environment = Context.snapshot ()
++    val namespace = hhAuthority.capture_namespace_fence ()
++    fun current () = if current_context ctx andalso
++      PolyML.pointerEq(environment,Context.snapshot ()) andalso
++      generation=Context.mutation_serial () andalso
++      (case namespace of NONE => true | SOME _ =>
++        namespace_generation_matches namespace) andalso
++      (case authority of NONE => true | SOME _ => live_context ctx) then ()
++      else raise CodecFailure (Unauthorized "stale v2 capture")
++    val _ = current ()
++    val _ = if size wire>=24 andalso size wire<=Codec.limit then () else
++      raise CodecFailure (Resource "wire length")
++    val meter = Codec.V2Syntax.new_meter ()
++    val stop = size wire-8
++    val _ = if String.substring(wire,stop,8)=
++      Codec.V2Syntax.checksum_view meter {owner=wire,start=0,len=stop}
++      then () else raise Fail "CRC"
++    val outer_position = ref 8
++    val u = Codec.row_word wire stop outer_position
++    val body_length = u ()
++    val _ = if body_length=stop- !outer_position then () else
++      raise Fail "body length"
++    val _ = if u ()=1 then () else
++      raise CodecFailure (Unsupported "groups")
++    val owner_count = u ()
++    val _ = if owner_count<=64 andalso
++      owner_count<=(stop- !outer_position) div 4
++      then () else raise CodecFailure (Resource "owner count")
++    fun certify descriptor = case authority of NONE => false
++      | SOME token => hhAuthority.certify token descriptor
++    (* Boundary before any private validation certificate exists. *)
++    val _ = current ()
++    fun preflight () = let
++      val n = u ()
++      val start = !outer_position
++      val _ = if n>=16 andalso n<=stop-start then () else
++        raise Fail "owner bounds"
++      val _ = outer_position := start+n
++      val magic = String.substring(wire,start,8)
++    in if magic="HHDLTA02" then let
++        val owner_meter = Codec.V2Syntax.owner_meter meter
++        val arena = Codec.V2Syntax.parse owner_meter
++          {owner=wire,start=start,len=n}
++        val prepared = Codec.V2Syntax.prepare owner_meter arena
++        val logical = Codec.V2Syntax.with_prepared prepared
++          (fn {legacy_size,...} => legacy_size)
++      in (logical,fn () =>
++        (2,Codec.decode_v2_owner certify current ctx prepared)) end
++      else if magic="HHDLTA01" then
++        (Codec.V2Syntax.claim_source meter (IntInf.fromInt n);
++         (n,fn () => (1,Codec.decode certify ctx
++          (String.substring(wire,start,n)))))
++      else raise CodecFailure (Unsupported "wire version") end
++    fun owners 0 acc = rev acc
++      | owners n acc = let val owner = preflight ()
++        in owners (n-1) (owner::acc) end
++    val prepared = owners owner_count []
++    val stamp_count = u ()
++    val _ = if stamp_count<= #observations limits andalso
++      stamp_count<=(stop- !outer_position) div 16 then () else
++      raise CodecFailure (Resource "stamp count")
++    fun stamp () = let val owner=u () val row=u ()
++      val origin=u () val time=u ()
++    in (owner,row,origin,time) end
++    fun stamps 0 acc = rev acc
++      | stamps n acc = let val value=stamp ()
++        in stamps (n-1) (value::acc) end
++    val raw_stamps = stamps stamp_count []
++    val _ = if !outer_position=stop then () else raise Fail "trailing bytes"
++    val logical = foldl (fn ((n,_),total) =>
++      total+4+IntInf.fromInt n)
++      (32+16*IntInf.fromInt stamp_count) prepared
++    val _ = if logical<=IntInf.fromInt Codec.limit then () else
++      raise CodecFailure (Resource "wire")
++    val logical = IntInf.toInt logical
++    val _ = Codec.V2Syntax.reconcile_total meter logical
++    val _ = case !(Codec.scan_budget) of NONE => ()
++      | SOME {used,incidences,...} => let
++          val bounded = Codec.new_scan logical
++          val _ = if !used<= !(#limit bounded) then () else
++            raise CodecFailure (Resource "comparison scan")
++        in Codec.scan_budget := SOME {used=used,limit= #limit bounded,
++          wire=logical,incidences=incidences} end
++    val _ = current ()
++    fun restore ((_,decode),prior) = let
++      val _ = current ()
++      val (format,part as Codec.Loaded {retained,witnesses,...}) = decode ()
++      val _ = if #observations (usage retained)>0 andalso
++        Redblackmap.numItems witnesses=1 then () else
++        raise Fail "empty or mixed-descriptor owner"
++      val owner = {part=part,writable=false,format=format,
++        fence=context_fence ctx}:owner
++      val next = owner::prior
++      val _ = ignore (totals next)
++      val _ = control next (dempty stamp_key_compare)
++      val _ = current ()
++    in next end
++    val owners = rev (foldl restore [] prepared)
++    val rows = Vector.fromList
++      (map (Vector.fromList o part_rows) owners)
++    val previous = ref (NONE : (int*int) option)
++    val times = ref (dempty Int.compare)
++    fun checked_stamp (owner,row,origin,time) = let
++      val _ = case !previous of NONE => () | SOME (a,b) =>
++        if a<owner orelse (a=owner andalso b<row) then () else
++          raise Fail "stamp order"
++      val _ = previous := SOME(owner,row)
++      val _ = if time>0 andalso not(dmem time (!times)) then
++        times := dadd time () (!times) else raise Fail "stamp time"
++      val (source,e) = Vector.sub(Vector.sub(rows,owner),row)
++      val origins = Vector.fromList(map #1 (dlist (#provenance e)))
++      val origin = Vector.sub(origins,origin)
++    in {owner=owner,source=source,origin=origin,time=time}:stamp end
++    val stamp_list = map checked_stamp raw_stamps
++    val stamps = foldl (fn (s:stamp,table) =>
++      dadd (#owner s,#source s) s table)
++      (dempty stamp_key_compare) stamp_list
++    val _ = control owners stamps
++    val max_time = foldl (fn (s:stamp,n) => Int.max(#time s,n)) 0 stamp_list
++    val projection = stamp_projection owners stamp_list (project owners ctx)
++    val _ = current ()
++  in Stored {context=ctx,owners=owners,projection=projection,
++    stamps=stamps,next_time=max_time+1,format=2} end) ()
++fun decode_snapshot request wire =
++  if size wire>=8 andalso String.substring(wire,0,8)="HHDLTA02" then
++    decode_snapshot_v2 request wire else decode_snapshot_v1 request wire
+ 
+ (* Fresh authority can authorize an owner which was incompatible at load.
+    Keep one projection per owner: the freshly decoded projection subsumes its
+@@ -2957,7 +4694,7 @@
+    already-authorized session projection, including its namespace fence. *)
+ fun stored_refresh {context=ctx,authority} original = let
+   val old as Stored {owners=prior,projection=old_projection,stamps,
+-                     next_time,...} = stored_recontext ctx original
++                     next_time,format,...} = stored_recontext ctx original
+ in case authority of NONE => old
+  | SOME _ => let
+     val Stored {owners=fresh,...} = decode_snapshot
+@@ -2965,7 +4702,7 @@
+     fun choose ((previous:owner),(decoded:owner)) =
+       if #active (usage (part_projection (#part decoded))) = 0 then previous
+       else {part= #part decoded,writable= #writable previous,
+-            fence= #fence decoded}:owner
++            fence= #fence decoded,format= #format decoded}:owner
+     val owners = ListPair.mapEq choose (prior,fresh)
+     fun inverse ({part=Codec.Loaded {source_keys,...},...}:owner) =
+       Redblackmap.foldl (fn (target,source,table) => dadd source target table)
+@@ -2988,13 +4725,13 @@
+       counts=counts,df=df,ndocs=ndocs,active=active,bytes=bytes,
+       incidences=incidences}
+   in Stored {context=ctx,owners=owners,projection=publication,stamps=stamps,
+-             next_time=next_time} end
++             next_time=next_time,format=format} end
+ end
+ type stored_transition = {stored : stored, outcome : outcome, work : work}
+ fun new_owner ctx =
+   {part=Codec.Loaded {projection=empty ctx,retained=empty ctx,inactive=0,
+       witnesses=dempty codec_string_compare,
+-      source_keys=dempty observation_compare},writable=true,
++      source_keys=dempty observation_compare},writable=true,format=1,
+       fence=context_fence ctx}:owner
+ fun compatible_owner authority witness key document
+     ({part=Codec.Loaded {projection,retained,witnesses,source_keys,...},
+@@ -3026,7 +4763,7 @@
+ end
+ fun stored_add {epoch=token,observation=obs as Observation
+       {key,document,provenance,...},authority}
+-    (prior as Stored {context,owners,projection,stamps,next_time}) = let
++    (prior as Stored {context,owners,projection,stamps,next_time,format}) = let
+   val _ = if token=epoch projection then () else raise Reject StaleEpoch
+   val State {observations=previous,...} = projection
+   val already = case Redblackmap.peek(previous,key) of NONE => false
+@@ -3056,6 +4793,7 @@
+     observation=obs,authority=authority} (#part old)
+   val _ = case #outcome change of Rejected r => raise Reject r | _ => ()
+   val new = {part= #stored change,writable= #writable old,
++    format= #format old,
+              fence= #fence old}:owner
+   fun replace _ [] = [new]
+     | replace 0 (_::tail) = new::tail
+@@ -3102,11 +4840,12 @@
+     features= #features a+ #features b,library= #library a+ #library b}
+ in {stored=Stored {context=context,owners=owners',projection= #state projected,
+       stamps=stamps',
+-      next_time=next_time+(if Option.isSome stamp_target then 1 else 0)},
++      next_time=next_time+(if Option.isSome stamp_target then 1 else 0),
++      format=format},
+     outcome= #outcome projected,work=work} end
+ handle Reject why => {stored=prior,outcome=Rejected why,work=no_work}
+-fun stored_reset (Stored {context,projection,...}) =
++fun stored_reset (Stored {context,projection,format,...}) =
+   Stored {context=context,owners=[],projection= #state(reset projection),
+-          stamps=dempty stamp_key_compare,next_time=1}
++          stamps=dempty stamp_key_compare,next_time=1,format=format}
+ 
+ end
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -54,6 +54,7 @@
+ anchor = 'fun add_with_count update '
+ assert s.count(anchor) == 1
+ s = s.replace(anchor,
++  'val test_v2_probe = ref (fn (_ : string) => ())\n' +
+   'val test_feature_hash_calls = ref 0\n' +
+   'val test_feature_hash_probe = ref (fn () => ())\n' +
+   'val test_plain_feature_hash = ref false\n' +
+@@ -120,7 +121,7 @@
+ s = s.replace(anchor, 'val test_active_goals = ref 0\n  ' + anchor +
+   '\n    val _ = if active then test_active_goals := !test_active_goals + 1\n'
+   '            else ()')
+-anchor = '  fun goal_with_live live arities fuel descriptors active s = let'
++anchor = '  fun new_recipe_graph live arities fuel descriptors'
+ assert s.count(anchor) == 1
+ s = s.replace(anchor, '  val test_use_legacy_goal = ref false\n'
+   '  val test_native_probe = ref (fn (_ : string) => ())\n'
+@@ -206,8 +207,8 @@
+   'fun add_with_registration register update update_doc classify')
+ replace_once('bound (Redblackmap.numItems observations < #observations limits)',
+   'bound (Redblackmap.numItems observations < !test_observation_limit)')
+-replace_once('val staged_by_source = Array.array (Vector.length strings,NONE)',
+-  'val staged_by_source = Array.array (Vector.length strings,NONE)\n'
++replace_once('val staged_by_source = Array.array (source_id_count,NONE)',
++  'val staged_by_source = Array.array (source_id_count,NONE)\n'
+   '            val _ = test_count_cache_hits := 0\n'
+   '            val _ = test_count_cache_misses := 0')
+ replace_once('case Array.sub (staged_by_source,i) of\n'
+@@ -225,8 +226,8 @@
+   '                 else batch_counts indexed_ps ps)')
+ replace_once('bound (bytes + extra <= #payload_bytes limits)',
+   'bound (bytes + extra <= !test_payload_limit)')
+-replace_once('val seen_premises = Array.array (!rebound_next,false)',
+-  'val seen_premises = Array.array (!rebound_next,false)\n'
++replace_once('val seen_premises = Array.array (rebound_id_count,false)',
++  'val seen_premises = Array.array (rebound_id_count,false)\n'
+   '            val _ = test_membership_visits := 0\n'
+   '            val _ = test_membership_new := 0\n'
+   '            val _ = test_payload_limit := !test_active_payload_limit')
+@@ -385,12 +386,55 @@
+ replace_once(anchor, oracle + legacy + anchor.replace('= let',
+   '= if !test_use_legacy_goal then\n'
+   '    legacy_goal arities fuel descriptors active s else let'))
++# Each probe precedes the real following capture/certificate fence.
++replace_once('fun neutral descriptor goal = let\n'
++  '        val _ = check_current ()',
++  'fun neutral descriptor goal = let\n'
++  '        val _ = (!test_v2_probe) "neutral-before"\n'
++  '        val _ = check_current ()')
++replace_once('val _ = (#ordered graph) hs\n'
++  '        val _ = #release_nodes view ids\n'
++  '        val _ = check_current ()',
++  'val _ = (#ordered graph) hs\n'
++  '        val _ = #release_nodes view ids\n'
++  '        val _ = (!test_v2_probe) "neutral-after"\n'
++  '        val _ = check_current ()')
++replace_once('fun live proof = let\n'
++  '        val (goal,_) = inspect proof',
++  'fun live proof = let\n'
++  '        val (goal,_) = inspect proof\n'
++  '        val _ = (!test_v2_probe) "live-before"\n'
++  '        val _ = check_current ()')
++replace_once('val _ = List.app activate ids\n'
++  '        val _ = #release_nodes view ids\n'
++  '        val _ = check_current ()',
++  'val _ = List.app activate ids\n'
++  '        val _ = #release_nodes view ids\n'
++  '        val _ = (!test_v2_probe) "live-after"\n'
++  '        val _ = check_current ()')
++replace_once('PolyML.pointerEq(saved,scope) andalso i=expected then\n'
++  '          check_current ()',
++  'PolyML.pointerEq(saved,scope) andalso i=expected then\n'
++  '          ((!test_v2_probe) "certificate-hit"; check_current ())')
++replace_once('val loaded = restore_checked (#current proofs) ctx table\n'
++  '      val _ = #current proofs ()',
++  'val _ = (!test_v2_probe) "admission-before"\n'
++  '      val loaded = restore_checked (#current proofs) ctx table\n'
++  '      val _ = (!test_v2_probe) "admission-after"\n'
++  '      val _ = #current proofs ()')
++replace_once('(* Boundary before any private validation certificate exists. *)'
++  '\n    val _ = current ()',
++  '(* Boundary before any private validation certificate exists. *)\n'
++  '    val _ = (!test_v2_probe) "preflight"\n'
++  '    val _ = current ()')
+ p.write_text(s)
+ PYCODE
+ # The scan probes exist only in this isolated build and do not expose a
+ # production constructor or an unmetered codec entry point.
+ sed '$d' "$stage/hhLearnDelta.sig" > "$stage/scan.sig"
+ cat >> "$stage/scan.sig" <<'SML'
++  val test_v2_layout : string -> string list * string list
++  val test_v2_aggregate_limits : bool -> bool
+   val test_scan_limit : int -> IntInf.int
+   val test_scan_guard : int -> int -> int -> unit
+   val test_scan_credit : int -> int list -> IntInf.int
+@@ -488,6 +532,23 @@
+   val test_validate_goal : bool -> bool -> string -> unit
+   val test_goal_snapshot : string -> string
+   val test_legacy_validation : (unit -> 'a) -> 'a
++val test_v2_encoder :
++  ({compatibility:string,schema:string} -> string option) -> state ->
++  {wire:string,exact:bool,atoms:int,types:int,terms:int,goals:int,
++   bindings:int,documents:int,rows:int,
++   descriptors:(string * string * string option) list,term_forms:int list,
++   raw_features:int,numeric_features:int}
++val test_encode_snapshot_v2 : hhAuthority.witness option -> state -> string
++val test_encode_retained_v2 : stored -> string
++val test_set_v2_probe : (string -> unit) -> unit
++val test_v2_retained_rows : stored ->
++  ((string * string list) * string list * string * int) list list
++val test_v2_projection_rows : stored ->
++  ((string * string list) * string list * string * int) list
++val test_v2_stamps : stored ->
++  (int * (string * string list) * string * int) list
++val test_v2_size_parity :
++  ({compatibility:string,schema:string} -> string option) -> state -> bool
+ end
+ SML
+ mv "$stage/scan.sig" "$stage/hhLearnDelta.sig"
+@@ -1073,6 +1134,119 @@
+       if Int.toString n=s then n else raise Fail "noncanonical integer"
+     | NONE => raise Fail "integer"
+   else Codec.canonical_int s) ()
++(* Fixture-only exports: insert inside hhLearnDelta after structure Codec.
++   Keep these out of the production signature. No HOL parsing or validation is
++   bypassed by the encoder; this hook only inspects its symbolic output. *)
++fun test_v2_encoder witness (state as State {observations,...}) = let
++  val wire = Codec.encode_v2 witness state
++  val meter = Codec.V2Syntax.new_meter ()
++  val arena as {atoms,descriptors,types,terms,goals,bindings,documents,rows} =
++    Codec.V2Syntax.parse meter {owner=wire,start=0,len=size wire}
++  val _ = Codec.V2Syntax.check_layout meter arena
++  val materialized = Codec.V2Syntax.materializer meter arena
++  fun atom i = Vector.sub(atoms,i)
++  fun list values = Vector.foldr op:: [] values
++  val entries = Vector.fromList (map #2 (dlist observations))
++  fun exact i = let
++    val {document=d,premises,origins,representative,bytes,incidences} =
++      Vector.sub(rows,i)
++    val {descriptor,subject,features,...} = Vector.sub(documents,d)
++    val {compatibility,schema,...} = Vector.sub(descriptors,descriptor)
++    val e = Vector.sub(entries,i)
++    val Observation {document=source,premises=ps,provenance,
++                     bytes=bs,incidences=ns,...} = #observation e
++    val subject = case subject of Codec.V2Syntax.Anonymous _ => NONE
++      | Codec.V2Syntax.Saved b => SOME (#binding materialized b)
++  in #document materialized d= #key source andalso
++    atom compatibility= #compatibility source andalso
++    atom schema= #schema source andalso subject= #subject_fact source andalso
++    list features= #features source andalso
++    map (#binding materialized) (list premises)=ps andalso
++    map atom (list origins)=map #1 (dlist (#provenance e)) andalso
++    atom representative=provenance andalso
++    bytes+size (frame provenance)=bs andalso incidences=ns
++  end
++  fun every i = i=Vector.length rows orelse (exact i andalso every (i+1))
++  fun descriptor {compatibility,schema,witness} =
++    (atom compatibility,atom schema,Option.map atom witness)
++  fun term_form (Codec.V2Syntax.Free _) = 0
++    | term_form (Codec.V2Syntax.Bound _) = 1
++    | term_form (Codec.V2Syntax.Const _) = 2
++    | term_form (Codec.V2Syntax.Apply _) = 3
++    | term_form (Codec.V2Syntax.Abs _) = 4
++  val raw_features = Vector.foldl
++    (fn ({raw,...}:Codec.V2Syntax.document,n) => n+Vector.length raw)
++    0 documents
++  val numeric_features = Vector.foldl
++    (fn ({features,...}:Codec.V2Syntax.document,n) => n+Vector.length features)
++    0 documents
++in {wire=wire,exact=Vector.length entries=Vector.length rows andalso every 0,
++    atoms=Vector.length atoms,types=Vector.length types,
++    terms=Vector.length terms,goals=Vector.length goals,
++    bindings=Vector.length bindings,documents=Vector.length documents,
++    rows=Vector.length rows,descriptors=map descriptor (list descriptors),
++    term_forms=unique Int.compare (map term_form (list terms)),
++    raw_features=raw_features,numeric_features=numeric_features} end
++
++(* Fixture-only readback. Insert inside hhLearnDelta after the stored type and
++   helper definitions; no hook constructs a checked row or certificate. *)
++fun test_v2_state_rows (State {observations,...}) =
++  map (fn (key,e:entry) => let
++    val Observation {provenance,incidences,...} = #observation e
++  in (key,map #1 (dlist (#provenance e)),provenance,incidences) end)
++    (dlist observations)
++fun test_v2_retained_rows (Stored {owners,...}) =
++  map (fn {part=Codec.Loaded {retained,...},...}:owner =>
++    test_v2_state_rows retained) owners
++fun test_v2_projection_rows stored =
++  test_v2_state_rows (snapshot_projection stored)
++fun test_v2_stamps (Stored {stamps,...}) =
++  map (fn (_,{owner,source,origin,time}:stamp) =>
++    (owner,source,origin,time)) (dlist stamps)
++fun test_v2_size_parity witness state = codec_guard Codec.limit (fn () => let
++  val wire=Codec.encode_v2 witness state
++  val meter=Codec.V2Syntax.new_meter ()
++  val arena=Codec.V2Syntax.parse meter {owner=wire,start=0,len=size wire}
++  val _ = Codec.V2Syntax.check_layout meter arena
++  val materialized=Codec.V2Syntax.materializer meter arena
++  val logical=Codec.V2Syntax.logical_size meter arena materialized
++in logical=size (Codec.encode witness state) end) ()
++
++(* Layout readback validates its own inner tables, without the public
++   single-descriptor-owner gate masking representative/duplicate failures. *)
++fun test_v2_layout wire = codec_guard Codec.limit (fn () => let
++  val meter = Codec.V2Syntax.new_meter ()
++  val arena as {bindings,documents,...} = Codec.V2Syntax.parse meter
++    {owner=wire,start=0,len=size wire}
++  val _ = Codec.V2Syntax.check_layout meter arena
++  val view = Codec.V2Syntax.materializer meter arena
++in (Vector.foldri (fn (i,_,rest) => #binding view i::rest) [] bindings,
++    Vector.foldri (fn (i,_,rest) => #document view i::rest) [] documents)
++end) ()
++(* Exercise shared owner counters at their actual existing boundaries.
++   The rejecting call precedes the allocation marker, as prepare does. *)
++fun test_v2_aggregate_limits source = let
++  val parent = Codec.V2Syntax.new_meter ()
++  val first = Codec.V2Syntax.owner_meter parent
++  val second = Codec.V2Syntax.owner_meter parent
++  val maximum = if source then Codec.limit else #payload_bytes limits
++  fun charge meter n = if source then
++      Codec.V2Syntax.claim_source meter (IntInf.fromInt n)
++    else Codec.V2Syntax.claim_payload meter n
++  val _ = charge first (maximum-1)
++  val _ = charge second 1
++  val allocated = ref false
++  val failure = Exn.capture (fn () =>
++    (charge (Codec.V2Syntax.owner_meter parent) 1; allocated := true)) ()
++  val rejected = case failure of
++      Exn.Exn (CodecFailure (Resource reason)) =>
++        reason=(if source then "wire" else "semantic state")
++    | _ => false
++in rejected andalso not (!allocated) end
++fun test_encode_snapshot_v2 authority state =
++  encode_snapshot_v2 authority state
++fun test_encode_retained_v2 stored = encode_retained_v2 stored
++fun test_set_v2_probe callback = test_v2_probe := callback
+ end
+ SML
+ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -2427,4 +2427,742 @@
+ val _ = check "codec live budget: scaled memo still permanently fences drift"
+   (D.test_live_fence () andalso live_drift ())
+ 
++(* Append inside the focused selftest structure after its legacy fixture
++   prefix. Requires the fixture-only test_v2_encoder export above. *)
++fun v2_context compatibility schema = D.context
++  {environment=Context.snapshot (),compatibility=compatibility,schema=schema,
++   facts=[("a",TRUTH),("alias",TRUTH)]}
++val v2_old = v2_context "v2-old" "v2-schema"
++val v2_other_schema = v2_context "v2-old" "v2-other-schema"
++val v2_inactive = v2_context "v2-inactive" "v2-schema"
++fun v2_observation ctx subject features dependencies provenance =
++  case D.human ctx {subject=subject,theorem=TRUTH,features=features,
++    dependencies=SOME dependencies,original_count=length dependencies,
++    definition=false,provenance=provenance} of D.Verified value => value
++  | _ => raise Fail "v2 encoder observation"
++fun v2_add observation state = #state
++  (D.add {epoch=D.epoch state,observation=observation} state)
++val v2_anonymous = v2_observation v2_old D.Anonymous ["f","g"]
++  ["a","alias"] "first"
++val v2_saved = v2_observation v2_old (D.Saved "a") ["f","g"]
++  ["a","alias"] "saved"
++val v2_schema_saved = v2_observation v2_other_schema (D.Saved "a") ["f","g"]
++  ["a","alias"] "other schema"
++val v2_old_row = v2_observation v2_inactive D.Anonymous ["f","g"]
++  ["a","alias"] "inactive"
++val v2_duplicate = v2_observation v2_old D.Anonymous ["f","g"]
++  ["a","alias"] "second"
++val v2_state = foldl (fn (observation,state) => v2_add observation state)
++  (D.empty v2_old)
++  [v2_anonymous,v2_saved,v2_schema_saved,v2_old_row,v2_duplicate]
++val v2_witness_calls = ref ([]:(string * string) list)
++fun v2_witness {compatibility,schema} =
++  (v2_witness_calls := (compatibility,schema):: !v2_witness_calls;
++   if compatibility="v2-inactive" then NONE
++   else SOME (old_sequence "witness" [compatibility,schema]))
++val v2_result = D.test_v2_encoder v2_witness v2_state
++val _ = check "codec v2 encoder: exact keys, aliases and provenance"
++  (#exact v2_result andalso #rows v2_result=4 andalso
++   #documents v2_result=4 andalso #bindings v2_result=4)
++val _ = check "codec v2 encoder: globally shared symbolic goal and nodes"
++  (#goals v2_result=1 andalso #types v2_result=1 andalso
++   #terms v2_result=1)
++val _ = check "codec v2 encoder: witness once per descriptor, exact values"
++  (length (!v2_witness_calls)=3 andalso
++   List.all (fn (compatibility,schema,witness) =>
++     length (List.filter (fn pair => pair=(compatibility,schema))
++       (!v2_witness_calls))=1 andalso
++     witness=(if compatibility="v2-inactive" then NONE else
++       SOME (old_sequence "witness" [compatibility,schema])))
++     (#descriptors v2_result))
++val v2_again = D.test_v2_encoder (fn {compatibility,schema} =>
++  if compatibility="v2-inactive" then NONE else
++    SOME (old_sequence "witness" [compatibility,schema])) v2_state
++val _ = check "codec v2 encoder: deterministic complete owner envelope"
++  (#wire v2_again= #wire v2_result andalso
++   String.substring(#wire v2_result,0,8)="HHDLTA02")
++val v2_empty_calls = ref 0
++val v2_empty = D.test_v2_encoder
++  (fn _ => (v2_empty_calls := !v2_empty_calls+1; SOME "private"))
++  (D.empty v2_old)
++val _ = check "codec v2 encoder: empty private owner has no unused tables"
++  (#exact v2_empty andalso #atoms v2_empty=0 andalso
++   #types v2_empty=0 andalso #terms v2_empty=0 andalso
++   #goals v2_empty=0 andalso #bindings v2_empty=0 andalso
++   #documents v2_empty=0 andalso #rows v2_empty=0 andalso
++   null (#descriptors v2_empty) andalso !v2_empty_calls=0)
++
++val v2_collision = String.implode (map Char.chr
++  (if hash_modulo=1002487 then [14,129,194]
++   else [2,103,239,128,99,20,144]))
++val v2_collision_state = v2_add
++  (v2_observation v2_old D.Anonymous ["",v2_collision] [] "collision")
++  (D.empty v2_old)
++val v2_collision_result = D.test_v2_encoder (fn _ => NONE) v2_collision_state
++val _ = check "codec v2 encoder: colliding raw features stay distinct"
++  (v2_collision<>"" andalso hash_string v2_collision=hash_string "" andalso
++   #exact v2_collision_result andalso #raw_features v2_collision_result=2
++   andalso #numeric_features v2_collision_result=1)
++
++fun v2_theorem_observation theorem provenance = case D.human v2_old
++  {subject=D.Anonymous,theorem=theorem,features=["constructors"],
++   dependencies=SOME [],original_count=0,definition=false,
++   provenance=provenance} of D.Verified value => value
++  | _ => raise Fail "v2 encoder constructor observation"
++val v2_variable = mk_var("v2_x",mk_vartype "'v2")
++val v2_lambda = mk_abs(v2_variable,v2_variable)
++val v2_p = mk_var("v2_p",bool)
++val v2_q = mk_var("v2_q",bool)
++val v2_constructor_state = foldl
++  (fn (observation,state) => v2_add observation state) (D.empty v2_old)
++  [v2_theorem_observation (REFL v2_variable) "free",
++   v2_theorem_observation (REFL v2_lambda) "bound abstraction",
++   v2_theorem_observation (CONJ (ASSUME v2_p) (ASSUME v2_q)) "hypotheses"]
++val v2_constructor_result = D.test_v2_encoder (fn _ => NONE)
++  v2_constructor_state
++val _ = check "codec v2 encoder: all term forms and hypothesis roots roundtrip"
++  (#exact v2_constructor_result andalso
++   #term_forms v2_constructor_result=[0,1,2,3,4] andalso
++   #goals v2_constructor_result=3)
++
++(* Append inside the focused selftest structure after all legacy195 checks.
++   Every context below is captured after the prefix's Context.restore calls. *)
++val v2c_truth = DB.fetch "bool" "TRUTH"
++val v2c_add_thm = DB.fetch "arithmetic" "ADD_CLAUSES"
++val v2c_mult_thm = DB.fetch "arithmetic" "MULT_CLAUSES"
++val v2c_schema = "v2-compat-schema"
++val v2c_facts = [("a",v2c_add_thm),("alias",v2c_add_thm),
++  ("b",v2c_mult_thm),("pure",v2c_truth)]
++fun v2c_context label = D.context {environment=Context.snapshot (),
++  compatibility=label,schema=v2c_schema,facts=v2c_facts}
++val v2c_source = v2c_context "v2-compat-source"
++val v2c_other = v2c_context "v2-compat-other"
++val v2c_target = v2c_context "v2-compat-target"
++val v2c_schema_source = D.context {environment=Context.snapshot (),
++  compatibility="v2-compat-source",schema="v2-compat-other-schema",
++  facts=v2c_facts}
++fun v2c_obs ctx subject theorem features dependencies provenance =
++  case D.human ctx {subject=subject,theorem=theorem,features=features,
++    dependencies=SOME dependencies,original_count=length dependencies,
++    definition=false,provenance=provenance} of D.Verified value => value
++  | _ => raise Fail "v2 compatibility observation"
++fun v2c_add observation state = #state
++  (D.add {epoch=D.epoch state,observation=observation} state)
++fun v2c_observations ctx =
++  [v2c_obs ctx D.Anonymous v2c_truth ["x","y"] ["a","alias"] "z",
++   v2c_obs ctx D.Anonymous v2c_truth ["x","y"] ["a","alias"] "a",
++   v2c_obs ctx (D.Saved "a") v2c_add_thm ["x"] ["a","alias"] "saved",
++   v2c_obs ctx D.Anonymous v2c_truth ["pure"] ["pure"] "pure",
++   v2c_obs ctx D.Anonymous v2c_truth ["x"] ["b"] "b"]
++fun v2c_fold ctx observations = foldl
++  (fn (observation,state) => v2c_add observation state)
++  (D.empty ctx) observations
++val v2c_state = v2c_fold v2c_source
++  (v2c_observations v2c_source @
++   [v2c_obs v2c_other D.Anonymous v2c_truth ["other"] ["b"] "other",
++    v2c_obs v2c_schema_source (D.Saved "a") v2c_add_thm ["x"]
++      ["a","alias"] "other schema"])
++val v2c_first = SOME (hhAuthority.fixture "first")
++val v2c_second = SOME (hhAuthority.fixture "second")
++val v2c_deny = SOME (hhAuthority.fixture "deny")
++val v2c_wire1 = D.encode_snapshot v2c_first v2c_state
++val v2c_wire2 = D.test_encode_snapshot_v2 v2c_first v2c_state
++fun v2c_decode context authority bytes =
++  D.decode_snapshot {context=context,authority=authority} bytes
++val v2c_load1 = v2c_decode v2c_target v2c_second v2c_wire1
++val v2c_load2 = v2c_decode v2c_target v2c_second v2c_wire2
++fun v2c_same_state left right = D.usage left=D.usage right andalso
++  D.premise_counts left=D.premise_counts right andalso
++  D.document_counts left=D.document_counts right andalso
++  D.document_entries left=D.document_entries right andalso
++  D.observation_entries left=D.observation_entries right andalso
++  D.inactive_reasons left=D.inactive_reasons right
++fun v2c_same_stored left right =
++  v2c_same_state (D.snapshot_projection left) (D.snapshot_projection right)
++  andalso D.snapshot_retained_usage left=D.snapshot_retained_usage right
++  andalso D.snapshot_inactive_count left=D.snapshot_inactive_count right
++  andalso D.test_v2_retained_rows left=D.test_v2_retained_rows right
++  andalso D.test_v2_projection_rows left=D.test_v2_projection_rows right
++  andalso D.test_v2_stamps left=D.test_v2_stamps right
++val _ = check "codec v2: full V1/V2 identity, counts, DF and provenance parity"
++  (v2c_same_stored v2c_load1 v2c_load2 andalso
++   #active (D.usage (D.snapshot_projection v2c_load2))>0 andalso
++   D.snapshot_inactive_count v2c_load2>0)
++val _ = check "codec v2: default V1 and retained per-owner bytes stay stable"
++  (String.substring(v2c_wire1,0,8)="HHDLTA01" andalso
++   String.substring(v2c_wire2,0,8)="HHDLTA02" andalso
++   D.encode_retained v2c_load1=v2c_wire1 andalso
++   D.encode_retained v2c_load2=v2c_wire2)
++
++val v2c_ax = valOf (D.fact_identity v2c_target "a")
++val v2c_bx = valOf (D.fact_identity v2c_target "b")
++val v2c_baseline = hhNB.compile
++  {documents=[{identity="v2-base-a",features=[]},
++              {identity="v2-base-b",features=[]}],
++   candidates=[{name="a",identity=v2c_ax,document="v2-base-a",pure=false},
++               {name="b",identity=v2c_bx,document="v2-base-b",pure=false}],
++   observations=[]}
++fun v2c_rank stored = let
++  val state=D.snapshot_projection stored
++  val model=hhNB.attach_count_rows v2c_baseline
++    {documents=D.document_entries state,
++     observations=D.observation_entries state,counts=D.count_rows state}
++in hhNB.rank model {pool=["a","b"],goal_features=[(hash_string "y",1.0)],
++  n=2} end
++val _ = check "codec v2: NB rank consumes equivalent fresh exact identities"
++  (v2c_rank v2c_load1=v2c_rank v2c_load2 andalso
++   v2c_rank v2c_load2=["a","b"])
++val v2c_simple = v2c_fold v2c_source (v2c_observations v2c_source)
++val v2c_expected = v2c_fold v2c_target (v2c_observations v2c_target)
++val v2c_simple_wire = D.test_encode_snapshot_v2 v2c_first v2c_simple
++val _ = check "codec v2: active public strings match fresh observation keys"
++  (v2c_same_state v2c_expected (D.snapshot_projection
++    (v2c_decode v2c_target v2c_second v2c_simple_wire)))
++
++val v2c_denied1 = v2c_decode v2c_target v2c_deny v2c_wire1
++val v2c_denied2 = v2c_decode v2c_target v2c_deny v2c_wire2
++val v2c_none = v2c_decode v2c_target NONE v2c_wire2
++val _ = check "codec v2: authority denial keeps exact inactive evidence"
++  (v2c_same_stored v2c_denied1 v2c_denied2 andalso
++   #active (D.usage (D.snapshot_projection v2c_denied2))=0 andalso
++   #active (D.usage (D.snapshot_projection v2c_none))=0 andalso
++   D.encode_retained v2c_denied2=v2c_wire2)
++val v2c_reactivated = D.stored_refresh
++  {context=v2c_target,authority=v2c_second} v2c_denied2
++val v2c_reactivated1 = D.stored_refresh
++  {context=v2c_target,authority=v2c_second} v2c_denied1
++val _ = check "codec v2: fresh certification reactivates retained owners"
++  (v2c_same_stored v2c_reactivated1 v2c_reactivated andalso
++   v2c_same_stored v2c_load2 v2c_reactivated andalso
++   D.encode_retained v2c_reactivated=v2c_wire2)
++val v2c_source_document = #identity (hd (D.document_entries v2c_simple))
++val v2c_source_binding = valOf (D.fact_identity v2c_source "a")
++val v2c_schema_equals_binding = D.context
++  {environment=Context.snapshot (),compatibility="v2-compat-source",
++   schema=v2c_source_binding,facts=v2c_facts}
++val v2c_cross_category = v2c_fold v2c_schema_equals_binding
++  [v2c_obs v2c_schema_equals_binding D.Anonymous v2c_truth ["x"] ["a"]
++    "schema equals saved identity"]
++val _ = check "codec v2: logical owner size equals exact V1 gather size"
++  (D.test_v2_size_parity (fn _ => SOME "first") v2c_state andalso
++   D.test_v2_size_parity (fn _ => NONE) v2c_simple)
++val _ = check "codec v2: logical size deduplicates cross-category equality"
++  (D.test_v2_size_parity (fn _ => SOME v2c_source_document) v2c_simple
++   andalso D.test_v2_size_parity (fn _ => SOME v2c_source_binding) v2c_simple
++   andalso D.test_v2_size_parity (fn _ => SOME "first") v2c_cross_category)
++
++val v2c_new_origin = v2c_obs v2c_target D.Anonymous v2c_truth ["x","y"]
++  ["a","alias"] "newest sorts after a"
++fun v2c_update stored = #stored (D.stored_add
++  {epoch=D.epoch (D.snapshot_projection stored),observation=v2c_new_origin,
++   authority=v2c_second} stored)
++val v2c_updated1 = v2c_update v2c_load1
++val v2c_updated2 = v2c_update v2c_load2
++val v2c_updated_wire = D.test_encode_retained_v2 v2c_updated2
++val v2c_updated_round = v2c_decode v2c_target v2c_second v2c_updated_wire
++val _ = check "codec v2: stamps retain order and newest representative"
++  (not (null (D.test_v2_stamps v2c_updated2)) andalso
++   v2c_same_stored v2c_updated1 v2c_updated2 andalso
++   v2c_same_stored v2c_updated2 v2c_updated_round andalso
++   D.encode_retained v2c_updated_round=v2c_updated_wire)
++
++(* Independent binary packing. No structured encoder or validator creates
++   these owners, including the positive raw grammar control below. *)
++fun v2c_u n = String.implode (map (fn k => Char.chr ((n div k) mod 256))
++  [16777216,65536,256,1])
++fun v2c_text s = v2c_u (size s) ^ s
++fun v2c_vec f xs = v2c_u (length xs) ^ String.concat (map f xs)
++fun v2c_envelope magic body = let
++  val prefix=magic ^ v2c_text body
++in prefix ^ checksum prefix end
++fun v2c_outer owners stamps = v2c_envelope "HHDLTA02"
++  (v2c_u 1 ^ v2c_vec v2c_text owners ^
++   v2c_vec (fn (owner,row,origin,time) =>
++     String.concat (map v2c_u [owner,row,origin,time])) stamps)
++fun v2c_unpack wire = let
++  fun owners 0 at acc = (rev acc,at)
++    | owners n at acc = let val bytes=u32 wire at
++      in owners (n-1) (at+4+bytes)
++        (String.substring(wire,at+4,bytes)::acc) end
++  val (values,at)=owners (u32 wire 16) 20 []
++  fun stamps 0 _ acc = rev acc
++    | stamps n at acc = stamps (n-1) (at+16)
++      ((u32 wire at,u32 wire (at+4),u32 wire (at+8),u32 wire (at+12))::acc)
++in (values,stamps (u32 wire at) (at+4) []) end
++val (v2c_owners1,v2c_stamps1)=v2c_unpack v2c_wire1
++val (v2c_owners2,v2c_stamps2)=v2c_unpack v2c_wire2
++fun v2c_mix _ ([],[]) = []
++  | v2c_mix i (a::aa,b::bb) = (if i mod 2=0 then a else b)::
++      v2c_mix (i+1) (aa,bb)
++  | v2c_mix _ _ = raise Fail "v2 owner cardinality mismatch"
++val v2c_empty_wire = v2c_outer [] []
++val _ = check "codec v2: empty outer retains its explicit envelope version"
++  (D.encode_retained (v2c_decode v2c_target NONE v2c_empty_wire)=
++   v2c_empty_wire)
++val v2c_legacy_inner_wire = v2c_outer v2c_owners1 v2c_stamps1
++val _ = check "codec v2: all-legacy inner owners retain outer02 bytes"
++  (D.encode_retained
++     (v2c_decode v2c_target v2c_second v2c_legacy_inner_wire)=
++   v2c_legacy_inner_wire)
++val v2c_mixed_wire = v2c_outer
++  (v2c_mix 0 (v2c_owners1,v2c_owners2)) v2c_stamps2
++val v2c_mixed = v2c_decode v2c_target v2c_second v2c_mixed_wire
++val _ = check "codec v2: grouped outer accepts mixed V1/V2 owner payloads"
++  (length v2c_owners1>=2 andalso v2c_stamps1=v2c_stamps2 andalso
++   v2c_same_stored v2c_load1 v2c_mixed andalso
++   D.encode_retained v2c_mixed=v2c_mixed_wire)
++
++datatype v2c_type = V2CVar of string
++  | V2COper of string * string * int list
++datatype v2c_term = V2CFree of string * int | V2CBound of int * int
++  | V2CConst of string * string * int | V2CApply of int * int
++  | V2CAbs of int * int
++datatype v2c_subject = V2CAnonymous of int | V2CSaved of int
++type v2c_recipe =
++  {descriptors:(string * string * string option) list,
++   types:v2c_type list,terms:v2c_term list,goals:(int list * int) list,
++   bindings:(int * string * int) list,
++   documents:(int * v2c_subject * string list * int list) list,
++   rows:(int * int list * string list * string * int * int) list}
++fun v2c_insert x [] = [x]
++  | v2c_insert x (y::ys) = case String.compare(x,y) of EQUAL => y::ys
++      | LESS => x::y::ys | GREATER => y::v2c_insert x ys
++fun v2c_sorted xs = foldl (fn (s,acc) => v2c_insert s acc) [] xs
++fun v2c_atoms ({descriptors,types,terms,bindings,documents,rows,...}
++    :v2c_recipe) = v2c_sorted
++  (List.concat (map (fn (c,s,w) => c::s::
++    (case w of NONE => [] | SOME value => [value])) descriptors) @
++   List.concat (map (fn V2CVar n => [n]
++     | V2COper(thy,name,_) => [thy,name]) types) @
++   List.concat (map (fn V2CFree(n,_) => [n] | V2CConst(thy,n,_) => [thy,n]
++     | _ => []) terms) @ map #2 bindings @
++   List.concat (map #3 documents) @
++   List.concat (map (fn (_,_,origins,representative,_,_) =>
++     representative::origins) rows))
++fun v2c_pack_numbers number atoms
++    ({descriptors,types,terms,goals,bindings,documents,rows}:v2c_recipe) = let
++  fun atom s = let
++    fun find _ [] = raise Fail "v2 raw atom missing"
++      | find i (x::xs) = if x=s then v2c_u i else find (i+1) xs
++  in find 0 atoms end
++  fun refs values = v2c_vec v2c_u values
++  fun descriptor (c,s,w) = atom c ^ atom s ^
++    (case w of NONE => v2c_u 0 | SOME value => v2c_u 1 ^ atom value)
++  fun typ (V2CVar n) = v2c_u 0 ^ atom n
++    | typ (V2COper(thy,name,args)) =
++        v2c_u 1 ^ atom thy ^ atom name ^ refs args
++  fun term (V2CFree(n,t)) = v2c_u 0 ^ atom n ^ v2c_u t
++    | term (V2CBound(n,t)) = v2c_u 1 ^ v2c_u n ^ v2c_u t
++    | term (V2CConst(thy,n,t)) = v2c_u 2 ^ atom thy ^ atom n ^ v2c_u t
++    | term (V2CApply(f,x)) = v2c_u 3 ^ v2c_u f ^ v2c_u x
++    | term (V2CAbs(t,b)) = v2c_u 4 ^ v2c_u t ^ v2c_u b
++  fun document (d,subject,raw,features) = v2c_u d ^
++    (case subject of V2CAnonymous g => v2c_u 0 ^ v2c_u g
++      | V2CSaved b => v2c_u 1 ^ v2c_u b) ^ v2c_vec atom raw ^
++    v2c_vec number features
++  fun row (d,ps,origins,representative,bytes,incidences) =
++    v2c_u d ^ refs ps ^ v2c_vec atom origins ^ atom representative ^
++    v2c_u bytes ^ v2c_u incidences
++in v2c_envelope "HHDLTA02" (String.concat
++  [v2c_vec v2c_text atoms,v2c_vec descriptor descriptors,
++   v2c_vec typ types,v2c_vec term terms,
++   v2c_vec (fn (hs,c) => refs hs ^ v2c_u c) goals,
++   v2c_vec (fn (d,n,g) => v2c_u d ^ atom n ^ v2c_u g) bindings,
++   v2c_vec document documents,v2c_vec row rows]) end
++fun v2c_pack atoms recipe =
++  v2c_pack_numbers (v2c_text o Int.toString) atoms recipe
++fun v2c_owner recipe = v2c_pack (v2c_atoms recipe) recipe
++val v2c_origin = old_sequence "human" ["v2 raw"]
++val v2c_raw : v2c_recipe =
++  {descriptors=[("v2-compat-source",v2c_schema,SOME "first")],
++   types=[V2COper("min","bool",[])],
++   terms=[V2CConst("bool","T",0)],goals=[([],0)],bindings=[],
++   documents=[(0,V2CAnonymous 0,["f"],[hash_string "f"])],
++   rows=[(0,[],[v2c_origin],v2c_origin,8,0)]}
++fun v2c_change_types (r:v2c_recipe) types : v2c_recipe =
++  {descriptors= #descriptors r,types=types,terms= #terms r,goals= #goals r,
++   bindings= #bindings r,documents= #documents r,rows= #rows r}
++fun v2c_change_terms (r:v2c_recipe) terms goals : v2c_recipe =
++  {descriptors= #descriptors r,types= #types r,terms=terms,goals=goals,
++   bindings= #bindings r,documents= #documents r,rows= #rows r}
++fun v2c_change_docs (r:v2c_recipe) documents rows : v2c_recipe =
++  {descriptors= #descriptors r,types= #types r,terms= #terms r,
++   goals= #goals r,bindings= #bindings r,documents=documents,rows=rows}
++fun v2c_raw_wire recipe = v2c_outer [v2c_owner recipe] []
++val v2c_raw_good = v2c_raw_wire v2c_raw
++val v2c_raw_loaded = v2c_decode v2c_target v2c_second v2c_raw_good
++val v2c_raw_expected = v2c_fold v2c_target
++  [v2c_obs v2c_target D.Anonymous v2c_truth ["f"] [] "v2 raw"]
++val _ = check "codec v2: independently packed positive owner reaches load"
++  (v2c_same_state v2c_raw_expected (D.snapshot_projection v2c_raw_loaded))
++
++fun v2c_is_malformed bytes = case Exn.capture
++    (v2c_decode v2c_target v2c_second) bytes of
++    Exn.Exn (D.CodecFailure (D.Malformed _)) => true
++  | Exn.Exn Interrupt => raise Interrupt | _ => false
++fun v2c_is_resource bytes = case Exn.capture
++    (v2c_decode v2c_target v2c_second) bytes of
++    Exn.Exn (D.CodecFailure (D.Resource _)) => true
++  | Exn.Exn Interrupt => raise Interrupt | _ => false
++fun v2c_resource_reason reason bytes = case Exn.capture
++    (v2c_decode v2c_target v2c_second) bytes of
++    Exn.Exn (D.CodecFailure (D.Resource actual)) => actual=reason
++  | Exn.Exn Interrupt => raise Interrupt | _ => false
++fun v2c_bad label recipe = check ("codec v2 malformed: " ^ label)
++  (v2c_is_malformed (v2c_raw_wire recipe))
++val _ = check "codec v2 malformed: duplicate and unordered atom tables"
++  (v2c_is_malformed (v2c_outer [v2c_pack
++     (hd (v2c_atoms v2c_raw)::v2c_atoms v2c_raw) v2c_raw] []) andalso
++   v2c_is_malformed (v2c_outer
++     [v2c_pack (rev (v2c_atoms v2c_raw)) v2c_raw] []))
++val _ = check "codec v2 malformed: unused atom is rejected"
++  (v2c_is_malformed (v2c_outer [v2c_pack
++    (v2c_sorted ("unused-atom"::v2c_atoms v2c_raw)) v2c_raw] []))
++val _ = v2c_bad "out-of-range type reference"
++  (v2c_change_terms v2c_raw [V2CConst("bool","T",1)] [([],0)])
++val _ = v2c_bad "forward and cyclic type reference"
++  (v2c_change_types v2c_raw [V2COper("min","fun",[0,0])])
++val _ = v2c_bad "forward term reference"
++  (v2c_change_terms v2c_raw
++    [V2CApply(1,1),V2CConst("bool","T",0)] [([],0)])
++val _ = v2c_bad "cyclic term reference"
++  (v2c_change_terms v2c_raw [V2CApply(0,0)] [([],0)])
++val _ = v2c_bad "non-boolean root"
++  (v2c_change_terms
++    (v2c_change_types v2c_raw [V2CVar "'v2_nonbool"])
++    [V2CFree("x",0)] [([],0)])
++val _ = v2c_bad "application of a boolean as a function"
++  (v2c_change_terms v2c_raw
++    [V2CConst("bool","T",0),V2CApply(0,0)] [([],1)])
++val _ = v2c_bad "application domain mismatch"
++  (v2c_change_terms (v2c_change_types v2c_raw
++    [V2COper("min","bool",[]),V2COper("min","fun",[0,0]),
++     V2CVar "'v2_wrong_domain"])
++    [V2CFree("f",1),V2CFree("x",2),V2CApply(0,1)] [([],2)])
++val _ = v2c_bad "out-of-scope bound variable"
++  (v2c_change_terms v2c_raw [V2CBound(0,0)] [([],0)])
++val _ = v2c_bad "bound variable type differs from binder environment"
++  (v2c_change_terms (v2c_change_types v2c_raw
++    [V2CVar "'v2_binder",V2COper("min","bool",[])])
++    [V2CBound(0,1),V2CAbs(0,0),V2CFree("x",0),V2CApply(1,2)] [([],3)])
++val _ = v2c_bad "hypothesis order follows term ordering"
++  (v2c_change_terms v2c_raw [V2CFree("q",0),V2CFree("p",0),
++    V2CConst("bool","T",0)] [([0,1],2)])
++val _ = v2c_bad "duplicate hypothesis roots"
++  (v2c_change_terms v2c_raw
++    [V2CFree("p",0),V2CConst("bool","T",0)] [([0,0],1)])
++val v2c_scoped_control = v2c_change_terms v2c_raw
++  [V2CBound(0,0),V2CAbs(0,0),V2CConst("bool","T",0),V2CApply(1,2)]
++  [([],3)]
++val _ = check "codec v2: bound recipe is valid in its original environment"
++  (#active (D.usage (D.snapshot_projection (v2c_decode v2c_target v2c_second
++    (v2c_raw_wire v2c_scoped_control))))=1)
++val v2c_shared_bound = v2c_change_terms
++  (v2c_change_types v2c_raw
++    [V2COper("min","bool",[]),V2COper("min","fun",[0,0])])
++  [V2CBound(0,0),V2CAbs(0,0),V2CConst("bool","T",0),V2CApply(1,2),
++   V2CAbs(1,0),V2CFree("f",1),V2CApply(4,5)] [([],3),([],6)]
++val _ = v2c_bad "shared bound is checked in each goal environment"
++  (v2c_change_docs v2c_shared_bound
++    [(0,V2CAnonymous 0,["f"],[hash_string "f"]),
++     (0,V2CAnonymous 1,["f"],[hash_string "f"])]
++    [(0,[],[v2c_origin],v2c_origin,8,0),
++     (1,[],[v2c_origin],v2c_origin,8,0)])
++val _ = v2c_bad "unused recipe"
++  (v2c_change_terms v2c_raw
++    [V2CConst("bool","T",0),V2CConst("bool","F",0)] [([],0)])
++val _ = v2c_bad "duplicate exact type recipe"
++  (v2c_change_types v2c_raw
++    [V2COper("min","bool",[]),V2COper("min","bool",[])])
++val _ = v2c_bad "duplicate exact term recipe"
++  (v2c_change_terms v2c_raw
++    [V2CConst("bool","T",0),V2CConst("bool","T",0)] [([],1)])
++val _ = v2c_bad "duplicate exact goal recipe"
++  (v2c_change_terms v2c_raw (#terms v2c_raw) [([],0),([],0)])
++val _ = v2c_bad "duplicate document ignores derived numeric features"
++  (v2c_change_docs v2c_raw
++    [(0,V2CAnonymous 0,["f"],[hash_string "f"]),
++     (0,V2CAnonymous 0,["f"],[hash_string "g"])]
++    [(0,[],[v2c_origin],v2c_origin,8,0),
++     (1,[],[v2c_origin],v2c_origin,8,0)])
++val _ = v2c_bad "duplicate observation row"
++  (v2c_change_docs v2c_raw (#documents v2c_raw)
++    [hd (#rows v2c_raw),hd (#rows v2c_raw)])
++val _ = v2c_bad "legacy semantic row order"
++  (v2c_change_docs v2c_raw
++    [(0,V2CAnonymous 0,["g"],[hash_string "g"]),
++     (0,V2CAnonymous 0,["f"],[hash_string "f"])]
++    [(0,[],[v2c_origin],v2c_origin,8,0),
++     (1,[],[v2c_origin],v2c_origin,8,0)])
++val _ = v2c_bad "unordered raw features"
++  (v2c_change_docs v2c_raw
++    [(0,V2CAnonymous 0,["g","f"],
++      if hash_string "f"<hash_string "g" then
++        [hash_string "f",hash_string "g"]
++      else [hash_string "g",hash_string "f"])] (#rows v2c_raw))
++val _ = v2c_bad "numeric feature set must match exact raw hashes"
++  (v2c_change_docs v2c_raw [(0,V2CAnonymous 0,["f"],[])] (#rows v2c_raw))
++val _ = v2c_bad "numeric feature duplicates"
++  (v2c_change_docs v2c_raw
++    [(0,V2CAnonymous 0,["f"],[hash_string "f",hash_string "f"])]
++    (#rows v2c_raw))
++val _ = check "codec v2 malformed: signed feature text is canonical"
++  (List.all (fn text => v2c_is_malformed (v2c_outer
++    [v2c_pack_numbers (fn _ => v2c_text text) (v2c_atoms v2c_raw) v2c_raw]
++    [])) ["00","~0","+0","-1"," 0","0x0"])
++val _ = v2c_bad "representative must belong to origin set"
++  (v2c_change_docs v2c_raw (#documents v2c_raw)
++    [(0,[],[v2c_origin],old_sequence "human" ["absent"],8,0)])
++val _ = v2c_bad "duplicate provenance"
++  (v2c_change_docs v2c_raw (#documents v2c_raw)
++    [(0,[],[v2c_origin,v2c_origin],v2c_origin,8,0)])
++val _ = v2c_bad "base bytes"
++  (v2c_change_docs v2c_raw (#documents v2c_raw)
++    [(0,[],[v2c_origin],v2c_origin,16,0)])
++val _ = v2c_bad "exact raw incidences"
++  (v2c_change_docs v2c_raw (#documents v2c_raw)
++    [(0,[],[v2c_origin],v2c_origin,8,1)])
++
++val v2c_cross_schema : v2c_recipe =
++  {descriptors=[("v2-compat-source",v2c_schema,SOME "first"),
++    ("v2-compat-source","v2-compat-other-schema",SOME "first")],
++   types= #types v2c_raw,terms= #terms v2c_raw,goals= #goals v2c_raw,
++   bindings=[(0,"pure",0)],
++   documents=[(0,V2CSaved 0,["f"],[hash_string "f"]),
++              (1,V2CSaved 0,["f"],[hash_string "f"])],
++   rows=[(0,[],[v2c_origin],v2c_origin,8,0),
++         (1,[],[v2c_origin],v2c_origin,8,0)]}
++val v2c_cross_layout = D.test_v2_layout (v2c_owner v2c_cross_schema)
++val _ = check "codec v2: binding identity shares across schema descriptors"
++  (#1 v2c_cross_layout=[valOf (D.fact_identity v2c_source "pure")] andalso
++   length (#2 v2c_cross_layout)=2 andalso
++   hd (#2 v2c_cross_layout)<>hd (tl (#2 v2c_cross_layout)))
++fun v2c_schema_owner descriptor : v2c_recipe =
++  {descriptors=[descriptor],types= #types v2c_cross_schema,
++   terms= #terms v2c_cross_schema,goals= #goals v2c_cross_schema,
++   bindings=[(0,"pure",0)],
++   documents=[(0,V2CSaved 0,["f"],[hash_string "f"])],
++   rows=[(0,[],[v2c_origin],v2c_origin,8,0)]}
++val v2c_cross_wire = v2c_outer (map
++  (v2c_owner o v2c_schema_owner) (#descriptors v2c_cross_schema)) []
++val v2c_cross_loaded = v2c_decode v2c_target v2c_second v2c_cross_wire
++val _ = check "codec v2: public schema owners retain independent authority"
++  (#observations (D.snapshot_retained_usage v2c_cross_loaded)=2 andalso
++   D.snapshot_inactive_count v2c_cross_loaded=1 andalso
++   #active (D.usage (D.snapshot_projection v2c_cross_loaded))=1)
++val _ = check "codec v2 malformed: public mixed-descriptor owner rejects"
++  (v2c_is_malformed (v2c_raw_wire v2c_cross_schema))
++fun v2c_cross_bindings bindings : v2c_recipe =
++  {descriptors= #descriptors v2c_cross_schema,
++   types= #types v2c_cross_schema,terms= #terms v2c_cross_schema,
++   goals= #goals v2c_cross_schema,bindings=bindings,
++   documents= #documents v2c_cross_schema,rows= #rows v2c_cross_schema}
++fun v2c_layout_bad label recipe = check ("codec v2 malformed: " ^ label)
++  ((D.test_v2_layout (v2c_owner recipe); false)
++   handle D.CodecFailure (D.Malformed _) => true)
++val _ = v2c_layout_bad
++  "binding representative descriptor is first-use document"
++  (v2c_cross_bindings [(1,"pure",0)])
++val _ = v2c_layout_bad "binding duplicate key excludes schema"
++  (v2c_change_docs (v2c_cross_bindings [(0,"pure",0),(1,"pure",0)])
++    [(0,V2CSaved 0,["f"],[hash_string "f"]),
++     (1,V2CSaved 1,["f"],[hash_string "f"])] (#rows v2c_cross_schema))
++
++val v2c_collision = String.implode (map Char.chr
++  (if hash_modulo=1002487 then [14,129,194]
++   else [2,103,239,128,99,20,144]))
++val v2c_collision_recipe = v2c_change_docs v2c_raw
++  [(0,V2CAnonymous 0,["",v2c_collision],[0])] (#rows v2c_raw)
++val v2c_collision_load = v2c_decode v2c_target v2c_second
++  (v2c_raw_wire v2c_collision_recipe)
++val v2c_collision_expected = v2c_fold v2c_target
++  [v2c_obs v2c_target D.Anonymous v2c_truth ["",v2c_collision] [] "v2 raw"]
++val _ = check "codec v2: raw collisions preserve exact document identity"
++  (v2c_collision<>"" andalso hash_string v2c_collision=hash_string ""
++   andalso v2c_same_state v2c_collision_expected
++     (D.snapshot_projection v2c_collision_load))
++
++val (v2c_updated_owners,v2c_updated_stamps)=v2c_unpack v2c_updated_wire
++val _ = check "codec v2 malformed: stamp owner, row, origin and time"
++  (not (null v2c_updated_stamps) andalso
++   List.all (fn stamp => v2c_is_malformed
++     (v2c_outer v2c_updated_owners [stamp]))
++     [(length v2c_updated_owners,0,0,1),(0,4294967295,0,1),
++      (0,0,4294967295,1),(0,0,0,0)] andalso
++   v2c_is_malformed (v2c_outer v2c_updated_owners
++     [hd v2c_updated_stamps,hd v2c_updated_stamps]))
++
++(* These complete, well-typed recipes share symbolic DAGs. Their unfolded
++   type work or logical legacy document bytes exceed the independent caps. *)
++fun v2c_type_growth n = let
++  val chain=V2CVar "'v2_expansion" :: List.tabulate(n,
++    fn i => V2COper("min","fun",[i,i]))
++  val types=chain @ [V2COper("min","bool",[]),
++    V2COper("min","fun",[n,n+1]),V2COper("min","fun",[n,n+2])]
++in v2c_change_terms (v2c_change_types v2c_raw types)
++  [V2CConst("min","=",n+3),V2CFree("x",n),
++   V2CApply(0,1),V2CApply(2,1)] [([],3)] end
++fun v2c_formula depth count = let
++  fun build 0 _ last acc = (last,rev acc)
++    | build n next last acc = build (n-1) (next+2) (next+1)
++        (V2CApply(next,1)::V2CApply(0,last)::acc)
++  val (last,terms)=build depth 2 1
++    [V2CConst("bool","T",0),V2CConst("bool","/\\",2)]
++  val recipe=v2c_change_terms (v2c_change_types v2c_raw
++    [V2COper("min","bool",[]),V2COper("min","fun",[0,0]),
++     V2COper("min","fun",[0,1])]) terms [([],last)]
++  fun feature i = "feature" ^ StringCvt.padLeft #"0" 4 (Int.toString i)
++in v2c_change_docs recipe
++  (List.tabulate(count,fn i => (0,V2CAnonymous 0,[feature i],
++    [hash_string (feature i)])))
++  (List.tabulate(count,fn i => (i,[],[v2c_origin],v2c_origin,8,0))) end
++val v2c_formula_control = v2c_decode v2c_target v2c_second
++  (v2c_raw_wire (v2c_formula 3 4))
++val _ = check "codec v2 resources: shared symbolic formula control loads"
++  (#observations (D.snapshot_retained_usage v2c_formula_control)=4 andalso
++   #active (D.usage (D.snapshot_projection v2c_formula_control))=4)
++val v2c_expansion_wire = v2c_raw_wire (v2c_type_growth 28)
++val _ = check "codec v2 resources: unfolded type work exceeds compressed size"
++  (size v2c_expansion_wire<65536 andalso v2c_is_resource v2c_expansion_wire)
++val v2c_depth_wire = v2c_raw_wire (v2c_type_growth 4096)
++val _ = check "codec v2 resources: deep backward recipes retain depth cap"
++  (size v2c_depth_wire<1048576 andalso
++   v2c_resource_reason "type depth" v2c_depth_wire)
++val v2c_logical_wire = v2c_raw_wire (v2c_formula 1800 8192)
++val _ = check "codec v2 resources: expanded semantic bytes precede allocation"
++  (size v2c_logical_wire<1048576 andalso
++   v2c_resource_reason "semantic state" v2c_logical_wire)
++val v2c_count_control = v2c_decode v2c_target v2c_second
++  (v2c_raw_wire (v2c_formula 1 (#observations D.limits)))
++val _ = check "codec v2 resources: exact observation/document count cap loads"
++  (#observations (D.snapshot_retained_usage v2c_count_control)=
++     #observations D.limits andalso
++   #documents (D.snapshot_retained_usage v2c_count_control)=
++     #documents D.limits)
++val v2c_mixed_overflow = v2c_outer
++  [hd v2c_owners1,v2c_owner (v2c_formula 1 (#observations D.limits))] []
++val _ = check "codec v2 resources: mixed overflow publishes no partial owner"
++  (v2c_resource_reason "aggregate owner quota" v2c_mixed_overflow andalso
++   D.encode_retained v2c_load2=v2c_wire2 andalso
++   v2c_same_stored v2c_raw_loaded
++     (v2c_decode v2c_target v2c_second v2c_raw_good))
++val _ = check "codec v2 resources: count cap plus one rejects early"
++  (v2c_is_resource (v2c_raw_wire
++     (v2c_formula 1 (#observations D.limits+1))) andalso
++   v2c_is_resource (v2c_outer [v2c_envelope "HHDLTA02"
++     (v2c_u 4294967295 ^ String.concat
++       (List.tabulate(7,fn _ => v2c_u 0)))] []))
++val _ = check "codec v2 resources: raw feature count is independently bounded"
++  (v2c_is_resource (v2c_raw_wire (v2c_change_docs v2c_raw
++    [(0,V2CAnonymous 0,List.tabulate(#features D.limits+1,
++      fn i => "f" ^ StringCvt.padLeft #"0" 4 (Int.toString i)),[])]
++    (#rows v2c_raw))))
++val v2c_premise_limit : v2c_recipe =
++  {descriptors= #descriptors v2c_raw,types= #types v2c_raw,
++   terms= #terms v2c_raw,goals= #goals v2c_raw,
++   bindings=List.tabulate(21,fn i => (0,"p" ^ Int.toString i,0)),
++   documents= #documents v2c_raw,
++   rows=[(0,List.tabulate(21,fn i => i),[v2c_origin],v2c_origin,176,21)]}
++val _ = check "codec v2 resources: premise vector keeps exact per-row cap"
++  (v2c_is_resource (v2c_raw_wire v2c_premise_limit))
++val _ = check "codec v2 resources: failed preflights publish no partial owner"
++  (D.encode_retained v2c_load2=v2c_wire2 andalso
++   v2c_same_stored v2c_load2
++     (v2c_decode v2c_target v2c_second v2c_wire2))
++
++val _ = check "codec v2 resources: source bound accumulates across owners"
++  (D.test_v2_aggregate_limits true)
++val _ = check "codec v2 resources: payload bound accumulates across owners"
++  (D.test_v2_aggregate_limits false)
++
++val v2c_probe_tags = ["preflight","neutral-before","neutral-after",
++  "live-before","live-after","certificate-hit",
++  "admission-before","admission-after"]
++fun v2c_abort_at interrupt tag = let
++  val calls=ref 0
++  val before=D.encode_retained v2c_load2
++  val _ = D.test_set_v2_probe (fn stage => if stage=tag then
++    (calls := !calls+1;
++     if interrupt then raise Interrupt else raise Fail "v2 injected failure")
++    else ())
++  val outcome=Exn.capture (v2c_decode v2c_target v2c_second) v2c_wire2
++  val _ = D.test_set_v2_probe (fn _ => ())
++  val rejected=case outcome of
++      Exn.Exn Interrupt => interrupt
++    | Exn.Exn (D.CodecFailure (D.Malformed "v2 injected failure")) =>
++        not interrupt
++    | _ => false
++in !calls=1 andalso rejected andalso before=D.encode_retained v2c_load2
++  andalso v2c_same_stored v2c_load2
++    (v2c_decode v2c_target v2c_second v2c_wire2) end
++val _ = List.app (fn tag => check ("codec v2 Interrupt cleanup: " ^ tag)
++  (v2c_abort_at true tag)) v2c_probe_tags
++val _ = List.app (fn tag => check ("codec v2 Fail cleanup: " ^ tag)
++  (v2c_abort_at false tag)) v2c_probe_tags
++
++(* Every restore advances the mutation serial, even if the environment
++   pointer agrees. Capture new contexts on every iteration and recovery. *)
++fun v2c_restore_at tag = let
++  val target=v2c_context "v2-compat-target"
++  val snapshot=Context.snapshot ()
++  val calls=ref 0
++  val _ = D.test_set_v2_probe (fn stage => if stage=tag andalso !calls=0 then
++    (calls := 1; Context.restore snapshot) else ())
++  val outcome=Exn.capture (v2c_decode target v2c_second) v2c_wire2
++  val _ = D.test_set_v2_probe (fn _ => ())
++  val rejected=case outcome of
++      Exn.Exn (D.CodecFailure (D.Unauthorized _)) => true
++    | Exn.Exn Interrupt => raise Interrupt | _ => false
++  val fresh=v2c_context "v2-compat-target"
++in !calls=1 andalso rejected andalso
++  v2c_same_stored (v2c_decode fresh v2c_second v2c_wire1)
++    (v2c_decode fresh v2c_second v2c_wire2) end
++val _ = List.app (fn tag => check ("codec v2 Context.restore fence: " ^ tag)
++  (v2c_restore_at tag)) v2c_probe_tags
++
++(* An actual namespace write leaves Context's pointer and serial unchanged.
++   Fixture generation records both legs of the observed ABA transition. *)
++val _ = if smlExecute.quse_string
++  "val task18_v2_compat_namespace = boolTheory.TRUTH" then ()
++  else raise Fail "v2 namespace setup"
++val _ = if smlExecute.quse_string
++  "val task18_v2_compat_other = arithmeticTheory.ADD_CLAUSES" then ()
++  else raise Fail "v2 namespace alternate setup"
++val v2c_namespace_original = valOf (#lookupVal PolyML.globalNameSpace
++  "task18_v2_compat_namespace")
++val v2c_namespace_other = valOf (#lookupVal PolyML.globalNameSpace
++  "task18_v2_compat_other")
++fun v2c_persistence_context () = D.persistence_context
++  {environment=Context.snapshot (),compatibility="v2-compat-target",
++   schema=v2c_schema,facts=v2c_facts}
++fun v2c_namespace_at tag = let
++  val target=v2c_persistence_context ()
++  val snapshot=Context.snapshot ()
++  val generation=Context.mutation_serial ()
++  val calls=ref 0
++  val initially_current=Option.isSome
++    (D.capture_authority (hhAuthority.fixture_recorder ()) target)
++  val _ = D.test_set_v2_probe (fn stage => if stage=tag andalso !calls=0 then
++    (calls := 1;
++     hhAuthority.fixture_enter
++       ("task18_v2_compat_namespace",v2c_namespace_other);
++     hhAuthority.fixture_enter
++       ("task18_v2_compat_namespace",v2c_namespace_original)) else ())
++  val outcome=Exn.capture (v2c_decode target v2c_second) v2c_wire2
++  val _ = D.test_set_v2_probe (fn _ => ())
++  val rejected=case outcome of
++      Exn.Exn (D.CodecFailure (D.Unauthorized _)) => true
++    | Exn.Exn Interrupt => raise Interrupt | _ => false
++  val fresh=v2c_persistence_context ()
++in initially_current andalso !calls=1 andalso rejected andalso
++  PolyML.pointerEq(snapshot,Context.snapshot ()) andalso
++  generation=Context.mutation_serial () andalso
++  not (Option.isSome
++    (D.capture_authority (hhAuthority.fixture_recorder ()) target)) andalso
++  v2c_same_stored (v2c_decode fresh v2c_second v2c_wire1)
++    (v2c_decode fresh v2c_second v2c_wire2) end
++val _ = List.app (fn tag => check ("codec v2 namespace ABA fence: " ^ tag)
++  (v2c_namespace_at tag))
++  ["live-before","live-after","certificate-hit","admission-after"]
++
+ end

@@ -361,8 +361,12 @@ Result `62a8b91c171fb88a628200f15bbc1a636c230e9bacd0820208fe718900d9d4d9`
 retains the actual staged compiler sources and load metadata. The same fixed
 8192-observation producer is running in a fresh output epoch with the released
 reader prefix; no new corpus or qualification framework is introduced.
-Realistic-state performance remains pending. No timing gain or TASK18
-completion is claimed. The encoder
+The codec worktree/branch were removed after344 declared evidence/source files
+(14,765,078 bytes) were retained and read back in
+`structured-codec-001/structured-component-001/`; only immutable replay
+hardlinks remain at the original path, without a Git checkout. Existing
+runtime dependencies were not copied. Realistic-state performance remains
+pending. No timing gain or TASK18 completion is claimed. The encoder
 component passes202 checks (195 legacy plus seven encoder) and independent
 source/execution review; its exact fragment is integrated in the isolated
 codec worktree. Its detached implementation worktree was removed after63
