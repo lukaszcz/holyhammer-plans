@@ -1,0 +1,15 @@
+{
+  "status": "STYLE_ONLY_SOURCE_REVISION_NO_NATIVE",
+  "prior_source_sha256": "04e291346229a8d997bb6080743794f7b7f146f2ba1a70c5b1a73aec7837ebe2",
+  "prior_patch_sha256": "d447168d8d594d5519fa29b460d8a41e16230959180a32521bfb9bd2bf7d281e",
+  "retained_history": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-premise-proof-reuse/.agent-files/premise-proof-reuse-001/history/pre-style-001",
+  "exact_inverse_edit_checks": true,
+  "unchanged_assertion_labels": [
+    "codec premise proofs: per-ID reuse survives 4096-goal saturation",
+    "codec premise proofs: same descriptor still matches full identity",
+    "codec premise proofs: restore resource limit and recovery remain"
+  ],
+  "all_six_added_lines_below80": true,
+  "fixture_injection_preflight": true,
+  "native_started": false
+}

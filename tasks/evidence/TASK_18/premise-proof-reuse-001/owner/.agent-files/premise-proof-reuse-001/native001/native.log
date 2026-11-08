@@ -1,0 +1,180 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+<<HOL message: Created theory "task17_codec_fixture">>
+codec fixture: colliding atoms preserve keys, tree and quotas ...            OK
+codec fixture: colliding recipes preserve keys, tree and quotas ...          OK
+codec fixture: native hashes retain byte/step charges and slots ...          OK
+codec fixture: native/chunked exact comparison and charges ...               OK
+codec fixture: chunk budget and interruption recover hooks ...               OK
+codec fixture: sequence frames match original bytes ...                      OK
+codec fixture: sequence quota and interruption recover ...                   OK
+codec fixture: frame parser matches old outcomes and quotas ...              OK
+codec fixture: spans match owned outcomes and byte debits ...                OK
+codec fixture: spans cannot consume following owner frames ...               OK
+codec fixture: invalid span ranges reject before arithmetic ...              OK
+codec fixture: shared decimal nat/slices match frozen scanner ...            OK
+codec fixture: decimal overflow precedes malformed suffix ...                OK
+codec fixture: feature integers match signed scanner outcomes ...            OK
+codec fixture: feature integer boundaries retain exact errors ...            OK
+codec fixture: direct row words match frozen reader and windows ...          OK
+codec fixture: numeric row slices preserve signed scalar results ...         OK
+codec fixture: row bounds precede numeric overflow and suffixes ...          OK
+codec fixture: direct scalar Interrupt preserves cursor handoff ...          OK
+codec fixture: positive certified activation ...                             OK
+codec fixture: eligible anonymous goal validates once ...                    OK
+codec fixture: combined pass checks both descriptor arities ...              OK
+codec fixture: combined goal obeys bounded work ...                          OK
+codec fixture: live type recipes and constant instances validate once ...    OK
+codec fixture: neutral goals construct no native cache ...                   OK
+codec fixture: constant validation precharges unfolded cached type work ...  OK
+codec fixture: shared edges retain old logical debit ...                     OK
+codec fixture: prepaid types obey exact expansion bound ...                  OK
+codec fixture: shared type expansion rejects before matching ...             OK
+codec fixture: cancelled native construction stays local ...                 OK
+codec fixture: failed native construction publishes no state ...             OK
+codec fixture: distinct goals reuse exact live instances ...                 OK
+codec fixture: polymorphic live instances keep exact keys ...                OK
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+codec fixture: weighted live keys fall back before retention ...             OK
+codec fixture: full live memo uses ordinary construction ...                 OK
+codec fixture: live bookkeeping budget falls back safely ...                 OK
+codec fixture: live fence failure permanently disables reuse ...             OK
+codec fixture: interrupted live memo never escapes its decoder ...           OK
+codec fixture: live constant hits retain unfolded precharge ...              OK
+codec language: truth ...                                                    OK
+codec language: free Boolean ...                                             OK
+codec language: bound identity application ...                               OK
+codec language: forward reference ...                                        OK
+codec language: out of range reference ...                                   OK
+codec language: noncanonical reference ...                                   OK
+codec language: negative reference ...                                       OK
+codec language: type sort ...                                                OK
+codec language: term sort ...                                                OK
+codec language: duplicate recipe ...                                         OK
+codec language: unreachable recipe ...                                       OK
+codec language: hypothesis order ...                                         OK
+codec language: duplicate hypothesis ...                                     OK
+codec language: node postorder ...                                           OK
+codec language: nonBoolean root ...                                          OK
+codec language: nonfunction application ...                                  OK
+codec language: domain mismatch ...                                          OK
+codec language: unbound index ...                                            OK
+codec language: mistyped bound index ...                                     OK
+codec language: inconsistent arity ...                                       OK
+codec language: unknown free-only type ...                                   OK
+codec language: empty type theory ...                                        OK
+codec language: empty type name ...                                          OK
+codec language: unknown constant ...                                         OK
+codec language: empty constant theory ...                                    OK
+codec language: empty constant name ...                                      OK
+codec language: invalid polymorphic instance ...                             OK
+codec language: node shape ...                                               OK
+codec language: root integer ...                                             OK
+codec language: frame syntax ...                                             OK
+codec fixture: live hits retain malformed-goal error ordering ...            OK
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+codec language: kernel goals match corrected roundtrip oracle ...            OK
+codec fixture: missing premise then same document activates ...              OK
+codec fixture: saved subject rebinds with checked features ...               OK
+codec fixture: changed saved binding remains inactive ...                    OK
+codec fixture: saved subject and mixed premises stay inactive ...            OK
+codec fixture: earlier available premise cannot activate ...                 OK
+codec fixture: mixed source retains incompatible owner ...                   OK
+codec fixture: fast projection equals forced general path ...                OK
+codec fixture: one-owner projection equals general union ...                 OK
+codec fixture: fast projection has fresh lineage and reset fence ...         OK
+codec fixture: inactive fast projection equals general path ...              OK
+codec fixture: inactive-only owner projection stays empty ...                OK
+codec fixture: cross-witness duplicate provenance retained ...               OK
+codec fixture: shared origin preserves projection representative ...         OK
+codec fixture: inactive owners coexist with active same-key owner ...        OK
+codec fixture: denied certificate retained inactive ...                      OK
+codec fixture: interruption restores codec hooks ...                         OK
+codec fixture: active count aborts are private and recover ...               OK
+codec fixture: grouped exact premise and document counts ...                 OK
+codec fixture: grouped NB ranking survives restore ...                       OK
+codec fixture: prepared restore matches ordinary classification ...          OK
+codec fixture: prepared restore retains full binding availability ...        OK
+codec fixture: prepared inactive reactivation matches ordinary ...           OK
+codec fixture: source count cache matches immutable updates ...              OK
+codec fixture: checked rebound IDs preserve exact restore ...                OK
+codec fixture: count cache preserves mixed/inactive projection ...           OK
+codec fixture: source IDs meet in exact canonical count rows ...             OK
+codec fixture: rebound source aliases keep authoritative IDs ...             OK
+codec fixture: cached rebound keeps exact unique ID limit ...                OK
+codec fixture: checked rebound retains exact collision rejection ...         OK
+codec fixture: rebound cache cancellation is private and recovers ...        OK
+codec fixture: count cache preserves cross-owner exact aliases ...           OK
+codec fixture: count cache retains add quota failure and recovery ...        OK
+codec fixture: staged DF matches persistent document lifecycle ...           OK
+codec fixture: staged DF preserves ordered per-feature debits ...            OK
+codec fixture: staged DF preserves inactive and pure-only rows ...           OK
+codec fixture: staged DF retains ordinary recontext and refresh ...          OK
+codec fixture: staged DF preserves cross-owner document union ...            OK
+codec fixture: partial staged DF errors and Interrupt recover ...            OK
+codec fixture: staged DF retains exact restore-work boundary ...             OK
+codec fixture: DF staging follows ordinary add admission ...                 OK
+codec fixture: prepared partial restore failures remain private ...          OK
+codec fixture: single-owner encoder matches general bytes ...                OK
+codec fixture: exact representative survives both projections ...            OK
+codec fixture: whole-wire scan budget and final encode bound ...             OK
+codec fixture: incidence credit is shared and wire bounded ...               OK
+codec fixture: scan-budget exception restores hooks ...                      OK
+codec fixture: mixed premises retain neutral validation ...                  OK
+codec fixture: valid CRC, invalid or duplicate references ...                OK
+codec fixture: row readers preserve full restore and debit order ...         OK
+codec fixture: repeated row fields retain validation precedence ...          OK
+codec fixture: direct row readers retain exact restore budget ...            OK
+codec fixture: new and repeated numeric row Interrupt recovers ...           OK
+codec fixture: encoder bytes agree at observation quota ...                  OK
+codec fixture: duplicate and provenance at observation quota ...             OK
+codec fixture: ordinary context cannot issue authority ...                   OK
+codec fixture: fresh ordinary context promotes ...                           OK
+codec fixture: extension preserves promotion eligibility ...                 OK
+codec fixture: restore rejects old ordinary promotion ...                    OK
+codec fixture: witnessed rebase permits promotion ...                        OK
+codec fixture: cross-command extensions cannot issue early ...               OK
+codec fixture: pending context cannot promote before commit ...              OK
+codec fixture: pending extension promotes after commit ...                   OK
+codec fixture: cross-command extensions survive commit ...                   OK
+codec fixture: fresh context can capture authority ...                       OK
+codec fixture: mutate and restore invalidates capture fence ...              OK
+codec fixture: extension cannot refresh a stale authority ...                OK
+codec fixture: witnessed rebase establishes new fence ...                    OK
+codec fixture: actual namespace rebind invalidates authority ...             OK
+codec fixture: context extension cannot launder namespace drift ...          OK
+codec fixture: ABA context initially authorizes ...                          OK
+codec fixture: observed namespace ABA invalidates authority ...              OK
+codec fixture: collision owner initially active ...                          OK
+codec fixture: invalid fence defeats compatibility collision ...             OK
+codec fixture: unavailable premise keeps missing symbol inactive ...         OK
+codec fixture: active rebind rejects absent kernel symbol ...                OK
+codec fixture: native cache cannot bypass context fence ...                  OK
+codec fixture: combined validation fences context mutation ...               OK
+codec fixture: prepared classification retains final context fence ...       OK
+codec fixture: shared live validation preserves decoded state ...            OK
+codec fixture: a live hit cannot hide context restoration ...                OK
+codec identity reuse: same descriptor matches direct target ...              OK
+codec identity reuse: changed descriptor reconstructs keys ...               OK
+codec identity reuse: unavailable saved subject remains inactive ...         OK
+codec identity reuse: changed saved identity remains inactive ...            OK
+codec identity reuse: changed schema cannot reuse source keys ...            OK
+codec identity reuse: same descriptor still needs authority ...              OK
+codec identity reuse: malformed subjects retain exact errors ...             OK
+codec premise proofs: per-ID reuse survives 4096-goal saturation ...         OK
+codec premise proofs: changed descriptor retains target pass ...             OK
+codec premise proofs: subject-only identity uses fallback ...                OK
+codec premise proofs: same descriptor still matches full identity ...        OK
+codec premise proofs: later malformed source keeps exact error ...           OK
+codec premise proofs: restore resource limit and recovery remain ...         OK

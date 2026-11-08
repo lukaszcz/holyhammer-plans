@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`9737b3fe32`, including the reviewed reader/observer batch (`952ebea4ae`),
+`519dc0b7e2`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -176,13 +176,31 @@ changing sealed consumed bytes or repeating builds. Independent review confirms
 no consumption/accounting blocker. Unchanged FFI and dependency evidence is
 reused; this diagnostic cannot establish the full numerical acceptance gates.
 
-A separate bounded decoder change is source-reviewed for correctness and
-awaits final style closure and native validation. The actual fixed M wire has
+Saved-premise proof reuse is integrated as `519dc0b7e2` after independent
+source/execution review and all 164 native checks (158 existing, six new).
+The actual fixed M wire has
 8,550 distinct saved-premise IDs; a bounded model reproduces all 22,784 goal
 validations and identifies 6,042 repeated target validations after general-cache
 saturation. The change reuses an existing per-ID neutral proof only after full
 target identity matching and exact descriptor equality; changed descriptors and
-uncertified saved subjects retain validation. Savings are not yet measured.
+uncertified saved subjects retain validation. All six style findings were
+fixed before the passing native run. Actual avoided parsing work also avoids
+its work debits; limits and mandatory validation fences remain. Evidence is
+retained in `premise-proof-reuse-001/`; its merged worktree and branch were
+removed after readback, leaving only verified hardlinks for frozen evidence
+paths. Savings are not yet measured.
+
+The private clock's six-phase paired run is independently execution-reviewed.
+Reference parent/post cold is **37.496953715 / 10.28976154 s**; candidate is
+**48.588339642 / 23.723270258 s**, with public restore 14.767222 s, first rank
+3.055702 s and charged imports 5.819910 s. Logical charge counts are unchanged
+(3,934,946 candidate, 3,991 reference); full M8192 and both 160-call sequences
+pass. These are diagnostic results with a material latency failure. The clock
+implementation worktree and branch were removed after verified retention;
+only frozen helper evidence remains at its original paths as hardlinks.
+A new candidate-only diagnostic will reuse this unchanged clock/reference and
+measure the integrated proof reuse; no new reference or broad qualification
+is needed for that source change.
 
 The full aggregate and numerical acceptance gates remain outstanding. No task
 is marked done from these partial implementation batches.
