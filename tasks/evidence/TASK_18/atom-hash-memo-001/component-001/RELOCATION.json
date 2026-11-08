@@ -1,0 +1,610 @@
+{
+  "status": "HARDLINKED_PIN_VERIFIED_NO_RUNTIME_COPY",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo",
+  "original_revision": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "branch": "task18-atom-hash-memo",
+  "retained_component": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/atom-hash-memo-001/component-001",
+  "declared_owner_tree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001",
+  "files": [
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/BASE.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/BASE.json",
+      "retained_relative": "owner/BASE.json",
+      "bytes": 1420,
+      "sha256": "0759c8bc34c8d2308fac6a5a8317aac705e706ea1ea5db1d2d2f338e76107617"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/AGENTS.md",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/AGENTS.md",
+      "retained_relative": "owner/base/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/CLAUDE.md",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/CLAUDE.md",
+      "retained_relative": "owner/base/CLAUDE.md",
+      "bytes": 2937,
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/AGENTS.md",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/AGENTS.md",
+      "retained_relative": "owner/base/src/holyhammer/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/CLAUDE.md",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/CLAUDE.md",
+      "retained_relative": "owner/base/src/holyhammer/CLAUDE.md",
+      "bytes": 4580,
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 86341,
+      "sha256": "b12707637c4423a228c66de0d3bc0a73efd005f87d878046ac61c7ef23917b4e"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 180451,
+      "sha256": "a38005a98f5820cb26bacb8113762cf956269015bf28184668f86689be42ddff"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "owner/base/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/base/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/base/src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "owner/base/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 276746,
+      "sha256": "36983be56ed92ba555f708864a38cf4e81cb23c059ef0647faaec2e9de19a4e0"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/helper-001/SOURCE.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/helper-001/SOURCE.json",
+      "retained_relative": "owner/helper-001/SOURCE.json",
+      "bytes": 389,
+      "sha256": "b27b7c2b0bd2ca2e786a438290de1049657f81ad6e7c5ca2ab9164c2e9e86181"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/helper-001/atom-hash-memo.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/helper-001/atom-hash-memo.sml",
+      "retained_relative": "owner/helper-001/atom-hash-memo.sml",
+      "bytes": 2149,
+      "sha256": "1afe7845544f93b23ce7a99e42031790deae054eb5e8b3a171a58a3d35a412e3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/merge-fragments-001/README.txt",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/merge-fragments-001/README.txt",
+      "retained_relative": "owner/merge-fragments-001/README.txt",
+      "bytes": 261,
+      "sha256": "8e56ac1a291137e4c70c513909803b4e2a5af9832c286a88768eadaf9a5ff2ba"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/merge-fragments-001/hook-fragment.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/merge-fragments-001/hook-fragment.sml",
+      "retained_relative": "owner/merge-fragments-001/hook-fragment.sml",
+      "bytes": 4780,
+      "sha256": "7b6eb3574b0e75538bfc739fbd5a967841c211fcf9b50baa1584365d08576c79"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/merge-fragments-001/selftest-append.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/merge-fragments-001/selftest-append.sml",
+      "retained_relative": "owner/merge-fragments-001/selftest-append.sml",
+      "bytes": 1720,
+      "sha256": "a64d4b32f019996c4a8b03c000d3d9967604092938669ece7ae3daf9275ec897"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/COMMAND.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/COMMAND.json",
+      "retained_relative": "owner/native-001/COMMAND.json",
+      "bytes": 555,
+      "sha256": "aa7d04c55832c2fa75047595dc1ac0421ecab5ee17d8a7f42bbdcf1ba7cdb0c5"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/EXIT.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/EXIT.json",
+      "retained_relative": "owner/native-001/EXIT.json",
+      "bytes": 86,
+      "sha256": "92cf39bcb48aadf82203c00ab539305656ed70a2d78c38df29d8ba3fd710e82f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/INPUTS.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/INPUTS.json",
+      "retained_relative": "owner/native-001/INPUTS.json",
+      "bytes": 3059,
+      "sha256": "60120d50eda74ce699d81308ce5f1c57aee86b17ed5fb67fdd9d8feb4cefca3e"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/RESULT.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/RESULT.json",
+      "retained_relative": "owner/native-001/RESULT.json",
+      "bytes": 23878,
+      "sha256": "18947f92f106bfb76bc90494b9a78559efb33fbfe47ff6a48ee2e5059f02436e"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/ROOT-GRANT.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/ROOT-GRANT.json",
+      "retained_relative": "owner/native-001/ROOT-GRANT.json",
+      "bytes": 230,
+      "sha256": "e44f2b610e49934dc28029d9a5f09b90bb3ae2e8e4cd64724eac569887d1eed3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/STARTED.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/STARTED.json",
+      "retained_relative": "owner/native-001/STARTED.json",
+      "bytes": 671,
+      "sha256": "0ad57f63e0d4e95f6a6953f7f6964a2770732a270552203abbd80a6efccb4644"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/driver.patch",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/driver.patch",
+      "retained_relative": "owner/native-001/driver.patch",
+      "bytes": 1039,
+      "sha256": "2ec652e043bc0b1832d62c0eac6116080330babdef3a25bf049ecfdc4d9a74b6"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/driver.sh",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/driver.sh",
+      "retained_relative": "owner/native-001/driver.sh",
+      "bytes": 92194,
+      "sha256": "d11f8be95c30d07f28b2ce4a02863bc2f1e7ad9340e5b526f1baa217c50942f8"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/launch.py",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/launch.py",
+      "retained_relative": "owner/native-001/launch.py",
+      "bytes": 763,
+      "sha256": "37a7af26478e814704c44a937ebf217f165ded33c67be917e6e21d30fcba5a33"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/native.log",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/native.log",
+      "retained_relative": "owner/native-001/native.log",
+      "bytes": 31887,
+      "sha256": "2373a6e55f0983db083f8e542554c0282e027d5fac3b3df6f41b2081c41686f8"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/resources.log",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/resources.log",
+      "retained_relative": "owner/native-001/resources.log",
+      "bytes": 1002,
+      "sha256": "5baf6e67e94a67971cc30f3ea2c2100495b4ce03a16faf7c359ca2a41c12cb62"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/retain-stage.py",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/retain-stage.py",
+      "retained_relative": "owner/native-001/retain-stage.py",
+      "bytes": 1122,
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/native-001/source/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/run.sh",
+      "retained_relative": "owner/native-001/source/delta-codec-test/run.sh",
+      "bytes": 91804,
+      "sha256": "e7f7d73486f1c90a0f7d6a7667005c1c2d7f44fbd8af8dd5c76416393e86fca3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/selftest.sml",
+      "bytes": 182171,
+      "sha256": "2aa704804a6962063680b4bf287589f20986dcbef0a095d91accc7ff890d8112"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/hhLearnDelta.sig",
+      "retained_relative": "owner/native-001/source/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/source/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/source/hhLearnDelta.sml",
+      "retained_relative": "owner/native-001/source/hhLearnDelta.sml",
+      "bytes": 278828,
+      "sha256": "6e815a0ee2d4267bc1932b8725d8faab8f69e7d8f3e071d2e86b8f15208701e7"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/selftest.uo.lock",
+      "bytes": 3,
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "bytes": 32,
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "bytes": 406,
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "bytes": 1340,
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/lastmaker",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/lastmaker",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/lastmaker",
+      "bytes": 85,
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "bytes": 381,
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "bytes": 1214,
+      "sha256": "13236708d3213f0526728467168959e47b52eb80a97ce111f86b2ceb037ddc62"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhAuthority.ui",
+      "bytes": 121,
+      "sha256": "6604cfd31a6bc6bffac09332372e90caf7ee68feeb945b681964332e0fecb0bf"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhAuthority.uo",
+      "bytes": 167,
+      "sha256": "cce413c6aa76f499c3d0776ac6f9c519b5ebf560c29ceaf0f0857ec57a8bd78d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "bytes": 278,
+      "sha256": "1a16e03843f30b7113ee42647ec0181ec3e25186722dcbdd7a27fba4c801c1c9"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "bytes": 583,
+      "sha256": "fc78df6738da4f936226fd3a0dddb9a58e18ae6395f41ca91d02fd3323743d82"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/selftest.ui",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/selftest.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/selftest.ui",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/selftest.uo",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/.hol/objs/selftest.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/selftest.uo",
+      "bytes": 535,
+      "sha256": "641733269cab23066252fcf0e1acdef20f4fe64fa69d41b6a9506b5ff85f7c25"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/Holmakefile",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/Holmakefile",
+      "retained_relative": "owner/native-001/stage/Holmakefile",
+      "bytes": 282,
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/hhAuthority.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/hhAuthority.sig",
+      "retained_relative": "owner/native-001/stage/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/hhAuthority.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/hhAuthority.sml",
+      "retained_relative": "owner/native-001/stage/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/hhLearnDelta.sig",
+      "retained_relative": "owner/native-001/stage/hhLearnDelta.sig",
+      "bytes": 17397,
+      "sha256": "2ab33bf907d507ca63f5d42b5f0868dc8f4602ced529305902286921e0d19914"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/hhLearnDelta.sml",
+      "retained_relative": "owner/native-001/stage/hhLearnDelta.sml",
+      "bytes": 364008,
+      "sha256": "466f9f8a9fb13792b57c07c4527f4fe8c09810852284749c9be31d4bf414ca7c"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/legacy-goal.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/legacy-goal.sml",
+      "retained_relative": "owner/native-001/stage/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage/selftest.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage/selftest.sml",
+      "retained_relative": "owner/native-001/stage/selftest.sml",
+      "bytes": 182171,
+      "sha256": "2aa704804a6962063680b4bf287589f20986dcbef0a095d91accc7ff890d8112"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/native-001/stage-manifest.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/native-001/stage-manifest.json",
+      "retained_relative": "owner/native-001/stage-manifest.json",
+      "bytes": 4205,
+      "sha256": "39a9685b9f7030e408cd85cb1753adace53195324f7c777b9e5064bb35269d1b"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/SOURCE.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/SOURCE.json",
+      "retained_relative": "owner/source-001/SOURCE.json",
+      "bytes": 1767,
+      "sha256": "1503e240cdbdb77971953c0e4dc1d6f4ae5df09e51288aae1f597f118b712183"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/STATIC.json",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/STATIC.json",
+      "retained_relative": "owner/source-001/STATIC.json",
+      "bytes": 1314,
+      "sha256": "f107542e003356f263382ba711b594341a94f7a83da0543e11e24470907ccb5e"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/source.patch",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/source.patch",
+      "retained_relative": "owner/source-001/source.patch",
+      "bytes": 12737,
+      "sha256": "44fd100334eeda058faf5fa81140e793e9d5f2c6e25a844419cc876881f13333"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 91804,
+      "sha256": "e7f7d73486f1c90a0f7d6a7667005c1c2d7f44fbd8af8dd5c76416393e86fca3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 182171,
+      "sha256": "2aa704804a6962063680b4bf287589f20986dcbef0a095d91accc7ff890d8112"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "owner/source-001/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/.agent-files/atom-hash-memo-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/atom-hash-memo-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 278828,
+      "sha256": "6e815a0ee2d4267bc1932b8725d8faab8f69e7d8f3e071d2e86b8f15208701e7"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": "src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "source/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": "src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "source/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 278828,
+      "sha256": "6e815a0ee2d4267bc1932b8725d8faab8f69e7d8f3e071d2e86b8f15208701e7"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": "src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 91804,
+      "sha256": "e7f7d73486f1c90a0f7d6a7667005c1c2d7f44fbd8af8dd5c76416393e86fca3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 182171,
+      "sha256": "2aa704804a6962063680b4bf287589f20986dcbef0a095d91accc7ff890d8112"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/AGENTS.md",
+      "worktree_relative": "AGENTS.md",
+      "retained_relative": "source/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/CLAUDE.md",
+      "worktree_relative": "CLAUDE.md",
+      "retained_relative": "source/CLAUDE.md",
+      "bytes": 2937,
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/AGENTS.md",
+      "worktree_relative": "src/holyhammer/AGENTS.md",
+      "retained_relative": "source/src/holyhammer/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-atom-hash-memo/src/holyhammer/CLAUDE.md",
+      "worktree_relative": "src/holyhammer/CLAUDE.md",
+      "retained_relative": "source/src/holyhammer/CLAUDE.md",
+      "bytes": 4580,
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95"
+    }
+  ],
+  "file_count": 83,
+  "regular_files": 79,
+  "symlinks": 4,
+  "total_bytes": 3101545,
+  "relevant_manifest_pins": {
+    "BASE.json": "0759c8bc34c8d2308fac6a5a8317aac705e706ea1ea5db1d2d2f338e76107617",
+    "helper-001/SOURCE.json": "b27b7c2b0bd2ca2e786a438290de1049657f81ad6e7c5ca2ab9164c2e9e86181",
+    "source-001/SOURCE.json": "1503e240cdbdb77971953c0e4dc1d6f4ae5df09e51288aae1f597f118b712183",
+    "native-001/STARTED.json": "0ad57f63e0d4e95f6a6953f7f6964a2770732a270552203abbd80a6efccb4644",
+    "native-001/RESULT.json": "18947f92f106bfb76bc90494b9a78559efb33fbfe47ff6a48ee2e5059f02436e",
+    "native-001/stage-manifest.json": "39a9685b9f7030e408cd85cb1753adace53195324f7c777b9e5064bb35269d1b"
+  },
+  "historical_temporary_stage_aliases": [
+    {
+      "historical_tmp_prefix": "/tmp/hh-delta-codec-test.4H5idW01",
+      "retained_relative": "owner/native-001/stage"
+    }
+  ],
+  "runtime_copied": false,
+  "source_and_retained_readback": true,
+  "retained_payload_immutable": true,
+  "copy_method": "Hardlinks to same source inode; symlinks preserved with finite targets",
+  "worktree_or_branch_removed": false
+}

@@ -1,0 +1,5 @@
+python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-v2-profile-003/component-001/restore_paths.py --verify-only
+git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-v2-profile
+git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-coarse-v2-profile
+python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-v2-profile-003/component-001/restore_paths.py
+python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-v2-profile-003/component-001/restore_paths.py --verify-only
