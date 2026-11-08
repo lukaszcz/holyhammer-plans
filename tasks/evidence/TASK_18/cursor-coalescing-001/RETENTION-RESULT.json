@@ -1,0 +1,42 @@
+{
+  "status": "CLEANUP_PREPARATION_READY_ROOT_NOT_REMOVED",
+  "retained_owner": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner",
+  "files": 231,
+  "bytes": 1249913,
+  "finite_current_root_inputs": 15,
+  "full_owned_evidence_folders": [
+    ".agent-files/cursor-coalescing-001",
+    ".agent-files/normal-regression-wiring-001"
+  ],
+  "complete_readback_verified": true,
+  "actual101_inputs_and100stagefiles_verified": true,
+  "historical_source002_Holmakefile": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25",
+  "latest_Holmakefile": "becd9060fb7a4c7749e93b89d5c0d3492d6a97fec7ff37eedfe328913b7707b8",
+  "epochs_explicit_in_RELOCATION": true,
+  "normal005_or_other_runtime_touched": false,
+  "native_execution": false,
+  "A_product_edits": false,
+  "worktree_removed": false,
+  "artifacts": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/RELOCATION.json",
+      "sha256": "f6fb555a2f18573ffd063c730ee83e6c4d9aa7d4266b33d3619af9b8294a46ec",
+      "bytes": 59838
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/restore_paths.py",
+      "sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+      "bytes": 2186
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/CLEANUP-COMMANDS.txt",
+      "sha256": "015dbd4e2d23869e715135a871882c23df1b5c55a9804ddeed2209d02ba77bf1",
+      "bytes": 1116
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/REPLAY.md",
+      "sha256": "b507ec1fe4e0a76b53f29f22660f8347d3c4b5ee71b4a4c81798d76dd8888472",
+      "bytes": 1985
+    }
+  ]
+}

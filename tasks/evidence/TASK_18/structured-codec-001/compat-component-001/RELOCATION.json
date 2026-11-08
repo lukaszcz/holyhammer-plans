@@ -1,0 +1,115 @@
+{
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-compat",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/structured-codec-001/compat-component-001/owner-root",
+  "files": [
+    {
+      "relative": ".agent-files/v2-compat-001/README.md",
+      "sha256": "20fcec60bd630c8552bd21cec847a319b228874450a3cad1064884beff80df4c",
+      "bytes": 2979
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/RECEIPT.json",
+      "sha256": "46ba167ea0cfdfb3a6b27d94f6be60452bae856bab6a7a706a1d5b99133e89f9",
+      "bytes": 1384
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/assembled-selftest.sml",
+      "sha256": "23165f917a939b0fe54045b24d7f5e992869861070ede2e0622ddbdaac1aaea7",
+      "bytes": 165749
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/check-source.py",
+      "sha256": "b6a95226d1df5133de564793a199467afd0748f5b7e791eba07b2f8545924a11",
+      "bytes": 4174
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/fixture-hooks.sml",
+      "sha256": "5f2943c6c1bb765508abaae64434f4ce6e3d1a919db2f8044a4a5a0864894147",
+      "bytes": 1876
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/fixture.sml",
+      "sha256": "42cba5885c2a66aa906169cac78944febcd13953e720e035f37991d34a91c57d",
+      "bytes": 30742
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/BASE.json",
+      "sha256": "5868f407962f3fac59184b0a15ea4f89943b15013bb00508224e3ba22e822b70",
+      "bytes": 1457
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/DESIGN.md",
+      "sha256": "178b4ac6a58e039f3a2d9a1be2a94e68794709d50c6ae5a2d30226e69601b149",
+      "bytes": 11607
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/HH-AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/SEAM.json",
+      "sha256": "5edcdeb40b4a9596c90df8d6f187fd5bbc14acad74227bc43878cc5c69b3e731",
+      "bytes": 2356
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/encode_v2.sml",
+      "sha256": "a460c38af4ee9e69d21380095bac473219fbd3d74959f655ab1236f98095c7b3",
+      "bytes": 19298
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/encoder-fixture.sml",
+      "sha256": "abc1be20127015d4de443b04321cf59b8a95d01a6d4fe6e9609bac48af5fc077",
+      "bytes": 5102
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/encoder-hooks.sml",
+      "sha256": "c88f74db5895bb0de7c7d5858237f0ba3900386b0275b718a688b18cefab133d",
+      "bytes": 3282
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/hhLearnDelta.sml",
+      "sha256": "e6a6594d166058702c21870ab2bdcbf30e6fff80ddc56e1c773c9ac6ab5e4927",
+      "bytes": 214985
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/run.sh",
+      "sha256": "e221d0e6d2237d5fef9bc3ad1c066a4937d15f827205c75d26c33bba687915c4",
+      "bytes": 54683
+    },
+    {
+      "relative": ".agent-files/v2-compat-001/seam/selftest.sml",
+      "sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+      "bytes": 135006
+    }
+  ],
+  "readback_verified": true,
+  "regular_files": 21,
+  "total_bytes": 689456,
+  "policy": "Existing retained component mapped by immutable hardlinks to finite original evidence paths; no runtimes or full checkout."
+}

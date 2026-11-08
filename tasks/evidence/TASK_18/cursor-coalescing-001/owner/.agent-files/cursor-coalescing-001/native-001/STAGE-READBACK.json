@@ -1,0 +1,609 @@
+{
+  "status": "EXACT_VERIFIED_READBACK",
+  "original_stage": "/tmp/hh-cursor-coalescing-001-8i_ft_te",
+  "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage",
+  "files": [
+    {
+      "relative": "none/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/selftest.sml",
+      "sha256": "ee0ef51aa8b949f1226a93b996a390c7319a4727a68f621df4b1493ba8c9f497",
+      "bytes": 4286
+    },
+    {
+      "relative": "none/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": "none/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": "hhchunk/hhLocalWitness.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": "hhchunk/hhGlobalObserver.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": "hhchunk/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/selftest.sml",
+      "sha256": "d31e340a100b81fb864d101c45268f86db78ba34658f92901faec16bc253b780",
+      "bytes": 5429
+    },
+    {
+      "relative": "hhchunk/holyHammer-under-test.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+      "bytes": 64631
+    },
+    {
+      "relative": "hhchunk/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": "hhchunk/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": "hhchunk/hhAuthority.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": "hhchunk/hhAuthority.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": "cursor/HOLSource-under-test.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": "cursor/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/selftest.sml",
+      "sha256": "9204727805aea0f4274ab30d925aa77d9b364f75e4a420b6304b06c1ce9aa3c5",
+      "bytes": 16961
+    },
+    {
+      "relative": "cursor/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": "cursor/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": "core/HOLSource.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/core/HOLSource.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": "core/HOLSource.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/core/HOLSource.sig",
+      "sha256": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+      "bytes": 6283
+    },
+    {
+      "relative": "core/quse.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": "core/quse.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/core/quse.sml",
+      "sha256": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+      "bytes": 15328
+    },
+    {
+      "relative": "queue/HOLSource-under-test.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/HOLSource-under-test.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": "queue/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/selftest.sml",
+      "sha256": "e35d2b0340a2506feae3131b557ddccbf67a841d87a72e28a90ca141fe104f09",
+      "bytes": 14025
+    },
+    {
+      "relative": "queue/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/reviewed-fixture.sml",
+      "sha256": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+      "bytes": 13310
+    },
+    {
+      "relative": "queue/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": "hhabort/hhLocalWitness.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": "hhabort/hhGlobalObserver.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": "hhabort/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/selftest.sml",
+      "sha256": "835a82be29c88db44429dee6997508b5cb31599952e49c9f32f307cb91f90e64",
+      "bytes": 2193
+    },
+    {
+      "relative": "hhabort/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/reviewed-fixture.sml",
+      "sha256": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+      "bytes": 1478
+    },
+    {
+      "relative": "hhabort/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": "hhabort/hhAuthority.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": "hhabort/hhAuthority.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": "quse/selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/selftest.sml",
+      "sha256": "a5c1361333442d4306c6cb7ec8e2f10695f76050bb09addf972aebb2b8b33afd",
+      "bytes": 27031
+    },
+    {
+      "relative": "quse/reviewed-fixture.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+      "bytes": 26316
+    },
+    {
+      "relative": "quse/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": "none/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "none/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/objs/selftest.uo",
+      "sha256": "6199602e6608c501c7bef02bca408901d5af328df1ef52283e1343b420db98ac",
+      "bytes": 235
+    },
+    {
+      "relative": "none/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "none/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": "none/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": "none/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "hhchunk/.hol/locks/hhLocalWitness.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhLocalWitness.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhchunk/.hol/locks/hhGlobalObserver.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhGlobalObserver.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhchunk/.hol/locks/hhAuthority.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhchunk/.hol/locks/hhAuthority.ui.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhchunk/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhGlobalObserver.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhGlobalObserver.uo",
+      "sha256": "e91e2ed7bf00c2950f6900c932998668159ba6388d8b9bbaae53b0395f01aea0",
+      "bytes": 534
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhLocalWitness.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhLocalWitness.uo",
+      "sha256": "20c0bbe3c4c6b7960ac1d734ce7a193df3b9c4748103d035734ecf0345a6f373",
+      "bytes": 479
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhGlobalObserver.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhGlobalObserver.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhLocalWitness.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhLocalWitness.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhAuthority.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhAuthority.ui",
+      "sha256": "3869fa6d1d66815dd1926e32ce2ee1ca3c2f152de4a42f64fe35ca02b6a1ead3",
+      "bytes": 177
+    },
+    {
+      "relative": "hhchunk/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/selftest.uo",
+      "sha256": "300274bcd0c93c4a8f3da6834b9bab4a806b41ed92a15ad2885b9255e41ab42e",
+      "bytes": 424
+    },
+    {
+      "relative": "hhchunk/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhchunk/.hol/objs/hhAuthority.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhAuthority.uo",
+      "sha256": "1434959564bb5a91852a8950408e8330070e65549030285f44f1e12afd83f397",
+      "bytes": 476
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "6e9e586be242b59c599fb26eecf1c1dda6037189290dfc6ede3e14cb16870183",
+      "bytes": 613
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/hhAuthority.sig.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "93f3e320aaf080f4d96218eabd4a06bdb21d62191910b8eac7ba5fb0ece0568d",
+      "bytes": 113
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/selftest.sml.d",
+      "sha256": "0a30d72879440355a3aefffd385160efd5c1227355a8f4c7e9c818fc4595c5ad",
+      "bytes": 605
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/hhGlobalObserver.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhGlobalObserver.sml.d",
+      "sha256": "72c9a9d4f65e2a684ee3f0be6dcfce533f0bc477cffe145a4c8f6fdba7c5ef4f",
+      "bytes": 1389
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/hhLocalWitness.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhLocalWitness.sml.d",
+      "sha256": "78e658a865f8c3d68ca7daea1a8827839cc788d3f1d80114f1e60813b614dfac",
+      "bytes": 962
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/hhAuthority.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "48b25219fc278c3571ebb41ff9230084edc0b46798ccdae4f1f245f628cef458",
+      "bytes": 544
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/holyHammer-under-test.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/holyHammer-under-test.sml.d",
+      "sha256": "ff55183bb1bfe8218b91a77b52fb7d1825c8a79c99564cd630a34ae3918b15f9",
+      "bytes": 3515
+    },
+    {
+      "relative": "hhchunk/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "cursor/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "cursor/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/objs/selftest.uo",
+      "sha256": "f1fe8909e88034e7759d7c79f4f32f096f4ec0198590d5f4852d04a547d7ff1b",
+      "bytes": 274
+    },
+    {
+      "relative": "cursor/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "cursor/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "96cf0da0b04bb56ddb8665b9c7cd1b4c7f22d38c42fbb3e1f59f8b0a8c9686dc",
+      "bytes": 487
+    },
+    {
+      "relative": "cursor/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/selftest.sml.d",
+      "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+      "bytes": 479
+    },
+    {
+      "relative": "cursor/.hol/make-deps/HOLSource-under-test.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/HOLSource-under-test.sml.d",
+      "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+      "bytes": 117
+    },
+    {
+      "relative": "cursor/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "queue/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "queue/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/objs/selftest.uo",
+      "sha256": "03b2868b8345b874c024fd454ec8bc3802d261b76c27c530d9a2d70bd36e5cca",
+      "bytes": 272
+    },
+    {
+      "relative": "queue/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "queue/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "96cf0da0b04bb56ddb8665b9c7cd1b4c7f22d38c42fbb3e1f59f8b0a8c9686dc",
+      "bytes": 487
+    },
+    {
+      "relative": "queue/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/selftest.sml.d",
+      "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+      "bytes": 479
+    },
+    {
+      "relative": "queue/.hol/make-deps/HOLSource-under-test.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/HOLSource-under-test.sml.d",
+      "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+      "bytes": 117
+    },
+    {
+      "relative": "queue/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "hhabort/.hol/locks/hhLocalWitness.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhLocalWitness.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhabort/.hol/locks/hhGlobalObserver.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhGlobalObserver.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhabort/.hol/locks/hhAuthority.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhabort/.hol/locks/hhAuthority.ui.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhabort/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhGlobalObserver.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhGlobalObserver.uo",
+      "sha256": "efe4f9db79be21ceef3e4899c95371577d3dc8132a3782c5918c9ac3fbe5edd1",
+      "bytes": 534
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhLocalWitness.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhLocalWitness.uo",
+      "sha256": "a3dd017ad5024218666cd1449d1fbb727e585eb96cf28df0dc949d9223dcf4c3",
+      "bytes": 479
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhGlobalObserver.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhGlobalObserver.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhLocalWitness.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhLocalWitness.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhAuthority.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhAuthority.ui",
+      "sha256": "0b02d6a851a992dfe2eed7885dbd8f327767f67547bc70e63cdac54e14a4b875",
+      "bytes": 177
+    },
+    {
+      "relative": "hhabort/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/selftest.uo",
+      "sha256": "563a6166eee565b90236c0f4436a4fd478f59e6011fe86e042299b97e6a9cfca",
+      "bytes": 394
+    },
+    {
+      "relative": "hhabort/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "hhabort/.hol/objs/hhAuthority.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhAuthority.uo",
+      "sha256": "f69498b7b2c7108e3d0d7bce450c52ab4937827dfe670f93bd286e23c0b7b935",
+      "bytes": 476
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "4759beb221f2919c8b402ad046853d655aceaff14f590f5b5d16fc297c6ee396",
+      "bytes": 517
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/hhAuthority.sig.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "93f3e320aaf080f4d96218eabd4a06bdb21d62191910b8eac7ba5fb0ece0568d",
+      "bytes": 113
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/selftest.sml.d",
+      "sha256": "323c7f7df69dceab70cafa5242441262c5d33770d578a8a9ddb101720381df86",
+      "bytes": 509
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/hhGlobalObserver.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhGlobalObserver.sml.d",
+      "sha256": "72c9a9d4f65e2a684ee3f0be6dcfce533f0bc477cffe145a4c8f6fdba7c5ef4f",
+      "bytes": 1389
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/hhLocalWitness.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhLocalWitness.sml.d",
+      "sha256": "78e658a865f8c3d68ca7daea1a8827839cc788d3f1d80114f1e60813b614dfac",
+      "bytes": 962
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/hhAuthority.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "48b25219fc278c3571ebb41ff9230084edc0b46798ccdae4f1f245f628cef458",
+      "bytes": 544
+    },
+    {
+      "relative": "hhabort/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "quse/.hol/locks/selftest.uo.lock",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": "quse/.hol/objs/selftest.uo",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/objs/selftest.uo",
+      "sha256": "e7be1e4a17c0cfcbd51acfa65e8aecfb9b0791cc482f1a26fe99c5e6187a5f9f",
+      "bytes": 235
+    },
+    {
+      "relative": "quse/.hol/objs/selftest.ui",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": "quse/.hol/make-deps/selftest.sml.d",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": "quse/.hol/make-deps/lastmaker",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/.agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    }
+  ],
+  "file_count": 100,
+  "bytes": 359359
+}

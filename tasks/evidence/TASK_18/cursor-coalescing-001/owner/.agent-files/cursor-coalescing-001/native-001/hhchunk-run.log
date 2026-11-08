@@ -1,0 +1,13 @@
+CURSOR-LOADED /tmp/hh-cursor-coalescing-001-8i_ft_te/core/HOLSource.sig
+CURSOR-LOADED /tmp/hh-cursor-coalescing-001-8i_ft_te/core/HOLSource.sml
+CURSOR-LOADED /tmp/hh-cursor-coalescing-001-8i_ft_te/core/quse.sig
+CURSOR-LOADED /tmp/hh-cursor-coalescing-001-8i_ft_te/core/quse.sml
+observer empty chunks preserve old empty source framing ...                  OK
+observer partition1 matches the old character oracle ...                     OK
+observer partition4096 matches the old character oracle ...                  OK
+observer mixed REPL and nested file chunks preserve source order ...         OK
+eager QUse matches exact framed character lineage ...                        OK
+deferred QUse matches exact framed character lineage ...                     OK
+observer source quota includes boundary label bytes exactly ...              OK
+observer one byte beyond source quota revokes authority ...                  OK
+CURSOR-CALLER-LOADED current-c98 holyHammer

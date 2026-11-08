@@ -1,0 +1,46 @@
+--- a/src/holyhammer/Holmakefile
++++ b/src/holyhammer/Holmakefile
+@@ -255,6 +255,7 @@
+ all: selftest.log scheduler-selftest.log nb-selftest.log observation-selftest.log \
+      selection-namespace-selftest.log
+ all: persistence-selftest.log delta-codec-selftest.log
++all: captured-setup-selftest.log mepo-seed-selftest.log
+ all: delta-integration-selftest.log
+ 
+ ifdef POLY
+@@ -332,6 +333,24 @@
+ 	  > $@ 2>&1; s=$$?; \
+ 	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+ 
++captured-setup-selftest.log: persistence-selftest.log \
++  captured-setup-test/run.sh captured-setup-test/selftest.sml \
++  captured-setup-test/reference/hhNBData.sml \
++  hhLearnDelta.sig hhLearnDelta.sml hhNBData.sig hhNBData.sml \
++  hhNB.sig hhNB.sml
++	@HOLDIR="$(HOLDIR)" sh ./captured-setup-test/run.sh > $@ 2>&1; s=$$?; \
++	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
++
++mepo-seed-selftest.log: captured-setup-selftest.log \
++  mepo-seed-test/run.sh mepo-seed-test/selftest.sml \
++  holyHammer.sig holyHammer.sml hhLearnDelta.sig hhLearnDelta.sml \
++  hhNBData.sig hhNBData.sml hhNB.sig hhNB.sml
++	@HOLDIR="$(HOLDIR)" sh ./mepo-seed-test/run.sh > $@ 2>&1; s=$$?; \
++	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
++
++# Serialize the isolated fixtures before the decoder's existing checks.
++delta-codec-selftest.log: mepo-seed-selftest.log
++
+ delta-codec-selftest.log: persistence-selftest.log delta-codec-test/run.sh \
+   delta-codec-test/selftest.sml delta-codec-test/hhAuthority.sig \
+   delta-codec-test/hhAuthority.sml hhLearnDelta.sig hhLearnDelta.sml
+@@ -359,6 +378,10 @@
+                 delta-codec-selftest.log delta-codec-selftest.log.failed \
+                 delta-integration-selftest.log delta-integration-selftest.log.failed
+ 
++EXTRA_CLEANS += captured-setup-selftest.log \
++                captured-setup-selftest.log.failed \
++                mepo-seed-selftest.log mepo-seed-selftest.log.failed
++
+ # Metrics has no theorem, storage or learner dependency; all instrumentation
+ # edges point towards this leaf and preserve the pipeline's direction.
+ hhReadinessMetrics.uo: hhReadinessMetrics.sml hhReadinessMetrics.ui

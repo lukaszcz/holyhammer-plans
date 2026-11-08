@@ -1,0 +1,15 @@
+{
+  "name": "queue-run",
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+    "--gcthreads=1",
+    "--maxheap=4096",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "selftest"
+  ],
+  "cwd": "/tmp/hh-cursor-coalescing-001-8i_ft_te/queue",
+  "started": "2026-11-08T18:24:12.467132+00:00",
+  "exit_code": 0,
+  "finished": "2026-11-08T18:24:13.176203+00:00"
+}

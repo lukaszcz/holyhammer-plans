@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`c98c836282`, including the reviewed reader/observer batch (`952ebea4ae`),
+`8dbd1abefd`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -279,13 +279,19 @@ owner survives GC and the deferred cursor path is selected. Mandatory tiny
 translator-span deliveries dominate that fixture. Two fixed follow-ups also
 preserved exact streams but gave704/704 and34/34 deliveries. No assertion was
 weakened, no gain or 76-check pass is claimed, and none of its five changed
-files is merged. Failures, diagnostics and source reviews remain retained in
+files was merged at that point. Failures, diagnostics and source reviews remain retained in
 `observer-batching-001/`; its worktree and branch were removed after verified retention.
 A new cursor-storage repair is isolated in `task18-cursor-coalescing`:
 opt-in copied-byte queues can coalesce physical spans while retaining eager
 behavior, current reader record types, the strict-fewer test and complete
 observer accounting. This is a different implementation, not reacceptance
-of the withdrawn experiment; no native result or gain is claimed.
+of the withdrawn experiment. All101 focused checks and independent reviews
+pass, including the unchanged strict-fewer exact-transcript test (653 eager
+versus two deferred deliveries). The complete11-file component, including
+normal persistence regression wiring, is integrated as `8dbd1abefd`.
+Updated core APIs require a new private reader prefix before the next
+feasibility measurement; normal005 outputs remain untouched. The normal
+build/workflow and numerical performance gates are still pending.
 
 M005 measures A92's independently reviewed membership and private-budget
 fixes using the existing qualified reader prefix and unchanged fixed workload.

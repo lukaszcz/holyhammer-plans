@@ -1,0 +1,20 @@
+PREPARATION ONLY. Root performs removal after retention review.
+Run from /home/lukasz/work/HOL/worktrees/holyhammer.
+
+1. Verify all231 finite retained files without writes:
+python3 -B .agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/restore_paths.py
+
+2. Root-only coordinated cleanup (NOT executed by retention agent):
+git worktree remove --force .agent-files/task18-cursor-coalescing
+git branch -D task18-cursor-coalescing
+
+3. Recreate only immutable historical provenance paths as hardlinks:
+python3 -B .agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/restore_paths.py --restore
+
+Restoration refuses a live .git worktree, .git manifest paths, symlink
+ancestors/destinations and any differing existing file before writing.
+The restored tree shares inodes with owner evidence: never edit, build or
+run evidence-generating scripts in it. No Git metadata, runtime, corpus or
+full checkout is restored. Current Holmakefile is becd; source0022b88 bytes
+remain at the recorded normal-regression-wiring BASE snapshot, not current
+mutable-path equality. Consult RELOCATION.json's explicit epoch mappings.

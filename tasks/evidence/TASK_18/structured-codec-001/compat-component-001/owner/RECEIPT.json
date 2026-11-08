@@ -1,0 +1,30 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_UNCOMPILED",
+  "branch": "task18-v2-compat",
+  "branch_base": "origin/develop",
+  "base_revision": "4412c61b66",
+  "seam_sha256": "5edcdeb40b4a9596c90df8d6f187fd5bbc14acad74227bc43878cc5c69b3e731",
+  "files": {
+    "fixture.sml": "42cba5885c2a66aa906169cac78944febcd13953e720e035f37991d34a91c57d",
+    "fixture-hooks.sml": "5f2943c6c1bb765508abaae64434f4ce6e3d1a919db2f8044a4a5a0864894147",
+    "check-source.py": "b6a95226d1df5133de564793a199467afd0748f5b7e791eba07b2f8545924a11",
+    "assembled-selftest.sml": "23165f917a939b0fe54045b24d7f5e992869861070ede2e0622ddbdaac1aaea7"
+  },
+  "A92_fixture_sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+  "legacy_fixture_prefix_unchanged": true,
+  "legacy_assertions": 195,
+  "added_assertions": 83,
+  "expected_assertions_without_encoder_fragment": 278,
+  "expected_assertions_with_encoder_seven": 285,
+  "static_checks": [
+    "all frozen seam SHA256 identities",
+    "A92 legacy fixture source identity and unchanged prefix",
+    "no tabs or trailing whitespace; every added SML line <80 columns",
+    "nested-comment/string-aware delimiter balance",
+    "fixed assertion and mandatory probe-loop counts"
+  ],
+  "native_execution": false,
+  "runtime_copies": false,
+  "requires_parent_feature_complete_pipeline": true,
+  "requires_root_review_and_native_lane_grant": true
+}

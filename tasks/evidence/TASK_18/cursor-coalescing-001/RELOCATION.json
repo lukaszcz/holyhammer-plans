@@ -1,0 +1,1318 @@
+{
+  "status": "RETAINED_VERIFIED_READY_ROOT_REMOVAL_NOT_REMOVED",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner",
+  "owned_evidence_folders": [
+    ".agent-files/cursor-coalescing-001",
+    ".agent-files/normal-regression-wiring-001"
+  ],
+  "finite_current_root_paths": [
+    "AGENTS.md",
+    "src/holyhammer/Holmakefile",
+    "src/holyhammer/coalesced-cursor-selftest.sml",
+    "src/holyhammer/coalesced-observer-failure-selftest.sml",
+    "src/holyhammer/hhGlobalObserver.sml",
+    "src/holyhammer/holyHammer.sml",
+    "src/holyhammer/observer-chunk-selftest.sml",
+    "src/holyhammer/persistence-test/run.sh",
+    "src/holyhammer/quse-bulk-selftest.sml",
+    "src/holyhammer/quse-passive-selftest.sml",
+    "src/holyhammer/source-cursor-selftest.sml",
+    "tools-poly/poly/quse.sig",
+    "tools-poly/poly/quse.sml",
+    "tools/parsing/HOLSource.sig",
+    "tools/parsing/HOLSource.sml"
+  ],
+  "files": [
+    {
+      "relative": ".agent-files/cursor-coalescing-001/BASE.json",
+      "sha256": "1b485e7324560effa03bda031592bd69b2fb76ac3247aefc86cb55916c4f9f09",
+      "bytes": 1776
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/NATIVE-PLAN.md",
+      "sha256": "2b161f0b69591de217ceeb57c2985e36e1c94e9e623455e3bb91da1b9bd3f9d6",
+      "bytes": 1567
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/PATCH.diff",
+      "sha256": "90c8bc13f25025d0f09c3cb1e3fcf702a21fdf78844ef9d4485090adcbc52d55",
+      "bytes": 47455
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/SOURCE-PROOF.json",
+      "sha256": "85b0c1a4d3c8536fdfc69e223570862e6132359a007029a94a9e468ff5be0bd5",
+      "bytes": 1936
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/SOURCE.json",
+      "sha256": "c9ef3074052eb0241c554b1964b9237e03c7b4008a00b15b293d189fcf99c3e9",
+      "bytes": 5559
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base-wiring-002/src/holyhammer/Holmakefile",
+      "sha256": "2791b5b427417540890b39879a54ab32b5804d42857f9071bda54a54a5a41653",
+      "bytes": 17182
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base-wiring-002/src/holyhammer/persistence-test/run.sh",
+      "sha256": "a4e2c95e74b18db3fe00243afa6f8fd36409d2672629928fd9e7dc4c49213a01",
+      "bytes": 2918
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/holyHammer.sml",
+      "sha256": "cc7d39f0ee269def1a01b967fcdf7f589eb08e6668f44baa96cf849cdd0115e7",
+      "bytes": 64409
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "929efd2d1d2a7628640c467e5aa9e5a15ce2f4c74f3444a06cfeee92df2b12c2",
+      "bytes": 2931
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "57def97a22ca38117481b4f4f28f7bfa92774d4df5217d3c02a6d27df9101f3f",
+      "bytes": 13868
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/tools-poly/poly/quse.sig",
+      "sha256": "be5021bf50ff8fbe04621cce983a0b4c37855250cf5c55a8a98897852ecaca3e",
+      "bytes": 2427
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/tools-poly/poly/quse.sml",
+      "sha256": "d3c79ab3d40d220df09227c760540839b703a3dc976d040a8834099d7cec5ec4",
+      "bytes": 13060
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/tools/parsing/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/base/tools/parsing/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/check_source.py",
+      "sha256": "7c40f3e54b4812590cd797a878399834d80482b5539105892e1196dd305f84ab",
+      "bytes": 5318
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/CLEANUP.json",
+      "sha256": "829d1c88b1e0a5602e4aaa01821862830a0288da847747a873e2ea0444e28e10",
+      "bytes": 442
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/INPUTS.json",
+      "sha256": "a803de8c80c1de042509146cebb3a69ed073ff6a1bca1ea651911b128b550a80",
+      "bytes": 23132
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/RESULT.json",
+      "sha256": "56c69b4e62d7c19637fbb7f919d8e1ca6dbd27406329431bd525e13fe7e50557",
+      "bytes": 11918
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/STAGE-READBACK.json",
+      "sha256": "67b0c5b65ffa5908ee387cdf9a8670b31bb6d19424a94b129e406f8d68b26931",
+      "bytes": 36383
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-build.completion.json",
+      "sha256": "0dac70f095293d89bb8da4d48e16f80de145aa29b3f778d05c6e1b7489ede3c0",
+      "bytes": 465
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-build.resources",
+      "sha256": "cf90d43a7d1f345ef0ad6db1d112dc13d2abef00efea5352a2a6f8aff79b053e",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-build.result.json",
+      "sha256": "48556a93cba89d4d961679ea0ed03f387c92dc7dbbedd67f6eed314d8b26fafa",
+      "bytes": 436
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-build.started.json",
+      "sha256": "a85dcfd366aef53ff70fee956d4657091088caa2829a07e7b8f829c5e526be21",
+      "bytes": 368
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-run.completion.json",
+      "sha256": "e2c4c569b7c3911b2a028fae2b8f16e9a2f09e9732629cc62bd85ff12688bf11",
+      "bytes": 528
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-run.log",
+      "sha256": "f2ee268fa0808ac63108bd8524f95e02793d80f8c3ff09e754a96869b0096482",
+      "bytes": 1878
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-run.resources",
+      "sha256": "8b09907a90089f44aacee21de35d0f1bf2b6a2005867ad246257ae23a391964e",
+      "bytes": 969
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-run.result.json",
+      "sha256": "78881fd7afd259a712bfa6ad809c3f9e724f519eb65da337f89662dce7af5ec6",
+      "bytes": 481
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/cursor-run.started.json",
+      "sha256": "a60aea45d4f9c7c42e9cf3fcbbc277b381a3b162e6521da7fdef4bd5c63f8ca7",
+      "bytes": 413
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-build.completion.json",
+      "sha256": "18ce858bbaf10058281e11967447087edbf273931adabef47d01130441b51531",
+      "bytes": 468
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-build.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696",
+      "bytes": 204
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-build.resources",
+      "sha256": "ba3a4beb03bc801b2406080b257306a64bc5a3d8034fc6c998004f704d7f638e",
+      "bytes": 946
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-build.result.json",
+      "sha256": "74a004e85575e4aa4966a34e3f8203cdd5d7bef46138d06d72601895f9e4f0f7",
+      "bytes": 439
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-build.started.json",
+      "sha256": "8edba71294b33425a9d24f85a11e3ed97367eba58915c559b550a99d6c228767",
+      "bytes": 371
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-run.completion.json",
+      "sha256": "b3c98d4c4ab4e103721d557f59c9a7a75d6ff56c3aa00389a6b925606eb79d8a",
+      "bytes": 530
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-run.log",
+      "sha256": "545880ef5aa722a35ab08834ac747087b1b8c27782a81d8d96f78dd261576023",
+      "bytes": 358
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-run.resources",
+      "sha256": "26953f36e9fa3eda92c7a22fcb20ecff8cbf4e9e5f1b8cd3994780d700262fe0",
+      "bytes": 970
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-run.result.json",
+      "sha256": "5f31b9868791a1a480d599594d3a16b981c818aa416ab9819751fc0bb61842f1",
+      "bytes": 484
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhabort-run.started.json",
+      "sha256": "0ecc3c6f971efc4a581ca4710065154418040dad96fe87d1801060e1f1150ddd",
+      "bytes": 416
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-build.completion.json",
+      "sha256": "6202b89f55f0e60e5dcef095c8e27513d56d7cf532bdf5a5096ce8f5bf176532",
+      "bytes": 468
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-build.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696",
+      "bytes": 204
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-build.resources",
+      "sha256": "497aa6cb6e2db5d25554d27e1e28cdc0c0a4c67d55509f63f253521d74aeaef8",
+      "bytes": 946
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-build.result.json",
+      "sha256": "6e3862c66fcc9bbc25e60f3ab075789bdd82ff0e46d486464b084e196d2478a2",
+      "bytes": 439
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-build.started.json",
+      "sha256": "eab15b3c58d979254535596b4fa620e29443a3a125eb83a4d47d718ebfeea8bd",
+      "bytes": 371
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-run.completion.json",
+      "sha256": "15bb1252edfffdc47731448f7af8b9c9e834e6671be3177bea69ed4ccc9ab001",
+      "bytes": 530
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-run.log",
+      "sha256": "7ccae5be39df066bfbfa6c988b899b1e5565cb7c9bbdc88b701a1d10033f1397",
+      "bytes": 962
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-run.resources",
+      "sha256": "d69ba2780dd1ecd31b994877fe46f38f4c64028431e25e8e95c576cdac4545ea",
+      "bytes": 977
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-run.result.json",
+      "sha256": "7c91f18cbbfce2abce40f96054f6a1c4740eb801d0cc644393a28d60418df4af",
+      "bytes": 484
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/hhchunk-run.started.json",
+      "sha256": "ddc4cdba7d49633d08d31b613a32b40d234fe095ae08fee8bfb58a829e7ab346",
+      "bytes": 416
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-build.completion.json",
+      "sha256": "b529eb024ae2e5970a9cd9c99de4cbb6d6a0458e229e37a76233bb654df1a61e",
+      "bytes": 461
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-build.resources",
+      "sha256": "83a37c7a0993a4c12ff45d043ec9963d3a48dce02b11e0b28dfcaa2b5c541ad3",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-build.result.json",
+      "sha256": "131a6acab8aa2ef32816b3770d471f7d5a13cac42f704b5a8dec5989acc34e8b",
+      "bytes": 432
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-build.started.json",
+      "sha256": "ace99a768d456ace332d18f674ffc665344436448d64d3a6a40e9728e6bf6a0d",
+      "bytes": 364
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-run.completion.json",
+      "sha256": "0d6dbed35715196899d673fbe8886212915f0189e1c67bd95a66dfa1cde1dd91",
+      "bytes": 524
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-run.log",
+      "sha256": "7c141aa5fbdf9f567dce759ea07281f7c37f246262a30d5b86c8b214372a0b3e",
+      "bytes": 1558
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-run.resources",
+      "sha256": "2e947f8e0a70eab1baacf451e4d87d3c6719ceeb14588601d97eaca6ab54320f",
+      "bytes": 970
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-run.result.json",
+      "sha256": "696a4c1c8343f230a8f1241c131be70157d3825070261411a380464ba90246dd",
+      "bytes": 477
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/none-run.started.json",
+      "sha256": "0566da8cad4ecde35fe7268064fc2f7142fb0ae1eb4af33d37a245a3ccb890a5",
+      "bytes": 409
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/prepare.py",
+      "sha256": "349c8a7d598d5d03027aa18d0e759157b8cb71ff7afc52d20f5c5e304e3253d4",
+      "bytes": 4387
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-build.completion.json",
+      "sha256": "ea921769dfb564b8679ea962a476602f09498d3b1ab4225aa95abf2c5704ab0c",
+      "bytes": 463
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-build.resources",
+      "sha256": "04e7102101b0710e6e7db1a138b67bad458e06bf39a13274db87ee069cd8b103",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-build.result.json",
+      "sha256": "95707be2fbba84d9929b7a1309011e8d22c45252ce4a9c3d55302be6cbc11a29",
+      "bytes": 434
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-build.started.json",
+      "sha256": "a948383c184ea2e6798ed4923df87bbbfd0580efa0af633e4e09424a5dba5a4b",
+      "bytes": 366
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-run.completion.json",
+      "sha256": "5e0518948c26faa5d0191a8df9de289fc609f299e42631135fac9b6d80b570b7",
+      "bytes": 526
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-run.log",
+      "sha256": "9c8334b82a31e237e4c46a9d3c289a01ba9320cea506849e9c838bc8e83381e8",
+      "bytes": 1958
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-run.resources",
+      "sha256": "3bd3388a648741ad7245523969b1dada311938103d6ec5f8ae928d90025ea500",
+      "bytes": 969
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-run.result.json",
+      "sha256": "ff273e3ccd6cfebecabfc0d1e3ebaf141a654c8e9a5c729a0e7dee00e36c2506",
+      "bytes": 479
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/queue-run.started.json",
+      "sha256": "7d2cccffe75aea43047c98aba365ca20ecdd66d9d55ba9ed6ac2e1d76ba81051",
+      "bytes": 411
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-build.completion.json",
+      "sha256": "cc3e2afd87d4863028865c7e3c8d14ef3aa7229a313615ca36c086ab553ac198",
+      "bytes": 461
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-build.resources",
+      "sha256": "18dc29769ed6a4bc3f252cf571c8b80df1754761f57962772fe62343e7498cdb",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-build.result.json",
+      "sha256": "e286e45031a618577011050525068db3baa955564c715132f2180718b533a96a",
+      "bytes": 432
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-build.started.json",
+      "sha256": "09721711822546e8373cf4c98bc34e89f8d9015872f8ffb30538b24937aa5ece",
+      "bytes": 364
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-run.completion.json",
+      "sha256": "86d25d37ffe43cc6af6e10445345093339b137a570bf538ff44bfa408d056d76",
+      "bytes": 524
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-run.log",
+      "sha256": "709f96914587b7fd17d460b25ae90b0c321d2e8547a5ba90a8861b89e8fbf291",
+      "bytes": 3429
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-run.resources",
+      "sha256": "22de87b166b02a74b57468096461ddda2dbfbe2b4acc66b5972fb331f58fd8b1",
+      "bytes": 970
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-run.result.json",
+      "sha256": "936f6d44d6eefa73c978603759094aa83d1ec12884a2ad865bde858cd18fdbf1",
+      "bytes": 477
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/quse-run.started.json",
+      "sha256": "3c57cedb362a25fbbb502f444afc4bb58f7391ae19bfecec60a6033d620802c0",
+      "bytes": 409
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retain.py",
+      "sha256": "ea654110046ce3fb6ec21311b30e8fdc3cb912e1a6c4b800dea2a23d8835336b",
+      "bytes": 4162
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/core/HOLSource.sig",
+      "sha256": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+      "bytes": 6283
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/core/HOLSource.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/core/quse.sml",
+      "sha256": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+      "bytes": 15328
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/HOLSource-under-test.sml.d",
+      "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+      "bytes": 117
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "96cf0da0b04bb56ddb8665b9c7cd1b4c7f22d38c42fbb3e1f59f8b0a8c9686dc",
+      "bytes": 487
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/make-deps/selftest.sml.d",
+      "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+      "bytes": 479
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/.hol/objs/selftest.uo",
+      "sha256": "f1fe8909e88034e7759d7c79f4f32f096f4ec0198590d5f4852d04a547d7ff1b",
+      "bytes": 274
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/cursor/selftest.sml",
+      "sha256": "9204727805aea0f4274ab30d925aa77d9b364f75e4a420b6304b06c1ce9aa3c5",
+      "bytes": 16961
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhGlobalObserver.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/hhLocalWitness.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "93f3e320aaf080f4d96218eabd4a06bdb21d62191910b8eac7ba5fb0ece0568d",
+      "bytes": 113
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "48b25219fc278c3571ebb41ff9230084edc0b46798ccdae4f1f245f628cef458",
+      "bytes": 544
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhGlobalObserver.sml.d",
+      "sha256": "72c9a9d4f65e2a684ee3f0be6dcfce533f0bc477cffe145a4c8f6fdba7c5ef4f",
+      "bytes": 1389
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/hhLocalWitness.sml.d",
+      "sha256": "78e658a865f8c3d68ca7daea1a8827839cc788d3f1d80114f1e60813b614dfac",
+      "bytes": 962
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "4759beb221f2919c8b402ad046853d655aceaff14f590f5b5d16fc297c6ee396",
+      "bytes": 517
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/make-deps/selftest.sml.d",
+      "sha256": "323c7f7df69dceab70cafa5242441262c5d33770d578a8a9ddb101720381df86",
+      "bytes": 509
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhAuthority.ui",
+      "sha256": "0b02d6a851a992dfe2eed7885dbd8f327767f67547bc70e63cdac54e14a4b875",
+      "bytes": 177
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhAuthority.uo",
+      "sha256": "f69498b7b2c7108e3d0d7bce450c52ab4937827dfe670f93bd286e23c0b7b935",
+      "bytes": 476
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhGlobalObserver.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhGlobalObserver.uo",
+      "sha256": "efe4f9db79be21ceef3e4899c95371577d3dc8132a3782c5918c9ac3fbe5edd1",
+      "bytes": 534
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhLocalWitness.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/hhLocalWitness.uo",
+      "sha256": "a3dd017ad5024218666cd1449d1fbb727e585eb96cf28df0dc949d9223dcf4c3",
+      "bytes": 479
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/.hol/objs/selftest.uo",
+      "sha256": "563a6166eee565b90236c0f4436a4fd478f59e6011fe86e042299b97e6a9cfca",
+      "bytes": 394
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/reviewed-fixture.sml",
+      "sha256": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+      "bytes": 1478
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhabort/selftest.sml",
+      "sha256": "835a82be29c88db44429dee6997508b5cb31599952e49c9f32f307cb91f90e64",
+      "bytes": 2193
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhGlobalObserver.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/hhLocalWitness.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "93f3e320aaf080f4d96218eabd4a06bdb21d62191910b8eac7ba5fb0ece0568d",
+      "bytes": 113
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "48b25219fc278c3571ebb41ff9230084edc0b46798ccdae4f1f245f628cef458",
+      "bytes": 544
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhGlobalObserver.sml.d",
+      "sha256": "72c9a9d4f65e2a684ee3f0be6dcfce533f0bc477cffe145a4c8f6fdba7c5ef4f",
+      "bytes": 1389
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/hhLocalWitness.sml.d",
+      "sha256": "78e658a865f8c3d68ca7daea1a8827839cc788d3f1d80114f1e60813b614dfac",
+      "bytes": 962
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/holyHammer-under-test.sml.d",
+      "sha256": "ff55183bb1bfe8218b91a77b52fb7d1825c8a79c99564cd630a34ae3918b15f9",
+      "bytes": 3515
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "6e9e586be242b59c599fb26eecf1c1dda6037189290dfc6ede3e14cb16870183",
+      "bytes": 613
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/make-deps/selftest.sml.d",
+      "sha256": "0a30d72879440355a3aefffd385160efd5c1227355a8f4c7e9c818fc4595c5ad",
+      "bytes": 605
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhAuthority.ui",
+      "sha256": "3869fa6d1d66815dd1926e32ce2ee1ca3c2f152de4a42f64fe35ca02b6a1ead3",
+      "bytes": 177
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhAuthority.uo",
+      "sha256": "1434959564bb5a91852a8950408e8330070e65549030285f44f1e12afd83f397",
+      "bytes": 476
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhGlobalObserver.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhGlobalObserver.uo",
+      "sha256": "e91e2ed7bf00c2950f6900c932998668159ba6388d8b9bbaae53b0395f01aea0",
+      "bytes": 534
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhLocalWitness.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/hhLocalWitness.uo",
+      "sha256": "20c0bbe3c4c6b7960ac1d734ce7a193df3b9c4748103d035734ecf0345a6f373",
+      "bytes": 479
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/.hol/objs/selftest.uo",
+      "sha256": "300274bcd0c93c4a8f3da6834b9bab4a806b41ed92a15ad2885b9255e41ab42e",
+      "bytes": 424
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+      "bytes": 64631
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/hhchunk/selftest.sml",
+      "sha256": "d31e340a100b81fb864d101c45268f86db78ba34658f92901faec16bc253b780",
+      "bytes": 5429
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/.hol/objs/selftest.uo",
+      "sha256": "6199602e6608c501c7bef02bca408901d5af328df1ef52283e1343b420db98ac",
+      "bytes": 235
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/none/selftest.sml",
+      "sha256": "ee0ef51aa8b949f1226a93b996a390c7319a4727a68f621df4b1493ba8c9f497",
+      "bytes": 4286
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/HOLSource-under-test.sml.d",
+      "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+      "bytes": 117
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "96cf0da0b04bb56ddb8665b9c7cd1b4c7f22d38c42fbb3e1f59f8b0a8c9686dc",
+      "bytes": 487
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/make-deps/selftest.sml.d",
+      "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+      "bytes": 479
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/.hol/objs/selftest.uo",
+      "sha256": "03b2868b8345b874c024fd454ec8bc3802d261b76c27c530d9a2d70bd36e5cca",
+      "bytes": 272
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/HOLSource-under-test.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/reviewed-fixture.sml",
+      "sha256": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+      "bytes": 13310
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/queue/selftest.sml",
+      "sha256": "e35d2b0340a2506feae3131b557ddccbf67a841d87a72e28a90ca141fe104f09",
+      "bytes": 14025
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/.hol/objs/selftest.uo",
+      "sha256": "e7be1e4a17c0cfcbd51acfa65e8aecfb9b0791cc482f1a26fe99c5e6187a5f9f",
+      "bytes": 235
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+      "bytes": 26316
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/retained-stage/quse/selftest.sml",
+      "sha256": "a5c1361333442d4306c6cb7ec8e2f10695f76050bb09addf972aebb2b8b33afd",
+      "bytes": 27031
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/run.py",
+      "sha256": "f676763ea884f1f09671640c30265ac09935c0b4ff3d659f6ce48f0982e198ea",
+      "bytes": 1849
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/coalesced-cursor-selftest.sml",
+      "sha256": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+      "bytes": 13310
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/coalesced-observer-failure-selftest.sml",
+      "sha256": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+      "bytes": 1478
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/holyHammer.sml",
+      "sha256": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+      "bytes": 64631
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+      "bytes": 26316
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/tools-poly/poly/quse.sml",
+      "sha256": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+      "bytes": 15328
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/tools/parsing/HOLSource.sig",
+      "sha256": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+      "bytes": 6283
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/native-001/source/tools/parsing/HOLSource.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/BASE.json",
+      "sha256": "585060c13af01072437a35e858c94e71fa13a06c464199e97c634921c133e98b",
+      "bytes": 631
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/COMPONENT.patch",
+      "sha256": "56e585b993996d77942bc1ec8c72544d77107b400abda7734085b2ddbc303dd2",
+      "bytes": 49114
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/SOURCE.json",
+      "sha256": "e4331a0173f16d1e8126d3d48a9f297e6c051950b43d2b9dd586654313f3d637",
+      "bytes": 5911
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/WIRING-PROOF.json",
+      "sha256": "41a309a15f08a59c75590e5bef032bf7f6077462a4df14332cc9c5cebb81fd3b",
+      "bytes": 2437
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/WIRING.patch",
+      "sha256": "136933ed1a2b7d67e49bc4c74e080063db5f9f8ee2878f7963a940bfa2556b4a",
+      "bytes": 1659
+    },
+    {
+      "relative": ".agent-files/cursor-coalescing-001/source-002/check_wiring.py",
+      "sha256": "203f935caddc3bb6bdab417ecdcfb54a17caf6e16c7703cce268eec5d14e1d27",
+      "bytes": 4416
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/BASE.json",
+      "sha256": "8f467babcfe2ec9e76bf43f5d10c329f29b819d95e9c96e34ef7f4700c863690",
+      "bytes": 962
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/DEPENDENCIES.json",
+      "sha256": "4c7143d62a91a52f07383bbfbdae5ff2e2c3fb8bdd0644ac1ba4db37004294bc",
+      "bytes": 2525
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/INSERTIONS.json",
+      "sha256": "1a75857b94c903bf1ff82add5626003a6eeb2c1ca349de2eccba91c9e1830e4b",
+      "bytes": 1164
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/PATCH.diff",
+      "sha256": "65d55778ab98c06ed9e439ed388ca00fecc990b1fce424ecd131d8d9edc38c3e",
+      "bytes": 2139
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/SOURCE.json",
+      "sha256": "fbcd898eb82381c84cc831c90a1a82da3e94f105f8210e1036df5e419256e93c",
+      "bytes": 2151
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/STATIC.json",
+      "sha256": "3bdf9c1628d2e1118f4a6c4a4d97800c1ad9f5b08bfa439365fe85ca90a2a74f",
+      "bytes": 1269
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/base/Holmakefile",
+      "sha256": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25",
+      "bytes": 17256
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/reference/README.txt",
+      "sha256": "41fc523088a0dea114f56b256a201d55b3fd200e2835c2abcceb5b5f37aa74cd",
+      "bytes": 745
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/reference/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+      "bytes": 30731
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/run.sh",
+      "sha256": "01829e4f12836d1ee39ea6bfcd08598684e8bb0e7cfc345d6c3e23e852e4d309",
+      "bytes": 4526
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/mepo-seed-test/run.sh",
+      "sha256": "8d0ed31805316fb42714b1c3c784be623c4843a538747ad0cde1683e61a8be30",
+      "bytes": 3077
+    },
+    {
+      "relative": ".agent-files/normal-regression-wiring-001/fixture-inputs/mepo-seed-test/selftest.sml",
+      "sha256": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e",
+      "bytes": 9208
+    },
+    {
+      "relative": "AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": "src/holyhammer/Holmakefile",
+      "sha256": "becd9060fb7a4c7749e93b89d5c0d3492d6a97fec7ff37eedfe328913b7707b8",
+      "bytes": 18331
+    },
+    {
+      "relative": "src/holyhammer/coalesced-cursor-selftest.sml",
+      "sha256": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+      "bytes": 13310
+    },
+    {
+      "relative": "src/holyhammer/coalesced-observer-failure-selftest.sml",
+      "sha256": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+      "bytes": 1478
+    },
+    {
+      "relative": "src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": "src/holyhammer/holyHammer.sml",
+      "sha256": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+      "bytes": 64631
+    },
+    {
+      "relative": "src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": "src/holyhammer/persistence-test/run.sh",
+      "sha256": "14a2a84bc48df9a436c1ef2e3c774740b6297e60cbbcd32d58559f3a2123ad5e",
+      "bytes": 3180
+    },
+    {
+      "relative": "src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+      "bytes": 26316
+    },
+    {
+      "relative": "src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": "src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": "tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": "tools-poly/poly/quse.sml",
+      "sha256": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+      "bytes": 15328
+    },
+    {
+      "relative": "tools/parsing/HOLSource.sig",
+      "sha256": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+      "bytes": 6283
+    },
+    {
+      "relative": "tools/parsing/HOLSource.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "bytes": 12319
+    }
+  ],
+  "file_count": 231,
+  "bytes": 1249913,
+  "complete_owned_E_and_current_source_readback": true,
+  "source_epoch_mappings": [
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/tools/parsing/HOLSource.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/tools/parsing/HOLSource.sig",
+      "sha256": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/tools/parsing/HOLSource.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/tools/parsing/HOLSource.sml",
+      "sha256": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/tools-poly/poly/quse.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/tools-poly/poly/quse.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/tools-poly/poly/quse.sml",
+      "sha256": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/holyHammer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/holyHammer.sml",
+      "sha256": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/quse-bulk-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/observer-chunk-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/coalesced-cursor-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/coalesced-cursor-selftest.sml",
+      "sha256": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/coalesced-observer-failure-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/coalesced-observer-failure-selftest.sml",
+      "sha256": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+      "kind": "latest unchanged"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/base/Holmakefile",
+      "sha256": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25",
+      "kind": "historical superseded bytes; latest owned file is normal wiring becd"
+    },
+    {
+      "epoch": "cursor source002",
+      "logical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-cursor-coalescing/src/holyhammer/persistence-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/persistence-test/run.sh",
+      "sha256": "14a2a84bc48df9a436c1ef2e3c774740b6297e60cbbcd32d58559f3a2123ad5e",
+      "kind": "latest unchanged"
+    }
+  ],
+  "normal_wiring_A_fixture_baseline_mappings": [
+    {
+      "A_baseline_relative": "src/holyhammer/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/base/Holmakefile",
+      "sha256": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/captured-setup-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/run.sh",
+      "sha256": "01829e4f12836d1ee39ea6bfcd08598684e8bb0e7cfc345d6c3e23e852e4d309"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/captured-setup-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/reference/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/captured-setup-test/reference/README.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/captured-setup-test/reference/README.txt",
+      "sha256": "41fc523088a0dea114f56b256a201d55b3fd200e2835c2abcceb5b5f37aa74cd"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/mepo-seed-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/mepo-seed-test/run.sh",
+      "sha256": "8d0ed31805316fb42714b1c3c784be623c4843a538747ad0cde1683e61a8be30"
+    },
+    {
+      "A_baseline_relative": "src/holyhammer/mepo-seed-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/fixture-inputs/mepo-seed-test/selftest.sml",
+      "sha256": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e"
+    }
+  ],
+  "latest_Holmakefile": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/src/holyhammer/Holmakefile",
+    "sha256": "becd9060fb7a4c7749e93b89d5c0d3492d6a97fec7ff37eedfe328913b7707b8",
+    "bytes": 18331
+  },
+  "historical_source002_Holmakefile": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/cursor-coalescing-001/owner/.agent-files/normal-regression-wiring-001/base/Holmakefile",
+    "sha256": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25",
+    "bytes": 17256
+  },
+  "historical_cursor_source001_all9_unchanged": true,
+  "actual101_inputs_and100_stage_files_verified": true,
+  "merged_A_revision": "c28ea7724e588affb1db70a860fb7408e2949f37",
+  "runtime_corpus_fullcheckout_copied": false,
+  "git_metadata_copied": false,
+  "new_private_prefix_dependency": "Root/Norm confirmed A-only source; no prefix generator depends on retired WT. No generator/native work performed here."
+}

@@ -1,0 +1,24 @@
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -206,8 +206,8 @@
+   'fun add_with_registration register update update_doc classify')
+ replace_once('bound (Redblackmap.numItems observations < #observations limits)',
+   'bound (Redblackmap.numItems observations < !test_observation_limit)')
+-replace_once('val staged_by_source = Array.array (Vector.length strings,NONE)',
+-  'val staged_by_source = Array.array (Vector.length strings,NONE)\n'
++replace_once('val staged_by_source = Array.array (source_id_count,NONE)',
++  'val staged_by_source = Array.array (source_id_count,NONE)\n'
+   '            val _ = test_count_cache_hits := 0\n'
+   '            val _ = test_count_cache_misses := 0')
+ replace_once('case Array.sub (staged_by_source,i) of\n'
+@@ -225,8 +225,8 @@
+   '                 else batch_counts indexed_ps ps)')
+ replace_once('bound (bytes + extra <= #payload_bytes limits)',
+   'bound (bytes + extra <= !test_payload_limit)')
+-replace_once('val seen_premises = Array.array (!rebound_next,false)',
+-  'val seen_premises = Array.array (!rebound_next,false)\n'
++replace_once('val seen_premises = Array.array (rebound_id_count,false)',
++  'val seen_premises = Array.array (rebound_id_count,false)\n'
+   '            val _ = test_membership_visits := 0\n'
+   '            val _ = test_membership_new := 0\n'
+   '            val _ = test_payload_limit := !test_active_payload_limit')

@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "actual_exit_code": 0,
+  "assertions": 195,
+  "scope": "Exact extracted checked replay with V1 no-op adapter; unchanged legacy195 only, not V2 frontend acceptance",
+  "consumed_source_sha256": "19829269f47b92a9c53037aef18bf6934c2a5386d83d28cf6eabe323d990430e",
+  "consumed_fixture_sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+  "actual_transformed_source_sha256": "7d3ff9eb758f39c7fa6f0a75fc2c5d56983d0d885aa1dc3d519549d5ccc95f03",
+  "actual_transformed_signature_sha256": "4c0499bb0994168e7331e5b2dbd65f5d69699271a8bad8133a0f1f1ffcfa25ea",
+  "actual_source_equals_frozen_preprocessing": true,
+  "actual_load_metadata": {
+    "stage/.hol/objs/hhAuthority.uo": "9b08ae16a8436f71f5c050056d5b61ff48bf445ea184b8059dae4821ffab123d",
+    "stage/.hol/objs/hhLearnDelta.uo": "387ca65feeef6037e9d75416e4a204f6f2aefe7ba484ee206d99d3fa7377b180",
+    "stage/.hol/objs/selftest.uo": "7fe9a7041c8730c134af66a997b99fcbe3398a130d2956f3b78f991998ecee4e"
+  },
+  "before_after_files_unchanged": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/delta-codec-test/hhAuthority.sig": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/delta-codec-test/hhAuthority.sml": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/delta-codec-test/legacy-goal.sml": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/delta-codec-test/run.sh": "34967dee58b9081563a0e0e0e36ca9e8f37cb2ba9d056ea997af31650d13e1a0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/delta-codec-test/selftest.sml": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/hhLearnDelta.sig": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/source/hhLearnDelta.sml": "19829269f47b92a9c53037aef18bf6934c2a5386d83d28cf6eabe323d990430e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/driver.sh": "a8257b407b9b804be82d38dfce73265f4a879fb91514be82d08de7c4b5f92ebc",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/driver.patch": "2f8cf1af60530946cd9888faf207ecf1ca3873762016a9994d2ebe8a14b07b7a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-replay/.agent-files/v2-replay-001/native001/retain-stage.py": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9"
+  },
+  "retained_stage_manifest_sha256": "395500ecb4819f4f78444fbeb1934e2a2ea24292743bbbb448d67b5831cf5cf0",
+  "retained_stage_readback_verified": true,
+  "owned_tmp_removed": "/tmp/hh-delta-codec-test.tjst3Srs",
+  "no_runtime_copies": true,
+  "native_lane": "released immediately after actual exit before audit",
+  "limitations": "V1-preserving checked replay extraction only; V2 frontend certificate/ID consistency/quota/public-path validation remains parent integration scope; no timing claim"
+}

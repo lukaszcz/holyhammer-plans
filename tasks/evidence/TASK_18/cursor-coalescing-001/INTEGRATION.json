@@ -1,0 +1,20 @@
+{
+  "base_revision": "c98c836282518a2f86fa875e7b34b35d56c92c1e",
+  "strategy": "Exact approved11-file component copy; all original and additional finite base pins matched.",
+  "source002_sha256": "e4331a0173f16d1e8126d3d48a9f297e6c051950b43d2b9dd586654313f3d637",
+  "files": {
+    "tools/parsing/HOLSource.sig": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+    "tools/parsing/HOLSource.sml": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+    "tools-poly/poly/quse.sig": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+    "tools-poly/poly/quse.sml": "057880fbb74be0cb1ba1782da96e041c5069b1347eb0de5ee73cb24a1ebd2038",
+    "src/holyhammer/holyHammer.sml": "c7226509bb5aa3b47685b306cdcd6bbf4f15060ff529f96cdd02d55cf69cbf04",
+    "src/holyhammer/quse-bulk-selftest.sml": "76c5763cca56e5d631f0da519d932460608fc6e763780372ab71e00771b3b543",
+    "src/holyhammer/observer-chunk-selftest.sml": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+    "src/holyhammer/coalesced-cursor-selftest.sml": "76d8bb840c7e2b2208fe64f81a05c0f833887cac91d581bf6895614be84b4db2",
+    "src/holyhammer/coalesced-observer-failure-selftest.sml": "b0510b947b8cbd60ffa1910c00064b87f79ef8b7b48666063e000119243ef696",
+    "src/holyhammer/Holmakefile": "2b88fd78903e9ac6aceb5839ab873277541c714c24fa6b1a2c1731d1d2477e25",
+    "src/holyhammer/persistence-test/run.sh": "14a2a84bc48df9a436c1ef2e3c774740b6297e60cbbcd32d58559f3a2123ad5e"
+  },
+  "focused_evidence": "101 native checks plus independent source/execution and wiring delta review",
+  "pending": "Updated private prefix, feasibility measurement, affected normal build and fullTask18 performance acceptance"
+}

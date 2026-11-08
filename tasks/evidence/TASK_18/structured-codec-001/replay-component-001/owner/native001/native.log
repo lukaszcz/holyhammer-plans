@@ -1,0 +1,215 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+<<HOL message: Created theory "task17_codec_fixture">>
+codec fixture: colliding atoms preserve keys, tree and quotas ...            [32m[1mOK[0m
+codec fixture: colliding recipes preserve keys, tree and quotas ...          [32m[1mOK[0m
+codec fixture: native hashes retain byte/step charges and slots ...          [32m[1mOK[0m
+codec fixture: native/chunked exact comparison and charges ...               [32m[1mOK[0m
+codec fixture: chunk budget and interruption recover hooks ...               [32m[1mOK[0m
+codec fixture: sequence frames match original bytes ...                      [32m[1mOK[0m
+codec fixture: sequence quota and interruption recover ...                   [32m[1mOK[0m
+codec fixture: frame parser matches old outcomes and quotas ...              [32m[1mOK[0m
+codec fixture: spans match owned outcomes and byte debits ...                [32m[1mOK[0m
+codec fixture: spans cannot consume following owner frames ...               [32m[1mOK[0m
+codec fixture: invalid span ranges reject before arithmetic ...              [32m[1mOK[0m
+codec fixture: shared decimal nat/slices match frozen scanner ...            [32m[1mOK[0m
+codec fixture: decimal overflow precedes malformed suffix ...                [32m[1mOK[0m
+codec fixture: feature integers match signed scanner outcomes ...            [32m[1mOK[0m
+codec fixture: feature integer boundaries retain exact errors ...            [32m[1mOK[0m
+codec fixture: direct row words match frozen reader and windows ...          [32m[1mOK[0m
+codec fixture: numeric row slices preserve signed scalar results ...         [32m[1mOK[0m
+codec fixture: row bounds precede numeric overflow and suffixes ...          [32m[1mOK[0m
+codec fixture: direct scalar Interrupt preserves cursor handoff ...          [32m[1mOK[0m
+codec fixture: positive certified activation ...                             [32m[1mOK[0m
+codec fixture: eligible anonymous goal validates once ...                    [32m[1mOK[0m
+codec fixture: combined pass checks both descriptor arities ...              [32m[1mOK[0m
+codec fixture: combined goal obeys bounded work ...                          [32m[1mOK[0m
+codec fixture: live type recipes and constant instances validate once ...    [32m[1mOK[0m
+codec fixture: neutral goals construct no native cache ...                   [32m[1mOK[0m
+codec fixture: constant validation precharges unfolded cached type work ...  [32m[1mOK[0m
+codec fixture: shared edges retain old logical debit ...                     [32m[1mOK[0m
+codec fixture: prepaid types obey exact expansion bound ...                  [32m[1mOK[0m
+codec fixture: shared type expansion rejects before matching ...             [32m[1mOK[0m
+codec fixture: cancelled native construction stays local ...                 [32m[1mOK[0m
+codec fixture: failed native construction publishes no state ...             [32m[1mOK[0m
+codec fixture: distinct goals reuse exact live instances ...                 [32m[1mOK[0m
+codec fixture: polymorphic live instances keep exact keys ...                [32m[1mOK[0m
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww">>
+codec fixture: weighted live keys fall back before retention ...             [32m[1mOK[0m
+codec fixture: full live memo uses ordinary construction ...                 [32m[1mOK[0m
+codec fixture: live bookkeeping budget falls back safely ...                 [32m[1mOK[0m
+codec fixture: live fence failure permanently disables reuse ...             [32m[1mOK[0m
+codec fixture: interrupted live memo never escapes its decoder ...           [32m[1mOK[0m
+codec fixture: live constant hits retain unfolded precharge ...              [32m[1mOK[0m
+codec language: truth ...                                                    [32m[1mOK[0m
+codec language: free Boolean ...                                             [32m[1mOK[0m
+codec language: bound identity application ...                               [32m[1mOK[0m
+codec language: forward reference ...                                        [32m[1mOK[0m
+codec language: out of range reference ...                                   [32m[1mOK[0m
+codec language: noncanonical reference ...                                   [32m[1mOK[0m
+codec language: negative reference ...                                       [32m[1mOK[0m
+codec language: type sort ...                                                [32m[1mOK[0m
+codec language: term sort ...                                                [32m[1mOK[0m
+codec language: duplicate recipe ...                                         [32m[1mOK[0m
+codec language: unreachable recipe ...                                       [32m[1mOK[0m
+codec language: hypothesis order ...                                         [32m[1mOK[0m
+codec language: duplicate hypothesis ...                                     [32m[1mOK[0m
+codec language: node postorder ...                                           [32m[1mOK[0m
+codec language: nonBoolean root ...                                          [32m[1mOK[0m
+codec language: nonfunction application ...                                  [32m[1mOK[0m
+codec language: domain mismatch ...                                          [32m[1mOK[0m
+codec language: unbound index ...                                            [32m[1mOK[0m
+codec language: mistyped bound index ...                                     [32m[1mOK[0m
+codec language: inconsistent arity ...                                       [32m[1mOK[0m
+codec language: unknown free-only type ...                                   [32m[1mOK[0m
+codec language: empty type theory ...                                        [32m[1mOK[0m
+codec language: empty type name ...                                          [32m[1mOK[0m
+codec language: unknown constant ...                                         [32m[1mOK[0m
+codec language: empty constant theory ...                                    [32m[1mOK[0m
+codec language: empty constant name ...                                      [32m[1mOK[0m
+codec language: invalid polymorphic instance ...                             [32m[1mOK[0m
+codec language: node shape ...                                               [32m[1mOK[0m
+codec language: root integer ...                                             [32m[1mOK[0m
+codec language: frame syntax ...                                             [32m[1mOK[0m
+codec fixture: live hits retain malformed-goal error ordering ...            [32m[1mOK[0m
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "">>
+codec language: kernel goals match corrected roundtrip oracle ...            [32m[1mOK[0m
+codec fixture: missing premise then same document activates ...              [32m[1mOK[0m
+codec fixture: saved subject rebinds with checked features ...               [32m[1mOK[0m
+codec fixture: changed saved binding remains inactive ...                    [32m[1mOK[0m
+codec fixture: saved subject and mixed premises stay inactive ...            [32m[1mOK[0m
+codec fixture: earlier available premise cannot activate ...                 [32m[1mOK[0m
+codec fixture: mixed source retains incompatible owner ...                   [32m[1mOK[0m
+codec fixture: fast projection equals forced general path ...                [32m[1mOK[0m
+codec fixture: one-owner projection equals general union ...                 [32m[1mOK[0m
+codec fixture: fast projection has fresh lineage and reset fence ...         [32m[1mOK[0m
+codec fixture: inactive fast projection equals general path ...              [32m[1mOK[0m
+codec fixture: inactive-only owner projection stays empty ...                [32m[1mOK[0m
+codec fixture: cross-witness duplicate provenance retained ...               [32m[1mOK[0m
+codec fixture: shared origin preserves projection representative ...         [32m[1mOK[0m
+codec fixture: inactive owners coexist with active same-key owner ...        [32m[1mOK[0m
+codec fixture: denied certificate retained inactive ...                      [32m[1mOK[0m
+codec fixture: interruption restores codec hooks ...                         [32m[1mOK[0m
+codec fixture: active count aborts are private and recover ...               [32m[1mOK[0m
+codec fixture: grouped exact premise and document counts ...                 [32m[1mOK[0m
+codec fixture: grouped NB ranking survives restore ...                       [32m[1mOK[0m
+codec fixture: prepared restore matches ordinary classification ...          [32m[1mOK[0m
+codec fixture: prepared restore retains full binding availability ...        [32m[1mOK[0m
+codec fixture: prepared inactive reactivation matches ordinary ...           [32m[1mOK[0m
+codec fixture: source count cache matches immutable updates ...              [32m[1mOK[0m
+codec fixture: checked rebound IDs preserve exact restore ...                [32m[1mOK[0m
+codec fixture: count cache preserves mixed/inactive projection ...           [32m[1mOK[0m
+codec fixture: source IDs meet in exact canonical count rows ...             [32m[1mOK[0m
+codec fixture: rebound source aliases keep authoritative IDs ...             [32m[1mOK[0m
+codec fixture: cached rebound keeps exact unique ID limit ...                [32m[1mOK[0m
+codec fixture: checked rebound retains exact collision rejection ...         [32m[1mOK[0m
+codec fixture: rebound cache cancellation is private and recovers ...        [32m[1mOK[0m
+codec fixture: count cache preserves cross-owner exact aliases ...           [32m[1mOK[0m
+codec fixture: count cache retains add quota failure and recovery ...        [32m[1mOK[0m
+codec fixture: staged DF matches persistent document lifecycle ...           [32m[1mOK[0m
+codec fixture: staged DF preserves ordered per-feature debits ...            [32m[1mOK[0m
+codec fixture: staged DF preserves inactive and pure-only rows ...           [32m[1mOK[0m
+codec fixture: staged DF retains ordinary recontext and refresh ...          [32m[1mOK[0m
+codec fixture: staged DF preserves cross-owner document union ...            [32m[1mOK[0m
+codec fixture: partial staged DF errors and Interrupt recover ...            [32m[1mOK[0m
+codec fixture: staged DF retains exact restore-work boundary ...             [32m[1mOK[0m
+codec fixture: DF staging follows ordinary add admission ...                 [32m[1mOK[0m
+codec fixture: prepared partial restore failures remain private ...          [32m[1mOK[0m
+codec fixture: single-owner encoder matches general bytes ...                [32m[1mOK[0m
+codec fixture: exact representative survives both projections ...            [32m[1mOK[0m
+codec fixture: whole-wire scan budget and final encode bound ...             [32m[1mOK[0m
+codec fixture: incidence credit is shared and wire bounded ...               [32m[1mOK[0m
+codec fixture: scan-budget exception restores hooks ...                      [32m[1mOK[0m
+codec fixture: mixed premises retain neutral validation ...                  [32m[1mOK[0m
+codec fixture: valid CRC, invalid or duplicate references ...                [32m[1mOK[0m
+codec fixture: row readers preserve full restore and debit order ...         [32m[1mOK[0m
+codec fixture: repeated row fields retain validation precedence ...          [32m[1mOK[0m
+codec fixture: direct row readers retain exact restore budget ...            [32m[1mOK[0m
+codec fixture: new and repeated numeric row Interrupt recovers ...           [32m[1mOK[0m
+codec fixture: encoder bytes agree at observation quota ...                  [32m[1mOK[0m
+codec fixture: duplicate and provenance at observation quota ...             [32m[1mOK[0m
+codec fixture: ordinary context cannot issue authority ...                   [32m[1mOK[0m
+codec fixture: fresh ordinary context promotes ...                           [32m[1mOK[0m
+codec fixture: extension preserves promotion eligibility ...                 [32m[1mOK[0m
+codec fixture: restore rejects old ordinary promotion ...                    [32m[1mOK[0m
+codec fixture: witnessed rebase permits promotion ...                        [32m[1mOK[0m
+codec fixture: cross-command extensions cannot issue early ...               [32m[1mOK[0m
+codec fixture: pending context cannot promote before commit ...              [32m[1mOK[0m
+codec fixture: pending extension promotes after commit ...                   [32m[1mOK[0m
+codec fixture: cross-command extensions survive commit ...                   [32m[1mOK[0m
+codec fixture: fresh context can capture authority ...                       [32m[1mOK[0m
+codec fixture: mutate and restore invalidates capture fence ...              [32m[1mOK[0m
+codec fixture: extension cannot refresh a stale authority ...                [32m[1mOK[0m
+codec fixture: witnessed rebase establishes new fence ...                    [32m[1mOK[0m
+codec fixture: actual namespace rebind invalidates authority ...             [32m[1mOK[0m
+codec fixture: context extension cannot launder namespace drift ...          [32m[1mOK[0m
+codec fixture: ABA context initially authorizes ...                          [32m[1mOK[0m
+codec fixture: observed namespace ABA invalidates authority ...              [32m[1mOK[0m
+codec fixture: collision owner initially active ...                          [32m[1mOK[0m
+codec fixture: invalid fence defeats compatibility collision ...             [32m[1mOK[0m
+codec fixture: unavailable premise keeps missing symbol inactive ...         [32m[1mOK[0m
+codec fixture: active rebind rejects absent kernel symbol ...                [32m[1mOK[0m
+codec fixture: native cache cannot bypass context fence ...                  [32m[1mOK[0m
+codec fixture: combined validation fences context mutation ...               [32m[1mOK[0m
+codec fixture: prepared classification retains final context fence ...       [32m[1mOK[0m
+codec fixture: shared live validation preserves decoded state ...            [32m[1mOK[0m
+codec fixture: a live hit cannot hide context restoration ...                [32m[1mOK[0m
+codec identity reuse: same descriptor matches direct target ...              [32m[1mOK[0m
+codec identity reuse: changed descriptor reconstructs keys ...               [32m[1mOK[0m
+codec identity reuse: unavailable saved subject remains inactive ...         [32m[1mOK[0m
+codec identity reuse: changed saved identity remains inactive ...            [32m[1mOK[0m
+codec identity reuse: changed schema cannot reuse source keys ...            [32m[1mOK[0m
+codec identity reuse: same descriptor still needs authority ...              [32m[1mOK[0m
+codec identity reuse: malformed subjects retain exact errors ...             [32m[1mOK[0m
+codec premise proofs: per-ID reuse survives 4096-goal saturation ...         [32m[1mOK[0m
+codec premise proofs: changed descriptor retains target pass ...             [32m[1mOK[0m
+codec premise proofs: subject-only identity uses fallback ...                [32m[1mOK[0m
+codec premise proofs: same descriptor still matches full identity ...        [32m[1mOK[0m
+codec premise proofs: later malformed source keeps exact error ...           [32m[1mOK[0m
+codec premise proofs: restore resource limit and recovery remain ...         [32m[1mOK[0m
+codec document spans: offset hashes match exact feature hash ...             [32m[1mOK[0m
+codec document spans: distinct binary atoms retain hash collision ...        [32m[1mOK[0m
+codec document spans: owned parser results and all debits match ...          [32m[1mOK[0m
+codec document spans: raw count includes colliding features ...              [32m[1mOK[0m
+codec document spans: malformed precedence and debits match ...              [32m[1mOK[0m
+codec document spans: expanded resource boundaries match ...                 [32m[1mOK[0m
+codec document spans: step and scan resource boundaries match ...            [32m[1mOK[0m
+codec document spans: interrupted comparisons retain exact trace ...         [32m[1mOK[0m
+codec document spans: unavailable records reject malformed source ...        [32m[1mOK[0m
+codec feature hash: exact hits are local to each factory ...                 [32m[1mOK[0m
+codec feature hash: colliding atoms keep separate exact keys ...             [32m[1mOK[0m
+codec feature hash: entry and owned-byte caps retain old hits ...            [32m[1mOK[0m
+codec feature hash: 4096-byte atoms cache and larger ones bypass ...         [32m[1mOK[0m
+codec feature hash: private budget and interruption fall back ...            [32m[1mOK[0m
+codec feature hash: warm hits preserve results and raw counts ...            [32m[1mOK[0m
+codec feature hash: warm errors and public debits stay exact ...             [32m[1mOK[0m
+codec feature hash: decoded state matches fresh plain hashing ...            [32m[1mOK[0m
+codec premise membership: pure and provenance stay exact ...                 [32m[1mOK[0m
+codec premise membership: descriptor aliases share exact IDs ...             [32m[1mOK[0m
+codec premise membership: inactive selections match legacy ...               [32m[1mOK[0m
+codec premise membership: reactivation retains full state ...                [32m[1mOK[0m
+codec premise membership: payload quota boundary stays exact ...             [32m[1mOK[0m
+codec premise membership: partial aborts remain private ...                  [32m[1mOK[0m
+codec premise membership: explicit restore debits stay exact ...             [32m[1mOK[0m
+<<HOL warning: Type.mk_vartype: non-standard syntax: "budget">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "budget">>
+codec live budget: bounded input scales past old fixed cap ...               [32m[1mOK[0m
+<<HOL warning: Type.mk_vartype: non-standard syntax: "budget">>
+codec live budget: explicit old and zero caps still fall back ...            [32m[1mOK[0m
+codec live budget: all mandatory public debits stay exact ...                [32m[1mOK[0m
+codec live budget: exact public index bound is unchanged ...                 [32m[1mOK[0m
+codec live budget: exact public expansion bound is unchanged ...             [32m[1mOK[0m
+codec live budget: private-step Interrupt aborts and recovers ...            [32m[1mOK[0m
+<<HOL warning: Type.mk_vartype: non-standard syntax: "budget">>
+codec live budget: scaled memo still permanently fences drift ...            [32m[1mOK[0m

@@ -1,0 +1,28 @@
+{
+  "status": "BYTE_EXACT_INVERSE_PASS",
+  "original_body_sha256": "f2e452ec8b5883edad7ab3e0d0b8b13296b8e9a3509e8f69dc6dde7d960c9a3f",
+  "inverse_body_sha256": "f2e452ec8b5883edad7ab3e0d0b8b13296b8e9a3509e8f69dc6dde7d960c9a3f",
+  "body_bytes": 9297,
+  "substitutions": [
+    {
+      "from": "Vector.length strings",
+      "to": "source_id_count",
+      "count": 1
+    },
+    {
+      "from": "!rebound_next",
+      "to": "rebound_id_count",
+      "count": 1
+    },
+    {
+      "from": "!rebound_intern",
+      "to": "rebound_intern",
+      "count": 1
+    }
+  ],
+  "current_calls_removed": 2,
+  "other_body_changes": 0,
+  "source_id_count_domain": "effective count-row source IDs",
+  "rebound_id_count_domain": "all-premise canonical membership IDs",
+  "rebound_intern": "same exact ordered canonical identity map"
+}
