@@ -1,0 +1,13 @@
+{
+  "status": "NOT_STARTED_KNOWN_SOURCE_BLOCKER",
+  "actual_native_started": false,
+  "actual_exit_code": null,
+  "actual_pid_or_session": null,
+  "reason": "Independent source review identified missing atom_span before the exec_command native launch; STARTED had been prepared but no process was launched. Preserve planned command/pins; no blind execution of known unbound source.",
+  "native_lane": "Released immediately when pre-launch blocker arrived",
+  "recorded_utc": "2026-11-08T20:37:12.058411+00:00",
+  "STARTED_sha256": "f886ae12247ce7ffb12aeafe8c025821b9b760564cad8792c72c13f4c12bfef6",
+  "frozen_SOURCE_sha256": "539c0924cdc020d4f3eb014516aef30c6d5882ba1097ce13e4aa42145f32b4e5",
+  "no_stage_or_output_created": true,
+  "no_A_mutations": true
+}

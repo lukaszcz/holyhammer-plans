@@ -385,8 +385,20 @@ Review found a missing source helper in source001; it was fixed before any
 native run. Its prepared native001 is explicitly NOT_STARTED, not a failed
 compile. The real native002 exits0 and passes all304; actual stage/readback/
 cleanup evidence remains in the independent repair worktree. All review
-findings are closed. The corrected realistic producer002 is now authorized
-under the same inputs and released prefix; G/M acceptance remains pending. A bounded
+findings are closed. The corrected realistic producer002 passes build/export and publishes E/R/G
+(G4096:12,700,373 bytes), then exits1 at M8192 with
+`Resource "encode v2: comparison work"` under the unchanged200-million
+comparison limit. Its retained failure result is
+`ae7895e804d6122925e6f5ad5d98e9e0669f665709e38d3aaa4e49d8f8ba60e9`;
+M is absent and no candidate009 ran. Independent review verifies the valid
+failure in `encoder-memory-001/V2-PRODUCER-002-EXECUTION-REVIEW.md`.
+A focused scalability repair in `task18-index-scaling` will add full-hash
+hints and bounded adaptive buckets to the exact ID index, keeping equality,
+memory and work limits unchanged. The original encoder-memory worktree and
+branch were removed after123 finite records/4,821,975 bytes were retained and
+read back (`encoder-memory-001/component-001/`). Only immutable replay paths
+remain. Producer003 preparation changes only epoch paths; no new native run
+or M acceptance is claimed. A bounded
 read-only accounting of actual R reports parse retained4,669,462 bytes,
 peak4,718,686 bytes; it does not establish G/M fit. Evidence:
 `encoder-memory-001/`. No new corpus or qualification framework is introduced.

@@ -1,0 +1,20 @@
+{
+  "status": "RETENTION_READY_NO_GIT_MUTATION",
+  "file_count": 123,
+  "regular_files": 122,
+  "symlinks": 1,
+  "bytes": 4821975,
+  "runtime_copied": false,
+  "all_retained_bytes_read_back_and_source_rechecked": true,
+  "retained_payload_write_bits_removed": true,
+  "native001_explicit_NOT_STARTED_preserved": true,
+  "native002_full_stage_and_metadata_preserved": true,
+  "applicable_AGENTS_link_and_CLAUDE_target_preserved": true,
+  "original_worktree_present": true,
+  "replay_mode": "Only after root removal, exact immutable original-path hardlinks and one AGENTS symlink; no.git/full checkout/historicaltmp recreation",
+  "pins": {
+    "RELOCATION.json": "2ab3ebf87cfff52b7ca362a45f024f43deb786da657efea66395db31b99b41a4",
+    "restore_paths.py": "dda35675a9df6320225dd998bc2b61b9258d4815077bb6d9d243c3f8717e9a8c",
+    "REMOVE-AND-RESTORE.txt": "a65575ad9b2f9c83de2e02ddcb1a1e05ec1acb06d47a7a4b5db54ee4b279c526"
+  }
+}
