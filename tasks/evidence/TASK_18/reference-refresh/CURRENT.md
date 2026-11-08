@@ -310,7 +310,16 @@ isolated worktree. Its concrete design passes independent architecture review
 identities once, retains the legacy import/retained-byte path, and preflights
 exact logical expansion quotas through a versioned outer envelope. Its default
 writer remains unchanged until compatibility coverage passes. Architecture
-approval is not source, execution or performance acceptance.
+approval is not source, execution or performance acceptance. The fixed first
+compiler/V1 checkpoint passes195/195 unchanged legacy checks and independent
+review (`structured-codec-001/CHECKPOINT-001-REVIEW.md`); v2 certificate,
+preflight and admission integration remain under implementation.
+
+A separate first-ranking repair reuses MaSh's immutable captured inventory
+and statures for MePo through an exactly qualified private seed. Its source
+is isolated in `task18-mepo-seed`; typed MePo construction, freshness,
+ranking and standalone MePo behavior remain required. No timing result or
+acceptance exists for that change.
 
 The functional aggregate passes for its recorded source/runtime. Numerical
 acceptance remains unsatisfied; TASK18 and its successor tasks are not done.
