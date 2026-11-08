@@ -304,7 +304,12 @@ scopes fall from3857857 to1988822 while ordinary scopes remain279.
 This single diagnostic is not full latency acceptance. Evidence:
 `task18-lifecycle/.agent-files/task18-candidate-diagnostic-008/` and
 `current-M-after-batch-005/`. Normal build/workflow and numerical gates
-remain pending.
+remain pending. Before any future overwrite, the exact ten normal005 runtime
+outputs (109,341,671 bytes) were compressed into its
+`runtime-final.tar.gz` (22,259,159 bytes, SHA256
+`c60e6a874897e29d51a0b96bfaa4604768e9225807906a891f299e302bf1a62a`).
+All ten archive members and unchanged originals pass independent readback
+review (`structured-codec-001/NORMAL005-PRESERVATION-REVIEW.md`).
 
 M005 measures A92's independently reviewed membership and private-budget
 fixes using the existing qualified reader prefix and unchanged fixed workload.
@@ -367,8 +372,12 @@ R1024 (3,140,404 bytes) were published, with G/M absent. Exact failure result:
 The failure remains frozen, no retry or M diagnostic ran. Independent source
 inspection identified duplicate retained structural keys in writer planning;
 a bounded memory repair is being designed under the unchanged workload,
-wire/semantic/work quotas and32MiB scratch ceiling. No new corpus or
-qualification framework is introduced.
+wire/semantic/work quotas and32MiB scratch ceiling. The independent repair
+worktree is `task18-encoder-memory`; writer/layout indexes will reference
+shared typed records by ID, with exact fallback and bounded scratch. A bounded
+read-only accounting of actual R reports parse retained4,669,462 bytes,
+peak4,718,686 bytes; it does not establish G/M fit. Evidence:
+`encoder-memory-001/`. No new corpus or qualification framework is introduced.
 The codec worktree/branch were removed after344 declared evidence/source files
 (14,765,078 bytes) were retained and read back in
 `structured-codec-001/structured-component-001/`; only immutable replay
