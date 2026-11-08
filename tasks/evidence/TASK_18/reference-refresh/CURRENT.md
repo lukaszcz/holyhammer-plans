@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`5b1f827887`, including the reviewed reader/observer batch (`952ebea4ae`),
+`017d5236d2`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -392,13 +392,25 @@ comparison limit. Its retained failure result is
 `ae7895e804d6122925e6f5ad5d98e9e0669f665709e38d3aaa4e49d8f8ba60e9`;
 M is absent and no candidate009 ran. Independent review verifies the valid
 failure in `encoder-memory-001/V2-PRODUCER-002-EXECUTION-REVIEW.md`.
-A focused scalability repair in `task18-index-scaling` will add full-hash
-hints and bounded adaptive buckets to the exact ID index, keeping equality,
-memory and work limits unchanged. The original encoder-memory worktree and
+The focused scalability repair adds full-hash hints and bounded adaptive
+buckets to the exact ID index, keeping equality,32MiB scratch and200-million
+comparison limits unchanged. It is integrated as `017d5236d2` after independent
+source/execution review and306 actual passing checks, preserving all304 prior
+ordered labels and adding real hash-filter/growth/failed-resize/Interrupt
+coverage. Product is
+`b1462b0777541b3736466722a66f2a34507f1123fbdd24299e7c7e73a0d97ef0`;
+execution result is
+`4351b32c30e82ed3255ee8d3827a003cdec7a442f7a018c958213a03e6241292`.
+The two new fixture selector typos were corrected before execution, retaining
+both fixture epochs. A grouped-pattern issue in a live product draft was
+fixed before its first source freeze; that frozen helper was correct.
+Evidence: `index-scaling-001/`. Corrected producer003 is building from the
+final committed source under the same inputs and released prefix. The original encoder-memory worktree and
 branch were removed after123 finite records/4,821,975 bytes were retained and
 read back (`encoder-memory-001/component-001/`). Only immutable replay paths
-remain. Producer003 preparation changes only epoch paths; no new native run
-or M acceptance is claimed. A bounded
+remain. Producer003 preparation changes only epoch paths. Its current
+execution is a new attempt after the source repair, not a retry of failed002;
+full M and numerical acceptance remain pending. A bounded
 read-only accounting of actual R reports parse retained4,669,462 bytes,
 peak4,718,686 bytes; it does not establish G/M fit. Evidence:
 `encoder-memory-001/`. No new corpus or qualification framework is introduced.
