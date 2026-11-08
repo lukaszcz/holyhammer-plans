@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`c28ea7724e`, including the reviewed reader/observer batch (`952ebea4ae`),
+`bce9f1a62a`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -350,9 +350,19 @@ fact universe, and the unchanged rank assertion passes. Both executions remain
 retained. The final public result is
 `98d85ce47810007088e2f612e89614e06d336ef70e3ac835d57284f9f9fcd643`;
 independent execution review approves that functional scope in
-`structured-codec-001/PUBLIC-EXECUTION-REVIEW.md`. Integration with the captured
-metadata prefix, the public default V2 writer and realistic-state performance
-remain pending. No timing gain or TASK18 completion is claimed. The encoder
+`structured-codec-001/PUBLIC-EXECUTION-REVIEW.md`. The exact disjoint merge with the captured metadata prefix is integrated as
+`64775d0668`; its independent byteproof is in
+`structured-codec-001/merge-capture-001/`. The default public writer now uses
+V2, and new owners inherit their retained container's format, as
+`bce9f1a62a`. Independent source/execution review approves all298 checks:
+the previous294 ordered labels plus actual public default/roundtrip,
+V2 load-learn-save, retained V1 new-owner learning and V2 reset/relearning.
+Result `62a8b91c171fb88a628200f15bbc1a636c230e9bacd0820208fe718900d9d4d9`
+retains the actual staged compiler sources and load metadata. The same fixed
+8192-observation producer is running in a fresh output epoch with the released
+reader prefix; no new corpus or qualification framework is introduced.
+Realistic-state performance remains pending. No timing gain or TASK18
+completion is claimed. The encoder
 component passes202 checks (195 legacy plus seven encoder) and independent
 source/execution review; its exact fragment is integrated in the isolated
 codec worktree. Its detached implementation worktree was removed after63

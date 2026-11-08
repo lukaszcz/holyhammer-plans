@@ -1,0 +1,48 @@
+{
+  "status": "CLEAN_DISJOINT_MERGE_REVIEWED_NO_A_EDITS",
+  "A_revision": "c28ea7724e588affb1db70a860fb7408e2949f37",
+  "merge_command": [
+    "git",
+    "merge-file",
+    "-p",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/baseline/src/holyhammer/hhLearnDelta.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/src/holyhammer/hhLearnDelta.sml"
+  ],
+  "merge_exit_code": 0,
+  "input_sha256": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/.agent-files/structured-codec-001/baseline/src/holyhammer/hhLearnDelta.sml": "c2e3ec7023c945af833eeb8e7e629c36b57cf3c89c54720ec20e8c5d9b814ab0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-codec/src/holyhammer/hhLearnDelta.sml": "f5b7c53f2e3e8a67e7fe2a1e0a55090c6b26715287927d454af5c6ab372a2898",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sig": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+  },
+  "boundary_marker": "structure Codec =\nstruct\n",
+  "A_prefix_preserved_byte_exact": true,
+  "A_suffix_equals_baseline_byte_exact": true,
+  "V2_prefix_equals_baseline_byte_exact": true,
+  "V2_suffix_preserved_byte_exact": true,
+  "merged_equals_A_prefix_plus_V2_suffix_byte_exact": true,
+  "merged_sha256": "a959f782861c7c0744f9aa6b532e54d123188b3e5789a531efe477ff51a3bed6",
+  "current_A_signature_preserved": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sig",
+    "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+  },
+  "fixtures": {
+    "delta-codec-test/run.sh": {
+      "A_equals_baseline": true,
+      "A_sha256": "8612b4182b384f00e00dcf6cc4ee0d7d4670b5e4dd04e7b9a70aefed3adad420",
+      "baseline_sha256": "8612b4182b384f00e00dcf6cc4ee0d7d4670b5e4dd04e7b9a70aefed3adad420",
+      "approved_V2_sha256": "ad1a3e7c3e0994bbc76ee8974e75292588fdf501e2f7a76c50581ef44e81ba90"
+    },
+    "delta-codec-test/selftest.sml": {
+      "A_equals_baseline": true,
+      "A_sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+      "baseline_sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+      "approved_V2_sha256": "7c28a85f77ace417d1071158d68bdc2416082b3e7f8ddb2338bcfa9d4a5a63a9"
+    }
+  },
+  "input_readback_unchanged": true,
+  "A_files_written": false,
+  "native_execution": false,
+  "note": "Root may install merged hhLearnDelta.sml plus exact approved V2 run.sh/selftest.sml; retain current A hhLearnDelta.sig."
+}
