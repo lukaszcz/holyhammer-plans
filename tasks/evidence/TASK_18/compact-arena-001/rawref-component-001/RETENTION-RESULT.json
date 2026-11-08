@@ -1,0 +1,18 @@
+{
+  "status": "RETENTION_VERIFIED_READY_AUTHORIZED_REMOVAL",
+  "files": 24,
+  "bytes": 1148207,
+  "readback_all_exact": true,
+  "frozen_SOURCE_sha256": "a844b17eee02ece37c706b0bfd3b7d11c1a3600948816f5608336ec75fe9d9db",
+  "independent_BASE_sha256": "8b5f0004800353f4edc6559f53be5e09c1a6627dc0bb01693c5f2c3dbd7e51dd",
+  "original_production_patch_sha256": "bb4b01e3cd92674c8589ff1d4dbf87b2c85f4f6dc1927c96d85fc710e4100975",
+  "current_A_HEAD": "43140287cb2397ea1c3820e8f4218c7d6a853816",
+  "current_A_D_sha256": "36983be56ed92ba555f708864a38cf4e81cb23c059ef0647faaec2e9de19a4e0",
+  "relocation_sha256": "c25c89ba8cbc7e5e1b43ac7627c4b8285af9bbabbf5e055ba813640213ffc91b",
+  "restore_helper_sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+  "runtime_or_checkout_copy": false,
+  "native_executed": false,
+  "root_removal_authorized": true,
+  "worktree_removed": false,
+  "initial_precheck_note": "Mixed MAIN-relative and component-relative SOURCE keys required corrected resolution; first precheck stopped before any payload copy or removal."
+}

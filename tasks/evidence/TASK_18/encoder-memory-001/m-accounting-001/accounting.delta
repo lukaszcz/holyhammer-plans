@@ -1,0 +1,109 @@
+--- original/r_parse_scratch.py
++++ M/m_parse_scratch.py
+@@ -1,4 +1,4 @@
+-"""Layout/charged-scratch walk of one already-public-validated R owner.
++"""Layout/charged-scratch walk of the retained diagnostic M wire.
+ 
+ This is not a semantic validator, qualification, heap measurement or profiler.
+ It mirrors V2Syntax.parse reserve/release order without materializing tables.
+@@ -11,13 +11,11 @@
+ MAIN = Path('/home/lukasz/work/HOL/worktrees/holyhammer')
+ A = MAIN / '.agent-files/task18-lifecycle'
+ HERE = Path(__file__).resolve().parent
+-INPUT = A / '.agent-files/task18-v2-producer-001/materials/states/R.delta'
+-COUNTS = MAIN / ('.agent-files/tasks/evidence/TASK_18/structured-codec-001/'
+-                 'producer-scratch-analysis-001/R-COUNTS.json')
++INPUT = A / '.agent-files/task18-v2-producer-005/materials/states/M.rejected-wire'
+ data = INPUT.read_bytes()
+ digest = hashlib.sha256(data).hexdigest()
+-assert digest == ('106c49030571797f1887d44ad5dc6aca15'
+-                  'b59093a754a0c01e12948891a49bf8')
++assert digest == ('6785fa0b206d2f11756e47d2941537d65'
++                  '0f6ec412e061c1bc83eb64f899db883')
+ assert data[:8] == b'HHDLTA02'
+ word = lambda pos: int.from_bytes(data[pos:pos+4], 'big')
+ assert word(8) == len(data)-20 and word(12) == 1 and word(16) == 1
+@@ -29,14 +27,18 @@
+ 
+ live = peak = 0
+ peak_at = None
++first_failure = None
+ charges = Counter()
+ counts = Counter()
+ snapshots = []
+ 
+ 
+ def reserve(n, label):
+-    global live, peak, peak_at
+-    assert 0 <= n <= 33554432-live
++    global live, peak, peak_at, first_failure
++    assert n >= 0
++    if first_failure is None and n > 33554432-live:
++        first_failure = dict(label=label, position=pos, retained_before=live,
++                             requested=n, would_be=live+n, limit=33554432)
+     live += n
+     charges[label] += n
+     if live > peak:
+@@ -169,26 +171,52 @@
+ 
+ table('rows', row)
+ assert pos == stop
+-prior = json.loads(COUNTS.read_text())
+-assert all(counts[k] == v for k, v in prior['counts'].items())
+-assert live == prior['parser_retained_charge_total']
+ source = A / 'src/holyhammer/hhLearnDelta.sml'
++old_source = A / ('.agent-files/task18-v2-producer-001/'
++                  'consumed-modules/hhLearnDelta.sml')
++def parse_slice(path):
++    text = path.read_text()
++    start = text.index('    fun checksum_view meter')
++    stop = text.index('    fun materializer meter', start)
++    return text[start:stop].encode()
++assert parse_slice(source) == parse_slice(old_source)
++function_sha = hashlib.sha256(parse_slice(source)).hexdigest()
++mark_cells = counts['types'] + counts['terms']
++cache_cells = counts['goals'] + counts['bindings'] + counts['documents']
++materializer_phases = []
++material_live = live
++for label, cells in [('epoch_marks', mark_cells),
++                     ('text_caches', cache_cells),
++                     ('length_caches', cache_cells)]:
++    amount = 32*cells+32
++    materializer_phases.append(dict(label=label, retained_before=material_live,
++        requested=amount, would_be=material_live+amount,
++        fits=amount <= 33554432-material_live))
++    material_live += amount
+ result = dict(
+     input=str(INPUT), sha256=digest, wire_bytes=len(data),
+     source=str(source), source_sha256=hashlib.sha256(
+         source.read_bytes()).hexdigest(),
+-    prior_counts=str(COUNTS), counts=dict(counts),
++    counts=dict(counts),
+     retained_charge_bytes=live, peak_charge_bytes=peak,
+     peak_at=peak_at, table_snapshots=snapshots,
+     net_charges_by_site=dict(charges), limit=33554432,
+     scope='Exact current V2Syntax.parse meter charges, first/only owner. '
+           'Excludes later prepare/materializer/certificates and actual heap.',
+-    extrapolation={
+-        'G4096_naive_4x_R_peak': peak*4,
+-        'M8192_naive_8x_R_peak': peak*8,
+-        'warning': 'Linear scenarios only, not actual G/M counts or bounds. '
+-                   'Shared atoms/types/terms can grow sublinearly; refs vary.'})
+-target = HERE / 'R-PARSE-SCRATCH.json'
++    raw_parse_fits=first_failure is None,
++    first_raw_parse_failure=first_failure,
++    parse_function_identity_sha256=function_sha,
++    old_source=str(old_source),
++    materializer_fixed_formula=32*mark_cells+64*cache_cells,
++    materializer_cells_header_bytes=96,
++    materializer_fixed_total=32*mark_cells+64*cache_cells+96,
++    materializer_phases=materializer_phases,
++    first_materializer_failure=next((x for x in materializer_phases
++                                    if not x['fits']), None),
++    scope_note='Charge model only. If a guard is crossed, later totals are '
++               'hypothetical accounting, not an executed parser trace. '
++               'Materializer phases exclude all later dynamic allocations.')
++target = HERE / 'M-PARSE-SCRATCH.json'
+ with target.open('x') as stream:
+     json.dump(result, stream, indent=2)
+     stream.write('\n')

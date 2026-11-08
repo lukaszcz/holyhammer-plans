@@ -1,0 +1,197 @@
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2074,7 +2074,9 @@
+     type goal = {hypotheses:int vector,conclusion:int}
+     type binding = {descriptor:int,name:int,goal:int}
+     datatype subject = Anonymous of int | Saved of int
+-    type document = {descriptor:int,subject:subject,raw:int vector,
++    datatype refs = OwnedRefs of int vector
++      | WireRefs of {owner:string,start:int,count:int}
++    type document = {descriptor:int,subject:subject,raw:refs,
+                      features:int vector}
+     type row = {document:int,premises:int vector,origins:int vector,
+                 representative:int,bytes:int,incidences:int}
+@@ -2152,6 +2154,30 @@
+     in if count < 0 orelse n > IntInf.fromInt scratch_limit then
+          raise CodecFailure (Resource "v2 scratch")
+        else reserve meter (IntInf.toInt n) end
++    (* A parser-created wire view is retained only after every reference and
++       ordering check. Fixed-width reads need no per-reference allocation. *)
++    fun refs_length (OwnedRefs values) = Vector.length values
++      | refs_length (WireRefs {count,...}) = count
++    fun refs_sub meter values i = let
++      val _ = step meter ()
++    in case values of OwnedRefs owned => Vector.sub(owned,i)
++      | WireRefs {owner,start,count} =>
++          if i<0 orelse i>=count then raise Subscript else let
++            val offset=start+4*i
++            fun byte j = Char.ord(String.sub(owner,offset+j))
++          in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++    end
++    fun refs_foldl meter f initial values = let
++      val count=refs_length values
++      fun loop i result = if i=count then result else
++        loop (i+1) (f (refs_sub meter values i,result))
++    in loop 0 initial end
++    fun refs_app meter f values =
++      refs_foldl meter (fn (value,()) => f value) () values
++    fun refs_list meter values = let
++      fun loop i result = if i<0 then result else
++        loop (i-1) (refs_sub meter values i::result)
++    in loop (refs_length values-1) [] end
+     (* Full hashes are hints: matching hints still require exact equality.
+        ID coverage is the complete prefix [0,indexed). Misses scan its suffix;
+        absent/evicted buckets scan every authoritative value. *)
+@@ -2406,11 +2432,18 @@
+           compare_int(b,c)=EQUAL
+       | subject_equal _ = false
+     fun document_hash ({descriptor,subject,raw,...}:document) =
+-      numbers (mix(subject_hash subject,descriptor)) raw
++      refs_foldl meter (fn (n,h) => mix(h,n))
++        (mix(subject_hash subject,descriptor)) raw
+     fun document_equal (a:document,b:document) =
+       compare_int(#descriptor a,#descriptor b)=EQUAL andalso
+       subject_equal(#subject a,#subject b) andalso
+-      equal_vector(#raw a,#raw b)
++      let
++        val left= #raw a and right= #raw b
++        val n=refs_length left
++        fun loop i = i=n orelse
++          (compare_int(refs_sub meter left i,refs_sub meter right i)=EQUAL
++           andalso loop (i+1))
++      in n=refs_length right andalso loop 0 end
+     in {descriptors=(descriptor_hash,descriptor_equal),
+         types=(type_hash,type_equal),terms=(term_hash,term_equal),
+         goals=(goal_hash,goal_equal),bindings=(binding_hash,binding_equal),
+@@ -2555,11 +2588,23 @@
+         val d = descriptor_id ()
+         val subject = case u () of 0 => Anonymous (goal_id ())
+           | 1 => Saved (binding_id ()) | _ => raise Fail "v2 subject tag"
+-        val raw = many (#features limits) atom
++        val count = u ()
++        val _ = if count<= #features limits andalso
++          count<=(stop- !position) div 4 then ()
++          else raise CodecFailure (Resource "v2 count")
++        val first = !position
++        val _ = reserve meter 64
++        fun references i previous ordered = if i=count then ordered else let
++          val value=atom ()
++        in references (i+1) value
++          (ordered andalso (i=0 orelse previous<value)) end
++        val raw_ordered = references 0 0 true
+         val features = many (#features limits) signed
+-        val _ = if ordered_vector Int.compare raw andalso
+-          ordered_vector Int.compare features then ()
+-          else raise Fail "v2 features"
++        val _ = if raw_ordered andalso ordered_vector Int.compare features
++          then () else raise Fail "v2 features"
++        (* count was checked against stop before reading every ID; first and
++           4*count remain inside this immutable owner's checked body. *)
++        val raw = WireRefs {owner=owner,start=first,count=count}
+       in {descriptor=d,subject=subject,raw=raw,features=features}:document end
+       val documents = many (#documents limits) document
+       val document_id = ref_to (Vector.length documents)
+@@ -2765,6 +2810,8 @@
+         val {compatibility,...} = descriptor d
+       in sequence_size "saved-premise"
+         [size (atom compatibility),size (atom name),goal_size goal] end)
++      fun refs_map f values = rev
++        (refs_foldl meter (fn (value,acc) => f value::acc) [] values)
+       fun document_size i = memo document_lengths i (fn () => let
+         val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
+         val {compatibility,schema,...} = descriptor d
+@@ -2772,7 +2819,7 @@
+             Anonymous g => sequence_size "anonymous" [goal_size g]
+           | Saved b => sequence_size "saved" [binding_size b]
+         val features_size = sequence_size "features"
+-          (vector_map (size o atom) raw)
++          (refs_map (size o atom) raw)
+       in sequence_size "document" [size (atom compatibility),
+         size (atom schema),subject_size,features_size] end)
+       fun binding_text i = memo binding_texts i (fn () => let
+@@ -2787,7 +2834,7 @@
+         val subject = case subject of
+             Anonymous g => sequence_checked "anonymous" [goal_text g]
+           | Saved b => sequence_checked "saved" [binding_text b]
+-        val features = sequence_checked "features" (vector_map atom raw)
++        val features = sequence_checked "features" (refs_map atom raw)
+       in sequence_checked "document"
+         [atom compatibility,atom schema,subject,features] end)
+     in {goal=goal_text,binding=binding_text,document=document_text,
+@@ -2885,7 +2932,7 @@
+         val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
+       in descriptor d;
+          (case subject of Anonymous g => goal g | Saved b => binding d b);
+-         Vector.app atom raw end)
++         refs_app meter atom raw end)
+       val _ = Vector.app (fn {document=d,premises,origins,...}:row => let
+         val {descriptor=current,...} = Vector.sub(documents,d)
+       in document d; Vector.app (binding current) premises;
+@@ -2969,7 +3016,7 @@
+         val (_,added) = proof (d::vector_list premises) (fn () => ())
+         val _ = if added then () else raise Fail "v2 duplicate proof"
+         val {raw,...} = Vector.sub(documents,d)
+-        val expected = Vector.length raw*Vector.length premises
++        val expected = refs_length raw*Vector.length premises
+         val _ = if n=expected then () else raise Fail "incidences"
+         val _ = check (#incidences limits) (IntInf.fromInt n)
+         val _ = incidences := !incidences+IntInf.fromInt n
+@@ -3357,7 +3404,7 @@
+     val (kh,ke) = #documents keys
+     val documents = table (#documents limits) kh ke
+       (fn {raw,features,...}:V2Syntax.document =>
+-        20+4*Vector.length raw+feature_bytes features)
++        20+4*V2Syntax.refs_length raw+feature_bytes features)
+       document_source state_bytes (fn () => ())
+     val rows = V2Syntax.new_store meter (#observations limits)
+     fun descriptor_compare ((c,s),(d,t)) = case compare_text(c,d) of
+@@ -3554,7 +3601,8 @@
+                 val ids = map atom_span values
+                 val amount = 192+8*(length ids+length features)
+                 val id = #intern documents (size key) amount (fn () =>
+-                  {descriptor=did,subject=subject,raw=Vector.fromList ids,
++                  {descriptor=did,subject=subject,
++                   raw=V2Syntax.OwnedRefs(Vector.fromList ids),
+                     features=Vector.fromList features}:V2Syntax.document)
+                 val prior = #features (#sub documents id)
+                 fun agrees i [] = i=Vector.length prior
+@@ -3747,7 +3795,8 @@
+         (word descriptor;
+          (case subject of V2Syntax.Anonymous g => (word 0; word g)
+            | V2Syntax.Saved b => (word 1; word b));
+-         vector atom raw; vector signed features)
++         word (V2Syntax.refs_length raw);
++         V2Syntax.refs_app meter atom raw; vector signed features)
+       fun row ({document,premises,origins,representative,bytes,incidences}
+           :V2Syntax.row) =
+         (word document; vector word premises; vector atom origins;
+@@ -4091,7 +4140,7 @@
+       in if Array.sub(checked_docs,d) then checked_goal () else let
+         val hashes = unique Int.compare (map (fn i => let val text=atom i
+           in hash_feature {owner=text,start=0,len=size text} end)
+-          (V2Syntax.vector_list raw))
++          (V2Syntax.refs_list meter raw))
+         val _ = if hashes=V2Syntax.vector_list features then () else
+           raise Fail "feature hashes"
+         val _ = checked_goal ()
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -1210,7 +1210,8 @@
+     | term_form (Codec.V2Syntax.Apply _) = 3
+     | term_form (Codec.V2Syntax.Abs _) = 4
+   val raw_features = Vector.foldl
+-    (fn ({raw,...}:Codec.V2Syntax.document,n) => n+Vector.length raw)
++    (fn ({raw,...}:Codec.V2Syntax.document,n) =>
++      n+Codec.V2Syntax.refs_length raw)
+     0 documents
+   val numeric_features = Vector.foldl
+     (fn ({features,...}:Codec.V2Syntax.document,n) => n+Vector.length features)
+@@ -1429,7 +1430,7 @@
+        [{hypotheses=Vector.fromList [],conclusion=0}]),
+      bindings=empty (),
+      documents=table (Vector.fromList [{descriptor=0,subject=V.Anonymous 0,
+-       raw=Vector.fromList [],features=features}]),
++       raw=V.OwnedRefs(Vector.fromList []),features=features}]),
+      rows=empty (),atom_id=fn old => case old of 0 => 1 | 1 => 2 | 2 => 0
+        | _ => raise Fail "fixture atom ID",
+      bytes=bytes,meter=V.new_meter (),close=fn () => closed := !closed+1}

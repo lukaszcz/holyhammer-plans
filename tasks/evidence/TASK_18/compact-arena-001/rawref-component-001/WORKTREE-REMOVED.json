@@ -1,0 +1,85 @@
+{
+  "status": "WORKTREE_AND_BRANCH_REMOVED_IMMUTABLE_HISTORICAL_PATHS_RESTORED",
+  "utc": "2026-11-08T22:07:13.569588+00:00",
+  "root_authorization": "Root explicitly granted own rawrefWT/branch removal and minimal replay after verified retention; no second approval required.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-arena-001/rawref-component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "result": "Verified24; no writes"
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        ".agent-files/task18-rawref-view"
+      ],
+      "sandbox": "default",
+      "exit": 255,
+      "stderr": "error: failed to delete '/home/lukasz/work/HOL/repo/.git/worktrees/task18-rawref-view': Read-only file system",
+      "effect": "Originalworktree path removed, Gitmetadata remained"
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        ".agent-files/task18-rawref-view"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": "",
+      "effect": "Completed exact remainingmetadata cleanup after authorized access"
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-rawref-view"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": "Deleted branch task18-rawref-view (was 4412c61b66)."
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-arena-001/rawref-component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "result": "Verified24; restored immutablehardlinks"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-arena-001/rawref-component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "result": "Verified24; no writes"
+    }
+  ],
+  "files": 24,
+  "bytes": 1148207,
+  "retention_result_sha256": "1d5ddbe5e01ef64af8b4fab47bbdba709b39fafd519b2bff220d2ba062b99cd9",
+  "relocation_sha256": "c25c89ba8cbc7e5e1b43ac7627c4b8285af9bbabbf5e055ba813640213ffc91b",
+  "all_retained_original_bytes_equal": true,
+  "all_restored_paths_hardlink_retained_owner": true,
+  "no_git_at_replay_root": true,
+  "worktree_metadata_absent": true,
+  "branch_absent": true,
+  "A_HEAD_unchanged": "43140287cb2397ea1c3820e8f4218c7d6a853816",
+  "A_D_unchanged_sha256": "36983be56ed92ba555f708864a38cf4e81cb23c059ef0647faaec2e9de19a4e0",
+  "native_executed": false,
+  "runtime_or_corpus_copied": false
+}

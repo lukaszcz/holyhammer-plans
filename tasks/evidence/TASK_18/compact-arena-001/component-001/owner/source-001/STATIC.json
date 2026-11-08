@@ -1,0 +1,15 @@
+{
+  "original306_body_unchanged": true,
+  "new_checks": 6,
+  "expected_total": 312,
+  "sh_n": "PASS",
+  "python_source_transformation": "PASS",
+  "ML_execution": false,
+  "added_lines_under_80": true,
+  "norm_component": "a844b17eee02ece37c706b0bfd3b7d11c1a3600948816f5608336ec75fe9d9db",
+  "norm_hook_only_adaptation": "terms=table terms -> terms=terms",
+  "core": "209b956874cb7c00801175d83e304d73ae6b653e1bcb796f68c05037f32e08e1",
+  "M_fixed_bytes": 29252965,
+  "M_fixed_headroom": 4301467,
+  "M_full_peak_or_fit_proven": false
+}

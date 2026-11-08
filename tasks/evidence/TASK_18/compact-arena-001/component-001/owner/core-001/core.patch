@@ -1,0 +1,470 @@
+--- BASE/src/holyhammer/hhLearnDelta.sml
++++ src/holyhammer/hhLearnDelta.sml
+@@ -2070,6 +2070,15 @@
+     datatype typ = Var of int | Oper of int * int * int vector
+     datatype term = Free of int * int | Bound of int * int
+       | Const of int * int * int | Apply of int * int | Abs of int * int
++    type 'a table_view = {length:int,sub:int -> 'a}
++    fun table_length ({length,...}:'a table_view) = length
++    fun table_sub ({sub,...}:'a table_view,i) = sub i
++    fun owned_table values =
++      {length=Vector.length values,sub=fn i => Vector.sub(values,i)}
++    fun table_appi f (values:'a table_view) = let
++      fun loop i = if i=table_length values then () else
++        (f (i,table_sub(values,i)); loop (i+1))
++    in loop 0 end
+     type descriptor = {compatibility:int,schema:int,witness:int option}
+     type goal = {hypotheses:int vector,conclusion:int}
+     type binding = {descriptor:int,name:int,goal:int}
+@@ -2079,7 +2088,7 @@
+     type row = {document:int,premises:int vector,origins:int vector,
+                 representative:int,bytes:int,incidences:int}
+     type arena = {atoms:string vector,descriptors:descriptor vector,
+-                  types:typ vector,terms:term vector,goals:goal vector,
++                  types:typ vector,terms:term table_view,goals:goal vector,
+                   bindings:binding vector,documents:document vector,
+                   rows:row vector}
+     datatype meter = Meter of
+@@ -2517,24 +2526,49 @@
+       in result end
+       val types = many 4194304 typ
+       val type_id = ref_to (Vector.length types)
+-      val term_next = ref 0
+-      fun term () = let
+-        val _ = reserve meter 64
++      val term_count = u ()
++      val _ = if term_count <= 4194304-Vector.length types andalso
++        term_count <= (stop- !position) div 4 then ()
++        else raise CodecFailure (Resource "v2 count")
++      (* Offsets replace retained term records. Validate every field now;
++         checked access reconstructs only a fixed-size borrowed value. *)
++      val _ = cells meter term_count 8
++      val offsets = Vector.tabulate (term_count,fn next => let
++        val offset = !position
+         val tag = u ()
+-        val result = case tag of
+-            0 => let val n=atom () val t=type_id () in Free(n,t) end
+-          | 1 => let val n=u () val t=type_id () in Bound(n,t) end
+-          | 2 => let val thy=atom () val n=atom () val t=type_id ()
+-            in Const(thy,n,t) end
+-          | 3 => let val f=ref_to (!term_next) ()
+-              val x=ref_to (!term_next) () in Apply(f,x) end
+-          | 4 => let val t=type_id () val b=ref_to (!term_next) ()
+-            in Abs(t,b) end
++        val _ = case tag of
++            0 => (ignore (atom ()); ignore (type_id ()))
++          | 1 => (ignore (u ()); ignore (type_id ()))
++          | 2 => (ignore (atom ()); ignore (atom ()); ignore (type_id ()))
++          | 3 => (ignore (ref_to next ()); ignore (ref_to next ()))
++          | 4 => (ignore (type_id ()); ignore (ref_to next ()))
+           | _ => raise Fail "v2 term tag"
+-        val _ = term_next := !term_next+1
+-      in result end
+-      val terms = many (4194304-Vector.length types) term
+-      val term_id = ref_to (Vector.length terms)
++      in offset end)
++      (* At most one borrowed record per bounded recursive node plus the
++         two operands of an exact index comparison can remain live. This
++         reservation lasts as long as the wire-backed view; getters cannot
++         evict an index whose bucket the comparison is borrowing. *)
++      val _ = reserve meter (64*(Int.min(term_count,4096)+2))
++      fun term_at i = let
++        val _ = reference term_count i
++        val offset = Vector.sub(offsets,i)
++        fun word delta = let
++          val _ = step meter ()
++          val at = offset+delta
++          val a = Char.ord (String.sub(owner,at))
++          val b = Char.ord (String.sub(owner,at+1))
++          val c = Char.ord (String.sub(owner,at+2))
++          val d = Char.ord (String.sub(owner,at+3))
++        in ((a*256+b)*256+c)*256+d end
++      in case word 0 of
++          0 => Free(word 4,word 8)
++        | 1 => Bound(word 4,word 8)
++        | 2 => Const(word 4,word 8,word 12)
++        | 3 => Apply(word 4,word 8)
++        | 4 => Abs(word 4,word 8)
++        | _ => raise CodecFailure (Internal "v2 checked term tag") end
++      val terms = {length=term_count,sub=term_at}:term table_view
++      val term_id = ref_to term_count
+       fun goal () = let
+         val _ = reserve meter 48
+         val hypotheses = many 4194304 term_id
+@@ -2595,23 +2629,25 @@
+         ({atoms,types,terms,goals,bindings,documents,descriptors,...}:arena) =
+     let
+       val output_limit = #output captured_identity_limits
+-      val _ = cells meter (Vector.length types+Vector.length terms) 32
+-      val type_marks = Array.array (Vector.length types,(0,0))
+-      val term_marks = Array.array (Vector.length terms,(0,0))
+-      val _ = cells meter (Vector.length goals+Vector.length bindings+
+-        Vector.length documents) 32
+-      val goal_texts = Array.array (Vector.length goals,NONE : string option)
+-      val binding_texts = Array.array
+-        (Vector.length bindings,NONE : string option)
+-      val document_texts = Array.array
+-        (Vector.length documents,NONE : string option)
+-      val _ = cells meter (Vector.length goals+Vector.length bindings+
+-        Vector.length documents) 32
+-      val goal_lengths = Array.array (Vector.length goals,NONE : int option)
+-      val binding_lengths = Array.array
+-        (Vector.length bindings,NONE : int option)
+-      val document_lengths = Array.array
+-        (Vector.length documents,NONE : int option)
++      val type_count = Vector.length types
++      val term_count = table_length terms
++      val node_count = type_count+term_count
++      (* Scalar arrays share disjoint type/term slots. Publish a local ID
++         before its epoch; interrupted writes cannot expose a fresh mark. *)
++      val _ = cells meter node_count 8
++      val marks = Array.array (node_count,0)
++      val _ = cells meter node_count 8
++      val local_ids = Array.array (node_count,0)
++      val goal_count = Vector.length goals
++      val binding_offset = goal_count
++      val document_offset = binding_offset+Vector.length bindings
++      val cache_count = document_offset+Vector.length documents
++      (* These whole canonical frames are always nonempty; lengths are
++         nonnegative. Empty raw atoms never enter either sentinel cache. *)
++      val _ = cells meter cache_count 8
++      val texts = Array.array (cache_count,"")
++      val _ = cells meter cache_count 8
++      val lengths = Array.array (cache_count,~1)
+       val epoch = ref 0
+       fun atom i = Vector.sub (atoms,reference (Vector.length atoms) i)
+       fun output_size amount =
+@@ -2633,11 +2669,19 @@
+           let val value = f (Vector.sub(values,i))
+           in loop (i+1) (value::acc) end
+       in loop 0 [] end
+-      fun memo cache i make = let
+-        val _ = reference (Array.length cache) i
+-      in case Array.sub(cache,i) of SOME value => value | NONE => let
++      fun memo_length offset bound i make = let
++        val j = offset+reference bound i
++        val prior = Array.sub(lengths,j)
++      in if prior >= 0 then prior else let
+         val value = make ()
+-        val _ = Array.update(cache,i,SOME value)
++        val _ = Array.update(lengths,j,value)
++      in value end end
++      fun memo_text offset bound i make = let
++        val j = offset+reference bound i
++        val prior = Array.sub(texts,j)
++      in if size prior > 0 then prior else let
++        val value = make ()
++        val _ = Array.update(texts,j,value)
+       in value end end
+       fun goal_plan materialize i = let
+         val _ = epoch := !epoch+1
+@@ -2661,17 +2705,18 @@
+         in id end
+         fun emit tag fields =
+           (reserve_fields (length fields); emit_reserved tag fields)
+-        fun marked marks j make = let
++        fun marked offset bound j make = let
+           val _ = step meter ()
+-          val _ = reference (Array.length marks) j
+-          val (old,id) = Array.sub(marks,j)
+-        in if old=generation then id else let
++          val at = offset+reference bound j
++          val old = Array.sub(marks,at)
++        in if old=generation then Array.sub(local_ids,at) else let
+           val id = make ()
+-          val _ = Array.update(marks,j,(generation,id))
++          val _ = Array.update(local_ids,at,id)
++          val _ = Array.update(marks,at,generation)
+         in id end end
+         fun depth d = if d <= 4096 then () else
+           raise CodecFailure (Resource "v2 recipe depth")
+-        fun typ d j = (depth d; marked type_marks j (fn () =>
++        fun typ d j = (depth d; marked 0 type_count j (fn () =>
+           case Vector.sub(types,j) of Var n => emit "v" [Atom n]
+           | Oper (thy,name,args) => let
+               (* Parent fields and vector_map's lists exist while children
+@@ -2679,8 +2724,8 @@
+               val _ = reserve_fields (Vector.length args+2)
+               val ids = vector_map (fn child => Number (typ (d+1) child)) args
+             in emit_reserved "t" (Atom thy::Atom name::ids) end))
+-        fun term d j = (depth d; marked term_marks j (fn () =>
+-          case Vector.sub(terms,j) of
++        fun term d j = (depth d; marked type_count term_count j (fn () =>
++          case table_sub(terms,j) of
+               Free (name,t) => let val t = typ 0 t
+                 in emit "F" [Atom name,Number t] end
+             | Bound (n,t) => let val t = typ 0 t
+@@ -2716,9 +2761,9 @@
+            sequence_checked "hyp" hypothesis_texts,conclusion] end) else NONE
+         val _ = release meter (!metadata+32+96*hyp_count)
+       in {length=goal_length,text=value} end
+-      fun goal_size i = memo goal_lengths i
++      fun goal_size i = memo_length 0 goal_count i
+         (fn () => #length (goal_plan false i))
+-      fun goal_text i = memo goal_texts i (fn () => let
++      fun goal_text i = memo_text 0 goal_count i (fn () => let
+         val expected = goal_size i
+         val {length,text} = goal_plan true i
+         val _ = if expected=length then () else
+@@ -2732,21 +2777,23 @@
+         val generation = !epoch
+         val pending = ref ([]:int list)
+         val charged = ref 0
+-        fun visit marks offset d j children = let
++        fun visit offset bound d j children = let
+           val _ = step meter ()
+           val _ = if d <= 4096 then () else
+             raise CodecFailure (Resource "recipe depth")
+-          val (old,_) = Array.sub(marks,j)
++          val at = offset+reference bound j
++          val old = Array.sub(marks,at)
+         in if old=generation then () else
+           (children ();
+            reserve meter 64; charged := !charged+64;
+            pending := (offset+j):: !pending;
+-           Array.update(marks,j,(generation,0))) end
+-        fun typ d j = visit type_marks 0 d j (fn () =>
++           Array.update(local_ids,at,0);
++           Array.update(marks,at,generation)) end
++        fun typ d j = visit 0 type_count d j (fn () =>
+           case Vector.sub(types,j) of Var _ => ()
+           | Oper (_,_,args) => Vector.app (typ (d+1)) args)
+-        fun term d j = visit term_marks (Vector.length types) d j (fn () =>
+-          case Vector.sub(terms,j) of Free (_,t) => typ (d+1) t
++        fun term d j = visit type_count term_count d j (fn () =>
++          case table_sub(terms,j) of Free (_,t) => typ (d+1) t
+           | Bound (_,t) => typ (d+1) t | Const (_,_,t) => typ (d+1) t
+           | Apply (f,x) => (term (d+1) f; term (d+1) x)
+           | Abs (t,b) => (typ (d+1) t; term (d+1) b))
+@@ -2760,12 +2807,14 @@
+       fun release_nodes nodes = release meter (64*length nodes)
+       fun descriptor i = Vector.sub
+         (descriptors,reference (Vector.length descriptors) i)
+-      fun binding_size i = memo binding_lengths i (fn () => let
++      fun binding_size i =
++        memo_length binding_offset (Vector.length bindings) i (fn () => let
+         val {descriptor=d,name,goal} = Vector.sub(bindings,i)
+         val {compatibility,...} = descriptor d
+       in sequence_size "saved-premise"
+         [size (atom compatibility),size (atom name),goal_size goal] end)
+-      fun document_size i = memo document_lengths i (fn () => let
++      fun document_size i =
++        memo_length document_offset (Vector.length documents) i (fn () => let
+         val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
+         val {compatibility,schema,...} = descriptor d
+         val subject_size = case subject of
+@@ -2775,13 +2824,15 @@
+           (vector_map (size o atom) raw)
+       in sequence_size "document" [size (atom compatibility),
+         size (atom schema),subject_size,features_size] end)
+-      fun binding_text i = memo binding_texts i (fn () => let
++      fun binding_text i =
++        memo_text binding_offset (Vector.length bindings) i (fn () => let
+         val {descriptor=d,name,goal} = Vector.sub(bindings,i)
+         val {compatibility,...} = descriptor d
+         val statement = goal_text goal
+       in sequence_checked "saved-premise"
+         [atom compatibility,atom name,statement] end)
+-      fun document_text i = memo document_texts i (fn () => let
++      fun document_text i =
++        memo_text document_offset (Vector.length documents) i (fn () => let
+         val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
+         val {compatibility,schema,...} = descriptor d
+         val subject = case subject of
+@@ -2799,27 +2850,28 @@
+         ({atoms,types,terms,goals,bindings,documents,descriptors,rows}:arena) =
+     let
+       val keys = arena_keys meter (fn i => Vector.sub(descriptors,i))
+-      fun unique values (hash,equal) reason = let
++      fun unique_view values (hash,equal) reason = let
+         (* Only already-processed entries are authoritative for duplicate
+            lookup. A suffix scan must never see this entry or future rows. *)
+         val processed = ref 0
+         val index = new_exact_index meter hash equal
+-          (fn i => Vector.sub(values,i)) (fn () => !processed)
+-        val _ = Vector.appi (fn (i,value) =>
++          (fn i => table_sub(values,i)) (fn () => !processed)
++        val _ = table_appi (fn (i,value) =>
+           (case #find index value of SOME _ => raise Fail reason
+            | NONE => (processed := i+1; #remember index i))) values
+         val _ = #close index ()
+       in () end
++      fun unique values = unique_view (owned_table values)
+       val _ = unique descriptors (#descriptors keys)
+         "v2 duplicate table value"
+       val _ = unique types (#types keys) "v2 duplicate table value"
+-      val _ = unique terms (#terms keys) "v2 duplicate table value"
++      val _ = unique_view terms (#terms keys) "v2 duplicate table value"
+       val _ = unique goals (#goals keys) "v2 duplicate table value"
+       val _ = unique bindings (#bindings keys) "v2 duplicate table value"
+       val _ = unique documents (#documents keys) "v2 duplicate document"
+-      val _ = cells meter (Vector.length types+Vector.length terms) 8
++      val _ = cells meter (Vector.length types+table_length terms) 8
+       val type_heights = Array.array (Vector.length types,0)
+-      val term_heights = Array.array (Vector.length terms,0)
++      val term_heights = Array.array (table_length terms,0)
+       fun maximum values lookup = Vector.foldl
+         (fn (i,n) => Int.max(n,lookup i)) 0 values
+       val _ = Vector.appi (fn (i,value) => let
+@@ -2831,7 +2883,7 @@
+       in Array.update(type_heights,i,height) end) types
+       fun th i = Array.sub(type_heights,i)
+       fun mh i = Array.sub(term_heights,i)
+-      val _ = Vector.appi (fn (i,value) => let
++      val _ = table_appi (fn (i,value) => let
+         val height = 1+(case value of Free (_,t) => th t
+           | Bound (_,t) => th t | Const (_,_,t) => th t
+           | Apply (f,x) => Int.max(mh f,mh x)
+@@ -2840,14 +2892,14 @@
+           raise CodecFailure (Resource "recipe depth")
+       in Array.update(term_heights,i,height) end) terms
+       val _ = release meter
+-        (32+8*(Vector.length types+Vector.length terms))
++        (32+8*(Vector.length types+table_length terms))
+       (* Atom order is lexical; every other table is first-use postorder.
+          Shared nodes are visited once, with depth bounded above beforehand. *)
+       fun flags n = (cells meter n 8; Array.array(n,false))
+       val ua=flags (Vector.length atoms)
+       val ud=flags (Vector.length descriptors)
+       val ut=flags (Vector.length types)
+-      val um=flags (Vector.length terms)
++      val um=flags (table_length terms)
+       val ug=flags (Vector.length goals)
+       val ub=flags (Vector.length bindings)
+       val uk=flags (Vector.length documents)
+@@ -2866,7 +2918,7 @@
+           Var n => atom n
+         | Oper (thy,name,args) =>
+             (atom thy; atom name; Vector.app typ args))
+-      fun term i = first um nm i (fn () => case Vector.sub(terms,i) of
++      fun term i = first um nm i (fn () => case table_sub(terms,i) of
+           Free (n,t) => (atom n; typ t) | Bound (_,t) => typ t
+         | Const (thy,n,t) => (atom thy; atom n; typ t)
+         | Apply (f,x) => (term f; term x) | Abs (t,b) => (typ t; term b))
+@@ -2893,7 +2945,7 @@
+       val _ = if List.all (fn used => Array.all (fn x => x) used)
+         [ua,ud,ut,um,ug,ub,uk] then () else raise Fail "v2 unused table value"
+       val _ = release meter (7*32+8*(Vector.length atoms+
+-        Vector.length descriptors+Vector.length types+Vector.length terms+
++        Vector.length descriptors+Vector.length types+table_length terms+
+         Vector.length goals+Vector.length bindings+Vector.length documents))
+     in () end
+     (* The legacy string table contains controls/origins, saved identities and
+@@ -3070,7 +3122,7 @@
+       val definition_scope = ref ()
+       val fuel = V2Syntax.owner_work meter legacy_size
+       val arities = ref (dempty codec_string_compare)
+-      val count = Vector.length types+Vector.length terms
++      val count = Vector.length types+V2Syntax.table_length terms
+       (* The typed graph is required semantic data with fixed per-node fields
+          and charged input edges, after exact logical/payload preflight. Its
+          optional indexes stay empty on verified structured definitions. *)
+@@ -3101,7 +3153,7 @@
+              "t"::atom thy::atom name::values number args)) types
+       val offset = Vector.length types
+       fun term_id i = number (offset+i)
+-      val _ = Vector.appi (fn (i,value) => define (offset+i)
++      val _ = V2Syntax.table_appi (fn (i,value) => define (offset+i)
+         (case value of
+             V2Syntax.Free (n,t) => ["F",atom n,number t]
+           | V2Syntax.Bound (n,t) => ["B",number n,number t]
+@@ -3144,26 +3196,49 @@
+       (* One successful live property per exact global node, not a second
+          collection of kernel values or per-root copies of semantic graphs. *)
+       val proposed = if Option.isSome namespace then count else 0
+-      val symbol_count = if V2Syntax.optional_cells meter proposed 32 then
+-        proposed else 0
+-      val symbols = Array.array
+-        (symbol_count,
+-         NONE : symbol_certificate option)
++      val symbols = ref
++        (NONE : symbol_certificate option array option)
++      val symbol_charge = ref 0
++      val symbol_registration = ref
++        (NONE : (unit -> unit) option ref option)
++      fun clear_symbols () =
++        (symbols := NONE;
++         V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
++      val _ = if proposed=0 orelse
++        not (V2Syntax.optional_cells meter proposed 32) then () else let
++          val _ = symbol_charge := 32+32*proposed
++        in if V2Syntax.optional_cells meter 1 64 then let
++            val cell = ref (SOME clear_symbols)
++            val V2Syntax.Meter {evictions,...} = meter
++            val _ = symbols := SOME
++              (Array.array(proposed,NONE : symbol_certificate option))
++            val _ = symbol_registration := SOME cell
++          in evictions := cell:: !evictions end
++          else clear_symbols () end
++      fun close_symbols () =
++        (clear_symbols ();
++         Option.app (fn cell => cell := NONE) (!symbol_registration);
++         symbol_registration := NONE)
++      fun cached_symbol i = case !symbols of NONE => NONE
++        | SOME values => Array.sub(values,i)
+       fun is_symbol i = i<offset orelse
+-        (case Vector.sub(terms,i-offset) of V2Syntax.Const _ => true
++        (case V2Syntax.table_sub(terms,i-offset) of V2Syntax.Const _ => true
+          | _ => false)
+       fun check_certificate expected (SymbolCertificate (saved,i)) =
+         if PolyML.pointerEq(saved,scope) andalso i=expected then
+           check_current ()
+         else raise CodecFailure (Internal "v2 symbol certificate scope")
+       fun activate i = if not (is_symbol i) then () else
+-        if Array.length symbols=0 then
+-          (check_current (); #activate graph i; check_current ())
+-        else case Array.sub(symbols,i) of
++        case cached_symbol i of
+             SOME proof => check_certificate i proof
+-          | NONE =>
+-              (check_current (); #activate graph i; check_current ();
+-               Array.update(symbols,i,SOME (SymbolCertificate(scope,i))))
++          | NONE => let
++              val _ = check_current ()
++              val _ = #activate graph i
++              val _ = check_current ()
++              (* Activation can reserve scratch and evict the memo. Borrow
++                 its current array only after every such operation returns. *)
++            in case !symbols of NONE => () | SOME values =>
++              Array.update(values,i,SOME (SymbolCertificate(scope,i))) end
+       fun issue goal property = V2GoalCertificate
+         {scope=scope,goal=goal,property=property,context=ctx,
+          environment=environment,generation=generation}
+@@ -3215,7 +3290,7 @@
+              | NONE => ignore (live proof)) end
+       val _ = check_current ()
+     in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
+-        current=check_current,view=view,arena=arena} end)
++        current=check_current,close=close_symbols,view=view,arena=arena} end)
+ 
+   type 'a encoding_table = {length:int,sub:int -> 'a}
+   type encoding_atom = {text:string,original:int}
+@@ -3984,7 +4059,7 @@
+         :V2Syntax.arena = arena
+       val Context {names=target_names,compatibility=now,
+         schema=now_schema,...} = ctx
+-      val proofs = new_v2_certificates current ctx prepared
++      val _ = current ()
+       val nd = Vector.length documents
+       val nb = Vector.length bindings
+       val _ = V2Syntax.cells meter (nd+nb) 256
+@@ -4004,6 +4079,8 @@
+       val rebound_intern = ref (dempty codec_string_compare)
+       val rebound_next = ref 0
+       val source_rebound = Array.array(nd+nb,NONE : (string*int) option)
++      val proofs = new_v2_certificates current ctx prepared
++      val outcome = Exn.capture (fn () => let
+       val hash_feature = new_feature_hash 0 0
+         (64*IntInf.fromInt legacy_size)
+       fun atom i = Vector.sub(atoms,i)
+@@ -4191,7 +4268,9 @@
+       val _ = #current proofs ()
+       val loaded = restore_checked (#current proofs) ctx table
+       val _ = #current proofs ()
+-    in loaded end)
++    in loaded end) ()
++      val _ = #close proofs ()
++    in Exn.release outcome end)
+ 
+   fun decode certify ctx wire = let
+     val Context {names=target_names,...} = ctx

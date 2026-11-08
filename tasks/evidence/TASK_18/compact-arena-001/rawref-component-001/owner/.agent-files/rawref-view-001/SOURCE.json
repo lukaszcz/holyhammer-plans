@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_REVIEW_PENDING",
+  "files": {
+    ".agent-files/task18-rawref-view/src/holyhammer/hhLearnDelta.sml": "45e68194fce2d78138e88c8fb665c45b9b7ce93ab1d6fc4845d7a84f5f9d0898",
+    ".agent-files/task18-rawref-view/src/holyhammer/delta-codec-test/run.sh": "5a3b1f01e27fb156aef6b7966f09ab59f81a51ce00c87c799b66ec035a565153",
+    "BASE.json": "8b5f0004800353f4edc6559f53be5e09c1a6627dc0bb01693c5f2c3dbd7e51dd",
+    "PRODUCTION-001.patch": "bb4b01e3cd92674c8589ff1d4dbf87b2c85f4f6dc1927c96d85fc710e4100975",
+    "hook-fragment.sml": "c58e8ec4b5dde3f2d2ca20c2cbf57d15f770d3cd43becb9d8b2dffdb3ff5dcc7",
+    "selftest-fragment.sml": "ba50f2a27d0c02223b3bc9ec13214d33617aa5118cbaa6fefb3be14f55093a4e",
+    "INJECTION.txt": "9ffaf2125114fa19e7b72f51a1a1cbb4a3d59a087c19779bbf22fc30f33136d7"
+  },
+  "A_base_revision": "017d5236d271ca29958e85830dfe99f2bd95a1f8",
+  "scope": "DOC.raw reference view only; numeric features stay int vectors",
+  "old_306_assertion_bodies_unchanged": true,
+  "new_assertions": 3,
+  "combined_expected_assertions": 312,
+  "public_signature_unchanged": true,
+  "scratch_limit_unchanged": 33554432,
+  "native_executed": false,
+  "A_or_other_WT_edits": false,
+  "integration_note": "Core agent adapts terms=table terms to terms=terms in newhook only, and resolves materializer context; productionDOC.raw patch already integrated."
+}

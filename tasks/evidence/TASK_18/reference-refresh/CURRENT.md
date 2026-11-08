@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`017d5236d2`, including the reviewed reader/observer batch (`952ebea4ae`),
+`43140287cb`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -418,8 +418,45 @@ and `V2-PRODUCER-004-EXECUTION-REVIEW.md` retain this valid failure.
 A minimal producer005 variant changes only failure reporting and preserves
 rejected encoded M bytes separately from a published checkpoint. Its passing
 recipe, proof construction, authority and workload are unchanged; the tiny
-source delta is independently approved. Its new role build/export pass and
-the diagnostic producer is running. Actual M acceptance remains pending. The original encoder-memory worktree and
+source delta is independently approved. Diagnostic005 establishes the exact
+failure: M encoding succeeds, then decode validation raises `Resource
+"v2 scratch"`. Its retained rejected M is26,619,754 bytes, SHA256
+`6785fa0b206d2f11756e47d2941537d650f6ec412e061c1bc83eb64f899db883`;
+RESULT `7f5fac8a2b641f9a748674bed71d724a9bcc91f532b8a5dc7fade5faf24d9291`
+is independently reviewed. Actual-M accounting proves raw parsing crosses
+32MiB before materialization; full postfailure totals remain explicitly
+hypothetical (`encoder-memory-001/m-accounting-001/`).
+
+Compact checked term-offset/raw-reference views, scalar materializer caches
+and evictable symbol metadata are integrated as `43140287cb` after independent
+source/execution review and312 passing checks. Existing306 ordered labels are
+preserved. One forced-eviction fixture was strengthened; its first coverage
+gap and subsequent test-only compile failure remain retained, followed by
+corrected native003 PASS, RESULT
+`9ac8e58ce76e0bebdde511fe1724968d826a137d6de92040e6ec98fbaae605fb`.
+No memory/work/wire/semantic/depth limits were raised.
+
+The exact retained M is now functionally accepted under the repaired decoder:
+`task18-m-resume-001` passes full8192 active/zero inactive,165 events,160 oracle
+rankings, complete projection, public durable save and zero-child completed
+verification. Published M bytes exactly match `6785fa0b...db883`; RESULT
+`91d1b07ce001715f6f701e3ccc8ec31a31726378d432def1c83472446b9f7cb5`
+and `compact-arena-001/M-RESUME-EXECUTION-REVIEW.md` approve this functional
+scope. Its extra save work earns no timing credit. No observation corpus was
+regenerated.
+
+Fresh ordinary candidate009 reuses that exact image/M and passes all semantic,
+clock, readback and restart checks independently. Parent/post cold is
+**46.367966346 /21.461412303 s**, restore**15.350764 s**, first rank
+**1.732954 s** (RSS4,609,860KiB). RESULT
+`2bedc59e826a3eb128806576bca4a78f526476c71bc4eb5f3d60011f71fcab37`
+is a single feasibility run; performance failure remains. No replacement
+57-process/512-latency/66-reference acceptance screen has run. A bounded
+private coarse V2 phase profile is being prepared using the same fixed M,
+prefix, candidate body and oracle. Its initial analyzer ordering issue was
+fixed before execution; a private-path loader setup failure stopped before
+compilation and is preserved. The next profile uses five explicit pinned
+per-object loader declarations; it changes no production source or budget. The original encoder-memory worktree and
 branch were removed after123 finite records/4,821,975 bytes were retained and
 read back (`encoder-memory-001/component-001/`). Only immutable replay paths
 remain. Producer003 preparation changes only epoch paths. Its current

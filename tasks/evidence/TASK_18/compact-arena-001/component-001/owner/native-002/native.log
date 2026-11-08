@@ -1,0 +1,11 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.3IGYqTP2/hhLearnDelta.sml:3736: error: Value or constructor (isNone) has not been declared in structure Option
+Found near Option.isNone (! symbols) andalso ! symbol_charge = 0
+error in quse /tmp/hh-delta-codec-test.3IGYqTP2/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-delta-codec-test.3IGYqTP2/hhLearnDelta : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

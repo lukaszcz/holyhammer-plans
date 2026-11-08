@@ -1,0 +1,23 @@
+{
+  "input": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-v2-producer-005/materials/states/M.rejected-wire",
+  "input_sha256": "6785fa0b206d2f11756e47d2941537d650f6ec412e061c1bc83eb64f899db883",
+  "basis": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/encoder-memory-001/m-accounting-001/M-PARSE-SCRATCH.json",
+  "formula": {
+    "old_raw_retained": 38827389,
+    "removed_term_records": -11022272,
+    "added_scoped_getters": 262272,
+    "removed_raw_vectors": -7366312,
+    "added_raw_spans": 524288,
+    "new_materializer_scalar_arrays": 3385840,
+    "mandatory_owner_arrays": 4285984,
+    "mandatory_origin_array": 351544,
+    "mandatory_descriptor_array": 40,
+    "graph_fixed": 4096,
+    "optional_cache_registration_if_created": 96
+  },
+  "new_raw_retained": 21225365,
+  "partial_fixed_total": 29252965,
+  "headroom": 4301467,
+  "scratch_limit": 33554432,
+  "scope": "Fixed retained charges, not full peak or proof of fit. Excludes dynamic arity/per-goal metadata and optional indexes/transient lists. Optional symbol5699968 does not fit this fixedtotal; fitting memos evict. Required typed graph obeys existing separate preflight/work contract."
+}

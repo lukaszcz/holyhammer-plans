@@ -1,0 +1,11 @@
+Root explicitly authorized this finite component cleanup after merged312.
+Run from MAIN workspace. Actual results are in WORKTREE-REMOVED.json.
+
+python3 -B .agent-files/tasks/evidence/TASK_18/compact-arena-001/rawref-component-001/restore_paths.py
+git worktree remove --force .agent-files/task18-rawref-view
+git branch -D task18-rawref-view
+python3 -B .agent-files/tasks/evidence/TASK_18/compact-arena-001/rawref-component-001/restore_paths.py --restore
+
+The restorer refuses a live .git, symlinks and differing destinations before
+any write. Restore only immutable historical hardlinks, never a Git checkout.
+Do not edit or build inside the restored provenance tree.
