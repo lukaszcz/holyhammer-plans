@@ -1,0 +1,30 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+QUse physical empty file preserves the character-reader stream ...           OK
+QUse flushes full chunks and the tail before thunk execution ...             OK
+QUse publishes source before compilation namespace callbacks ...             OK
+QUse nested uses preserve source order and captured bundles ...              OK
+Exception- BulkStop unexpectedly raised while compiling
+
+QUse failing chunk is consumed once and prevents namespace write ...         OK
+Compilation interrupted
+
+QUse Interrupt survives secondary observer cleanup failures ...              OK
+QUse body failure owns failing observer cleanup ...                          OK
+QUse open failure keeps original hooks and exception ...                     OK
+QUse.useScript open failure reports one captured violation ...               OK
+QUse body failure never reports to a replacement bundle ...                  OK
+QUse.useScript body failure keeps one original-bundle abort ...              OK
+QUse early command_open failure reports one captured violation ...           OK
+QUse early command_open Interrupt owns failing violation cleanup ...         OK
+Exception- BulkStop unexpectedly raised while compiling
+
+QUse real compiler lookup failure retains original callback cause ...        OK
+Compilation interrupted
+
+QUse real compiler lookup Interrupt survives secondary cleanup ...           OK
+QUse multi-binding enter failure blocks later callbacks and writes ...       OK
+QUse multi-binding enter Interrupt retains cause and blocks writes ...       OK

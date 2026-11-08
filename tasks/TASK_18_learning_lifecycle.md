@@ -7,7 +7,7 @@ and evidence under the unchanged task and performance gates.
 
 Milestone: M4. Depends on: TASK_17.
 
-Current result: **COMPLETE — refreshed-reference engineering accepted**.
+Historical result: **COMPLETE — refreshed-reference engineering accepted**.
 Source `003065a55`, namespace fix `aa88cdfe8`; benchmark006 completed57/57
 processes with **512/512 latency and66/66 reference-validity PASS**. Frozen
 checks, independent arithmetic, actual zero-child completed restart and full

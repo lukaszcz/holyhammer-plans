@@ -1,0 +1,24 @@
+setUpClass (test_bulk_instrument.BulkInstrumentTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (test_bulk_instrument.BulkInstrumentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/instrumentation/test_bulk_instrument.py", line 15, in setUpClass
+    cls.generated = instrument.generate(ROOT)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/instrumentation/instrument.py", line 197, in generate
+    'hol.ML': builder(source('tools-poly/hol.ML')),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/instrumentation/instrument.py", line 133, in builder
+    return once(sml, '     PolyML.SaveState.saveChild\n',
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/instrumentation/prototype002_instrument.py", line 14, in once
+    raise ValueError('instrumentation source pattern missing or ambiguous: '+old[:100])
+ValueError: instrumentation source pattern missing or ambiguous:      PolyML.SaveState.saveChild
+
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.002s
+
+FAILED (errors=1)

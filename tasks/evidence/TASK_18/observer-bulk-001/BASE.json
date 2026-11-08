@@ -1,0 +1,38 @@
+{
+  "source_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "revision": "c082746f9ffbb76adf11f7f7e8ee8cee49a25b54",
+  "files": [
+    {
+      "path": "tools-poly/poly/quse.sig",
+      "sha256": "2dd15ab9eec5e0ca972f6388c9263065bd4f2993dbe51f5de1907f5de6b92f5b"
+    },
+    {
+      "path": "tools-poly/poly/quse.sml",
+      "sha256": "201d382944f8facbd54c5ba3c5cd820807920d69009d24d28231c902770177ab"
+    },
+    {
+      "path": "src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "ddb8fcf67b990254d24d1def8a1734e5cc9396677ae6781dfc7292d45331e236"
+    },
+    {
+      "path": "src/holyhammer/holyHammer.sml",
+      "sha256": "f38f20d1cb00e70dd15b64434edfb9d52442b432a6d65c81a1c33ff7b9bb730a"
+    },
+    {
+      "path": "src/holyhammer/authority-replay-selftest.sml",
+      "sha256": "31d6b881fae9ae248cd03a9a9358afe6590e9b8e9d1dff3fc72596f2c5a6615a"
+    },
+    {
+      "path": "src/holyhammer/observer-limit-selftest.sml",
+      "sha256": "10c5a955d804d6fc9aec203a2c91abd0b69738bf77ad8198e2650ef7e7940b35"
+    },
+    {
+      "path": "src/holyhammer/persistence-test/run.sh",
+      "sha256": "522b02c907011d9d2416ada18d3f4bb80e612bcd153dc596fbb96565a87e7f5e"
+    },
+    {
+      "path": "src/holyhammer/Holmakefile",
+      "sha256": "f638442cc9582a91cb89cdcc2ea14103b0ab7944e5d1761818dbe7c14a4db7e8"
+    }
+  ]
+}

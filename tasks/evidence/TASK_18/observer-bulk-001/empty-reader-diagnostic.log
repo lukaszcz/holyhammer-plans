@@ -1,0 +1,15 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+EMPTY_READER:bytes=1:head=\n:tail=\n
+EMPTY_DELIVERED:bytes=1:head=\n:tail=\n
+EMPTY_COUNTS:chunks=1:begin=1:end=1
+FULL_RAW:bytes=8222:head=                                                                                                    :tail=                                                                       val _ = quse_bulk_effect ();\n
+FULL_READER:bytes=31:head=val _ = quse_bulk_effect () ; \n:tail=val _ = quse_bulk_effect () ; \n
+FULL_AT_THUNK:bytes=29:head=val _ = quse_bulk_effect () ;:tail=val _ = quse_bulk_effect () ;
+THUNK_READER_PREFIX=true
+FULL_DELIVERED:bytes=31:head=val _ = quse_bulk_effect () ; \n:tail=val _ = quse_bulk_effect () ; \n
+FULL_COUNTS:chunks=3:begin=1:end=1
+actual QUse deliveries equal independent char-reader oracle ...              OK

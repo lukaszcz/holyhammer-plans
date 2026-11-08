@@ -1,0 +1,380 @@
+INCLUDES = learning-fixtures
+
+all: $(DEFAULT_TARGETS) readiness-lifecycle-selftest.exe \
+     readiness-native-selftest.exe \
+     hhReadinessMetrics.uo \
+     hhReadiness.uo hhReadinessCommand.uo readiness-process.exe \
+     hhStature.uo hhMePo.uo hhLearnData.uo \
+     hhTheoryInventory.uo hhPosixFS.uo hhLearn.uo hhLearnCache.uo \
+     hhLearnBase.uo hhLearnStore.uo hhLearnAssemble.uo \
+     hhLearnSession.uo hhReconstruct.uo hhLearnDelta.uo \
+     hhLearnBaseWorkerRetry.uo hhLearnBaseCommand.uo \
+     hhEvalView.uo hhEvalCheckpoint.uo hhEvalChronology.uo \
+     learn-base-process.exe \
+     hhTptpProblem.uo hhTypeEnc.uo \
+     hhLamTrans.uo hhMonomorph.uo hhProblemGen.uo hhConfig.uo \
+     hhProver.uo hhSlice.uo hhCache.uo hhSchedule.uo \
+     hhEval.uo selftest.exe smoke.exe base-process.exe store-process.exe \
+     learning-process.exe eval-restart-process.exe
+
+all: phase4-process.exe
+
+hhPhase4Preflight.uo: hhPhase4Preflight.sml hhPhase4Preflight.ui \
+                      hhEvalChronology.uo hhEvalView.uo hhLearnBase.uo \
+                      hhLearnStore.uo hhStature.uo hhPosixFS.uo
+
+phase4-process.uo: phase4-process.sml hhPhase4Preflight.uo
+
+phase4-process.exe: phase4-process.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap --defaultout=$@ \
+	  --exe=main $<
+
+hhTptpProblem.uo: hhTptpProblem.sml hhTptpProblem.ui
+
+hhStature.uo: hhStature.sml hhStature.ui $(HOLDIR)/sigobj/BasicProvers.uo
+
+hhMePo.uo: hhMePo.sml hhMePo.ui hhReadinessMetrics.uo
+
+hhLearnData.uo: hhLearnData.sml hhLearnData.ui
+
+hhLearnDeltaSelftest.uo: hhLearnDelta.uo
+
+hhNB.uo: hhNB.sml hhNB.ui
+
+hhMesh.uo: hhMesh.sml hhMesh.ui
+
+hhMash.uo: hhMash.sml hhMash.ui hhMesh.uo hhNB.uo hhStature.uo
+
+hhSelection.uo: hhSelection.sml hhSelection.ui
+hhSelectionSelftest.uo: hhSelection.uo
+
+hhNBData.uo: hhNBData.sml hhNBData.ui hhNB.uo hhLearnDelta.uo \
+             hhDirectKnn.uo
+
+hhTheoryInventory.uo: hhTheoryInventory.sml hhTheoryInventory.ui
+
+hhPosixFS.uo: hhPosixFS.sml hhPosixFS.ui
+
+hhLearnCache.uo: hhLearnCache.sml hhLearnCache.ui hhLearnData.uo \
+                  hhCanonicalStream.uo hhPosixFS.uo hhLearn.uo \
+                    hhReadinessMetrics.uo
+
+hhPreparation.uo: hhPreparation.sml hhPreparation.ui
+
+hhCanonicalStream.uo: hhCanonicalStream.sml hhCanonicalStream.ui \
+                      hhPreparation.uo $(HOLDIR)/sigobj/SHA1.uo
+
+hhLearnBase.uo: hhLearnBase.sml hhLearnBase.ui hhPreparation.uo hhLearnData.uo \
+                hhTheoryInventory.uo hhPosixFS.uo hhLearn.uo \
+                hhLearnCache.uo \
+                    hhReadinessMetrics.uo
+
+hhLearnBaseWorkerRetry.uo: hhLearnBaseWorkerRetry.sml \
+                           hhLearnBaseWorkerRetry.ui
+
+hhLearnBaseCommand.uo: hhLearnBaseCommand.sml hhLearnBaseCommand.ui \
+                       hhLearnBase.uo hhTheoryInventory.uo hhPosixFS.uo \
+                       hhLearnCache.uo hhLearnBaseWorkerRetry.uo
+
+learn-base-process.uo: learn-base-process.sml hhLearnBaseCommand.uo
+
+hhLearnStore.uo: hhLearnStore.sml hhLearnStore.ui hhLearnData.uo \
+                 hhPosixFS.uo \
+                    hhReadinessMetrics.uo
+
+hhLearnAssemble.uo: hhLearnAssemble.sml hhLearnAssemble.ui \
+                    hhCanonicalStream.uo \
+                    hhLearnData.uo hhLearn.uo hhLearnCache.uo \
+                    hhLearnBase.uo hhLearnStore.uo \
+                    hhReadinessMetrics.uo
+
+hhLearnSession.uo: hhLearnSession.sml hhLearnSession.ui hhConfig.uo \
+                   hhTheoryInventory.uo hhLearnData.uo hhLearn.uo \
+                   hhLearnBase.uo hhLearnStore.uo hhLearnAssemble.uo \
+                   hhReconstruct.uo \
+                    hhReadinessMetrics.uo
+
+hhEvalView.uo: hhEvalView.sml hhEvalView.ui hhTheoryInventory.uo \
+               hhLearnData.uo hhLearn.uo hhLearnStore.uo \
+               hhLearnAssemble.uo
+
+hhEvalCheckpoint.uo: hhEvalCheckpoint.sml hhEvalCheckpoint.ui hhPosixFS.uo
+
+hhLearnSessionProbe.uo: hhLearnSessionProbe.sml hhLearnSession.sml \
+                        hhConfig.uo hhTheoryInventory.uo hhLearnData.uo \
+                        hhLearn.uo \
+                        hhLearnBase.uo hhLearnStore.uo hhLearnAssemble.uo
+
+hhLearn.uo: hhLearn.sml hhLearn.ui hhStature.uo hhMePo.uo hhLearnData.uo \
+                    hhReadinessMetrics.uo
+
+hhTypeEnc.uo: hhTypeEnc.sml hhTypeEnc.ui hhTptpProblem.uo
+
+hhLamTrans.uo: hhLamTrans.sml hhLamTrans.ui
+
+hhMonomorph.uo: hhMonomorph.sml hhMonomorph.ui
+
+hhProblemGen.uo: hhProblemGen.sml hhProblemGen.ui hhTptpProblem.uo \
+                 hhTypeEnc.uo hhLamTrans.uo hhMonomorph.uo
+
+hhConfig.uo: hhConfig.sml hhConfig.ui hhTptpProblem.uo hhTypeEnc.uo \
+             hhLamTrans.uo
+
+# The prover watchdog requires CLOCK_MONOTONIC, not wall time.
+hhMonotonic.so: hhMonotonic.c
+	@case `uname -s` in \
+	  Darwin) $(CC) -bundle -flat_namespace -undefined suppress -O2 -o $@ $< ;; \
+	  SunOS) $(CC) -G -fPIC -O2 -o $@ $< ;; \
+	  *) $(CC) -shared -fPIC -O2 -o $@ $< ;; \
+	esac
+
+hhProver.uo: hhProver.sml hhProver.ui hhConfig.uo hhMonotonic.so
+
+hhSlice.uo: hhSlice.sml hhSlice.ui hhConfig.uo hhProver.uo
+
+hhCache.uo: hhCache.sml hhCache.ui hhConfig.uo hhProver.uo
+
+hhScheduleCore.uo: hhScheduleCore.sml hhConfig.uo hhProver.uo \
+               hhSlice.uo hhCache.uo hhProblemGen.uo hhReconstruct.uo \
+               hhPreparation.uo
+
+hhSchedule.uo: hhSchedule.sml hhSchedule.ui hhScheduleCore.uo
+
+hhDirectKnn.uo: hhDirectKnn.sml hhDirectKnn.ui hhReadinessMetrics.uo
+
+hhEval.uo: hhEval.sml hhEval.ui hhTheoryInventory.uo hhConfig.uo \
+           hhProver.uo hhSlice.uo hhSchedule.uo holyHammer.uo \
+           hhLearnBaseCommand.uo hhEvalView.uo hhPosixFS.uo
+
+hhEvalChronology.uo: hhEvalChronology.sml hhEvalChronology.ui \
+                     hhCanonicalStream.uo \
+                     hhPreparation.uo \
+                     hhEval.uo hhEvalView.uo hhEvalCheckpoint.uo \
+                     hhLearn.uo hhLearnData.uo hhLearnCache.uo \
+                     hhLearnAssemble.uo \
+                     hhLearnBase.uo hhLearnStore.uo hhPosixFS.uo \
+                     hhTheoryInventory.uo
+
+hhEvalRestartFixture.uo: hhEvalRestartFixture.sml hhEvalRestartFixture.ui \
+                         hhEvalChronology.uo hhEvalCheckpoint.uo \
+                         hhEvalView.uo hhLearnData.uo hhLearnAssemble.uo \
+                         hhTheoryInventory.uo hhPosixFS.uo
+
+holyHammer.uo: holyHammer.sml holyHammer.ui hhConfig.uo hhProver.uo \
+               hhSlice.uo hhSchedule.uo hhDirectKnn.uo hhLearn.uo \
+               hhLearnSession.uo hhNB.uo hhNBData.uo hhMash.uo \
+               hhSelection.uo
+
+hhSelftestDirectory.uo: hhSelftestDirectory.sml hhSelftestDirectory.ui
+
+base-process.uo: base-process.sml hhSelftestDirectory.uo
+
+learning-process.uo: learning-process.sml hhSelftestDirectory.uo
+
+eval-restart-process.uo: eval-restart-process.sml hhEvalCheckpoint.uo \
+                         hhEvalRestartFixture.uo \
+                         $(HOLDIR)/sigobj/listTheory.uo
+
+selftest.uo: selftest.sml hhCanonicalStream.uo hhPhase4Preflight.uo \
+             hhLearnDeltaSelftest.uo hhNBSelftest.uo hhMeshSelftest.uo \
+             hhSelectionSelftest.uo \
+             hhReadiness.uo hhReadinessMetrics.uo \
+             test-data/readiness_fixture_owner.py \
+             hhSelftestDirectory.uo hhStature.uo hhMePo.uo \
+             hhLearnData.uo \
+             hhTheoryInventory.uo hhPosixFS.uo hhLearn.uo hhLearnCache.uo \
+             hhLearnBase.uo hhLearnStore.uo \
+             hhLearnAssemble.uo hhLearnSession.uo hhLearnSessionProbe.uo \
+             hhLearnBaseWorkerRetry.uo hhLearnBaseCommand.uo \
+             hhEvalView.uo hhEvalCheckpoint.uo hhEvalChronology.uo \
+             hhEvalRestartFixture.uo \
+             hhTptpProblem.uo hhTypeEnc.uo \
+             hhLamTrans.uo hhMonomorph.uo hhProblemGen.uo hhConfig.uo \
+             hhProver.uo hhSlice.uo hhCache.uo hhSchedule.uo \
+             hhEval.uo holyHammer.uo
+
+smoke.uo: smoke.sml hhEval.uo
+.PHONY: all
+
+selftest.exe: selftest.uo readiness-process.exe \
+              readiness-lifecycle-selftest.exe \
+              readiness-native-selftest.exe \
+              learn-base-process.exe base-process.exe \
+              store-process.exe \
+              learning-process.exe eval-restart-process.exe \
+              learning-user-bootstrap.uo \
+              hhLearnBaseUnimportedFixtureTheory.uo \
+              hh08FreshLoadTheory.uo
+	$(HOLMOSMLC) -o $@ $<
+
+learn-base-process.exe: learn-base-process.uo hhLearnBaseCommand.uo \
+                        hhLearnBase.uo hhTheoryInventory.uo hhPosixFS.uo \
+                        hhLearnCache.uo hhLearn.uo \
+                        hhLearnBaseWorkerRetry.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap --defaultout=$@ \
+	  --exe=main $<
+
+smoke.exe: smoke.uo
+	$(HOLMOSMLC) -o $@ $<
+
+base-process.exe: base-process.uo hhLearnBase.uo hhLearnBaseFixtureTheory.uo \
+                  hhLearnBaseFixtureParentTheory.uo
+	$(HOLMOSMLC) -o $@ $<
+
+store-process.exe: store-process.uo hhLearnStore.uo hhLearnData.uo
+	$(HOLMOSMLC) -o $@ $<
+
+learning-process.exe: learning-process.uo hhLearnSession.uo \
+                      hhLearnAssemble.uo hhLearnStore.uo \
+                      learning-fixtures/hhLearnUserRestartFixtureTheory.uo
+	$(HOLMOSMLC) -o $@ $<
+
+eval-restart-process.exe: eval-restart-process.uo hhEvalCheckpoint.uo \
+                          hhEvalRestartFixture.uo hhPosixFS.uo \
+                          $(HOLDIR)/sigobj/listTheory.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap --defaultout=$@ \
+	  --exe=eval_restart_process.main $<
+
+learning-user-bootstrap.uo: learning-user-bootstrap.sml \
+  $(HOLDIR)/sigobj/BasicProvers.uo \
+  learning-fixtures/hhLearnUserRestartFixtureTheory.uo
+
+EXTRA_CLEANS = readiness-process.exe readiness-lifecycle-selftest.exe \
+               phase4-process.exe \
+               readiness-native-selftest.exe \
+               selftest.exe selftest.log scheduler-selftest.log \
+               nb-selftest.log scheduler-selftest.log.failed \
+               nb-selftest.log.failed observation-selftest.log \
+               observation-selftest.log.failed selection-namespace-selftest.log \
+               selection-namespace-selftest.log.failed smoke.exe \
+               base-process.exe \
+               store-process.exe learning-process.exe \
+               eval-restart-process.exe learn-base-process.exe
+
+ifdef HOLSELFTESTLEVEL
+all: selftest.log scheduler-selftest.log nb-selftest.log observation-selftest.log \
+     selection-namespace-selftest.log
+all: persistence-selftest.log delta-codec-selftest.log
+all: delta-integration-selftest.log
+
+selftest.log: selftest.exe
+	@d=$$(mktemp -d); HOL4_HAMMER_DIR=$$d HOL4_SCRATCH=$$d/scratch \
+	  ./selftest.exe > $@ 2>&1; \
+	  s=$$?; rm -rf $$d; exit $$s
+
+# Keep the large selector fixtures in separate HOL processes. The order also
+# prevents their generated theory artifacts from entering the other inventory.
+scheduler-selftest.log: selftest.log scheduler-test/selftest.sml \
+                        scheduler-test/Holmakefile
+	@d=$$(mktemp -d) || exit $$?; \
+	  trap 's=$$?; trap - 0; rm -rf scheduler-test/.hol "$$d"; \
+	    if [ $$s -ne 0 ] && [ -f "$@" ]; then mv "$@" "$@.failed"; fi; \
+	    exit $$s' 0; \
+	  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM; \
+	  rm -rf scheduler-test/.hol; \
+	  (export HOL4_HAMMER_DIR="$$d" HOL4_SCRATCH="$$d/scratch"; \
+	   cd scheduler-test && $(HOLDIR)/bin/Holmake selftest.uo && \
+	   $(HOLDIR)/bin/hol --gcthreads=1 --maxheap 4096 run \
+	     --holstate=$(HOLDIR)/bin/hol.state.min selftest) > $@ 2>&1; \
+	  exit $$?
+
+nb-selftest.log: scheduler-selftest.log nb-test/selftest.sml nb-test/Holmakefile
+	@rm -rf nb-test/.hol; \
+	  (cd nb-test && $(HOLDIR)/bin/Holmake selftest.uo && \
+	   $(HOLDIR)/bin/hol --gcthreads=1 --maxheap 4096 run \
+	     --holstate=$(HOLDIR)/bin/hol.state.min selftest) > $@ 2>&1; \
+	  s=$$?; rm -rf nb-test/.hol; \
+	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+observation-selftest.log: nb-selftest.log hhObservationSelftest.sml \
+                          hhObservation.sig hhObservation.sml \
+                          holyHammer.sig holyHammer.sml \
+                          hhLearnDelta.sig hhLearnDelta.sml \
+                          hhReconstruct.sig hhReconstruct.sml \
+                          hhNBData.sig hhNBData.sml \
+                          observation-workflow/selftest.sml \
+                          observation-workflow/Holmakefile
+	@rm -rf observation-workflow/.hol; \
+	  (cd observation-workflow && $(HOLDIR)/bin/Holmake selftest.uo && \
+	   $(HOLDIR)/bin/hol --gcthreads=1 --maxheap 4096 run \
+	     --holstate=$(HOLDIR)/bin/hol.state.min selftest) > $@ 2>&1; \
+	  s=$$?; rm -rf observation-workflow/.hol; \
+	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+selection-namespace-selftest.log: observation-selftest.log \
+    selection-namespace-test/run.sh selection-namespace-test/selftest.sml \
+    selection-namespace-test/during-check.sml holyHammer.sig holyHammer.sml \
+    hhMesh.sig hhMesh.sml ../AI/machine_learning/mlThmData.sig \
+    ../AI/machine_learning/mlThmData.sml
+	@HOLDIR=$(HOLDIR) ./selection-namespace-test/run.sh > $@ 2>&1; \
+	  s=$$?; if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+persistence-selftest.log: observation-selftest.log persistence-test/run.sh \
+  persistence-test/signal-selftest.sh persistence-test/source-binding-selftest.sh \
+  persistence-test/selftest.sml hhDeltaIO.sig hhDeltaIO.sml \
+  hhDeltaIOSelftest.sml hhAuthority.sig hhAuthority.sml hhGlobalObserver.sml \
+  hhLocalWitness.sml authority-selftest.sml authority-bootstrap-selftest.sml \
+  authority-replay-selftest.sml observer-limit-selftest.sml \
+  observer-chunk-selftest.sml quse-bulk-selftest.sml source-cursor-selftest.sml
+	@(./persistence-test/run.sh && ./persistence-test/signal-selftest.sh && \
+	  ./persistence-test/source-binding-selftest.sh) \
+	  > $@ 2>&1; s=$$?; \
+	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+delta-codec-selftest.log: persistence-selftest.log delta-codec-test/run.sh \
+  delta-codec-test/selftest.sml delta-codec-test/hhAuthority.sig \
+  delta-codec-test/hhAuthority.sml hhLearnDelta.sig hhLearnDelta.sml
+	@HOLDIR="$(HOLDIR)" ./delta-codec-test/run.sh > $@ 2>&1; s=$$?; \
+	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+delta-integration-selftest.log: delta-codec-selftest.log \
+  delta-integration-test/run.sh delta-integration-test/run-restart.sh \
+  delta-integration-test/selftest.sml delta-integration-test/restartSelftest.sml \
+  delta-integration-test/failedCommandSelftest.sml \
+  delta-integration-test/callbackFailureSelftest.sml \
+  delta-integration-test/hhPersistenceTestBridge.sml \
+  delta-integration-test/hhAuthority.sig delta-integration-test/hhAuthority.sml \
+  hhNB.sig hhNB.sml hhNBData.sig hhNBData.sml
+	@HOLDIR="$(HOLDIR)"; HHDELTA_SOURCE="$$(pwd -P)"; \
+	  HHDELTA_AUTHORITY_SOURCE="$$HHDELTA_SOURCE"; \
+	  export HOLDIR HHDELTA_SOURCE HHDELTA_AUTHORITY_SOURCE; \
+	  (./delta-integration-test/run.sh && \
+	   ./delta-integration-test/run-restart.sh) > $@ 2>&1; s=$$?; \
+	  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s
+
+endif
+
+EXTRA_CLEANS += persistence-selftest.log persistence-selftest.log.failed \
+                delta-codec-selftest.log delta-codec-selftest.log.failed \
+                delta-integration-selftest.log delta-integration-selftest.log.failed
+
+# Metrics has no theorem, storage or learner dependency; all instrumentation
+# edges point towards this leaf and preserve the pipeline's direction.
+hhReadinessMetrics.uo: hhReadinessMetrics.sml hhReadinessMetrics.ui
+
+hhReadiness.uo: hhReadiness.sml hhReadiness.ui hhReadinessMetrics.uo \
+                 hhLearnSession.uo hhLearnAssemble.uo hhLearnCache.uo
+
+hhReadinessCommand.uo: hhReadinessCommand.sml hhReadinessCommand.ui \
+                        hhReadiness.uo hhTheoryInventory.uo hhPosixFS.uo
+
+readiness-process.uo: readiness-process.sml hhReadinessCommand.uo
+
+readiness-process.exe: readiness-process.uo hhReadinessCommand.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap --defaultout=$@ \
+	  --exe=main $<
+
+# A core heap avoids inheriting the parent selftest's full imported corpus.
+readiness-lifecycle-selftest.uo: readiness-lifecycle-selftest.sml \
+                               hhReadiness.uo hhSelftestDirectory.uo \
+                               $(HOLDIR)/sigobj/testutils.uo \
+                               $(HOLDIR)/sigobj/boolTheory.uo
+
+readiness-lifecycle-selftest.exe: readiness-lifecycle-selftest.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap \
+	  -b $(HOLDIR)/bin/hol.state0 --defaultout=$@ --exe=main $<
+
+# A core heap bounds this selftest; production retains its default heap.
+readiness-native-selftest.exe: readiness-process.uo hhReadinessCommand.uo
+	$(protect $(HOLDIR)/bin/hol) buildheap \
+	  -b $(HOLDIR)/bin/hol.state0 --defaultout=$@ --exe=main $<

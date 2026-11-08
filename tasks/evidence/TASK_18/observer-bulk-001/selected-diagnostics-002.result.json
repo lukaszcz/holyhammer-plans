@@ -1,0 +1,35 @@
+{
+  "status": "FOCUSED_PREDECESSOR_ASSERTION_FAILED_NO_CONVERSE_FACTS",
+  "build_exit": 0,
+  "run_exit": 1,
+  "first_failure": "selected diagnostics keep actual 0 17 65536 first cause",
+  "note": "This assertion passed in the full aggregate. The isolated focused prestate therefore cannot yet be assumed equivalent. No product/source mutation or retry.",
+  "inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-002.inputs.json",
+    "sha256": "55e37d7b5c2b61079717bbb08f337f377d08c5619fae6a75602525bc84df0a80",
+    "bytes": 2397
+  },
+  "logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-002-build.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696",
+      "bytes": 204
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-002-build.resources",
+      "sha256": "5580ae2b43fec311cbd057187dbb3a61fd12bcba3f796702199e5da3e4d4e9b7",
+      "bytes": 944
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-002-run.log",
+      "sha256": "760ba78fc803dcc7ee88893432862c3b712683a5ceab3f8318a3673d0148877e",
+      "bytes": 161
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-002-run.resources",
+      "sha256": "26dca6d34d0b92917689ee811da0109de3c66f5651891e14eb807cb75fdb4e47",
+      "bytes": 1010
+    }
+  ],
+  "native_lane": "Owned run session22881 exited1; no native process launched afterwards."
+}

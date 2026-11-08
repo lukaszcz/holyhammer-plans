@@ -1,0 +1,389 @@
+{
+  "status": "All exact owned stages copied and byte-verified before deletion",
+  "stages": [
+    {
+      "original": "/tmp/hh-cursor003-cursor-frxmsalw",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-cursor003-cursor-frxmsalw",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/HOLSource-under-test.sml.d",
+          "type": "file",
+          "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+          "bytes": 117
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+          "bytes": 479
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "7e05256e163ad9f17238d0e1bfe6d2212b7de4467da8fc919d59ed14a31e3518",
+          "bytes": 250
+        },
+        {
+          "path": "HOLSource-under-test.sml",
+          "type": "file",
+          "sha256": "b4179703cb00af9014b1eabd75c8a37cffcd9f7af4d596fd30ff4cb5c08928af",
+          "bytes": 7846
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "5c6b1e7c0436ebe457bd846d67098576a684ce1a9e75aec86dfa60d86b5b9c71",
+          "bytes": 206
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "3d17cc59f71d892021a23fc1ef6cd5865278508e6c271b69f444db228aae1f5a",
+          "bytes": 11103
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-cursor003-cursor-retry-2kikuct_",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-cursor003-cursor-retry-2kikuct_",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/HOLSource-under-test.sml.d",
+          "type": "file",
+          "sha256": "36accacbc86ac42dc3c6b46ed0e66699cb6251526fe889354dd742f31c8c1576",
+          "bytes": 117
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "de854c8ef3c552dcc2d65ba1b1b9c021aea6173d7f2d2dba5229d07f01e4d57e",
+          "bytes": 479
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "af541007305a9d8e923691bd2e0fd43202dc74fa581ac366907e25e789b0c0d4",
+          "bytes": 262
+        },
+        {
+          "path": "HOLSource-under-test.sml",
+          "type": "file",
+          "sha256": "b4179703cb00af9014b1eabd75c8a37cffcd9f7af4d596fd30ff4cb5c08928af",
+          "bytes": 7846
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "5c6b1e7c0436ebe457bd846d67098576a684ce1a9e75aec86dfa60d86b5b9c71",
+          "bytes": 206
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "1479aabe15122a75784d48646b9341d7f5e8c6e445fb2a6eef3dd2e67a13b533",
+          "bytes": 11139
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-cursor003-none-l14m79xu",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-cursor003-none-l14m79xu",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+          "bytes": 378
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "f0817d55765bd5996fdbf831253e006ea19ae7de2bd43ebc9b398a8f57bdf220",
+          "bytes": 211
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "5c6b1e7c0436ebe457bd846d67098576a684ce1a9e75aec86dfa60d86b5b9c71",
+          "bytes": 206
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+          "bytes": 3571
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-cursor003-quse-2bgtg4w6",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-cursor003-quse-2bgtg4w6",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+          "bytes": 378
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "37394a30decaeaf47e1896f4e86a5819cf4bb5dd1f382cce7198cd00dddfd856",
+          "bytes": 211
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "5c6b1e7c0436ebe457bd846d67098576a684ce1a9e75aec86dfa60d86b5b9c71",
+          "bytes": 206
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "46429a847f5fe3764ab28679f22773f805e020d7c719b5a07ec690f9fd866e62",
+          "bytes": 13438
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-selected-diagnostics-002-ufbk9_js",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-selected-diagnostics-002-ufbk9_js",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selected-diagnostics-original.sml.d",
+          "type": "file",
+          "sha256": "733cfc3367a1f71f3ef28a0a76924cf1fc5e22e8daca96b51e36bbd7bfc90683",
+          "bytes": 938
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "0e5a9c639583d75bb6c88439f9a0896fdce3e27768721081c0426b8068b7bcc4",
+          "bytes": 1232
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "23f7889ed49c457cfa855e35456c7b56a4760511ff45e663aabe1ca10140cf64",
+          "bytes": 557
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "51e0782602455d976ddd216c3d5d76184f760509ef5a7ac473b9f0729371e1e2",
+          "bytes": 312
+        },
+        {
+          "path": "selected-diagnostics-original.sml",
+          "type": "file",
+          "sha256": "b95903314fc16e86c9d03e664ac8992699dfd700591135a5d26a6f866c6b0b3e",
+          "bytes": 21823
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "76f533c5cc2eb39c38288b63064636dd3f811f9be7668d15a8960613546deb15",
+          "bytes": 26951
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-selected-diagnostics-003-26thyyn4",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-selected-diagnostics-003-26thyyn4",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selected-diagnostics-original.sml.d",
+          "type": "file",
+          "sha256": "733cfc3367a1f71f3ef28a0a76924cf1fc5e22e8daca96b51e36bbd7bfc90683",
+          "bytes": 938
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "0e5a9c639583d75bb6c88439f9a0896fdce3e27768721081c0426b8068b7bcc4",
+          "bytes": 1232
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "25d005cddd21275ff83ff30f58d217d911431ed93c60ebd0253da520e5bd40bf",
+          "bytes": 557
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "51e0782602455d976ddd216c3d5d76184f760509ef5a7ac473b9f0729371e1e2",
+          "bytes": 312
+        },
+        {
+          "path": "selected-diagnostics-original.sml",
+          "type": "file",
+          "sha256": "b95903314fc16e86c9d03e664ac8992699dfd700591135a5d26a6f866c6b0b3e",
+          "bytes": 21823
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "458c44433c6689a8899f1ee4f1977d0a279b5a6c440c393f3a841823a5633be1",
+          "bytes": 28930
+        }
+      ]
+    },
+    {
+      "original": "/tmp/hh-selected-fixture-fixed-001-alm60yj5",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-bulk-001/temporary-stages-003/hh-selected-fixture-fixed-001-alm60yj5",
+      "entries": [
+        {
+          "path": ".hol/locks/selftest.uo.lock",
+          "type": "file",
+          "sha256": "f0b5c2c2211c8d67ed15e75e656c7862d086e9245420892a7de62cd9ec582a06",
+          "bytes": 2
+        },
+        {
+          "path": ".hol/make-deps/lastmaker",
+          "type": "file",
+          "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+          "bytes": 85
+        },
+        {
+          "path": ".hol/make-deps/selftest.sml.d",
+          "type": "file",
+          "sha256": "0e5a9c639583d75bb6c88439f9a0896fdce3e27768721081c0426b8068b7bcc4",
+          "bytes": 1232
+        },
+        {
+          "path": ".hol/objs/selftest.ui",
+          "type": "file",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "path": ".hol/objs/selftest.uo",
+          "type": "file",
+          "sha256": "dff697155f6f83470ae2332bf62d06b0687441753210c374f4800cd11d9776c3",
+          "bytes": 561
+        },
+        {
+          "path": "Holmakefile",
+          "type": "file",
+          "sha256": "51e0782602455d976ddd216c3d5d76184f760509ef5a7ac473b9f0729371e1e2",
+          "bytes": 312
+        },
+        {
+          "path": "selftest.sml",
+          "type": "file",
+          "sha256": "3613972c3db4229569b1bbb4eef07d34153405e4325435971ad64735f8473e9b",
+          "bytes": 27108
+        }
+      ]
+    }
+  ]
+}

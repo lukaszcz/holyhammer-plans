@@ -1,0 +1,85 @@
+--- diagnostic001
++++ diagnostic003
+@@ -115,6 +115,9 @@
+         [hhReadinessMetrics.Conversion, hhReadinessMetrics.Sparse]
+     val original = Thread_Attributes.convert_attributes
+       (Thread_Attributes.get_attributes ())
++    val _ = (TextIO.output (TextIO.stdOut,
++      "SELECTED_ENTRY attributes=" ^ PolyML.makestring original ^ "\n");
++      TextIO.flushOut TextIO.stdOut)
+     fun restored () = Thread_Attributes.convert_attributes
+       (Thread_Attributes.get_attributes ()) = original
+     val root = OS.FileSys.tmpName () ^ "-selected-diagnostics"
+@@ -149,6 +152,10 @@
+        completion is armed only after the descriptor has really opened. *)
+     fun resource limit kind deferred close_error =
+       let
++        fun diagnostic label value =
++          (TextIO.output (TextIO.stdOut, "RESOURCE " ^ label ^ "=" ^
++             Bool.toString value ^ "\n");
++           TextIO.flushOut TextIO.stdOut; value)
+         val opens = ref 0
+         val reads = ref 0
+         val returned = ref 0
+@@ -233,17 +240,50 @@
+              (Exn.Res (), SOME (error, count)) => exact error andalso
+                count = IntInf.fromInt limit | _ => false)
+           else (case result of Exn.Exn error => exact error | _ => false)
+-      in selected andalso !fired andalso !opens = 1 andalso !closes = 1
+-        andalso !retired andalso !close_protected andalso !late = 0
+-        andalso !reads = (if limit = 0 then 0 else 1)
+-        andalso !returned = limit andalso no_work report
+-        andalso hhReadinessMetrics.counter report "bytes_read" =
+-          IntInf.fromInt limit andalso io_calls report =
+-            (if limit = 0 then 0 else 1)
+-        andalso not (hhReadinessMetrics.valid_report report)
+-        andalso !public_attributes andalso !public_pending andalso caller_ok
+-        andalso pending_ok andalso subsequent andalso unchanged ()
+-        andalso successor () end
++        val _ = (TextIO.output (TextIO.stdOut,
++          "RESOURCE CASE limit=" ^ Int.toString limit ^
++          " kind=" ^ Int.toString kind ^
++          " deferred=" ^ Bool.toString deferred ^
++          " close=" ^ General.exnMessage close_error ^
++          " attrs=" ^ PolyML.makestring
++            (Thread_Attributes.convert_attributes
++              (Thread_Attributes.get_attributes ())) ^
++          " result=" ^ (case result of Exn.Res () => "Res" |
++            Exn.Exn error => General.exnMessage error) ^
++          " receipt=" ^ (case !receipt of NONE => "NONE" |
++            SOME (error, count) => General.exnMessage error ^ "/" ^
++              IntInf.toString count) ^
++          " opens=" ^ Int.toString (!opens) ^
++          " closes=" ^ Int.toString (!closes) ^
++          " returned=" ^ Int.toString (!returned) ^
++          " bytes_read=" ^ IntInf.toString
++            (hhReadinessMetrics.counter report "bytes_read") ^
++          " io_calls=" ^ Int.toString (io_calls report) ^ "\n");
++          TextIO.flushOut TextIO.stdOut)
++      in diagnostic "selected" selected
++        andalso diagnostic "fired" (!fired)
++        andalso diagnostic "opens" (!opens = 1)
++        andalso diagnostic "closes" (!closes = 1)
++        andalso diagnostic "retired" (!retired)
++        andalso diagnostic "close_protected" (!close_protected)
++        andalso diagnostic "late" (!late = 0)
++        andalso diagnostic "reads" (!reads = (if limit = 0 then 0 else 1))
++        andalso diagnostic "returned" (!returned = limit)
++        andalso diagnostic "no_work" (no_work report)
++        andalso diagnostic "bytes_read"
++          (hhReadinessMetrics.counter report "bytes_read" =
++            IntInf.fromInt limit)
++        andalso diagnostic "io_calls"
++          (io_calls report = (if limit = 0 then 0 else 1))
++        andalso diagnostic "invalid"
++          (not (hhReadinessMetrics.valid_report report))
++        andalso diagnostic "public_attributes" (!public_attributes)
++        andalso diagnostic "public_pending" (!public_pending)
++        andalso diagnostic "caller_ok" caller_ok
++        andalso diagnostic "pending_ok" pending_ok
++        andalso diagnostic "subsequent" subsequent
++        andalso diagnostic "unchanged" (unchanged ())
++        andalso diagnostic "successor" (successor ()) end
+     val close_errors = [CloseFailure, Interrupt, hhReadinessMetrics.Cancelled,
+       IO.Io {name = "selected retirement", function = "real close",
+              cause = Interrupt}]

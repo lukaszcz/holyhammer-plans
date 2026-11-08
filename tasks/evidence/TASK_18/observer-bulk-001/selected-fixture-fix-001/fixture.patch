@@ -1,0 +1,74 @@
+--- a/src/holyhammer/selftest.sml
++++ b/src/holyhammer/selftest.sml
+@@ -28675,7 +28675,24 @@
+ val _ = run_primary test_hhReadiness_error_boundaries
+ 
+ (* REB-R1 additive origin fixtures: all original boundary bodies stay exact. *)
++(* This fixture deliberately delivers future interrupts. Own restoration
++   even when the requested attributes already equal the caller's attributes. *)
++fun selected_public_interrupts body =
++  let
++    val caller = Thread_Attributes.get_attributes ()
++    val result = Exn.capture (fn () =>
++      (Thread_Attributes.set_attributes Thread_Attributes.public_interrupts;
++       body ())) ()
++    val restored = Exn.capture Thread_Attributes.set_attributes caller
++  in
++    case (result, restored) of
++        (Exn.Exn error, _) => Exn.reraise error
++      | (_, Exn.Exn error) => Exn.reraise error
++      | (Exn.Res value, Exn.Res ()) => value
++  end
++
+ fun test_hhReadiness_selected_diagnostics () =
++  selected_public_interrupts (fn () =>
+   let
+     exception Diagnostic of unit ref
+     exception ObserverFailure
+@@ -28783,8 +28800,9 @@
+           Thread_Attributes.with_attributes Thread_Attributes.public_interrupts
+             (fn _ =>
+               let
++                val caller_attributes = Thread_Attributes.get_attributes ()
+                 val caller = Thread_Attributes.convert_attributes
+-                  (Thread_Attributes.get_attributes ())
++                  caller_attributes
+                 val (result, report) = capture clock (fn () =>
+                   let
+                     val value = Exn.capture (fn () =>
+@@ -28818,6 +28836,7 @@
+                 val next = Exn.capture (fn () =>
+                   (Thread.interrupt (Thread.self ());
+                    Thread.testInterrupt ())) ()
++                val _ = Thread_Attributes.set_attributes caller_attributes
+               in (result, report, caller_ok, pending_ok,
+                   case next of Exn.Exn Interrupt => true | _ => false) end)
+         val selected = if kind < 2 then
+@@ -28941,8 +28960,9 @@
+       Thread_Attributes.with_attributes Thread_Attributes.public_interrupts
+         (fn _ =>
+           let
++            val caller_attributes = Thread_Attributes.get_attributes ()
+             val caller = Thread_Attributes.convert_attributes
+-              (Thread_Attributes.get_attributes ())
++              caller_attributes
+             val immediate = ref false
+             val pending = ref false
+             val (result, report) = capture clock (fn () =>
+@@ -28960,6 +28980,7 @@
+             val next = Exn.capture (fn () =>
+               (Thread.interrupt (Thread.self ());
+                Thread.testInterrupt ())) ()
++            val _ = Thread_Attributes.set_attributes caller_attributes
+           in (result, report, !immediate andalso !pending andalso after
+               andalso clear andalso
+               (case next of Exn.Exn Interrupt => true | _ => false)) end)
+@@ -29081,7 +29102,7 @@
+         | _ => false) andalso hhReadinessMetrics.valid_report recovered_report
+        andalso hhReadinessMetrics.valid_report hit_report andalso successor ())
+     val _ = remove_tree root
+-  in () end
++  in () end)
+ 
+ val _ = run_primary test_hhReadiness_selected_diagnostics
+ (* End REB-R1 additive origin fixtures. *)

@@ -1,10 +1,9 @@
 # Fresh-reference reacceptance amendment
 
-**Current status:** this amendment's narrow waiver remains adopted, but its
-historical execution/acceptance status below does not unblock work on current
-main. TASK01 through TASK09 are accepted; TASK10 and TASK11 are unblocked.
-Later local successors await predecessor evidence. See [current progress](PROGRESS.md). The prior
-reference cohort and candidate results remain evidence for their own runtime.
+**Current status:** this amendment's narrow waiver remains adopted. The task
+queue and current acceptance status are recorded in [PROGRESS.md](PROGRESS.md).
+The prior reference cohort and candidate results remain evidence for their own
+runtime.
 The newer user-authorized historical-availability amendment also waives
 recovery of missing old TASK32 runtime/checkpoint/journal and other unavailable
 historical artifacts as local Task31 prerequisites. It does not claim their

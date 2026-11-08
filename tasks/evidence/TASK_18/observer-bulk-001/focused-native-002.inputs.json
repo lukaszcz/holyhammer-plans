@@ -1,0 +1,26 @@
+{
+  "stage": "/tmp/hh-quse-bulk-corrected-oycj4bw8",
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml",
+    "sha256": "6494d65362acdcfc24b02748e936ae129a134f61d14b14f8058fae1e7f60978b",
+    "bytes": 11203
+  },
+  "testfix_receipt": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/TESTFIX-001.json",
+    "sha256": "7d9194e812044a675bb2a15d71d4daa20f3cd9add0146e20dc68ba8e7ca955de",
+    "bytes": 3255
+  },
+  "runtime": {
+    "bin/hol": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "a3505577fc953346e896be4dd721f1c34a387de1b8d20c739518e7a2b85558d3",
+      "bytes": 41088456
+    },
+    "bin/hol.state": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "f9d5abc2b9011740443472749e674f51556308b828375f7ec2c3fb71e9527f80",
+      "bytes": 14371814
+    }
+  },
+  "scope": "only13correctedQUsechecks; earlierobserver166+chunk6reused"
+}

@@ -1,0 +1,25 @@
+SELECTED_ENTRY attributes=[EnableBroadcastInterrupt true, InterruptState InterruptAsynchOnce]
+RESOURCE CASE limit=0 kind=0 deferred=false close=CloseFailure attrs=[EnableBroadcastInterrupt true, InterruptState InterruptSynch] result=Res receipt=Diagnostic (ref ())/0 opens=1 closes=1 returned=0 bytes_read=0 io_calls=0
+RESOURCE selected=true
+RESOURCE fired=true
+RESOURCE opens=true
+RESOURCE closes=true
+RESOURCE retired=true
+RESOURCE close_protected=true
+RESOURCE late=true
+RESOURCE reads=true
+RESOURCE returned=true
+RESOURCE no_work=true
+RESOURCE bytes_read=true
+RESOURCE io_calls=true
+RESOURCE invalid=true
+RESOURCE public_attributes=true
+RESOURCE public_pending=true
+RESOURCE caller_ok=true
+RESOURCE pending_ok=true
+RESOURCE subsequent=true
+RESOURCE unchanged=true
+RESOURCE successor=false
+selected diagnostics keep actual 0 17 65536 first cause ...                  [2CFAILED!
+FAILED: selected diagnostics keep actual 0 17 65536 first cause
+

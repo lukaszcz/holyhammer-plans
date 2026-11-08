@@ -1,0 +1,8 @@
+{
+  "status": "PREREQUISITE_FAILURE",
+  "exitcode": 1,
+  "parser_checks_run": 0,
+  "reason": "Poly compatibility MOSMLC is nonempty; existing conditional selected Moscow HolLex.uo branch",
+  "approved_correction": "same target/cwd, explicit MOSMLC= command-line variable",
+  "product_changes": false
+}

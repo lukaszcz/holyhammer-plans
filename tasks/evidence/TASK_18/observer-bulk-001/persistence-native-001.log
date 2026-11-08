@@ -1,0 +1,222 @@
+Persistence selftest: filesystem
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+delta IO: missing file and missing parent ...                                [32m[1mOK[0m
+delta IO: production acknowledges exact binary bytes ...                     [32m[1mOK[0m
+delta IO: bounded production load roundtrip ...                              [32m[1mOK[0m
+delta IO: wire bound and invalid bound are errors ...                        [32m[1mOK[0m
+delta IO: hard wire cap rejects sparse oversized input ...                   [32m[1mOK[0m
+delta IO: empty raw bytes are not Missing ...                                [32m[1mOK[0m
+delta IO: nonregular directory is an error ...                               [32m[1mOK[0m
+delta IO: FIFO rejected without blocking open ...                            [32m[1mOK[0m
+delta IO: nonregular save target is never replaced ...                       [32m[1mOK[0m
+delta IO: save never creates missing parent ...                              [32m[1mOK[0m
+delta IO: exclusive creation preserves a collision ...                       [32m[1mOK[0m
+delta IO: collision retry bound preserves all unowned ...                    [32m[1mOK[0m
+delta IO: load follows final symlink; save rejects it ...                    [32m[1mOK[0m
+delta IO: completion failure retains Saved ...                               [32m[1mOK[0m
+delta IO: completion failure retains uncertain ...                           [32m[1mOK[0m
+delta IO: completion failure retains NotPublished ...                        [32m[1mOK[0m
+delta IO: completion Interrupt retains Saved ...                             [32m[1mOK[0m
+delta IO: prepublication input preserves old ...                             [32m[1mOK[0m
+delta IO: prepublication target.stat preserves old ...                       [32m[1mOK[0m
+delta IO: prepublication create preserves old ...                            [32m[1mOK[0m
+delta IO: prepublication write preserves old ...                             [32m[1mOK[0m
+delta IO: prepublication close-write preserves old ...                       [32m[1mOK[0m
+delta IO: prepublication file-sync.open preserves old ...                    [32m[1mOK[0m
+delta IO: prepublication file-sync.sync preserves old ...                    [32m[1mOK[0m
+delta IO: prepublication file-sync.close preserves old ...                   [32m[1mOK[0m
+delta IO: prepublication read-back.open preserves old ...                    [32m[1mOK[0m
+delta IO: prepublication read-back.stat preserves old ...                    [32m[1mOK[0m
+delta IO: prepublication read-back.read preserves old ...                    [32m[1mOK[0m
+delta IO: prepublication read-back.close preserves old ...                   [32m[1mOK[0m
+delta IO: prepublication validate preserves old ...                          [32m[1mOK[0m
+delta IO: prepublication before-rename preserves old ...                     [32m[1mOK[0m
+delta IO: prepublication rename preserves old ...                            [32m[1mOK[0m
+delta IO: prepublication input preserves absent ...                          [32m[1mOK[0m
+delta IO: prepublication target.stat preserves absent ...                    [32m[1mOK[0m
+delta IO: prepublication create preserves absent ...                         [32m[1mOK[0m
+delta IO: prepublication write preserves absent ...                          [32m[1mOK[0m
+delta IO: prepublication close-write preserves absent ...                    [32m[1mOK[0m
+delta IO: prepublication file-sync.open preserves absent ...                 [32m[1mOK[0m
+delta IO: prepublication file-sync.sync preserves absent ...                 [32m[1mOK[0m
+delta IO: prepublication file-sync.close preserves absent ...                [32m[1mOK[0m
+delta IO: prepublication read-back.open preserves absent ...                 [32m[1mOK[0m
+delta IO: prepublication read-back.stat preserves absent ...                 [32m[1mOK[0m
+delta IO: prepublication read-back.read preserves absent ...                 [32m[1mOK[0m
+delta IO: prepublication read-back.close preserves absent ...                [32m[1mOK[0m
+delta IO: prepublication validate preserves absent ...                       [32m[1mOK[0m
+delta IO: prepublication before-rename preserves absent ...                  [32m[1mOK[0m
+delta IO: prepublication rename preserves absent ...                         [32m[1mOK[0m
+delta IO: structural validation rejects transactionally ...                  [32m[1mOK[0m
+delta IO: validator exceptions are Format failures ...                       [32m[1mOK[0m
+delta IO: validator Size is transactional Limit ...                          [32m[1mOK[0m
+delta IO: validator Overflow is transactional Limit ...                      [32m[1mOK[0m
+delta IO: validator OutOfMemory is transactional Limit ...                   [32m[1mOK[0m
+delta IO: OutOfMemory at input preserves old ...                             [32m[1mOK[0m
+delta IO: OutOfMemory at target.stat preserves old ...                       [32m[1mOK[0m
+delta IO: OutOfMemory at create preserves old ...                            [32m[1mOK[0m
+delta IO: OutOfMemory at write preserves old ...                             [32m[1mOK[0m
+delta IO: OutOfMemory at close-write preserves old ...                       [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.open preserves old ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.sync preserves old ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.close preserves old ...                   [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.open preserves old ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.stat preserves old ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.read preserves old ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.close preserves old ...                   [32m[1mOK[0m
+delta IO: OutOfMemory at validate preserves old ...                          [32m[1mOK[0m
+delta IO: OutOfMemory at before-rename preserves old ...                     [32m[1mOK[0m
+delta IO: OutOfMemory at rename preserves old ...                            [32m[1mOK[0m
+delta IO: OutOfMemory at input preserves absent ...                          [32m[1mOK[0m
+delta IO: OutOfMemory at target.stat preserves absent ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at create preserves absent ...                         [32m[1mOK[0m
+delta IO: OutOfMemory at write preserves absent ...                          [32m[1mOK[0m
+delta IO: OutOfMemory at close-write preserves absent ...                    [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.open preserves absent ...                 [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.sync preserves absent ...                 [32m[1mOK[0m
+delta IO: OutOfMemory at file-sync.close preserves absent ...                [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.open preserves absent ...                 [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.stat preserves absent ...                 [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.read preserves absent ...                 [32m[1mOK[0m
+delta IO: OutOfMemory at read-back.close preserves absent ...                [32m[1mOK[0m
+delta IO: OutOfMemory at validate preserves absent ...                       [32m[1mOK[0m
+delta IO: OutOfMemory at before-rename preserves absent ...                  [32m[1mOK[0m
+delta IO: OutOfMemory at rename preserves absent ...                         [32m[1mOK[0m
+delta IO: write allocation exhaustion is Limit ...                           [32m[1mOK[0m
+delta IO: load OutOfMemory at read.open is Limit ...                         [32m[1mOK[0m
+delta IO: load OutOfMemory at read.stat is Limit ...                         [32m[1mOK[0m
+delta IO: load OutOfMemory at read.read is Limit ...                         [32m[1mOK[0m
+delta IO: load OutOfMemory at read.close is Limit ...                        [32m[1mOK[0m
+delta IO: published OutOfMemory at after-rename is uncertain Limit ...       [32m[1mOK[0m
+delta IO: published OutOfMemory at directory.open is uncertain Limit ...     [32m[1mOK[0m
+delta IO: published OutOfMemory at directory.sync is uncertain Limit ...     [32m[1mOK[0m
+delta IO: published OutOfMemory at directory.close is uncertain Limit ...    [32m[1mOK[0m
+delta IO: published OutOfMemory at complete is uncertain Limit ...           [32m[1mOK[0m
+delta IO: thousands of actual partial writes complete ...                    [32m[1mOK[0m
+delta IO: zero write fails, never spins or publishes ...                     [32m[1mOK[0m
+delta IO: error after partial write preserves old ...                        [32m[1mOK[0m
+delta IO: actual read-back mismatch cannot publish ...                       [32m[1mOK[0m
+delta IO: cleanup failure reports only owned temp ...                        [32m[1mOK[0m
+delta IO: orphan is ignored by ordinary load ...                             [32m[1mOK[0m
+delta IO: real rename then after-rename is uncertain ...                     [32m[1mOK[0m
+delta IO: real rename then directory.open is uncertain ...                   [32m[1mOK[0m
+delta IO: real rename then directory.sync is uncertain ...                   [32m[1mOK[0m
+delta IO: real rename then directory.close is uncertain ...                  [32m[1mOK[0m
+delta IO: real rename then complete is uncertain ...                         [32m[1mOK[0m
+delta IO: explicit retry resolves uncertainty ...                            [32m[1mOK[0m
+delta IO: load failure read.open is not Missing ...                          [32m[1mOK[0m
+delta IO: load failure read.stat is not Missing ...                          [32m[1mOK[0m
+delta IO: load failure read.read is not Missing ...                          [32m[1mOK[0m
+delta IO: load failure read.close is not Missing ...                         [32m[1mOK[0m
+delta IO: growth after fstat is bounded ...                                  [32m[1mOK[0m
+delta IO: truncation gives actual bytes for decoding ...                     [32m[1mOK[0m
+delta IO: pending async waits through durable phase ...                      [32m[1mOK[0m
+delta IO: prepublication async cleans up, old survives ...                   [32m[1mOK[0m
+delta IO: unprivileged readonly load/save/access denial ...                  [32m[1mOK[0m
+delta IO: SIGKILL at file-sync.sync with old ...                             [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at file-sync.sync with absent ...                          [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at file-sync.close with old ...                            [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at file-sync.close with absent ...                         [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at before-rename with old ...                              [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at before-rename with absent ...                           [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at after-rename with old ...                               [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at after-rename with absent ...                            [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at complete with old ...                                   [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+delta IO: SIGKILL at complete with absent ...                                [32m[1mOK[0m
+delta IO: killed temp is never promoted ...                                  [32m[1mOK[0m
+Persistence selftest: authority
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+<<HOL message: Created theory "AuthoritySeamTest">>
+local inventory is context-owned ...                                         [32m[1mOK[0m
+successful local update is journaled ...                                     [32m[1mOK[0m
+context restore cannot rewind restore fence ...                              [32m[1mOK[0m
+failed journal append revokes journal ...                                    [32m[1mOK[0m
+graph inventory includes non-ancestor nodes ...                              [32m[1mOK[0m
+Persistence selftest: bootstrap
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+reader recorded boot imports ...                                             [32m[1mOK[0m
+interrupted seal can be retried ...                                          [32m[1mOK[0m
+repeated seal returns a fresh receipt ...                                    [32m[1mOK[0m
+bootstrap starts fresh ...                                                   [32m[1mOK[0m
+bootstrap imports match graph and bindings ...                               [32m[1mOK[0m
+bootstrap rejects replaced imported binding ...                              [32m[1mOK[0m
+bootstrap freshness rejects restore ...                                      [32m[1mOK[0m
+bootstrap rejects extra graph node ...                                       [32m[1mOK[0m
+Persistence selftest: replay
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+observed read-only command leaves generation unchanged ...                   [32m[1mOK[0m
+<<HOL message: Created theory "LocalLineage">>
+failed journal acquisition can be retried ...                                [32m[1mOK[0m
+interrupted journal acquisition rolls back ...                               [32m[1mOK[0m
+interrupted recorder handoff can be retried ...                              [32m[1mOK[0m
+Saved theorem _______ "test_saved"
+authority reads leave namespace generation unchanged ...                     [32m[1mOK[0m
+observed local lineage certifies its descriptor ...                          [32m[1mOK[0m
+AUTH=HH-AUTH-2:435b309ff473f93c189e76fad446363515384808395f1ba18cd1d1970bdb5b2c
+different compatibility is denied ...                                        [32m[1mOK[0m
+current certificate cannot authorize another source descriptor ...           [32m[1mOK[0m
+saved compatibility certifies under matching portable lineage ...            [32m[1mOK[0m
+different schema is denied ...                                               [32m[1mOK[0m
+namespace generation detects A to B to A ...                                 [32m[1mOK[0m
+mutation revokes captured authority ...                                      [32m[1mOK[0m
+Saved theorem _______ "test_saved"
+delete and recreate changes lineage ...                                      [32m[1mOK[0m
+observer indexes every value from a multi-binding command ...                [32m[1mOK[0m
+observer same-command ABA revokes the old value token ...                    [32m[1mOK[0m
+observer replacement preserves other indexed bindings ...                    [32m[1mOK[0m
+unobserved mutation makes namespace generation unavailable ...               [32m[1mOK[0m
+Persistence selftest: observer-limit
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+observer accepts exactly8192 ordered namespace writes ...                    [32m[1mOK[0m
+observer resets the exact event count for the next command ...               [32m[1mOK[0m
+observer rejects8193 writes rather than truncating authority ...             [32m[1mOK[0m
+Persistence selftest: observer-chunk
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+observer empty chunks preserve old empty source framing ...                  [32m[1mOK[0m
+observer partition1 matches the old character oracle ...                     [32m[1mOK[0m
+observer partition4096 matches the old character oracle ...                  [32m[1mOK[0m
+observer mixed REPL and nested file chunks preserve source order ...         [32m[1mOK[0m
+observer source quota includes boundary label bytes exactly ...              [32m[1mOK[0m
+observer one byte beyond source quota revokes authority ...                  [32m[1mOK[0m
+Persistence selftest: quse-bulk
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+QUse empty source omits chunk delivery ...                                   [31m[1m[2CFAILED![0m
+QUse empty source omits chunk delivery
+

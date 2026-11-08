@@ -1,0 +1,62 @@
+{
+  "status": "SOURCE_ONLY_READY",
+  "inputs": [
+    {
+      "path": "/tmp/hh-selected-diagnostics-003-26thyyn4/selftest.sml",
+      "sha256": "458c44433c6689a8899f1ee4f1977d0a279b5a6c440c393f3a841823a5633be1",
+      "bytes": 28930
+    },
+    {
+      "path": "/tmp/hh-selected-diagnostics-003-26thyyn4/Holmakefile",
+      "sha256": "51e0782602455d976ddd216c3d5d76184f760509ef5a7ac473b9f0729371e1e2",
+      "bytes": 312
+    },
+    {
+      "path": "/tmp/hh-selected-diagnostics-003-26thyyn4/selected-diagnostics-original.sml",
+      "sha256": "b95903314fc16e86c9d03e664ac8992699dfd700591135a5d26a6f866c6b0b3e",
+      "bytes": 21823
+    }
+  ],
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/selftest.sml",
+    "sha256": "f170a99f8a22aea1d9c12c85f092310a232f900600282bb9ef71d8f264da51f8",
+    "bytes": 1493306
+  },
+  "extraction": "Exact helper regions and entire original selected-diagnostics function retained. Only run_primary selection removed and stdout-only diagnostics added around original short-circuit converse checks; List.all ordering and all original assertions unchanged. No public/async context forced.",
+  "cwd": "/tmp/hh-selected-diagnostics-003-26thyyn4",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  },
+  "build_command": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "selftest.uo"
+  ],
+  "run_command": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+    "--gcthreads=1",
+    "--maxheap=4096",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "selftest"
+  ],
+  "bounds_seconds": {
+    "build": 120,
+    "run": 120
+  },
+  "native": "ROOT_GRANTED_DIAGNOSTIC003",
+  "retained_source_and_patch": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/selftest.sml",
+      "sha256": "458c44433c6689a8899f1ee4f1977d0a279b5a6c440c393f3a841823a5633be1",
+      "bytes": 28930
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/diagnostic.patch",
+      "sha256": "5bfcdd65d69aa44fc9e1fbdc16ff771542192d602781d91225af78e63726915d",
+      "bytes": 4405
+    }
+  ],
+  "diagnostics": "Entry attrs plus resource/converse per-case scalars; original short-circuit/assertions preserved"
+}

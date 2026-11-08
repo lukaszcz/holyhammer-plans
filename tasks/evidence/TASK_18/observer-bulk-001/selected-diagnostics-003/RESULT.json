@@ -1,0 +1,46 @@
+{
+  "status": "CONFIRMED_FIXTURE_ATTRIBUTE_LEAK",
+  "build_exit": 0,
+  "run_exit": 1,
+  "entry": "EnableBroadcastInterrupt true, InterruptAsynchOnce",
+  "first_case": {
+    "limit": 0,
+    "kind": 0,
+    "deferred": false,
+    "close": "CloseFailure",
+    "result": "Res",
+    "receipt": "original Diagnostic / 0",
+    "after_attributes": "EnableBroadcastInterrupt true, InterruptSynch",
+    "first_failed_conjunct": "successor",
+    "preceding_conjuncts_all_true": true
+  },
+  "inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/INPUTS.json",
+    "sha256": "2bf6353b9fd049fa53e7b07880945627616e136df46a734071f9d6107c5aad33",
+    "bytes": 2714
+  },
+  "logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/build.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696",
+      "bytes": 204
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/build.resources",
+      "sha256": "d32fe437aa014a4bb14c848aed16401e14e65e6aee86d7ff33b574de07e746f1",
+      "bytes": 944
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/run.log",
+      "sha256": "f153c96895f15ffccec10841978f73b56d645cccc5c37b1fcbe4a0d117a97388",
+      "bytes": 954
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-003/run.resources",
+      "sha256": "46880088b82c41bbf1458383f55d5366453c3b98cd183ad32ff36678f391576d",
+      "bytes": 1010
+    }
+  ],
+  "prelaunch_assertion": "Initial run precheck incorrectly expected selftest.uo in cwd; stopped before runtime launch. Corrected to actual .hol/objs/selftest.uo; exactly one actual runtime launched.",
+  "native_lane": "Runtime session4026 returned exit1; no new native launch."
+}

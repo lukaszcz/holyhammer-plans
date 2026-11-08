@@ -1,0 +1,46 @@
+signature QUse =
+sig
+
+(* Optional trusted observer. An outer REPL command owns nested uses; a
+   standalone use owns one transaction covering its whole file. With an
+   observer installed, Poly/ML AsyncOnce protects cleanup: after a caught
+   async interrupt, another may wait for a synchronous interrupt point or
+   until normal attributes are restored. NONE preserves ordinary behavior. *)
+type observer =
+  {namespace : PolyML.NameSpace.nameSpace, command_open : unit -> bool,
+   begin_command : unit -> unit, end_command : exn option -> unit,
+   boundary : string -> unit, read_char : char -> unit,
+   violation : unit -> unit}
+val observer : observer option ref
+(* Lightweight process-local accounting, independent of any learner.  Reset
+   is one-shot and fails inside a command or after a previous reset. *)
+type passive_state =
+  {initialized : bool, commands : IntInf.int, writes : IntInf.int,
+   command_writes : IntInf.int option}
+val resetPassive : unit -> bool
+val passiveState : unit -> passive_state
+val beginPassive : unit -> unit
+(* A REPL command is always a distinct top-level command, even if a previous
+   unobserved command was interrupted before its accounting was released. *)
+val beginRepl : unit -> unit
+val endPassive : unit -> unit
+val passiveNamespace : PolyML.NameSpace.nameSpace -> PolyML.NameSpace.nameSpace
+
+val use : string -> unit
+val useScript : string -> unit
+val prim_use : {quietOpen : bool} -> string -> unit
+
+(* True if any HOLSource parse error has been reported since this
+   structure was loaded.  Consulted by the `bin/hol run` driver to
+   translate silent parse errors into a non-zero process exit. *)
+val hadError : unit -> bool
+
+(* When true, `use` / `useScript` exit the process with failure as
+   soon as a top-level dec finishes compiling under a parse error
+   that has set the `hadError` flag.  The non-interactive `bin/hol`
+   drivers (`run`, `buildheap`) flip this on; the interactive ones
+   (`repl`, `lsp`) leave it off so a single parse failure doesn't
+   abort the whole session. *)
+val failOnError : bool ref
+
+end

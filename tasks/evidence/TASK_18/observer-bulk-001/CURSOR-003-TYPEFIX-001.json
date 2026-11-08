@@ -1,0 +1,28 @@
+{
+  "status": "TEST_ONLY_SOURCE_READY_FOR_REVIEW",
+  "scope": "two explicit top-level string-list ref annotations; no assertion/product/runtime change",
+  "base": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/source-cursor-selftest.failed-003.sml",
+    "sha256": "3d17cc59f71d892021a23fc1ef6cd5865278508e6c271b69f444db228aae1f5a",
+    "bytes": 11103
+  },
+  "fixed": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/src/holyhammer/source-cursor-selftest.sml",
+    "sha256": "1479aabe15122a75784d48646b9341d7f5e8c6e445fb2a6eef3dd2e67a13b533",
+    "bytes": 11139
+  },
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/cursor003-typefix-001.patch",
+    "sha256": "eb021bbfa5cb718675ca74fee0e1cd4e3374b3f9a37d4583e4060fdbd1709a5a",
+    "bytes": 827
+  },
+  "failure": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-first-failure.json",
+    "sha256": "8f32e805e2f1f1351f3d50308be133497c96ef0de1f8d1bfda6e982a824dd78e",
+    "bytes": 1622
+  },
+  "top_level_ref_audit": "Other new top-level empty refs/NONE are explicitly typed; passive probes initialized from concrete Thread attributes; local let refs inferred within same declaration",
+  "assertions_retained": 14,
+  "runtime_rebuild_required": false,
+  "native_retry": "WAIT_REVIEW"
+}

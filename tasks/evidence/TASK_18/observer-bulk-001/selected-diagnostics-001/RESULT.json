@@ -1,0 +1,18 @@
+{
+  "status": "BUILD_FAILED_NO_TEST_RUN",
+  "build_exit": 1,
+  "cause": "Holmake switched to main root tool because stage lies within main HOLDIR; legacy main prerequisites absent",
+  "logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-001/build.log",
+      "sha256": "8c73e0c3f63a31c0b28ed124e5864649a03b300125edcc53bdbe7ff42a5ee412",
+      "bytes": 842
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-001/build.resources",
+      "sha256": "7dcb452fe74edb0ced68e046610a3083fc14e093e194193d96d867cc433a60f1",
+      "bytes": 987
+    }
+  ],
+  "native_lane": "Build exited; no run command executed"
+}

@@ -1,0 +1,47 @@
+{
+  "started_utc": "2026-11-08T09:51:11.080625+00:00",
+  "declared_inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-diagnostics-001/INPUTS.json",
+    "sha256": "87573231ee8f9c707c75807433f1b7a9f0dafd9add8ffb2d31028a0bb7e7ef94",
+    "bytes": 2353
+  },
+  "runtime": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "41d91449481e4ca0ac1266fd44e047dfc36c687d6642627c5e0e82c2bb221e3d",
+      "bytes": 41220280
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "a1a5b6c43754557a4ad7dd5b33ee2ddf1af5fc5c53482f826061750847de83d6",
+      "bytes": 3342880
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "95ac982c768a61b68d57cbf315970f16b3b89cc9bcf3c0f0f722462a62ba4e32",
+      "bytes": 14372414
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination/numheap",
+      "sha256": "1fdb58cf6e5d68860a691f219615a2aad102b47b260136189d4dfb7509142f1a",
+      "bytes": 18268001
+    }
+  ],
+  "sources": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnCache.sml",
+      "sha256": "9568c9c6be71fb5a0dead228f7855fe335f162645abff541f4c4b1742d1e131b",
+      "bytes": 72837
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhReadinessMetrics.sml",
+      "sha256": "64161cf0fc794e8e9d8ca344ea9e1109b0b00b96a0ea3d3bef6fcc66326d12a3",
+      "bytes": 9754
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/poly/Thread_Attributes.sml",
+      "sha256": "617e570923ab9946bdabda985f1f924c15e3c0f2ec5b8ae4db99526401e9bbd6",
+      "bytes": 3640
+    }
+  ]
+}

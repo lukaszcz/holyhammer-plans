@@ -1,0 +1,11 @@
+{
+  "status": "INVALID_EVIDENCE",
+  "actual_cwd": "/tmp",
+  "intended_cwd": "/tmp/hh-cursor003-cursor-retry-2kikuct_",
+  "session_exitcode": 0,
+  "accepted_checks": 0,
+  "runtime10_hashes_unchanged": true,
+  "source_inputs": "unrelated existing /tmp/selftest; copy retained when available",
+  "logs": "batch-003-cursor-wrongcwd.*",
+  "next": "same reviewed test-only source, correct declared stage"
+}

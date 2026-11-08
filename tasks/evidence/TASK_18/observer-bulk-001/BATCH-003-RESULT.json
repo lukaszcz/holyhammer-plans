@@ -1,0 +1,463 @@
+{
+  "status": "INTEGRATION_FAILED_NATIVE_LANE_RELEASED",
+  "scope": "reviewed consumed-span cursor / QUse callback-first-cause / common transaction / bounded Poly aggregate recipe",
+  "environment": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  },
+  "reviewed_source_receipts": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/SOURCE.json",
+      "sha256": "e3b23dc5ab5b91c6a476ecdb9d39fc7a3667cc8b707053df39f017c75173bcd8",
+      "bytes": 12535
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/CURSOR-003.json",
+      "sha256": "e2592d7e52809e42ac59c9c203a7e5e575daa2bdd05c044aa405bd9061dd50b1",
+      "bytes": 17860
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/CURSOR-003-TYPEFIX-001.json",
+      "sha256": "59d4a702add2ff3fff5521c2cd4ce703601ec550548c4784b5076871ae4c94b5",
+      "bytes": 1519
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/CURSOR-003-STYLEFIX-001.json",
+      "sha256": "e218be67e63490225d438caeea3dcfb6a86dc22d6459cd910cfcb5eb1bdb5229",
+      "bytes": 2471
+    }
+  ],
+  "final_frontend_sources": [
+    {
+      "relative_path": "tools-poly/poly/quse.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly/poly/quse.sig",
+      "sha256": "be5021bf50ff8fbe04621cce983a0b4c37855250cf5c55a8a98897852ecaca3e",
+      "bytes": 2427
+    },
+    {
+      "relative_path": "tools-poly/poly/quse.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly/poly/quse.sml",
+      "sha256": "da08953688864cea58b26d36dec08266094f4dd8950f513cf3a554516beb2871",
+      "bytes": 12969
+    },
+    {
+      "relative_path": "src/holyhammer/hhGlobalObserver.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative_path": "src/holyhammer/holyHammer.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/holyHammer.sml",
+      "sha256": "a331d69ee9fc8f4bafc4d23e0070fae45ae6f871a7a98e83fa3c3c202d03a063",
+      "bytes": 62044
+    },
+    {
+      "relative_path": "src/holyhammer/persistence-test/run.sh",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/persistence-test/run.sh",
+      "sha256": "a4e2c95e74b18db3fe00243afa6f8fd36409d2672629928fd9e7dc4c49213a01",
+      "bytes": 2918
+    },
+    {
+      "relative_path": "src/holyhammer/Holmakefile",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/Holmakefile",
+      "sha256": "2791b5b427417540890b39879a54ab32b5804d42857f9071bda54a54a5a41653",
+      "bytes": 17182
+    },
+    {
+      "relative_path": "src/holyhammer/observer-chunk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "929efd2d1d2a7628640c467e5aa9e5a15ce2f4c74f3444a06cfeee92df2b12c2",
+      "bytes": 2931
+    },
+    {
+      "relative_path": "src/holyhammer/quse-bulk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "25091082e16817ad259b2cb83bb303d7766afc06009bef0ef5c6bda3e98d5ea3",
+      "bytes": 13486
+    },
+    {
+      "relative_path": "tools/parsing/HOLSource.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/parsing/HOLSource.sig",
+      "sha256": "3c32c65a3f9853939f596f54be847d55398f82828ec2b5d0f2c1e7d353b6a4fa",
+      "bytes": 5208
+    },
+    {
+      "relative_path": "tools/parsing/HOLSource.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/parsing/HOLSource.sml",
+      "sha256": "b4179703cb00af9014b1eabd75c8a37cffcd9f7af4d596fd30ff4cb5c08928af",
+      "bytes": 7846
+    },
+    {
+      "relative_path": "src/holyhammer/source-cursor-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "7403c5810d5a1ff219f1d6149227e055dc949c09aab40c91d50f61b1e884a14b",
+      "bytes": 11160
+    },
+    {
+      "relative_path": "src/holyhammer/quse-passive-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    }
+  ],
+  "final_runtime_outputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "a1a5b6c43754557a4ad7dd5b33ee2ddf1af5fc5c53482f826061750847de83d6",
+      "bytes": 3342880,
+      "relative_path": "bin/Holmake",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/holdeptool.exe",
+      "sha256": "31be2464eecf273bb3487f85ad9491946353c9ef37034d319f0d28909ca7c9a0",
+      "bytes": 999656,
+      "relative_path": "bin/holdeptool.exe",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/genscriptdep",
+      "sha256": "e00b4df3fce40ba077c3a6039c10a06d96086a40349ca2584b12f4aadf7a7065",
+      "bytes": 1398672,
+      "relative_path": "bin/genscriptdep",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/unquote",
+      "sha256": "a5f002a6c8369312327e445d92ef9082e8f266b2b22323e0a8a05062ff03a39a",
+      "bytes": 802232,
+      "relative_path": "bin/unquote",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/build",
+      "sha256": "00a50e353c59564a4e89a245a45f1cad97323b503afc0856ee8fcec18befcda5",
+      "bytes": 1209808,
+      "relative_path": "bin/build",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "41d91449481e4ca0ac1266fd44e047dfc36c687d6642627c5e0e82c2bb221e3d",
+      "bytes": 41220280,
+      "relative_path": "bin/hol",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "489590ef5e59648a5f8d00d5c5e862af30849a56e5469ae3a6a35d59efd1202e",
+      "bytes": 19988120,
+      "relative_path": "bin/hol.state0",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state.min",
+      "sha256": "9865ae993aea931dbb5d1ed4167f7e397171b0008bfff0881f94cb498a7b624a",
+      "bytes": 7737320,
+      "relative_path": "bin/hol.state.min",
+      "matches_original_focused_input": true
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination/numheap",
+      "sha256": "1fdb58cf6e5d68860a691f219615a2aad102b47b260136189d4dfb7509142f1a",
+      "bytes": 18268001,
+      "relative_path": "src/num/termination/numheap",
+      "matches_original_focused_input": false
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "95ac982c768a61b68d57cbf315970f16b3b89cc9bcf3c0f0f722462a62ba4e32",
+      "bytes": 14372414,
+      "relative_path": "bin/hol.state",
+      "matches_original_focused_input": false
+    }
+  ],
+  "original_focused_inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-focused.inputs.json",
+    "sha256": "dfbb6ded262d70480782871a7deca9724a4d831d2543635b4f58440bc6e81a50",
+    "bytes": 4087
+  },
+  "corrected_cursor_inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-cursor-retry.inputs.json",
+    "sha256": "ac6a46a653cdcf42940a7925e405076a6c97d67b913195d1588ba9b56111ae8a",
+    "bytes": 1064
+  },
+  "runtime_note": "Original focused inputs remain immutable. Integration legitimately rebuilt numheap/fullstate; final output hashes above are distinct evidence and are not claimed identical to the entire original focused snapshot.",
+  "results": {
+    "Holmake": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/Holmake/poly",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake poly-Holmake.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-Holmake.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-Holmake.resources",
+        "sha256": "0793989a7577f0a43c4cc917d3e82c3b6d36c9d47445e756fdd54e295cb87920",
+        "bytes": 885
+      }
+    },
+    "holdeptool": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/Holmake/poly",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/holdeptool.exe poly-holdeptool.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-holdeptool.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-holdeptool.resources",
+        "sha256": "8595dd08687f2b8bab3dc7d8f0c5f2889ade8d52bc6de87be6b5665d6ca77b84",
+        "bytes": 891
+      }
+    },
+    "genscriptdep": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/Holmake/poly",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/genscriptdep poly-genscriptdep.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-genscriptdep.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-genscriptdep.resources",
+        "sha256": "c5dc631c604ba906f2d3b30af51e0ca15b62ab1e8afa3a02d4292ce5755d2a34",
+        "bytes": 892
+      }
+    },
+    "unquote": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/quote-filter",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/unquote poly-unquote.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-unquote.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-unquote.resources",
+        "sha256": "3e93abfcd461dfa33001afdc4a59dc1b5cba722cfccb173b6fef2e6a78751210",
+        "bytes": 882
+      }
+    },
+    "build": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o ../bin/build poly-build.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-build.resources",
+        "sha256": "867f1498a5548f72cf0f1e1a8a6be0871db4284ad6d934c835000c5d7c31d84b",
+        "bytes": 809
+      }
+    },
+    "hol": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools-poly",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o ../bin/hol hol.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-hol.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-hol.resources",
+        "sha256": "f5497d3e42653aa4206fd4c9ed797caacd821a378756273084efcdbe448f4b15",
+        "bytes": 801
+      }
+    },
+    "state0-min": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/proofman",
+      "command": "timeout --kill-after=5s 600s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake --poly_not_hol /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state.min",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-state0-min.log",
+        "sha256": "41a147b3b4e954ba46eedb811f6e92b9b8c143ca79ff87654b4788df5c58a6ee",
+        "bytes": 373
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-state0-min.resources",
+        "sha256": "c0b100bfecbc2166dc8818e22ef6a473519a4ea0b97dfbe2445f58aee0934f5e",
+        "bytes": 1041
+      }
+    },
+    "numheap": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination",
+      "command": "timeout --kill-after=5s 600s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake numheap",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-numheap.log",
+        "sha256": "34c840aba3df5eec3ed3ef9b59847a84e4417dd8a49f27768d4492a9d0c534e4",
+        "bytes": 105
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-numheap.resources",
+        "sha256": "9f03cacaf681c71ed0616d2b60ccd0bac73ee80689b11ac9577ff69012163b54",
+        "bytes": 853
+      }
+    },
+    "fullstate": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/boss",
+      "command": "timeout --kill-after=5s 600s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-fullstate.log",
+        "sha256": "cdbec20851f450a9083e3a47c4b6f8ebe2ee93539ff3de6fe93a1b60c480f9a7",
+        "bytes": 314
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-fullstate.resources",
+        "sha256": "44370dd049a400ebb6d2692ddf2babb72737ecef7570f303fc0938ea4f276e4c",
+        "bytes": 933
+      }
+    },
+    "focused_quse17": {
+      "cwd": "/tmp/hh-cursor003-quse-2bgtg4w6",
+      "command": "timeout --kill-after=5s 120s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol --gcthreads=1 --maxheap=4096 run --holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state selftest",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-quse.log",
+        "sha256": "6821e2fe29de6540e55afd8d8bd6a4e47312867e6a1b3812cdd27edbf28943a6",
+        "bytes": 1728
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-quse.resources",
+        "sha256": "d3470a3e598db5be2c8704a881c65ce624b0b782157c8aba4d437b89f650d86c",
+        "bytes": 969
+      }
+    },
+    "focused_cursor14": {
+      "cwd": "/tmp/hh-cursor003-cursor-retry-2kikuct_",
+      "command": "timeout --kill-after=5s 120s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol --gcthreads=1 --maxheap=4096 run --holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state selftest",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-cursor-retry.log",
+        "sha256": "c072ea1144823a2eb69c0ba9872a71651b066bf82278a7c9d23fbad259a531cf",
+        "bytes": 1324
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-cursor-retry.resources",
+        "sha256": "5f6d347002e6c6c79436bf8bc1e696f297812d2e69e9ba8984fe02c359b61c9d",
+        "bytes": 968
+      }
+    },
+    "focused_none16": {
+      "cwd": "/tmp/hh-cursor003-none-l14m79xu",
+      "command": "timeout --kill-after=5s 120s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol --gcthreads=1 --maxheap=4096 run --holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state selftest",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-none.log",
+        "sha256": "43c0126c0f630db2171e26f2c47f13348065f4d17b0e36f6296de92a0a111022",
+        "bytes": 1484
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-target-none.resources",
+        "sha256": "57b1a5d530119b21af1c0210991c8f7098c7cb79625da5924aaf54a98a19bd37",
+        "bytes": 969
+      }
+    },
+    "parser_build": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/quote-filter",
+      "command": "timeout --kill-after=5s 600s /usr/local/bin/polyc -o selftest poly-selftest.ML",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-parser-poly-build.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-parser-poly-build.resources",
+        "sha256": "2380a7c6fe5e071fb2fb13457aa2e97d02399e13ef63efb71bf097240168ef44",
+        "bytes": 806
+      }
+    },
+    "parser9": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/quote-filter",
+      "command": "timeout --kill-after=5s 120s ./selftest",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-parser-poly-run.log",
+        "sha256": "4b4db698132c1057e08085e09846faefa60f46db249952f6669647483eaf2891",
+        "bytes": 257
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-parser-poly-run.resources",
+        "sha256": "62fbfe3e658551c8c478dbc4dcce917afad42129c18224e57dfd5bbeade2d0c0",
+        "bytes": 754
+      }
+    },
+    "style": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/testsrc",
+      "command": "timeout --kill-after=5s 120s /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake --poly_not_hol all",
+      "exit": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-style-retry.log",
+        "sha256": "d9c6c9ceb85656c87861138b86b9c55a8e970af9cfbeff18aa81f14fb3f49d23",
+        "bytes": 233
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-style-retry.resources",
+        "sha256": "bd0715047bba9f9af54edde59dc2def4301f708b26c8363bedcf2cb66bda148e",
+        "bytes": 855
+      }
+    },
+    "integration": {
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "command": "timeout --kill-after=5s 1800s bin/build -t --seq=tools/sequences/upto-parallel -j2",
+      "exit": 1,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-integration-retry.log",
+        "sha256": "ba85823c7f1b7ff74c4bc008df45444f21134ac33ea5f5dea5e8f1eed1c5c9b7",
+        "bytes": 63373
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-integration-retry.resources",
+        "sha256": "f5cdfb1b289b4f79d6e354962d294e4196aa147d07602c2b0a63816e550fdc9a",
+        "bytes": 870
+      }
+    }
+  },
+  "passing_narrow_coverage": {
+    "QUse": 17,
+    "cursor": 14,
+    "NONE": 16,
+    "total": 47,
+    "parser": 9,
+    "pure": 6
+  },
+  "integration_failure": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/BATCH-003-FIRST-FAILURE.json",
+    "sha256": "ce79b1fdbe46b483c31019f95fbcb160f8b6e1423ebd2150b19f0c4b693a6ece",
+    "bytes": 3024
+  },
+  "final_aggregate_logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-aggregate-final.log",
+      "sha256": "1353f85c24956381a0183641bf5177ac7df03b642a992fe403845e338b6d6c91",
+      "bytes": 455114
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-aggregate-holmake-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "excluded_attempts": [
+    "Original cursor fixture value-restriction failure retained; corrected two-annotation fixture passed14.",
+    "Accidental wrong-CWD run excluded; no claim about unknown side effects. Correct declared stages subsequently passed.",
+    "Two parser prerequisite/CLI failures excluded from tests; exact intended Poly recipe subsequently passed9.",
+    "Original integration style failure retained; reviewed string-gap-only equivalence and narrow style target passed before this integration."
+  ],
+  "failure_retention": "All prior attempts and original consumed SOURCE/CURSOR manifests preserved; no source mutation or native retry after final failure.",
+  "native_lane": "Owned exec session72781 returned exit1; bounded integration finished. No additional native job launched.",
+  "acceptance": "No timing epoch or TASK18 numerical acceptance claimed."
+}

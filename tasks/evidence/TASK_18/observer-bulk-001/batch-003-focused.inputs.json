@@ -1,0 +1,104 @@
+{
+  "source_receipt": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/CURSOR-003.json",
+    "sha256": "e2592d7e52809e42ac59c9c203a7e5e575daa2bdd05c044aa405bd9061dd50b1",
+    "bytes": 17860
+  },
+  "source_readback_unchanged": true,
+  "stages": {
+    "quse": {
+      "stage": "/tmp/hh-cursor003-quse-2bgtg4w6",
+      "assertions": 17,
+      "inputs": [
+        {
+          "path": "/tmp/hh-cursor003-quse-2bgtg4w6/selftest.sml",
+          "sha256": "46429a847f5fe3764ab28679f22773f805e020d7c719b5a07ec690f9fd866e62",
+          "bytes": 13438
+        }
+      ]
+    },
+    "cursor": {
+      "stage": "/tmp/hh-cursor003-cursor-frxmsalw",
+      "assertions": 14,
+      "inputs": [
+        {
+          "path": "/tmp/hh-cursor003-cursor-frxmsalw/selftest.sml",
+          "sha256": "3d17cc59f71d892021a23fc1ef6cd5865278508e6c271b69f444db228aae1f5a",
+          "bytes": 11103
+        },
+        {
+          "path": "/tmp/hh-cursor003-cursor-frxmsalw/HOLSource-under-test.sml",
+          "sha256": "b4179703cb00af9014b1eabd75c8a37cffcd9f7af4d596fd30ff4cb5c08928af",
+          "bytes": 7846
+        }
+      ]
+    },
+    "none": {
+      "stage": "/tmp/hh-cursor003-none-l14m79xu",
+      "assertions": 16,
+      "inputs": [
+        {
+          "path": "/tmp/hh-cursor003-none-l14m79xu/selftest.sml",
+          "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+          "bytes": 3571
+        }
+      ]
+    }
+  },
+  "runtime": {
+    "bin/Holmake": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "a1a5b6c43754557a4ad7dd5b33ee2ddf1af5fc5c53482f826061750847de83d6",
+      "bytes": 3342880
+    },
+    "bin/holdeptool.exe": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/holdeptool.exe",
+      "sha256": "31be2464eecf273bb3487f85ad9491946353c9ef37034d319f0d28909ca7c9a0",
+      "bytes": 999656
+    },
+    "bin/genscriptdep": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/genscriptdep",
+      "sha256": "e00b4df3fce40ba077c3a6039c10a06d96086a40349ca2584b12f4aadf7a7065",
+      "bytes": 1398672
+    },
+    "bin/unquote": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/unquote",
+      "sha256": "a5f002a6c8369312327e445d92ef9082e8f266b2b22323e0a8a05062ff03a39a",
+      "bytes": 802232
+    },
+    "bin/build": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/build",
+      "sha256": "00a50e353c59564a4e89a245a45f1cad97323b503afc0856ee8fcec18befcda5",
+      "bytes": 1209808
+    },
+    "bin/hol": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "41d91449481e4ca0ac1266fd44e047dfc36c687d6642627c5e0e82c2bb221e3d",
+      "bytes": 41220280
+    },
+    "bin/hol.state0": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "489590ef5e59648a5f8d00d5c5e862af30849a56e5469ae3a6a35d59efd1202e",
+      "bytes": 19988120
+    },
+    "bin/hol.state.min": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state.min",
+      "sha256": "9865ae993aea931dbb5d1ed4167f7e397171b0008bfff0881f94cb498a7b624a",
+      "bytes": 7737320
+    },
+    "src/num/termination/numheap": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination/numheap",
+      "sha256": "e9507781712c936ab312335971d8e0474f8abe1db096f8f8f89e89d22bcc8ec8",
+      "bytes": 18268001
+    },
+    "bin/hol.state": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "cfbdb6443577b6e17c1ffe86d07b523692d4ead6330c60a488bde124206b5f58",
+      "bytes": 14372462
+    }
+  },
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  }
+}

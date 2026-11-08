@@ -1,0 +1,41 @@
+--- src/holyhammer/quse-bulk-selftest.sml
++++ src/holyhammer/quse-bulk-selftest.sml
+@@ -285,12 +285,15 @@
+    andalso Option.isSome (!end_error)
+    andalso List.all absent ["quse_bulk_fault_first","quse_bulk_fault_later",
+                            "quse_bulk_fault_lookup"] end
+-val _ = check "QUse real compiler lookup failure retains original callback cause"
++val _ = check "QUse real compiler lookup failure retains \
++             \original callback cause"
+   (failing_namespace false BulkStop)
+ val _ = check "QUse real compiler lookup Interrupt survives secondary cleanup"
+   (failing_namespace false Interrupt)
+-val _ = check "QUse multi-binding enter failure blocks later callbacks and writes"
++val _ = check "QUse multi-binding enter failure blocks \
++             \later callbacks and writes"
+   (failing_namespace true BulkStop)
+-val _ = check "QUse multi-binding enter Interrupt retains cause and blocks writes"
++val _ = check "QUse multi-binding enter Interrupt retains \
++             \cause and blocks writes"
+   (failing_namespace true Interrupt)
+ val _ = reset ()
+--- src/holyhammer/source-cursor-selftest.sml
++++ src/holyhammer/source-cursor-selftest.sml
+@@ -201,7 +201,8 @@
+ val private_source = replace_once "let val next=read ()"
+   "let val next=(CursorBusyFault.hit CursorBusyFault.prefetch; read ())"
+   private_source ^
+-  "\nval _ = CursorBusyFault.factory := SOME HOLSourceFault.stringToSourceReader;"
++  "\nval _ = CursorBusyFault.factory := SOME \
++  \HOLSourceFault.stringToSourceReader;"
+ val private_index = ref 0
+ fun private_read () = if !private_index=size private_source then NONE else let
+   val c=String.sub (private_source,!private_index)
+@@ -245,5 +246,6 @@
+ in original first andalso original retry andalso original again
+    andalso String.isPrefix prefix expected
+    andalso String.concat (rev (!chunks))=prefix andalso !depth=0 end
+-val _ = check "source cursor uncertain prefetch progress poisons with original cause"
++val _ = check "source cursor uncertain prefetch progress \
++             \poisons with original cause"
+   (prefetch_fault ())

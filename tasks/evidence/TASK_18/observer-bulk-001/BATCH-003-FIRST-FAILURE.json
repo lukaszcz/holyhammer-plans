@@ -1,0 +1,57 @@
+{
+  "status": "FAILURE_RETAINED_NO_RETRY",
+  "first_failure": "selected origin excludes corrupt body and invalid scope",
+  "test_line": 28902,
+  "integration_exit": 1,
+  "aggregate_elapsed_seconds": 786,
+  "integration_resources": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-integration-retry.resources",
+    "sha256": "f5cdfb1b289b4f79d6e354962d294e4196aa147d07602c2b0a63816e550fdc9a",
+    "bytes": 870
+  },
+  "integration_log": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-integration-retry.log",
+    "sha256": "ba85823c7f1b7ff74c4bc008df45444f21134ac33ea5f5dea5e8f1eed1c5c9b7",
+    "bytes": 63373
+  },
+  "aggregate_logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-aggregate-final.log",
+      "sha256": "1353f85c24956381a0183641bf5177ac7df03b642a992fe403845e338b6d6c91",
+      "bytes": 455114
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/batch-003-aggregate-holmake-final.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "exact_inputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/integration-failure-003-inputs/src/holyhammer/selftest.sml",
+      "sha256": "f170a99f8a22aea1d9c12c85f092310a232f900600282bb9ef71d8f264da51f8",
+      "bytes": 1493306
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/integration-failure-003-inputs/src/holyhammer/hhLearnCache.sml",
+      "sha256": "9568c9c6be71fb5a0dead228f7855fe335f162645abff541f4c4b1742d1e131b",
+      "bytes": 72837
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/integration-failure-003-inputs/src/holyhammer/hhReadinessMetrics.sml",
+      "sha256": "64161cf0fc794e8e9d8ca344ea9e1109b0b00b96a0ea3d3bef6fcc66326d12a3",
+      "bytes": 9754
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/integration-failure-003-inputs/src/holyhammer/hhReadinessMetrics.sig",
+      "sha256": "fa8decea45dc7fb94f99f6e413cc98849a532c7dd30fde7eb797d06b6675482d",
+      "bytes": 3169
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/integration-failure-003-inputs/src/holyhammer/Holmakefile",
+      "sha256": "2791b5b427417540890b39879a54ab32b5804d42857f9071bda54a54a5a41653",
+      "bytes": 17182
+    }
+  ],
+  "owned_integration_process": "exec session 72781 returned exit1; no additional native process launched"
+}

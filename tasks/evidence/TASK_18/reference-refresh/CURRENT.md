@@ -1,113 +1,230 @@
-# TASK18 current closure: NOT COMPLETE
+# TASK18 current status: IN PROGRESS
 
-The requested implementation and fresh-reference work was executed, but the
-mandatory passing engineering screen has NOT been achieved. No completion entry
-is authorized. TASK11/18/22 remain incomplete; TASK23–27 remain blocked.
+The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
+historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
+The lifecycle candidate is in the separate `task18-lifecycle` worktree at
+`f46c352c28`, including the reviewed reader/observer batch (`952ebea4ae`)
+and its independently reviewed interrupt-fixture repair. Earlier fixes
+cover decimal parsing, count rows, kernel traversal,
+decoder spans and Context/NB behavior. Their combined candidate passes 255 focused
+renderer/normalization checks, 117 codec checks, 10 delta-integration checks,
+33 fresh-process restart checks and 28 documented public REPL checks.
+Independent integration review and the final style check pass. Evidence:
+`task18-lifecycle/.agent-files/task18-final-integration-001/`.
+The checkpointed kernel traversal passes 11 standard
+and six experimental kernel checks; the standard kernel build also passes.
+The kernel and library integration build passes before the span/Context
+integration; unchanged dependency results are reused.
+These checks are not performance acceptance.
 
-## Source and preservation
+The new timing wrapper passes 42 pure checks and the consolidated native
+probe004, including monotonic clock progress, thread guards and failure-safe
+cleanup. Actual shared-heap qualification004 also passes through normal
+executable export, `buildheap` and fresh-process restore, including Foreign
+clock rebinding under different ASLR addresses and the real preloaded
+Future/Event_Timer guards. Independent review approves that scope. Binding
+the retained ordinary theory artifacts now passes the qualification006 smoke:
+a zero-import saved base, actual `realTheory` data loading, identity-checked
+dependency metadata using current source, and late private observer loading.
+Fresh state production and the two-process diagnostic008 now pass semantic
+checks: all 279 theories, E/R/G/M, 160 warm rankings per process, complete M
+projection, and completed restart with zero children. The diagnostic reports
+parent cold 37.795 s for reference E versus 57.446 s for candidate MeSh M;
+candidate public restore is 16.125 s. This is a performance failure, not
+acceptance. The reference post boundary still conservatively includes required
+ordinary-library preparation; a precise preparation ledger is being added.
+No replacement 57-process timing screen has run.
 
-Work continues on existing `task18-bounded-integration` in
-`/tmp/holyhammer-task18-repair`, not the paused `holyhammer` source epoch.
-The original checkout, old experiment and historical failure reports/checkers
-were not replaced. Two tested product commits are retained in the shared git:
+The current profile separates ordinary imports and public restore and retains
+raw counters, explicit GC-summary overlap, and full semantic parity. Observer
+indexing/pending-event accounting passed 166 focused checks, four signal
+preservation cases and one runtime-binding check, independently reviewed and
+integrated as `c082746f9f`. Rebound-ID caching and decimal feature parsing passed
+124 codec checks, independently reviewed and integrated as `f32be8c43f`.
+Their evidence is retained under `observer-index-001/` and
+`restore-intern-001/`; the merged restore worktree was removed. Independent
+source reviews approve the corrected
+reference accounting (47 accounting/checker and 22 driver checks); its native
+reference run remains pending. Callback source review closed the duplicate,
+wrong-observer and early-setup findings. The current frontend batch has the
+focused passing evidence described below; its integration remains in progress.
 
-- `aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd`: canonicalize complete portable
-  namespace binding triples for identity comparison, without changing wire
-  order, activation authority, checkpoint bytes or rebind/session checks.
-- `003065a55e249324f1242a52619dfbb8cf31ee66`: remove request-wide MePo weight
-  copies/significance vectors while preserving arithmetic and traversal order.
+The newer current-M diagnostic in
+`task18-lifecycle/.agent-files/task18-measurement-runtime-plan-001/`
+passes all seven build/run/independent-check phases: 8,192 restored observations,
+complete M projection, 160 exact warm rankings and one NB capture. Parent cold
+is 46.961 s and post-load cold is 22.150 s; public restore still takes 15.045 s.
+This is diagnostic evidence, with no new reference timing or full-screen pass.
+The combined kernel/library build passed through the core heaps and AI tests,
+then the HolyHammer aggregate stopped with Poly/ML's `Run out of store` error.
+The bounded aggregate passed its earlier heap-failure point, then stopped on
+the selected-diagnostics fixture described below.
+Focused callback testing first exposed a HOLSource test-oracle error (corrected
+and independently reviewed), then a product exception-preservation bug when
+Poly/ML intercepts a reader callback failure. The reviewed callback fix is in
+the current frontend batch. DF staging passes 132 assertions and independent
+source/evidence review, and
+is integrated as lifecycle `fbb2de2a6d`. Its temporary worktree was removed
+after verified retention in `df-stage-001/`. The coarse profiling run passes
+full M semantics; row validation/rebinding takes 5.709 s, owner/model setup
+4.970 s and active projection construction 2.584 s. Row decoding is integrated
+as `363eaef5ad` after 140 passing assertions;
+checked captured-input reuse is integrated as `c122704c0b` after 560 passing
+assertions (545 existing and 15 new). Both source and execution reviews pass.
+Their exact source, bases and receipts are retained in `row-decode-001/` and
+`captured-inputs-001/`; both implementation worktrees were removed. Combined
+performance remains unmeasured. Review also confirmed
+that the post-load clock excluded some candidate-only QUse adapter work; the
+post-load samples are diagnostic only. A compatible consumed-span reader
+removes per-character learning bookkeeping and charges remaining work through
+coarse scopes. Independent review approved the timing design and closed the three
+cancellation/cleanup defects. The updated runtime passes all 47 focused QUse,
+cursor and plain-mode checks plus the existing parser/quote suite. Six affected
+tools and the standard core heaps rebuilt successfully. The explicit library
+integration build passed through those libraries, then its bounded HolyHammer
+aggregate stopped on an interrupt-mode assumption in selected-diagnostics.
+Focused diagnosis confirmed that an artificial future-interrupt probe leaves
+AsynchOnce downgraded to Synch; another case assumes asynchronous delivery
+without establishing it. The test-only ownership/restoration fix passes
+independent review and all four public/private/synchronous/deferred caller
+contexts: 24 original assertions and eight exact restoration checks. The 47
+frontend checks also pass against the final integration heap. Product sources
+are unchanged by that diagnosis. The frontend batch is committed in the lifecycle worktree;
+its 12 exact sources and the failed integration release receipt are retained
+under `observer-bulk-001/`. The next reference/M diagnostic has independently
+reviewed source wiring, including temporary-worktree dependency removal and
+corrected normal runtime filenames. No performance acceptance is claimed
+from a failed build.
+Parent-clock samples still include all costs. Failure receipts remain under
+`tasks/evidence/TASK_18/observer-bulk-001/`. Its complete owner evidence and
+source overlay were copied and read back before removing the implementation
+worktree and branch; seven exact owned temporary stages were also retained,
+verified and removed. See `RELOCATION-owner-003.json`, the source-overlay
+archive receipt and `REVIEW-003.md`. The failed aggregate remains a failure;
+its rerun is batched with the remaining performance changes.
 
-Patches, bundles, exact sources, commands and raw tests are retained under
-`artifacts/task31/reference-refresh/{namespace-fix-001,warm-allocation-fix-001}`
-(relative to `.agent-files/`). The latter main test passes 13,716 assertions,
-including 55 new independent checks; its documented loader limitation and four
-removed/unexecuted tentative assertions are NOT claimed as coverage.
+The new paired diagnostic at
+`task18-lifecycle/.agent-files/task18-paired-runtime-plan-001/` completed all
+nine predeclared phases with independent semantic/arithmetic review. Reference
+E reports parent/post-load cold **37.511584266 / 10.231235647 s**; candidate
+MeSh M reports **49.276064932 / 24.735218345 s**. Public restore is 14.769914 s,
+first ranking 2.803581 s and charged imports 7.077798 s. Both 160-ranking
+sequences pass; M restores all 8,192 observations exactly. Corrected ordinary
+ledgers contain 280 reference scopes (EnumType plus 279) and 279 candidate
+scopes; the new candidate image records 14 actual preloads, 0.038896 s.
+Current row/DF/Captured code consumption is supported by the normal source
+loader, bound source revision and frozen execution interval; the post-run
+metadata audit is explicitly an inference, not a historical per-module load
+trace or a retroactive seal. These are diagnostic timings with a remaining
+performance failure, not replacement 512/66 acceptance evidence.
 
-## Acceptance ledger
+The unused
+`task18-tests` worktree was removed after integration and verified retention
+under `tasks/evidence/TASK_18/context-nb-core-001/`. The old temporary focused
+runtime was removed; its previously verified archive remains under
+`artifacts/task31/task18-focused-runtime-001/`.
 
-- Public lifecycle/policy: qualified current runtime `engineering-003` has
-  143 runtime/lifecycle assertions, 22 refreshed R4 provenance assertions,
-  60 final documented workflow assertions and 24 realistic public operation
-  assertions. Full save/load/reset/error/proof/ordinary-isolation coverage and
-  applicable TASK17 faults are mapped in READY/retention reports.
-- Independent semantics: 16 fresh public arms, 128 exact rankings, original
-  E/R/G/M checkpoint activation and complete learned state projections pass.
-  The independent pinned ordinary oracle actually rebuilds all 8,192 checked
-  conjunction proofs. Original oracle evidence is reused by exact identities.
-- Source/runtime/control isolation: code-only guards, inverse clock patches,
-  ordinary pinned reference separation, single-writer caller serialization,
-  no automatic save/migration and no ranking-time storage remain covered.
-- Synthetic controller/checker tests: final source epoch has 100 passing
-  tests. Full 57-slot synthetic restart preserves first receipt bytes and
-  launches zero children. Decimal50/nearest-rank arithmetic, clocks, identity,
-  interruption, resource, semantic and reference-noise failures are tested.
-- Engineering latency: NOT PASSING. Results below cannot be substituted for
-  the required current-source complete comparison.
-- Retention: available predecessor and current consumed source/runtime/input/
-  receipt identities are retained and read back under `.agent-files/`.
-  Historical missing files remain loss records, not launch prerequisites.
+During diagnostic stage002 preparation, the earlier non-native
+`static-checks-001` unit log was accidentally overwritten. It is a documented
+loss, not reconstructed evidence. The failed native stage001 build inputs,
+start, log and resource receipts remain intact; current passing pure-test
+evidence is retained separately.
+
+The corrected current reference analysis reports **287/512 latency PASS,
+225/512 FAIL and 66/66 reference-validity PASS**. See the
+[report](../../../../artifacts/task31/task18-timing-007-corrected-analysis/report.json)
+and [analysis protocol](../current-reference-analysis-007/README.md). The
+postload boundary conservatively charges ordinary imports, so those overages
+alone do not prove failure at the adopted boundary. Other measured overages
+require source fixes. Later focused fixes and diagnostics have not yet
+qualified a replacement performance epoch.
+TASK18 is not complete; the numerical acceptance gates remain unchanged.
+
+Implementation subagents are addressing decode and baseline costs, with
+independent review of each change. Focused passing evidence is reused for
+unchanged components. One native build/test/timing lane avoids overlapping
+measurements; current development profiles do not count as acceptance timing.
+
+## Historical closure: ENGINEERING ACCEPTED for its recorded runtime
+
+The remainder records the prior runtime's acceptance, not current-task status.
+
+Source `003065a55e249324f1242a52619dfbb8cf31ee66`, namespace fix
+`aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd`, existing branch
+`task18-bounded-integration`. The receiving `holyhammer` checkout and paused
+old experiment are unchanged. No new product fix was manufactured for this run.
+
+[Complete acceptance/reuse/identity audit](../reference-refresh-004/ACCEPTANCE.md).
+All paths below are relative to `.agent-files/`.
+
+## Current passing evidence
+
+- **benchmark006: 57/57 complete, 512/512 latency and 66/66 reference-validity
+  PASS**, zero errors. Four methods x E/R/G/M x three fresh rotations, plus
+  nine pinned natural-kNN references; 20 ordered warm rounds/process,
+  9,120 actual public warm calls. Actual learned public file restore charged.
+- Raw immutable epoch: `artifacts/task31/reference-refresh/benchmark-006/`.
+  Run took2674.634s within fixed4200s; original4096 MiB heap/one GC thread,
+  600s limits, 8 GiB floors/RSS ceiling and unchanged thresholds passed.
+- New independent Decimal50/nearest-rank audit reconstructs all578 decisions,
+  exact groups and sample counts. Frozen verify/normalize/checker all exit0.
+- Actual completed-run restart with Popen forbidden: ZERO children/validators;
+  all402 original receipt files byte-preserved. Exact first hashes retained.
+- Full final retention: `artifacts/task31/reference-refresh/benchmark-006-audit/`.
+  TWO full path/byte readbacks, 25,821 files / 8,276,212,505 logical bytes;
+  compressed inventory extracted/read back exactly. All consumed sources,
+  runtime, inputs/checkpoints, tools and raw rows remain under `.agent-files/`.
   Local files/hardlinks/archives share one failure domain; no off-host backup.
+- Current runtime `engineering-003` / semantics `semantics-native-011`:
+  16 fresh singleton arms/128 independent rankings, exact E/R/G/M projections,
+  143 runtime/lifecycle assertions, 22 current R4, 60 final documented normal-
+  heap workflow assertions and24 realistic public operation assertions.
+  Unchanged-source evidence is reused by exact consumed identities, not rerun.
+- Shared TASK11/R1-R6/build/prover preservation and limits: predecessor
+  `manifest-v2.json`, `reference-refresh/retention-report.md` and current
+  acceptance report. Main13,716 assertions/55 new pure checks; four removed
+  tentative public assertions remain explicitly unexecuted. Namespace build
+  output has no outer exit/time receipt; applicable passing library/build and
+  current runtime qualification evidence supply the recorded reuse boundary.
+- Unchanged100-test controller/checker/driver suite plus nine NEW synthetic
+  archive-preservation tests. No arithmetic or threshold changes were made.
 
-## Measured epochs (all preserved)
+## Resource and history handling
 
-1. `benchmark-003`: INVALID. Initial reference rows complete; candidate driver
-   counter printer had an IntInf/int type error. No failed row was replaced.
-2. `benchmark-004`, source aa88: 57/57 complete, reference validity 66/66,
-   latency 511/512 PASS, therefore valid FAILURE. MePo/R warm transfer goal
-   p95 .091163/.056317 = 1.6187474475 exceeds 1.10. It was NOT discarded as
-   noise. Independent audit is `engineering004-audit.{md,json}`. A source fix,
-   not unchanged baseline resampling, followed this failure.
-3. `benchmark-005`, source 003065: INVALID at slot34 disk preflight. Slots00–33
-   completed; slot34 has an immutable failed start and no child output; later
-   slots were not launched. No current-source latency verdict is possible.
-   All partial rows remain preserved. This is not a performance failure/pass.
+Scalar gate014 renewed all current dependencies and full historical archive
+readback (1584 streams,53508 protected entries). Materials007 was interrupted
+by a foreground tool timeout before any config/native launch and retained
+untouched. NEW materials008 prepared benchmark006. A first observed capacity-
+loss window blocked launch; the second five-minute window had58,847,232 bytes
+NET GAIN. Both prepared gates were renewed immediately with about43 GiB free,
+then the ONE replacement ran serially. No unrelated files were cleaned or
+resources reconfigured. See `reference-refresh-004/` for complete preliminary,
+renewed, start/exit, resource, final-check and restart receipts. Preliminary
+blocked snapshots remain history, superseded as current status only.
 
-`reference-refresh-003/READY.md` records current runtime qualification,
-operation samples, exact commands, source/runtime/fixture identities and
-predeclared schedule/budget. Its initial launch-ready state is historical:
-the subsequent disk invalidation supersedes launch readiness.
+Preserved historical outcomes are NOT reversed:
 
-## Resource blocker, not a deferred performance claim
+1. TASK22 historical503/560 PASS,57/560 FAIL remains FAILURE. The original26
+   missing reference files remain documented losses, not reconstructed inputs
+   or prerequisites under REFERENCE_REFRESH.md.
+2. benchmark003 INVALID (driver counter-printer type error).
+3. benchmark004 valid FAILURE,511/512 latency,66/66 validity. Source003's
+   bounded MePo allocation fix followed that failure, not baseline resampling.
+4. benchmark005 INVALID at slot34 disk preflight. No failed/slow row replaced.
+5. benchmark006 is the sole replacement of005 and is a NEW engineering PASS,
+   not recovered historical or final-certification evidence.
 
-Latest requested-continuation [storage recheck](storage-recheck-001.md): the
-unchanged gate again verifies current inputs/runtime/smoke reuse but exits 2,
-`BLOCKED_STORAGE`: 8.896 GiB available, 22.303 GiB required, 13.407 GiB short.
-No additional suitable persistent volume is exposed. No benchmark launched;
-replacement names remain unused. The raw receipt and cleanup journal are
-retained. The following archival observations remain historical, not current
-capacity promises.
+Historical large bytes remain lossless gzip objects under
+`artifacts/task31/reference-refresh/storage-archive-001/`. Its WORKFLOW.md
+retains exact original-path extraction/readback/cleanup commands. Never run an
+old checker against absent raw paths or patch it to bypass hashes. The NEW
+preservation preflight fully verified original003/004/005 frozen/completion
+hashes from originals or fully read-back mapped archives. Historical generated-
+object losses remain losses; current affected R4/runtime coverage was renewed.
+No acceptance/reuse dependency has its sole copy in `/tmp`.
 
-After benchmark005 stopped, verified hardlink deduplication and lossless
-historical archival reclaimed 18.001 GiB and 10.963 GiB net, respectively.
-Shared-filesystem allocation still consumed available capacity. At archival
-closure only 9.727 GiB was available. The stronger replacement preflight needs
-23,947,407,457 bytes (22.303 GiB), including unchanged 8 GiB floor, fixed output,
-9 GiB observed-growth allowance and 1 GiB archive margin. It fails closed.
-Neither a space observation nor the allowance reserves filesystem capacity.
-No other user's/predecessor files were cleaned. No further native work was
-launched without capacity. The sole new-source replacement has NOT launched;
-`controller-materials-007` and `benchmark-006` do not exist.
-
-Required external action is additional retained-filesystem capacity/headroom
-sufficient for that fixed preflight, with continuing unknown allocation
-accounted for. After that, verify current inputs and archives, prepare the ONE
-replacement using the recorded arrays, and run the full unchanged 57-slot
-comparison. If reference-valid candidate ratios fail, a measured bounded source
-fix and new epoch are required; never retry unchanged denominators. If the
-replacement is invalid, revisit preflight rather than silently retrying.
-
-This task is not complete, not final certification, not TASK22 acceptance and
-not authorization to resume old TASK32.
-
-## Retained readback/restore commands
-
-See `artifacts/task31/reference-refresh/storage-archive-001/WORKFLOW.md`.
-Historical large files are now verified gzip objects with full original-path,
-mode, size and SHA256 mapping. Unchanged old checkers require explicit checked
-original-path extraction, then journaled cleanup. They were not patched.
-`storage-archive-001/REPORT.md` records full readback, all original frozen and
-completion hashes, protected current dependencies and 11 passing tests.
-`artifacts/task31/storage-preflight-001/README.md` records dedup inventories.
-Current runtime/original oracle/semantics-native011 needed for future setup
-remain live and byte-verified. No acceptance/restart input has its only copy
-in `/tmp`.
+TASK11 shared repair and TASK18 are complete. TASK22 is now unblocked for its
+own reconciliation; it is NOT silently completed. TASK23-27 remain predecessor-
+blocked. This engineering screen earns NO final sampling/certification credit
+and does not authorize old TASK32 resume. All task-owned processes finished;
+retained preparation/runtime/audit material is not disposable scratch.

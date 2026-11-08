@@ -1,0 +1,8 @@
+test_chunk_and_retained_repl_callbacks_are_both_masked (test_bulk_instrument.BulkInstrumentTests.test_chunk_and_retained_repl_callbacks_are_both_masked) ... ok
+test_every_namespace_callback_remains_masked_and_flushes_first (test_bulk_instrument.BulkInstrumentTests.test_every_namespace_callback_remains_masked_and_flushes_first) ... ok
+test_new_callback_source_seam_fails_closed_if_changed (test_bulk_instrument.BulkInstrumentTests.test_new_callback_source_seam_fails_closed_if_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

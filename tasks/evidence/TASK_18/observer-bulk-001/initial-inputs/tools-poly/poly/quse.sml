@@ -1,0 +1,233 @@
+structure QUse :> QUse =
+struct
+
+val {print = emit, hadError} = HOLSourceParser.trackingPrint print
+val failOnError = ref false
+type observer =
+  {namespace : PolyML.NameSpace.nameSpace, command_open : unit -> bool,
+   begin_command : unit -> unit, end_command : exn option -> unit,
+   boundary : string -> unit, read_chunk : string -> unit,
+   violation : unit -> unit}
+val observer : observer option ref = ref NONE
+
+datatype 'a result = Result of 'a | Raised of exn
+fun uninterruptible action =
+  let
+    val original = PolyThread.Thread.getAttributes ()
+    fun interrupt (PolyThread.Thread.InterruptState _) = true
+      | interrupt _ = false
+    val deferred = PolyThread.Thread.InterruptState
+      PolyThread.Thread.InterruptDefer ::
+      List.filter (not o interrupt) original
+    (* AsyncOnce prevents a second delivery while the exception handler
+       restores the deferred state.  It preserves normal interruptibility. *)
+    fun safe (PolyThread.Thread.InterruptState
+        PolyThread.Thread.InterruptAsynch) =
+          PolyThread.Thread.InterruptState PolyThread.Thread.InterruptAsynchOnce
+      | safe attr = attr
+    val restored = map safe original
+    fun release (Result value) = value
+      | release (Raised exn) = PolyML.Exception.reraise exn
+    fun restore f =
+      let val result =
+            ((PolyThread.Thread.setAttributes restored;
+              let val value = f ()
+                  val _ = PolyThread.Thread.setAttributes deferred
+              in Result value end)
+             handle exn =>
+               (PolyThread.Thread.setAttributes deferred; Raised exn))
+      in release result end
+    val result = ((PolyThread.Thread.setAttributes deferred;
+                   Result (action restore)) handle exn => Raised exn)
+    val _ = PolyThread.Thread.setAttributes original
+  in release result end
+
+type passive_state =
+  {initialized : bool, commands : IntInf.int, writes : IntInf.int,
+   command_writes : IntInf.int option}
+val initialized = ref false
+val commands : IntInf.int ref = ref 0
+val writes : IntInf.int ref = ref 0
+val depth = ref 0
+val command_writes : IntInf.int option ref = ref NONE
+fun resetPassive () = uninterruptible (fn _ =>
+  if !initialized orelse !depth <> 0 then false
+  else (initialized := true; commands := 0; writes := 0; true))
+fun passiveState () : passive_state =
+  {initialized= !initialized,commands= !commands,writes= !writes,
+   command_writes= !command_writes}
+fun beginPassive () =
+  (if !depth=0 then
+     (if !initialized then commands:= !commands+1 else ();
+      command_writes:=SOME (!writes)) else ();
+   depth:= !depth+1)
+fun beginRepl () =
+  (if !initialized then commands:= !commands+1 else ();
+   command_writes:=SOME (!writes); depth:= !depth+1)
+fun endPassive () =
+  if !depth<=0 then raise Fail "unbalanced passive command"
+  else (depth:= !depth-1; if !depth=0 then command_writes:=NONE else ())
+fun passiveNamespace (ns : PolyML.NameSpace.nameSpace) = let
+  fun enter skip f (name,value) =
+    if not (!initialized) then f (name,value)
+    else uninterruptible (fn restore =>
+      let val result = (restore (fn () => f (name,value)); NONE)
+            handle exn => SOME exn
+          val _ = if skip andalso name="it" then () else writes:= !writes+1
+      in case result of NONE => ()
+         | SOME exn => PolyML.Exception.reraise exn end)
+in {lookupVal= #lookupVal ns, enterVal=enter true (#enterVal ns),
+    allVal= #allVal ns,
+    lookupType= #lookupType ns, enterType=enter false (#enterType ns),
+    allType= #allType ns,
+    lookupFix= #lookupFix ns, enterFix=enter false (#enterFix ns),
+    allFix= #allFix ns,
+    lookupStruct= #lookupStruct ns, enterStruct=enter false (#enterStruct ns),
+    allStruct= #allStruct ns,
+    lookupSig= #lookupSig ns, enterSig=enter false (#enterSig ns),
+    allSig= #allSig ns,
+    lookupFunct= #lookupFunct ns, enterFunct=enter false (#enterFunct ns),
+    allFunct= #allFunct ns} : PolyML.NameSpace.nameSpace end
+
+fun use_reader_with (hooks : observer option) fname
+                    {read = infn, fileline, eof} =
+  let
+    open PolyML
+    fun transaction restore = let
+    val reported = ref false
+    fun fail () = uninterruptible (fn _ =>
+      if !reported then () else
+        (reported:=true;
+         case hooks of NONE => () | SOME {violation,...} => violation ()))
+    fun bookkeeping f = case hooks of NONE => uninterruptible (fn _ => f ())
+      | SOME _ => f ()
+    val begun = ref false
+    fun cleanup () = bookkeeping (fn () =>
+      if !begun then (endPassive (); begun:=false) else ())
+    fun run () = let
+    val _ = bookkeeping (fn () => (beginPassive (); begun:=true))
+    fun execute () = let
+    fun line () = #line (fileline ()) + 1
+    (* Keep one coherent observer bundle throughout a file, including nested
+       uses. Installation by a declaration applies to the next file. *)
+    val owner = case hooks of NONE => false
+      | SOME {command_open,...} => not (command_open ())
+    val buffer = case hooks of NONE => NONE
+      | SOME _ => SOME (Array.array (4096,#"\000"),ref 0)
+    fun flush () = case (hooks,buffer) of
+        (SOME {read_chunk,...},SOME (chars,used)) =>
+          if !used = 0 then () else let
+            val text = CharVector.tabulate (!used,fn i => Array.sub (chars,i))
+            (* Consume before delivery: nested uses and a failing callback
+               must never replay this chunk during cleanup. *)
+            val _ = used := 0
+          in read_chunk text end
+      | _ => ()
+    fun mark label = case hooks of NONE => ()
+      | SOME {boundary,...} => (flush (); boundary label)
+    fun finish status = case hooks of SOME {end_command,...} =>
+          if owner then (flush (); end_command status) else () | NONE => ()
+    val _ = (case hooks of SOME {begin_command,...} =>
+          if owner then begin_command () else () | NONE => ())
+      handle exn => ((fail () handle _ => ());
+                     (finish (SOME exn) handle _ => ());
+                     PolyML.Exception.reraise exn)
+    val read = case buffer of NONE => infn | SOME (chars,used) => fn () =>
+      case infn () of NONE => (flush (); NONE) | SOME c =>
+        (Array.update (chars,!used,c); used:= !used+1;
+         if !used=4096 then flush () else (); SOME c)
+    fun before_callback f x = (flush (); f x)
+    fun observed_namespace (ns : PolyML.NameSpace.nameSpace) = {
+      lookupVal=before_callback (#lookupVal ns),
+      enterVal=before_callback (#enterVal ns),
+      allVal=before_callback (#allVal ns),
+      lookupType=before_callback (#lookupType ns),
+      enterType=before_callback (#enterType ns),
+      allType=before_callback (#allType ns),
+      lookupFix=before_callback (#lookupFix ns),
+      enterFix=before_callback (#enterFix ns),
+      allFix=before_callback (#allFix ns),
+      lookupStruct=before_callback (#lookupStruct ns),
+      enterStruct=before_callback (#enterStruct ns),
+      allStruct=before_callback (#allStruct ns),
+      lookupSig=before_callback (#lookupSig ns),
+      enterSig=before_callback (#enterSig ns),
+      allSig=before_callback (#allSig ns),
+      lookupFunct=before_callback (#lookupFunct ns),
+      enterFunct=before_callback (#enterFunct ns),
+      allFunct=before_callback (#allFunct ns)
+    } : PolyML.NameSpace.nameSpace
+    val namespace = case hooks of NONE => globalNameSpace
+      | SOME {namespace,...} => observed_namespace namespace
+    fun work () = (mark ("QUse.begin:" ^ fname);
+      while not (eof()) do (
+      let val declaration = compiler
+        (read, [Compiler.CPFileName fname, Compiler.CPLineNo line,
+                Compiler.CPNameSpace (passiveNamespace namespace)])
+          val _ = flush ()
+      in declaration () end;
+      if hadError () then (flush (); fail ()) else ();
+      if !failOnError andalso hadError () then
+        OS.Process.exit OS.Process.failure
+      else ()
+      ); mark ("QUse.end:" ^ fname))
+    val result = (restore work; flush (); NONE) handle exn => SOME exn
+    (* A failing body owns the exception even when delivery or final observer
+       cleanup also fails. Each callback still gets its cleanup opportunity. *)
+    val _ = case result of SOME exn =>
+          ((flush () handle _ => ()); (fail () handle _ => ());
+           (finish (SOME exn) handle _ => ()))
+      | NONE => (finish NONE handle exn =>
+          ((fail () handle _ => ()); PolyML.Exception.reraise exn))
+    in case result of NONE => () | SOME exn => PolyML.Exception.reraise exn end
+    val result = (Result (execute ()) handle exn => Raised exn)
+    val closed = (Result (cleanup ()) handle exn => Raised exn)
+    in case result of Raised exn => PolyML.Exception.reraise exn
+       | Result () => (case closed of Result () => ()
+           | Raised exn => PolyML.Exception.reraise exn) end
+    in run () handle exn =>
+      ((fail () handle _ => ()); (cleanup () handle _ => ());
+       PolyML.Exception.reraise exn) end
+  in case hooks of NONE => transaction (fn f => f ())
+     | SOME _ => uninterruptible transaction end
+
+fun operation_hooks () = let
+    val hooks = !observer
+  in hooks end
+
+fun use_reader fname reader = use_reader_with (operation_hooks ()) fname reader
+
+fun reject_open (hooks : observer option) exn =
+  ((case hooks of NONE => () | SOME {violation,...} => violation ())
+     handle _ => ();
+   PolyML.Exception.reraise exn)
+
+fun prim_use {quietOpen} fname =
+    let
+      val hooks = operation_hooks ()
+      val reader =
+        HOLSource.fileToReader {quietOpen = quietOpen, print = emit} fname
+        handle exn => reject_open hooks exn
+    in use_reader_with hooks fname reader end
+
+val use = prim_use {quietOpen = false}
+
+
+fun useScript fname =
+    let
+      val hooks = operation_hooks ()
+      val istream = TextIO.openIn fname
+        handle exn => reject_open hooks exn
+      val reader =
+        HOLSource.streamToReader {quietOpen = false, print = emit} fname istream
+        handle exn => ((TextIO.closeIn istream handle _ => ());
+                       reject_open hooks exn)
+      val result = (Result (use_reader_with hooks fname reader)
+                    handle exn => Raised exn)
+      val closed = (Result (TextIO.closeIn istream) handle exn => Raised exn)
+    in case result of Raised exn => PolyML.Exception.reraise exn
+       | Result () => (case closed of Result () => ()
+           | Raised exn => reject_open hooks exn)
+    end
+
+end

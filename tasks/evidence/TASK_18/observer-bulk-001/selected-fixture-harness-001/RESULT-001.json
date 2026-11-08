@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/INPUTS.json",
+    "sha256": "9dd7b7f0e477c6f590cf9fe575e3e46facbd304f252408262de83a2d835b6d5a",
+    "bytes": 3134
+  },
+  "start": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/RUNSTART-001.json",
+    "sha256": "46bff040b7db5121d32e141135b5f56a9370ec19f148a3eeb85f10baac72f817",
+    "bytes": 2466
+  },
+  "results": {
+    "build": {
+      "exit": 0,
+      "OK_lines": 0,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/build-001.log",
+        "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696",
+        "bytes": 204
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/build-001.resources",
+        "sha256": "4a19518c66be26018443b649218b4c33c4ef2352f79495770d2e01a1d78a796c",
+        "bytes": 944
+      }
+    },
+    "run": {
+      "exit": 0,
+      "OK_lines": 32,
+      "log": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/run-001.log",
+        "sha256": "569413ff1bcd6e5412fd7576c4f92e7d83accb3c284bd9143a3f7c45c8b1906d",
+        "bytes": 3246
+      },
+      "resources": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-perf/.agent-files/observer-bulk-001/selected-fixture-harness-001/run-001.resources",
+        "sha256": "a9d98f8e64badd4ddaa2e2e0844c12c66665755f1e69c3c1bdf697cbe5b1c737",
+        "bytes": 976
+      }
+    }
+  },
+  "coverage": {
+    "entry_contexts": [
+      "public",
+      "private",
+      "synchronous",
+      "deferred"
+    ],
+    "original_assertions_per_context": 6,
+    "original_resource_and_converse_case_lists_retained": true,
+    "exact_restoration_checks": 8,
+    "total_OK": 32
+  },
+  "runtime6_readback_unchanged": true,
+  "A_source_readback_unchanged": true,
+  "A_fix_applied": false
+}

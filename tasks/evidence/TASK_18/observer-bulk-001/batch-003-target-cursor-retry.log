@@ -1,0 +1,19 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+source cursor string API preserves the legacy char oracle ...                OK
+source cursor input parser stays outside observer work ...                   OK
+source cursor file API preserves consumed bytes exactly ...                  OK
+source cursor stream API preserves consumed bytes exactly ...                OK
+source cursor attach is once-only and retains its first sink ...             OK
+source cursor late attach never publishes earlier consumption ...            OK
+source cursor failing delivery is consumed before retry ...                  OK
+source cursor Interrupt retains cause and balanced work scope ...            OK
+source cursor pre-commit interruption retains the old span ...               OK
+source cursor post-commit interruption retains the new span ...              OK
+source cursor work-after-advance fault cannot replay old bytes ...           OK
+source cursor busy setup failure leaves its guard reusable ...               OK
+source cursor busy setup Interrupt leaves its guard reusable ...             OK
+source cursor uncertain prefetch progress poisons with original cause ...    OK
