@@ -1,0 +1,16 @@
+{
+  "base_revision": "92bfb24e97a69b0c03f2793bea3a87e34a13abbc",
+  "strategy": "Exact approved source copy; every finite A base pin matched. No three-way changes.",
+  "source002_sha256": "37d4864810ac6d0795ef9ce76a8c9b6df5967c983ff4dadd6308a4426a90acd9",
+  "files": {
+    "src/holyhammer/hhLearnDelta.sml": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+    "src/holyhammer/hhLearnDelta.sig": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+    "src/holyhammer/hhNBData.sml": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c",
+    "src/holyhammer/captured-setup-test/run.sh": "01829e4f12836d1ee39ea6bfcd08598684e8bb0e7cfc345d6c3e23e852e4d309",
+    "src/holyhammer/captured-setup-test/selftest.sml": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+    "src/holyhammer/captured-setup-test/reference/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "src/holyhammer/captured-setup-test/reference/README.txt": "41fc523088a0dea114f56b256a201d55b3fd200e2835c2abcceb5b5f37aa74cd"
+  },
+  "focused_evidence": "33 native checks plus independently reviewed exact-stage reuse proof",
+  "performance_acceptance": "pending"
+}

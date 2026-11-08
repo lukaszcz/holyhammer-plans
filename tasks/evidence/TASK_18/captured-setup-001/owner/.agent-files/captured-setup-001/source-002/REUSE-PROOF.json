@@ -1,0 +1,61 @@
+{
+  "status": "SOURCE002_EXACT_NATIVE001_CONSUMPTION_REUSE_PROOF",
+  "source001_sha256": "c836f3b65827dc73546cbc769ec9ca512e68288268b419ab4669cee873f9740f",
+  "native001_result_sha256": "fb9a0c7bc52ef26ad48b4381d4296a281eaae626b1d3487ff9187815dca3048f",
+  "products_unchanged": {
+    "src/holyhammer/hhLearnDelta.sml": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+    "src/holyhammer/hhLearnDelta.sig": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+    "src/holyhammer/hhNBData.sml": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c"
+  },
+  "reference": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-setup/src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+    "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "bytes": 30731,
+    "byte_identical_to_A92": true
+  },
+  "driver_python_transformation_byte_identical": true,
+  "transformed_sources": {
+    "hhLearnDelta.sml": {
+      "source002": "776577042da9dec78830eab2f87a3e39c8346703ff83cd13b137b37ef48d16fe",
+      "native001": "776577042da9dec78830eab2f87a3e39c8346703ff83cd13b137b37ef48d16fe",
+      "byte_identical": true
+    },
+    "hhLearnDelta.sig": {
+      "source002": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "native001": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "byte_identical": true
+    },
+    "hhNBData.sml": {
+      "source002": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "native001": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "byte_identical": true
+    },
+    "hhNBData.sig": {
+      "source002": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "native001": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "byte_identical": true
+    },
+    "hhNB.sml": {
+      "source002": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "native001": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "byte_identical": true
+    },
+    "hhNB.sig": {
+      "source002": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "native001": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "byte_identical": true
+    },
+    "hhNBDataReference.sml": {
+      "source002": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "native001": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "byte_identical": true
+    },
+    "selftest.sml": {
+      "source002": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "native001": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "byte_identical": true
+    }
+  },
+  "meaningful_delta": "Only fixed test-owned reference binding, generic installation message and comment; no assertions/product/transformation changes.",
+  "native_rerun": false
+}

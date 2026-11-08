@@ -1,0 +1,37 @@
+{
+  "status": "CLEANUP_PREPARATION_READY_NOT_REMOVED",
+  "owner": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/owner",
+  "files": 109,
+  "bytes": 2284634,
+  "finite_declared_root_paths": 11,
+  "full_owned_E_retained": true,
+  "readback_all_exact": true,
+  "native001_source001_and_8_transformed_stage_preserved": true,
+  "source002_pins_all_exact": true,
+  "native_execution": false,
+  "runtime_corpus_or_checkout_copy": false,
+  "worktree_removed": false,
+  "restore_helper": "Hardlink only, explicit --restore, refuses live .git/symlinks/different destinations before writes; verified109pins in no-write mode.",
+  "artifacts": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/RELOCATION.json",
+      "sha256": "59c9e9badc7cbb68d7e2de6ddb9dc83ac607ffe2853875c9bcf1c8c450b11120",
+      "bytes": 23575
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/restore_paths.py",
+      "sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+      "bytes": 2186
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/CLEANUP-COMMANDS.txt",
+      "sha256": "ef2d843c7477fae5e49fbf3d72bd0a704d22dd72d95761a81bf8466e3384a592",
+      "bytes": 954
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/REPLAY.md",
+      "sha256": "a6d22b023382de089b19a6b31d8e9cded34fa1c91dec06fe94a7eeaa74b9be7e",
+      "bytes": 1574
+    }
+  ]
+}

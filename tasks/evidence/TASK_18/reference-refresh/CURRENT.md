@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`92bfb24e97`, including the reviewed reader/observer batch (`952ebea4ae`),
+`d9077801d8`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -290,8 +290,27 @@ Parent/post cold is **48.962369056 / 23.819008765 s**; public restore is
 14.876090 s and first ranking3.021670 s. There is no material improvement.
 No observer merge, prefix rebuild or broad integration build was performed.
 Evidence: `task18-lifecycle/.agent-files/task18-candidate-diagnostic-005/`
-and `current-M-after-batch-002/`. Larger repeated restore operations are now
-under bounded source analysis before the next implementation choice.
+and `current-M-after-batch-002/`. Larger repeated restore operations are addressed by two separate paths.
+Checked captured-binding metadata reuse is integrated as `d9077801d8` after
+33 focused checks and independent source/execution review. Its regression
+fixture is self-contained; all eight transformed SML inputs exactly match
+the passing run, so the reviewed fixture correction reuses that evidence.
+Its worktree and branch were removed after verified retention in
+`captured-setup-001/`. M006 measures this source with the same qualified
+prefix and fixed workload. All four phases and independent review pass;
+parent/post cold is **48.219368229 / 23.379354037 s**, public restore
+14.579515 s and first ranking2.962438 s. This small timing change does not
+satisfy performance acceptance. Evidence is retained in
+`task18-lifecycle/.agent-files/task18-candidate-diagnostic-006/` and
+`current-M-after-batch-003/`.
+
+The snapshot-local structured recipe codec is under implementation in an
+isolated worktree. Its concrete design passes independent architecture review
+(`structured-codec-001/DESIGN-REVIEW.md`). It materializes existing canonical
+identities once, retains the legacy import/retained-byte path, and preflights
+exact logical expansion quotas through a versioned outer envelope. Its default
+writer remains unchanged until compatibility coverage passes. Architecture
+approval is not source, execution or performance acceptance.
 
 The functional aggregate passes for its recorded source/runtime. Numerical
 acceptance remains unsatisfied; TASK18 and its successor tasks are not done.

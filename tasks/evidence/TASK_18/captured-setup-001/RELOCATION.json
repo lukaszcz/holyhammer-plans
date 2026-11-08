@@ -1,0 +1,577 @@
+{
+  "status": "RETAINED_VERIFIED_CLEANUP_READY_NOT_REMOVED",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-setup",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/owner",
+  "files": [
+    {
+      "relative": ".agent-files/captured-setup-001/BASE.json",
+      "sha256": "9b23e0c5d9cb2a20214474037feb4dd89eba075b5c29d6b2ffb13b359138215e",
+      "bytes": 823
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/PATCH.diff",
+      "sha256": "c48eed2af919660fead73f222091132fa854c63f3cb154bc6c5bb094222fdf60",
+      "bytes": 24711
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/REVIEW.txt",
+      "sha256": "16a1c5daff60840fc97b889eab347f8352f1385c7fbcc7164d84d4c9a7f23afa",
+      "bytes": 3438
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/SOURCE.json",
+      "sha256": "c836f3b65827dc73546cbc769ec9ca512e68288268b419ab4669cee873f9740f",
+      "bytes": 2560
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/STATIC.json",
+      "sha256": "7162a59f58aa783331e1cfbe2b65b504dd4da4c49746ea25268c3944ae876f67",
+      "bytes": 687
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/STYLE-FAIL-001.json",
+      "sha256": "dd711835796464636e98b5d74abbf4e2c08c3cf26dfddf206527544396c5f8c2",
+      "bytes": 120
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "c2e3ec7023c945af833eeb8e7e629c36b57cf3c89c54720ec20e8c5d9b814ab0",
+      "bytes": 160032
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/base/src/holyhammer/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+      "bytes": 30731
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/EXIT.json",
+      "sha256": "00297885a6606125d438a27d4faaf9367401acbde7d178ad70033108394b37f7",
+      "bytes": 103
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/POSTRUN.json",
+      "sha256": "4d05620d1836ae94b2ae1a7add34b385ee88635cf03b29eecb1b49bef38d3ba8",
+      "bytes": 10212
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/PREPARED.json",
+      "sha256": "3596faeb79f50fa1bdc9e1529126d8ccb3ecc1a4336b03ffdce9a38f895e5ffd",
+      "bytes": 6903
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/RESULT.json",
+      "sha256": "fb9a0c7bc52ef26ad48b4381d4296a281eaae626b1d3487ff9187815dca3048f",
+      "bytes": 3078
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/START.json",
+      "sha256": "7f97ab1c6141501e889f5ba2a539d5da5b43d9e5bae1a3d6dbe3f5ab41a91084",
+      "bytes": 5800
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/driver.patch",
+      "sha256": "52382bad0cd92188820108f75a179dee37e086b74196b1218003d63e28b918aa",
+      "bytes": 916
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/driver.sh",
+      "sha256": "75f611a0167beb95487043f2a9bb10488a1562ce36ad49740399a92b6eed7f8f",
+      "bytes": 4862
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/native.log",
+      "sha256": "06722e806ee53ce9bb605a50de2cecdfeb064eaf59002adbf1f9bf71066a96b1",
+      "bytes": 2969
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/resources.log",
+      "sha256": "2c2108f4e4b725aeabfce6f33b2ebea53cae22d6a5e89fb44a41af44c8520898",
+      "bytes": 1150
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/retain-stage.py",
+      "sha256": "e1114c257fdad2607dce4edb03a7be56948f3b72d0d38d1b6e444dd3eb28693a",
+      "bytes": 1120
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/captured-setup-test/run.sh",
+      "sha256": "e240485da111694e11931821e11230096b3ea277f07f59e8a3996958151e757c",
+      "bytes": 4612
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/captured-setup-test/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhLearnDelta.sml",
+      "sha256": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+      "bytes": 161137
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/hhNBData.sml",
+      "sha256": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c",
+      "bytes": 32110
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/source/reference/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+      "bytes": 30731
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage-manifest.json",
+      "sha256": "4441a73342c5f5d70ac6de57eac17efa8daa7d9043c657cd15cf8958be271bae",
+      "bytes": 5906
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhNB.ui.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhNB.uo.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhNBData.ui.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhNBData.uo.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/hhNBDataReference.uo.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/locks/selftest.uo.lock",
+      "sha256": "20514397d70d8fb99e021a5f28fbeba3fc29814ec452ef1a3a3fcf42b08bb752",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "sha256": "ea1f500dae5c367ae65d52af6d707994c5e366032eee60b6dab9fc8bb2badb21",
+      "bytes": 494
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "sha256": "59ad52dd69437bb258a510ae181cb8c5f0d45eb076da402ea2d8d07b03d5ac78",
+      "bytes": 1334
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhNB.sig.d",
+      "sha256": "6b029320947b2c096999fa0d2395c0f6eadde99dac4934c41439e7710c061a99",
+      "bytes": 105
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhNB.sml.d",
+      "sha256": "339b04ba02cbc75194b62481abe79b52724256ede9c718d9a2c8e3f75263059a",
+      "bytes": 491
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhNBData.sig.d",
+      "sha256": "237f4d1f8e603319bfd5ac677d4e3fe824c20592ddecde4cb36f14636352d8d3",
+      "bytes": 216
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhNBData.sml.d",
+      "sha256": "4c7f35b163d134cb67def234363847f3f4d3a6528f66424fae2942318049e0bc",
+      "bytes": 1434
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/hhNBDataReference.sml.d",
+      "sha256": "8f04244cead8274dc03c9289407dec63d40ffe519d9db94f3bdf1e9863203dfe",
+      "bytes": 1431
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "318725a5ba2e8d92b66a1020149e4d7ce3a926952d92dbb311542c6b9f083f08",
+      "bytes": 1017
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "5c895914176bff43183f8e238473b5bbf9ee8b4576077efe81df4cadebb4910e",
+      "bytes": 265
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "78ed75db9d6e52a1c14a6e3c1bc0adcdd38ff40fd8a0f57e61f27885410ca514",
+      "bytes": 540
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNB.ui",
+      "sha256": "991130f68e49a5875cdb4c02fc1ff0913ea0157f424ef976cca56ece5ef4af24",
+      "bytes": 132
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNB.uo",
+      "sha256": "548ca908a4822d607bd2aafb20b57d4c72dda3764052af3a3231f8d4074fa21e",
+      "bytes": 283
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNBData.ui",
+      "sha256": "5ece20d32b440b30f38a54ae6ad24a4b32763e8ea44c4c5550f3e1e65fd93349",
+      "bytes": 239
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNBData.uo",
+      "sha256": "971adfa038b19de3a25b9c74f000ce2009492e0bb3efb84706380cd6f5bffdbf",
+      "bytes": 628
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNBDataReference.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/hhNBDataReference.uo",
+      "sha256": "3ef7659233623a48ac358fc2ac9ab43b9d850cf1953b743333df5fb787271bdd",
+      "bytes": 605
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/.hol/objs/selftest.uo",
+      "sha256": "f62223dbce7c6e8318d5f1c677200e64d9e4071b61f4ea3db9d5ac85d1c533fd",
+      "bytes": 561
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/Holmakefile",
+      "sha256": "1583a1b333b6e295e18291c783e1e3bd2d391e41dff1ec371dd62bda8e5ca9d2",
+      "bytes": 169
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhLearnDelta.sml",
+      "sha256": "776577042da9dec78830eab2f87a3e39c8346703ff83cd13b137b37ef48d16fe",
+      "bytes": 161808
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhNBData.sml",
+      "sha256": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "bytes": 32175
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/hhNBDataReference.sml",
+      "sha256": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "bytes": 30805
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/native001/stage/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/PATCH.diff",
+      "sha256": "8d88cb74b729bcc428fe44d103fede1c354b5f7c2a6031d7b9611c47fec1afcf",
+      "bytes": 56933
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/REUSE-PROOF.json",
+      "sha256": "932716247fb4e1db7cb5860598d54d9c36d0fc3422e08ea11cd9af700b30739a",
+      "bytes": 3041
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/SOURCE.json",
+      "sha256": "37d4864810ac6d0795ef9ce76a8c9b6df5967c983ff4dadd6308a4426a90acd9",
+      "bytes": 1991
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/driver.delta",
+      "sha256": "54a41998526eeba64c6e7f4131bf909830d1249506ecbebc493f160c0eb958d4",
+      "bytes": 990
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/run-001.sh",
+      "sha256": "e240485da111694e11931821e11230096b3ea277f07f59e8a3996958151e757c",
+      "bytes": 4612
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhLearnDelta.sml",
+      "sha256": "776577042da9dec78830eab2f87a3e39c8346703ff83cd13b137b37ef48d16fe",
+      "bytes": 161808
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhNBData.sml",
+      "sha256": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "bytes": 32175
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/hhNBDataReference.sml",
+      "sha256": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "bytes": 30805
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-002/transformed/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhLearnDelta.sml",
+      "sha256": "9dc5ede2b2b45ef960319e8fbf5d2ca62f3292c4c73b924fc744167bd842195a",
+      "bytes": 161730
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhNBData.sml",
+      "sha256": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "bytes": 32175
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/hhNBDataReference.sml",
+      "sha256": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "bytes": 30805
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-001/selftest.sml",
+      "sha256": "9ef12c28ff4f9190c577df9f0a25c67bb24ca021696a4204f2e04a3bfee3b84e",
+      "bytes": 7542
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhLearnDelta.sml",
+      "sha256": "776577042da9dec78830eab2f87a3e39c8346703ff83cd13b137b37ef48d16fe",
+      "bytes": 161808
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhNBData.sml",
+      "sha256": "064910cb72e7f6c485da106a9df5b646073a0d8fb73735ab7be283b9e61d2bc8",
+      "bytes": 32175
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/hhNBDataReference.sml",
+      "sha256": "553c8f001fa6df50f7b01e8e73badb26e1c350e071dd333650c2150d4f4e2e75",
+      "bytes": 30805
+    },
+    {
+      "relative": ".agent-files/captured-setup-001/source-transform-002/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": "AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": "src/holyhammer/captured-setup-test/reference/README.txt",
+      "sha256": "41fc523088a0dea114f56b256a201d55b3fd200e2835c2abcceb5b5f37aa74cd",
+      "bytes": 745
+    },
+    {
+      "relative": "src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+      "bytes": 30731
+    },
+    {
+      "relative": "src/holyhammer/captured-setup-test/run.sh",
+      "sha256": "01829e4f12836d1ee39ea6bfcd08598684e8bb0e7cfc345d6c3e23e852e4d309",
+      "bytes": 4526
+    },
+    {
+      "relative": "src/holyhammer/captured-setup-test/selftest.sml",
+      "sha256": "c29bd71eddfbd8a1802c498caf0863a70c1e22bee14d0db1de9c4cb0c5ffd128",
+      "bytes": 8803
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+      "bytes": 161137
+    },
+    {
+      "relative": "src/holyhammer/hhNB.sig",
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+      "bytes": 7029
+    },
+    {
+      "relative": "src/holyhammer/hhNB.sml",
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+      "bytes": 53095
+    },
+    {
+      "relative": "src/holyhammer/hhNBData.sig",
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+      "bytes": 4861
+    },
+    {
+      "relative": "src/holyhammer/hhNBData.sml",
+      "sha256": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c",
+      "bytes": 32110
+    }
+  ],
+  "file_count": 109,
+  "bytes": 2284634,
+  "finite_root_paths": [
+    "AGENTS.md",
+    "src/holyhammer/captured-setup-test/reference/README.txt",
+    "src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+    "src/holyhammer/captured-setup-test/run.sh",
+    "src/holyhammer/captured-setup-test/selftest.sml",
+    "src/holyhammer/hhLearnDelta.sig",
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/hhNB.sig",
+    "src/holyhammer/hhNB.sml",
+    "src/holyhammer/hhNBData.sig",
+    "src/holyhammer/hhNBData.sml"
+  ],
+  "verified_complete_owned_E_and_finite_sources_readback": true,
+  "source002_refs_all_match": true,
+  "native001_closed_source001_preserved": true,
+  "native001_all8_transformed_stage_matches_source001_and_reused002": true,
+  "historical_source001_driver": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-setup-001/owner/.agent-files/captured-setup-001/native001/source/captured-setup-test/run.sh",
+  "historical_driver_original_sha256": "e240485da111694e11931821e11230096b3ea277f07f59e8a3996958151e757c",
+  "runtime_or_corpus_or_checkout_copy": false,
+  "git_metadata_retained": false,
+  "current_merged_A_revision": "d9077801d89f4bbe6d991fb1f7be61e51cd8ab72",
+  "native_replay": "No execution performed during retention; original33native/8transformation-reuse evidence retained unchanged. Exact A/runtime identities are in native001/PREPARED.json and RESULT.json."
+}

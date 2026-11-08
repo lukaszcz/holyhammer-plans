@@ -1,0 +1,40 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/tmp/hh-captured-setup.ePTgx0uX/selftest.sml:146: warning: A function value is being discarded.
+Found near #document old_info ["interrupt"]
+<<HOL message: Created theory "task18_captured_setup">>
+capture computes purity once per context binding ...                         OK
+capture keeps original statements dormant ...                                OK
+captured document leaves sorting and identity dormant ...                    OK
+existing binding preserves eager feature normalization ...                   OK
+metadata belongs to the exact winning theorem ...                            OK
+captured document matches original exact frame ...                           OK
+deferred normalization memoizes its original input ...                       OK
+captured setup resolves each winning context binding once ...                OK
+captured setup reuses context purity without traversal ...                   OK
+captured setup does not sort unused document strings ...                     OK
+original setup oracle performs both binding lookups ...                      OK
+captured numeric rows and exact model match old setup ...                    OK
+deferred saved documents preserve learned counts and scores ...              OK
+aliases retain distinct full fact candidates ...                             OK
+duplicate candidates preserve exact original rejection ...                   OK
+fallback fixture has a distinct theorem pointer ...                          OK
+equal-goal fallback retains original theorem and purity walk ...             OK
+different captured statement still fails ...                                 OK
+missing captured candidate still fails ...                                   OK
+Supplied keeps original purity and eager feature demand ...                  OK
+Supplied model matches original setup exactly ...                            OK
+Supplied feature mismatch preserves exact original error ...                 OK
+Supplied duplicate rows preserve original rejection ...                      OK
+Supplied aliases preserve original counts and scores ...                     OK
+empty Supplied rows preserve original model ...                              OK
+Supplied normalization Resource preserves original demand ...                OK
+normalization Interrupt follows each seam's demand ...                       OK
+captured document retains force-time output bounds ...                       OK
+capture rejects generation change with restored snapshot ...                 OK
+frozen emitter keeps its original context after mutation ...                 OK
+present captured metadata rejects stale context ...                          OK
+existing binding still rejects stale context ...                             OK
+missing captured metadata keeps original skip semantics ...                  OK
+CAPTURED_SETUP_CHECKS 33
