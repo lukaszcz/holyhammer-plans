@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`519dc0b7e2`, including the reviewed reader/observer batch (`952ebea4ae`),
+`1cc3e92386`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -198,9 +198,32 @@ Reference parent/post cold is **37.496953715 / 10.28976154 s**; candidate is
 pass. These are diagnostic results with a material latency failure. The clock
 implementation worktree and branch were removed after verified retention;
 only frozen helper evidence remains at its original paths as hardlinks.
-A new candidate-only diagnostic will reuse this unchanged clock/reference and
-measure the integrated proof reuse; no new reference or broad qualification
-is needed for that source change.
+The candidate-only diagnostic003 of `519dc0b7e2` passes all four phases and
+independent source/execution review using the unchanged coalesced runtime and
+reference. Parent/post cold is **48.192012851 / 23.628380783 s**, restore
+14.683996 s, first ranking 2.980988 s and charged imports 5.883861 s. Full M8192,
+160 ordered warm calls, actual 14 preloads and all guards pass. This provides
+no material restore improvement or performance acceptance. Evidence is at
+`task18-lifecycle/.agent-files/task18-candidate-diagnostic-003/`; reviews and
+grant are retained in `current-M-after-proof-001/`.
+
+A bounded wire analysis explains the weighting: removed passes contain
+263,931 of 2,585,832 encoded nodes (10.2%), despite representing 26.5% of calls.
+Feature hashing makes 888,021 calls over 33,440 distinct strings, with
+46,041,514 weighted payload bytes versus 2,944,851 unique bytes. A decoder-local
+bounded exact hash memo is in development. Document spans pass independent source/execution review and all 167 native
+checks (158 existing, nine new). Their merge with premise reuse is independently
+approved as `1cc3e92386`; the combined 173-check fixture awaits the upcoming
+hash-memo suite. Component evidence and exact merge are retained in
+`document-spans-001/` and `document-spans-integration-001/`. The implementation
+worktree/branch were removed after verified retention; frozen paths remain
+available through small hardlinked artifact directories.
+A separate opt-in pending drain preserves old callback behavior and passes
+source review. Its first native attempt failed in the harness loading route,
+with a mock global hidden by nested fixture loading. That attempt is retained;
+a glue-only top-level selftest correction is in preparation. No reader product
+change is inferred from that harness failure. Neither that reader change nor
+the feature-hash memo is integrated or performance accepted yet.
 
 The full aggregate and numerical acceptance gates remain outstanding. No task
 is marked done from these partial implementation batches.

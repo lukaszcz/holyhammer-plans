@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-11-08T13:28:33.644532+00:00",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-document-spans/E/native001/resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "env",
+    "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR=/tmp",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-document-spans/E/native001/driver.sh"
+  ],
+  "cwd": "/tmp"
+}
