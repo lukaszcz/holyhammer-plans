@@ -162,12 +162,27 @@ accounts for only 0.135409 s, so a scope-summary optimization is not justified.
 The constructor memo reaches its private indexing budget and then disables;
 its safety checks pass, but no latency improvement is established.
 
-A private clock change is independently source-approved and undergoing focused
-native validation. Nested positive-mask boundaries keep their ownership and
+A private clock change is independently source-approved and passes 16 focused
+native helper checks and ten pure tests; independent execution review passes. Nested positive-mask boundaries keep their ownership and
 cleanup checks while avoiding clock reads that cannot change either accounting
 predicate. The accounting union and all task thresholds remain unchanged.
-A changed embedded clock requires a new paired reference/candidate diagnostic;
-unchanged FFI and dependency evidence will be reused.
+The new launcher/zero-state builds and five real-clock restart checks pass.
+The paired diagnostic is running at
+`task18-lifecycle/.agent-files/task18-paired-clock-diagnostic-001/`, with unchanged
+fixed states, semantic checks and six current modules sealed before candidate
+image construction. Review found two stale provenance/workflow fields; the
+append-only `ERRATUM.json` and `WORKFLOW-CORRECTION.md` correct them without
+changing sealed consumed bytes or repeating builds. Independent review confirms
+no consumption/accounting blocker. Unchanged FFI and dependency evidence is
+reused; this diagnostic cannot establish the full numerical acceptance gates.
+
+A separate bounded decoder change is source-reviewed for correctness and
+awaits final style closure and native validation. The actual fixed M wire has
+8,550 distinct saved-premise IDs; a bounded model reproduces all 22,784 goal
+validations and identifies 6,042 repeated target validations after general-cache
+saturation. The change reuses an existing per-ID neutral proof only after full
+target identity matching and exact descriptor equality; changed descriptors and
+uncertified saved subjects retain validation. Savings are not yet measured.
 
 The full aggregate and numerical acceptance gates remain outstanding. No task
 is marked done from these partial implementation batches.

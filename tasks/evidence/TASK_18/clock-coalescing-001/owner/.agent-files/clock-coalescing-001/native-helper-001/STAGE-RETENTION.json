@@ -1,0 +1,43 @@
+{
+  "original": "/tmp/hh-clock-coalescing-helper-001-peo7t1i2",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage",
+  "files": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/.hol/locks/selftest.uo.lock",
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+      "bytes": 2
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "657067889b4cb249612911fc5639fa941c918ef8851ff1b3cf8816b660e6cbb2",
+      "bytes": 194
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/.hol/objs/selftest.uo",
+      "sha256": "a406d35fcdef9a5c51d1ef047908c9e2315e68816c1bb7b809e3d21c83e0348d",
+      "bytes": 185
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/Holmakefile",
+      "sha256": "a3f6bf4d8ee4641db4873f91fa119f7be8bff432647f4c71cb8413de26504774",
+      "bytes": 99
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/retained-stage/selftest.sml",
+      "sha256": "f7ab313a1521ba3f83ad669736ab3b65a0d807f0acfecc03060ba8dffc74ae45",
+      "bytes": 15316
+    }
+  ],
+  "byte_readback": true,
+  "cleanup": "Only exact completed helper stage removed after full readback"
+}

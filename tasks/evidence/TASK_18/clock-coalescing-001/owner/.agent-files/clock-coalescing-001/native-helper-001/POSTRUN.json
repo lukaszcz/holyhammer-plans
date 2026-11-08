@@ -1,0 +1,26 @@
+{
+  "status": "UNCHANGED",
+  "result": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/RESULT.json",
+    "sha256": "e0f35a1a493d6b0af29082e943f57a8e9140cd1da822eeb39d6cd99364f13065",
+    "bytes": 2611
+  },
+  "staged_inputs_after": [
+    {
+      "path": "/tmp/hh-clock-coalescing-helper-001-peo7t1i2/selftest.sml",
+      "sha256": "f7ab313a1521ba3f83ad669736ab3b65a0d807f0acfecc03060ba8dffc74ae45",
+      "bytes": 15316
+    },
+    {
+      "path": "/tmp/hh-clock-coalescing-helper-001-peo7t1i2/Holmakefile",
+      "sha256": "a3f6bf4d8ee4641db4873f91fa119f7be8bff432647f4c71cb8413de26504774",
+      "bytes": 99
+    }
+  ],
+  "frozen_source_after": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/SOURCE.json",
+    "sha256": "7d222ab3d29128b54f3bf6b5bf5086aac634cf8f4c52190908fb5fc2acffbf2b",
+    "bytes": 8336
+  },
+  "all_private_inputs_and_test_source_pins_match_frozen_SOURCE": true
+}

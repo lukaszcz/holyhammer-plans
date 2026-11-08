@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/INPUTS.json",
+    "sha256": "ce54fc00ff94375eb3fc42c6458d7f09159a5e9e7115603fc6ea81817df0df40",
+    "bytes": 3067
+  },
+  "loads": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/selftest.uo",
+      "sha256": "a406d35fcdef9a5c51d1ef047908c9e2315e68816c1bb7b809e3d21c83e0348d",
+      "bytes": 185
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "logs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/build.log",
+      "sha256": "03631d27f12ba3a6fac239ef7f5a901333f9d70bda9d863ad022d01cc5a12cbb",
+      "bytes": 108
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/build.resources",
+      "sha256": "32a4278582e85ada0f844131b5c38f8d730bf7ba33c27429ea4730791739d2d7",
+      "bytes": 945
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/run.log",
+      "sha256": "d1fface50b5b331df1059861a638b9f546ab75a23cfe9b6fd2aaff2692629e02",
+      "bytes": 1280
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/run.resources",
+      "sha256": "699d66a4661db0cd435c7136bda6e41c5b8cd6fb07d8c4d47211f8837356bbea",
+      "bytes": 968
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/native-helper-001/pure.log",
+      "sha256": "e00da7e465fbb1b007f5d736308609b32bb1a35656e71b4274a4472930943589",
+      "bytes": 109
+    }
+  ],
+  "actual_helper_checks": 16,
+  "pure_checks": 10,
+  "pure_trace_scope": "669 balanced <=8 transitions with each counter<=3 (unrestricted671)",
+  "unchanged_runtime6": true,
+  "normal_product_edits": false,
+  "native_lane": "Helper commands complete; sole lane retained for approved private prefix preparation only. No paired R/M launched."
+}

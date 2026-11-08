@@ -1,0 +1,238 @@
+{
+  "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/clock-coalescing-001/owner/.agent-files/clock-coalescing-001",
+  "files": [
+    {
+      "relative": "BASE.json",
+      "sha256": "10532bc8b08fc997a78be57683e9b2c64f2889c54cfe8175396761e4b6f9d87c",
+      "bytes": 2577
+    },
+    {
+      "relative": "HELPER-INPUTS.json",
+      "sha256": "00174609364089b6a583f16997bcb9d10dc310ea6c0759ac7866ebe8a4ad409d",
+      "bytes": 1084
+    },
+    {
+      "relative": "Holmakefile",
+      "sha256": "a3f6bf4d8ee4641db4873f91fa119f7be8bff432647f4c71cb8413de26504774",
+      "bytes": 99
+    },
+    {
+      "relative": "REUSED-TEST.json",
+      "sha256": "8529595480f3a1be84e7c27cad4ecde901937f43fa3d8d29c2beb558d23c52bf",
+      "bytes": 329
+    },
+    {
+      "relative": "SOURCE.json",
+      "sha256": "7d222ab3d29128b54f3bf6b5bf5086aac634cf8f4c52190908fb5fc2acffbf2b",
+      "bytes": 8336
+    },
+    {
+      "relative": "base-clock.sml",
+      "sha256": "df443eb14823d82ab4385bb36997bd677e6fb7ab7dee960c4ef2f8e3915cf048",
+      "bytes": 5426
+    },
+    {
+      "relative": "clock.patch",
+      "sha256": "4a85e1129fe145eda82fc1f5c9254caae21183ccd234e3f00f991f4322350bb3",
+      "bytes": 1521
+    },
+    {
+      "relative": "helper-tests.sml",
+      "sha256": "e3a74d9331acbea0ae2b787006ba641b86f4dff89b0cab4fc46509755d1ff371",
+      "bytes": 7037
+    },
+    {
+      "relative": "native-helper-001/INPUTS.json",
+      "sha256": "ce54fc00ff94375eb3fc42c6458d7f09159a5e9e7115603fc6ea81817df0df40",
+      "bytes": 3067
+    },
+    {
+      "relative": "native-helper-001/POSTRUN.json",
+      "sha256": "2be3a2df0790d6a3f97b67aa4ae2a9e13b6fc6653f89319de87aa66938bf0f30",
+      "bytes": 1063
+    },
+    {
+      "relative": "native-helper-001/RESULT.json",
+      "sha256": "e0f35a1a493d6b0af29082e943f57a8e9140cd1da822eeb39d6cd99364f13065",
+      "bytes": 2611
+    },
+    {
+      "relative": "native-helper-001/STAGE-RETENTION.json",
+      "sha256": "ef6998add736d8e8b8296b962124a2b1ed0c300832e7da4c52d7f307d66f2706",
+      "bytes": 2457
+    },
+    {
+      "relative": "native-helper-001/build.log",
+      "sha256": "03631d27f12ba3a6fac239ef7f5a901333f9d70bda9d863ad022d01cc5a12cbb",
+      "bytes": 108
+    },
+    {
+      "relative": "native-helper-001/build.resources",
+      "sha256": "32a4278582e85ada0f844131b5c38f8d730bf7ba33c27429ea4730791739d2d7",
+      "bytes": 945
+    },
+    {
+      "relative": "native-helper-001/pure.log",
+      "sha256": "e00da7e465fbb1b007f5d736308609b32bb1a35656e71b4274a4472930943589",
+      "bytes": 109
+    },
+    {
+      "relative": "native-helper-001/retained-stage/.hol/locks/selftest.uo.lock",
+      "sha256": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+      "bytes": 2
+    },
+    {
+      "relative": "native-helper-001/retained-stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": "native-helper-001/retained-stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "657067889b4cb249612911fc5639fa941c918ef8851ff1b3cf8816b660e6cbb2",
+      "bytes": 194
+    },
+    {
+      "relative": "native-helper-001/retained-stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "native-helper-001/retained-stage/.hol/objs/selftest.uo",
+      "sha256": "a406d35fcdef9a5c51d1ef047908c9e2315e68816c1bb7b809e3d21c83e0348d",
+      "bytes": 185
+    },
+    {
+      "relative": "native-helper-001/retained-stage/Holmakefile",
+      "sha256": "a3f6bf4d8ee4641db4873f91fa119f7be8bff432647f4c71cb8413de26504774",
+      "bytes": 99
+    },
+    {
+      "relative": "native-helper-001/retained-stage/selftest.sml",
+      "sha256": "f7ab313a1521ba3f83ad669736ab3b65a0d807f0acfecc03060ba8dffc74ae45",
+      "bytes": 15316
+    },
+    {
+      "relative": "native-helper-001/run.log",
+      "sha256": "d1fface50b5b331df1059861a638b9f546ab75a23cfe9b6fd2aaff2692629e02",
+      "bytes": 1280
+    },
+    {
+      "relative": "native-helper-001/run.resources",
+      "sha256": "699d66a4661db0cd435c7136bda6e41c5b8cd6fb07d8c4d47211f8837356bbea",
+      "bytes": 968
+    },
+    {
+      "relative": "native-helper-001/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": "native-helper-001/selftest.uo",
+      "sha256": "a406d35fcdef9a5c51d1ef047908c9e2315e68816c1bb7b809e3d21c83e0348d",
+      "bytes": 185
+    },
+    {
+      "relative": "private/accounting.py",
+      "sha256": "c610b5dcfc4ccab0fe607d7fcc080abf03575637e9b7629efef1bcf0d70da9c2",
+      "bytes": 5556
+    },
+    {
+      "relative": "private/cursor_instrument.py",
+      "sha256": "607b99e7eb020dd713d79f93236e8bea5ef24eb8b6474ac19c8b0234c301b750",
+      "bytes": 1467
+    },
+    {
+      "relative": "private/instrumentation/clock.sml",
+      "sha256": "f4933bb80fccdfad16bd4266b1d436da29d68dd1c5d9be2a781bb2d7f11cbccd",
+      "bytes": 5905
+    },
+    {
+      "relative": "private/instrumentation/instrument.py",
+      "sha256": "cb88c6129808c8d52c4856d7d9243e5321c93bfc050e3836c5079fbbefe96880",
+      "bytes": 9527
+    },
+    {
+      "relative": "private/instrumentation/monotonic.sml",
+      "sha256": "e173274beb5582ca701b394af781c03909b6fee51fc0f87a6dd785069a892c35",
+      "bytes": 1455
+    },
+    {
+      "relative": "private/instrumentation/prototype002_instrument.py",
+      "sha256": "d046423cb7ba22a2f64823e69ded162dacc27438896ebbe147eeb7affba7cd6f",
+      "bytes": 17273
+    },
+    {
+      "relative": "private/instrumentation/thread-guard.sml",
+      "sha256": "a8991ccd1d86b34268d4afdd09844e5d6f184128a1adada41133c23faf59a83f",
+      "bytes": 1836
+    },
+    {
+      "relative": "pure-001.log",
+      "sha256": "d27c727da6aab5313eab263375fa9503388cfae963b7a44582e31909302429a5",
+      "bytes": 735
+    },
+    {
+      "relative": "pure-002.log",
+      "sha256": "25660486d75d5f4b9efa5b4fdd11e9e694dfc634802c6601b239be93e2d13722",
+      "bytes": 107
+    },
+    {
+      "relative": "pure-003.log",
+      "sha256": "e00da7e465fbb1b007f5d736308609b32bb1a35656e71b4274a4472930943589",
+      "bytes": 109
+    },
+    {
+      "relative": "restart-clock-001/INPUTS.json",
+      "sha256": "30525aeb6bde3c07520f7779e08dc4433972283038b36b8f1a3e1a9624407436",
+      "bytes": 2137
+    },
+    {
+      "relative": "restart-clock-001/RESULT.json",
+      "sha256": "3f382acb74c38e56c5580a08ceba6cf3e82d727314536064df96c9fa5e66fc6b",
+      "bytes": 1136
+    },
+    {
+      "relative": "restart-clock-001/run.log",
+      "sha256": "6040d87df667665c250b3529e4f7281967b0f3c7391c4d74fb2da7697579a324",
+      "bytes": 475
+    },
+    {
+      "relative": "restart-clock-001/run.resources",
+      "sha256": "2ae9a4fa1606b56468855738cc77eababcf47a911566d616a881118fad3d7096",
+      "bytes": 1091
+    },
+    {
+      "relative": "restart-clock-001/selftest.sml",
+      "sha256": "7fb95a090689f80951bf7eeb60c2d7cbecd5a2a53c648e9dfefcd92ffb2fc2b8",
+      "bytes": 1934
+    },
+    {
+      "relative": "selftest.sml",
+      "sha256": "f7ab313a1521ba3f83ad669736ab3b65a0d807f0acfecc03060ba8dffc74ae45",
+      "bytes": 15316
+    },
+    {
+      "relative": "test-common-guard.sml",
+      "sha256": "9b834332273eb66a0a966c28762402ae2c6e14cdc20a64b5a78c37bf37f4a0ef",
+      "bytes": 1423
+    },
+    {
+      "relative": "test_accounting_union.py",
+      "sha256": "05432802d2a7bc763d84daec05feca59204dda4877a8250b64c4155d7e10d268",
+      "bytes": 1946
+    },
+    {
+      "relative": "test_coalescing.failed001.py",
+      "sha256": "aa5197cacda0455cfd4165c28817e5ed5ca10aaa69bcd3bb2e57d95409502eca",
+      "bytes": 5448
+    },
+    {
+      "relative": "test_coalescing.py",
+      "sha256": "70a247d7f50b75879b72ab1304e9ef2100e387d2fb34652744fde5e6f7101c31",
+      "bytes": 6070
+    }
+  ],
+  "readback_verified": true,
+  "original_path_policy": "After removing Git worktree, restore only this evidence directory with hardlinks to the verified retained files; frozen source/runtime receipts retain their exact existing paths. No runtime rebuild or source receipt rewrite."
+}

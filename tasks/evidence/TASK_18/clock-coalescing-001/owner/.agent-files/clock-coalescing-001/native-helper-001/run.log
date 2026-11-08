@@ -1,0 +1,16 @@
+coalesced helper nested charges retain exact union ...                       OK
+coalesced helper keeps all scopes while reducing samples ...                 OK
+coalesced helper samples ordinary inside nested masks ...                    OK
+coalesced helper preserves nested ordinary union samples ...                 OK
+coalesced helper charges masks outside ordinary scopes ...                   OK
+nested positive-mask boundary does not call clock hook ...                   OK
+ordinary close tick faults inside a mask are retained ...                    OK
+outer close tick fault always unwinds logical scope ...                      OK
+body failure retains priority over close tick failure ...                    OK
+Interrupt retains priority and restores entry attributes ...                 OK
+entry tick failure invalidates before opening a scope ...                    OK
+actual synthetic close clock fault unwinds balanced counts ...               OK
+later success cannot clear the failed epoch invalid flag ...                 OK
+unsampled nested entry still rejects nonmain ownership ...                   OK
+unsampled nested exit still rejects and unwinds counters ...                 OK
+fresh synthetic epoch recovers without retained active scope ...             OK

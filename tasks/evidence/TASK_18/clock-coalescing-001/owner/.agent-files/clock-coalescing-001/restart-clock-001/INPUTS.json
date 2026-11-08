@@ -1,0 +1,48 @@
+{
+  "cwd": "/tmp/hh-coalesced-zero-restart-001-zm3zrip1",
+  "inputs": [
+    {
+      "path": "/tmp/hh-coalesced-zero-restart-001-zm3zrip1/selftest.sml",
+      "sha256": "7fb95a090689f80951bf7eeb60c2d7cbecd5a2a53c648e9dfefcd92ffb2fc2b8",
+      "bytes": 1934
+    },
+    {
+      "path": "/tmp/hh-coalesced-zero-restart-001-zm3zrip1/.hol/objs/selftest.uo",
+      "sha256": "bee5f7d6a57e75c7a2bdcbc2ef050f3f642dc6c5c06b5c62806c434975831af3",
+      "bytes": 141
+    },
+    {
+      "path": "/tmp/hh-coalesced-zero-restart-001-zm3zrip1/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "retained_source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-clock-coalescing/.agent-files/clock-coalescing-001/restart-clock-001/selftest.sml",
+    "sha256": "7fb95a090689f80951bf7eeb60c2d7cbecd5a2a53c648e9dfefcd92ffb2fc2b8",
+    "bytes": 1934
+  },
+  "metadata_reuse": "Qualified ordinary helper metadata: same already-loaded Exn dependency, only exact source-file target relocated to this selftest. No A metadata mutation.",
+  "runtime": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-clock-coalesced-runtime-001/boundary/new-hol",
+      "sha256": "38596576025317853a1d909595c3f7a9315671375eb59c3b7e8922c8d1166b3e",
+      "bytes": 74132744
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-clock-coalesced-runtime-001/boundary/zero.state",
+      "sha256": "49c755abd7fa52ef19d1675669986899d8b470487610694bd2f3adcfd28471b8",
+      "bytes": 789544
+    }
+  ],
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-clock-coalesced-runtime-001/boundary/new-hol",
+    "--minheap=32",
+    "--maxheap=4096",
+    "--gcthreads=1",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-clock-coalesced-runtime-001/boundary/zero.state",
+    "selftest"
+  ],
+  "timeout_seconds": 120
+}
