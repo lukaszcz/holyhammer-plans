@@ -1,0 +1,235 @@
+request preserves order and duplicate results ...                            OK
+request shares only exact completed legs ...                                 OK
+standalone MePo needs no ordinary features or model ...                      OK
+failed leg aborts request ...                                                OK
+failed request retains no partial result ...                                 OK
+invalid request fails before any provider ...                                OK
+zero requests need no selector or feature work ...                           OK
+paired and serial requests agree with exact work counts ...                  OK
+paired requests reuse already completed legs ...                             OK
+unstarted worker falls back to serial leg order ...                          OK
+paired errors join workers and preserve MePo precedence ...                  OK
+feature errors preserve MePo precedence before pairing ...                   OK
+feature interruption starts no MePo or worker ...                            OK
+worker interruption is joined and propagated ...                             OK
+external interruption joins the live numeric worker ...                      OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge preserves conclusion-equivalent first names ...             OK
+MeSh: weighted unknown fallback uses the supplied curve ...                  OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: pure merge propagates key errors ...                                   OK
+MeSh: request weight cache starts empty ...                                  OK
+MeSh: request weights retain exact values and reuse ranks ...                OK
+MeSh: weight cache is local to each request ...                              OK
+MeSh: failed weights are not cached ...                                      OK
+MeSh: steep rank zero ...                                                    OK
+MeSh: steep rank three ...                                                   OK
+MeSh: smooth rank zero ...                                                   OK
+MeSh: smooth rank five ...                                                   OK
+MeSh: generic rank weighting preserves duplicates/order ...                  OK
+MeSh: named curves agree with supplied formula ...                           OK
+MeSh: empty average ...                                                      OK
+MeSh: average retains left-to-right addition ...                             OK
+MeSh: ceil SUM before integer division ...                                   OK
+MeSh: empty scaled average ...                                               OK
+MeSh: negative scaled average uses ceil then div ...                         OK
+MeSh: empty normalization ...                                                OK
+MeSh: normalizes entire list by top-N mean only ...                          OK
+MeSh: zero mean is not silently sanitized ...                                OK
+MeSh: zero cutoff preserves legacy division by zero ...                      OK
+MeSh: top-N normalization legacy literal ...                                 OK
+MeSh: top-N normalization independent oracle ...                             OK
+MeSh: unknown abstention legacy literal ...                                  OK
+MeSh: unknown abstention independent oracle ...                              OK
+MeSh: known omission is zero legacy literal ...                              OK
+MeSh: known omission is zero independent oracle ...                          OK
+MeSh: reverse insertion ties and dedup legacy literal ...                    OK
+MeSh: reverse insertion ties and dedup independent oracle ...                OK
+MeSh: proximity fallout is known, not unknown legacy literal ...             OK
+MeSh: proximity fallout is known, not unknown independent oracle ...         OK
+MeSh: no channels legacy literal ...                                         OK
+MeSh: no channels independent oracle ...                                     OK
+MeSh: single channel ignores weights and scores legacy literal ...           OK
+MeSh: single channel ignores weights and scores independent oracle ...       OK
+MeSh: single cutoff before dedup, no refill legacy literal ...               OK
+MeSh: single cutoff before dedup, no refill independent oracle ...           OK
+MeSh: single unknown cutoff before dedup legacy literal ...                  OK
+MeSh: single unknown cutoff before dedup independent oracle ...              OK
+MeSh: multiple unknown-only channels do not nominate legacy literal ...      OK
+MeSh: multiple unknown-only channels do not nominate independent oracle ...  OK
+MeSh: full selected tail contributes outside nomination cutoff legacy lit ...OK
+MeSh: full selected tail contributes outside nomination cutoff independen ...OK
+MeSh: first selected duplicate wins its contribution legacy literal ...      OK
+MeSh: first selected duplicate wins its contribution independent oracle ...  OK
+MeSh: selected beats simultaneous unknown flag legacy literal ...            OK
+MeSh: selected beats simultaneous unknown flag independent oracle ...        OK
+MeSh: zero channel weights keep reverse-insertion ties legacy literal ...    OK
+MeSh: zero channel weights keep reverse-insertion ties independent oracle ...OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: same conclusion/different hypotheses collapse ...                      OK
+MeSh: alpha aliases collapse despite different hypotheses ...                OK
+MeSh: distinct/unresolved conclusions do not collapse ...                    OK
+MeSh: identical unresolved names still equal without lookup ...              OK
+MeSh: legacy proposition alias literal ...                                   OK
+MeSh: independent conclusion-only alias oracle ...                           OK
+MeSh: legacy alias unknown abstains ...                                      OK
+MeSh: single-channel conclusion dedup after cutoff ...                       OK
+MeSh: legacy chained/proximity/learner merge ...                             OK
+MeSh: proximity cutoff is exactly 100, remainder in input order ...          OK
+MeSh: chained intersection uses chained order, then reverse tie ...          OK
+MeSh: proximity intersection uses fact order, not unknown order ...          OK
+MeSh: conclusion-aware merge removes all used aliases ...                    OK
+MeSh: zero capacity still removes used unknowns ...                          OK
+MeSh: dependency order, name dedup, no recursive expansion ...               OK
+MeSh: truncate only after expansion ...                                      OK
+MeSh: dependency expansion retains conclusion aliases by name ...            OK
+MeSh: empty admission ...                                                    OK
+MeSh: nonpositive dependency bound ...                                       OK
+MeSh: nonpositive dependency bound ...                                       OK
+MeSh: bounded dependency expansion matches callback oracle ...               OK
+MeSh: dependency failures still propagate after the cap ...                  OK
+MeSh: exact 51/50 slack including negative div ...                           OK
+MeSh: finish excludes before truncating, refills, keeps order ...            OK
+MeSh: finish does not deduplicate ...                                        OK
+MeSh: exclude helper ...                                                     OK
+MeSh: finish all induction ...                                               OK
+MeSh: finish negative bound ...                                              OK
+MeSh: completed legs final literal ...                                       OK
+MeSh: late exclusion loses refill (legacy counterexample) ...                OK
+MeSh: final MeSh uses remaining MaSh unknowns ...                            OK
+MeSh: final MeSh deduplicates conclusion aliases ...                         OK
+MeSh: empty completed legs ...                                               OK
+<<HOL message: Created theory "Task13Selection">>
+Exporting theory "Task13Selection" ... done.
+Theory "Task13Selection" took 0.02183s to build
+<<HOL message: Created theory "Task13SeedOther">>
+matching MaSh capture seeds MePo after exact restore ...                     OK
+public request reuses features and completed legs ...                        OK
+public batch matches standalone selectors ...                                OK
+public MeSh matches independent completed-leg blend ...                      OK
+public MeSh convenience entry agrees with selection ...                      OK
+standalone MeSh does not capture ordinary kNN ...                            OK
+public MeSh uses pairing when available ...                                  OK
+public MeSh does not pair an already completed leg ...                       OK
+pairing metric has no active scope outside capture ...                       OK
+standalone MePo does not capture ordinary kNN ...                            OK
+ordinary kNN capture is visible to its actual owner ...                      OK
+none-only captures names without constructing kNN ...                        OK
+zero-only request does not capture ordinary kNN or pair ...                  OK
+standalone MePo supplies a checked public proof ...                          OK
+standalone MeSh supplies a checked public proof ...                          OK
+explicit batch matches standalone selectors ...                              OK
+public request order does not change rankings ...                            OK
+public zero and negative none semantics ...                                  OK
+explicit zero and negative none semantics ...                                OK
+Exporting theory "Task13Selection" ... done.
+Theory "Task13Selection" took 0.02162s to build
+<<HOL message: Created theory "Task13Changed">>
+changed context rejects the captured MeSh selection ...                      OK
+restored context revalidates the captured MeSh selection ...                 OK
+install MePo namespace alias ...                                             OK
+namespace addition invalidates captured MePo ...                             OK
+rebuilt MePo pool retains namespace aliases ...                              OK
+MePo none-only request preserves the full alias pool ...                     OK
+names-only admission preserves kNN alias order ...                           OK
+names-only resolver checks captured selected bindings ...                    OK
+rebind MePo namespace alias ...                                              OK
+namespace rebind invalidates captured MePo ...                               OK
+namespace rebind invalidates names-only capture ...                          OK
+rebuilt MePo resolver uses rebound theorem ...                               OK
+Exporting theory "Task13Selection" ... done.
+Theory "Task13Selection" took 0.02195s to build
+<<HOL message: Created theory "Task13SeedRebound">>
+seeded MePo preserves ranking after namespace rebound ...                    OK
+namespace removal invalidates captured MePo ...                              OK
+checked direct index exposes captured membership ...                         OK
+mixed kNN selects a nonancestor dependency ...                               OK
+mixed resolver agrees on overlap and retains order ...                       OK
+mixed resolver rejects names absent from both views ...                      OK
+dependency rebind uses a different theorem object ...                        OK
+mixed resolver rejects a rebound dependency ...                              OK
+stale and fresh fixture share a goal ...                                     OK
+stale-first fixture has exactly two names ...                                OK
+names-only capture preserves stale-first admission ...                       OK
+fresh duplicate is admitted without stale first binding ...                  OK
+MePo rejects reserved DB binding ...                                         OK
+MeSh rejects reserved DB binding ...                                         OK
+Exporting theory "Task13Selection" ... done.
+Theory "Task13Selection" took 0.02159s to build
+<<HOL message: Created theory "namespace_tag">>
+MePo rejects reserved theory ...                                             OK
+MeSh rejects reserved theory ...                                             OK
+TASK13_SELECTION_SELFTEST_OK

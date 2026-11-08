@@ -1,0 +1,39 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+Finished $(HOLDIR)/src/holyhammer                                      (0.000s) 
+Finished /tmp/hh-mepo-seed.S94mjxq9                                    (0.000s) 
+<<HOL message: Created theory "task18_mepo_seed">>
+Saved theorem _______ "seed_alias_a"
+Saved theorem _______ "seed_alias_b"
+Saved theorem _______ "seed_induct"
+standalone MePo builds only its own original capture ...                     OK
+plain MePo requests never initialize learning or direct kNN ...              OK
+seed belongs to the existing exact captured MaSh owner ...                   OK
+seed reuses inventory and statures but builds typed MePo ...                 OK
+existing MePo cache avoids all repeated setup ...                            OK
+unseeded oracle retains complete original construction ...                   OK
+seeded pool, statures, ranks and resolution exactly match ...                OK
+captured aliases remain separate ordered pool entries ...                    OK
+definition and induction classifications are retained ...                    OK
+MaSh alone never demands the optional MePo setup ...                         OK
+public mesh actually uses seed without direct kNN capture ...                OK
+public mesh preserves exact unseeded ranks and bindings ...                  OK
+mixed methods preserve exact request order and bindings ...                  OK
+captured MePo freshness rejects a raw namespace rebind ...                   OK
+changed namespace uses the complete original fallback ...                    OK
+namespace fallback preserves original ranks and resolution ...               OK
+exact restored namespace qualifies the same seed again ...                   OK
+namespace theorem order is required for seed qualification ...               OK
+different current theory selects original capture fallback ...               OK
+typed construction Interrupt propagates without publication ...              OK
+restored snapshot with a new serial cannot reuse the seed ...                OK
+generation fallback preserves exact original results ...                     OK
+Exporting theory "task18_mepo_seed" ... done.
+Theory "task18_mepo_seed" took 0.02203s to build
+<<HOL message: Created theory "task18_mepo_seed_changed">>
+Saved theorem _______ "new_context_alias"
+old captured freshness rejects a different context ...                       OK
+different context captures its current ordered binding pool ...              OK
+different-context fallback preserves original MePo results ...               OK
+MEPO_SEED_CHECKS 25

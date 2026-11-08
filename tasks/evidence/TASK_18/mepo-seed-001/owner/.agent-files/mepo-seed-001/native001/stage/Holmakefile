@@ -1,0 +1,2 @@
+INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer
+selftest.uo: holyHammer.uo hhLearnDelta.uo hhNBData.uo hhNB.uo

@@ -1,0 +1,223 @@
+{
+  "original": "/tmp/hh-mepo-seed.S94mjxq9",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/stage",
+  "verified": true,
+  "bytes": 369126,
+  "files": [
+    {
+      "path": ".hol/docs/task18_mepo_seedTheory.html",
+      "bytes": 4862,
+      "sha256": "758c7d8ad214d97994c6ca7ee25512fbdf9290f9eaf0cdfade2d236f8f50e2c6"
+    },
+    {
+      "path": ".hol/locks/hhLearnDelta.ui.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/hhLearnDelta.uo.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/hhNB.ui.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/hhNB.uo.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/hhNBData.ui.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/hhNBData.uo.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/holyHammer.ui.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/holyHammer.uo.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/locks/selftest.uo.lock",
+      "bytes": 3,
+      "sha256": "917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469"
+    },
+    {
+      "path": ".hol/make-deps/hhLearnDelta.sig.d",
+      "bytes": 494,
+      "sha256": "ea1f500dae5c367ae65d52af6d707994c5e366032eee60b6dab9fc8bb2badb21"
+    },
+    {
+      "path": ".hol/make-deps/hhLearnDelta.sml.d",
+      "bytes": 1334,
+      "sha256": "59ad52dd69437bb258a510ae181cb8c5f0d45eb076da402ea2d8d07b03d5ac78"
+    },
+    {
+      "path": ".hol/make-deps/hhNB.sig.d",
+      "bytes": 105,
+      "sha256": "6b029320947b2c096999fa0d2395c0f6eadde99dac4934c41439e7710c061a99"
+    },
+    {
+      "path": ".hol/make-deps/hhNB.sml.d",
+      "bytes": 491,
+      "sha256": "339b04ba02cbc75194b62481abe79b52724256ede9c718d9a2c8e3f75263059a"
+    },
+    {
+      "path": ".hol/make-deps/hhNBData.sig.d",
+      "bytes": 216,
+      "sha256": "237f4d1f8e603319bfd5ac677d4e3fe824c20592ddecde4cb36f14636352d8d3"
+    },
+    {
+      "path": ".hol/make-deps/hhNBData.sml.d",
+      "bytes": 1434,
+      "sha256": "4c7f35b163d134cb67def234363847f3f4d3a6528f66424fae2942318049e0bc"
+    },
+    {
+      "path": ".hol/make-deps/holyHammer.sig.d",
+      "bytes": 647,
+      "sha256": "e8eeacd2808972121b3b1f62cd1b462fdccd3ab58a592480866520145ccfb9dc"
+    },
+    {
+      "path": ".hol/make-deps/holyHammer.sml.d",
+      "bytes": 3379,
+      "sha256": "424101d7c1fd7053b16b99a882e6b2856e6574d612c1b03acf6feca8a37033a1"
+    },
+    {
+      "path": ".hol/make-deps/lastmaker",
+      "bytes": 85,
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024"
+    },
+    {
+      "path": ".hol/make-deps/selftest.sml.d",
+      "bytes": 1058,
+      "sha256": "f70cedc612701f6ed5974a594123cae06c6a1f77f1f57bd92ed1ee58bd1f7bc7"
+    },
+    {
+      "path": ".hol/objs/hhLearnDelta.ui",
+      "bytes": 255,
+      "sha256": "d149cace35ec81900fd127e15ee7a591fd9fd1dd9279a010d00821157f47b25c"
+    },
+    {
+      "path": ".hol/objs/hhLearnDelta.uo",
+      "bytes": 525,
+      "sha256": "7bc2186e012e45885a1c238659012d9a105ed124ff0ca10abce3e1fef065f0cc"
+    },
+    {
+      "path": ".hol/objs/hhNB.ui",
+      "bytes": 122,
+      "sha256": "86350c16ed0738157be4391de6fd2bb74a761c294fe4f54bc1aa0562c5d85cd5"
+    },
+    {
+      "path": ".hol/objs/hhNB.uo",
+      "bytes": 268,
+      "sha256": "8fe4900e61165fb357df4ee2095a59dbb439390db927194f5b68505abccee8f2"
+    },
+    {
+      "path": ".hol/objs/hhNBData.ui",
+      "bytes": 219,
+      "sha256": "db60f628f0f636e6945f821596ae37a0af3c07a6cd284b5558bcff323df61fc4"
+    },
+    {
+      "path": ".hol/objs/hhNBData.uo",
+      "bytes": 603,
+      "sha256": "9123db960d3e4f895367c586d86c60d2002706551e8bbc7e26b857ef3ebefec7"
+    },
+    {
+      "path": ".hol/objs/holyHammer.ui",
+      "bytes": 412,
+      "sha256": "bbc67d515602b189bea3ced36fb57fd3b8f0602d09d91809d9d3f565c6f6f345"
+    },
+    {
+      "path": ".hol/objs/holyHammer.uo",
+      "bytes": 1320,
+      "sha256": "fa7e34111adf5e66fc1129722a5519134b256f88111f9792a68406a42aeec16c"
+    },
+    {
+      "path": ".hol/objs/selftest.ui",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".hol/objs/selftest.uo",
+      "bytes": 537,
+      "sha256": "b8119ef1d48031efcba6e8da52a70dcfc9c4c025c4227b9829cc53f2965dbf10"
+    },
+    {
+      "path": ".hol/objs/task18_mepo_seedTheory.dat",
+      "bytes": 988,
+      "sha256": "df86926fd5941e50f96c34524507797c388bd8f23e388cc9ce404d8daf47f9ec"
+    },
+    {
+      "path": ".hol/objs/task18_mepo_seedTheory.sig",
+      "bytes": 221,
+      "sha256": "88784aadc30b6657a7cb670fd695470826bc9686af12afbb0f9a1c3cd71639d1"
+    },
+    {
+      "path": ".hol/objs/task18_mepo_seedTheory.sml",
+      "bytes": 1135,
+      "sha256": "e966eca5fe71f3d8fe811e1ae3ac4923a81720c7f448a5bdf39a35e607b644c5"
+    },
+    {
+      "path": "Holmakefile",
+      "bytes": 162,
+      "sha256": "e2676b61ffe38411892cbb8fcf471344081b35999af3ea806eec7b5fc56777fd"
+    },
+    {
+      "path": "hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "path": "hhLearnDelta.sml",
+      "bytes": 161137,
+      "sha256": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1"
+    },
+    {
+      "path": "hhNB.sig",
+      "bytes": 7029,
+      "sha256": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee"
+    },
+    {
+      "path": "hhNB.sml",
+      "bytes": 53095,
+      "sha256": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62"
+    },
+    {
+      "path": "hhNBData.sig",
+      "bytes": 4861,
+      "sha256": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89"
+    },
+    {
+      "path": "hhNBData.sml",
+      "bytes": 32110,
+      "sha256": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c"
+    },
+    {
+      "path": "holyHammer.sig",
+      "bytes": 5231,
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    {
+      "path": "holyHammer.sml",
+      "bytes": 65252,
+      "sha256": "97605ce47c8b6b6ac45c3524962ffd77b5dff014e1b8c36e7b74be1c18002ce4"
+    },
+    {
+      "path": "selftest.sml",
+      "bytes": 9208,
+      "sha256": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e"
+    }
+  ]
+}

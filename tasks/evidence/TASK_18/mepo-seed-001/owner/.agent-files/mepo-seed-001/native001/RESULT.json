@@ -1,0 +1,58 @@
+{
+  "status": "PASS_MEPO_SEED_25_NATIVE_REVIEW_PENDING",
+  "actual_native_exit": 0,
+  "checks_passed": 25,
+  "expected_checks": 25,
+  "ok_lines": 25,
+  "source_freeze": "261c925edc97ae6383bfbc02fec699afc92cd08cd7d3ac4c2c0c2261ae52867a",
+  "prepared": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/PREPARED.json",
+    "sha256": "9bd635be6f487e3add089eec3cdbcfd57f690113969f1f89ca804f9046aab892",
+    "bytes": 6868
+  },
+  "source_revision": "d9077801d89f4bbe6d991fb1f7be61e51cd8ab72",
+  "runtime": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64"
+  },
+  "start": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/START.json",
+    "sha256": "4c6333f40ae1c321f614228442b7c955f4ad0b2a0f4163260e9c58831cedd5ac",
+    "bytes": 5767
+  },
+  "exit": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/EXIT.json",
+    "sha256": "48744a502c0537b596a22b6de4203fd3a9d016db60e94a24a2ca2820e39dafb0",
+    "bytes": 103
+  },
+  "log": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/native.log",
+    "sha256": "8e4949545ef06f5bcc1e33c1604ef9e128aa48bdb8001b00881569ca3bea11c5",
+    "bytes": 2647
+  },
+  "resources": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/resources.log",
+    "sha256": "a22a0ee6a0db214c04ab76b8840aa3d027db77166d5a1ce5ead45bba0b2e388c",
+    "bytes": 988
+  },
+  "postrun": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/POSTRUN.json",
+    "sha256": "0adeb873f9540b9dc0dda426847f07a62459bf6c4fcda804b1b72f8b75b57d01",
+    "bytes": 11286
+  },
+  "stage_manifest": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-seed/.agent-files/mepo-seed-001/native001/stage-manifest.json",
+    "sha256": "b2410187392b3b617ac6971ede54a84fedb8f41e7f8ccc10e7bbe85f6f7808dc",
+    "bytes": 7017
+  },
+  "retained_stage_bytes": 369126,
+  "source_runtime_unchanged": true,
+  "actual_transformed_stage_matches_frozen_fixture": true,
+  "temporary_stage_removed": true,
+  "max_rss_kib": 900660,
+  "wall_clock": "0:12.37",
+  "native_lane_and_A_freeze_released": true,
+  "performance_claim": false,
+  "TASK18_acceptance": "PENDING; focused MePo seed checks only, no integration/performance run."
+}

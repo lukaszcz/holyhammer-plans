@@ -1,0 +1,24 @@
+--- source/run.sh
++++ native001/driver.sh
+@@ -1,7 +1,10 @@
+ #!/bin/sh
+ # Compare private seeded setup with the original standalone MePo path.
+ set -eu
+-here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++here='/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/'\
++'task18-mepo-seed/.agent-files/mepo-seed-001/native001/'\
++'source/mepo-seed-test'
++native_evidence=$(CDPATH= cd -- "$here/../.." && pwd)
+ source_dir=$(CDPATH= cd -- "$here/.." && pwd)
+ : "${HOLDIR:?set HOLDIR to a configured HOL installation}"
+ stage=$(mktemp -d "${TMPDIR:-/tmp}/hh-mepo-seed.XXXXXXXX")
+@@ -10,7 +13,8 @@
+   printf 'Interrupted; retained stage: %s\n' "$stage" >&2
+   exit "$1"
+ }
+-trap 'rm -rf "$stage"' 0
++trap 'python3 "$native_evidence/retain-stage.py" "$stage" \
++  "$native_evidence/stage" && rm -rf "$stage"' 0
+ trap 'on_signal 129' HUP
+ trap 'on_signal 130' INT
+ trap 'on_signal 143' TERM

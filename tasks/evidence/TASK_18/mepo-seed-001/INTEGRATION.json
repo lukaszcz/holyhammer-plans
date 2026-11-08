@@ -1,0 +1,12 @@
+{
+  "base_revision": "d9077801d89f4bbe6d991fb1f7be61e51cd8ab72",
+  "strategy": "Exact independently reviewed source copy; every finite A base pin matched.",
+  "source_sha256": "261c925edc97ae6383bfbc02fec699afc92cd08cd7d3ac4c2c0c2261ae52867a",
+  "files": {
+    "src/holyhammer/holyHammer.sml": "cc7d39f0ee269def1a01b967fcdf7f589eb08e6668f44baa96cf849cdd0115e7",
+    "src/holyhammer/mepo-seed-test/run.sh": "8d0ed31805316fb42714b1c3c784be623c4843a538747ad0cde1683e61a8be30",
+    "src/holyhammer/mepo-seed-test/selftest.sml": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e"
+  },
+  "focused_evidence": "25 native checks plus independent source and execution review",
+  "performance_acceptance": "pending"
+}

@@ -1,0 +1,58 @@
+MePo captured inventory seed 001: source-only review
+
+Product scope is holyHammer.sml only. No public signature, method selection,
+MePo typed extractor, frequency traversal, weights, ranking, direct kNN,
+codec, clock, kernel or quota implementation changes.
+
+The existing MaSh view now owns one private immutable inventory seed. Its
+snapshot, capture-start mutation serial, current theory and ordered namespace
+bindings qualify its original theories/database/statures. The namespace test
+compares every name and theorem pointer in order. A mismatch uses the original
+MePo inventory and stature construction. Existing MePo cache lookup, freshness
+checks, saved-binding currentness filtering, namespace inclusion, binding
+order, alias handling and resolver checks remain. The new seeded path checks
+freshness before considering reuse, and retains the original checks after
+context construction and at return. Exact original statures are reusable:
+both original constructors receive the same snapshot, current theory,
+theories and database metadata, and their DefnBase/TypeBase/simp inputs use
+context-owned reads. Only the private capture producer can supply a seed.
+
+The optional helper's NONE path is the existing standalone MePo construction.
+The public prepare_current passes SOME only when it already has a MaSh view
+and needs MePo. Plain MePo initializes no learning; MaSh alone builds no MePo.
+The captured inventory survives pure model updates in the same MaSh view.
+No global cache or independent lifetime is introduced. Retaining the flat DB
+inventory adds linear list/tuple metadata in captured DB population size.
+The existing snapshot already owns those theorems; statures are shared with
+the existing MaSh context. Replacement/collection follows the MaSh owner and
+any already-captured selection. This is an explicit retention tradeoff, not
+a claim of a fixed byte cap on the public theorem population.
+
+The original MePo typed constructor still runs on the same ordered facts.
+It retains its separate raw frequency traversal; stripped typed symbols are
+not substituted for raw counts. No work is moved before a cold clock or
+excluded from its accounting. No first-rank time saving is claimed.
+
+The self-contained fixture uses only sibling sources and configured HOLDIR.
+It exposes private internals and adds counters/probes in isolated copies.
+Its oracle is the real NONE helper and an actual public request forced down
+that unchanged path. There is no external baseline checkout or task-only env.
+Tests compare complete pools, stature records, typed context name order,
+raw ranks, public mesh/mixed request rankings and theorem pointer resolution.
+Aliases, definitions, induction facts, existing cache reuse, method isolation,
+namespace rebinding/order/restoration, changed current theory, restored
+snapshot with a new serial, changed context and typed Interrupt publication
+are covered. Counters require zero repeated inventory/stature construction
+but one unchanged typed context construction on a valid seed.
+
+25 declared checks. Source-only Python transform and sh -n pass. All added
+product/test lines are below 80 columns, without tabs or trailing whitespace.
+No SML compilation/native test, integration or timing was run.
+
+After independent source review and an explicit root native grant: use the
+established unique /tmp external-HOLDIR focused route with the unchanged
+normal005 runtime, maxheap4096/GC1, timeout180s/kill5 and exact stage
+retention.
+Retain actual source/runtime identities, native exit/log/resources, generated
+source/load metadata and verified stage; remove only that temporary stage.
+No prefix export, broad build, additional qualification or profiling.

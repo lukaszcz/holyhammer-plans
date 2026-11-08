@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`d9077801d8`, including the reviewed reader/observer batch (`952ebea4ae`),
+`c98c836282`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -315,11 +315,17 @@ compiler/V1 checkpoint passes195/195 unchanged legacy checks and independent
 review (`structured-codec-001/CHECKPOINT-001-REVIEW.md`); v2 certificate,
 preflight and admission integration remain under implementation.
 
-A separate first-ranking repair reuses MaSh's immutable captured inventory
-and statures for MePo through an exactly qualified private seed. Its source
-is isolated in `task18-mepo-seed`; typed MePo construction, freshness,
-ranking and standalone MePo behavior remain required. No timing result or
-acceptance exists for that change.
+The first-ranking repair reuses MaSh's immutable captured inventory and
+statures for MePo through an exactly qualified private seed. It is integrated
+as `c98c836282` after25 focused checks and independent source/execution
+review (`mepo-seed-001/`). Typed MePo construction, freshness, ranking and
+standalone MePo behavior remain intact. M007 passes all four phases and
+independent execution review on the unchanged qualified prefix/workload:
+parent/post cold **48.369629847 / 23.539337724 s**, public restore14.847570 s
+and first ranking2.813834 s. There is no material overall gain. Evidence is
+in `task18-lifecycle/.agent-files/task18-candidate-diagnostic-007/` and
+`current-M-after-batch-004/`; full performance acceptance remains open. Its worktree and branch were removed after
+107 files were read back and retained as immutable replay hardlinks.
 
 The functional aggregate passes for its recorded source/runtime. Numerical
 acceptance remains unsatisfied; TASK18 and its successor tasks are not done.

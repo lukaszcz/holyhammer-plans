@@ -1,0 +1,36 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_REVIEW_PENDING",
+  "baseline_revision": "d9077801d89f4bbe6d991fb1f7be61e51cd8ab72",
+  "branch_base": "origin/develop4412c61",
+  "files": {
+    "AGENTS.md": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+    "src/holyhammer/holyHammer.sig": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e",
+    "src/holyhammer/holyHammer.sml": "cc7d39f0ee269def1a01b967fcdf7f589eb08e6668f44baa96cf849cdd0115e7",
+    "src/holyhammer/hhLearnDelta.sig": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+    "src/holyhammer/hhLearnDelta.sml": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+    "src/holyhammer/hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "src/holyhammer/hhNBData.sml": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c",
+    "src/holyhammer/hhNB.sig": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+    "src/holyhammer/hhNB.sml": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+    "src/holyhammer/mepo-seed-test/run.sh": "8d0ed31805316fb42714b1c3c784be623c4843a538747ad0cde1683e61a8be30",
+    "src/holyhammer/mepo-seed-test/selftest.sml": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e",
+    ".agent-files/mepo-seed-001/BASE.json": "e2bbd8f785cd94c32edc685916e37cad9983e1fba6ffbf5f95a7d9153179433e",
+    ".agent-files/mepo-seed-001/PATCH.diff": "39584cdaa931a1d9738ff0219aa5c1c68b77010db152d0914606b5b9d21d58b9",
+    ".agent-files/mepo-seed-001/REVIEW.txt": "e1961be9af6f1ea490353c30a529808eec7238d4b77e6104f556ae21853630c9",
+    ".agent-files/mepo-seed-001/STATIC.json": "4fe6e591be4eb047546b1198fca853bc9290fa2375e9524020245aa13fd3f60b"
+  },
+  "source_transform": {
+    "hhNBData.sig": "65776d99d807124b48517b9f32e6bd9b9fdf1929860be1ab73dc9d19106f2b89",
+    "selftest.sml": "ad4d69ebc36816e7eaa7dfe41bbab44dd1536deffe148eb83c57e37c328b8d7e",
+    "holyHammer.sml": "97605ce47c8b6b6ac45c3524962ffd77b5dff014e1b8c36e7b74be1c18002ce4",
+    "hhLearnDelta.sml": "e7f1e588bfe0ff8efbd045ac08e2508e5de5608384772ed6235949f11b9fa6e1",
+    "hhLearnDelta.sig": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+    "hhNBData.sml": "5bb057d1f50aaa6ca3829521dd5bc79668fe2e3243aad58b7b01262d5250d43c",
+    "hhNB.sig": "edc2ead03f841d708b3ab178e15385b61a58bef6dbae5a80011d2ae0dbd419ee",
+    "hhNB.sml": "faa4732d6d3db9e91f09c12e135e923a2526dcb40fa337be42e27a01ed8a0a62",
+    "holyHammer.sig": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+  },
+  "checks_declared": 25,
+  "native_executed": false,
+  "performance_claim": false
+}
