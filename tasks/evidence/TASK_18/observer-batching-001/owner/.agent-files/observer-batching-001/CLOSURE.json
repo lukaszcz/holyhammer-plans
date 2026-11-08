@@ -1,0 +1,40 @@
+{
+  "status": "WITHDRAWN_UNMERGED_NO_ACCEPTANCE",
+  "root_decision": "Drop observer batching variant after two fixed source candidates show no reduction; retain all source/failures/proofs. No third source hunt.",
+  "production_A_edits": false,
+  "partial_feature_merged": false,
+  "feature_76_PASS": false,
+  "actual_fixture_result": {
+    "new_core_loads": 4,
+    "old_QQ17": "PASS",
+    "first_new_assertion": "FAIL strict fewer; eager653/deferred653",
+    "remaining58": "NOT_RUN"
+  },
+  "bare_model6": "PASS separately in compiler-isolation006; not76 fixture acceptance",
+  "diagnosis": {
+    "ownership": "Diagnostic registry/matching/deferredCursor all true; live installed owner survives2fullGCs. No ownership/product fix justified.",
+    "source_mechanics": "HOLSourcePrinter emits each token and its following space as separate str fragments. mkPullTranslator exposes each fragment as a reader span. Mandatory spanadvance drains retain partition boundaries even when pure namespace queries skip drains. Original expression and two fixed normal programs therefore retain exact same delivery counts.",
+    "accounting_scope": "All deferred query callbacks retain source_work(raw_callback), as required for first-cause, owner and cost accounting. Query callback scope count itself is preserved. No timing/profile/performance claim made."
+  },
+  "closed_findings": [
+    "Weak.weak/touch ref-only API corrected in source004",
+    "Poly compiler closure InternalError avoided by typed private ref holder, bare6 PASS",
+    "probe metadata stale prose corrected append-only",
+    "full QUse bootstrap compiled source004 successfully",
+    "ineffective strict-fewer claim withdrawn, assertion not weakened"
+  ],
+  "remaining_validation": "No requirement to complete unmerged withdrawn feature. Cursor20/NONE16/HHchunk8 and public installer compile not executed for this variant; no pass claimed.",
+  "pointers": {
+    "native-001/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-001/RESULT.json",
+    "native-002/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-002/RESULT.json",
+    "native-003/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-003/RESULT.json",
+    "native-004/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-004/RESULT.json",
+    "native-005/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-005/RESULT.json",
+    "policy-diagnostic-001/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/policy-diagnostic-001/RESULT.json",
+    "policy-candidates-001/RESULT.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/policy-candidates-001/RESULT.json",
+    "source-004/SOURCE.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-004/SOURCE.json",
+    "COMPILER-PROBE-METADATA-ERRATUM.json": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/COMPILER-PROBE-METADATA-ERRATUM.json"
+  },
+  "native_lane_released": true,
+  "all_owned_tmp_stages_retained_exact_then_deleted": true
+}

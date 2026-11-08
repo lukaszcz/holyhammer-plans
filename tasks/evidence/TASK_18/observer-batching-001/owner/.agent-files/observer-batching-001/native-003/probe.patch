@@ -1,0 +1,70 @@
+--- reviewed/weak-bundle-selftest.sml
++++ diagnostic/weak.sml
+@@ -3,15 +3,21 @@
+   {namespace : PolyML.NameSpace.nameSpace, command_open : unit -> bool,
+    begin_command : unit -> unit, end_command : exn option -> unit,
+    boundary : string -> unit, read_chunk : string -> unit,
+-   violation : unit -> unit}
+-val observer : observer option ref = ref NONE
+-val registry = Weak.weak (NONE : observer option ref option)
+-val opens = ref 0
+-fun original_open () = (opens:= !opens+1; true)
++   violation : unit -> unit};
++val _ = (print "CHECKPOINT after original line 6\n"; TextIO.flushOut TextIO.stdOut);
++val observer : observer option ref = ref NONE;
++val _ = (print "CHECKPOINT after original line 7\n"; TextIO.flushOut TextIO.stdOut);
++val registry = Weak.weak (NONE : observer option ref option);
++val _ = (print "CHECKPOINT after original line 8\n"; TextIO.flushOut TextIO.stdOut);
++val opens = ref 0;
++val _ = (print "CHECKPOINT after original line 9\n"; TextIO.flushOut TextIO.stdOut);
++fun original_open () = (opens:= !opens+1; true);
++val _ = (print "CHECKPOINT after original line 10\n"; TextIO.flushOut TextIO.stdOut);
+ val supplied : observer =
+   {namespace=PolyML.globalNameSpace,command_open=original_open,
+    begin_command=fn () => (),end_command=fn _ => (),
+-   boundary=fn _ => (),read_chunk=fn _ => (),violation=fn () => ()}
++   boundary=fn _ => (),read_chunk=fn _ => (),violation=fn () => ()};
++val _ = (print "CHECKPOINT after original line 14\n"; TextIO.flushOut TextIO.stdOut);
+ fun install (h : observer) = let
+   val token : observer option ref = ref NONE
+   val installed : observer =
+@@ -22,14 +28,17 @@
+      violation= #violation h}
+   val _ = token:=SOME installed
+   val _ = registry:=SOME token
+-in observer:=SOME installed end
++in observer:=SOME installed end;
++val _ = (print "CHECKPOINT after original line 25\n"; TextIO.flushOut TextIO.stdOut);
+ fun authorized h = case !registry of NONE => false | SOME token => let
+   val result = case !token of NONE => false | SOME owner =>
+     PolyML.pointerEq (h,owner)
+   val _ = Weak.touch token
+-in result end
++in result end;
++val _ = (print "CHECKPOINT after original line 30\n"; TextIO.flushOut TextIO.stdOut);
+ fun check name b = if b then print (name ^ " PASS\n")
+-  else raise Fail name
++  else raise Fail name;
++val _ = (print "CHECKPOINT after original line 32\n"; TextIO.flushOut TextIO.stdOut);
+ fun exercise () = let
+   val _ = install supplied
+   val installed = valOf (!observer)
+@@ -46,8 +55,13 @@
+   val _ = observer:=NONE
+   val _ = observer:=SOME installed
+   val _ = check "same installed ABA" (authorized installed)
+-in observer:=NONE end
+-val _ = exercise ()
+-val _ = PolyML.fullGC ()
+-val _ = PolyML.fullGC ()
+-val _ = check "unrooted cycle collected" (not (Option.isSome (!registry)))
++in observer:=NONE end;
++val _ = (print "CHECKPOINT after original line 49\n"; TextIO.flushOut TextIO.stdOut);
++val _ = exercise ();
++val _ = (print "CHECKPOINT after original line 50\n"; TextIO.flushOut TextIO.stdOut);
++val _ = PolyML.fullGC ();
++val _ = (print "CHECKPOINT after original line 51\n"; TextIO.flushOut TextIO.stdOut);
++val _ = PolyML.fullGC ();
++val _ = (print "CHECKPOINT after original line 52\n"; TextIO.flushOut TextIO.stdOut);
++val _ = check "unrooted cycle collected" (not (Option.isSome (!registry)));
++val _ = (print "CHECKPOINT after original line 53\n"; TextIO.flushOut TextIO.stdOut);

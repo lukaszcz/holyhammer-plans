@@ -1,0 +1,11 @@
+{
+  "status": "FAIL_PRODUCT_API_TYPECHECK",
+  "quse_build_exit": 0,
+  "quse_run_exit": 1,
+  "fixture_assertions_executed": 0,
+  "first_failure": "quse.sml:296 Weak.touch h requires ref, h is immutable observer record",
+  "inputs_and_runtime_unchanged": true,
+  "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-004/retained-stage",
+  "native_lane_released": true,
+  "A_freeze_released": true
+}

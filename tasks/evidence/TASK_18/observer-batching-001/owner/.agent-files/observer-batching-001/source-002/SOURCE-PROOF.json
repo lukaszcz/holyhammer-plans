@@ -1,0 +1,20 @@
+{
+  "status": "PASS_SOURCE_ONLY",
+  "old_53_byte_coverage": "old QQ17 full prefix unchanged; cursor20/NONE16 entire bytes unchanged",
+  "existing_core_callbacks_and_all_drains_failure_cleanup": "use_reader_core through reject_open byte-identical to source001",
+  "unchanged": [
+    "HOLSource.sig/sml",
+    "hhGlobalObserver.sml",
+    "holyHammer.sml source001",
+    "HH chunk fixture source001"
+  ],
+  "new_policy_checks": 15,
+  "total_native_checks_prepared": 76,
+  "new_bare_probe_checks": 6,
+  "weak_target": "observer option ref; registry holds only weak token ref",
+  "owner": "actual generated installed immutable bundle; supplied original eager on direct assignment",
+  "publication": "token initialized then weak registry then observer last, under existing source_transition inside source_setup",
+  "added_source_lines_max_columns": 79,
+  "no_tabs_or_trailing_on_added_lines": true,
+  "native": "NOT_RUN_WAIT_REVIEW_AND_ROOT_GRANT"
+}

@@ -1,0 +1,108 @@
+{
+  "A_revision": "92bfb24e97a69b0c03f2793bea3a87e34a13abbc",
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-004/SOURCE.json",
+    "sha256": "0a56cb620efa598f41772cb21fe375d2c7b30b3b0132c6cc246eae1c76489027",
+    "bytes": 3538
+  },
+  "stage": "/tmp/hh-policy-diagnostic-001-ktch_710",
+  "stages": [
+    {
+      "name": "diagnostic",
+      "cwd": "/tmp/hh-policy-diagnostic-001-ktch_710",
+      "build": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest.uo"
+      ],
+      "run": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+        "--gcthreads=1",
+        "--maxheap=4096",
+        "run",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest"
+      ]
+    }
+  ],
+  "input_files": [
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/selftest.sml",
+      "sha256": "9e15f744bcadfb51795ad239188e6e5669c5d7cd4b5cdc8e9f2ba95017487b2a",
+      "bytes": 24579
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/reviewed-fixture.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "path": "/tmp/hh-policy-diagnostic-001-ktch_710/core/quse.sml",
+      "sha256": "4410815e7ddfd1567364e4047cd9d2fee7f48470a83ee045a3791c81bf7aa62e",
+      "bytes": 15569
+    }
+  ],
+  "runtime": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+      "bytes": 41220328
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+      "bytes": 3342928
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "2994b88c44771ecbee7847c1ce1e4cf3c4f733d05d9bfc87fab8745314ef987e",
+      "bytes": 19988288
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+      "bytes": 14373270
+    },
+    {
+      "path": "/usr/local/bin/poly",
+      "sha256": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311",
+      "bytes": 17381496
+    }
+  ],
+  "weak_command": [
+    "/usr/local/bin/poly",
+    "--gcthreads",
+    "1",
+    "--maxheap",
+    "4096",
+    "--script",
+    "/tmp/hh-observer-batching-005-dgu4gsil/weak.sml"
+  ],
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  },
+  "timeouts_seconds": 120,
+  "expected_total": 76,
+  "diagnostic_scope": "Only separate copy of QUse gains flushed registry/policy/cursor diagnostics; prelude forces fullGC with installed owner strongly rooted, then exact unchanged reviewed QQ32 fixture bytes at top level. Expected original first batching assertion may fail; no weaker criterion."
+}

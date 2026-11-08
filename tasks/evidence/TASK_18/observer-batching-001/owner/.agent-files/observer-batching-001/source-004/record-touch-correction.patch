@@ -1,0 +1,10 @@
+--- a/tools-poly/poly/quse.sml
++++ b/tools-poly/poly/quse.sml
+@@ -293,7 +293,6 @@
+           val _ = Weak.touch token
+         in result end
+       | _ => (deferred_owner:=NONE; Eager)
+-    val _ = case hooks of NONE => () | SOME h => Weak.touch h
+   in policy end
+ 
+ fun operation_hooks () = let

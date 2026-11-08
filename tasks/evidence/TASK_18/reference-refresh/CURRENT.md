@@ -270,12 +270,22 @@ remain unchanged; these results establish functional coverage, not speed.
 The substring comparator already uses views, so that proposed optimization
 was dropped without product edits or a benchmark.
 
-Explicit observer batching remains isolated in `task18-observer-batching`.
-Its initial weak-target API error and subsequent compiler failures are
-retained. A narrow equivalent callback-helper repair is being tested before
-independent source review and the 76-check regression suite. No observer
-batching performance result exists. Feasibility variants use focused checks
-before the next affected integration milestone.
+The explicit observer-batching experiment is dropped without integration.
+Actual QUse bootstrap exposed two weak-reference API errors, both fixed in
+the isolated source, plus a compiler issue resolved by a private callback
+holder. Its first new functional reduction assertion still failed: eager and
+deferred delivery counts were both653. Diagnostic tracing proved the installed
+owner survives GC and the deferred cursor path is selected. Mandatory tiny
+translator-span deliveries dominate that fixture. Two fixed follow-ups also
+preserved exact streams but gave704/704 and34/34 deliveries. No assertion was
+weakened, no gain or 76-check pass is claimed, and none of its five changed
+files is merged. Failures, diagnostics and source reviews remain retained in
+`observer-batching-001/`; its worktree and branch were removed after verified retention.
+
+The next M005 feasibility diagnostic measures A92's independently reviewed
+membership and private-budget fixes using the existing qualified reader
+prefix and unchanged fixed workload. No observer merge, prefix rebuild or
+broad integration build is needed for this diagnostic.
 
 The functional aggregate passes for its recorded source/runtime. Numerical
 acceptance remains unsatisfied; TASK18 and its successor tasks are not done.

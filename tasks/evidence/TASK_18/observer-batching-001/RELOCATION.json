@@ -1,0 +1,1607 @@
+{
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/observer-batching-001/owner",
+  "files": [
+    {
+      "relative": ".agent-files/observer-batching-001/BASE.json",
+      "sha256": "cf9b5f4b80d0d443a791fe7db44a9b49df936eca81ed4ed5f2445e9ca5fd5f5b",
+      "bytes": 3295
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/CLOSURE.json",
+      "sha256": "5547b8a652056a15f7c9c06227ccbb4b67d6e255453e65e1821e8a0497172d00",
+      "bytes": 3632
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/COMPILER-PROBE-METADATA-ERRATUM.json",
+      "sha256": "50b803fb9e845b042f71f2db512a85c965f7cd485499c7467e6977e6c2a6c203",
+      "bytes": 3861
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/SOURCE-PROOF.json",
+      "sha256": "deb13ea351718faaeab775761567b80c3e69666f99c9b039a4dbd69c7ac5252f",
+      "bytes": 972
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/SOURCE.json",
+      "sha256": "24837f85151f417e89e59e86fc2f468b5a9a9e215d8802487f0a0fb960d982d0",
+      "bytes": 4313
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/holyHammer.sml",
+      "sha256": "d89c92fbcf85e2f15e609fcfe225dd7afbfa88ce305b9d2e63012f418cda4bea",
+      "bytes": 62709
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "929efd2d1d2a7628640c467e5aa9e5a15ce2f4c74f3444a06cfeee92df2b12c2",
+      "bytes": 2931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "57def97a22ca38117481b4f4f28f7bfa92774d4df5217d3c02a6d27df9101f3f",
+      "bytes": 13868
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/tools-poly/poly/quse.sig",
+      "sha256": "be5021bf50ff8fbe04621cce983a0b4c37855250cf5c55a8a98897852ecaca3e",
+      "bytes": 2427
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/tools-poly/poly/quse.sml",
+      "sha256": "d3c79ab3d40d220df09227c760540839b703a3dc976d040a8834099d7cec5ec4",
+      "bytes": 13060
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/tools/parsing/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/base/tools/parsing/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/CLEANUP.json",
+      "sha256": "bd0e57fdbd112b9bde4d7439151476dbcc298c0df25d1d960e24a05dcd07692d",
+      "bytes": 110
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/INPUTS.json",
+      "sha256": "3b81263e2d1dc5e51e046f8f5f58e622917bf23b6ccb0738e0ef306f0d3f89d5",
+      "bytes": 2490
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/RESULT.json",
+      "sha256": "c8e8a6cd8bc3501afe180ab3b4413e527ce560e231b40ffb64961593c118e24f",
+      "bytes": 763
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/probe.patch",
+      "sha256": "b9a655564b7a10a3543bb883dfe238ad76288083550348de0bd2baa853494161",
+      "bytes": 864
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/retained-stage/weak.sml",
+      "sha256": "f71e4d8d8fe4cb66ea4dbc6898ff3fc32423f542332e39e4ae4709b7094ea894",
+      "bytes": 3818
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/weak.log",
+      "sha256": "c97eaf5993e796923934417442b29afa81de57bf12a2e8047ec49dd0448e5701",
+      "bytes": 646
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/weak.resources",
+      "sha256": "18a14c25f375665e3ad7fbf76ae5a4d979526e5ad97138d0a1dda0216f22de2d",
+      "bytes": 847
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/weak.result.json",
+      "sha256": "20bad10ca42158c336fd4b4b7bb146038ca3580389a9aa81d9413c15ca59e8ff",
+      "bytes": 352
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-004/weak.started.json",
+      "sha256": "8d672e5f3d767a74fc305f4606470a6e88cece03b4d12597dcceb2aa9623cf63",
+      "bytes": 284
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/CLEANUP.json",
+      "sha256": "e90bc346e7fcbb13755b2ba4d2cc757ee158cafd6ce5cf8febf151e28791c39c",
+      "bytes": 110
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/INPUTS.json",
+      "sha256": "3541ecfe8125087558ff08bbcbba39877a6b9a7a1f77c9d775ed154c1f2195bf",
+      "bytes": 2490
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/RESULT.json",
+      "sha256": "1e1059a881c95e91c3da889c92b3894c07ff0557eb02a0b7342cc6fc75d32037",
+      "bytes": 763
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/probe.patch",
+      "sha256": "0a17a2f7e3f116855b402b4e585da0d5c834943254fcd3b7ea69880c1ec0990c",
+      "bytes": 769
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/retained-stage/weak.sml",
+      "sha256": "54126e25b30ca27711c08373a5cb09ba3162a3aee349189bf2df29f0b22df4c7",
+      "bytes": 2533
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/weak.log",
+      "sha256": "663b695a2cb893a51cd999291e09915caaa2bfbd775427d731f73977f4aea3d7",
+      "bytes": 77
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/weak.resources",
+      "sha256": "7d0371dada439632d4c4e12f09d3cddb5daced69385712084fbfdf8f182f77ed",
+      "bytes": 885
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/weak.result.json",
+      "sha256": "ef463545fc0c9186a5374d10dd0372549b2f0310a5aa071ce8d77b2378762408",
+      "bytes": 352
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-005/weak.started.json",
+      "sha256": "d8039946c68cb7424d67a68267098330e7123bd97a97aca52bff44ad25eb883c",
+      "bytes": 284
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/CLEANUP.json",
+      "sha256": "c90341badfdb8e9b5181b8b5f0a7bf593b7c7ee364df00abd3c3973e25fd40aa",
+      "bytes": 110
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/INPUTS.json",
+      "sha256": "3c59ea34d3d2e756fcbcc393a898c8baef1f4468015ca0edf7a19768f3e652e1",
+      "bytes": 2490
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/RESULT.json",
+      "sha256": "90aa7450f6c58dd72d1c9f64ee76c42a5b362ec9410e110438e066ecf5822aaa",
+      "bytes": 763
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/probe.patch",
+      "sha256": "a77372ace839dd6b465b0c8da4b1def68f351ef4fc89918644b7728225030552",
+      "bytes": 1383
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/retained-stage/weak.sml",
+      "sha256": "c31e73b04f1c11730e0cccf2b1db9c43696bf810f6beaa5baf33deba486418de",
+      "bytes": 2810
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/weak.log",
+      "sha256": "2c75ff6c17b9de6b77a38ca7fbb71c429964aea9594b88fd03320c6386244c01",
+      "bytes": 156
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/weak.resources",
+      "sha256": "4c724aa37e15c9adf0f404e6eaf595e2e8da6dc2d50af8f5a5f79b7606d102e6",
+      "bytes": 846
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/weak.result.json",
+      "sha256": "c446b0c928650d09bc1d6a09d70155e96263d4828cdee9755631404e2c800631",
+      "bytes": 352
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/compiler-isolation-006/weak.started.json",
+      "sha256": "b1e50c0046720b08926eafa3deddfd893ee431d610fd1a11ca405e7f5ca8d058",
+      "bytes": 284
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/CLEANUP.json",
+      "sha256": "9d002462fadd4642ef75eed1af16944ed9a2bf763cb182f3e60d615039b8fa0c",
+      "bytes": 266
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/INPUTS.json",
+      "sha256": "b4fac8ae88840e40e0b03ba363b9e27fc60759dd66c3a2440e8982b3b131adc1",
+      "bytes": 10526
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/RESULT.json",
+      "sha256": "7f28c47e5855113a12ec12f7063758bfaa8ef8cd22cbc77a31285d8c5b21e4bd",
+      "bytes": 2104
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/STAGE-READBACK.json",
+      "sha256": "283bb2b43403c3aa962a36514fa2430741a404c7ed67f12df39dbd64d00fb946",
+      "bytes": 4942
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-build.resources",
+      "sha256": "fdee0fb3d053ec7c26ca4e1d9a4bd830c4da1464a55f77574481fff1d6f171c2",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-build.result.json",
+      "sha256": "267794e90eac540ee1c8816312e9fd6d3a182f3c334b750ebc0bf33349701190",
+      "bytes": 432
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-build.started.json",
+      "sha256": "989dd268c15dc0e932e0aed467e53c7c40337d6de64d2b7e15522f145ba95270",
+      "bytes": 364
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-run.log",
+      "sha256": "eba79bf0e2830573d0d3a951c6a029e7eba7356a8cb3c07fd642a141f53a5a5d",
+      "bytes": 3270
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-run.resources",
+      "sha256": "6e2c9edf01a08ab463469f3bc1e320f1ddebf8bb23fa898145b6594c559f9479",
+      "bytes": 1006
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-run.result.json",
+      "sha256": "f7200d52341456c911fb6bb68f68815ee5efbbc68e811c4e9309c85c5c297e2f",
+      "bytes": 477
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/quse-run.started.json",
+      "sha256": "30c2f0c16ad881c555a81167477cb0f61fec286ef2f1e2cfd4274c3da7744ee2",
+      "bytes": 409
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/core/quse.sig",
+      "sha256": "cfc597db11a23cf42bf159a8eb4defee516a0e4a09f64cb3efef13ae9bd6c3d1",
+      "bytes": 3372
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/core/quse.sml",
+      "sha256": "d460066cae3b310e0a759f2071075da9d7ae2ba1e39669f4214906083a19e801",
+      "bytes": 13999
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/cursor/selftest.sml",
+      "sha256": "b07579f14f500850d340d93da4f6d62d5226b5a82994294c9907bf27417ad4c6",
+      "bytes": 16979
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/hhchunk/selftest.sml",
+      "sha256": "92d778b100320a7d9e94eb35dc87503edc7fa460df6fb65dd35914d1aa6f2fdb",
+      "bytes": 5439
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/none/selftest.sml",
+      "sha256": "86e9c5f0b9f58c3e2eb8423b4f146b35f7a2bcf93bd704c11669600af872f1f3",
+      "bytes": 4304
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/.hol/objs/selftest.uo",
+      "sha256": "724ed814185983b14f5e67a858869f73caeb1c66d488f6219b2bb61204179469",
+      "bytes": 235
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "7aa589703f03d57cf4fc0430fc8736c7161dda90ae730ed38b35500262b099d6",
+      "bytes": 23102
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/quse/selftest.sml",
+      "sha256": "a8e3e4e2aeca7371ef3ecd9f10bb323108f976054a8a30f26c090974bd215210",
+      "bytes": 23835
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/retained-stage/weak.sml",
+      "sha256": "e65cf9ffc5af70fe84921f1c6149c37b29156f837bdbe4cd91df055db204e885",
+      "bytes": 232
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/weak.log",
+      "sha256": "f8403c9e3a26be23f0594f85890d81fcf0cd1976df7ecf32ad254550bdbf0d2a",
+      "bytes": 14
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/weak.resources",
+      "sha256": "5b08a717493b4521dd13e89d93b25aa50583c53f8cfa84a3240a9c4ddbd96ddd",
+      "bytes": 851
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/weak.result.json",
+      "sha256": "7f7b3c7e09c61f34e481fa807e8d062e5606e7759854d1b48c436fe6c9d3a6e7",
+      "bytes": 360
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-001/weak.started.json",
+      "sha256": "4bcf269447e0850c545f4a4640aaa6f6feac4dcd115ad785de1777c97bd1c3f3",
+      "bytes": 292
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/CLEANUP.json",
+      "sha256": "dc8f6e29a71c6a2d3d5577cecf669d6e8681550ae0fa8b771853e48ca398e570",
+      "bytes": 266
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/INPUTS.json",
+      "sha256": "eaa63fbc634f45d4ec935108d7f2e7421251b46b323e943b2f56faaaaa4c15d7",
+      "bytes": 10749
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/RESULT.json",
+      "sha256": "7bb153758aaeff3321dd23aa2c9aff16a626c12cd494eb9045434c42469e9ed4",
+      "bytes": 2036
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/STAGE-READBACK.json",
+      "sha256": "a73674dbdd7a37d614bd369175a8ec9821c3cf30f6c3d4a50acf3262a41cd9fa",
+      "bytes": 3931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/prepare.py",
+      "sha256": "0bfabd81fb0b103e65815ad589d2d012de480715d4e978e19338f9071ed2a184",
+      "bytes": 3329
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/core/quse.sml",
+      "sha256": "feddb6aae63b04d2919df8e6756fd7cc3161206d9295320f9c6237d669804628",
+      "bytes": 14712
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/cursor/selftest.sml",
+      "sha256": "21636c2c888134f19da6bb859dd60fbc752e857fa1f6e19a42a0346c004ad87d",
+      "bytes": 16979
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/hhchunk/selftest.sml",
+      "sha256": "c98d9fa0ed3ca4946c95baabeb466738e463581879b4a36d6509a07bc1fb35d9",
+      "bytes": 5439
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/none/selftest.sml",
+      "sha256": "69162a201d7b4ce3b649cfaa42fb644b7e34fc05e99d4c4858121e959f7c0653",
+      "bytes": 4304
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/quse/selftest.sml",
+      "sha256": "673a9871b29227cb76bd15296b11f6b0b68f556661f34ce4c85ef158d687107d",
+      "bytes": 24073
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/retained-stage/weak.sml",
+      "sha256": "4cc5ab39d8bffc8b8682b2a1540f650bffdbbc27dfa19a2b9cf296a573c67644",
+      "bytes": 2430
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/weak.log",
+      "sha256": "663b695a2cb893a51cd999291e09915caaa2bfbd775427d731f73977f4aea3d7",
+      "bytes": 77
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/weak.resources",
+      "sha256": "3c3f11390a2017b5bb8cfadeb0a6d5ebd1c17b188e577bda4c3be4fcfb2a7d22",
+      "bytes": 889
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/weak.result.json",
+      "sha256": "7f7d7ab0ce2aaad71469b56bb983191b3906a99e69224cf00d9c0d8812ffa9e8",
+      "bytes": 360
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-002/weak.started.json",
+      "sha256": "a8d07bb11d6a68e5ddffbe90e0ac1b1787dfe57d225797934e755a5b7e2a43d2",
+      "bytes": 292
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/CLEANUP.json",
+      "sha256": "47d5a1940e3b5a7c22b2800c4a7ae7604c0284507ed1753e337e7f915b47580a",
+      "bytes": 251
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/INPUTS.json",
+      "sha256": "5da7616745f0303262a663f30a6ad288fde9ae8b6a6a40d134922381a2090611",
+      "bytes": 2502
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/RESULT.json",
+      "sha256": "da2e36c30485c4e39c16f35d5420021c3f7436a9e01e730489a24550dff0ec49",
+      "bytes": 2172
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/STAGE-READBACK.json",
+      "sha256": "e213edd3b0021a8b567b20790dff2ee710a3b649e8f5b6e607792d080fa0f06e",
+      "bytes": 400
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/STATIC-PROOF.json",
+      "sha256": "cc0287c8b3f624398d61f118686023d8c4148b7b0ced0a032d0f7ffc8bb15175",
+      "bytes": 787
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/probe.patch",
+      "sha256": "a810852bc2b6a05bbc14adf854994b7c7141f4ccc23626f33547463047181951",
+      "bytes": 3399
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/retained-stage/weak.sml",
+      "sha256": "b6d208025ac5d9e264d03ecbf6dc511b8ada99e325670124315d56ca90f025b9",
+      "bytes": 3644
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/weak.log",
+      "sha256": "6972a0e8b5a93449e25ef8398596a769af4a1753cc992711f82ffc19574706af",
+      "bytes": 277
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/weak.resources",
+      "sha256": "d7884971d18e72a81b4720b3b12276f4d0738a5097d7335f12926c2208589a05",
+      "bytes": 889
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/weak.result.json",
+      "sha256": "3881143b0faef534e3197a5e8018c354619a37385bdcf2a3d55eb82b88c9dc11",
+      "bytes": 360
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-003/weak.started.json",
+      "sha256": "6c8704968e06585eee3386a598d6a7de2fa4e65cdee7111027f6f2b8dd3aa7b7",
+      "bytes": 292
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/CLEANUP.json",
+      "sha256": "b42308b17331a7f53463f1e52427268de6b9ae84438ae25de992dbb289d05889",
+      "bytes": 116
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/INPUTS.json",
+      "sha256": "dad39550e1b653fe28afde80b672c4195ca694c92f657a5b8fae6b66d36edd49",
+      "bytes": 10749
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/RESULT.json",
+      "sha256": "4f2123724b98809dccdc310708736c8ebc7427bb6de104ee6f087d495456b734",
+      "bytes": 486
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/STAGE-READBACK.json",
+      "sha256": "89a73a4d0923156129c0f820ebc80d537cea45d23981b1fd9e75293a32da87e5",
+      "bytes": 10037
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/prepare.py",
+      "sha256": "d7f6813217510c90b2280ee06c2a815ac4b945fb523df5cb180832e1888c3db7",
+      "bytes": 3329
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-build.resources",
+      "sha256": "028ec0052ae05a5f6f9db2c186ce7562406f223547973b3d1afe5ca3c71c023f",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-build.result.json",
+      "sha256": "e415e8b6c89c38c1d7b0103d28be844598b3ff0c9efceaf855ba16afe16e6e6c",
+      "bytes": 432
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-build.started.json",
+      "sha256": "19e2958259eb77ed68774b71fc8c1d0c830c250cd155f4f5adafb4a613f9ee30",
+      "bytes": 364
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-run.log",
+      "sha256": "933be73620295ce4b63473d6f8ef6b29582bdfb2e686f3d39cfe1513e8f24087",
+      "bytes": 838
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-run.resources",
+      "sha256": "355a40466689dc49c962075997713760ac3aed6bda89367d87d532249520ccee",
+      "bytes": 1006
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-run.result.json",
+      "sha256": "c1c603860af544b2cf9fa9513def2218eb735bb3701e8c7a245d3fd475bf1a8b",
+      "bytes": 477
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/quse-run.started.json",
+      "sha256": "40abd7619dee6db69f8f442c9ead5295341b855401302d935f0ce644578321ca",
+      "bytes": 409
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/core/quse.sml",
+      "sha256": "09b0b7a17ae9ef41ddd6772e8159722554a70bb31857181fc35b50b717e50ada",
+      "bytes": 15042
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/cursor/selftest.sml",
+      "sha256": "9b8f616d1850061fb8d5210e601b10d7770abf3fed83fe9ac89a8c5c6c6f3043",
+      "bytes": 16979
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/hhchunk/selftest.sml",
+      "sha256": "2c28e3d7c6322ef04c7957a215f35e9fe570bb9d4c50b01e75425c4d90452ff7",
+      "bytes": 5439
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/none/selftest.sml",
+      "sha256": "4c6ba9a0abd293f301f9387d49ec2b6524bc5dcd95e3f7fc2610f692c2a15d41",
+      "bytes": 4304
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/.hol/objs/selftest.uo",
+      "sha256": "75a277d2ead4e364c28e6f6c9c90933d5f4bf74a8211652e0104c8ef5290686d",
+      "bytes": 235
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/quse/selftest.sml",
+      "sha256": "02f6f096d4a6886fe01899eb39e69b024622c4ece6cf6daa58b41b2f1af9599d",
+      "bytes": 24073
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/retained-stage/weak.sml",
+      "sha256": "c31e73b04f1c11730e0cccf2b1db9c43696bf810f6beaa5baf33deba486418de",
+      "bytes": 2810
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-004/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/CLEANUP.json",
+      "sha256": "03d760d3f4b399f28222836987189b9d00726778feb23a08a013e7e2d85148b4",
+      "bytes": 107
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/INPUTS.json",
+      "sha256": "151445308252dedef995171ea59115b04bf9cee96b60611b906f137f6f8d9de3",
+      "bytes": 10749
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/RESULT.json",
+      "sha256": "1ebf1b51dc0784a5a946614a0940b022a6d38e9d40d01fe2611b8cd2a1d1a2d0",
+      "bytes": 912
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/STAGE-READBACK.json",
+      "sha256": "2f76aa772118a63f42889ef8d94b52175b52b8a09c3c7c9b5f55a7db8dffaec1",
+      "bytes": 10037
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/prepare.py",
+      "sha256": "3ae45fac3f8726dd05b08454792313696b249b307841608062276f21c5a5c683",
+      "bytes": 3329
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-build.resources",
+      "sha256": "10836b01924deabdbcffa214038232c82f81b0d168940b4da3f8715ac2c3532e",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-build.result.json",
+      "sha256": "f2a025bcee59a8dca9d8a14e9cd2a617c803bfaa8ca372c96a5fdf6794309733",
+      "bytes": 432
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-build.started.json",
+      "sha256": "89f01ecaca697b716d893aa68df77f5946c23e3b43d2ed5b176bd4faa5347089",
+      "bytes": 364
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-run.log",
+      "sha256": "98b5a3dbb5938fdc3a415b80a385a639982c1f733aeb73ad60c00e01ca9fddf3",
+      "bytes": 2009
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-run.resources",
+      "sha256": "d6839a424a64fec64e77cf7fcca5006033f9a3e25e708da6de4ffb1e6c7fa41a",
+      "bytes": 1007
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-run.result.json",
+      "sha256": "52088c8d94d2a09b7958a6a77db4a999819ba446227a04d193fd253b76c30d03",
+      "bytes": 477
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/quse-run.started.json",
+      "sha256": "5c90bbc0f369d2f1817c6036f04a323d6513d8149963f02b50efdbbd75d7dfe4",
+      "bytes": 409
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/core/quse.sml",
+      "sha256": "a46a46a0f28bf711cf368830381837c8c7c8e3b51147a514d029fc9ee5b7580f",
+      "bytes": 14980
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/cursor/HOLSource-under-test.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/cursor/selftest.sml",
+      "sha256": "29684788fd98827de8465c9f68c232226e129d408c291043f2e5dce019fef31d",
+      "bytes": 16979
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/holyHammer-under-test.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/hhchunk/selftest.sml",
+      "sha256": "bae2a95e95be29a70e75e298f66cc0faf6a176619516c6a23b4d9ee752f5250a",
+      "bytes": 5439
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/none/selftest.sml",
+      "sha256": "2799d978fae94739fbedd51e3489b38efbbab4c5c157cd228f6aad6a3ce57539",
+      "bytes": 4304
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/locks/selftest.uo.lock",
+      "sha256": "06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/.hol/objs/selftest.uo",
+      "sha256": "dbd1ce437293cb4bb6ed55c6512475e82bde5465ece1ee397be456f404679e2a",
+      "bytes": 235
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/reviewed-fixture.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/quse/selftest.sml",
+      "sha256": "aff1a2d65b9677bb3b1c39ab7c84c3c8ea8dba8c096b3fa7b78774aabed72ba3",
+      "bytes": 24073
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/retained-stage/weak.sml",
+      "sha256": "c31e73b04f1c11730e0cccf2b1db9c43696bf810f6beaa5baf33deba486418de",
+      "bytes": 2810
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/native-005/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/observer-batching.patch",
+      "sha256": "7d2cb0fba9f7d976574ebd392d028e48559225873e6f1c5a197fc9244e61bb75",
+      "bytes": 20469
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/CLEANUP.json",
+      "sha256": "97c23a99c8425e6a24fc9828703ef3445f61ce005faeddfd11df2ff5d8f9dd07",
+      "bytes": 107
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/INPUTS.json",
+      "sha256": "01b923cebe45d52ae24ac0ae77ca144d8d197320e24ffa29bf1939558febe504",
+      "bytes": 5324
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/RESULT.json",
+      "sha256": "ab41ba7f6a74789a2b724b8d604ffe3dd84eda29969bff916d4a8c17fe27ad49",
+      "bytes": 555
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/STAGE-READBACK.json",
+      "sha256": "f018aa3bd38d9f873e0124c43e91f7b3c7fe720bb768c67fe7fd3b7a6151b594",
+      "bytes": 2118
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-build.resources",
+      "sha256": "9778d193c3ccd30a0db6e0f91ef62cd8e1bab248903f6acdc11fc8d85d4bb220",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-build.result.json",
+      "sha256": "1f4f04b9d5f7c8977a1543578b6daffd56db8975d4851eff6dfd80f93583ce05",
+      "bytes": 433
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-build.started.json",
+      "sha256": "c2ade9b4b8a8a6b9da36750fc7d59c152fc6a5c27956b8e6ed7c54670bb16824",
+      "bytes": 365
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-run.log",
+      "sha256": "3977df370a6d56307e6db2972f811aeb221c1c2eebf9b0c7320f71c50fb631ef",
+      "bytes": 139
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-run.resources",
+      "sha256": "f25aefd5f718357edfa8af4770666c2953c47d13dc08c4ce93fdf19280c44f13",
+      "bytes": 968
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-run.result.json",
+      "sha256": "3d81f58881a40facf59853cc193c9b4b2e88d77e607453e6e0a416161cc5029a",
+      "bytes": 478
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/candidates-run.started.json",
+      "sha256": "bc9d39a3650e41121d0b54957933bdebee173b1ca60c44c62f15550b721119df",
+      "bytes": 410
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/locks/selftest.uo.lock",
+      "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/make-deps/module-queries.sml.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/make-deps/unit-patterns.sml.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/.hol/objs/selftest.uo",
+      "sha256": "93382a348bdafb43da4707856582e35290f299a5481dea265c95d0d92f73b7bb",
+      "bytes": 225
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/core/quse.sml",
+      "sha256": "a46a46a0f28bf711cf368830381837c8c7c8e3b51147a514d029fc9ee5b7580f",
+      "bytes": 14980
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/module-queries.sml",
+      "sha256": "88df92a0166a351fe227e294132f59dfdf5de4f58b08434de40593f6051d33fa",
+      "bytes": 113
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/selftest.sml",
+      "sha256": "8a5783bdac96d16c3470c0e6c2e572fd12996b752f2bb39488900600e433422b",
+      "bytes": 1857
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/retained-stage/unit-patterns.sml",
+      "sha256": "8f2dc4ba407c75743009a9c8eb62419a5e03a6fcc13a1fa1f33cc008e42c43ad",
+      "bytes": 832
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-candidates-001/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/CLEANUP.json",
+      "sha256": "a68d9150adbb66bf6b783cc0f6817f419c34ebf97fc9b78e7def2964e64a28d4",
+      "bytes": 107
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/INPUTS.json",
+      "sha256": "1d97711c9bf6f6345d012e2f60afd246a53be0df24935e2e21969b36aadd2a34",
+      "bytes": 4137
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/RESULT.json",
+      "sha256": "37b876ca5b13542c1325a5fff20b28bceff46ece0aeaa555e055720d5d250d17",
+      "bytes": 650
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/STAGE-READBACK.json",
+      "sha256": "18088a58fac73abb45a8350bd1f92fb0aef056e458365e73f9c35743f2ac554d",
+      "bytes": 1835
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-build.resources",
+      "sha256": "aede7a3ea3e7864acc37f6af4b689e4cba913948a3d066669bcff5a85aaec369",
+      "bytes": 941
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-build.result.json",
+      "sha256": "a5cf762328bb42df7689f9eaadd184b3187f3f1c89a2cd5de90b2fa30e1215aa",
+      "bytes": 433
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-build.started.json",
+      "sha256": "4f1c8e69100d5d3eb64f6470a1fdee89de1eada65abc27a4dce74cbe39f27087",
+      "bytes": 365
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-run.log",
+      "sha256": "014c39c08469f1989b9e64c0cecea009f042a3b8ec8147d213d5905afdbc043b",
+      "bytes": 3437
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-run.resources",
+      "sha256": "c1a00bf78f9f1112f9b2f379c5065bd983c1082b2efba5b15bde73b9101c0c5a",
+      "bytes": 1008
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-run.result.json",
+      "sha256": "3b009e49bcd3305e3cfe8efe0fb7434e1cb0fa1970ecb4264f8bd1e4b96bf629",
+      "bytes": 478
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-run.started.json",
+      "sha256": "01f7635cd6d897f2f7e7916260284b7bfcf86dd0f4f617d1f31208195dd38c83",
+      "bytes": 410
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/diagnostic-source.patch",
+      "sha256": "366b01c19a6635f98b9ebf0abd9027dacebbebcc201637b62508a44eb1aaf08b",
+      "bytes": 1672
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/locks/selftest.uo.lock",
+      "sha256": "aa67a169b0bba217aa0aa88a65346920c84c42447c36ba5f7ea65f422c1fe5d8",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/make-deps/reviewed-fixture.sml.d",
+      "sha256": "b192d61998181aab7613fdb33049a03991d730616da699e47cdc1e55c3e9db28",
+      "bytes": 386
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "3e0078ff1d1345948fe92925dec087141eafb0ee387fd380e391649501d92e5d",
+      "bytes": 378
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/.hol/objs/selftest.uo",
+      "sha256": "239edd2ca6112fab187d41093bcabffa39d2f2f57753a05414d00137053e25de",
+      "bytes": 225
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/core/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/core/quse.sml",
+      "sha256": "4410815e7ddfd1567364e4047cd9d2fee7f48470a83ee045a3791c81bf7aa62e",
+      "bytes": 15569
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/reviewed-fixture.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/retained-stage/selftest.sml",
+      "sha256": "9e15f744bcadfb51795ad239188e6e5669c5d7cd4b5cdc8e9f2ba95017487b2a",
+      "bytes": 24579
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/policy-diagnostic-001/run.py",
+      "sha256": "cbfcc1c8a2d55cf6827827b4da8bc22ed5ba46807ac6942c42259ac26fdc58f0",
+      "bytes": 1441
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-001-inputs/src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-001-inputs/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-001-inputs/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "7aa589703f03d57cf4fc0430fc8736c7161dda90ae730ed38b35500262b099d6",
+      "bytes": 23102
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-001-inputs/tools-poly/poly/quse.sig",
+      "sha256": "cfc597db11a23cf42bf159a8eb4defee516a0e4a09f64cb3efef13ae9bd6c3d1",
+      "bytes": 3372
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-001-inputs/tools-poly/poly/quse.sml",
+      "sha256": "d460066cae3b310e0a759f2071075da9d7ae2ba1e39669f4214906083a19e801",
+      "bytes": 13999
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002-inputs/src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002-inputs/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002-inputs/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002-inputs/tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002-inputs/tools-poly/poly/quse.sml",
+      "sha256": "feddb6aae63b04d2919df8e6756fd7cc3161206d9295320f9c6237d669804628",
+      "bytes": 14712
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002/SOURCE-PROOF.json",
+      "sha256": "a6565a75ae781a6ff82a47d5a2c5410aa58236c799e95dc180912358d350e568",
+      "bytes": 943
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002/SOURCE.json",
+      "sha256": "efb3c0fe7eab48d36686daec0ebe2ed684b76ed3b4bb3a31c526d237a6c05b7f",
+      "bytes": 3833
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002/observer-batching.patch",
+      "sha256": "3fd0e273399d6d0e57cca85d3dea6b4502ba8a5f480c87a95d7300c507beb536",
+      "bytes": 21659
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002/ref-token-correction.patch",
+      "sha256": "619abdf7c339dba61f60a3459e70fbf26479c3cb2d8b403829ea8d2aa044a414",
+      "bytes": 5943
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-002/weak-bundle-selftest.sml",
+      "sha256": "4cc5ab39d8bffc8b8682b2a1540f650bffdbbc27dfa19a2b9cf296a573c67644",
+      "bytes": 2430
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003-inputs/src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003-inputs/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003-inputs/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003-inputs/tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003-inputs/tools-poly/poly/quse.sml",
+      "sha256": "09b0b7a17ae9ef41ddd6772e8159722554a70bb31857181fc35b50b717e50ada",
+      "bytes": 15042
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003/SOURCE-PROOF.json",
+      "sha256": "4ba0c4ff7a84544533415fdb9335f52c4166f24856ba6ef09a29ce5c62e62150",
+      "bytes": 1346
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003/SOURCE.json",
+      "sha256": "d716bca3b4842aae7142afb436b6d377af14c09939ca243df0c791933653258e",
+      "bytes": 4202
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003/callback-holder-correction.patch",
+      "sha256": "e42da2e345e62b1835ee0c02551bebe9031aeae3b60a123d5554e1197292e4ec",
+      "bytes": 1153
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003/observer-batching.patch",
+      "sha256": "ebc0c91cb079f46778e7ddd94c5d2a1d0f970f8d6672cef395e6afc322b2a18a",
+      "bytes": 21996
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-003/weak-bundle-selftest.sml",
+      "sha256": "c31e73b04f1c11730e0cccf2b1db9c43696bf810f6beaa5baf33deba486418de",
+      "bytes": 2810
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-004/SOURCE-PROOF.json",
+      "sha256": "fd3c6d5f14b46f2614728cbe1a5d75e7b82b350e637acd88951f2e72c0b71bc2",
+      "bytes": 768
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-004/SOURCE.json",
+      "sha256": "0a56cb620efa598f41772cb21fe375d2c7b30b3b0132c6cc246eae1c76489027",
+      "bytes": 3538
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-004/observer-batching.patch",
+      "sha256": "5831916403ac22f1c569d1750e678dacb83182fa373be61786e52cb7c4e8728d",
+      "bytes": 21933
+    },
+    {
+      "relative": ".agent-files/observer-batching-001/source-004/record-touch-correction.patch",
+      "sha256": "97ee4f33c5ea02c0adf6fc8c887ef88794fccc8f0798c721a476e1085732720d",
+      "bytes": 297
+    },
+    {
+      "relative": "AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": "src/holyhammer/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "relative": "src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative": "src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "relative": "src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative": "src/holyhammer/quse-passive-selftest.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "relative": "src/holyhammer/source-cursor-selftest.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "relative": "tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative": "tools-poly/poly/quse.sml",
+      "sha256": "a46a46a0f28bf711cf368830381837c8c7c8e3b51147a514d029fc9ee5b7580f",
+      "bytes": 14980
+    },
+    {
+      "relative": "tools/parsing/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "relative": "tools/parsing/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    }
+  ],
+  "verified_byte_readback": true,
+  "no_git_or_runtime_copy": true,
+  "source_scope": "11 exact declaredBASE/current frontend/caller/fixture/AGENTS files plus complete task-owned finite evidence E only",
+  "old_frozen_source_receipts": "SOURCE001/002/003 current-path hashes refer historical bytes explicitly retained in source-001-inputs/source-002-inputs/source-003-inputs and native retained-stage/core. SOURCE004 points final WT5 bytes. No receipt rewritten.",
+  "borrowed_runtime_dependencies": "Actual A92 and normal005 runtime hashes recorded in each native INPUTS. No runtime copies; replay requires exact pins, existing central before-build archives may supply historical outputs.",
+  "tmp_paths": "Original temporary stages intentionally removed after exact readback. Each corresponding retained-stage and INPUTS records exact bytes/commands/load paths; no claim those deleted absolute tmp paths remain live."
+}

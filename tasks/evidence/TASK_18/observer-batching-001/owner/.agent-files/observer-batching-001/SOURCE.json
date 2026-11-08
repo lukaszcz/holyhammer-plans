@@ -1,0 +1,76 @@
+{
+  "status": "FROZEN_READY_FOR_REVIEW_NO_NATIVE",
+  "historical_BASE_revision": "d91f2fd63c000308bd8ba0ccf1fc7f17f7b79898",
+  "current_A_compatibility": "Root302 changes only unrelated D/run/codec files; all11 BASE bytes still match actual A at freeze.",
+  "base": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/BASE.json",
+    "sha256": "cf9b5f4b80d0d443a791fe7db44a9b49df936eca81ed4ed5f2445e9ca5fd5f5b",
+    "bytes": 3295
+  },
+  "changed_files": [
+    {
+      "relative_path": "tools-poly/poly/quse.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/tools-poly/poly/quse.sig",
+      "sha256": "cfc597db11a23cf42bf159a8eb4defee516a0e4a09f64cb3efef13ae9bd6c3d1",
+      "bytes": 3372
+    },
+    {
+      "relative_path": "tools-poly/poly/quse.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/tools-poly/poly/quse.sml",
+      "sha256": "d460066cae3b310e0a759f2071075da9d7ae2ba1e39669f4214906083a19e801",
+      "bytes": 13999
+    },
+    {
+      "relative_path": "src/holyhammer/holyHammer.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative_path": "src/holyhammer/quse-bulk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "7aa589703f03d57cf4fc0430fc8736c7161dda90ae730ed38b35500262b099d6",
+      "bytes": 23102
+    },
+    {
+      "relative_path": "src/holyhammer/observer-chunk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    }
+  ],
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/observer-batching.patch",
+    "sha256": "7d2cb0fba9f7d976574ebd392d028e48559225873e6f1c5a197fc9244e61bb75",
+    "bytes": 20469
+  },
+  "source_proof": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/SOURCE-PROOF.json",
+    "sha256": "deb13ea351718faaeab775761567b80c3e69666f99c9b039a4dbd69c7ac5252f",
+    "bytes": 972
+  },
+  "contract": "Permission belongs to exact immutable hook bundle, weakly held, until explicit Eager/clear or observed different/NONE. Unobserved raw NONE-to-SAME ABA may preserve it; no assignment-history interception claimed. Unregistered bundles remain eager regardless of callback aliases.",
+  "weak_dependency": "Same existing Poly Weak.weak/Weak.touch API used by HH; no new import/module/platform library. Actual bootstrap compilation remains a native prerequisite, not claimed here.",
+  "eager_compatibility": "Existing observer type/ref/use/useScript/prim_use preserved; eager adapters/old53 bytes retained. Policy and hook snapshot captured before reader construction, with captured-handler failure reporting.",
+  "deferral": "Only explicit Cursor query12 skip drains; source_work+raw_callback retained. Six mutations, compiler-return-before-thunk, spanadvance/EOF/mark/finish/error drains unchanged. Plain fallback eager.",
+  "native_prepared": {
+    "existing_frontend": 53,
+    "new_policy": 15,
+    "existing_HH_chunk": 6,
+    "new_HH_lineage": 2,
+    "total": 76,
+    "coverage": [
+      "eager sink mutates global lookup with no alias permission",
+      "eager/deferred exact transcripts and fewer deliveries",
+      "explicit Eager/clear, observed NONE/other, same-bundle ABA contract",
+      "nested swap and captured bundle",
+      "callback Fail/Interrupt plus same-bundle clean successor",
+      "StaticErrors/body-primary against failing cleanup",
+      "weak-owner GC retention",
+      "actual HH old-character framed lineage under both modes"
+    ]
+  },
+  "native": "NOT_RUN_WAIT_ROOT_GRANT",
+  "A_edits": false,
+  "runtime_copies_or_private_prefix_or_broad_build": false
+}

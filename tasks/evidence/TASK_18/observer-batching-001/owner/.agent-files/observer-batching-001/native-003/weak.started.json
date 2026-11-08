@@ -1,0 +1,14 @@
+{
+  "name": "weak",
+  "argv": [
+    "/usr/local/bin/poly",
+    "--gcthreads",
+    "1",
+    "--maxheap",
+    "4096",
+    "--script",
+    "/tmp/hh-observer-batching-003-9nolqo0m/weak.sml"
+  ],
+  "cwd": "/tmp/hh-observer-batching-003-9nolqo0m",
+  "started": "2026-11-08T16:11:42.500803+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "status": "FAIL_SOURCE_API_MISMATCH",
+  "expected_checks": 76,
+  "assertions_executed": 0,
+  "bare_Weak_ref_probe": "PASS",
+  "quse_build_exit": 0,
+  "quse_run_exit": 1,
+  "first_failure": "core/quse.sml:13 Weak.weak requires 'a ref option, observer is an immutable record",
+  "log": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-001/quse-run.log",
+  "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-001/retained-stage",
+  "postrun_inputs_and_runtime_unchanged": true,
+  "actual_runtime_pins": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+      "bytes": 41220328
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+      "bytes": 3342928
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "2994b88c44771ecbee7847c1ce1e4cf3c4f733d05d9bfc87fab8745314ef987e",
+      "bytes": 19988288
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+      "bytes": 14373270
+    },
+    {
+      "path": "/usr/local/bin/poly",
+      "sha256": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311",
+      "bytes": 17381496
+    }
+  ],
+  "source_manifest_sha256": "24837f85151f417e89e59e86fc2f468b5a9a9e215d8802487f0a0fb960d982d0",
+  "native_lane_released": true,
+  "A_freeze_released": true,
+  "no_further_native": true,
+  "preparation_note": "Initial Python-only preparation found historical /usr/local/bin/poly5.9.2 absent; actual /usr/local/bin/poly pinned before native. No native process used absent path."
+}

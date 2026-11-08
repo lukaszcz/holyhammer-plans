@@ -1,0 +1,270 @@
+{
+  "A_revision": "302de8855210eaed78a1689dd8ada0427802154b",
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/SOURCE.json",
+    "sha256": "24837f85151f417e89e59e86fc2f468b5a9a9e215d8802487f0a0fb960d982d0",
+    "bytes": 4313
+  },
+  "stage": "/tmp/hh-observer-batching-001-7ibhl6tc",
+  "stages": [
+    {
+      "name": "quse",
+      "cwd": "/tmp/hh-observer-batching-001-7ibhl6tc/quse",
+      "expected_checks": 32,
+      "fixture": {
+        "path": "/tmp/hh-observer-batching-001-7ibhl6tc/quse/reviewed-fixture.sml",
+        "sha256": "7aa589703f03d57cf4fc0430fc8736c7161dda90ae730ed38b35500262b099d6",
+        "bytes": 23102
+      },
+      "direct_suffix_exact": true,
+      "build": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest.uo"
+      ],
+      "run": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+        "--gcthreads=1",
+        "--maxheap=4096",
+        "run",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest"
+      ],
+      "heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state"
+    },
+    {
+      "name": "cursor",
+      "cwd": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor",
+      "expected_checks": 20,
+      "fixture": {
+        "path": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor/reviewed-fixture.sml",
+        "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+        "bytes": 16246
+      },
+      "direct_suffix_exact": true,
+      "build": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest.uo"
+      ],
+      "run": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+        "--gcthreads=1",
+        "--maxheap=4096",
+        "run",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest"
+      ],
+      "heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state"
+    },
+    {
+      "name": "none",
+      "cwd": "/tmp/hh-observer-batching-001-7ibhl6tc/none",
+      "expected_checks": 16,
+      "fixture": {
+        "path": "/tmp/hh-observer-batching-001-7ibhl6tc/none/reviewed-fixture.sml",
+        "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+        "bytes": 3571
+      },
+      "direct_suffix_exact": true,
+      "build": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest.uo"
+      ],
+      "run": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+        "--gcthreads=1",
+        "--maxheap=4096",
+        "run",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+        "selftest"
+      ],
+      "heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state"
+    },
+    {
+      "name": "hhchunk",
+      "cwd": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk",
+      "expected_checks": 8,
+      "fixture": {
+        "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/reviewed-fixture.sml",
+        "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+        "bytes": 4531
+      },
+      "direct_suffix_exact": true,
+      "build": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+        "selftest.uo"
+      ],
+      "run": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+        "--gcthreads=1",
+        "--maxheap=4096",
+        "run",
+        "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+        "selftest"
+      ],
+      "heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0"
+    }
+  ],
+  "input_files": [
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/weak.sml",
+      "sha256": "e65cf9ffc5af70fe84921f1c6149c37b29156f837bdbe4cd91df055db204e885",
+      "bytes": 232
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/none/selftest.sml",
+      "sha256": "86e9c5f0b9f58c3e2eb8423b4f146b35f7a2bcf93bd704c11669600af872f1f3",
+      "bytes": 4304
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/none/reviewed-fixture.sml",
+      "sha256": "c9c769874387854ac88474751811a7e7099f03f3ade2ccebcf22fbb17cdac41a",
+      "bytes": 3571
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/none/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/hhLocalWitness.sml",
+      "sha256": "ead983ea3962ed4dd648bde8384adcd683002e3dead94145ad567229d07a792d",
+      "bytes": 8939
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/hhGlobalObserver.sml",
+      "sha256": "0dc69e79a1e593e62f7c135f77980bfe4cd3efce477a69e512e5dfc80b589b16",
+      "bytes": 22334
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/selftest.sml",
+      "sha256": "92d778b100320a7d9e94eb35dc87503edc7fa460df6fb65dd35914d1aa6f2fdb",
+      "bytes": 5439
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/holyHammer-under-test.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/reviewed-fixture.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/Holmakefile",
+      "sha256": "cc19c189d2fcb74a8a9d1e2a83cb2c4e81edecc04d9a8a8592609875a0433779",
+      "bytes": 327
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/hhAuthority.sig",
+      "sha256": "f77141a80b1098f6629a62bdd1abb639f5dfa086b935af3f08fd8fa08301f5cc",
+      "bytes": 2245
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/hhchunk/hhAuthority.sml",
+      "sha256": "3eb62ec0ef85cedbe03ad63c7044d738bf2bf80a50770ff3405c541b1f560e74",
+      "bytes": 4108
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor/HOLSource-under-test.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor/selftest.sml",
+      "sha256": "b07579f14f500850d340d93da4f6d62d5226b5a82994294c9907bf27417ad4c6",
+      "bytes": 16979
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor/reviewed-fixture.sml",
+      "sha256": "1be92222f7ac9e25f75ca7160d778a459d772a63e83b30fca352136f0f38ed72",
+      "bytes": 16246
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/cursor/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/core/HOLSource.sml",
+      "sha256": "c1f8abf323641984d3d9f4e5af9cca62620cf2de9921597900eb5eddb2f6171f",
+      "bytes": 8442
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/core/HOLSource.sig",
+      "sha256": "7739241b61bd10ef967f9af339c1d149a3b80abc74c165d1276016f7f58689f0",
+      "bytes": 5485
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/core/quse.sig",
+      "sha256": "cfc597db11a23cf42bf159a8eb4defee516a0e4a09f64cb3efef13ae9bd6c3d1",
+      "bytes": 3372
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/core/quse.sml",
+      "sha256": "d460066cae3b310e0a759f2071075da9d7ae2ba1e39669f4214906083a19e801",
+      "bytes": 13999
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/quse/selftest.sml",
+      "sha256": "a8e3e4e2aeca7371ef3ecd9f10bb323108f976054a8a30f26c090974bd215210",
+      "bytes": 23835
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/quse/reviewed-fixture.sml",
+      "sha256": "7aa589703f03d57cf4fc0430fc8736c7161dda90ae730ed38b35500262b099d6",
+      "bytes": 23102
+    },
+    {
+      "path": "/tmp/hh-observer-batching-001-7ibhl6tc/quse/Holmakefile",
+      "sha256": "42b35f1deaf2ab2d9200eabf329cb9109c4a844172fc53b721462d3a695086f1",
+      "bytes": 29
+    }
+  ],
+  "runtime": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+      "bytes": 41220328
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+      "bytes": 3342928
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "2994b88c44771ecbee7847c1ce1e4cf3c4f733d05d9bfc87fab8745314ef987e",
+      "bytes": 19988288
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+      "bytes": 14373270
+    },
+    {
+      "path": "/usr/local/bin/poly",
+      "sha256": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311",
+      "bytes": 17381496
+    }
+  ],
+  "weak_command": [
+    "/usr/local/bin/poly",
+    "--gcthreads",
+    "1",
+    "--maxheap",
+    "4096",
+    "--script",
+    "/tmp/hh-observer-batching-001-7ibhl6tc/weak.sml"
+  ],
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR": "/tmp"
+  },
+  "timeouts_seconds": 120,
+  "expected_total": 76
+}

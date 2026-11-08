@@ -1,0 +1,44 @@
+{
+  "status": "FAIL_BARE_PROBE_COMPILER_INTERNAL_ERROR",
+  "fixture_checks_expected": 76,
+  "fixture_checks_executed": 0,
+  "bare_checks_expected": 6,
+  "bare_checks_executed": 0,
+  "weak_exit": 1,
+  "first_failure": "InternalError: LoadRegPair: same register raised while compiling",
+  "log": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-002/weak.log",
+  "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-002/retained-stage",
+  "postrun_inputs_and_runtime_unchanged": true,
+  "actual_runtime_pins": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "ac1fca522070382e62b34df594a7e178082311aa58139dd7c3150d1b38e54685",
+      "bytes": 41220328
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "0a29ef93240c1dc01648fe0323993ce261717da9eef5d27eabd020b1b12808f1",
+      "bytes": 3342928
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0",
+      "sha256": "2994b88c44771ecbee7847c1ce1e4cf3c4f733d05d9bfc87fab8745314ef987e",
+      "bytes": 19988288
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "1cef04bb4b3ea3fc991673f5dfdf642e8b65469bfa07d9891083431b09a54e64",
+      "bytes": 14373270
+    },
+    {
+      "path": "/usr/local/bin/poly",
+      "sha256": "1d7600bacb16cad6a5b6b6356b6972e6abb78f6a24c5c2c35f4b3f3d93ec2311",
+      "bytes": 17381496
+    }
+  ],
+  "source_manifest_sha256": "efb3c0fe7eab48d36686daec0ebe2ed684b76ed3b4bb3a31c526d237a6c05b7f",
+  "native_lane_released": true,
+  "A_freeze_released": true,
+  "no_further_native": true,
+  "product_cause": "NOT_ESTABLISHED: failure occurred while compiling isolated reviewed bare probe before new QUse load"
+}

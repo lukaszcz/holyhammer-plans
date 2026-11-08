@@ -1,0 +1,15 @@
+BATCHING-LOADED /tmp/hh-observer-batching-004-fjsgjwn4/core/HOLSource.sig
+BATCHING-LOADED /tmp/hh-observer-batching-004-fjsgjwn4/core/HOLSource.sml
+BATCHING-LOADED /tmp/hh-observer-batching-004-fjsgjwn4/core/quse.sig
+/tmp/hh-observer-batching-004-fjsgjwn4/core/quse.sml:296: error: Can't unify 'a ref to
+   {begin_command: unit -> unit,
+     boundary: string -> unit,
+     command_open: unit -> bool,
+     end_command: exn option -> unit,
+     namespace: PolyML.NameSpace.nameSpace,
+     read_chunk: string -> unit, violation: unit -> unit}
+   (Incompatible types)
+Found near case hooks of NONE => () | SOME h => Weak.touch h
+error in quse /tmp/hh-observer-batching-004-fjsgjwn4/quse/selftest.sml : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

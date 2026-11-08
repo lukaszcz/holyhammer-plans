@@ -1,0 +1,24 @@
+{
+  "name": "weak",
+  "argv": [
+    "/usr/local/bin/poly",
+    "--gcthreads",
+    "1",
+    "--maxheap",
+    "4096",
+    "--script",
+    "/tmp/hh-observer-probe004-w5qecrkv/weak.sml"
+  ],
+  "cwd": "/tmp/hh-observer-probe004-w5qecrkv",
+  "started": "2026-11-08T16:15:02.660662+00:00",
+  "exit_code": 0,
+  "finished": "2026-11-08T16:15:02.677314+00:00",
+  "checks_passed": 6,
+  "retained_source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/compiler-isolation-004/retained-stage/weak.sml",
+    "sha256": "f71e4d8d8fe4cb66ea4dbc6898ff3fc32423f542332e39e4ae4709b7094ea894",
+    "bytes": 3818
+  },
+  "postrun_frozen_source_runtime_unchanged": true,
+  "native_lane_released": true
+}

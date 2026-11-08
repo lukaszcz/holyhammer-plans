@@ -1,0 +1,14 @@
+{
+  "name": "weak",
+  "argv": [
+    "/usr/local/bin/poly",
+    "--gcthreads",
+    "1",
+    "--maxheap",
+    "4096",
+    "--script",
+    "/tmp/hh-observer-probe004-w5qecrkv/weak.sml"
+  ],
+  "cwd": "/tmp/hh-observer-probe004-w5qecrkv",
+  "started": "2026-11-08T16:15:02.660662+00:00"
+}

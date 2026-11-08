@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_SOURCE_ONLY_READY_REVIEW",
+  "prior_source_manifest": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/SOURCE.json",
+    "sha256": "24837f85151f417e89e59e86fc2f468b5a9a9e215d8802487f0a0fb960d982d0",
+    "bytes": 4313
+  },
+  "failed_native": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/native-001/RESULT.json",
+    "sha256": "7f28c47e5855113a12ec12f7063758bfaa8ef8cd22cbc77a31285d8c5b21e4bd",
+    "bytes": 2104
+  },
+  "source001_snapshots": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-001-inputs",
+  "changed_files": [
+    {
+      "relative_path": "tools-poly/poly/quse.sig",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/tools-poly/poly/quse.sig",
+      "sha256": "90314b65648e5be03e649fa9334327a7022129efb9ad96c752bb03395098cfaf",
+      "bytes": 3588
+    },
+    {
+      "relative_path": "tools-poly/poly/quse.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/tools-poly/poly/quse.sml",
+      "sha256": "feddb6aae63b04d2919df8e6756fd7cc3161206d9295320f9c6237d669804628",
+      "bytes": 14712
+    },
+    {
+      "relative_path": "src/holyhammer/holyHammer.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/holyHammer.sml",
+      "sha256": "88cedddc33326c737f7562be337b871838804de5dd763c386ddc30c70324e22c",
+      "bytes": 62931
+    },
+    {
+      "relative_path": "src/holyhammer/quse-bulk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/quse-bulk-selftest.sml",
+      "sha256": "e909d984fd0f50ba1f32f4c9c12fdad4fa18cd35b6f7c93c4a816bd99c44be96",
+      "bytes": 23340
+    },
+    {
+      "relative_path": "src/holyhammer/observer-chunk-selftest.sml",
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/src/holyhammer/observer-chunk-selftest.sml",
+      "sha256": "7c75b3c8f1c8c2b6e596783e15e3e87fb2a4c82ffd195ec393d905feb2a81d97",
+      "bytes": 4531
+    }
+  ],
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-002/observer-batching.patch",
+    "sha256": "3fd0e273399d6d0e57cca85d3dea6b4502ba8a5f480c87a95d7300c507beb536",
+    "bytes": 21659
+  },
+  "narrow_correction_patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-002/ref-token-correction.patch",
+    "sha256": "619abdf7c339dba61f60a3459e70fbf26479c3cb2d8b403829ea8d2aa044a414",
+    "bytes": 5943
+  },
+  "source_proof": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-002/SOURCE-PROOF.json",
+    "sha256": "a6565a75ae781a6ff82a47d5a2c5410aa58236c799e95dc180912358d350e568",
+    "bytes": 943
+  },
+  "bare_ref_bundle_probe": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-observer-batching/.agent-files/observer-batching-001/source-002/weak-bundle-selftest.sml",
+    "sha256": "4cc5ab39d8bffc8b8682b2a1540f650bffdbbc27dfa19a2b9cf296a573c67644",
+    "bytes": 2430
+  },
+  "A_edits": false,
+  "native_after_fix": false,
+  "contract": "Unit-return installer creates authorized bundle; !observer exposes exact generated owner. Original supplied record is unregistered. Weak token/cycle only; explicit Eager/clear and observed mismatch/NONE revoke; unseen raw NONE-to-SAME installed record ABA can retain."
+}

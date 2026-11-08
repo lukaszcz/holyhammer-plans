@@ -1,0 +1,18 @@
+--- probe003
++++ probe004
+@@ -18,11 +18,14 @@
+    begin_command=fn () => (),end_command=fn _ => (),
+    boundary=fn _ => (),read_chunk=fn _ => (),violation=fn () => ()};
+ val _ = (print "CHECKPOINT after original line 14\n"; TextIO.flushOut TextIO.stdOut);
++fun retained_open (token : observer option ref) (command : unit -> bool)
++    () = (Weak.touch token; command ());
++val _ = (print "CHECKPOINT helper\n"; TextIO.flushOut TextIO.stdOut);
+ fun install (h : observer) = let
+   val token : observer option ref = ref NONE
+   val installed : observer =
+     {namespace= #namespace h,
+-     command_open=fn () => (Weak.touch token; #command_open h ()),
++     command_open=retained_open token (#command_open h),
+      begin_command= #begin_command h,end_command= #end_command h,
+      boundary= #boundary h,read_chunk= #read_chunk h,
+      violation= #violation h}

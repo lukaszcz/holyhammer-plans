@@ -1,0 +1,123 @@
+--- a/tools-poly/poly/quse.sig
++++ b/tools-poly/poly/quse.sig
+@@ -14,16 +14,19 @@
+    boundary : string -> unit, read_chunk : string -> unit,
+    violation : unit -> unit}
+ val observer : observer option ref
+-(* Existing direct assignments remain eager unless that exact immutable hook
+-   bundle was explicitly registered below. No callback alias implies purity.
++(* Direct assignments remain eager unless they restore the exact installed
++   immutable bundle authorized below. No callback alias implies purity.
+    DeferPureQueries requires read_chunk to do only private source bookkeeping
+    and lookup/all callbacks to perform only namespace queries, with no user
+    callbacks, source inspection, namespace mutation or observer replacement.
+    Queries may then precede notification; mutations and evaluation may not.
+-   A registration belongs to the exact bundle while it is alive. Explicit
+-   Eager/clear or an observed different/NONE observer invalidates it. A raw
+-   clear-and-restore of the same bundle between observations is not detected.
+-   Use the installer to clear immediately. The owner is held weakly. *)
++   The installer creates a new bundle for DeferPureQueries. Authorization
++   belongs to that installed record, obtainable through !observer, not to
++   the supplied record. Only command_open is wrapped; it delegates once.
++   The owner is weakly held through a private ref retained by that wrapper.
++   Explicit Eager/clear or an observed different/NONE observer invalidates
++   authorization. A raw clear-and-restore of the same installed bundle
++   between observations is not detected. Use the installer to clear at once. *)
+ datatype notification_policy = Eager | DeferPureQueries
+ val install_observer :
+   {hooks: observer option, policy: notification_policy} -> unit
+--- a/tools-poly/poly/quse.sml
++++ b/tools-poly/poly/quse.sml
+@@ -10,7 +10,7 @@
+    violation : unit -> unit}
+ val observer : observer option ref = ref NONE
+ datatype notification_policy = Eager | DeferPureQueries
+-val deferred_owner = Weak.weak (NONE : observer option)
++val deferred_owner = Weak.weak (NONE : observer option ref option)
+ 
+ datatype 'a result = Result of 'a | Raised of exn
+ fun uninterruptible action =
+@@ -98,10 +98,21 @@
+ fun source_transition f = uninterruptible (fn _ => f ())
+ 
+ fun install_observer configuration = source_setup (fn {hooks,policy} =>
+-  uninterruptible (fn _ =>
+-    (deferred_owner := (case (hooks,policy) of
+-         (SOME h,DeferPureQueries) => SOME h | _ => NONE);
+-     observer := hooks))) configuration
++  source_transition (fn () =>
++    case (hooks,policy) of
++        (SOME h,DeferPureQueries) => let
++          val token : observer option ref = ref NONE
++          val installed : observer =
++            {namespace= #namespace h,
++             command_open=fn () =>
++               (Weak.touch token; #command_open h ()),
++             begin_command= #begin_command h,end_command= #end_command h,
++             boundary= #boundary h,read_chunk= #read_chunk h,
++             violation= #violation h}
++          val _ = token:=SOME installed
++          val _ = deferred_owner:=SOME token
++        in observer:=SOME installed end
++      | _ => (deferred_owner:=NONE; observer:=hooks))) configuration
+ 
+ datatype source_input = Cursor of HOLSource.source_reader
+                       | Plain of HOLSource.reader
+@@ -266,9 +277,14 @@
+ fun policy_for hooks =
+   let
+     val policy = case (hooks,!deferred_owner) of
+-        (SOME h,SOME owner) =>
+-          if PolyML.pointerEq (h,owner) then DeferPureQueries
+-          else (deferred_owner:=NONE; Eager)
++        (SOME h,SOME token) => let
++          val result = case !token of
++              SOME owner =>
++                if PolyML.pointerEq (h,owner) then DeferPureQueries
++                else (deferred_owner:=NONE; Eager)
++            | NONE => (deferred_owner:=NONE; Eager)
++          val _ = Weak.touch token
++        in result end
+       | _ => (deferred_owner:=NONE; Eager)
+     val _ = case hooks of NONE => () | SOME h => Weak.touch h
+   in policy end
+--- a/src/holyhammer/quse-bulk-selftest.sml
++++ b/src/holyhammer/quse-bulk-selftest.sml
+@@ -368,8 +368,10 @@
+ val _ = check "explicit Eager preserves source-dependent lookup effects"
+   (policy_mutation "quse_policy_explicit_eager"
+     (fn h => install_policy h QUse.Eager))
+-val _ = check "swapping to another bundle never inherits deferred permission"
+-  (policy_mutation "quse_policy_other_bundle" (fn h =>
++val _ = check "supplied and other bundles never inherit deferred permission"
++  (policy_mutation "quse_policy_supplied_bundle" (fn h =>
++    (install_policy h QUse.DeferPureQueries; QUse.observer:=SOME h))
++   andalso policy_mutation "quse_policy_other_bundle" (fn h =>
+     (install_policy (policy_hooks "owner" (fn _ => ()))
+        QUse.DeferPureQueries; QUse.observer:=SOME h)))
+ 
+@@ -386,10 +388,11 @@
+       (#enterVal PolyML.globalNameSpace (name,value); injected:=true) else ()
+   val h = policy_hooks "revoked" action
+   val _ = install_policy h QUse.DeferPureQueries
+-  val _ = clear h
++  val installed = valOf (!QUse.observer)
++  val _ = clear installed
+   (* The source-dependent action is enabled only after permission is gone. *)
+   val _ = armed:=true
+-  val _ = QUse.observer:=SOME h
++  val _ = QUse.observer:=SOME installed
+   val result = policy_run (source ("val _ = " ^ name ^ " ();\n"))
+ in succeeded result andalso !injected andalso !executed end
+ val _ = check "explicit Eager immediately revokes the same live bundle"
+@@ -412,8 +415,9 @@
+ val _ = policy_reset ()
+ val aba_hooks = policy_hooks "aba" (fn _ => ())
+ val _ = install_policy aba_hooks QUse.DeferPureQueries
++val aba_installed = valOf (!QUse.observer)
+ val _ = QUse.observer:=NONE
+-val _ = QUse.observer:=SOME aba_hooks
++val _ = QUse.observer:=SOME aba_installed
+ val aba_path = source policy_text
+ val aba_result = policy_run aba_path
+ val aba_parts = map #2 (rev (!chunks))

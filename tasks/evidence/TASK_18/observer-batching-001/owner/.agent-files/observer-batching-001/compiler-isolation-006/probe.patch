@@ -1,0 +1,32 @@
+--- probe002
++++ probe006
+@@ -1,3 +1,4 @@
++structure BundleProbe = struct
+ (* Bare Poly/ML API shape: the weak target is a ref, never a hook record. *)
+ type observer =
+   {namespace : PolyML.NameSpace.nameSpace, command_open : unit -> bool,
+@@ -12,11 +13,18 @@
+   {namespace=PolyML.globalNameSpace,command_open=original_open,
+    begin_command=fn () => (),end_command=fn _ => (),
+    boundary=fn _ => (),read_chunk=fn _ => (),violation=fn () => ()}
++(* Keep callback retention in a private mutable holder. This avoids the
++   Poly/ML code-generator failure for the equivalent folded closure. *)
++fun retained_open (token : observer option ref) (command : unit -> bool) =
++  let val retained = ref (token,command)
++  in fn () => let val (owner,action) = !retained
++    in Weak.touch owner; action () end
++  end
+ fun install (h : observer) = let
+   val token : observer option ref = ref NONE
+   val installed : observer =
+     {namespace= #namespace h,
+-     command_open=fn () => (Weak.touch token; #command_open h ()),
++     command_open=retained_open token (#command_open h),
+      begin_command= #begin_command h,end_command= #end_command h,
+      boundary= #boundary h,read_chunk= #read_chunk h,
+      violation= #violation h}
+@@ -51,3 +59,4 @@
+ val _ = PolyML.fullGC ()
+ val _ = PolyML.fullGC ()
+ val _ = check "unrooted cycle collected" (not (Option.isSome (!registry)))
++end;

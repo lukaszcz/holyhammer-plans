@@ -1,0 +1,467 @@
+--- a/tools-poly/poly/quse.sig
++++ b/tools-poly/poly/quse.sig
+@@ -14,9 +14,26 @@
+    boundary : string -> unit, read_chunk : string -> unit,
+    violation : unit -> unit}
+ val observer : observer option ref
+-(* Observed input is delivered in chunks of at most4096 characters, before
+-   every namespace callback, declaration execution, boundary and completion.
+-   Chunk partitions are not source boundaries. Empty chunks are omitted. *)
++(* Direct assignments remain eager unless they restore the exact installed
++   immutable bundle authorized below. No callback alias implies purity.
++   DeferPureQueries requires read_chunk to do only private source bookkeeping
++   and lookup/all callbacks to perform only namespace queries, with no user
++   callbacks, source inspection, namespace mutation or observer replacement.
++   Queries may then precede notification; mutations and evaluation may not.
++   The installer creates a new bundle for DeferPureQueries. Authorization
++   belongs to that installed record, obtainable through !observer, not to
++   the supplied record. Only command_open is wrapped; it delegates once.
++   The owner is weakly held through a private ref retained by that wrapper.
++   Explicit Eager/clear or an observed different/NONE observer invalidates
++   authorization. A raw clear-and-restore of the same installed bundle
++   between observations is not detected. Use the installer to clear at once. *)
++datatype notification_policy = Eager | DeferPureQueries
++val install_observer :
++  {hooks: observer option, policy: notification_policy} -> unit
++(* Eager observed input is delivered before every namespace callback.
++   Both policies deliver before namespace mutation, declaration execution,
++   boundary and completion, in nonempty chunks of at most4096 characters.
++   Chunk partitions are not source boundaries. *)
+ (* Lightweight process-local accounting, independent of any learner.  Reset
+    is one-shot and fails inside a command or after a previous reset. *)
+ type passive_state =
+--- a/tools-poly/poly/quse.sml
++++ b/tools-poly/poly/quse.sml
+@@ -9,6 +9,8 @@
+    boundary : string -> unit, read_chunk : string -> unit,
+    violation : unit -> unit}
+ val observer : observer option ref = ref NONE
++datatype notification_policy = Eager | DeferPureQueries
++val deferred_owner = Weak.weak (NONE : observer option ref option)
+ 
+ datatype 'a result = Result of 'a | Raised of exn
+ fun uninterruptible action =
+@@ -95,10 +97,34 @@
+ fun source_fallback f x = f x
+ fun source_transition f = uninterruptible (fn _ => f ())
+ 
++(* Keep callback retention in a private mutable holder. This avoids the
++   Poly/ML code-generator failure for the equivalent folded closure. *)
++fun retained_open (token : observer option ref) (command : unit -> bool) =
++  let val retained = ref (token,command)
++  in fn () => let val (owner,action) = !retained
++    in Weak.touch owner; action () end
++  end
++
++fun install_observer configuration = source_setup (fn {hooks,policy} =>
++  source_transition (fn () =>
++    case (hooks,policy) of
++        (SOME h,DeferPureQueries) => let
++          val token : observer option ref = ref NONE
++          val installed : observer =
++            {namespace= #namespace h,
++             command_open=retained_open token (#command_open h),
++             begin_command= #begin_command h,end_command= #end_command h,
++             boundary= #boundary h,read_chunk= #read_chunk h,
++             violation= #violation h}
++          val _ = token:=SOME installed
++          val _ = deferred_owner:=SOME token
++        in observer:=SOME installed end
++      | _ => (deferred_owner:=NONE; observer:=hooks))) configuration
++
+ datatype source_input = Cursor of HOLSource.source_reader
+                       | Plain of HOLSource.reader
+ 
+-fun use_reader_core (hooks : observer option) fname supplied =
++fun use_reader_core (hooks,policy) fname supplied =
+   let
+     open PolyML
+     val {read=infn,fileline,eof} = case supplied of
+@@ -154,26 +180,29 @@
+       fun before_callback f = let
+         fun invoke x = (drain_before_callback (); raw_callback f x)
+       in source_work invoke end
++      fun before_query f = case (policy,supplied) of
++          (DeferPureQueries,Cursor _) => source_work (raw_callback f)
++        | _ => before_callback f
+       val ns = #namespace h
+       val namespace = {
+-        lookupVal=before_callback (#lookupVal ns),
++        lookupVal=before_query (#lookupVal ns),
+         enterVal=before_callback (#enterVal ns),
+-        allVal=before_callback (#allVal ns),
+-        lookupType=before_callback (#lookupType ns),
++        allVal=before_query (#allVal ns),
++        lookupType=before_query (#lookupType ns),
+         enterType=before_callback (#enterType ns),
+-        allType=before_callback (#allType ns),
+-        lookupFix=before_callback (#lookupFix ns),
++        allType=before_query (#allType ns),
++        lookupFix=before_query (#lookupFix ns),
+         enterFix=before_callback (#enterFix ns),
+-        allFix=before_callback (#allFix ns),
+-        lookupStruct=before_callback (#lookupStruct ns),
++        allFix=before_query (#allFix ns),
++        lookupStruct=before_query (#lookupStruct ns),
+         enterStruct=before_callback (#enterStruct ns),
+-        allStruct=before_callback (#allStruct ns),
+-        lookupSig=before_callback (#lookupSig ns),
++        allStruct=before_query (#allStruct ns),
++        lookupSig=before_query (#lookupSig ns),
+         enterSig=before_callback (#enterSig ns),
+-        allSig=before_callback (#allSig ns),
+-        lookupFunct=before_callback (#lookupFunct ns),
++        allSig=before_query (#allSig ns),
++        lookupFunct=before_query (#lookupFunct ns),
+         enterFunct=before_callback (#enterFunct ns),
+-        allFunct=before_callback (#allFunct ns)
++        allFunct=before_query (#allFunct ns)
+       } : PolyML.NameSpace.nameSpace
+       fun check () = case !compiler_failure of NONE => ()
+         | SOME exn => PolyML.Exception.reraise exn
+@@ -246,33 +275,49 @@
+ fun use_source_reader_with hooks fname reader =
+   use_reader_core hooks fname (Cursor reader)
+ 
+-fun operation_hooks () = let
+-    val hooks = !observer
+-  in hooks end
+-
+-fun use_reader fname reader = use_reader_with (operation_hooks ()) fname reader
+-
+ fun reject_open (hooks : observer option) exn =
+   ((case hooks of NONE => ()
+       | SOME {violation,...} => source_work violation ())
+      handle _ => ();
+    PolyML.Exception.reraise exn)
+ 
++fun policy_for hooks =
++  let
++    val policy = case (hooks,!deferred_owner) of
++        (SOME h,SOME token) => let
++          val result = case !token of
++              SOME owner =>
++                if PolyML.pointerEq (h,owner) then DeferPureQueries
++                else (deferred_owner:=NONE; Eager)
++            | NONE => (deferred_owner:=NONE; Eager)
++          val _ = Weak.touch token
++        in result end
++      | _ => (deferred_owner:=NONE; Eager)
++  in policy end
++
++fun operation_hooks () = let
++    val hooks = !observer
++    val policy = source_setup policy_for hooks
++      handle exn => reject_open hooks exn
++  in (hooks,policy) end
++
++fun use_reader fname reader = use_reader_with (operation_hooks ()) fname reader
++
+ fun prim_use {quietOpen} fname =
+     let
+-      val hooks = operation_hooks ()
++      val (hooks,policy) = operation_hooks ()
+       val reader =
+         HOLSource.fileToSourceReader
+           {quietOpen=quietOpen,print=emit,protect=source_transition} fname
+         handle exn => reject_open hooks exn
+-    in use_source_reader_with hooks fname reader end
++    in use_source_reader_with (hooks,policy) fname reader end
+ 
+ val use = prim_use {quietOpen = false}
+ 
+ 
+ fun useScript fname =
+     let
+-      val hooks = operation_hooks ()
++      val (hooks,policy) = operation_hooks ()
+       val istream = TextIO.openIn fname
+         handle exn => reject_open hooks exn
+       val reader =
+@@ -280,7 +325,7 @@
+           {quietOpen=false,print=emit,protect=source_transition} fname istream
+         handle exn => ((TextIO.closeIn istream handle _ => ());
+                        reject_open hooks exn)
+-      val result = (Result (use_source_reader_with hooks fname reader)
++      val result = (Result (use_source_reader_with (hooks,policy) fname reader)
+                     handle exn => Raised exn)
+       val closed = (Result (TextIO.closeIn istream) handle exn => Raised exn)
+     in case result of Raised exn => PolyML.Exception.reraise exn
+--- a/src/holyhammer/holyHammer.sml
++++ b/src/holyhammer/holyHammer.sml
+@@ -1174,14 +1174,17 @@
+     in case hhAuthority.start boot of
+         NONE => start_failure "learning authority is unavailable"
+       | SOME recorder => let
+-          val _ = QUse.observer := SOME
+-            {namespace = hhGlobalObserver.namespace,
+-             command_open = hhGlobalObserver.command_open,
+-             begin_command = hhGlobalObserver.begin_command,
+-             end_command = hhGlobalObserver.end_command,
+-             boundary = hhGlobalObserver.boundary,
+-             read_chunk = hhGlobalObserver.read_chunk,
+-             violation = hhGlobalObserver.note_unobserved}
++          (* Source input only updates private transcript bookkeeping;
++             namespace lookup/all operations are the global query aliases. *)
++          val _ = QUse.install_observer
++            {policy = QUse.DeferPureQueries, hooks = SOME
++              {namespace = hhGlobalObserver.namespace,
++               command_open = hhGlobalObserver.command_open,
++               begin_command = hhGlobalObserver.begin_command,
++               end_command = hhGlobalObserver.end_command,
++               boundary = hhGlobalObserver.boundary,
++               read_chunk = hhGlobalObserver.read_chunk,
++               violation = hhGlobalObserver.note_unobserved}}
+           val _ = HOL_REPL.observer := SOME
+             {namespace = hhGlobalObserver.namespace,
+              begin_command = hhGlobalObserver.begin_command,
+--- a/src/holyhammer/quse-bulk-selftest.sml
++++ b/src/holyhammer/quse-bulk-selftest.sml
+@@ -303,3 +303,206 @@
+              \cause and blocks writes"
+   (failing_namespace true Interrupt)
+ val _ = reset ()
++
++(* Explicit policy tests use private source bookkeeping and global queries. *)
++fun policy_reset () =
++  (QUse.install_observer {hooks=NONE,policy=QUse.Eager}; reset ())
++fun policy_hooks label action : QUse.observer = let
++  val h = hooks label
++in {namespace=PolyML.globalNameSpace,command_open= #command_open h,
++    begin_command= #begin_command h,end_command= #end_command h,
++    boundary= #boundary h,
++    read_chunk=fn text => (#read_chunk h text; action text),
++    violation= #violation h} end
++fun install_policy h policy =
++  QUse.install_observer {hooks=SOME h,policy=policy}
++fun policy_run path = let val result = Exn.capture use_file path
++  val _ = remove path
++in result end
++fun succeeded (Exn.Res ()) = true | succeeded _ = false
++val policy_text = "val _ = ignore (" ^ String.concat
++  (List.tabulate (64,fn _ => "String.size \"x\" + ")) ^ "0);\n"
++fun policy_transcript policy = let
++  val _ = policy_reset ()
++  val path = source policy_text
++  val translated = reader_text path
++  val h = policy_hooks "policy" (fn _ => ())
++  val _ = install_policy h policy
++  val result = policy_run path
++  val parts = map #2 (rev (!chunks))
++in (succeeded result andalso seen "policy"=translated andalso
++      !end_calls=1 andalso !violations=0,parts) end
++val eager_policy = policy_transcript QUse.Eager
++val deferred_policy = policy_transcript QUse.DeferPureQueries
++val _ = print ("POLICY-DELIVERIES eager=" ^
++  Int.toString (length (#2 eager_policy)) ^ " deferred=" ^
++  Int.toString (length (#2 deferred_policy)) ^ "\n")
++val _ = check "deferred queries preserve exact source with fewer deliveries"
++  (#1 eager_policy andalso #1 deferred_policy andalso
++   String.concat (#2 eager_policy)=String.concat (#2 deferred_policy) andalso
++   length (#2 deferred_policy)<length (#2 eager_policy))
++
++(* This unregistered observer intentionally changes a global lookup result.
++   Global query aliases alone must never authorize deferred notifications. *)
++fun policy_mutation target prepare = let
++  val _ = policy_reset ()
++  val injected = ref false
++  val executed = ref false
++  val _ = if Option.isSome
++    (#lookupVal PolyML.globalNameSpace target) then
++      raise Fail "policy mutation target already exists" else ()
++  val text = "val _ = " ^ target ^ " ();\n"
++  val path = source text
++  val _ = bulk_effect:=(fn () => executed:=true)
++  val value = valOf (#lookupVal PolyML.globalNameSpace "quse_bulk_effect")
++  fun action text = if !injected then () else
++    if String.isSubstring target (seen "mutation") then
++      (#enterVal PolyML.globalNameSpace (target,value); injected:=true) else ()
++  val h = policy_hooks "mutation" action
++  val _ = prepare h
++  val result = policy_run path
++in succeeded result andalso !injected andalso !executed end
++val _ = check "unregistered global query aliases retain eager notifications"
++  (policy_mutation "quse_policy_unregistered"
++    (fn h => QUse.observer:=SOME h))
++val _ = check "explicit Eager preserves source-dependent lookup effects"
++  (policy_mutation "quse_policy_explicit_eager"
++    (fn h => install_policy h QUse.Eager))
++val _ = check "supplied and other bundles never inherit deferred permission"
++  (policy_mutation "quse_policy_supplied_bundle" (fn h =>
++    (install_policy h QUse.DeferPureQueries; QUse.observer:=SOME h))
++   andalso policy_mutation "quse_policy_other_bundle" (fn h =>
++    (install_policy (policy_hooks "owner" (fn _ => ()))
++       QUse.DeferPureQueries; QUse.observer:=SOME h)))
++
++fun policy_revocation name clear = let
++  val _ = policy_reset ()
++  val armed = ref false
++  val injected = ref false
++  val executed = ref false
++  val value = valOf (#lookupVal PolyML.globalNameSpace "quse_bulk_effect")
++  val _ = bulk_effect:=(fn () => executed:=true)
++  fun action _ =
++    if not (!armed) orelse !injected then ()
++    else if String.isSubstring name (seen "revoked") then
++      (#enterVal PolyML.globalNameSpace (name,value); injected:=true) else ()
++  val h = policy_hooks "revoked" action
++  val _ = install_policy h QUse.DeferPureQueries
++  val installed = valOf (!QUse.observer)
++  val _ = clear installed
++  (* The source-dependent action is enabled only after permission is gone. *)
++  val _ = armed:=true
++  val _ = QUse.observer:=SOME installed
++  val result = policy_run (source ("val _ = " ^ name ^ " ();\n"))
++in succeeded result andalso !injected andalso !executed end
++val _ = check "explicit Eager immediately revokes the same live bundle"
++  (policy_revocation "quse_policy_same_eager"
++    (fn h => install_policy h QUse.Eager))
++val _ = check "explicit clear immediately revokes an exact live bundle"
++  (policy_revocation "quse_policy_cleared" (fn _ =>
++    QUse.install_observer {hooks=NONE,policy=QUse.Eager}))
++val _ = check "observed NONE revokes an exact live bundle registration"
++  (policy_revocation "quse_policy_seen_none" (fn _ =>
++    (QUse.observer:=NONE;
++     if succeeded (policy_run (source "val _ = ();\n")) then ()
++     else raise Fail "unobserved control failed")))
++val _ = check "observed other bundle revokes the old registration"
++  (policy_revocation "quse_policy_seen_other" (fn _ =>
++    (QUse.observer:=SOME (policy_hooks "other" (fn _ => ()));
++     if succeeded (policy_run (source "val _ = ();\n")) then ()
++     else raise Fail "other bundle control failed")))
++
++val _ = policy_reset ()
++val aba_hooks = policy_hooks "aba" (fn _ => ())
++val _ = install_policy aba_hooks QUse.DeferPureQueries
++val aba_installed = valOf (!QUse.observer)
++val _ = QUse.observer:=NONE
++val _ = QUse.observer:=SOME aba_installed
++val aba_path = source policy_text
++val aba_result = policy_run aba_path
++val aba_parts = map #2 (rev (!chunks))
++val _ = check "unobserved exact-bundle ABA retains explicit permission"
++  (succeeded aba_result andalso aba_parts= #2 deferred_policy)
++
++val _ = policy_reset ()
++val nested_policy_entered = ref false
++val _ = bulk_effect:=(fn () => nested_policy_entered:=true)
++val nested_target = "quse_policy_nested_target"
++val nested_value = valOf
++  (#lookupVal PolyML.globalNameSpace "quse_bulk_effect")
++fun nested_source _ =
++  if String.isSubstring nested_target (seen "nested-eager") then
++    #enterVal PolyML.globalNameSpace (nested_target,nested_value) else ()
++val nested_policy_hooks = policy_hooks "nested-eager" nested_source
++val nested_policy_path = source ("val _ = " ^ nested_target ^ " ();\n")
++val outer_policy_path = source
++  ("val _ = (quse_bulk_switch (); QUse.use \"" ^ nested_policy_path ^
++   "\");\n")
++val _ = bulk_switch:=(fn () => QUse.observer:=SOME nested_policy_hooks)
++val _ = install_policy (policy_hooks "outer-defer" (fn _ => ()))
++  QUse.DeferPureQueries
++val nested_policy_result = policy_run outer_policy_path
++val _ = remove nested_policy_path
++val _ = check "nested swapped bundle keeps eager policy and captured aborts"
++  (succeeded nested_policy_result andalso !nested_policy_entered
++   andalso !end_calls=1 andalso List.last (rev (!trace))="outer-defer:finish")
++
++fun deferred_failure cause = let
++  val _ = policy_reset ()
++  val path = source "val quse_policy_never_written = 17;\n"
++  val _ = chunk_error:=SOME cause
++  val _ = finish_error:=SOME BulkCleanup
++  val _ = install_policy (policy_hooks "deferred-fault" (fn _ => ()))
++    QUse.DeferPureQueries
++  val result = policy_run path
++  val _ = (chunk_error:=NONE; finish_error:=NONE; chunks:=[])
++  val successor_path = source "val _ = ();\n"
++  val successor_text = reader_text successor_path
++  val successor = policy_run successor_path
++  val recovered = succeeded successor andalso
++    seen "deferred-fault"=successor_text
++  val same = case (cause,result) of
++      (BulkStop,Exn.Exn BulkStop) => true
++    | (Interrupt,Exn.Exn Interrupt) => true
++    | _ => false
++in same andalso recovered andalso !end_calls=2 andalso !violations=1
++   andalso not (Option.isSome (#lookupVal PolyML.globalNameSpace
++     "quse_policy_never_written")) end
++val _ = check "deferred notification failure blocks declaration execution"
++  (deferred_failure BulkStop)
++val _ = check "deferred Interrupt retains first cause over cleanup failure"
++  (deferred_failure Interrupt)
++
++val _ = policy_reset ()
++val static_path = source "val _ = quse_policy_missing_static_name;\n"
++val _ = finish_error:=SOME BulkCleanup
++val _ = install_policy (policy_hooks "static" (fn _ => ()))
++  QUse.DeferPureQueries
++val static_result = policy_run static_path
++val _ = check "deferred StaticErrors owns failing cleanup and one abort"
++  ((case static_result of Exn.Exn (Fail "Static Errors") => true | _ => false)
++   andalso !end_calls=1 andalso !violations=1 andalso
++   String.isSubstring "quse_policy_missing_static_name" (seen "static"))
++val _ = policy_reset ()
++val body_path = source "val _ = quse_bulk_effect ();\n"
++val _ = bulk_effect:=(fn () => raise BulkStop)
++val _ = finish_error:=SOME BulkCleanup
++val _ = install_policy (policy_hooks "body" (fn _ => ()))
++  QUse.DeferPureQueries
++val body_result = policy_run body_path
++val _ = check "deferred body error remains primary over cleanup failure"
++  ((case body_result of Exn.Exn BulkStop => true | _ => false)
++   andalso !end_calls=1 andalso !violations=1)
++
++fun weak_policy_owner () = let
++  val sentinel = ref ()
++  val h = policy_hooks "weak" (fn _ => Weak.touch sentinel)
++  val _ = install_policy h QUse.DeferPureQueries
++  val _ = QUse.observer:=NONE
++in Weak.weak (SOME sentinel) end
++val weak_policy_sentinel = weak_policy_owner ()
++val _ = PolyML.fullGC ()
++val _ = PolyML.fullGC ()
++val _ = check "policy registration never strongly retains a cleared bundle"
++  (not (Option.isSome (!weak_policy_sentinel)))
++val _ = policy_reset ()
+--- a/src/holyhammer/observer-chunk-selftest.sml
++++ b/src/holyhammer/observer-chunk-selftest.sml
+@@ -48,6 +48,38 @@
+    Chunk "d",Character #"e",Boundary "QUse.begin:inner",Chunk "fgh",
+    Boundary "QUse.end:inner",Character #"i",Chunk "j",
+    Boundary "QUse.end:outer",Character #"k"]
++(* Both policies retain the independent old framed-character lineage. *)
++val query_hooks : QUse.observer =
++  {namespace=hhGlobalObserver.namespace,
++   command_open=hhGlobalObserver.command_open,
++   begin_command=hhGlobalObserver.begin_command,
++   end_command=hhGlobalObserver.end_command,
++   boundary=hhGlobalObserver.boundary,
++   read_chunk=hhGlobalObserver.read_chunk,
++   violation=hhGlobalObserver.note_unobserved}
++fun query_lineage name policy = let
++  val path = OS.FileSys.tmpName ()
++  val out = TextIO.openOut path
++  val _ = TextIO.output (out,
++    "val _ = List.app (fn s => ignore (String.size s)) [\"a\",\"b\"];\n")
++  val _ = TextIO.closeOut out
++  val reader = HOLSource.fileToReader {quietOpen=true,print=print} path
++  fun take acc = case #read reader () of NONE => rev acc
++    | SOME c => take (Character c :: acc)
++  val inputs = Boundary ("QUse.begin:" ^ path) ::
++    take [] @ [Boundary ("QUse.end:" ^ path)]
++  val previous = valOf (hhGlobalObserver.context_lineage ())
++  val expected = hash ["command-v1",previous,oracle inputs,""]
++  val _ = QUse.install_observer {hooks=SOME query_hooks,policy=policy}
++  val result = Exn.capture (QUse.prim_use {quietOpen=true}) path
++  val _ = QUse.install_observer {hooks=NONE,policy=QUse.Eager}
++  val _ = OS.FileSys.remove path
++in check name ((case result of Exn.Res () => true | _ => false) andalso
++     hhGlobalObserver.context_lineage () = SOME expected) end
++val _ = query_lineage "eager QUse matches exact framed character lineage"
++  QUse.Eager
++val _ = query_lineage "deferred QUse matches exact framed character lineage"
++  QUse.DeferPureQueries
+ val _ = run "observer source quota includes boundary label bytes exactly"
+   [Chunk (String.implode (List.tabulate (4*1024*1024-1,fn _ => #"x"))),
+    Boundary "X",Chunk ""]

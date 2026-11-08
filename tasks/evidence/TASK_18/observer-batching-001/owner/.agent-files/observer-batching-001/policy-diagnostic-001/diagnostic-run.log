@@ -1,0 +1,89 @@
+LIVE-GC installed identity=true
+POLICY-DIAG registry=true
+POLICY-DIAG owner-match=true
+POLICY-DIAG captured=DeferPureQueries
+"POLICY-DIAG adapter=deferred-cursor\n"
+LIVE-GC smoke completed
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse physical empty file preserves the character-reader stream ...           OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse flushes full chunks and the tail before thunk execution ...             OK
+QUse publishes source before compilation namespace callbacks ...             OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse nested uses preserve source order and captured bundles ...              OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+Exception- BulkStop unexpectedly raised while compiling
+
+QUse failing chunk is consumed once and prevents namespace write ...         OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+Compilation interrupted
+
+QUse Interrupt survives secondary observer cleanup failures ...              OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse body failure owns failing observer cleanup ...                          OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+QUse open failure keeps original hooks and exception ...                     OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+QUse.useScript open failure reports one captured violation ...               OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse body failure never reports to a replacement bundle ...                  OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse.useScript body failure keeps one original-bundle abort ...              OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+QUse early command_open failure reports one captured violation ...           OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+QUse early command_open Interrupt owns failing violation cleanup ...         OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+Exception- BulkStop unexpectedly raised while compiling
+
+QUse real compiler lookup failure retains original callback cause ...        OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+Compilation interrupted
+
+QUse real compiler lookup Interrupt survives secondary cleanup ...           OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse multi-binding enter failure blocks later callbacks and writes ...       OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+QUse multi-binding enter Interrupt retains cause and blocks writes ...       OK
+POLICY-DIAG registry=false
+POLICY-DIAG captured=Eager
+"POLICY-DIAG adapter=eager\n"
+POLICY-DIAG registry=true
+POLICY-DIAG owner-match=true
+POLICY-DIAG captured=DeferPureQueries
+"POLICY-DIAG adapter=deferred-cursor\n"
+POLICY-DELIVERIES eager=653 deferred=653
+deferred queries preserve exact source with fewer deliveries ...             [2CFAILED!
+deferred queries preserve exact source with fewer deliveries
+
