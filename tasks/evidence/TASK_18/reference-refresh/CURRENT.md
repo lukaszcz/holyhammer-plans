@@ -358,9 +358,17 @@ V2, and new owners inherit their retained container's format, as
 the previous294 ordered labels plus actual public default/roundtrip,
 V2 load-learn-save, retained V1 new-owner learning and V2 reset/relearning.
 Result `62a8b91c171fb88a628200f15bbc1a636c230e9bacd0820208fe718900d9d4d9`
-retains the actual staged compiler sources and load metadata. The same fixed
-8192-observation producer is running in a fresh output epoch with the released
-reader prefix; no new corpus or qualification framework is introduced.
+retains the actual staged compiler sources and load metadata. The same fixed8192-observation producer was run in a fresh output epoch with
+the released reader prefix. Build/export passed, but the producer exited1
+saving G4096 with `Resource "encode v2: v2 scratch"`; only E0 (32 bytes) and
+R1024 (3,140,404 bytes) were published, with G/M absent. Exact failure result:
+`task18-lifecycle/.agent-files/task18-v2-producer-001/RESULT.json`, SHA256
+`adf48b30e8bbe6f1b56e81a11a35d2140ac0f434226a6bab23d86805db819165`.
+The failure remains frozen, no retry or M diagnostic ran. Independent source
+inspection identified duplicate retained structural keys in writer planning;
+a bounded memory repair is being designed under the unchanged workload,
+wire/semantic/work quotas and32MiB scratch ceiling. No new corpus or
+qualification framework is introduced.
 The codec worktree/branch were removed after344 declared evidence/source files
 (14,765,078 bytes) were retained and read back in
 `structured-codec-001/structured-component-001/`; only immutable replay
