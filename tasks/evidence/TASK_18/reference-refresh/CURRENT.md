@@ -10,17 +10,20 @@ The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
 Its 15.272 s restore includes 3.555 s row validation and 1.011 s length
 preflight; overlapping CPU/GC and NB measurements are not additive. This is
-cost diagnosis only. The atom hash memo is integrated privately as `566341ffce` after 318
-focused checks and independent source/execution approval. A second agent is
-removing allocations during length-only planning; its review and tests are
-pending. Existing fixed M input and unchanged runtime dependencies are reused.
+cost diagnosis only. The atom hash memo (`566341ffce`) and streaming length planner
+(`f5ab53747f`) are integrated privately after 318 and 316 standalone checks
+and 322 combined checks. Independent source and actual-execution reviews
+approve both components and their integration, with no open findings.
+[Combined review](../length-merge-001/EXECUTION-REVIEW.md). The reviewed
+candidate010 recipe will measure this batch once using the existing fixed M
+input and unchanged runtime dependencies; no timing benefit is claimed yet.
 
 Earlier entries below retain their recorded source/runtime scope.
 
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`566341ffce`, including the reviewed reader/observer batch (`952ebea4ae`),
+`f5ab53747f`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
