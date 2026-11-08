@@ -3,7 +3,7 @@
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`d91f2fd63c`, including the reviewed reader/observer batch (`952ebea4ae`),
+`92bfb24e97`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
@@ -236,8 +236,8 @@ tool rebuilds, state0/min/num/full heaps and the explicit up-to-parallel build
 all exit0. The main HolyHammer aggregate passes in 870 s, clearing the earlier
 selected-diagnostics failure; scheduler, NB, observation, namespace, persistence,
 codec and integration suites also pass. Integration takes 1538.011 s with peak
-RSS 2,343,024 KiB. The source/runtime/log closure is undergoing independent
-execution review. Ten predecessor runtime files were archived and fully read
+RSS 2,343,024 KiB. The source/runtime/log closure passes independent execution review
+(`integration-batch-005/INDEPENDENT-REVIEW.md`). Ten predecessor runtime files were archived and fully read
 back before overwrite; the final ten outputs are recorded separately. A receipt-publication flaw in its orchestration helper
 was reviewed and fixed for future batches with six passing synthetic cases;
 the current caller checks actual runner exit status and preserves the frozen
@@ -247,9 +247,8 @@ is retroactively promoted and no performance acceptance is inferred.
 The next benchmark prefix is source-approved after adding its missing normal
 loader descriptors. Exactly three of its 13 generated files change for the
 reader API; clock, monotonic FFI, thread guards and accounting helpers remain
-byte-identical. Its approved native export/link/zero build now owns the released integration
-lane. A candidate-only M004 draft preserves fixed inputs and semantic coverage;
-its actual runtime pins cannot be frozen until those builds finish.
+byte-identical. Its native export/link/zero build and five restart checks pass with
+independent review. M004 consumes that exact qualified prefix.
 M004 of the integrated `d91f2fd63c` candidate completes all four phases and
 passes independent execution review: full M8192 projection, 160 ordered warm
 rankings, actual 14 preloads (38,185,000 ns), clean source/module/runtime seals
@@ -261,16 +260,25 @@ See `task18-lifecycle/.agent-files/task18-candidate-diagnostic-004/` and
 `current-M-after-batch-001/`; its append-only status erratum distinguishes the
 passing functional build from outstanding numerical acceptance.
 
-Further source work targets actual repeated work: an explicit opt-in observer
-batching policy with eager legacy behavior, and decoder admission membership
-using already exact rebound IDs. These remain isolated, unintegrated changes.
-A bounded comparator-source analysis checks whether transient substring copies
-can be avoided without changing its metering. Subsequent feasibility variants
-will use focused checks before another broad integration milestone. Numerical
-acceptance remains unsatisfied; TASK18 and its successor tasks are not done.
+Exact rebound-ID membership and the private constructor-work allowance are
+integrated as `302de88552` and `92bfb24e97`. Their separate 188-check runs
+pass independent review; the combined run passes **195/195**, with source,
+runtime and transformed-stage readbacks and temporary cleanup complete.
+Independent execution review approves the combined result with no findings
+(`live-budget-integration-001/native001/INDEPENDENT-REVIEW.md`). Public limits and wire semantics
+remain unchanged; these results establish functional coverage, not speed.
+The substring comparator already uses views, so that proposed optimization
+was dropped without product edits or a benchmark.
 
-The full aggregate and numerical acceptance gates remain outstanding. No task
-is marked done from these partial implementation batches.
+Explicit observer batching remains isolated in `task18-observer-batching`.
+Its initial weak-target API error and subsequent compiler failures are
+retained. A narrow equivalent callback-helper repair is being tested before
+independent source review and the 76-check regression suite. No observer
+batching performance result exists. Feasibility variants use focused checks
+before the next affected integration milestone.
+
+The functional aggregate passes for its recorded source/runtime. Numerical
+acceptance remains unsatisfied; TASK18 and its successor tasks are not done.
 
 The unused
 `task18-tests` worktree was removed after integration and verified retention

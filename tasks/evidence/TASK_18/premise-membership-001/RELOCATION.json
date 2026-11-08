@@ -1,0 +1,423 @@
+{
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-premise-membership",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/premise-membership-001/owner",
+  "files": [
+    {
+      "relative": ".agent-files/premise-membership-001/BASE.json",
+      "sha256": "8e14e48365dd7e5643d8d3aeff6c9ee9c3f0467176c80880ae7c46d638bd8399",
+      "bytes": 1145
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/CHECKS.json",
+      "sha256": "d8f5c90c56053a824b1a6bb8e3b1d41801112b8ed36315e1e3bc9c2d45be8b27",
+      "bytes": 2979
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/EXECUTION-REVIEW.md",
+      "sha256": "be08787c72c4ac02f779d6e2fcae404e89b7b70e1b348c12f3eacd8e4e0e3a80",
+      "bytes": 1914
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/SOURCE-REVIEW.md",
+      "sha256": "35c8b0d2d7d5fd1b528bca132049708883850c161f51a7db684cdc025597b2ce",
+      "bytes": 2681
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/SOURCE.json",
+      "sha256": "db82edd90716f277171fca5ae060fb0f956291b3627459be95d50ce57f77482a",
+      "bytes": 2825
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "49c0e5f8d51eb8bfcd3c3062d3ee9042bd351edae2a4bd663081f92e7c170837",
+      "bytes": 46756
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "ee8d7b82cf8802a15ef951770667f2f090a4cd2de436ad7478cc786ccf79b416",
+      "bytes": 125450
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/baseline/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "69996478793ada777e6b7c95c4a01ac1a95bdb116f3f7798f7cb53708365afe8",
+      "bytes": 157597
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/change.patch",
+      "sha256": "b6e69cdf8ad7a61cb914efcb0584fe53f038ba7db31e0c0d4c1a23f17de31793",
+      "bytes": 19180
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-001/CHECKS.json",
+      "sha256": "554105ebbb86a25f7f85a57a9910d59b5509d503486fe0bac9c6841baac6d99b",
+      "bytes": 2686
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-001/SOURCE.json",
+      "sha256": "57fd9e244249f2a801e4fbd1fa3156d43c5e367d180863cadb29d32ae02d11fa",
+      "bytes": 2733
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-001/change.patch",
+      "sha256": "dd9c2a254f729dbb8600ff8feb6bdb32fb11e7109c9773c499d9bbdc7bfef970",
+      "bytes": 18117
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-001/selftest.sml",
+      "sha256": "661a1d783ae4394b5e8162108e4ab6f0e7faabe39ebee61cc4302fb08778a2c6",
+      "bytes": 130639
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/CHECKS.json",
+      "sha256": "d8f5c90c56053a824b1a6bb8e3b1d41801112b8ed36315e1e3bc9c2d45be8b27",
+      "bytes": 2979
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/SOURCE.json",
+      "sha256": "db82edd90716f277171fca5ae060fb0f956291b3627459be95d50ce57f77482a",
+      "bytes": 2825
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/STATIC.json",
+      "sha256": "721b4bba28e62da0d843030705f0ebe3afc2b46c31c505e8aa6e22fd8f9bf26a",
+      "bytes": 1083
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/change.patch",
+      "sha256": "b6e69cdf8ad7a61cb914efcb0584fe53f038ba7db31e0c0d4c1a23f17de31793",
+      "bytes": 19180
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/fixture-fix.patch",
+      "sha256": "2c0adfa9d7509b519a57ca9b195c440c6c460a60b73a0089cf2c713cce6e1b37",
+      "bytes": 6888
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/frozen-002/selftest.sml",
+      "sha256": "ac98005e61f0791477f6a3f626f150e3bddc2e25e5a476407dcafa49723271ba",
+      "bytes": 131681
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/PREPARED.json",
+      "sha256": "5411727dbb4434be304ec407a1c895937b2d4a67d53abe25619efe9c7f45bfdd",
+      "bytes": 5593
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/RESULT.json",
+      "sha256": "3719ef34dbac6d99776410d6c1d1bfc6949f1b85bb086b3e243fc63fd82537c9",
+      "bytes": 6641
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/STARTED.json",
+      "sha256": "109dc336c47c47b1c40be375f36f64d950f02ed4304cfb0d0c57c173f9ccee28",
+      "bytes": 5645
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/driver.patch",
+      "sha256": "e7d4657f5fba0883de315717bdd5b03896e0d784ed44c287df6e1fdb4db81f02",
+      "bytes": 1063
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/driver.sh",
+      "sha256": "558af019170ea0f3528016760148e371f5e02a5c9a85adcebd407c4ad249c7b6",
+      "bytes": 50512
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/native.log",
+      "sha256": "94efbf860d0aeb8b207ca0190a160d2a361c99152c557ef562d1e9a732efafa9",
+      "bytes": 20999
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/resources.log",
+      "sha256": "8cb292f01812a2982421fe02db46f0a3d6599281c618e797c60c135477f2d165",
+      "bytes": 1008
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/retain-stage.py",
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9",
+      "bytes": 1122
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/delta-codec-test/run.sh",
+      "sha256": "d564ff6eb85ae54671e49be2bd5a1ba5cec1ab14ee4dec06ec67bbf6666f6cf1",
+      "bytes": 50103
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/delta-codec-test/selftest.sml",
+      "sha256": "ac98005e61f0791477f6a3f626f150e3bddc2e25e5a476407dcafa49723271ba",
+      "bytes": 131681
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/source/hhLearnDelta.sml",
+      "sha256": "2ad94e5488f09bab19542401730c68cc928336d34f5ec5356d6e4b15994dd262",
+      "bytes": 159708
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/locks/selftest.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b",
+      "bytes": 32
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f",
+      "bytes": 406
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31",
+      "bytes": 1340
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2",
+      "bytes": 381
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "13236708d3213f0526728467168959e47b52eb80a97ce111f86b2ceb037ddc62",
+      "bytes": 1214
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/hhAuthority.ui",
+      "sha256": "7b1899c0772dbc36ce921a8720cb898313f819b065c6e8a341453d44d015b051",
+      "bytes": 121
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/hhAuthority.uo",
+      "sha256": "7a6e49ed67d52dee2b62dc55049ae9e5bb68b6e16a0811bc2b37e7b00112c13d",
+      "bytes": 167
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "33bb93e8ff81cf656d2ccc230493927251a7ac48cf6e03a80bd0911038ba7443",
+      "bytes": 278
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "6596bb6f3166068938767a2c9d0b96bed9239a641c1eba04f46cba3a9797344c",
+      "bytes": 583
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/.hol/objs/selftest.uo",
+      "sha256": "5ea5fac8968a5323f13c683a24b0b7e23ad262983cdd3310d29a380a0ca114bd",
+      "bytes": 535
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/Holmakefile",
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c",
+      "bytes": 282
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/hhLearnDelta.sig",
+      "sha256": "afe6312bea07a7fee8b1513a281729e61bba8f83284bb108b1ecaf2be4f7963b",
+      "bytes": 14490
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/hhLearnDelta.sml",
+      "sha256": "12a922a4077bea63d44bbdcc27c4c0dc05fc6f69b7e8a84f7b0e6300f1ef923f",
+      "bytes": 209501
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage/selftest.sml",
+      "sha256": "ac98005e61f0791477f6a3f626f150e3bddc2e25e5a476407dcafa49723271ba",
+      "bytes": 131681
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/native001/stage-manifest.json",
+      "sha256": "f0b490e1578864d62880625e1a71f73bb32838b9dd4481f0f444ffe073878706",
+      "bytes": 4212
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-001/hhLearnDelta.sml",
+      "sha256": "2ad94e5488f09bab19542401730c68cc928336d34f5ec5356d6e4b15994dd262",
+      "bytes": 159708
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-002/hhLearnDelta.sml",
+      "sha256": "a4edb2eff1435892773d7a6ea8306d14a92de890be7e7e40444908dc9795c40a",
+      "bytes": 183783
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-002/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-003/hhLearnDelta.sml",
+      "sha256": "00a69838e39fefba4422490f1b55ae914c5fc3f9cc940153dae53ff9590be539",
+      "bytes": 183801
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-003/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-004/hhLearnDelta.sml",
+      "sha256": "00a69838e39fefba4422490f1b55ae914c5fc3f9cc940153dae53ff9590be539",
+      "bytes": 183801
+    },
+    {
+      "relative": ".agent-files/premise-membership-001/static-004/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": "AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": "src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "d564ff6eb85ae54671e49be2bd5a1ba5cec1ab14ee4dec06ec67bbf6666f6cf1",
+      "bytes": 50103
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "ac98005e61f0791477f6a3f626f150e3bddc2e25e5a476407dcafa49723271ba",
+      "bytes": 131681
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "2ad94e5488f09bab19542401730c68cc928336d34f5ec5356d6e4b15994dd262",
+      "bytes": 159708
+    }
+  ],
+  "readback_verified": true,
+  "policy": "Remove Git worktree, retain only verified frozen original source/evidence paths as hardlinks."
+}

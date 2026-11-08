@@ -1,0 +1,32 @@
+{
+  "candidate_base": "302de8855210eaed78a1689dd8ada0427802154b",
+  "live_budget_base": "d91f2fd63c000308bd8ba0ccf1fc7f17f7b79898",
+  "records": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "base_sha256": "69996478793ada777e6b7c95c4a01ac1a95bdb116f3f7798f7cb53708365afe8",
+      "left_sha256": "2ad94e5488f09bab19542401730c68cc928336d34f5ec5356d6e4b15994dd262",
+      "right_sha256": "29a7aebc2b84d8b2c8e2863014053977f8c46be99b2ae7b4476a9c4a5880bdd3",
+      "merged_sha256": "c2e3ec7023c945af833eeb8e7e629c36b57cf3c89c54720ec20e8c5d9b814ab0",
+      "test_union": false
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "base_sha256": "49c0e5f8d51eb8bfcd3c3062d3ee9042bd351edae2a4bd663081f92e7c170837",
+      "left_sha256": "d564ff6eb85ae54671e49be2bd5a1ba5cec1ab14ee4dec06ec67bbf6666f6cf1",
+      "right_sha256": "722b5b8d3850a29cfcf9095caab10c67f15e15546951038869012737f2e61718",
+      "merged_sha256": "8612b4182b384f00e00dcf6cc4ee0d7d4670b5e4dd04e7b9a70aefed3adad420",
+      "test_union": false
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "base_sha256": "ee8d7b82cf8802a15ef951770667f2f090a4cd2de436ad7478cc786ccf79b416",
+      "left_sha256": "ac98005e61f0791477f6a3f626f150e3bddc2e25e5a476407dcafa49723271ba",
+      "right_sha256": "91e3cdfc48c88845fdcfdc79f6b07cb4e73e786db09d7f31cdd0ee8fc77fbfd5",
+      "merged_sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+      "test_union": true
+    }
+  ],
+  "expected_checks": 195,
+  "status": "PREPARED_A_UNTOUCHED; union fixture needs exact prefix/tinyoverride and two7-block review"
+}

@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-08T16:14:03.017065+00:00",
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-integration-001/native001/resources.log",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=5s",
+    "180s",
+    "env",
+    "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "TMPDIR=/tmp",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-budget-integration-001/native001/driver.sh"
+  ],
+  "cwd": "/tmp",
+  "root_grant": "Sole native lane; exact combined195 prepared command once; release before audit.",
+  "source_revision": "92bfb24e97a69b0c03f2793bea3a87e34a13abbc"
+}
