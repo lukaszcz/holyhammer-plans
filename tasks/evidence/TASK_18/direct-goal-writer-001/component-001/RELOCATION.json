@@ -1,0 +1,699 @@
+{
+  "status": "MERGED_WRITER_COMPONENT_HARDLINKED_OWNED_PINS_VERIFIED",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer",
+  "original_revision": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "branch": "task18-direct-goal-writer",
+  "retained_component": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/direct-goal-writer-001/component-001",
+  "declared_owner_tree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001",
+  "files": [
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/BASE.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/BASE.json",
+      "retained_relative": "owner/BASE.json",
+      "bytes": 1929,
+      "sha256": "8a04478e6d2bab19177370a0263af11cb5683a99aed32ed1fc9c4e4a682d9d11"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/AGENTS.md",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/AGENTS.md",
+      "retained_relative": "owner/base/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/CLAUDE.md",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/CLAUDE.md",
+      "retained_relative": "owner/base/CLAUDE.md",
+      "bytes": 2937,
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/AGENTS.md",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/AGENTS.md",
+      "retained_relative": "owner/base/src/holyhammer/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/CLAUDE.md",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/CLAUDE.md",
+      "retained_relative": "owner/base/src/holyhammer/CLAUDE.md",
+      "bytes": 4580,
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/length-inject.py",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/length-inject.py",
+      "bytes": 4148,
+      "sha256": "9fd5787f6b5452a8f8278c4acb07f2095cf62471af0ee4fb421e6111457a92e1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/reference/README.txt",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/reference/README.txt",
+      "bytes": 826,
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "bytes": 10895,
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 98540,
+      "sha256": "5962806dbedd37eaaedd107baee95ed484b502e9fa6282476f533cc64adcca1c"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/base/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 182595,
+      "sha256": "0eb2c537c0088bc107ecbdcfcec6dba3134c6a20f3dc594e30a4e45bd640f591"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "owner/base/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/base/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/base/src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "owner/base/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 283811,
+      "sha256": "f1028cf8c6fb477b8445ed78e3e6cfc6d443e95763e8f374eed7fb12b8898524"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/helper-001/SOURCE.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/helper-001/SOURCE.json",
+      "retained_relative": "owner/helper-001/SOURCE.json",
+      "bytes": 428,
+      "sha256": "92ecf7b8057185f50588e90e6a87d24ff4406b7306b4dfb129340e7917aadd85"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/helper-001/direct-output.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/helper-001/direct-output.sml",
+      "retained_relative": "owner/helper-001/direct-output.sml",
+      "bytes": 2651,
+      "sha256": "719bc9344c62427c7e98c1b2b252e63fc6fa8e9ea8f6ed3f1f8c3d1baabeb875"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/helper-001/original-output.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/helper-001/original-output.sml",
+      "retained_relative": "owner/helper-001/original-output.sml",
+      "bytes": 289,
+      "sha256": "957e661639f6bfd0b315b3d138a173b6e2e262d1876aff8a6d0147d574e006bf"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/helper-001/output.patch",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/helper-001/output.patch",
+      "retained_relative": "owner/helper-001/output.patch",
+      "bytes": 3017,
+      "sha256": "5eb532798812d784d1737d4bef0cfbfb77a556a6415a4212cd5d482a077b0b07"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/COMMAND.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/COMMAND.json",
+      "retained_relative": "owner/native-001/COMMAND.json",
+      "bytes": 571,
+      "sha256": "ee157bfda6db022120ccb868635e497e08e5b784d910704510808191eb1f2519"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/EXIT.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/EXIT.json",
+      "retained_relative": "owner/native-001/EXIT.json",
+      "bytes": 86,
+      "sha256": "46c6a65f0d9fee5ddb72cdeb1d4cf2c73aca1efac6358760e790630b6579b272"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/INPUTS.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/INPUTS.json",
+      "retained_relative": "owner/native-001/INPUTS.json",
+      "bytes": 4121,
+      "sha256": "af24571d1de87a58295721ab31fd680bbaeb5c45ab41dc1ca6ed31d18795d251"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/POSTRUN.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/POSTRUN.json",
+      "retained_relative": "owner/native-001/POSTRUN.json",
+      "bytes": 4666,
+      "sha256": "deaea494fe979431146021c7bda281c69b7646840b7fa0657a6bc03e586fd486"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/RESULT.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/RESULT.json",
+      "retained_relative": "owner/native-001/RESULT.json",
+      "bytes": 20931,
+      "sha256": "76e97335680200d615288264459c27cbd1e179ca41ba32d205f120fbd96e5d60"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/ROOT-GRANT.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/ROOT-GRANT.json",
+      "retained_relative": "owner/native-001/ROOT-GRANT.json",
+      "bytes": 230,
+      "sha256": "56c7bc217dca504b4683c95137bac66b8dfe81dbd255adf476b9f9dedefab174"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/STARTED.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/STARTED.json",
+      "retained_relative": "owner/native-001/STARTED.json",
+      "bytes": 687,
+      "sha256": "cd227062d4cf58aecc8523d80b7bb9fec81fa342f538a8095b40cad1cb0e022a"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/driver.patch",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/driver.patch",
+      "retained_relative": "owner/native-001/driver.patch",
+      "bytes": 1063,
+      "sha256": "74dcbd96de7fad8bea5ba7b3c865c54ef616ac3cfa2fb46399a9339247efc822"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/driver.sh",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/driver.sh",
+      "retained_relative": "owner/native-001/driver.sh",
+      "bytes": 103342,
+      "sha256": "dc91f82945af6b07e2e123bc356e830a638ef83fa28651be39d5bf3ff8ffdf5c"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/launch.py",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/launch.py",
+      "retained_relative": "owner/native-001/launch.py",
+      "bytes": 763,
+      "sha256": "37a7af26478e814704c44a937ebf217f165ded33c67be917e6e21d30fcba5a33"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/native.log",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/native.log",
+      "retained_relative": "owner/native-001/native.log",
+      "bytes": 32447,
+      "sha256": "9afca0e682a1483225d042a97d083cb050fc7d218c111098a1fa6bd912b9a20d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/resources.log",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/resources.log",
+      "retained_relative": "owner/native-001/resources.log",
+      "bytes": 1010,
+      "sha256": "73359c49df9608e5fa142cff36d24f247fe60fc6b06e0bc27bde9cc1ee9ea98f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/retain-stage.py",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/retain-stage.py",
+      "retained_relative": "owner/native-001/retain-stage.py",
+      "bytes": 1122,
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/native-001/source/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/length-inject.py",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/length-inject.py",
+      "retained_relative": "owner/native-001/source/delta-codec-test/length-inject.py",
+      "bytes": 4148,
+      "sha256": "9fd5787f6b5452a8f8278c4acb07f2095cf62471af0ee4fb421e6111457a92e1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/reference/README.txt",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/reference/README.txt",
+      "retained_relative": "owner/native-001/source/delta-codec-test/reference/README.txt",
+      "bytes": 826,
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "bytes": 10895,
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/run.sh",
+      "retained_relative": "owner/native-001/source/delta-codec-test/run.sh",
+      "bytes": 102928,
+      "sha256": "0a75cb4c18b2357bd67df3a124aa91b5ed9c055ce6f620b4faba7ccdd1b2e805"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/native-001/source/delta-codec-test/selftest.sml",
+      "bytes": 182907,
+      "sha256": "bb363b31e941411896f312f423e543d4c0588e7f11c61cd8a37178204ab53f77"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/hhLearnDelta.sig",
+      "retained_relative": "owner/native-001/source/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/source/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/source/hhLearnDelta.sml",
+      "retained_relative": "owner/native-001/source/hhLearnDelta.sml",
+      "bytes": 286173,
+      "sha256": "519439c42bcc339dbf6791b18ed54683c82b72a55d073681582595dad57cc8c6"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "bytes": 3,
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "bytes": 3,
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "bytes": 3,
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "bytes": 3,
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "retained_relative": "owner/native-001/stage/.hol/locks/selftest.uo.lock",
+      "bytes": 3,
+      "sha256": "e6c21e8d260fe71882debdb339d2402a2ca7648529bc2303f48649bce0380017"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "bytes": 32,
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "bytes": 406,
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "bytes": 1340,
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/lastmaker",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/lastmaker",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/lastmaker",
+      "bytes": 85,
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "bytes": 381,
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "retained_relative": "owner/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "bytes": 1214,
+      "sha256": "13236708d3213f0526728467168959e47b52eb80a97ce111f86b2ceb037ddc62"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhAuthority.ui",
+      "bytes": 121,
+      "sha256": "281ae867d2415967da3fb90f79c9e1eb8625a84ca918a7d75cc37ca06d48614a"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhAuthority.uo",
+      "bytes": 167,
+      "sha256": "ff21689af750c021e7e2c2b93b48145dc2104e9c3e7d5b191f514f4214f7e8ab"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "bytes": 278,
+      "sha256": "56821762dbbb384970cfd16fc55623443ffe384704f493ed42a5773c34cc6eb3"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "bytes": 583,
+      "sha256": "1dd36679c389948efec0aa75620e98fc82384b3ad111cc144d55b37def1f5972"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/selftest.ui",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/selftest.ui",
+      "retained_relative": "owner/native-001/stage/.hol/objs/selftest.ui",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/selftest.uo",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/.hol/objs/selftest.uo",
+      "retained_relative": "owner/native-001/stage/.hol/objs/selftest.uo",
+      "bytes": 535,
+      "sha256": "19c2e56d03f7ab470c8572aa20927c06fa27b9d73fa87e5be2956142d5de8ab8"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/Holmakefile",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/Holmakefile",
+      "retained_relative": "owner/native-001/stage/Holmakefile",
+      "bytes": 282,
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/hhAuthority.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/hhAuthority.sig",
+      "retained_relative": "owner/native-001/stage/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/hhAuthority.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/hhAuthority.sml",
+      "retained_relative": "owner/native-001/stage/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/hhLearnDelta.sig",
+      "retained_relative": "owner/native-001/stage/hhLearnDelta.sig",
+      "bytes": 17689,
+      "sha256": "3361b1ce42c7f696ec6b6ec62c0e352f02099c4a2c209b1fe9cc8e7c8bc5cbe2"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/hhLearnDelta.sml",
+      "retained_relative": "owner/native-001/stage/hhLearnDelta.sml",
+      "bytes": 393476,
+      "sha256": "393ffb0bc78d7a3059eece9af57b188a1c86e79297086d2d1e1e048742249947"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/legacy-goal.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/legacy-goal.sml",
+      "retained_relative": "owner/native-001/stage/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage/selftest.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage/selftest.sml",
+      "retained_relative": "owner/native-001/stage/selftest.sml",
+      "bytes": 182907,
+      "sha256": "bb363b31e941411896f312f423e543d4c0588e7f11c61cd8a37178204ab53f77"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/native-001/stage-manifest.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/native-001/stage-manifest.json",
+      "retained_relative": "owner/native-001/stage-manifest.json",
+      "bytes": 4213,
+      "sha256": "97c469e290fbe39ffd4650804bec6ff2d4aa1b9e4782c8583ddfe619006b793b"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/SOURCE.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/SOURCE.json",
+      "retained_relative": "owner/source-001/SOURCE.json",
+      "bytes": 2348,
+      "sha256": "04b90b962fb59c104ca2eb34dfd8da86c086ccd95c3de72bff71b6c411d96ba9"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/STATIC.json",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/STATIC.json",
+      "retained_relative": "owner/source-001/STATIC.json",
+      "bytes": 603,
+      "sha256": "48ba6240c603e81d70458925d8cd0ff7463f19e61e32b643dd3f1cfae0ec1b5b"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/source.patch",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/source.patch",
+      "retained_relative": "owner/source-001/source.patch",
+      "bytes": 9236,
+      "sha256": "4b7543319c4ed771f4220f6dd1023adf078b71516e8a49fe83aa7a1ec05d9f65"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "bytes": 4148,
+      "sha256": "9fd5787f6b5452a8f8278c4acb07f2095cf62471af0ee4fb421e6111457a92e1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "bytes": 826,
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "bytes": 10895,
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 102928,
+      "sha256": "0a75cb4c18b2357bd67df3a124aa91b5ed9c055ce6f620b4faba7ccdd1b2e805"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 182907,
+      "sha256": "bb363b31e941411896f312f423e543d4c0588e7f11c61cd8a37178204ab53f77"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "owner/source-001/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "owner/source-001/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 286173,
+      "sha256": "519439c42bcc339dbf6791b18ed54683c82b72a55d073681582595dad57cc8c6"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/.agent-files/direct-goal-writer-001/source-001/transformed-prefix.sml",
+      "worktree_relative": ".agent-files/direct-goal-writer-001/source-001/transformed-prefix.sml",
+      "retained_relative": "owner/source-001/transformed-prefix.sml",
+      "bytes": 324868,
+      "sha256": "6b4fce9984d24a537c787fb482b81bac82b30dec9e1c33d94505c2eeefec2dbf"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/hhLearnDelta.sig",
+      "worktree_relative": "src/holyhammer/hhLearnDelta.sig",
+      "retained_relative": "source/src/holyhammer/hhLearnDelta.sig",
+      "bytes": 10304,
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/hhLearnDelta.sml",
+      "worktree_relative": "src/holyhammer/hhLearnDelta.sml",
+      "retained_relative": "source/src/holyhammer/hhLearnDelta.sml",
+      "bytes": 286173,
+      "sha256": "519439c42bcc339dbf6791b18ed54683c82b72a55d073681582595dad57cc8c6"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "worktree_relative": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "bytes": 766,
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "bytes": 1661,
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "bytes": 14994,
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/length-inject.py",
+      "worktree_relative": "src/holyhammer/delta-codec-test/length-inject.py",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/length-inject.py",
+      "bytes": 4148,
+      "sha256": "9fd5787f6b5452a8f8278c4acb07f2095cf62471af0ee4fb421e6111457a92e1"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/reference/README.txt",
+      "worktree_relative": "src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/reference/README.txt",
+      "bytes": 826,
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "bytes": 10895,
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/run.sh",
+      "worktree_relative": "src/holyhammer/delta-codec-test/run.sh",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/run.sh",
+      "bytes": 102928,
+      "sha256": "0a75cb4c18b2357bd67df3a124aa91b5ed9c055ce6f620b4faba7ccdd1b2e805"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/delta-codec-test/selftest.sml",
+      "worktree_relative": "src/holyhammer/delta-codec-test/selftest.sml",
+      "retained_relative": "source/src/holyhammer/delta-codec-test/selftest.sml",
+      "bytes": 182907,
+      "sha256": "bb363b31e941411896f312f423e543d4c0588e7f11c61cd8a37178204ab53f77"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/AGENTS.md",
+      "worktree_relative": "AGENTS.md",
+      "retained_relative": "source/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/CLAUDE.md",
+      "worktree_relative": "CLAUDE.md",
+      "retained_relative": "source/CLAUDE.md",
+      "bytes": 2937,
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/AGENTS.md",
+      "worktree_relative": "src/holyhammer/AGENTS.md",
+      "retained_relative": "source/src/holyhammer/AGENTS.md",
+      "symlink": "CLAUDE.md"
+    },
+    {
+      "original_absolute": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer/src/holyhammer/CLAUDE.md",
+      "worktree_relative": "src/holyhammer/CLAUDE.md",
+      "retained_relative": "source/src/holyhammer/CLAUDE.md",
+      "bytes": 4580,
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95"
+    }
+  ],
+  "file_count": 96,
+  "regular_files": 92,
+  "symlinks": 4,
+  "total_bytes": 3607933,
+  "relevant_manifest_pins": {
+    "BASE.json": "8a04478e6d2bab19177370a0263af11cb5683a99aed32ed1fc9c4e4a682d9d11",
+    "helper-001/SOURCE.json": "92ecf7b8057185f50588e90e6a87d24ff4406b7306b4dfb129340e7917aadd85",
+    "source-001/SOURCE.json": "04b90b962fb59c104ca2eb34dfd8da86c086ccd95c3de72bff71b6c411d96ba9",
+    "native-001/INPUTS.json": "af24571d1de87a58295721ab31fd680bbaeb5c45ab41dc1ca6ed31d18795d251",
+    "native-001/STARTED.json": "cd227062d4cf58aecc8523d80b7bb9fec81fa342f538a8095b40cad1cb0e022a",
+    "native-001/RESULT.json": "76e97335680200d615288264459c27cbd1e179ca41ba32d205f120fbd96e5d60",
+    "native-001/POSTRUN.json": "deaea494fe979431146021c7bda281c69b7646840b7fa0657a6bc03e586fd486",
+    "native-001/stage-manifest.json": "97c469e290fbe39ffd4650804bec6ff2d4aa1b9e4782c8583ddfe619006b793b"
+  },
+  "source_and_retained_readback": true,
+  "retained_payload_immutable": true,
+  "copy_method": "Same-inode hardlinks for every regular payload; finite symlink targets retained",
+  "runtime_copied": false,
+  "external_runtime_pins_requalified": false,
+  "worktree_or_branch_removed": false,
+  "historical_tmp_removed": "/tmp/hh-delta-codec-test.F6ybKApS"
+}

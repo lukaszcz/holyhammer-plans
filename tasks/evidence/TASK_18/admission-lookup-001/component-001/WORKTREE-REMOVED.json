@@ -1,0 +1,53 @@
+{
+  "status": "OWN_WORKTREE_BRANCH_REMOVED_READONLY_HISTORICAL_PATHS_VERIFIED",
+  "utc": "2026-11-08T23:49:09.580220+00:00",
+  "root_authorized": true,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        ".agent-files/task18-admission-lookup"
+      ],
+      "exit": 0,
+      "access": "authorized require_escalated for Gitmetadata"
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-admission-lookup"
+      ],
+      "exit": 0,
+      "stdout": "Deleted branch task18-admission-lookup (was 4412c61b66)."
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/admission-lookup-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "result": "Verified156files; restoredimmutablehardlinks"
+    }
+  ],
+  "files": 156,
+  "bytes": 6026160,
+  "A_HEAD_at_retention": "92b1cf57c237fda68bef40384ef4f2e8d1251a0e",
+  "retention_result_sha256": "497761e8ba5315f1f429e15d0557574914db78128666c542fd474f7608e08ae0",
+  "relocation_sha256": "26aef1a025652765608faab4fae8010a52f7d394f317663012130adb56964c47",
+  "restore_helper_sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+  "same_inodes_and_bytes_verified": true,
+  "readonly_owner_and_original_paths": true,
+  "Git_metadata_absent": true,
+  "branch_absent": true,
+  "source001_and002_preserved": true,
+  "failed001_and_passed327_002_preserved": true,
+  "normal_runtime_and_M011_untouched": true,
+  "runtime_images_or_whole_checkout_copied": false,
+  "native_executed": false
+}

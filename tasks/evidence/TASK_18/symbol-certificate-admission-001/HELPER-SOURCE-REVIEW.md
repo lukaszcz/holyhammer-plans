@@ -1,0 +1,11 @@
+# Symbol certificate helper source review
+
+APPROVED helper-only; full fixture/source and actual execution review remain required. SOURCE `d23f2f470023b22ad57ea000b3942473be4a264fa2b067c5f4e2ef56e6d808de`, helper `4fc1eca18b03447c692bcea7d353e76622272c430dabc054610f872592ee7f4c`, product `578434b2431833b902601ee3ddb3e7881aa5478dcf585a7eb939642597bbf35f`. No remaining source findings. Read-only review; no native/build.
+
+Verified the frozen helper occurs exactly once in the frozen complete product; substituting original-symbols.sml reconstructs the BASE70f product byte-exactly. No other source behavior changed. Original eligibility, exact SymbolCertificate(scope,id), certificate hit/current/namespace fences, graph activation and owner-close API remain intact.
+
+Base optional admission is 8*N+64, including the additional32 generation metadata allowance, plus existing96 registration. Each previously empty admitted slot owns64 before allocating a certificate/SOME. The short no_interrupts region covers admission, accounting, allocation, current fence, re-reading the current array and publication. Optional admission stays non-evicting; no room simply skips memoization. Hits do not reserve again.
+
+No old array reference crosses activation/current callbacks. Generation0 can only move to terminal1; clear drops the array, ends the generation and releases its tracked fee, without allocating or incrementing an unbounded generation counter. Admission observes generation/storage again before attaching its fee; an unattached fee is released. Exceptions roll back only an unpublished slot in the same generation, avoiding double-release after eviction. A published slot retains its charge if a pending asynchronous Interrupt arrives when caller attributes are restored. Existing close clears and unregisters the callback.
+
+The fixed-M eligible-entry upper bound becomes 8*178123+64+96+64*10543=2099896 bytes,32 above the earlier architecture estimate for the newly charged generation reference. This remains a conservative model bound, not physical-layout measurement, full-peak forecast, admission or performance acceptance. Targeted accounting/eviction/fence/IRQ tests are still required before full approval.

@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED_SAME_INODE_RETENTION_READY_AUTHORIZED_REMOVAL",
+  "files": 156,
+  "bytes": 6026160,
+  "declared_root_paths": 13,
+  "all_original_retained_inode_equal": true,
+  "all_byte_readback_exact": true,
+  "source001_sha256": "4eaa1d13d7ebed22d42ab67198234dcc0169f47cd375f5da379a56dc5faafa13",
+  "source002_sha256": "67394e41230654c244ca01fee2f30a4348f6d082f233189e3c24fc9590a88082",
+  "failed001_result_sha256": "01940f2ba9fb394d6cbbea55cefe6b483abac7e025c95099b832a23f1de6d40f",
+  "passed002_result_sha256": "763d3a65de4793bd0abf189d3b1f03782bc8d695338208726dd593f161dc6852",
+  "relocation_sha256": "26aef1a025652765608faab4fae8010a52f7d394f317663012130adb56964c47",
+  "restore_helper_sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+  "no_runtime_or_images_copied": true,
+  "M011_outside_WT_untouched": true,
+  "root_removal_authorized": true,
+  "native_executed": false,
+  "worktree_removed": false
+}

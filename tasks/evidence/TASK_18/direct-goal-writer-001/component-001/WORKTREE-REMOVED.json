@@ -1,0 +1,40 @@
+{
+  "status": "MERGED_WRITER_WORKTREE_BRANCH_REMOVED_READONLY_REPLAY_VERIFIED",
+  "time": "2026-11-08T23:42:37.356852+00:00",
+  "integrated_A_HEAD": "70f9253af1a0bc9e7952a92818754e49ad3072e2",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer",
+  "branch": "task18-direct-goal-writer",
+  "branch_deleted_from": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "commands": [
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/direct-goal-writer-001/component-001/restore_paths.py --verify-only",
+      "exit_code": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-direct-goal-writer",
+      "exit_code": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-direct-goal-writer",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/direct-goal-writer-001/component-001/restore_paths.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/direct-goal-writer-001/component-001/restore_paths.py --verify-only",
+      "exit_code": 0
+    }
+  ],
+  "relocation_sha256": "b51fc336d85af46a26553276f94eb22f58ab7f1c1145eb66c1cac02263bfff6d",
+  "file_count": 96,
+  "payload_bytes": 3607933,
+  "all_regular_retained_and_replay_same_inode_readonly": true,
+  "original_path_has_git": false,
+  "before_worktree_allocated_KiB": 160628,
+  "after_minimal_replay_allocated_KiB": 3880,
+  "reduced_original_path_allocated_KiB": 156748,
+  "runtime_or_heap_copied": false,
+  "scope": "Only own merged writer worktree/branch removed; finite10source+AGENTS/helper/BASE/325actualstage and receipts preserved. Other worktrees/A/product untouched; no native/M011 preparation."
+}
