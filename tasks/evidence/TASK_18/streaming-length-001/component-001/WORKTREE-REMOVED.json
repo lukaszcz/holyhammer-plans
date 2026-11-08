@@ -1,0 +1,71 @@
+{
+  "status": "OWN_WORKTREE_BRANCH_REMOVED_READONLY_HISTORICAL_PATHS_VERIFIED",
+  "utc": "2026-11-08T23:24:47.033062+00:00",
+  "root_authorized": true,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "result": "Verified83; no writes"
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        ".agent-files/task18-streaming-length"
+      ],
+      "access": "authorized require_escalated for Gitmetadata",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-streaming-length"
+      ],
+      "access": "authorized require_escalated for Gitmetadata",
+      "exit": 0,
+      "stdout": "Deleted branch task18-streaming-length (was 4412c61b66)."
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "result": "Verified83; restored immutablehardlinks"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "result": "Verified83; no writes"
+    }
+  ],
+  "files": 83,
+  "bytes": 2607252,
+  "retention_result_sha256": "2ad96d9de41ccd298d163c9a8377acace543384bc024d9706cd55b3ad8a813b8",
+  "relocation_sha256": "0dd66d12c1505c3e59fd40d2203843438e71cff51fe3be8994a7c780ab117315",
+  "restore_helper_sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+  "same_inodes_and_bytes_verified": true,
+  "readonly_restored_original_paths": true,
+  "Git_metadata_absent": true,
+  "branch_absent": true,
+  "original_source_and316_result_unchanged": true,
+  "316_failure_history": "None",
+  "A_combined322_not_copied_or_modified": true,
+  "normal_runtime_not_copied_or_modified": true,
+  "native_executed": false
+}

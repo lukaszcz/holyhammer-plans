@@ -14,9 +14,15 @@ cost diagnosis only. The atom hash memo (`566341ffce`) and streaming length plan
 (`f5ab53747f`) are integrated privately after 318 and 316 standalone checks
 and 322 combined checks. Independent source and actual-execution reviews
 approve both components and their integration, with no open findings.
-[Combined review](../length-merge-001/EXECUTION-REVIEW.md). The reviewed
-candidate010 recipe will measure this batch once using the existing fixed M
-input and unchanged runtime dependencies; no timing benefit is claimed yet.
+[Combined review](../length-merge-001/EXECUTION-REVIEW.md). Candidate010 passes full M semantics with parent cold 45.727 s,
+charged post-load cold 20.873 s and public restore 14.801 s. Its four phases
+exit successfully; all 137 sealed inputs, output receipts and the completed
+zero-HOL-child restart verify. This remains insufficient performance, with
+no full engineering acceptance. [Independent execution audit](../candidate-diagnostic-010/EXECUTION-REVIEW.md)
+approves this diagnostic scope, with no findings.
+Two new independent implementation agents are addressing nested canonical
+rendering allocations and repeated document lookups during decoder admission;
+they reuse the existing tests and fixed input rather than requalifying them.
 
 Earlier entries below retain their recorded source/runtime scope.
 
