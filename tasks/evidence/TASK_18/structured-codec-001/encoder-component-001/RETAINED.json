@@ -1,0 +1,323 @@
+{
+  "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-v2-encoder/.agent-files/v2-encoder-001",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/structured-codec-001/encoder-component-001/owner",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "f14fa273a6e99a34a2ea60a835117a0ec90ce36635fb633a1d0efe0d75fc778e",
+      "bytes": 1651
+    },
+    {
+      "path": "RECEIPT.json",
+      "sha256": "7a3c0caa0a7dd3ec8d68308ff8082737d6484d8baf05e149f37e2b920c6ecd8a",
+      "bytes": 1067
+    },
+    {
+      "path": "encode_v2.sml",
+      "sha256": "a460c38af4ee9e69d21380095bac473219fbd3d74959f655ab1236f98095c7b3",
+      "bytes": 19298
+    },
+    {
+      "path": "fixture-hooks.sml",
+      "sha256": "c88f74db5895bb0de7c7d5858237f0ba3900386b0275b718a688b18cefab133d",
+      "bytes": 3282
+    },
+    {
+      "path": "fixture.sml",
+      "sha256": "abc1be20127015d4de443b04321cf59b8a95d01a6d4fe6e9609bac48af5fc077",
+      "bytes": 5102
+    },
+    {
+      "path": "native001/ASSERTIONS.txt",
+      "sha256": "79ca517f276b77886853bb97608ab4658405608ac03a8901b1eb7427fc19f5c0",
+      "bytes": 16160
+    },
+    {
+      "path": "native001/EXIT.json",
+      "sha256": "21fcfa7040fa7a0f4c1f8ac68b82f54df972e4d9178295706f44b48cf38e4b0d",
+      "bytes": 115
+    },
+    {
+      "path": "native001/INPUTS.json",
+      "sha256": "e9209b3235b976ef65a40de307713be1f7405b093de41047631d16cc3ea9f28e",
+      "bytes": 3067
+    },
+    {
+      "path": "native001/LOAD-METADATA.json",
+      "sha256": "f639e94550f590b06e66305bcb289ef1bf1863d4b00a78b32bdff3bdb9f657aa",
+      "bytes": 1759
+    },
+    {
+      "path": "native001/RESULT.json",
+      "sha256": "5a3591188998f35709d941adc8179acde2d8d6d49e7ecee2dd9618454745ef7b",
+      "bytes": 4792
+    },
+    {
+      "path": "native001/STARTED.json",
+      "sha256": "94f86f9f1aaeb78d4db2bd8361ad2c7835cf6033a5c5e53b7a8ff281193c8c3a",
+      "bytes": 746
+    },
+    {
+      "path": "native001/driver.patch",
+      "sha256": "4f5539fd5c86c88de5b25ffbd927f6b263900df65e90d4c6a790a5049a074375",
+      "bytes": 1020
+    },
+    {
+      "path": "native001/driver.sh",
+      "sha256": "3abcbd1482eea5bf5ddb133c94d824e96519d5bd989293a8f5272e28ded37713",
+      "bytes": 55044
+    },
+    {
+      "path": "native001/exit-code.txt",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "bytes": 2
+    },
+    {
+      "path": "native001/native.log",
+      "sha256": "abee389e09c4617b71dab4274d18780be11e8894272f3ca34f43c84e895b83a6",
+      "bytes": 25033
+    },
+    {
+      "path": "native001/resources.log",
+      "sha256": "5a39328ca5e5462d3be37eb16616b5f6745255f0989fb02678dc2ed92dd8355b",
+      "bytes": 994
+    },
+    {
+      "path": "native001/retain-stage.py",
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9",
+      "bytes": 1122
+    },
+    {
+      "path": "native001/source/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "path": "native001/source/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "path": "native001/source/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "path": "native001/source/delta-codec-test/run.sh",
+      "sha256": "e221d0e6d2237d5fef9bc3ad1c066a4937d15f827205c75d26c33bba687915c4",
+      "bytes": 54683
+    },
+    {
+      "path": "native001/source/delta-codec-test/selftest.sml",
+      "sha256": "7f2cdfd3157c040360d5e282db2b8b8d729b45a96eeb481b076065f39a8e6693",
+      "bytes": 140109
+    },
+    {
+      "path": "native001/source/hhLearnDelta.sig",
+      "sha256": "5c1a16f7c163292d7d12832aba33b8f4a8aeb903b8a67ee29295c1751ebec045",
+      "bytes": 10155
+    },
+    {
+      "path": "native001/source/hhLearnDelta.sml",
+      "sha256": "dab12274f8b7ee957995064c722a91dc5899b18666fdbbe4db17c6767bda5711",
+      "bytes": 211610
+    },
+    {
+      "path": "native001/stage/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "path": "native001/stage/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "path": "native001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "path": "native001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "path": "native001/stage/.hol/locks/selftest.uo.lock",
+      "sha256": "238903180cc104ec2c5d8b3f20c5bc61b389ec0a967df8cc208cdc7cd454174f",
+      "bytes": 3
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b",
+      "bytes": 32
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f",
+      "bytes": 406
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31",
+      "bytes": 1340
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2",
+      "bytes": 381
+    },
+    {
+      "path": "native001/stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "13236708d3213f0526728467168959e47b52eb80a97ce111f86b2ceb037ddc62",
+      "bytes": 1214
+    },
+    {
+      "path": "native001/stage/.hol/objs/hhAuthority.ui",
+      "sha256": "f7d6dfc8a0de6c0d58b385b29e452df128470b231d32634b8ce25030f32ca381",
+      "bytes": 121
+    },
+    {
+      "path": "native001/stage/.hol/objs/hhAuthority.uo",
+      "sha256": "c5c6e0ef0eef6ef0163ccb1f9f2ae3bca402fbfc6829031ca367688845b48169",
+      "bytes": 167
+    },
+    {
+      "path": "native001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "7b25937305b268fcac38a274de45a116e61902ed2307d093277981f098aed905",
+      "bytes": 278
+    },
+    {
+      "path": "native001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "f6626c6bba369f389921decda238a02d2ad597807773fd07c0c2c5094cf169b7",
+      "bytes": 583
+    },
+    {
+      "path": "native001/stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "native001/stage/.hol/objs/selftest.uo",
+      "sha256": "318912b442c9f62c9240f9a01ce7edda6191e7a9af7e9b72c404dd7a3fd632eb",
+      "bytes": 535
+    },
+    {
+      "path": "native001/stage/Holmakefile",
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c",
+      "bytes": 282
+    },
+    {
+      "path": "native001/stage/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "path": "native001/stage/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "path": "native001/stage/hhLearnDelta.sig",
+      "sha256": "d1ebd68a784f57567ccc76163c048be8db3c5e602ef1e28dcf49b180791e5e0e",
+      "bytes": 15179
+    },
+    {
+      "path": "native001/stage/hhLearnDelta.sml",
+      "sha256": "aeb90fe2a9906c1814188b65b24b37c7380d170047a209b24ff2626f5508ee60",
+      "bytes": 264902
+    },
+    {
+      "path": "native001/stage/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "path": "native001/stage/selftest.sml",
+      "sha256": "7f2cdfd3157c040360d5e282db2b8b8d729b45a96eeb481b076065f39a8e6693",
+      "bytes": 140109
+    },
+    {
+      "path": "native001/stage-manifest.json",
+      "sha256": "46506f8798d2c7d2d583963af00f903f76356c0aa5a9f0153741887ae77d28fb",
+      "bytes": 4196
+    },
+    {
+      "path": "overlay/hhLearnDelta.sig",
+      "sha256": "5c1a16f7c163292d7d12832aba33b8f4a8aeb903b8a67ee29295c1751ebec045",
+      "bytes": 10155
+    },
+    {
+      "path": "overlay/hhLearnDelta.sml",
+      "sha256": "dab12274f8b7ee957995064c722a91dc5899b18666fdbbe4db17c6767bda5711",
+      "bytes": 211610
+    },
+    {
+      "path": "overlay/selftest.sml",
+      "sha256": "7f2cdfd3157c040360d5e282db2b8b8d729b45a96eeb481b076065f39a8e6693",
+      "bytes": 140109
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "cb4858306b2871db83e16729595c167904da2432a9bb95bd90173c4e5b841ee6",
+      "bytes": 4093
+    },
+    {
+      "path": "seam/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "path": "seam/BASE.json",
+      "sha256": "5868f407962f3fac59184b0a15ea4f89943b15013bb00508224e3ba22e822b70",
+      "bytes": 1457
+    },
+    {
+      "path": "seam/DESIGN.md",
+      "sha256": "df5b45fa177730e030543a4fe1bb8bf1a32e80fa1205c98b4e27f20398d978a7",
+      "bytes": 11301
+    },
+    {
+      "path": "seam/HH-AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "path": "seam/SEAM.json",
+      "sha256": "07580a57d5d6950c24304eb47a5b137f00ca1444fd9922cb030ac72e4ddf1f05",
+      "bytes": 1183
+    },
+    {
+      "path": "seam/V2Syntax.sml",
+      "sha256": "9fe444391c8b28e700df48bcb91c87547604770637eceace512e074dcffbbff5",
+      "bytes": 28188
+    },
+    {
+      "path": "seam/hhLearnDelta.sig",
+      "sha256": "300b1ac763660762a39a84a91ff4dad281b861d41021a93a2d0df97e5785cf23",
+      "bytes": 9838
+    },
+    {
+      "path": "seam/hhLearnDelta.sml",
+      "sha256": "3471687873f632078687361044c0e2851ebce3d94607b4c707e9fd5bda020789",
+      "bytes": 189030
+    },
+    {
+      "path": "seam/selftest.sml",
+      "sha256": "771e9a5d1535588e59015e8fcb90f880cd9a03ced4a4d71f186027fd6eeca36b",
+      "bytes": 135006
+    }
+  ],
+  "readback_verified": true,
+  "no_runtime_copies": true
+}

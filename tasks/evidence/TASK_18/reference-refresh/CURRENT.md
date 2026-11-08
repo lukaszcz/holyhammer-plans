@@ -281,6 +281,11 @@ preserved exact streams but gave704/704 and34/34 deliveries. No assertion was
 weakened, no gain or 76-check pass is claimed, and none of its five changed
 files is merged. Failures, diagnostics and source reviews remain retained in
 `observer-batching-001/`; its worktree and branch were removed after verified retention.
+A new cursor-storage repair is isolated in `task18-cursor-coalescing`:
+opt-in copied-byte queues can coalesce physical spans while retaining eager
+behavior, current reader record types, the strict-fewer test and complete
+observer accounting. This is a different implementation, not reacceptance
+of the withdrawn experiment; no native result or gain is claimed.
 
 M005 measures A92's independently reviewed membership and private-budget
 fixes using the existing qualified reader prefix and unchanged fixed workload.
@@ -313,7 +318,13 @@ writer remains unchanged until compatibility coverage passes. Architecture
 approval is not source, execution or performance acceptance. The fixed first
 compiler/V1 checkpoint passes195/195 unchanged legacy checks and independent
 review (`structured-codec-001/CHECKPOINT-001-REVIEW.md`); v2 certificate,
-preflight and admission integration remain under implementation.
+preflight and admission integration remain under implementation. The encoder
+component passes202 checks (195 legacy plus seven encoder) and independent
+source/execution review; its exact fragment is integrated in the isolated
+codec worktree. Its detached implementation worktree was removed after63
+files were retained and read back without runtime copies. See
+`structured-codec-001/ENCODER-EXECUTION-REVIEW.md` and
+`structured-codec-001/encoder-component-001/`.
 
 The first-ranking repair reuses MaSh's immutable captured inventory and
 statures for MePo through an exactly qualified private seed. It is integrated
