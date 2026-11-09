@@ -29,9 +29,14 @@ charge its base array and conservatively admitted entries while preserving
 exact certificates and the 32 MiB limit. Its 330 checks and the final combined
 335 checks pass, with independent source/execution approval. A first combined
 test launch failed before the harness on an incorrect log path; that setup
-failure is retained and the explicitly corrected command passed. M011 is
-bound to the final commit and awaits the final input audit before its single
-measurement. These three changes have no M timing result yet.
+failure is retained and the explicitly corrected command passed. M011 passes all four phases and complete M semantics, with parent cold
+45.110 s, charged post-load cold 20.329 s and public restore 14.530 s.
+[Independent execution review](../candidate-diagnostic-011/EXECUTION-REVIEW.md)
+approves its 137 sealed inputs, full oracle checks and completed zero-HOL-child
+restart. The small improvement remains insufficient; no full engineering
+acceptance is claimed. The next step is one sampling profile confined to
+public restore to identify actual hot functions before more implementation.
+It will reuse the fixed M input and qualified dependencies.
 
 Earlier entries below retain their recorded source/runtime scope.
 
