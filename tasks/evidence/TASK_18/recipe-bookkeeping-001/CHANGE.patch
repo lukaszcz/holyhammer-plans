@@ -1,0 +1,201 @@
+commit 12bcb1913caeb6ca8090136e4b2ceeaca79a39ce
+Author:     Łukasz Czajka <lukaszcz@mimuw.edu.pl>
+AuthorDate: Mon Nov 9 20:42:11 2026 +0000
+Commit:     Łukasz Czajka <lukaszcz@mimuw.edu.pl>
+CommitDate: Mon Nov 9 20:42:11 2026 +0000
+
+    Omit unused canonical references from prechecked V2 recipe graphs
+
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 2fe1cd8827..92f0c749ba 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -1318,6 +1318,7 @@ cat >> "$stage/scan.sig" <<'SML'
+     {observations:int,documents:int,payload:int,incidences:int} ->
+     (unit -> 'a) -> 'a
+   val test_refs_equivalence : unit -> bool
++  val test_prechecked_layout : unit -> bool
+   val test_refs_errors : unit -> bool
+   val test_refs_interrupts : unit -> bool
+   val test_width_boundaries : unit -> bool
+@@ -3353,7 +3354,7 @@ fun run numeric kind budget stop = codec_guard 1000000 (fn () => let
+   val expected = if kind=7 then NONE else SOME owner
+   val graph = new_recipe_graph NONE (ref (dempty codec_string_compare))
+     fuel [] true false (if kind=0 orelse kind=9 then 11 else 12)
+-    (fn _ => ()) expected
++    (fn _ => ()) (RetainCanonical expected)
+   fun number n = if numeric then Index n else Text (Int.toString n)
+   fun op_type a b = [Text "t",Text "min",Text "fun",number a,number b]
+   val definitions =
+@@ -3410,7 +3411,8 @@ fun equivalent () = pair 0 NONE NONE andalso
+ fun ownership_and_wire () = codec_guard 1000000 (fn () => let
+   val owner = ref ()
+   val graph = new_recipe_graph NONE (ref (dempty codec_string_compare))
+-    (new_work 1000000) [] false false 2 (fn _ => ()) (SOME owner)
++    (new_work 1000000) [] false false 2 (fn _ => ())
++    (RetainCanonical (SOME owner))
+   val _ = #define graph (["v","'a"],17,0)
+   val duplicate = outcome (Exn.capture (fn () =>
+     ignore (#define graph (["v","'a"],17,1))) ())
+@@ -3418,13 +3420,13 @@ fun ownership_and_wire () = codec_guard 1000000 (fn () => let
+     (CheckedDefinition(owner,1,[Text "v",Text "'a"]))
+   val bad_text = new_recipe_graph NONE
+     (ref (dempty codec_string_compare)) (new_work 1000000)
+-    [] false false 2 (fn _ => ()) NONE
++    [] false false 2 (fn _ => ()) (RetainCanonical NONE)
+   val _ = #define bad_text (["v","'a"],0,0)
+   val malformed = outcome (Exn.capture (fn () =>
+     ignore (#define bad_text (["F","x","00"],0,1))) ())
+   val wire_graph = new_recipe_graph NONE
+     (ref (dempty codec_string_compare)) (new_work 1000000)
+-    [] false false 1 (fn _ => ()) NONE
++    [] false false 1 (fn _ => ()) (RetainCanonical NONE)
+   val _ = #define wire_graph (["t","min","bool"],23,0)
+   val prior = case !byte_budget of SOME n => !n | NONE => ~1
+   val _ = #canonical wire_graph ([],Text "0")
+@@ -3451,8 +3453,56 @@ fun interrupts () = let
+     in result="interrupt" andalso fresh andalso pair 0 NONE NONE end
+ in good="ok" andalso count>20 andalso
+    List.all check (List.tabulate(count,fn i => i+1)) end
++fun prechecked_layout () = let
++  fun run omitted maximum = codec_guard 1000000 (fn () => let
++    val environment=Context.snapshot ()
++    val serial=Context.mutation_serial ()
++    val owner=ref ()
++    val Work {index,expansion,...}=new_work 1000000
++    val fuel=Work {index=index,expansion=expansion,
++      index_limit=8000000,expansion_limit=maximum}
++    val mode=if omitted then PrecheckedLayout owner
++      else RetainCanonical (SOME owner)
++    val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++      fuel [] false false 2 (fn _=>()) mode
++    val events=ref ([]:(string * int) list)
++    val previous= !test_refs_event
++    val _=test_refs_event := (fn event=>events:=event:: !events)
++    fun define scope i parts=ignore(#verified graph
++      (CheckedDefinition(scope,i,parts)))
++    val wrong=outcome(Exn.capture(fn()=>define (ref()) 0
++      [Text "t",Text "min",Text "bool"])())
++    val result=Exn.capture(fn()=>
++      (define owner 0 [Text "t",Text "min",Text "bool"];
++       define owner 1 [Text "F",Text "p",Index 0];
++       #scope graph ([],Index 1); #ordered graph []))()
++    fun metrics ()=(!index,!expansion,scan_used (),
++      case !byte_budget of NONE=> ~1 | SOME used=> !used)
++    val semantic=(outcome result,rev(!events),metrics(),wrong)
++    val prior_metrics=metrics()
++    val calls=length(!events)
++    (* Invalid roots must not be inspected in the omitted mode. *)
++    val canonical=outcome(Exn.capture(fn()=> #canonical graph
++      ([],Index(if omitted then ~1 else 1)))())
++    val untouched=not omitted orelse
++      (prior_metrics=metrics() andalso calls=length(!events))
++    val _=test_refs_event := previous
++    val fresh=PolyML.pointerEq(environment,Context.snapshot()) andalso
++      serial=Context.mutation_serial()
++  in (semantic,canonical,untouched andalso fresh) end)()
++  fun equal budget=let
++    val (kept,_,fresh1)=run false budget
++    val (omitted,_,fresh2)=run true budget
++  in kept=omitted andalso fresh1 andalso fresh2 end
++  val ((good,_,_,wrong),canonical,fresh)=run false 1000
++  val (_,rejected,untouched)=run true 1000
++in List.all equal [0,1,2,4,1000] andalso good="ok" andalso
++  wrong="internal:recipe certificate scope" andalso canonical="ok" andalso
++  rejected="internal:canonical replay of prechecked layout" andalso
++  fresh andalso untouched end
+ end
+ fun test_refs_equivalence () = TypedRefsFixture.equivalent ()
++fun test_prechecked_layout () = TypedRefsFixture.prechecked_layout ()
+ fun test_refs_errors () = TypedRefsFixture.errors ()
+ fun test_refs_interrupts () = TypedRefsFixture.interrupts ()
+ fun test_width_boundaries () = let
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 464e25501b..cb40237c0e 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5315,5 +5315,8 @@ val _=check "neutral type collection preserves walk, order, fees and IRQ retry"
+   (D.test_neutral_type_nodes (#wire v2_collision_result))
+ val _=check "checked factory refund is exact and idempotent across queued IRQ"
+   (D.test_checked_factory_refund())
++val _=check
++  "prechecked recipes preserve semantics and fuel; canonical replay fails closed"
++  (D.test_prechecked_layout())
+ 
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 446615da2f..1c4f27c8cf 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2007,8 +2007,12 @@ struct
+   datatype graph_field = Text of string | Index of int
+   datatype checked_definition = CheckedDefinition of
+     unit ref * int * graph_field list
++  datatype recipe_layout = RetainCanonical of unit ref option
++                         | PrecheckedLayout of unit ref
+   fun new_recipe_graph live arities fuel descriptors
+-      active eager count reserve_native expected_scope = let
++      active eager count reserve_native layout = let
++    val expected_scope = case layout of RetainCanonical scope => scope
++      | PrecheckedLayout scope => SOME scope
+     val live : live_validation option = live
+     datatype rty = V of int * string
+                  | T of int * string * string * rty list * IntInf.int
+@@ -2038,8 +2042,12 @@ struct
+           length x=length y andalso ListPair.allEq tysame (x,y)
+       | _ => false)
+     val recipes = Array.array (count, NONE : recipe option)
+-    val references = Array.array
+-      (count, NONE : (int * graph_field list) option)
++    (* Only canonical replay consumes this bookkeeping. A prepared V2 arena
++       has already passed layout validation; its typed graph still performs
++       every semantic construction and scope/live check below. *)
++    val references = case layout of PrecheckedLayout _ => NONE
++      | RetainCanonical _ => SOME (Array.array
++          (count, NONE : (int * graph_field list) option))
+     (* Frame decoding is canonical and injective, so a sequence of exact
+        atom IDs is an exact identity for its framed recipe. *)
+     val (atom,_) = new_atom_index index_charge atom_hash 200000000 limit
+@@ -2213,12 +2221,14 @@ struct
+       val _ = Array.update(recipes,i,SOME recipe)
+       (* Keep the validated references for the canonical-order walk.  The
+          walk still accounts for the original frame read at its usual point. *)
++      val _ = case references of NONE => () | SOME references => let
+       val refs = case parts of
+           [Text "v",_] => [] | Text "t"::_::_::args => args
+         | [Text "F",_,t] => [t] | [Text "B",_,t] => [t]
+         | [Text "C",_,_,t] => [t] | [Text "A",x,y] => [x,y]
+         | [Text "L",t,b] => [t,b] | _ => raise Fail "node shape"
+       val _ = Array.update(references,i,SOME (wire_bytes,refs))
++      in () end
+     in i+1 end
+     fun verified (CheckedDefinition (scope,i,parts)) =
+       case expected_scope of NONE =>
+@@ -2299,6 +2309,9 @@ struct
+     fun ordered_roots hyps = if ordered termcmp (map tm hyps) then ()
+             else raise Fail "noncanonical hypothesis order"
+     fun canonical_roots (hyps,result) = let
++    val references = case references of SOME values => values
++      | NONE => raise CodecFailure
++          (Internal "canonical replay of prechecked layout")
+     val seen = Array.array (count,false)
+     val next = ref 0
+     fun visit depth id = let val _ = charge ()
+@@ -2331,7 +2344,7 @@ struct
+     val count = length nodes
+     val _ = if count <= 4194304 then () else raise Fail "recipe limit"
+     val graph = new_recipe_graph live arities fuel descriptors
+-      active active count (fn _ => ()) NONE
++      active active count (fn _ => ()) (RetainCanonical NONE)
+     val _ = foldl (#node graph) 0 nodes
+     val roots = (map Text hyps,Text result)
+     val _ = (#scope graph) roots
+@@ -4190,7 +4203,7 @@ fun native_crc32_try meter (span as {len,...}) =
+          optional indexes stay empty on verified structured definitions. *)
+       val _ = V2Syntax.reserve meter 4096
+       val graph = new_recipe_graph NONE arities fuel [] true false count
+-        (fn _ => ()) (SOME definition_scope)
++        (fn _ => ()) (PrecheckedLayout definition_scope)
+       fun check_current () =
+         (current ();
+          if PolyML.pointerEq(environment,Context.snapshot ()) andalso

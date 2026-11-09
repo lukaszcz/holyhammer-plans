@@ -1,0 +1,154 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+poly: : warning: (task09_fallback_theorem) has infix status but was not preceded by op.
+poly: : warning: (task09_fallback_theorem) has infix status but was not preceded by op.
+poly: : warning: (task09_fallback_theorem) has infix status but was not preceded by op.
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (invalid) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (name) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (invalid) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (name) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (task09) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (invalid) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (name) has not been declared
+Found near
+  [
+     OR_INTRO_THM1,
+     COND_CLAUSES,
+     MONO_NOT_EQ,
+     TYPE_DEFINITION,
+     EXISTS_UNIQUE_FALSE,
+     ...
+     ]
+poly: : error: Value or constructor (task09) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (invalid) has not been declared
+Found near (task09 invalid name)
+poly: : error: Value or constructor (name) has not been declared
+Found near (task09 invalid name)
+TASK09 batched namespace extraction and fallback OK
+/tmp/hh-selection-namespace.3ja6leuK/holyHammer.sml:286: error: Value or constructor (namespace_thms) has not been declared in structure mlThmData
+Found near mlThmData.namespace_thms (mlThmData.capture_namespace_checked ())
+/tmp/hh-selection-namespace.3ja6leuK/holyHammer.sml:286: error: Value or constructor (capture_namespace_checked) has not been declared in structure mlThmData
+Found near mlThmData.namespace_thms (mlThmData.capture_namespace_checked ())
+error in quse /tmp/hh-selection-namespace.3ja6leuK/holyHammer.sml : Fail "Static Errors"
+error in load /tmp/hh-selection-namespace.3ja6leuK/holyHammer : Fail "Static Errors"
+error in load NamespaceSelection : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
+Retained selection stage: /tmp/hh-selection-namespace.3ja6leuK

@@ -1,0 +1,28 @@
+{
+  "PATHMAP": {
+    "bytes": 15946,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/PATHMAP.json",
+    "sha256": "86016eea04bd8d7394fafb41a5a7debc0446422473de2af23208076a37032c09"
+  },
+  "RESULT": {
+    "bytes": 4168,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/RESULT.json",
+    "sha256": "0ea07c4cfb73d94983b1a9ba8d31db6c32519aa5f762041c039bfe006004d1bf"
+  },
+  "changed_files": [
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/checked-identity-inject.py",
+    "src/holyhammer/delta-codec-test/selftest.sml"
+  ],
+  "commit": "0b9ab4d4357ac30d47a09d27e4d71d83c8bb4741",
+  "design": "F=8192+2*(32+8N); T=2*(32+8N); require F+max(P+T,R+P), prepay F+T before optional rank work, refund T after derivation callee unwinds and before checked_rows. Canonical comparator derivation stays metered, same-owner rank compare debits one step; cross-owner/Text stays exact bytes.",
+  "integration": "Apply only exact four-file delta against frozen de95 seam. AGENTS/CLAUDE working overlays are excluded. Do not merge sparse branch wholesale.",
+  "patch": {
+    "bytes": 22011,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/CHANGE.patch",
+    "sha256": "0df960c1219e217385c6f5db5c5a1c571062fb5ec95c66bb96fcd459914549c0"
+  },
+  "stage": "/tmp/hh-delta-codec-test.SYn1CPjQ",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks"
+}

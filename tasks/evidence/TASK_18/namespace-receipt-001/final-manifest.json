@@ -1,0 +1,63 @@
+{
+  "source_head": "de95f9e463c559e8494e999fc0b1506cfbe14c0b",
+  "repair_base": "e8105742c3",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/AI/machine_learning/mlThmData.sig": {
+      "bytes": 1840,
+      "sha256": "6bbe06348d47b87a092b4e06972e45320c71d77238404f2dabf8430d35973319"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/AI/machine_learning/mlThmData.sml": {
+      "bytes": 11402,
+      "sha256": "8c8136e92d459bb300683c784a7edae45dffb5e218a5a2226fc533f3b3c36fd7"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/AI/machine_learning/selftest.sml": {
+      "bytes": 19915,
+      "sha256": "b7560f419a7bd8e5864cd60cac1417018f90b20dab23d6f6fc27f9873218f6fe"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/holyHammer.sml": {
+      "bytes": 64708,
+      "sha256": "3bd218d0fb593fa3c5dd18a316aba496f0874de3bea24ad2576b0e37a72379d4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/selection-namespace-test/during-check.sml": {
+      "bytes": 7778,
+      "sha256": "f001892e97bdc53f9a12bc25a2185f170e6cfab05f083b7c225cbeb11f7cb616"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/selection-namespace-test/run.sh": {
+      "bytes": 3893,
+      "sha256": "9594cc86e9ced925348cd159356f16c68a266e5c5ba792523eeb24e257da7746"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/selection-namespace-test/selftest.sml": {
+      "bytes": 5256,
+      "sha256": "62a809397b116265b996ffc34c5e8c905b5208555968f5825fe243574bc73c00"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": {
+      "bytes": 41352264,
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": {
+      "bytes": 14374286,
+      "sha256": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": {
+      "bytes": 3343104,
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/holyHammer.sig": {
+      "bytes": 5231,
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/holyHammer.sig": {
+      "bytes": 5231,
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/hhMesh.sig": {
+      "bytes": 3826,
+      "sha256": "31d11a9dfde4cb2b283b2b1ca74ded19ec9f2ac5e7b9fe2f040ad57bcc87a48f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt/src/holyhammer/hhMesh.sml": {
+      "bytes": 13245,
+      "sha256": "56ab8da19f300ca02b69c7fa6f5aac0a0fc5d7707bda1997bfc7c9880d49cd0f"
+    }
+  },
+  "style": "All added lines <=80, no tabs/trailing whitespace; inherited AI selftest lines348/353 >80 unchanged."
+}

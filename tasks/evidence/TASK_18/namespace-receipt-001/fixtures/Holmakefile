@@ -1,0 +1,4 @@
+INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer
+holyHammer.uo: hhMesh.uo
+NamespaceSelection.uo: holyHammer.uo
+NamespaceUnit.uo: mlThmData.uo

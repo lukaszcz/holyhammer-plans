@@ -1,0 +1,93 @@
+{
+  "PATHMAP": {
+    "bytes": 14509,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/PATHMAP.json",
+    "sha256": "9718c90cb74aa44f533151ed64857f368af6d27992834eb51a5cacee1307e345"
+  },
+  "SOURCE": {
+    "bytes": 7047,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/controls/SOURCE.json",
+    "sha256": "ad6c30b15aac7f34dde52de436caef72ef7a3c8254e02dbe59fd7a2513a5bdc5"
+  },
+  "basis_revision": "de95f9e463c559e8494e999fc0b1506cfbe14c0b",
+  "changed_files": [
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/checked-identity-inject.py",
+    "src/holyhammer/delta-codec-test/selftest.sml"
+  ],
+  "children": {
+    "checks": [
+      "COMPACT_RESTART_SAVE_DONE",
+      "CRC_RESTART_SAVE_DONE",
+      "COMPACT_RESTART_LOAD_DONE",
+      "CRC_RESTART_LOAD_DONE"
+    ],
+    "restart_exit": 0,
+    "save_exit": 0
+  },
+  "codec": {
+    "OK_count": 408,
+    "command": {
+      "bytes": 352,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/raw/codec-002.STARTED.json",
+      "sha256": "c288abccc6d39023dbf7d0900a680aaca1b2fa4a3e55ff68ecb138d7684384b5"
+    },
+    "log": {
+      "bytes": 44813,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/raw/codec-002.log",
+      "sha256": "1a76cee548180f8ef29d388f97a20912d65eae566feb55f93bd76b8e71f7d4b5"
+    },
+    "primitive_exit": {
+      "bytes": 64,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/raw/codec-002.EXIT.json",
+      "sha256": "512328b49d501a2839e2b0f08e7890f570afe9f03568ea149b2a4f1682ff0175"
+    }
+  },
+  "commit": "fa5757894d1f6f10f1678b6cf863b4ad8454cb13",
+  "design": {
+    "bytes": 11397,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-identity-001/DESIGN.md",
+    "sha256": "41d8dee275f2e247eb6032379d4803643ce35e749a5afe3a7507ba30bfea1bb5"
+  },
+  "native_lane_released": true,
+  "native_processes_closed": true,
+  "no_performance_acceptance": true,
+  "no_shared_runtime_copies": true,
+  "patch": {
+    "bytes": 23086,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/CHANGE-002.patch",
+    "sha256": "54413724f2b63bc3c4090929ec1f151f20d21c5b05044a45a08324adfef795eb"
+  },
+  "previous_pass": {
+    "bytes": 4168,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/RESULT.json",
+    "sha256": "0ea07c4cfb73d94983b1a9ba8d31db6c32519aa5f762041c039bfe006004d1bf"
+  },
+  "rerun_reason": "Independent review accepted a strict comparison-work/scan derivation coverage gap. Only private fixture selector/helpers/two checks changed; production D byte-identical. Existing top-level harness cannot isolate public-load context meaningfully; one full existing codec rerun justified by changed tests.",
+  "review_issue_resolution": "Private ranks-before selector now cuts index, comparison-work and comparison-scan independently. New actual public-load assertions demonstrate Resource abort, chosen1/no generic fallback, cold captured facts, exact refund and byte-identical retry. Production D unchanged since independently reviewed 0b9ab4d435.",
+  "seam_commit": "e39a5f1cc9",
+  "source_files": {
+    "src/holyhammer/delta-codec-test/checked-identity-inject.py": {
+      "bytes": 9465,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/source/src/holyhammer/delta-codec-test/checked-identity-inject.py",
+      "sha256": "67993b04c0f850b1229db07240e253fcd91d6e6fee92c64ec8f5908eadcbc19d"
+    },
+    "src/holyhammer/delta-codec-test/run.sh": {
+      "bytes": 217728,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/source/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "b755c7f2a77cba543923de27b3f488043bcc50bb4fd478c24c67e82456179f63"
+    },
+    "src/holyhammer/delta-codec-test/selftest.sml": {
+      "bytes": 283950,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/source/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "89cb75c9c868009fcc1b52f64e25e6c49a25e83ab94c5b890cb4666c867c43a2"
+    },
+    "src/holyhammer/hhLearnDelta.sml": {
+      "bytes": 384752,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/source/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "52d6475a9de17850a89104db4dd8bcfeb8e24b1bb13222512b3374f4cee808f7"
+    }
+  },
+  "status": "PASS_CODEC408_CHILDREN4_FINAL_REVIEW_PENDING"
+}

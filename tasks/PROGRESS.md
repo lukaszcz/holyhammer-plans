@@ -18,10 +18,10 @@
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): reviewed repairs landed privately as
-  `de95f9e463`; combined build/heap/REPL28/restart33 pass.
+  `75ae7a30b9`; three further repairs reviewed and integrated.
   Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
-  Bounded E/M profiling is closed; exact-order and namespace reuse repairs
-  are in progress in independent worktrees. No new latency pass claimed.
+  E/M profiling is closed; affected AI/HH build and public workflow checks
+  precede full57 epoch004. Merged repair worktrees are removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

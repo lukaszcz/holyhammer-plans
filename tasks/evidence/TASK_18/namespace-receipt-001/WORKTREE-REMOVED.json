@@ -1,0 +1,18 @@
+{
+  "status": "REMOVED",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-namespace-receipt",
+  "branch": "task18-namespace-receipt",
+  "verified_head": "8e5ed242b51f8d8695cd5c8d2cc33d89b964ef3b",
+  "retention_preflight_sha256": "41abc42b61e7c6d466f78740ddb1208ba8a5b53c8fd55f0d4b09ccef596e2016",
+  "retention_pin_count": 10,
+  "temporary_stages_removed": [
+    "/tmp/hh-selection-namespace.3ja6leuK",
+    "/tmp/hh-selection-namespace.mzyDMGOj"
+  ],
+  "generated_child_state_disposition": "disposable generated test outputs; closed reload proofs retained, no future accepted reuse dependency; no heap copies",
+  "heap_copies": 0,
+  "shared_runtime_or_A_removed": false,
+  "retained_evidence": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/namespace-receipt-001",
+  "nested_commit_performed": false,
+  "removed_utc": "2026-11-09T20:57:55.580051+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "REMOVED",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks",
+  "branch": "task18-identity-ranks",
+  "verified_head": "fa5757894d1f6f10f1678b6cf863b4ad8454cb13",
+  "retention_preflight_sha256": "ff42f3741aaf03e60df14578587ad0b809b6fa7ea68305613f0762460cc9684d",
+  "retention_pin_count": 86,
+  "temporary_stages_removed": [
+    "/tmp/hh-delta-codec-test.SYn1CPjQ",
+    "/tmp/hh-delta-codec-test.UNqcFY1N"
+  ],
+  "generated_child_state_disposition": "disposable generated test outputs; closed reload proofs retained, no future accepted reuse dependency; no heap copies",
+  "heap_copies": 0,
+  "shared_runtime_or_A_removed": false,
+  "retained_evidence": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001",
+  "nested_commit_performed": false,
+  "removed_utc": "2026-11-09T20:57:55.585936+00:00"
+}

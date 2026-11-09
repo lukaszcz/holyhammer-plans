@@ -1,0 +1,57 @@
+{
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks",
+  "branch": "task18-identity-ranks",
+  "expected_head": "fa5757894d1f6f10f1678b6cf863b4ad8454cb13",
+  "retention_pin_count": 86,
+  "retention_verified": true,
+  "pathmaps": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/PATHMAP.json": "86016eea04bd8d7394fafb41a5a7debc0446422473de2af23208076a37032c09",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/epoch-002/PATHMAP.json": "9718c90cb74aa44f533151ed64857f368af6d27992834eb51a5cacee1307e345"
+  },
+  "additional_retained_text": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/delta-codec-test/length-inject.py": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/unchanged-source/holyhammer/delta-codec-test/length-inject.py",
+      "sha256": "4f45ceddbdc73bbf193ff633e5c3e28fc20111a89730c053568fb1ed7583b664"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/delta-codec-test/reference/original-captured-writer.sml": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/unchanged-source/holyhammer/delta-codec-test/reference/original-captured-writer.sml",
+      "sha256": "54233c75a6d0e75db12352ed8ec9397879c94de2b4870dca70cc1f1a4f9e0c40"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/delta-codec-test/reference/original-materializer.sml": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/unchanged-source/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/hhLearnDelta.sig": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/unchanged-source/holyhammer/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/AGENTS.md": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/cleanup-guidance/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "kind": "local guidance retained before cleanup"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/CLAUDE.md": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/cleanup-guidance/CLAUDE.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "kind": "local guidance retained before cleanup"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/AGENTS.md": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/cleanup-guidance/src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "kind": "local guidance retained before cleanup"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks/src/holyhammer/CLAUDE.md": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/identity-ranks-001/cleanup-guidance/src/holyhammer/CLAUDE.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "kind": "local guidance retained before cleanup"
+    }
+  },
+  "temporary_stages": [
+    "/tmp/hh-delta-codec-test.SYn1CPjQ",
+    "/tmp/hh-delta-codec-test.UNqcFY1N"
+  ],
+  "generated_child_states": "disposable generated test outputs; closed reload proofs retained, no future accepted reuse dependency; no heap copies",
+  "allocated_kib_before": "1828\t/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-identity-ranks\n9172\t/tmp/hh-delta-codec-test.SYn1CPjQ\n9176\t/tmp/hh-delta-codec-test.UNqcFY1N\n",
+  "native_closed_authority": "root cleanup instruction; owners notified; normal011 uses A and retained evidence only",
+  "verified_utc": "2026-11-09T20:57:17.497019+00:00"
+}

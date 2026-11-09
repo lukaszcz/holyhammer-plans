@@ -1,0 +1,559 @@
+diff --git a/src/AI/machine_learning/mlThmData.sig b/src/AI/machine_learning/mlThmData.sig
+index 96c458223d..65e8ef15f7 100644
+--- a/src/AI/machine_learning/mlThmData.sig
++++ b/src/AI/machine_learning/mlThmData.sig
+@@ -11,6 +11,14 @@ sig
+   val namespace_tag : string
+   val unsafe_namespace_thms : unit -> (string * thm) list
+   val safe_namespace_thms : unit -> (string * thm) list
++  (* Fresh before/after enumeration fences every capture. An exact current
++     binding match reuses only theorem-name classification. Bulk/fallback
++     compiler resolution still runs each time, observing current fixity and
++     structures. Ignore only the existing `it` exception. Retain one current
++     classification; a failed capture does not replace it. *)
++  type namespace_receipt
++  val capture_namespace_checked : unit -> namespace_receipt
++  val namespace_thms : namespace_receipt -> (string * thm) list
+ 
+   (* theorem strings *)
+   val dbfetch_of_thmid : string -> string
+diff --git a/src/AI/machine_learning/mlThmData.sml b/src/AI/machine_learning/mlThmData.sml
+index bea1266bf0..432fb86bc0 100644
+--- a/src/AI/machine_learning/mlThmData.sml
++++ b/src/AI/machine_learning/mlThmData.sml
+@@ -37,6 +37,52 @@ fun unsafe_namespace_thms () =
+     | NONE => List.mapPartial thm_of_sml l1
+   end
+ 
++(* Reuse only theorem-name classification, never a live enumeration or
++   compiler resolution. Value objects carry immutable ML type metadata;
++   compare every ordered name and binding identity, not a context token.
++   One current classification is shared by serialized checked callers. *)
++datatype namespace_receipt = NamespaceReceipt of (string * thm) list
++fun namespace_thms (NamespaceReceipt theorems) = theorems
++
++local
++  type value = PolyML.NameSpace.Values.value
++  val current = ref (NONE :
++    ((string * value) list * string list) option)
++  val receipt_lock = Lock.new "mlThmData checked namespace receipt"
++  fun same_values (("it", _) :: xs, ys) = same_values (xs, ys)
++    | same_values (xs, ("it", _) :: ys) = same_values (xs, ys)
++    | same_values ([], []) = true
++    | same_values ((name, value) :: xs, (name', value') :: ys) =
++        name = name' andalso PolyML.pointerEq (value, value') andalso
++        same_values (xs, ys)
++    | same_values _ = false
++  fun materialize names =
++    case thml_of_sml names of
++        SOME theorems => combine (names, theorems)
++      | NONE => List.mapPartial thm_of_sml names
++in
++fun capture_namespace_checked () =
++  let
++    val before_values = #allVal PolyML.globalNameSpace ()
++    val previous = Lock.synchronized receipt_lock (fn () => !current)
++    val names = case previous of
++        SOME (values, saved) =>
++          if same_values (values, before_values) then saved
++          else thm_value_names before_values
++      | NONE => thm_value_names before_values
++    (* Fixity and structure bindings can change compilation without changing
++       value metadata. Keep the original bulk/fallback resolution each time. *)
++    val theorems = materialize names
++    val after_values = #allVal PolyML.globalNameSpace ()
++    val _ = if same_values (before_values, after_values) then ()
++      else raise ERR "capture_namespace_checked"
++        "namespace changed during checked capture"
++    (* A failed conversion or fence leaves the prior receipt untouched. *)
++    val _ = Lock.synchronized receipt_lock
++      (fn () => current := SOME (before_values, names))
++  in NamespaceReceipt theorems end
++end
++
+ fun safe_namespace_thms () =
+   let
+     val l0 = #allVal (PolyML.globalNameSpace) ()
+diff --git a/src/AI/machine_learning/selftest.sml b/src/AI/machine_learning/selftest.sml
+index 19e1e2ee67..238b1ce35b 100644
+--- a/src/AI/machine_learning/selftest.sml
++++ b/src/AI/machine_learning/selftest.sml
+@@ -386,8 +386,11 @@ local
+           val _ = sml_thm_glob := prior
+           val _ = sml_thml_glob := []
+           val actual = mlThmData.unsafe_namespace_thms ()
++          val checked = mlThmData.namespace_thms
++            (mlThmData.capture_namespace_checked ())
+         in
+           if same_thms (expected, actual) andalso
++             same_thms (expected, checked) andalso
+              PolyML.pointerEq (expected_one, !sml_thm_glob) andalso
+              same_list (expected_many, !sml_thml_glob)
+           then () else raise Fail label
+@@ -403,6 +406,13 @@ local
+           else raise Fail "could not restore extraction fixity"
+   val _ = if quse_string "val task09_fallback_theorem = boolTheory.TRUTH"
+           then () else raise Fail "fallback theorem fixture failed"
++  val _ = check "checked namespace before theorem fixity differs"
++  val _ = if quse_string "infix 4 task09_fallback_theorem" then ()
++          else raise Fail "could not install theorem fixity"
++  val _ = check "checked namespace after theorem fixity differs"
++  val _ = if quse_string "nonfix task09_fallback_theorem" then ()
++          else raise Fail "could not restore theorem fixity"
++  val _ = check "checked namespace after restored theorem fixity differs"
+   val theorem = case #lookupVal PolyML.globalNameSpace
+                        "task09_fallback_theorem" of
+       SOME value => value
+diff --git a/src/holyhammer/holyHammer.sml b/src/holyhammer/holyHammer.sml
+index e1cbac93ba..c21f5df17f 100644
+--- a/src/holyhammer/holyHammer.sml
++++ b/src/holyhammer/holyHammer.sml
+@@ -280,17 +280,10 @@ fun same_mash_bindings ([], []) = true
+       same_mash_bindings (xs, ys)
+   | same_mash_bindings _ = false
+ 
+-(* The compiler may replace `it` while evaluating the theorem namespace.
+-   Every other value binding must remain identical during a shared check. *)
+-fun same_namespace_values (("it", _) :: xs, ys) =
+-      same_namespace_values (xs,ys)
+-  | same_namespace_values (xs, ("it", _) :: ys) =
+-      same_namespace_values (xs,ys)
+-  | same_namespace_values ([],[]) = true
+-  | same_namespace_values ((a,x)::xs,(b,y)::ys) =
+-      a = b andalso PolyML.pointerEq (x,y) andalso
+-      same_namespace_values (xs,ys)
+-  | same_namespace_values _ = false
++(* Checked capture reuses only exact theorem-name classification. Every
++   call enumerates/fences the current SML values and resolves theorem names. *)
++fun current_namespace_thms () =
++  mlThmData.namespace_thms (mlThmData.capture_namespace_checked ())
+ 
+ (* Synthetic namespace names cannot be distinguished from a real theory or
+    DB-only binding using the same prefix. Reject both before capturing. *)
+@@ -347,7 +340,7 @@ fun public_pool snapshot =
+         SOME (thy ^ "Theory." ^ name) else NONE) database
+     val namespace = map (fn (name, _) =>
+       mlThmData.namespace_tag ^ "Theory." ^ name)
+-      (mlThmData.unsafe_namespace_thms ())
++      (current_namespace_thms ())
+   in saved @ namespace end
+ 
+ (* This inventory belongs to one existing MaSh view. It retains the original
+@@ -363,7 +356,7 @@ fun mepo_view_with seed =
+     val snapshot = Context.snapshot ()
+     val generation = Context.mutation_serial ()
+     val _ = check_reserved_namespace snapshot
+-    val namespace = mlThmData.unsafe_namespace_thms ()
++    val namespace = current_namespace_thms ()
+     val current = Theory.current_theory_in snapshot
+     fun freshness_against current_namespace =
+       if PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+@@ -372,7 +365,7 @@ fun mepo_view_with seed =
+       else raise ERR "select_mepo" "captured theorem inventory is stale"
+     fun freshness () =
+       if PolyML.pointerEq (snapshot, Context.snapshot ()) then
+-        freshness_against (mlThmData.unsafe_namespace_thms ())
++        freshness_against (current_namespace_thms ())
+       else raise ERR "select_mepo" "captured theorem inventory is stale"
+     fun build () =
+       let
+@@ -599,7 +592,7 @@ val previous_mash : mash_view option ref = ref NONE
+ 
+ fun mash_current ({snapshot, namespace, ...} : mash_view) =
+   PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+-  same_mash_bindings (namespace, mlThmData.unsafe_namespace_thms ()) andalso
++  same_mash_bindings (namespace, current_namespace_thms ()) andalso
+   PolyML.pointerEq (snapshot, Context.snapshot ())
+ fun mash_fresh view = if mash_current view then () else
+   raise ERR "mash" "captured theorem inventory is stale"
+@@ -632,10 +625,10 @@ fun mash_initialize_fresh (file : file_restore option) acquire =
+     let
+       val snapshot = Context.snapshot ()
+       val generation = Context.mutation_serial ()
+-      val namespace = mlThmData.unsafe_namespace_thms ()
++      val namespace = current_namespace_thms ()
+       fun check () =
+         if PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+-           same_mash_bindings (namespace, mlThmData.unsafe_namespace_thms ())
++           same_mash_bindings (namespace, current_namespace_thms ())
+            andalso PolyML.pointerEq (snapshot, Context.snapshot ()) then ()
+         else raise ERR "mash_initialize" "captured theorem inventory is stale"
+       val current = Theory.current_theory_in snapshot
+@@ -835,20 +828,17 @@ fun prepare_current full_none goal counts =
+     val empty_snapshot = if Option.isSome view orelse
+         Option.isSome direct orelse Option.isSome mepo orelse
+         Option.isSome names_view then NONE else
+-        SOME (Context.snapshot (), mlThmData.unsafe_namespace_thms ())
++        SOME (Context.snapshot (), current_namespace_thms ())
+     fun shared_freshness ({snapshot,namespace,...} : mash_view) mepo_against =
+       let
+         val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) then ()
+           else raise ERR "mash" "captured theorem inventory is stale"
+-        val before_values = #allVal PolyML.globalNameSpace ()
+-        val current_namespace = mlThmData.unsafe_namespace_thms ()
++        val current_namespace = current_namespace_thms ()
+         val _ = if same_mash_bindings (namespace,current_namespace) andalso
+                    PolyML.pointerEq (snapshot,Context.snapshot ()) then ()
+           else raise ERR "mash" "captured theorem inventory is stale"
+         val _ = mepo_against current_namespace
+-        val after_values = #allVal PolyML.globalNameSpace ()
+-        val _ = if same_namespace_values (before_values,after_values) andalso
+-                   PolyML.pointerEq (snapshot,Context.snapshot ()) then ()
++        val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) then ()
+           else raise ERR "select_current" "captured context is stale"
+       in () end
+     fun freshness () =
+@@ -861,7 +851,7 @@ fun prepare_current full_none goal counts =
+        case names_view of NONE => () | SOME (_, _, fresh) => fresh ();
+        case empty_snapshot of NONE => () | SOME (snapshot, namespace) =>
+          if PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+-            same_mash_bindings (namespace, mlThmData.unsafe_namespace_thms ())
++            same_mash_bindings (namespace, current_namespace_thms ())
+          then () else raise ERR "select_current" "captured context is stale")
+     fun pool () = case view of
+         SOME value => #pool value
+diff --git a/src/holyhammer/selection-namespace-test/during-check.sml b/src/holyhammer/selection-namespace-test/during-check.sml
+index 96413af854..3a8a9cb74b 100644
+--- a/src/holyhammer/selection-namespace-test/during-check.sml
++++ b/src/holyhammer/selection-namespace-test/during-check.sml
+@@ -1,5 +1,5 @@
+-(* The isolated test runner adds NamespaceMutationHook to its private copy of
+-   mlThmData, immediately after it enumerates theorem-valued bindings. *)
++(* The runner instruments only its staged checked capture. Hooks run after
++   materialization and before the final live namespace fence, also on hits. *)
+ val _ = load "holyHammer"
+ val _ = load "testutils"
+ open HolKernel boolLib testutils
+@@ -22,3 +22,134 @@ val _ = if !invoked andalso (case result of Exn.Exn Interrupt => raise Interrupt
+ val _ = #enterVal global ("task18_during_first",first)
+ val _ = tprint "mixed selection accepts restored binding after failed check"
+ val _ = (holyHammer.selection_check selection; OK ())
++
++fun expect label truth = (tprint label;
++  if truth then OK () else die ("FAILED: " ^ label))
++val _ = let
++  val _ = mlThmData.capture_namespace_checked ()
++  val initial_classes = !NamespaceMutationHook.classifications
++  val initial_captures = !NamespaceMutationHook.captures
++  val initial_materializations = !NamespaceMutationHook.materializations
++  val initial_enumerations = !NamespaceMutationHook.enumerations
++  val escaped = holyHammer.select_current ([],boolSyntax.T) [("mesh",8)]
++  val names = #3 (hd (holyHammer.selection_rankings escaped))
++  val _ = holyHammer.selection_check escaped
++  val _ = holyHammer.selection_resolve escaped names
++  val captures = !NamespaceMutationHook.captures - initial_captures
++  val classifications =
++    !NamespaceMutationHook.classifications - initial_classes
++  val materializations =
++    !NamespaceMutationHook.materializations - initial_materializations
++  val enumerations =
++    !NamespaceMutationHook.enumerations - initial_enumerations
++  val _ = expect "stable metadata hits classification receipt across APIs"
++    (captures > 0 andalso classifications = 0)
++  val _ = expect "each checked capture still resolves and enumerates twice"
++    (materializations = captures andalso enumerations = 2 * captures)
++  val _ = print ("checked receipt counters: captures=" ^ Int.toString captures ^
++    " classifications=" ^ Int.toString classifications ^
++    " materializations=" ^ Int.toString materializations ^
++    " enumerations=" ^ Int.toString enumerations ^ "\n")
++  in () end
++
++fun rejects action = case Exn.capture action () of
++    Exn.Exn Interrupt => raise Interrupt
++  | Exn.Exn _ => true | Exn.Res _ => false
++fun mutation_during label call =
++  let
++    val escaped = holyHammer.select_current ([],boolSyntax.T) [("mesh",8)]
++    val fired = ref false
++    val _ = NamespaceMutationHook.after_enumeration := (fn () =>
++      (NamespaceMutationHook.after_enumeration := (fn () => ());
++       fired := true; #enterVal global ("task18_during_first",other)))
++    val result = Exn.capture (fn () => rejects (fn () => call escaped)) ()
++    val _ = NamespaceMutationHook.after_enumeration := (fn () => ())
++    val _ = #enterVal global ("task18_during_first",first)
++    val _ = expect (label ^ " rejects mutation inside checked capture")
++      (!fired andalso Exn.release result)
++    val _ = holyHammer.selection_check escaped
++  in () end
++val _ = mutation_during "select_current" (fn _ =>
++  ignore (holyHammer.select_current ([],boolSyntax.T) [("mesh",8)]))
++val _ = mutation_during "selection_rankings" (fn escaped =>
++  ignore (holyHammer.selection_rankings escaped))
++val _ = mutation_during "selection_check" holyHammer.selection_check
++val _ = mutation_during "selection_resolve" (fn escaped =>
++  ignore (holyHammer.selection_resolve escaped []))
++
++val _ = let
++  val _ = mlThmData.capture_namespace_checked ()
++  val _ = #enterVal global ("task18_pending_receipt",other)
++  val _ = NamespaceMutationHook.after_enumeration := (fn () =>
++    (NamespaceMutationHook.after_enumeration := (fn () => ());
++     #enterVal global ("task18_during_first",other)))
++  val failed = rejects (fn () => ignore
++    (mlThmData.capture_namespace_checked ()))
++  val _ = #enterVal global ("task18_during_first",first)
++  val _ = PolyML.Compiler.forgetValue "task18_pending_receipt"
++  val failed_classes = !NamespaceMutationHook.classifications
++  val _ = mlThmData.capture_namespace_checked ()
++  val _ = expect "failed changed capture never replaces prior receipt"
++    (failed andalso !NamespaceMutationHook.classifications = failed_classes)
++  in () end
++
++(* Change the compiler's qualified assignment target while leaving all value
++   metadata untouched. The checked API must still execute legacy resolution.
++   Restore the reserved structure even when either resolution raises. *)
++structure CheckedReceiptScratch = struct
++  open smlExecute
++  val sml_thml_glob = ref ([] : Thm.thm list)
++end
++val _ = let
++  val original = valOf (#lookupStruct global "smlExecute")
++  val replacement = valOf (#lookupStruct global "CheckedReceiptScratch")
++  val saved_many = !smlExecute.sml_thml_glob
++  fun outcome f = case Exn.capture f () of
++      Exn.Res thms => SOME (map #1 thms)
++    | Exn.Exn Interrupt => raise Interrupt
++    | Exn.Exn error => SOME ["exception:" ^ General.exnName error]
++  fun exercise () =
++    let
++      val baseline = SOME (map #1 (mlThmData.namespace_thms
++        (mlThmData.capture_namespace_checked ())))
++      val _ = #enterStruct global ("smlExecute",replacement)
++      val _ = smlExecute.sml_thml_glob := []
++      val expected = outcome mlThmData.unsafe_namespace_thms
++      val _ = smlExecute.sml_thml_glob := []
++      val actual = outcome (fn () => mlThmData.namespace_thms
++        (mlThmData.capture_namespace_checked ()))
++    in expect "checked materialization observes current structure bindings"
++      (expected <> baseline andalso expected = actual) end
++  val result = Exn.capture exercise ()
++  val _ = #enterStruct global ("smlExecute",original)
++  val _ = smlExecute.sml_thml_glob := saved_many
++  val _ = Exn.release result
++  in () end
++
++structure CheckedReceiptTypeAlias = struct type thm = int end
++val _ = let
++  val original_structure = valOf (#lookupStruct global "Thm")
++  val alias_structure = valOf (#lookupStruct global "CheckedReceiptTypeAlias")
++  val original_type = valOf (#lookupType global "thm")
++  val alias_type = valOf (#lookupType global "int")
++  fun same_thms (left, right) = ListPair.allEq
++    (fn ((a,x),(b,y)) => a=b andalso PolyML.pointerEq (x,y)) (left,right)
++  fun exercise () =
++    let
++      val _ = mlThmData.capture_namespace_checked ()
++      val names = smlExecute.thm_value_names (#allVal global ())
++      val classes = !NamespaceMutationHook.classifications
++      val _ = #enterStruct global ("Thm",alias_structure)
++      val _ = #enterType global ("thm",alias_type)
++      val changed_names = smlExecute.thm_value_names (#allVal global ())
++      val expected = mlThmData.unsafe_namespace_thms ()
++      val actual = mlThmData.namespace_thms
++        (mlThmData.capture_namespace_checked ())
++    in expect "type and structure aliases preserve exact value classification"
++      (names = changed_names andalso same_thms (expected,actual) andalso
++       !NamespaceMutationHook.classifications = classes) end
++  val result = Exn.capture exercise ()
++  val _ = #enterStruct global ("Thm",original_structure)
++  val _ = #enterType global ("thm",original_type)
++  val _ = Exn.release result
++  in () end
+diff --git a/src/holyhammer/selection-namespace-test/run.sh b/src/holyhammer/selection-namespace-test/run.sh
+index 7ff1eeea87..3a5cc52bf5 100755
+--- a/src/holyhammer/selection-namespace-test/run.sh
++++ b/src/holyhammer/selection-namespace-test/run.sh
+@@ -7,7 +7,14 @@ repo=$(CDPATH= cd -- "$source_dir/../.." && pwd)
+ HOLDIR=${HOLDIR:-$repo}
+ export HOLDIR
+ stage=$(mktemp -d "${TMPDIR:-/tmp}/hh-selection-namespace.XXXXXXXX")
+-trap 'rm -rf "$stage"' 0
++cleanup () {
++  if [ "${HH_SELECTION_KEEP:-0}" = 1 ]; then
++    printf 'Retained selection stage: %s\n' "$stage"
++  else
++    rm -rf "$stage"
++  fi
++}
++trap cleanup 0
+ trap 'exit 129' HUP
+ trap 'exit 130' INT
+ trap 'exit 143' TERM
+@@ -17,40 +24,73 @@ cp "$source_dir/holyHammer.sig" "$source_dir/holyHammer.sml" \
+    "$source_dir/hhMesh.sig" "$source_dir/hhMesh.sml" "$stage/"
+ cp "$here/selftest.sml" "$stage/NamespaceSelection.sml"
+ cp "$here/during-check.sml" "$stage/DuringCheck.sml"
++cp "$repo/src/AI/machine_learning/mlThmData.sig" \
++   "$repo/src/AI/machine_learning/mlThmData.sml" "$stage/"
++# Run the actual namespace/fallback section without unrelated ML training.
++python3 - "$repo/src/AI/machine_learning/selftest.sml" "$stage" <<'PY'
++import pathlib, sys
++source = pathlib.Path(sys.argv[1]).read_text()
++anchor = '(* The malformed namespace binding is installed only at the end'
++assert source.count(anchor) == 1
++unit = 'open HolKernel boolLib\n' + source[source.index(anchor):]
++pathlib.Path(sys.argv[2], 'NamespaceUnit.sml').write_text(unit)
++PY
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer
+ holyHammer.uo: hhMesh.uo
+ NamespaceSelection.uo: holyHammer.uo
++NamespaceUnit.uo: mlThmData.uo
+ MAKE
+-(cd "$stage" && "$HOLDIR/bin/Holmake" holyHammer.uo NamespaceSelection.uo &&
+-  "$HOLDIR/bin/hol" --gcthreads=1 run \
+-    "--holstate=$HOLDIR/bin/hol.state" NamespaceSelection.uo)
++(cd "$stage" && "$HOLDIR/bin/Holmake" --holdir="$HOLDIR" \
++  --holstate="$HOLDIR/bin/hol.state" --no_prereqs \
++  holyHammer.uo NamespaceSelection.uo NamespaceUnit.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
++    "--holstate=$HOLDIR/bin/hol.state" NamespaceUnit.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
++    "--holstate=$HOLDIR/bin/hol.state" mlThmData.uo NamespaceSelection.uo)
+ 
+-# Inject only into a staged source copy, never into the production API.
+-cp "$repo/src/AI/machine_learning/mlThmData.sig" \
+-   "$repo/src/AI/machine_learning/mlThmData.sml" "$stage/"
++# Inject counters/failure hooks only into a private checked capture copy.
++cp "$stage/mlThmData.sml" "$stage/mlThmData-uninstrumented.sml"
+ python3 - "$stage/mlThmData.sml" <<'PY'
+ import pathlib, sys
+ path = pathlib.Path(sys.argv[1])
+ text = path.read_text()
+-text = ('structure NamespaceMutationHook = struct\n'
+-        '  val after_enumeration = ref (fn () => ())\nend\n\n') + text
+-old = '''  in
+-    case thml_of_sml l1 of
+-      SOME l2 => combine (l1,l2)
+-    | NONE => List.mapPartial thm_of_sml l1
+-  end'''
+-new = '''  in
+-    let val result = case thml_of_sml l1 of
+-          SOME l2 => combine (l1,l2)
+-        | NONE => List.mapPartial thm_of_sml l1
+-        val _ = (!NamespaceMutationHook.after_enumeration) ()
+-    in result end
+-  end'''
+-if text.count(old) != 1:
+-    raise SystemExit('cannot instrument theorem namespace enumeration')
+-path.write_text(text.replace(old, new, 1))
++text = ('''structure NamespaceMutationHook = struct
++  val after_enumeration = ref (fn () => ())
++  val captures = ref 0
++  val classifications = ref 0
++  val materializations = ref 0
++  val enumerations = ref 0
++end
++
++''') + text
++old = 'fun capture_namespace_checked () =\n  let\n'
++assert text.count(old) == 1
++text = text.replace(old, old +
++    '    val _ = NamespaceMutationHook.captures :=\n'
++    '      !NamespaceMutationHook.captures + 1\n')
++old = 'thm_value_names before_values'
++assert text.count(old) == 2
++text = text.replace(old,
++    '(NamespaceMutationHook.classifications :=\n'
++    '             !NamespaceMutationHook.classifications + 1;\n'
++    '           thm_value_names before_values)')
++old = '    val theorems = materialize names\n'
++assert text.count(old) == 1
++text = text.replace(old,
++    '    val _ = NamespaceMutationHook.materializations :=\n'
++    '      !NamespaceMutationHook.materializations + 1\n' + old +
++    '    val _ = (!NamespaceMutationHook.after_enumeration) ()\n')
++for name in ['before_values', 'after_values']:
++    old = '    val ' + name + ' = #allVal PolyML.globalNameSpace ()\n'
++    assert text.count(old) == 1
++    text = text.replace(old,
++        '    val _ = NamespaceMutationHook.enumerations :=\n'
++        '      !NamespaceMutationHook.enumerations + 1\n' + old)
++path.write_text(text)
+ PY
+-(cd "$stage" && "$HOLDIR/bin/Holmake" mlThmData.uo holyHammer.uo &&
+-  "$HOLDIR/bin/hol" --gcthreads=1 run \
++(cd "$stage" && "$HOLDIR/bin/Holmake" --holdir="$HOLDIR" \
++  --holstate="$HOLDIR/bin/hol.state" --no_prereqs \
++  mlThmData.uo holyHammer.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
+     "--holstate=$HOLDIR/bin/hol.state" mlThmData.uo DuringCheck.sml)
+diff --git a/src/holyhammer/selection-namespace-test/selftest.sml b/src/holyhammer/selection-namespace-test/selftest.sml
+index 8ac1a4bc4f..b9e26de2e5 100644
+--- a/src/holyhammer/selection-namespace-test/selftest.sml
++++ b/src/holyhammer/selection-namespace-test/selftest.sml
+@@ -31,3 +31,74 @@ val _ = if rejected (fn () => holyHammer.selection_check selection)
+ val _ = PolyML.Compiler.forgetValue "task18_selection_added"
+ val _ = tprint "mixed selection accepts restored namespace"
+ val _ = (holyHammer.selection_check selection; OK ())
++
++(* The captured selection escapes before each independent public call. Raw
++   mutation must reject all three consumers; a new capture sees the change. *)
++fun expect label truth = (tprint label;
++  if truth then OK () else die ("FAILED: " ^ label))
++fun capture () = holyHammer.select_current ([],boolSyntax.T)
++  [("mesh",8),("none",0)]
++fun pool selection = #3 (List.nth
++  (holyHammer.selection_rankings selection,1))
++fun contains short selection = List.exists
++  (fn name => name = mlThmData.namespace_tag ^ "Theory." ^ short)
++  (pool selection)
++fun reject_consumers captured =
++  rejected (fn () => ignore (holyHammer.selection_rankings captured)) andalso
++  rejected (fn () => holyHammer.selection_check captured) andalso
++  rejected (fn () => ignore (holyHammer.selection_resolve captured []))
++fun restore_first () = #enterVal global ("task18_selection_first",first_value)
++fun mutation_case label mutate restore wanted =
++  let
++    val captured = capture ()
++    fun exercise () =
++      let
++        val _ = mutate ()
++        val _ = expect (label ^ " rejects escaped rank/check/resolve")
++          (reject_consumers captured)
++        val fresh = capture ()
++        val _ = holyHammer.selection_check fresh
++        val _ = expect (label ^ " fresh public capture sees exact namespace")
++          (wanted fresh)
++      in () end
++    val outcome = Exn.capture exercise ()
++    val _ = restore ()
++    val _ = Exn.release outcome
++    val _ = holyHammer.selection_check captured
++  in () end
++val _ = mutation_case "theorem rebinding"
++  (fn () => #enterVal global ("task18_selection_first",other_value))
++  restore_first (contains "task18_selection_first")
++val _ = mutation_case "theorem deletion"
++  (fn () => PolyML.Compiler.forgetValue "task18_selection_first")
++  restore_first (not o contains "task18_selection_first")
++val _ = mutation_case "theorem addition"
++  (fn () => #enterVal global ("task18_selection_new",other_value))
++  (fn () => PolyML.Compiler.forgetValue "task18_selection_new")
++  (contains "task18_selection_new")
++val _ = let
++  val captured = capture ()
++  val _ = #enterVal global ("task18_selection_ordinary",first_value)
++  val _ = #enterVal global ("task18_selection_ordinary",other_value)
++  val _ = PolyML.Compiler.forgetValue "task18_selection_ordinary"
++  (* Exact restoration is accepted, matching the original freshness policy. *)
++  val _ = holyHammer.selection_check captured
++  val _ = expect "identical namespace restoration accepts escaped selection"
++    (not (null (holyHammer.selection_rankings captured)))
++  val _ = expect "escaped selection resolves its current checked premises"
++    (let val names = #3 (hd (holyHammer.selection_rankings captured))
++     in map #1 (holyHammer.selection_resolve captured names) = names end)
++  in () end
++
++val _ = let
++  val captured = capture ()
++  val ordinary = valOf (#lookupVal global "first_value")
++  val _ = #enterVal global ("task18_selection_non_theorem",ordinary)
++  val result = Exn.capture (fn () =>
++    (holyHammer.selection_check captured;
++     ignore (holyHammer.selection_rankings captured);
++     ignore (holyHammer.selection_resolve captured []))) ()
++  val _ = PolyML.Compiler.forgetValue "task18_selection_non_theorem"
++  val _ = Exn.release result
++  in expect "benign non-theorem addition refreshes the checked receipt" true
++  end

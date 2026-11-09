@@ -1,0 +1,57 @@
+{
+  "parent": "de95f9e463c559e8494e999fc0b1506cfbe14c0b",
+  "repairs": [
+    "12bcb1913caeb6ca8090136e4b2ceeaca79a39ce",
+    "fa5757894d1f6f10f1678b6cf863b4ad8454cb13",
+    "8e5ed242b5"
+  ],
+  "files": {
+    "src/AI/machine_learning/mlThmData.sig": {
+      "before": "bb1c2763b71e299e9d7d3e7080efbf52c2f29df3c32fd5bf736706bf0d9166cb",
+      "after": "6bbe06348d47b87a092b4e06972e45320c71d77238404f2dabf8430d35973319"
+    },
+    "src/AI/machine_learning/mlThmData.sml": {
+      "before": "c4c0b893359172f9e0d63b116627376f54256a3c4e761104e226f6dc57ddf7bd",
+      "after": "8c8136e92d459bb300683c784a7edae45dffb5e218a5a2226fc533f3b3c36fd7"
+    },
+    "src/AI/machine_learning/selftest.sml": {
+      "before": "8cbd9645348266c649eb00878a153a88b2768039aff8c0295c3fd5a8f27fd3eb",
+      "after": "b7560f419a7bd8e5864cd60cac1417018f90b20dab23d6f6fc27f9873218f6fe"
+    },
+    "src/holyhammer/delta-codec-test/checked-identity-inject.py": {
+      "before": "569453144d71de88af776cb5a16e21e370527eef2643ca59096742dc98ba8139",
+      "after": "67993b04c0f850b1229db07240e253fcd91d6e6fee92c64ec8f5908eadcbc19d"
+    },
+    "src/holyhammer/delta-codec-test/run.sh": {
+      "before": "84d580b44c9d4baeff58296809ecece74134f6fe90a23b9d5966ce4cfecd0f9e",
+      "after": "f8255d1d4af89c7496448219fc18d88cff899bbdd8601c8a2668a43f23e3fa40"
+    },
+    "src/holyhammer/delta-codec-test/selftest.sml": {
+      "before": "36b3978379576d318d9830cf8b5d96ef59a5c13e5165da6aa668b5d0607565f8",
+      "after": "9e27e594f085bf313f3f74d6d4937228672dcaea9ec37e192fb22c1dc8011ea7"
+    },
+    "src/holyhammer/hhLearnDelta.sml": {
+      "before": "d0a04b9298f4a8ef6e6885abcab74a1f91d89e0e68066c43b30c2b6aec684f9b",
+      "after": "b4afffd2a778cdc8ec6d524a64a8f0042f65eb137183b2357830b219ac86d8d2"
+    },
+    "src/holyhammer/holyHammer.sml": {
+      "before": "0da8c9eec5cdb63a00979871c359da9860ada7747daf7a00fa1b0f35318ce502",
+      "after": "3bd218d0fb593fa3c5dd18a316aba496f0874de3bea24ad2576b0e37a72379d4"
+    },
+    "src/holyhammer/selection-namespace-test/during-check.sml": {
+      "before": "1d62366382ee49d4da96cf7b331ffbda4856ba532cf3644c62171fd5ed8501a8",
+      "after": "f001892e97bdc53f9a12bc25a2185f170e6cfab05f083b7c225cbeb11f7cb616"
+    },
+    "src/holyhammer/selection-namespace-test/run.sh": {
+      "before": "591dd8bb74b51b963be7d465a1d50dc7d40c362efc085fd61fbdb9c8bfdeca5d",
+      "after": "9594cc86e9ced925348cd159356f16c68a266e5c5ba792523eeb24e257da7746"
+    },
+    "src/holyhammer/selection-namespace-test/selftest.sml": {
+      "before": "40d4f8d473f43233678bdff5412a3e5cf9e290fb18e84f0c644c53581abf8c1e",
+      "after": "62a809397b116265b996ffc34c5e8c905b5208555968f5825fe243574bc73c00"
+    }
+  },
+  "resolution": "Only codec selftest append overlapped: preserve both sets of assertions; other patches applied normally. run.sh retains recipe executable mode.",
+  "performance_acceptance": false,
+  "patch_sha256": "296d3e18148c244a2f6df6820b67834d6f12e78cf67bb011c4436336c5d63874"
+}

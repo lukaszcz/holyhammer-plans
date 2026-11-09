@@ -1,0 +1,418 @@
+diff --git a/src/holyhammer/delta-codec-test/checked-identity-inject.py b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+index c385981143..fb487f9eb7 100644
+--- a/src/holyhammer/delta-codec-test/checked-identity-inject.py
++++ b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+@@ -8,6 +8,7 @@ def inject(source):
+ 
+     globals = '''val test_identity_room = ref (NONE : int option)
+ val test_identity_work_limit = ref (NONE : int option)
++val test_identity_rank_cut = ref 0
+ val test_identity_seal_on_publish = ref false
+ val test_identity_stamp_cut = ref false
+ val test_identity_owner_cut = ref false
+@@ -42,10 +43,11 @@ val test_identity_report = ref
+              (!test_identity_probe) "materializer-cleared";
+              release meter (128+16*node_count+16*cache_count);
+              test_identity_view_refunded:=true))''')
+-    replace('''      compare=fn(i,j)=>codec_string_compare(text i,text j),''',
+-            '''      compare=fn(i,j)=>
+-        ((!test_identity_probe) "compare";
+-         codec_string_compare(text i,text j)),''')
++    replace('''      compare=fn(i,j)=>((!codec_compare_steps) ();
++        Int.compare(Vector.sub(ranks,i),Vector.sub(ranks,j))),''',
++            '''      compare=fn(i,j)=>((!test_identity_probe) "compare";
++        (!codec_compare_steps) ();
++        Int.compare(Vector.sub(ranks,i),Vector.sub(ranks,j))),''')
+     replace('''      val row_owned=ref 0''',
+             '''      val row_owned=ref 0
+       val test_materializer_closed=ref false
+@@ -54,9 +56,18 @@ val test_identity_report = ref
+             '''      val _=Option.app (fn _=>
+         (#close view ();test_materializer_closed:=true;
+          (!test_identity_probe) "materializer-closed")) compact''')
+-    replace('(release meter charge;owned:=false))',
+-            '(release meter charge;owned:=false;'
++    replace('(release meter (!charge);charge:=0;owned:=false))',
++            '(release meter (!charge);charge:=0;owned:=false;'
+             '(!test_identity_probe) "factory-refunded"))')
++    replace('            val values=canonical_ranks meter arena view',
++            '            val _=(!test_identity_probe) "ranks-before"\n            val values=canonical_ranks meter arena view\n            val _=(!test_identity_probe) "ranks-derived"')
++    replace('               charge:= !charge-sorting_charge)) end) compact',
++            '               charge:= !charge-sorting_charge;\n               (!test_identity_probe) "ranks-refunded")) end) compact')
++    replace('      fun tick ()=step meter ()',
++            '      fun tick ()=((!test_identity_probe) "rank-step";\n'
++            '        step meter ())')
++    replace('            val _=(!test_identity_probe) "ranks-before"',
++            '            val _=(!test_identity_probe) "ranks-before"\n            val _=case !test_identity_rank_cut of\n                1=>test_identity_seal meter\n              | 2=>comparison_budget:=SOME(ref 200000000)\n              | 3=>(case !scan_budget of NONE=>raise Fail "missing scan"\n                  | SOME {used,limit,...}=>limit:= !used)\n              | _=>()')
+     start=source.index('      fun prepare_with compact_allowed')
+     stop=source.index('      fun prepare meter arena=',start)
+     prefix,body,suffix=source[:start],source[start:stop],source[stop:]
+@@ -81,7 +92,8 @@ val test_identity_report = ref
+               | SOME mode=>let
+                   val Meter {scratch,...}=meter
+                   val held_before= !scratch
+-                  val owned=factory_charge+ #storage_fee view
++                  val CheckedTextMode {charge,...}=mode
++                  val owned= !charge+ #storage_fee view
+                   val _=ignore(Exn.capture (close_checked meter) mode)
+                   val _=ignore(Exn.capture (#close view) ())
+                 in test_identity_cleanups:=
+@@ -89,10 +101,12 @@ val test_identity_report = ref
+              Exn.reraise error)''',1)
+     source=prefix+body+suffix
+     replace('''      val compact_owner=Option.map
+-        (fn _=>checked_identity_owner meter ctx (#current proofs) arena view)
++        (fn mode=>checked_identity_owner meter ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) arena view)
+         compact''',
+             '''      val compact_owner=Option.map
+-        (fn _=>checked_identity_owner meter ctx (#current proofs) arena view)
++        (fn mode=>checked_identity_owner meter ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) arena view)
+         compact
+       val _=if is_compact andalso !test_identity_owner_cut then
+         V2Syntax.test_identity_seal meter else ()
+@@ -120,7 +134,8 @@ val test_identity_report = ref
+               val held_before= !scratch
+               val owned=(if !test_identity_view_refunded then 0 else
+                 #storage_fee view)+8192+
+-                V2Syntax.checked_text_charge arena+ !row_owned
++                V2Syntax.checked_text_charge arena+
++                V2Syntax.checked_rank_charge arena+ !row_owned
+               val _=ignore(Exn.capture (#close view) ())
+               val _=ignore(Exn.capture (V2Syntax.close_checked meter) mode)''')
+     replace('''              val _=row_owned:=0
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 2fe1cd8827..a3032a7baa 100644
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -1372,6 +1372,10 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_compact_materializer : string -> bool
+   val test_neutral_type_nodes : string -> bool
+   val test_checked_factory_refund : unit -> bool
++  val test_checked_rank_order : string list -> bool
++  val test_checked_rank_debit : (unit -> 'a) -> 'a * int * int
++  val test_checked_rank_budget : (unit -> 'a) -> 'a
++  val test_checked_rank_guard : int -> (unit -> 'a) -> 'a
+   val test_compact_symbol_eviction : (unit -> 'a) -> 'a * int
+   val test_v2_aggregate_limits : bool -> bool
+   val test_scan_limit : int -> IntInf.int
+@@ -2609,11 +2613,12 @@ in result end
+ fun test_checked_factory_refund () = let
+   fun one count=let
+     val meter as V.Meter {scratch,...}=V.new_meter ()
+-    val charge=8192+32+8*count
++    val charge=8192+4*(32+8*count)
+     val admitted=V.optional_cells meter (charge-32) 1
+     val held= !scratch=charge
+     val owned=ref true
+-    val mode=V.CheckedTextMode {charge=charge,owned=owned}
++    val mode=V.CheckedTextMode
++      {charge=ref charge,owned=owned,ranks=ref NONE}
+     val old_probe= !test_identity_probe
+     val queued=ref false
+     val _=test_identity_probe:=(fn event=>
+@@ -4332,6 +4337,47 @@ type checked_identity_stats =
+ fun test_checked_identity_last () = !test_identity_report
+ fun test_checked_identity_probe probe = test_identity_probe:=probe
+ val test_checked_identity_key = identity_from_text
++fun test_checked_rank_debit action =
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original=>let
++      val old_bytes= !codec_compare_bytes
++      val old_steps= !codec_compare_steps
++      val bytes=ref 0 and steps=ref 0
++      val _=codec_compare_bytes:=(fn n=>bytes:= !bytes+n)
++      val _=codec_compare_steps:=(fn()=>steps:= !steps+1)
++      val result=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++        (fn _=>action()))()
++      val _=codec_compare_bytes:=old_bytes
++      val _=codec_compare_steps:=old_steps
++    in (Exn.release result,!steps,!bytes) end)
++fun test_checked_rank_order values =
++  codec_guard Codec.limit (fn()=>let
++    val texts=Vector.fromList values
++    val count=Vector.length texts
++    val meter as Codec.V2Syntax.Meter {scratch,peak,...}=
++      Codec.V2Syntax.new_meter()
++    val fee=3*(32+8*count)
++    val _=Codec.V2Syntax.reserve meter fee
++    val ranks=Codec.V2Syntax.canonical_text_ranks meter count
++      (fn i=>Vector.sub(texts,i))
++    fun pair i j=Int.compare(Vector.sub(ranks,i),Vector.sub(ranks,j))=
++      String.compare(Vector.sub(texts,i),Vector.sub(texts,j))
++    val exact=Vector.foldri(fn(i,_,ok)=>ok andalso
++      Vector.foldri(fn(j,_,good)=>good andalso pair i j) true texts)
++      true texts
++    val charged= !scratch=fee andalso !peak=fee
++    val _=Codec.V2Syntax.release meter fee
++  in exact andalso charged andalso !scratch=0 end) ()
++fun test_checked_rank_guard cut action =
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original=>let
++      val old= !test_identity_rank_cut
++      val _=test_identity_rank_cut:=cut
++      val result=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++        (fn _=>action()))()
++      val _=test_identity_rank_cut:=old
++    in Exn.release result end)
++fun test_checked_rank_budget action = test_checked_rank_guard 1 action
+ fun test_checked_identity_size_parity witness state =
+   codec_guard Codec.limit (fn()=>let
+     val wire=Codec.encode_v2 witness state
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 464e25501b..8a80f3dae1 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5023,10 +5023,13 @@ in !fired andalso cause andalso #chosen stats=1 andalso ci_clean stats
+ val _=check
+   "compact identity: owned failures and queued install IRQ unwind and retry"
+   (List.all (fn event=>ci_fault event 0 andalso ci_fault event 1)
+-     ["installed","emit","emitted","owner","matched","rows",
++     ["installed","emit","emitted","ranks-before","rank-step",
++      "ranks-derived","ranks-refunded","owner","matched","rows",
+       "materializer-closed","released","replayed"]
+    andalso ci_fault "installed" 2 andalso ci_fault "emit" 2
+    andalso ci_fault "emitted" 2 andalso ci_fault "owner" 2
++   andalso ci_fault "rank-step" 2 andalso ci_fault "ranks-derived" 2
++   andalso ci_fault "ranks-refunded" 2
+    andalso ci_fault "materializer-closed" 2)
+ fun ci_fence namespace = let
+   val data=cmf_simple()
+@@ -5316,4 +5319,63 @@ val _=check "neutral type collection preserves walk, order, fees and IRQ retry"
+ val _=check "checked factory refund is exact and idempotent across queued IRQ"
+   (D.test_checked_factory_refund())
+ 
++val _=check "checked ranks: exact bytes include ties, prefixes and controls"
++  (let
++    val prefix=String.implode(List.tabulate(8193,fn _=> #"a"))
++    val values=["","a","a\000","a","ab","abc","\255","\000",
++      prefix^"b",prefix,prefix^"a",prefix^"b","Aa","BB",v2c_collision]
++  in List.all D.test_checked_rank_order
++    [[],["same"],["same","same"],values,rev values] end)
++val _=check "checked ranks: strict derivation cap unwinds without fallback"
++  (let
++    val data=ci_saved()
++    val baseline= #1(ci_load false NONE (ci_saved()) v2c_second)
++    val stopped=Exn.capture(fn()=>D.test_checked_rank_budget
++      (fn()=>ci_load true NONE data v2c_second))()
++    val stats=D.test_checked_identity_last()
++    val retry= #1(ci_load true NONE data v2c_second)
++  in ci_resource "index work" stopped andalso #chosen stats=1 andalso
++    ci_clean stats andalso cmf_same_bytes retry baseline end)
++val _=check "checked ranks: optional denial precedes all derivation effects"
++  (let
++    val entered=ref false
++    val _=D.test_checked_identity_probe(fn event=>
++      if event="ranks-before" then entered:=true else ())
++    val (actual,stats)=ci_load true (SOME 0) (ci_saved()) v2c_second
++    val _=D.test_checked_identity_probe(fn _=>())
++    val expected= #1(ci_load false NONE (ci_saved()) v2c_second)
++  in not(!entered) andalso #chosen stats=0 andalso
++    cmf_same_bytes actual expected end)
++
++val _=check "checked ranks: same-owner exact order charges steps without rescans"
++  (let
++    val data=ci_saved()
++    val (stored,_)=ci_load true NONE data v2c_second
++    val keys=ci_keys(valOf(D.projection_view (#target data)
++      (D.snapshot_projection stored)))
++    val (exact,steps,bytes)=D.test_checked_rank_debit(fn()=>
++      List.all(fn a=>List.all(fn b=>D.identity_compare(a,b)=
++        String.compare(D.identity_text a,D.identity_text b)) keys) keys)
++    val key=hd keys
++    val text=String.implode(String.explode(D.identity_text key))
++    val (mixed,mixed_steps,mixed_bytes)=D.test_checked_rank_debit(fn()=>
++      D.identity_compare(key,D.test_checked_identity_key text))
++  in exact andalso steps>0 andalso bytes=0 andalso mixed=EQUAL andalso
++    mixed_steps=1 andalso mixed_bytes=size text end)
++
++fun ci_rank_guard cut reason = let
++  val data=ci_saved()
++  val baseline= #1(ci_load false NONE (ci_saved()) v2c_second)
++  val stopped=Exn.capture(fn()=>D.test_checked_rank_guard cut
++    (fn()=>ci_load true NONE data v2c_second))()
++  val stats=D.test_checked_identity_last()
++  val cold=ci_cold data
++  val retry= #1(ci_load true NONE data v2c_second)
++in ci_resource reason stopped andalso #chosen stats=1 andalso
++  ci_clean stats andalso cold andalso cmf_same_bytes retry baseline end
++val _=check "checked ranks: comparison work abort refunds and retries exactly"
++  (ci_rank_guard 2 "comparison work")
++val _=check "checked ranks: comparison scan abort refunds and retries exactly"
++  (ci_rank_guard 3 "comparison scan")
++
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 446615da2f..940d9b9d20 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -4023,14 +4023,70 @@ fun native_crc32_try meter (span as {len,...}) =
+     in () end
+     fun checked_text_charge ({bindings,documents,...}:arena) =
+       32+8*(Vector.length bindings+Vector.length documents)
+-    (* This receipt owns only the checked factory/vector reservation.
+-       Canonical strings already belong to the materializer. On success the
+-       escaping owner keeps this fee; unpublished failures refund it once. *)
+-    datatype checked_mode = CheckedTextMode of {charge:int,owned:bool ref}
+-    fun close_checked meter (CheckedTextMode {charge,owned}) =
++    fun checked_rank_charge arena = checked_text_charge arena
++    fun checked_sort_charge arena = 2*checked_rank_charge arena
++    (* Prepay the immutable text/rank vectors and both sorting arrays before
++       any optional rank work. Sorting arrays cannot escape; their fee is
++       refunded before checked rows allocate. Failure owns one masked,
++       idempotent receipt for every still-live prepaid cell. *)
++    datatype checked_mode = CheckedTextMode of
++      {charge:int ref,owned:bool ref,ranks:int vector option ref}
++    fun close_checked meter (CheckedTextMode {charge,owned,...}) =
+       Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+         (fn _=>if not(!owned) then () else
+-          (release meter charge;owned:=false))
++          (release meter (!charge);charge:=0;owned:=false))
++    fun checked_ranks (CheckedTextMode {ranks,...}) = case !ranks of
++        SOME values=>values
++      | NONE=>raise CodecFailure (Internal "unpublished checked ranks")
++    (* Exact byte order is proved once from already-rendered canonical
++       strings. Distinct source IDs with equal bytes receive the same rank.
++       Bottom-up merge sort retains two integer arrays, then reuses the
++       spare as rank workspace. No strings, hash values or owner IDs serve
++       as evidence of equality. All derivation comparisons remain metered. *)
++    fun canonical_text_ranks meter count text = let
++      fun tick ()=step meter ()
++      fun compare (i,j)=(tick();codec_string_compare(text i,text j))
++      val first=Array.tabulate(count,fn i=>(tick();i))
++      val second=Array.tabulate(count,fn _=>(tick();0))
++      fun copy source target lo hi at=if lo=hi then () else
++        (tick();Array.update(target,at,Array.sub(source,lo));
++         copy source target (lo+1) hi (at+1))
++      fun merge source target lo mid hi=let
++        fun next left right at=if left=mid then
++            copy source target right hi at
++          else if right=hi then copy source target left mid at
++          else let
++            val a=Array.sub(source,left)
++            val b=Array.sub(source,right)
++            val take_left=compare(a,b)<>GREATER
++            val _=tick()
++            val _=Array.update(target,at,if take_left then a else b)
++          in if take_left then next (left+1) right (at+1)
++             else next left (right+1) (at+1) end
++      in next lo mid lo end
++      fun passes source target width=if width>=count then (source,target)
++        else let
++          fun blocks lo=if lo>=count then () else
++            let val hi=Int.min(count,lo+2*width)
++            in merge source target lo (Int.min(count,lo+width)) hi;
++               blocks hi end
++          val _=blocks 0
++        in passes target source (2*width) end
++      val (ordered,workspace)=passes first second 1
++      fun assign position previous rank=if position=count then () else let
++        val i=Array.sub(ordered,position)
++        val next=case previous of NONE=>0 | SOME prior=>
++          if compare(prior,i)=EQUAL then rank else rank+1
++        val _=tick()
++        val _=Array.update(workspace,i,next)
++      in assign (position+1) (SOME i) next end
++      val _=assign 0 NONE 0
++    in Vector.tabulate(count,fn i=>(tick();Array.sub(workspace,i))) end
++    fun canonical_ranks meter (arena:arena) (view:materialized) = let
++      val {bindings,documents,...}=arena
++      val nd=Vector.length documents
++      fun text i=if i<nd then #document view i else #binding view (i-nd)
++    in canonical_text_ranks meter (nd+Vector.length bindings) text end
+     local
+       datatype prepared = Prepared of
+         {arena:arena,view:materialized,legacy_size:int,payload:int,meter:meter,
+@@ -4042,7 +4098,9 @@ fun native_crc32_try meter (span as {len,...}) =
+           :arena=arena
+         val count=Vector.length bindings+Vector.length documents
+         val operators=Vector.foldl (fn(Var _,n)=>n | (Oper _,n)=>n+1) 0 types
+-        val factory=8192+IntInf.fromInt(checked_text_charge arena)
++        val factory=8192+IntInf.fromInt(checked_text_charge arena)+
++          IntInf.fromInt(checked_rank_charge arena)
++        val sorting=IntInf.fromInt(checked_sort_charge arena)
+         val controls=32+8*IntInf.fromInt(Vector.length atoms)
+         val validating=controls+IntInf.fromInt(#planning_peak view ())
+         val rows=32+256*IntInf.fromInt count+controls+
+@@ -4050,10 +4108,11 @@ fun native_crc32_try meter (span as {len,...}) =
+           224*IntInf.fromInt operators+224+
+           64*IntInf.fromInt(#node_peak view ())+
+           32+128*IntInf.fromInt(#observations limits)
+-        (* The materializer is already live in scratch. Both canonical
+-           comparison and rows borrow its immutable cached strings. Keep
+-           their actual planning/row peaks; no cursor exists to reserve. *)
+-        val future=IntInf.max(validating,rows+validating)
++        (* The materializer remains live. Derivation holds sorting arrays
++           together with the planning bound; rows start only after those
++           arrays unwind and their receipt refunds. The immutable rank
++           vector stays prepaid in factory through the full row peak. *)
++        val future=IntInf.max(validating+sorting,rows+validating)
+         val Meter {scratch,...}=meter
+       in factory+future<=IntInf.fromInt(scratch_limit- !scratch) end
+     in
+@@ -4069,19 +4128,27 @@ fun native_crc32_try meter (span as {len,...}) =
+         (* The successful constructor handle is installed in this masked
+            scope before validation restores caller attributes. All failure
+            paths unwind the validation callee before returning its fees. *)
+-        val factory_charge=8192+checked_text_charge arena
++        val sorting_charge=checked_sort_charge arena
++        val factory_charge=8192+checked_text_charge arena+
++          checked_rank_charge arena+sorting_charge
+         val compact = if not compact_allowed orelse
+             not(compact_room meter arena view) then NONE
+           else if not(optional_cells meter (factory_charge-32) 1) then NONE
+           else let
+             val result=Exn.capture (fn()=>CheckedTextMode
+-              {charge=factory_charge,owned=ref true}) ()
++              {charge=ref factory_charge,owned=ref true,ranks=ref NONE}) ()
+           in case result of Exn.Res mode=>SOME mode
+             | Exn.Exn error=>
+                 (release meter factory_charge;Exn.reraise error) end
+         val outcome=Exn.capture (fn()=>
+           Thread_Attributes.with_attributes original (fn _=>let
+           val size = logical_size meter arena view
++          val _=Option.app (fn CheckedTextMode {charge,ranks,...}=>let
++            val values=canonical_ranks meter arena view
++          in Thread_Attributes.with_attributes
++            Thread_Attributes.no_interrupts (fn _=>
++              (ranks:=SOME values;release meter sorting_charge;
++               charge:= !charge-sorting_charge)) end) compact
+           (* Every comparison used the actual canonical string. Keep the
+              materializer through checked rows; its cache supplies the
+              owner's final immutable identities without another debit. *)
+@@ -4557,11 +4624,13 @@ fun native_crc32_try meter (span as {len,...}) =
+   (* Canonical strings are the immutable semantic keys. The owner keeps
+      receipt metadata alongside those values, without retaining the renderer
+      or its type/term arena after checked-row validation. *)
+-  fun checked_identity_owner meter ctx current
++  fun checked_identity_owner meter ctx current ranks
+       (arena:V2Syntax.arena) (view:V2Syntax.materialized) = let
+     val {atoms,bindings,documents,descriptors,...}=arena
+     val nd=Vector.length documents
+     val nb=Vector.length bindings
++    val _=if Vector.length ranks=nd+nb then () else
++      raise CodecFailure (Internal "checked rank domain")
+     val Context {compatibility=now,schema=now_schema,...}=ctx
+     val _=if Vector.length descriptors=1 andalso
+         (let val {compatibility,schema,...}=Vector.sub(descriptors,0)
+@@ -4611,7 +4680,8 @@ fun native_crc32_try meter (span as {len,...}) =
+       (fn()=>V2Syntax.release meter amount)
+     val owner=IdentityOwner {context=ctx,token=scope,
+       length=size o text,text=text,
+-      compare=fn(i,j)=>codec_string_compare(text i,text j),
++      compare=fn(i,j)=>((!codec_compare_steps) ();
++        Int.compare(Vector.sub(ranks,i),Vector.sub(ranks,j))),
+       compare_text=fn(i,s)=>codec_string_compare(text i,s),
+       binding=binding,saved=saved,current=current,
+       reserve=reserve,release=release}
+@@ -5997,7 +6067,8 @@ fun native_crc32_try meter (span as {len,...}) =
+       val proofs = new_v2_certificates current ctx prepared
+       val feature_hash = new_atom_hash_memo meter atoms
+       val compact_owner=Option.map
+-        (fn _=>checked_identity_owner meter ctx (#current proofs) arena view)
++        (fn mode=>checked_identity_owner meter ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) arena view)
+         compact
+       fun binding_key i=case compact_owner of NONE=>
+           identity_from_text(#binding view i)
