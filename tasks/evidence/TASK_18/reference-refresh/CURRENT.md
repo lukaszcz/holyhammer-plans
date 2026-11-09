@@ -80,6 +80,24 @@ actual optional native selection remains unobserved in ordinary logs. One
 updated coarse diagnostic reuses the eight existing buckets and adds native/
 SML checksum invocation counts. Earlier coarse timings predate the intervening
 reader/count/CRC changes; the new diagnostic grants no timing acceptance.
+The updated coarse diagnostic passes independent
+[execution review](../coarse-current-001/EXECUTION-REVIEW.md): all 193
+sealed inputs, full M semantics and completed zero-HOL-child verification
+pass. Both CRC calls use the native backend; SML calls are zero. Its eight
+exclusive wall buckets total 12.356 s public restore. Checked publication
+takes 2.744 s (including 1.919 s active projection); canonical keys take
+1.754 s and certification/row assembly 2.253 s. Model preparation takes
+2.146 s inclusively; its numeric worker overlaps decoding and is not added
+to these buckets. These measurements guide source changes and grant no
+latency acceptance. An optional ordered active-state builder is being
+implemented in an independent worktree; a separate frozen-input feature
+preparation design is under independent review. No limits or performance
+gates have changed.
+The completed coarse diagnostic worktree and branch are removed after
+read-back retention of 84 records at their original read-only paths.
+Generated runtime assets retain one physical copy; no shared runtime,
+prefix, corpus or library was copied. [Cleanup receipt](
+../coarse-current-001/WORKTREE-REMOVED.json).
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
