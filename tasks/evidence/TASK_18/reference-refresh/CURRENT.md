@@ -1,13 +1,15 @@
 # TASK18 current status: IN PROGRESS
 
-Latest diagnostic: ordinary candidate016 passes all four phases and full M
-semantics at private source `ee9ef637d1`: 42.730 s parent cold, 18.059 s
-charged post-load cold, 12.148 s public restore and 1.493 s first ranking.
-All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 145
+Latest diagnostic: ordinary candidate017 passes all four phases and full M
+semantics at private source `d13cb4c6b6`: 41.694 s parent cold, 16.885 s
+charged post-load cold, 10.920 s public restore and 1.520 s first ranking.
+All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 153
 sealed inputs and completed zero-HOL-child verification pass. Result SHA256:
-`d0e9aeac9419edaf6b74f97b886c30f238ca69165c24048a1f03b1e3b19cc1a1`.
-Independent [execution review](../candidate-diagnostic-016/EXECUTION-REVIEW.md)
-approves this single diagnostic. It shows modest measured gain over M015;
+`5d66dc7c6d2690f91c9494fc36c8ad7eace8e12976f742ec57fd8cb2cfc4c3a6`.
+Independent [execution review](../candidate-diagnostic-017/EXECUTION-REVIEW.md)
+approves this single diagnostic. Normal Feature/HH source and metadata are
+bound without the fixture alias. It improves on M016 (18.059 s charged cold,
+12.148 s restore), but the remaining gap requires further source repair;
 performance acceptance remains unmet. No replacement full engineering screen
 has passed. The separate probe below confirms optional bulk admission.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s

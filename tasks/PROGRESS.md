@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: measure combined restore changes, then finish normal workflow and gates.
+TASK18: repair the remaining restore gap, then finish normal workflow and gates.
 
 ## 3. Completion log
 
