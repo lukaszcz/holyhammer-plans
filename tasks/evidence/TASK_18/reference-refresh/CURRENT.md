@@ -1,10 +1,15 @@
 # TASK18 current status: IN PROGRESS
 
-Latest diagnostic: ordinary candidate009 passes full M semantics, but reports
-46.368 s parent cold, 21.461 s charged post-load cold and 15.351 s public
-restore. No replacement engineering screen has passed. Independent
-[execution review](../compact-arena-001/CANDIDATE-009-EXECUTION-REVIEW.md)
-confirms its scope.
+Latest diagnostic: ordinary candidate013 passes all four phases and full M
+semantics at private source `b53538c559`: 43.219 s parent cold, 18.720 s
+charged post-load cold, 12.835 s public restore and 1.533 s first ranking.
+It covers all 8,192 observations, 160 exact warm rankings and 14 actual
+preloads. All 137 sealed inputs and completed zero-HOL-child verification
+pass. Result SHA256: `4b8206c989dfb6e6bf24cd1569ef11ea05d17767b3e08ed58e5e0f0a2dcbc986`.
+Independent [execution review](../candidate-diagnostic-013/EXECUTION-REVIEW.md)
+approves this scope with no findings. This single diagnostic supplies no
+full engineering acceptance; older reference timings are contextual only.
+No replacement full engineering screen has passed.
 
 The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
@@ -52,11 +57,15 @@ and string comparisons remain prominent; the formatting entries are lower.
 The diagnostic supplies no call, allocation or wall-time counts, and its GC
 rows overlap. Its worktree has been removed after verified retention.
 
-The next source repairs are a conservative row-workspace lifetime boundary
-(release only nonescaping array charges after the checked-row call unwinds)
-and pure decimal emission/width cleanup. Escaping data and proofs remain
-charged; the 32 MiB limit is unchanged. No fresh qualification or unchanged
-reference resampling is planned. These are CPU sample counts, not calls, allocations or walltime;
+The conservative row-workspace lifetime repair is integrated as
+`364367f5a0` after 348 checks and independent source/execution approval. It
+releases only nonescaping array charges after the checked-row call unwinds;
+escaping data and proofs remain charged, with the same 32 MiB limit. Pure decimal emission/width cleanup is integrated as `b53538c559`
+after 349 focused checks and 352 final combined checks, with independent
+source/execution approval. All component worktrees are removed. Ordinary
+M013 completes with the diagnostic results above. The next comparison will
+use the applicable current natural-kNN reference and the unchanged numerical
+gates; no unchanged failed full epoch will be resampled. These are CPU sample counts, not calls, allocations or walltime;
 GC summary/component rows overlap. The profile grants no latency acceptance.
 
 Earlier entries below retain their recorded source/runtime scope.
@@ -64,7 +73,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`298ebfc32c`, including the reviewed reader/observer batch (`952ebea4ae`),
+`b53538c559`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
