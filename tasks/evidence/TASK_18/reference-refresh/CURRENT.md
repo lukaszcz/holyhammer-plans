@@ -1,5 +1,14 @@
 # TASK18 current status: IN PROGRESS
 
+The repaired full57 cohort `task18-engineering-final-003` is running on
+`de95f9e463`. Its
+[actual binding review](../engineering-57-001/FINAL-BINDING-REVIEW-003.md)
+passes with no findings: current normal010, two untimed candidate phases,
+40 module files, unchanged shared prefix, fixed workload/oracles and57 slots.
+Reviewed accounting002 fixes only the earlier Decimal-clock serialization.
+All512 latency and66 reference-validity checks remain required. This is a
+new source epoch after valid002 failure, not an unchanged retry or acceptance.
+
 The reviewed snapshot-key correction is integrated privately as `de95f9e463`.
 Its [review](../import-freshness-repair-001/REVIEW.md) binds13 focused and28
 original workflow checks, exact owned module routes and one retained heap.
