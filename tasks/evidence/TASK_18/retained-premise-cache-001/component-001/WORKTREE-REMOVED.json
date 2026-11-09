@@ -1,0 +1,45 @@
+{
+  "status": "REMOVED_OWN_WORKTREE_AND_BRANCH_IMMUTABLE_FINITE_PATHS_RESTORED",
+  "time": "2026-11-09T03:29:03.952921+00:00",
+  "A_HEAD": "3091176a80155426c52db9154d3ed978a5b3b5e3",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-retained-premise-cache",
+  "branch": "task18-retained-premise-cache",
+  "retained_files": 143,
+  "retained_bytes": 6731528,
+  "retention_ready_sha256": "843512f481baf3b1d9589821eb216308cc8ece8af06444d6a70b04a83629ac45",
+  "relocation_sha256": "2f73df6ea7bca721f587f2fb6117769b77fce7ed8a18548381f8e2ee14064cf1",
+  "restorer_sha256": "874f17431e22ae195d564b407eb47114c876da3b9f36f259bc7b5679ac8e570f",
+  "actual_commands": [
+    [
+      "git",
+      "worktree",
+      "remove",
+      "--force",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-retained-premise-cache"
+    ],
+    [
+      "git",
+      "branch",
+      "-D",
+      "task18-retained-premise-cache"
+    ],
+    [
+      "python3",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/retained-premise-cache-001/component-001/restore_paths.py",
+      "--restore"
+    ]
+  ],
+  "all_command_exits": 0,
+  "retained_readback_exact": true,
+  "restored_readback_exact": true,
+  "same_inode": true,
+  "files_readonly": true,
+  "finite_parent_directories_readonly": true,
+  "original_path_has_git": false,
+  "registered_worktree_absent": true,
+  "branch_absent": true,
+  "runtime_copies": false,
+  "A_changed": false,
+  "source357_and_native002_preserved": true,
+  "unstarted_source001_native001_preserved": true
+}

@@ -1,21 +1,21 @@
 # TASK18 current status: IN PROGRESS
 
-Latest diagnostic: ordinary candidate013 passes all four phases and full M
-semantics at private source `b53538c559`: 43.219 s parent cold, 18.720 s
-charged post-load cold, 12.835 s public restore and 1.533 s first ranking.
-It covers all 8,192 observations, 160 exact warm rankings and 14 actual
-preloads. All 137 sealed inputs and completed zero-HOL-child verification
-pass. Result SHA256: `4b8206c989dfb6e6bf24cd1569ef11ea05d17767b3e08ed58e5e0f0a2dcbc986`.
-Independent [execution review](../candidate-diagnostic-013/EXECUTION-REVIEW.md)
-approves this scope with no findings. This single diagnostic supplies no
-full engineering acceptance; older reference timings are contextual only.
-No replacement full engineering screen has passed.
+Latest diagnostic: ordinary candidate014 passes all four phases and full M
+semantics at private source `3091176a80`: 43.343 s parent cold, 18.666 s
+charged post-load cold, 12.685 s public restore and 1.568 s first ranking.
+All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 137
+sealed inputs and completed zero-HOL-child verification pass. Result SHA256:
+`2172149b7fcb2009f92f5573bad2af793e2075c13349b856bdda72af6e3e269a`.
+Independent [execution review](../candidate-diagnostic-014/EXECUTION-REVIEW.md)
+approves this single diagnostic. It shows little measured gain over M013;
+performance acceptance remains unmet. No replacement full engineering screen
+has passed, and optional bulk admission has not yet been measured.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s
 parent cold and 10.127 s charged post-load cold. All 160 natural-kNN rankings,
 full corpus and 280 ordinary scopes pass; all 103 sealed inputs and completed
 zero-HOL-child verification pass. Independent
 [execution review](../reference-diagnostic-002/EXECUTION-REVIEW.md) approves
-this single diagnostic. It confirms a feasibility overage in candidate013,
+this single diagnostic. It confirms a feasibility overage in the current candidate,
 without substituting for the full 57-process engineering screen.
 The new batch improves retained premise registration using
 optional checked source-ID membership to avoid repeated long-string lookups,
@@ -28,10 +28,17 @@ focused checks with independent source and actual-execution approval. A quota
 error-family defect and fixture-only owner/V1/Thread mistakes were corrected;
 the failed Thread compilation and unstarted preparations remain preserved.
 The combined 362-check run and its independent composition/execution reviews
-pass. The exact batch is committed privately as `3091176a80`; M014 will
-measure it before the one final normal-runtime integration milestone.
+pass. The exact batch is committed privately as `3091176a80`; both component
+worktrees are removed after verified retention. The final normal-runtime
+integration milestone remains pending while the performance repair continues.
 Its fixed factory allowance is explicitly 1,024 bytes in the same 32 MiB
-scratch pool, with ordinary fallback. Neither component has timing credit.
+scratch pool, with ordinary fallback. The earlier coarse profile spent about
+0.471 s in retained admission, so this change alone was never evidence of a
+multi-second saving. A small private meter probe is being prepared to resolve
+actual optional admission. It confirms the bulk path was admitted: 3,165,184
+bytes fit within 5,174,123 available. Full semantics and independent execution
+review pass; private timings are uncredited. Its worktree is removed. No
+bulk-fee repair follows from this probe.
 
 The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
