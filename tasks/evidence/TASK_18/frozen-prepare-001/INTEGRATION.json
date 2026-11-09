@@ -1,0 +1,21 @@
+{
+  "status": "EXACT_REVIEWED_FROZEN_PREPARATION40_INTEGRATED",
+  "base_revision": "87d15c4b92f520bfc4ab7632e1167bb848c58d34",
+  "source_sha256": "b325ad98e862f942d9d55809f11a5a01339e370ea495aa367e1118ac18caceb1",
+  "files": {
+    "src/holyhammer/hhNB.sig": "e3603981c238cef3ad0fa3e8f66c19b676bdef29ccff843f53e1b94ebe8de18c",
+    "src/holyhammer/hhNB.sml": "1a46f1eef8c4911893c670bb1ade8011a0c112c3f27bf14f6d8f33949be55757",
+    "src/holyhammer/hhNBData.sig": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+    "src/holyhammer/hhNBData.sml": "0b9f27a12eb323dcee8ef105cdd7fd2b657fd576c4ca5bbe01d243d17ce89609",
+    "src/holyhammer/holyHammer.sml": "0da8c9eec5cdb63a00979871c359da9860ada7747daf7a00fa1b0f35318ce502",
+    "src/AI/machine_learning/mlFeature.sig": "ec0ee380dad82c620eb52382a4b751369b86fbcd190b445bc8e3bca627da7423",
+    "src/AI/machine_learning/mlFeature.sml": "b6dd704e4378e4d3bcfe375f77be73782d71ed9a6bc5c695ce275f21c72650e2",
+    "src/holyhammer/captured-setup-test/run.sh": "69f6803abd2183578ddb61cfba0ccfa2906ec16ebf5928548ce942398f2cd472",
+    "src/holyhammer/captured-setup-test/selftest.sml": "567e92eb85837cf4a33e599a205828113166e1966580cb2b3c9ea9d55f3d8519"
+  },
+  "active_delta_sha256_unchanged": "39530c462157c173d1c20770c25b91feb0748323108b0169f23c1059b8b5265f",
+  "execution_review_sha256": "8244578f46a0e6f97954361c7404a17befd856058567bab1daedd992baa11e6f",
+  "pending": "Normal Feature/HH M017 and normal006; performance acceptance",
+  "task18_complete": false,
+  "lifecycle_commit": "d13cb4c6b664de8f3063b68722afd930a1df91a3"
+}

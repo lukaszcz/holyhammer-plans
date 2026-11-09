@@ -108,10 +108,25 @@ reviewed rename passed. Incorrect unstarted command preparations remain
 recorded as unstarted. This component grants no latency acceptance.
 Its worktree and branch are removed after same-inode read-only retention of
 349 records; [cleanup receipt](../active-builder-001/component-001/WORKTREE-REMOVED.json).
-The separate frozen-input feature preparation passes source review; its
-first native run used a preloaded old feature module and failed compilation.
-A fixture-only module rename will exercise the exact new extractor body;
-actual ordinary-module coverage remains required in M017 and normal006.
+Frozen-input feature preparation is integrated privately as `d13cb4c6b6`.
+All 40 setup checks (the prior 33 plus seven groups) and independent
+[source/execution review](../frozen-prepare-001/EXECUTION-REVIEW.md) pass.
+The new trusted file path overlaps uncached explicit-Context feature and
+numeric work with caller-side decoding. Existing public callbacks retain
+their contracts; worker inputs exclude delta getters, Susps and resolvers.
+Captured outcomes join before ordered error release and final freshness.
+Retained failures exposed old feature-module selection, fixture syntax and
+missing current-theory setup; reviewed fixture corrections passed. A
+test-only module rename exercises the exact new extractor body. Actual
+normal Feature/HH coverage remains required in M017 and normal006. The
+combined diagnostic reuses the fixed M input and existing ordinary route,
+adding the four normal Feature source/metadata identities to the old 24.
+The feature-preparation worktree and branch are removed after verified
+same-inode retention of 477 records. [Cleanup receipt](
+../frozen-prepare-001/component-001/WORKTREE-REMOVED.json).
+The [integration review](../frozen-prepare-001/INTEGRATION-REVIEW.md)
+confirms exact tested source, preservation of the active builder and
+adherence to resolved HolyHammer instructions.
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
@@ -183,7 +198,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`87d15c4b92`, including the reviewed reader/observer batch (`952ebea4ae`),
+`d13cb4c6b6`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
