@@ -9,7 +9,7 @@ sealed inputs and completed zero-HOL-child verification pass. Result SHA256:
 Independent [execution review](../candidate-diagnostic-014/EXECUTION-REVIEW.md)
 approves this single diagnostic. It shows little measured gain over M013;
 performance acceptance remains unmet. No replacement full engineering screen
-has passed, and optional bulk admission has not yet been measured.
+has passed. The separate probe below confirms optional bulk admission.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s
 parent cold and 10.127 s charged post-load cold. All 160 natural-kNN rankings,
 full corpus and 280 ordinary scopes pass; all 103 sealed inputs and completed
@@ -34,11 +34,26 @@ integration milestone remains pending while the performance repair continues.
 Its fixed factory allowance is explicitly 1,024 bytes in the same 32 MiB
 scratch pool, with ordinary fallback. The earlier coarse profile spent about
 0.471 s in retained admission, so this change alone was never evidence of a
-multi-second saving. A small private meter probe is being prepared to resolve
-actual optional admission. It confirms the bulk path was admitted: 3,165,184
+multi-second saving. A small private meter probe confirms actual optional
+admission. The bulk path was admitted: 3,165,184
 bytes fit within 5,174,123 available. Full semantics and independent execution
 review pass; private timings are uncredited. Its worktree is removed. No
 bulk-fee repair follows from this probe.
+
+The typed captured-goal writer passes 366 focused component checks and
+independent source/execution review, including all prior 362 checks. It is
+not yet integrated into the lifecycle candidate. Its first fixture signature
+compile failure remains retained; the corrected fixture passes without a
+product change. The exact captured-goal matcher and paired memo adoption
+are being completed and independently reviewed before one combined batch.
+Neither component has received performance acceptance. The empty-state
+diagnostic reuses M014's existing executable and passes both phases: 35.057 s
+parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
+1.625 s first ranking. All 160 exact rankings, the complete empty projection,
+157 sealed inputs and completed zero-HOL-child verification pass. No new
+build, image, corpus or qualification was needed. Independent
+[execution review](../empty-diagnostic-001/EXECUTION-REVIEW.md) approves
+this scope; these single-run timings grant no latency acceptance.
 
 The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
