@@ -1,0 +1,11 @@
+# Compact captured-reader helper source review
+
+APPROVED, no open findings. Corrected helper002 SOURCE `4486af0f5a77cd0d80571e22d1a42fb4606a5314e78d6a66e41f73245555355f`, product `09844901e4c1aa6cbe1db18bb0d7fc467a4ee02e14faa83ddedfefef3f0b30c7`, all five pins and exact parent delta checked. This closes the root-validated per-lookup closure finding in HELPER-001-SOURCE-REVIEW.md; original001 remains preserved.
+
+Pointer lookup is now one shared first-order recursive helper with explicit query/ring/index tuple. Both production callers start at zero. No wrapper, partial application, nested probe closure or copied ring record remains. Shared helper count stays six; new lookup tuple frontiers are bounded by original caller/probe step reservations, with no per-lookup environment charged to the fixed allowance. Order and step-before-comparison are unchanged.
+
+The completed helper001 proof applies to the otherwise identical implementation: dense type/term/height ordinals retain exact local discovery IDs; every valid append is below visits; lazy16 growth doubles/clips safely and initializes/copies before publication. The prefix allocation inventory includes every old and new array, headers, SOME cells and append/copy frontiers and fits the original table/cell insertion reservations. The two rings allocate only after original65/67-cell guards, search the exact old newest-first order, wrap at64 and never promote hits.
+
+Explicit extra1024 fixed bytes cover three dense descriptors264, two ring descriptors224, six shared helpers384 and initialization/frontier128 =1000. This honestly changes initial cells56 to72 under the same captured256MiB scratch cap; the owner's32MiB budget and all limits remain unchanged. Original virtual table/bseq/number/cell/step placement, typed-key dictionaries, depth checks, hypothesis normalization, matcher/emitter and authority/fence behavior are retained. Failed local reads abandon the whole unpublished reader; normalized stores are read-only during the existing backend.
+
+Read-only early source review only. Focused fixture review, compilation/execution and integration/feasibility are separate pending gates. No native run, new inventory or product edit performed.

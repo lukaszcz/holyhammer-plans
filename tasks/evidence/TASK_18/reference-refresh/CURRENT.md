@@ -59,9 +59,15 @@ denial, mismatch and cold-ineligible counts are zero. Full M semantics and
 completed zero-HOL-child verification pass; probe timings are uncredited.
 [Execution review](../captured-match-applicability-001/EXECUTION-REVIEW.md).
 Its worktree and branch are removed after verified same-inode retention.
-No allowance change follows from this result. The next bounded repair targets
-ordinal graph storage and pointer-list copying inside the existing reader;
-its source and allocation contract are being prepared for independent review.
+No allowance change follows from this result. Compact ordinal graph stores
+and fixed-size pointer rings are integrated as `d5f52ac80f` after 376 checks
+and independent source/execution review. The original traversal, discovery
+ordinals, guard order and pointer search order are preserved; new fixed helper
+metadata is explicitly prepaid within unchanged limits. The fixture extraction
+scope defect was corrected before any native launch. Its component worktree
+and branch are removed after verified retention. Optional CRC acceleration is
+under independent review;
+the next ordinary M observation waits for the combined reviewed batch.
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
@@ -133,7 +139,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`4f1d521da0`, including the reviewed reader/observer batch (`952ebea4ae`),
+`d5f52ac80f`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
