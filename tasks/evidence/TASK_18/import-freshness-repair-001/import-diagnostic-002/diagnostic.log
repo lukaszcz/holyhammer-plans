@@ -1,0 +1,78 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+public REPL lifecycle: child is reaped on parent failure ...                 OK
+public REPL lifecycle: failed child exec exits and is reaped ...             OK
+
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Mon Nov 09 15:52:31 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 6 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-009/learning.state]
+> HH18_OK:scheduled
+HH18_OK:startup
+<<HOL message: Created theory "Task18Public">>
+/tmp/task18-import-diagnostic-002/modules/bridge.sml:479: error: Value or constructor (make_current_with) has not been declared in structure hhNBData
+Found near
+  ignore
+  (
+  hhNBData.make_current_with
+  {compatibility = "task18-import-diagnostic",
+    schema = "mlFeature.sfea_of_goal/true", rows = ..., ...})
+error in quse /tmp/task18-import-diagnostic-002/modules/bridge.sml : Fail "Static Errors"
+error in load bridge : Fail "Static Errors"
+Exception- Fail "Static Errors" raised
+poly: : error: Structure (Task18PublicBridge) has not been declared
+Found near
+  (Task18PublicBridge.seed ())
+  handle error => (print ((... ^ ...) ^ "\n"); raise error)
+Static Errors
+> 
+public REPL lifecycle: first-clean startup, observe and save ...             FAILED
+
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Mon Nov 09 15:52:31 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 6 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-009/learning.state]
+> HH18_OK:scheduled
+HH18_OK:startup
+<<HOL message: Created theory "Task18Public">>
+/tmp/task18-import-diagnostic-002/modules/bridge.sml:479: error: Value or constructor (make_current_with) has not been declared in structure hhNBData
+Found near
+  ignore
+  (
+  hhNBData.make_current_with
+  {compatibility = "task18-import-diagnostic",
+    schema = "mlFeature.sfea_of_goal/true", rows = ..., ...})
+error in quse /tmp/task18-import-diagnostic-002/modules/bridge.sml : Fail "Static Errors"
+error in load bridge : Fail "Static Errors"
+Exception- Fail "Static Errors" raised
+poly: : error: Structure (Task18PublicBridge) has not been declared
+Found near
+  (Task18PublicBridge.read_writer ())
+  handle error => (print ((... ^ ...) ^ "\n"); raise error)
+Static Errors
+> 
+public REPL lifecycle: observed import revokes old authority ...             FAILED
+Public REPL failures: first-clean startup, observe and save, observed import revokes old authority
+Retained public REPL test stage: /tmp/task18-import-diagnostic-002

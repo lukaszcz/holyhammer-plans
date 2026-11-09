@@ -1,8 +1,9 @@
 # TASK18 — current implementation in progress
 
-Current source: lifecycle `340abfba5c`, combining independently reviewed restore
-and selector repairs. Their402 codec/four child/51 setup and1319 semantic/ten
-public checks pass. Combined documented workflow and performance remain open.
+Current source: lifecycle `de95f9e463`, combining independently reviewed restore,
+selector and snapshot-key repairs. Their402 codec/four child/51 setup,
+1319 semantic/ten public, and13 focused/28 workflow checks pass. Normal010 is
+validating the combined documented workflow; performance remains open.
 The preceding normal008 workflow at `c8bad7f912` passed all fifteen phases;
 unchanged component evidence remains reusable. See the
 [normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).

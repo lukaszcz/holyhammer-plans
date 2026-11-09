@@ -1,0 +1,1 @@
+hhDirectKnn.ui: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/Abbrev.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/AI/machine_learning/mlThmData.uo 

@@ -1,0 +1,15 @@
+{
+  "repair_commit": "142d999993d2d32cf455e0c6bed330d8acbf4c29",
+  "baseline_commit": "622f7aa0cb1ce2e2bb58ed8660773e2bc50657ee",
+  "source": {
+    "hhDirectKnn.sml": {
+      "baseline_sha256": "f5492aecbda9f296ff0aba80a82500c646957ba3b08c0fde708f5e84f1e6268a",
+      "candidate_sha256": "b7190ffdd09856f491b00e1234b56c50b08fbe94fda450141de12bb3a7e554af"
+    },
+    "selftest.sml": {
+      "baseline_sha256": "c4acd005936dbda54d9d625636e8da757c4d5b7f653583b45ccb93c9a95d3917",
+      "candidate_sha256": "d70a285019957e2626d9943ea97db3db2d182e8194a7be49fd4de9a3bb0c8b4a"
+    }
+  },
+  "patch_sha256": "e736716b371a6f4220f7147e8cb9d52a067ceec03709a763c85e1a9c9f1b1f29"
+}

@@ -1,0 +1,25 @@
+{
+  "focused": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/harness-fix-002/focused-002/.hol/objs/selftest.uo",
+    "sha256": "5b1f1a0e1b19f47c930ae42ae8ff52c37c13b4d17dd58ad795fe3e2d38af3aa5",
+    "local_affected_modules": [
+      "hhDirectKnn"
+    ],
+    "no_shared_affected_module_refs": true
+  },
+  "repl-selftest": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/harness-fix-002/repl-002/.hol/objs/selftest.uo",
+    "sha256": "746bef55183434a97abb385d7526ef90e84c6e5317645b8dd86b8dd83e361bdb",
+    "local_affected_modules": [],
+    "no_shared_affected_module_refs": true
+  },
+  "repl-bridge": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/harness-fix-002/repl-002/modules/.hol/objs/bridge.uo",
+    "sha256": "48c52ddb3a6b3d0d2ab3b73704a6ecea569c51a8bd4bb9211e4bb5cf9695d87e",
+    "local_affected_modules": [
+      "hhNBData",
+      "hhSchedule"
+    ],
+    "no_shared_affected_module_refs": true
+  }
+}

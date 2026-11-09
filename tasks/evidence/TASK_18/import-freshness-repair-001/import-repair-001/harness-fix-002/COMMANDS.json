@@ -1,0 +1,38 @@
+[
+  {
+    "name": "focused-build",
+    "cwd": "/tmp/task18-import-repair-001/focused-002",
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "--nolmbc",
+      "--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "--no_prereqs",
+      "-j1",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/learning.state",
+      "selftest.uo"
+    ]
+  },
+  {
+    "name": "focused",
+    "cwd": "/tmp/task18-import-repair-001/focused-002",
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "--gcthreads=1",
+      "run",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/learning.state",
+      "selftest"
+    ]
+  },
+  {
+    "name": "repl",
+    "cwd": "/tmp",
+    "argv": [
+      "sh",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/harness-fix-002/run-repl.sh"
+    ],
+    "env": {
+      "HH18_REPL_HEAP": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/learning.state",
+      "HH18_REPL_LAUNCHER": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/learning-heap/repl.sh"
+    }
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "status": "FUNCTIONAL_PASS_AWAITING_INDEPENDENT_FINAL_REVIEW",
+  "native": "CLOSED_LANE_RELEASED",
+  "source_diff_against_A": [
+    "hhDirectKnn.sml.patch",
+    "selftest.sml.patch"
+  ],
+  "source_sha256": {
+    "hhDirectKnn.sml": "b7190ffdd09856f491b00e1234b56c50b08fbe94fda450141de12bb3a7e554af",
+    "selftest.sml": "d70a285019957e2626d9943ea97db3db2d182e8194a7be49fd4de9a3bb0c8b4a"
+  },
+  "source_rationale": "Use exact Context.snapshot_key ref identity documented in Context.sig47\u201349 instead of allocation identity of immutable Context record. Keep theorem/namespace identities, inventories and short-circuit predicate/read order.",
+  "guard_count": 8,
+  "diagnostics": "First failed requirement appends a reason to existing stale message prefix without evaluating later predicates.",
+  "focused_checks": 13,
+  "full_original_repl_checks": 28,
+  "full_original_fixture_unchanged": true,
+  "owned_heap": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/learning.state",
+    "bytes": 13401208,
+    "sha256": "8c65fbd8d92bff8974f0147cfaddecc7390e29d4bb21d36a8aa0f0bb7d8cf402",
+    "base_heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "opaque_modules": "Loaded once by ordinary Meta loader from local5 module closure; affected A routes rejected before build."
+  },
+  "successful_results": [
+    {
+      "name": "focused-build",
+      "exit": 0,
+      "elapsed_seconds": 0.11400365829467773,
+      "log_sha256": "3fbb8a3bf8c7087212e8152f069e33e5337db1a777beb267a47a76f87587dbbf"
+    },
+    {
+      "name": "focused",
+      "exit": 0,
+      "elapsed_seconds": 8.726463556289673,
+      "log_sha256": "8f9e930c462ffa63004823a19ea66c7d8b0445ba9c43c5524420e41b8fc835e1"
+    },
+    {
+      "name": "repl",
+      "exit": 0,
+      "elapsed_seconds": 38.55083346366882,
+      "log_sha256": "e5c2c58486b0cb10d639ef9b946daec4d3c55907d31b224bf9b991dd0692e0a3"
+    }
+  ],
+  "preserved_setup_failure": "Initial focused extraction failed before assertions because fresh heap has no current theory; corrected harness initializes its own theory. Same frozen candidate source and same single generated heap reused.",
+  "closure": "Five affected modules rebuilt and loaded once via ordinary loader from A/bin/hol.state; affected module routes remain local in module and test metadata. HOL_LEARNING_HEAP_BUILD=1 recorded only for heap build.",
+  "limits": [
+    "Original009/005 check_built failure preserved; individual predicate and machine cause not proved.",
+    "Unreproduced003/004 and launch/setup failures retained.",
+    "Candidate functional pass does not replace root final A documented workflow integration retry.",
+    "A source/runtime and original009 heap/log untouched."
+  ],
+  "review": "/root/normal008_review source pre-review clear; final review pending retained functional evidence."
+}

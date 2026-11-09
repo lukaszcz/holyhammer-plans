@@ -1,0 +1,40 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanning /tmp/task18-import-repair-001/modules
+Scanned 6 directories
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanning /tmp/task18-import-repair-001/modules
+Scanned 6 directories
+redirect clears inherited heap descriptors even with same PID ...            OK
+fork retains active redirection stack ...                                    OK
+public REPL lifecycle: child is reaped on parent failure ...                 OK
+public REPL lifecycle: failed child exec exits and is reaped ...             OK
+public REPL lifecycle: independent methods never read state ...              OK
+public REPL lifecycle: first-clean startup, observe and save ...             OK
+public REPL lifecycle: fresh REPL restore and duplicate ...                  OK
+public REPL lifecycle: changed and restored context reprojects learning ...  OK
+public REPL lifecycle: initially inactive evidence restores on exact cont ...OK
+public REPL lifecycle: observed import revokes old authority ...             OK
+public REPL lifecycle: changed replay retains inactive evidence ...          OK
+public REPL lifecycle: killed volatile reset preserves prior saved file ...  OK
+public REPL lifecycle: killed update restores prior save ...                 OK
+public REPL lifecycle: read-only owner cannot acknowledge save ...           OK
+public REPL lifecycle: unsaved reset is volatile ...                         OK
+public REPL lifecycle: unsaved reset restores prior save ...                 OK
+public REPL lifecycle: explicit reset and save ...                           OK
+public REPL lifecycle: saved reset persists ...                              OK
+public REPL lifecycle: real prover and checked learning ...                  OK
+public REPL lifecycle: checked proof survives REPL restart ...               OK
+public REPL lifecycle: pre-start namespace activity fails closed ...         OK
+public REPL lifecycle: pre-start Context slot mutation fails closed ...      OK
+public REPL lifecycle: pre-start current-theory mutation fails closed ...    OK
+public REPL lifecycle: missing trusted prelude checkpoint fails closed ...   OK
+public REPL lifecycle: control command with mutation revokes authority ...   OK
+public REPL lifecycle: failed control callback revokes authority ...         OK
+public REPL lifecycle: caught QUse execution error revokes authority ...     OK
+public REPL lifecycle: caught QUse open error revokes authority ...          OK

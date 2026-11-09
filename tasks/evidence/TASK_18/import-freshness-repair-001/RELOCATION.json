@@ -1,0 +1,13 @@
+{
+  "old_evidence_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files",
+  "retained_evidence_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/import-freshness-repair-001",
+  "method": "Single same-filesystem rename, no heap duplicate",
+  "heap_old_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness/.agent-files/import-repair-001/learning.state",
+  "heap_retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/import-freshness-repair-001/import-repair-001/learning.state",
+  "device": 66305,
+  "inode_before": 32529827,
+  "inode_after": 32529827,
+  "same_inode": true,
+  "bytes": 13401208,
+  "note": "Original command/source/heap paths inside raw receipts remain the paths actually used. Apply this root relocation map for retained readback. Actual /tmp stage is still present; root owns cleanup."
+}

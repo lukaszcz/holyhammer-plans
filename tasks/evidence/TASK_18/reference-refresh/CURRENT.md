@@ -1,5 +1,28 @@
 # TASK18 current status: IN PROGRESS
 
+The reviewed snapshot-key correction is integrated privately as `de95f9e463`.
+Its [review](../import-freshness-repair-001/REVIEW.md) binds13 focused and28
+original workflow checks, exact owned module routes and one retained heap.
+All inventory fences remain; Context identity follows its documented key
+contract. The exact two-file merge correspondence is retained in
+`import-integration-001/MERGE-CHECK.json`. All three implementation worktrees
+created for this repair batch are removed after durable retention. Normal010
+is validating the combined workflow before the new full57.
+
+Normal009 at `340abfba5c` passed affected objects and fresh learning-heap build,
+then the documented REPL stopped at27/28: observed theory import followed by
+refresh raises `captured theorem inventory is stale`. The
+[independent failure review](../normal-workflow-009/EXECUTION-REVIEW.md)
+preserves the exact failure and unstarted public-restart/candidate phases.
+Diagnostic005 reproduced the fresh-built DirectKnn guard at line161, without
+identifying its individual failed predicate. Two earlier diagnostics passed
+and remain explicitly unreproduced evidence. A bounded repair now uses the
+documented per-snapshot reference key for exact Context identity and preserves
+all inventory checks, with first-failure diagnostics. Independent review finds
+no fence weakening;13 focused and28 original workflow checks pass. This
+contract-based repair is not a claim to have proved the old machine cause.
+No new performance cohort has launched.
+
 Reviewed restore and selector repairs are integrated privately as
 `340abfba5c`: direct canonical-string validation replaces redundant virtual
 walks; neutral traversal retains only needed type IDs; MePo avoids irrelevant

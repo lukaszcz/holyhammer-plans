@@ -1,0 +1,48 @@
+{
+  "status": "REMOVED",
+  "repair_commit": "142d999993d2d32cf455e0c6bed330d8acbf4c29",
+  "integrated_A_commit": "de95f9e463",
+  "worktree": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-import-freshness",
+    "status": "REMOVED",
+    "former_head": "142d999993d2d32cf455e0c6bed330d8acbf4c29",
+    "branch": "DETACHED_NO_OWN_BRANCH_TO_REMOVE"
+  },
+  "owned_stages": [
+    {
+      "path": "/tmp/task18-import-repair-001",
+      "status": "REMOVED"
+    },
+    {
+      "path": "/tmp/task18-import-diagnostic-002",
+      "status": "REMOVED"
+    },
+    {
+      "path": "/tmp/task18-import-diagnostic-003",
+      "status": "REMOVED"
+    },
+    {
+      "path": "/tmp/task18-import-diagnostic-004",
+      "status": "REMOVED"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-location-005",
+      "status": "REMOVED"
+    }
+  ],
+  "retained_evidence_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/import-freshness-repair-001",
+  "single_owned_heap": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/import-freshness-repair-001/import-repair-001/learning.state",
+    "inode": 32529827,
+    "bytes": 13401208,
+    "status": "PRESERVED"
+  },
+  "source_retention": "Source/patch/raw/validation/review and all diagnostic failure/unreproduced records preserved outside worktree via existing RELOCATION.json.",
+  "untouched": [
+    "A source/runtime",
+    "original normal009",
+    "other worktrees",
+    "FFI/runtime libraries"
+  ],
+  "native": "All task-owned native processes were already closed; no reruns or stubs."
+}

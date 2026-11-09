@@ -1,0 +1,14 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+public REPL lifecycle: child is reaped on parent failure ...                 OK
+public REPL lifecycle: failed child exec exits and is reaped ...             OK
+public REPL lifecycle: first-clean startup, observe and save ...             OK
+public REPL lifecycle: observed import revokes old authority ...             OK

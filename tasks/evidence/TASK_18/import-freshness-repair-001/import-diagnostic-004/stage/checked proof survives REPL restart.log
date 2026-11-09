@@ -1,0 +1,146 @@
+
+---------------------------------------------------------------------
+     HOL4 [Trindemossen 2 (stdknl, built Mon Nov 09 15:52:31 2026)]
+
+     For introductory HOL help, type: help "hol";
+     To exit type <Control>-D
+---------------------------------------------------------------------
+** Load path (see loadPath variable) now contains 6 entries
+** after consulting Holmakefiles and any holproject.toml
+
+[In non-standard heap: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-009/learning.state]
+> HH18_OK:scheduled
+HH18_OK:startup
+<<HOL message: Created theory "Task18Public">>
+HH18_OK:runtime-scratch
+HH18_OK:real-e-available
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+  starting e slice (128 facts)
+  e slice: Theorem (0.0463259313256 s)
+  proof found by e:
+    metisTools.METIS_TAC [arithmeticTheory.ADD1]
+  verified proof:  
+    metis_tac [arithmeticTheory.ADD1]
+HH18_OK:real-uncached-e-theorem
+metis: r[+0+3]#
+val it = (): unit
+metis: r[+0+2]+0+0!
+val it = (): unit
+metis: r[+0+3]#
+val it = (): unit
+metis: r[+0+2]+0+0!
+val it = (): unit
+metis: r[+0+2]+0+0!
+val it = (): unit
+metis: r[+0+3]#
+val it = (): unit
+metis: r[+0+3]#
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+HH18_OK:kernel-replay-without-implicit-learning
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+HH18_OK:load-counts
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+val it = (): unit
+HH18_OK:checked-proof-restart
+HH18_END
+> 

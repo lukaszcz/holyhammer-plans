@@ -1,0 +1,6 @@
+INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/AI/machine_learning/reference
+all: holyHammer.uo
+hhNBData.uo: hhDirectKnn.uo
+hhScheduleCore.uo: hhDirectKnn.uo
+hhSchedule.uo: hhScheduleCore.uo hhDirectKnn.uo
+holyHammer.uo: hhDirectKnn.uo hhNBData.uo hhSchedule.uo

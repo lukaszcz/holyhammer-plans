@@ -1,0 +1,18 @@
+{
+  "status": "UNREPRODUCED_DIAGNOSTIC_NOT_ACCEPTANCE",
+  "native": "CLOSED_LANE_RELEASED",
+  "source_fix": null,
+  "public_case_count": 26,
+  "public_failures": [],
+  "fixture_exit": 0,
+  "exception_location_marker_present": false,
+  "source_delta": "Only after_import first H.hh_learning_refresh local exceptionLocation handler; original bridge otherwise exact.",
+  "before_original_refresh": "No diagnostic namespace reads, metric scopes, clone declarations, or clone calls.",
+  "scope": "Full existing fixture, all preceding cases included, exact normal009 trusted heap; disposable actual /tmp stage.",
+  "limits": [
+    "Original009 retained failure is still unexplained.",
+    "No exception location or failing inventory guard established.",
+    "Do not infer repaired product behavior or acceptance from this diagnostic."
+  ],
+  "next": "Stop for root architecture; no blind retries or production edits."
+}
