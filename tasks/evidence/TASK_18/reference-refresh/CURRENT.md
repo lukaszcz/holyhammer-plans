@@ -89,15 +89,29 @@ takes 2.744 s (including 1.919 s active projection); canonical keys take
 1.754 s and certification/row assembly 2.253 s. Model preparation takes
 2.146 s inclusively; its numeric worker overlaps decoding and is not added
 to these buckets. These measurements guide source changes and grant no
-latency acceptance. An optional ordered active-state builder is being
-implemented in an independent worktree; a separate frozen-input feature
-preparation design is under independent review. No limits or performance
+latency acceptance. The optional ordered active-state builder is now
+integrated as recorded below; frozen-input feature preparation remains in
+progress. No limits or performance
 gates have changed.
 The completed coarse diagnostic worktree and branch are removed after
 read-back retention of 84 records at their original read-only paths.
 Generated runtime assets retain one physical copy; no shared runtime,
 prefix, corpus or library was copied. [Cleanup receipt](
 ../coarse-current-001/WORKTREE-REMOVED.json).
+The optional ordered active-state builder is integrated privately as
+`87d15c4b92` after 385 checks and two real CRC restart checks pass.
+Independent [source and execution review](../active-builder-001/HANDOFF.md)
+approve the shared admission policy, exact order witness, unchanged limits,
+owned scratch cleanup, real promoted-counter failure/IRQ controls and retry.
+A fixture-probe name collision caused a retained compile failure; its
+reviewed rename passed. Incorrect unstarted command preparations remain
+recorded as unstarted. This component grants no latency acceptance.
+Its worktree and branch are removed after same-inode read-only retention of
+349 records; [cleanup receipt](../active-builder-001/component-001/WORKTREE-REMOVED.json).
+The separate frozen-input feature preparation passes source review; its
+first native run used a preloaded old feature module and failed compilation.
+A fixture-only module rename will exercise the exact new extractor body;
+actual ordinary-module coverage remains required in M017 and normal006.
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
@@ -169,7 +183,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`ee9ef637d1`, including the reviewed reader/observer batch (`952ebea4ae`),
+`87d15c4b92`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,

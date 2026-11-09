@@ -1,0 +1,40 @@
+{
+  "status": "OWN_WORKTREE_AND_BRANCH_REMOVED_HISTORICAL_PATHS_RESTORED_VERIFIED",
+  "time": "2026-11-09T09:17:26.848468+00:00",
+  "A_HEAD": "87d15c4b92f520bfc4ab7632e1167bb848c58d34",
+  "READY_sha256": "bd59b81fd3cf42dbed7a972b524252165de9fac256093a1d102b659e4b6661fa",
+  "RELOCATION_sha256": "2af652694e3f08ce8a2a5048892dd50287cf17c131f27be66e1de07df185ab57",
+  "files": 349,
+  "bytes": 17882428,
+  "commands": [
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py --verify-only",
+      "exit": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-active-builder",
+      "exit": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-active-builder",
+      "exit": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py --verify-only",
+      "exit": 0
+    }
+  ],
+  "branch_delete_output": "Deleted branch task18-active-builder (was 4412c61b66).",
+  "registered_worktree": false,
+  "branch_exists": false,
+  "historical_git_file": false,
+  "all_paths_same_inode_readonly": true,
+  "retained_and_replayed_byte_verification": true,
+  "runtime_or_prefix_or_library_copies": false,
+  "protected_clock_edited": false,
+  "native_started": false
+}
