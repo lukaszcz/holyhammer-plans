@@ -1,5 +1,13 @@
 # TASK18 current status: IN PROGRESS
 
+The exact-reflexivity repair is integrated privately as `f0974068da` after
+three focused native checks and a negative control that rejects the original
+branch. Independent [review](../identity-reflexivity-001/REVIEW.md) closes all
+findings. The ordinary metadata refresh passes. Its worktree, branch and two
+original temporary stages are removed after verified durable retention.
+M019 is bound to this commit and awaits its single diagnostic run; the full
+engineering and final normal-workflow gates remain unmet.
+
 M018 passes full M semantics but regresses performance at `98294b4ae1`:
 63.570 s parent cold, 37.112 s charged cold, 31.286 s restore and 1.337 s
 first ranking. All four phases, 156 frozen inputs, 8,192 observations and
