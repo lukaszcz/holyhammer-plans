@@ -1,4 +1,123 @@
-# TASK18 — current handoff: BLOCKED, NOT COMPLETE
+# TASK18 — current implementation in progress
+
+Current source: lifecycle `c8bad7f912`. The reviewed normal008 workflow passes
+all fifteen required phases, including codec400, documented REPL28, public
+restart33 and the real E/Metis proof. See the
+[normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).
+
+The full fresh-reference engineering cohort is running at
+`artifacts/task31/reference-refresh/epochs/task18-engineering-final-002/`
+under `.agent-files/`. Its
+[final binding review](../evidence/TASK_18/engineering-57-001/FINAL-BINDING-REVIEW.md)
+passes. Required performance checks and task acceptance remain pending.
+TASK19 remains dependent on current TASK18 acceptance.
+
+## Historical accepted epoch
+
+The remainder records the earlier source/runtime only. Its completion,
+commands and measurements do not certify the current implementation.
+
+Implementation: `003065a55e249324f1242a52619dfbb8cf31ee66`, preceded by
+`aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd`, existing branch
+`task18-bounded-integration`. Product source is in the donor worktree
+`/tmp/holyhammer-task18-repair`; complete consumed source/runtime and evidence
+are retained under the receiving checkout's `.agent-files/`. No sole `/tmp`
+dependency. Receiving `holyhammer` and paused old experiment are unchanged.
+
+[Acceptance and coverage/identity map](../evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md).
+**57/57 processes, 512/512 latency and66/66 reference-validity PASS**. Frozen
+verify/normalize/checker and independent Decimal50 arithmetic pass. Actual
+completed-run restart launches ZERO children/validators and preserves402
+original receipt files. Final full retention inventory passes TWO path/byte
+readbacks:25,821 files/8,276,212,505 logical bytes; gzip inventory readback exact.
+This is engineering acceptance, NOT final certification or final sample credit.
+
+## Public workflow and policies
+
+From a fresh writable checkout/copy at source `003065a55` (never build in a
+frozen retained runtime/source root):
+
+```sh
+(cd src/holyhammer/runtime && ../../../bin/Holmake)
+bin/hol --holstate=src/holyhammer/runtime/holyHammer.state
+```
+
+Public SML controls: `holyHammer.hh_learning_load requests path`,
+`hh_learning_capture`, `hh_observe_human`/`hh_observe_checked`,
+`hh_learning_info`, `hh_learning_state`, `hh_learning_save path`, `hh_unlearn`.
+Explicit requested methods precede restore: ordinary kNN/MePo skip learned
+setup/path handling. Learned methods charge bootstrap/imports/compatibility/
+actual file restore and first rank. Only explicit save reports durable `Saved`;
+`NotPublished` and `PublishedUncertain` are distinct, not lost observations
+called success. Memory acceptance alone is not persistence. Missing/malformed/
+corrupt/incompatible/read-only/exception cases preserve the documented memory
+and publication outcomes. Unsaved reset is volatile; reset+save durable.
+Caller-serialized single owning writer; concurrent path sharing unsupported.
+No automatic legacy migration/save, old-store recovery, library database,
+background platform or ranking-time file access.
+
+Exact supported examples/errors are in retained
+`artifacts/task31/reference-refresh/engineering-003/work/candidate/`
+`src/holyhammer/{README-persistence.md,runtime/README.md}` (relative to
+`.agent-files/`). The actual final documented six-process normal-heap workflow
+passed60 assertions on this unchanged epoch. Current runtime/lifecycle143,
+R4 provenance22, realistic public operations24 and all128 independent rankings
+pass. Applicable TASK17 faults and real uncached E/checked-proof workflow are
+mapped in the acceptance report; no extra host-crash guarantee is claimed.
+
+## Raw timings, identities and read-only replay
+
+From the RECEIVING checkout root, all retained paths under `.agent-files/`:
+
+- Full raw rows, logs, starts, resource/validator receipts, inputs, tools and
+  consumed source/runtime: `artifacts/task31/reference-refresh/benchmark-006/`.
+- Complete manifests, initial/renewed preflights, commands/exit receipts,
+  independent arithmetic/restart/audits:
+  `tasks/evidence/TASK_18/reference-refresh-004/`.
+- Full twice-read inventory:
+  `artifacts/task31/reference-refresh/benchmark-006-audit/`.
+- Current qualification/independent fixtures: `engineering-003` and
+  `semantics-native-011` under the same artifacts root.
+- Shared TASK11/R1-R6 preservation/reuse map: acceptance report,
+  `reference-refresh/retention-report.md` and predecessor `manifest-v2.json`.
+  Main13716/55 new pure checks are credited; four unexecuted tentative public
+  assertions and historical missing generated objects are not credited.
+
+```sh
+B="$PWD/.agent-files/artifacts/task31/reference-refresh/benchmark-006"
+python3 -B "$B/tools/controller.py" verify "$B"
+python3 -B "$B/tools/checker.py" "$B/checker-manifest.json" \
+  "$B/normalized.json"
+# Completed restart only: rehashes original receipts, launches ZERO children.
+python3 -B "$B/tools/controller.py" run "$B"
+```
+
+Do NOT rematerialize/prepare or republish exclusive normalized.json. Manifest
+SHA256:`a451ba8d155e08bae472e9b77c0369a30a46689cbd3ca1c3972815a7932e39f4`;
+completion:`046c71948e3f7514b0c6fca2d9e903631196c22872b314ee51808fc2b5c27b7f`;
+compressed inventory:
+`02a70eb1cf11a72a0e0fa6517c110555d8f4c7cdfc86fa594640535def3fdb1a`.
+The full report binds remaining sources/runtime/executable/theory/checkpoint
+and control hashes. Run2674.634s <4200s; all fixed resources/noise controls pass.
+All task-owned processes finished. New preparation/audit/runtime/failed staging
+is deliberately retained reproducibility material, not disposable scratch.
+Local retention/hardlinks share one failure domain; no off-host backup claimed.
+
+Historical TASK22 503/560 FAILURE, benchmark003 INVALID,004 valid511/512
+FAILURE,005 disk INVALID and missing26 losses remain unchanged. Historical
+large originals are verified gzip objects in `storage-archive-001/`; its
+WORKFLOW.md gives exact original-path restore/cleanup, never checker bypasses.
+The passing006 is the ONE replacement of005 after renewed stable capacity,
+not recovered historical evidence. Initial blocked snapshots below are history.
+
+TASK11 shared repair and TASK18 are complete. TASK22 is unblocked for its own
+reconciliation/removal map, not silently completed. TASK23-27 still require
+final freeze/sampling/certification/workflow gates. Old TASK32 remains paused.
+
+## Historical pre-acceptance handoff (superseded; preserved)
+
+The following blocked account predates benchmark006 completion and is NOT the
+current status.
 
 Current implementation: `003065a55e249324f1242a52619dfbb8cf31ee66`, preceded by
 namespace portability fix `aa88cdfe87b14ef4dd166fa2e37172c5f9c0a5dd`, on existing
@@ -36,16 +155,32 @@ All following paths are relative to `.agent-files/`.
   Current required runtime/oracle inputs remain live. No sole `/tmp` dependency
   and no off-host backup are claimed.
 
-**Blocker:** the latest [requested-continuation recheck](../evidence/TASK_18/reference-refresh/storage-recheck-001.md)
-verifies current inputs but fails the unchanged gate: 8.896 GiB free versus
-fixed 22.303 GiB replacement preflight (13.407 GiB short). No suitable extra
-persistent volume is exposed. The earlier archival closure had 9.727 GiB free. Additional retained-filesystem capacity/headroom is required; no
-other user's/predecessor files were cleaned. The sole new-source replacement
-has not launched. Its exact future materialize/prepare arrays and input checks
-are in `artifacts/task31/reference-refresh/storage-archive-001/WORKFLOW.md` and
-`capacity-preflight.py`. Verify archives/current inputs/capacity first; do not
-resume failed rows or call feasibility a pass. TASK11/18/22 are not complete;
-TASK23–27 stay blocked. No new completion entry was added.
+**Current continuation:** [replacement readiness](../evidence/TASK_18/reference-refresh-004/READINESS.md).
+Gate014 renewed ALL dependencies with 109,456,404,480 bytes free. Full archive
+readback passed (1,584 streams, 53,508 protected entries). New materials008 and
+benchmark006 are now PREPARED: full zero-start preflight, exact 57 slots/17
+oracles, semantic/source/runtime/control/heap/resource checks pass. Manifest
+SHA256 is `a451ba8d155e08bae472e9b77c0369a30a46689cbd3ca1c3972815a7932e39f4`.
+Nine new synthetic archive-preservation tests pass; unchanged 100-test driver/
+controller/checker evidence remains applicable. Historical 003/004/005 frozen
+and completion hashes were fully verified, including lossless archived bytes.
+Interrupted staging007 is retained, not resumed; it launched no native process.
+
+**Blocker:** sustained unexplained retained-filesystem allocation, not current
+failure of the scalar 22.303 GiB gate. With all task preparers/auditors finished,
+a fixed five-minute window lost 4,754,214,912 bytes, leaving 47,143,546,880 bytes.
+That observed rate cannot support the unchanged 4200s run/output/archive/floor
+plan. This projection is not a forecast bound; the existing requirement to
+resolve continuing allocation before launch is unsatisfied. No suitable extra
+persistent volume is exposed, and no other user's/predecessor files were
+cleaned. Resource decline must stop or sufficient stable durable headroom must
+be supplied, then both prepared checks renewed. Exact commands/raw observations
+are in the new readiness report; do NOT rematerialize benchmark006. It has ZERO
+native starts and remains the unspent sole replacement. All task-owned processes
+finished; new artifacts/scripts/failed staging remain retained. No sole `/tmp`
+dependency, off-host backup, current timing verdict or completion commit is
+claimed. TASK11/18/22 remain incomplete; TASK23–27 stay blocked. No completion
+entry was added.
 
 ## Historical handoff (superseded policy; preserved context)
 
