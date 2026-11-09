@@ -34,9 +34,13 @@ failure is retained and the explicitly corrected command passed. M011 passes all
 [Independent execution review](../candidate-diagnostic-011/EXECUTION-REVIEW.md)
 approves its 137 sealed inputs, full oracle checks and completed zero-HOL-child
 restart. The small improvement remains insufficient; no full engineering
-acceptance is claimed. The next step is one sampling profile confined to
-public restore to identify actual hot functions before more implementation.
-It will reuse the fixed M input and qualified dependencies.
+acceptance is claimed. The restore-only CPU sampling run now passes all four phases and full M
+semantics, with [independent review](../sampling-profile-001/EXECUTION-REVIEW.md).
+It reuses all 24 M011 module preimages, keeps the candidate body unchanged,
+and records 332 raw function rows. Count accumulation, integer formatting,
+comparisons and graph walks are being traced to source before choosing the
+next repairs. These are CPU sample counts, not calls, allocations or walltime;
+GC summary/component rows overlap. The profile grants no latency acceptance.
 
 Earlier entries below retain their recorded source/runtime scope.
 
