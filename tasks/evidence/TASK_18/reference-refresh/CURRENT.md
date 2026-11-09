@@ -10,6 +10,11 @@ Independent [execution review](../candidate-diagnostic-013/EXECUTION-REVIEW.md)
 approves this scope with no findings. This single diagnostic supplies no
 full engineering acceptance; older reference timings are contextual only.
 No replacement full engineering screen has passed.
+The next bounded implementation targets retained premise registration: use
+optional checked source-ID membership to avoid repeated long-string lookups,
+while preserving first insertion order, admission policy and all fixed limits.
+Removed comparison work need not retain its old incidental resource outcome;
+this follows the existing documented operational-meter policy.
 
 The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
@@ -115,8 +120,11 @@ integrated as `c082746f9f`. Rebound-ID caching and decimal feature parsing passe
 Their evidence is retained under `observer-index-001/` and
 `restore-intern-001/`; the merged restore worktree was removed. Independent
 source reviews approve the corrected
-reference accounting (47 accounting/checker and 22 driver checks); its native
-reference run remains pending. Callback source review closed the duplicate,
+reference accounting (47 accounting/checker and 22 driver checks). Its paired
+native reference subsequently passed, as recorded below; those timings use
+the earlier paired prefix. The corrected reference body and corpus evidence
+remain reusable, while a fresh bare reference diagnostic will use the current
+coalesced prefix before the next performance decision. Callback source review closed the duplicate,
 wrong-observer and early-setup findings. The current frontend batch has the
 focused passing evidence described below; its integration remains in progress.
 
