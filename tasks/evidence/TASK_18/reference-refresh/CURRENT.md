@@ -17,7 +17,8 @@ retains analysis SHA256
 `8a07a563c783f53659c7f1d01c0b40dd49e26409357b3ceee30bbfd4bacb641a`
 and seal
 `609e34f48c647e6c3fa36de75e370f789e870401ae0f5b762eeff02f0defdf08`.
-Independent outcome review is pending; the native lane is free.
+Independent [outcome review](../engineering-57-001/RESULT-REVIEW.md) reproduces
+all578 decisions and confirms valid FAILURE; the native lane is free.
 
 Normal007 passed main HH1248, scheduler6, NB574 and observation52 checks,
 then persistence exited139 during quse-bulk's weak-policy/fullGC case.
