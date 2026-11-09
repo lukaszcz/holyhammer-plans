@@ -1,5 +1,16 @@
 # TASK18 current status: IN PROGRESS
 
+M018 passes full M semantics but regresses performance at `98294b4ae1`:
+63.570 s parent cold, 37.112 s charged cold, 31.286 s restore and 1.337 s
+first ranking. All four phases, 156 frozen inputs, 8,192 observations and
+160 rankings pass. [Result](../../../../task18-lifecycle/.agent-files/task18-candidate-diagnostic-018/RESULT.json)
+SHA256 `bff515d8a9c3a143e65541cd6e3a313a9d90d20f738cc74517555991a59e0bdc`.
+No unchanged timing retry is authorized. A bounded source review identifies
+missing exact reflexivity: same-owner, same-index identities replay complete
+virtual byte streams on successful map lookups. The next repair returns exact
+EQUAL for this case; unequal-key ordering, limits and ownership stay unchanged.
+Focused regression and independent review precede a new M019 source epoch.
+
 Checked virtual identities and indexed NB attachment are integrated privately
 as `98294b4ae1`. All 393 codec checks, four real restart checks, 51 indexed
 attachment checks and the final real comparison/validation budget regression
@@ -10,10 +21,10 @@ virtual comparison; purpose-specific accessors preserve validation work and
 charge virtual reads to the current comparison guard. No limits changed.
 All three component worktrees and branches are removed after verified
 read-only retention. The ordinary metadata refresh passes at the integrated
-commit. M018 is prepared; its performance result and the final normal workflow
-remain pending. No full replacement engineering screen has passed.
+commit. M018 has completed; the final normal workflow
+remains pending. No full replacement engineering screen has passed.
 
-Latest diagnostic: ordinary candidate017 passes all four phases and full M
+Earlier diagnostic: ordinary candidate017 passes all four phases and full M
 semantics at private source `d13cb4c6b6`: 41.694 s parent cold, 16.885 s
 charged post-load cold, 10.920 s public restore and 1.520 s first ranking.
 All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 153
