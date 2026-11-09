@@ -5,11 +5,16 @@ all fifteen required phases, including codec400, documented REPL28, public
 restart33 and the real E/Metis proof. See the
 [normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).
 
-The full fresh-reference engineering cohort is running at
+The full fresh-reference engineering cohort is retained at
 `artifacts/task31/reference-refresh/epochs/task18-engineering-final-002/`
-under `.agent-files/`. Its
+under `.agent-files/`. All57 processes/validators completed normally, but the
+recovered outcome is valid FAILURE:483/512 latency,66/66 reference checks pass.
+The original postprocessing serialization failure remains preserved; reviewed
+read-only recovery used the same57 rows without rerunning native processes.
+See the [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
+Its
 [final binding review](../evidence/TASK_18/engineering-57-001/FINAL-BINDING-REVIEW.md)
-passes. Required performance checks and task acceptance remain pending.
+passes. Restore/MeSh repairs and current task acceptance remain pending.
 TASK19 remains dependent on current TASK18 acceptance.
 
 ## Historical accepted epoch

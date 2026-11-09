@@ -1,5 +1,24 @@
 # TASK18 current status: IN PROGRESS
 
+The current full57 cohort is a valid performance FAILURE: **483/512 latency
+checks pass; 66/66 reference-validity checks pass**. All57 native processes
+and validators completed normally. The29 failures are MeSh/E3, MeSh/G8,
+NB/M9 and MeSh/M9 (24 postload and5 warm). No task acceptance is claimed.
+Restore and MeSh latency repairs follow; no unchanged cohort retry is planned.
+
+The original controller exited2 while serializing three retained Decimal
+clock fields, after collecting all57 rows. Its tools, manifest, receipts and
+failure remain unchanged at
+`artifacts/task31/reference-refresh/epochs/task18-engineering-final-002/`.
+A separately reviewed read-only recovery generated the missing analysis from
+those same receipts, with no native/validator run and within the original
+deadline. Lifecycle `.agent-files/task18-postprocess-recovery-001/result/`
+retains analysis SHA256
+`8a07a563c783f53659c7f1d01c0b40dd49e26409357b3ceee30bbfd4bacb641a`
+and seal
+`609e34f48c647e6c3fa36de75e370f789e870401ae0f5b762eeff02f0defdf08`.
+Independent outcome review is pending; the native lane is free.
+
 Normal007 passed main HH1248, scheduler6, NB574 and observation52 checks,
 then persistence exited139 during quse-bulk's weak-policy/fullGC case.
 Its [failure audit](../normal-workflow-007/FAILURE-REVIEW.md) preserves all

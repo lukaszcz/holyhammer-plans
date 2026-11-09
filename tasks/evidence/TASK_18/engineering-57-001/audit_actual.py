@@ -1,6 +1,6 @@
 """Read closed actual receipts; import no benchmark tools and launch nothing.
 
-Usage: python3 -B audit_actual.py EPOCH OUTPUT_JSON
+Usage: python3 -B audit_actual.py EPOCH OUTPUT_JSON [RECOVERY_RESULT_DIRECTORY]
 Arithmetic follows reference-refresh-004/audit_arithmetic.py, preserving
 failed decisions instead of requiring a historical all-PASS outcome.
 """
@@ -38,15 +38,39 @@ def obs(group, boundary, goal):
             [Decimal(r[boundary+'_seconds']) for r in group])
 
 
-def audit(root):
-    seal = read(root/'complete.json')
+def audit(root, recovery=None):
+    seal_path = (root/'complete.json' if recovery is None else recovery/'seal.json')
+    analysis_path = (root/'analysis.json' if recovery is None else recovery/'analysis.json')
+    seal = read(seal_path)
     frozen = read(root/'manifest.json')
     assert sha(root/'manifest.json') == read(root/'frozen.json')['sha256']
-    for name, digest in seal['hashes'].items():
-        assert sha(root/name) == digest, name
-    actual = {str(p.relative_to(root)) for p in (root/'rows').iterdir()}
-    assert set(seal['hashes']) == actual | {'analysis.json', 'execution.json'}
-    analysis = read(root/'analysis.json')
+    if recovery is None:
+        for name, digest in seal['hashes'].items():
+            assert sha(root/name) == digest, name
+        actual = {str(p.relative_to(root)) for p in (root/'rows').iterdir()}
+        assert set(seal['hashes']) == actual | {'analysis.json', 'execution.json'}
+    else:
+        assert seal['original_root'] == str(root)
+        assert seal['original_primitive_exit'] == 2
+        assert seal['original_completion_missing'] is True
+        assert not (root/'complete.json').exists() and not (root/'analysis.json').exists()
+        assert seal['analysis_sha256'] == sha(analysis_path)
+        assert seal['original_failure_sha256'] == sha(recovery.parent/'ORIGINAL-FAILURE.json')
+        assert seal['recovery_source_sha256'] == sha(recovery.parent/'recover.py')
+        assert seal['original_deadline_ns'] == read(root/'execution.json')['deadline_ns']
+        assert seal['native_children'] == seal['validator_children'] == 0
+        assert seal['serialized_clock_fields'] == [
+            'rows[%d].clock.%s'%(i,k) for i in range(57)
+            for k in ['elapsed_seconds','excluded_seconds','ordinary_seconds']]
+        for name, digest in seal['original']['files'].items():
+            assert sha(root/name) == digest, name
+        assert set(seal['original']['rows']) == {'slot-%02d'%i for i in range(57)}
+        for name, pins in seal['original']['rows'].items():
+            assert pins['raw_sha256'] == sha(root/'rows'/(name+'.json'))
+            assert pins['done_sha256'] == sha(root/'rows'/(name+'.done'))
+            for filename, digest in pins['validator_hashes'].items():
+                assert sha(root/'rows'/filename) == digest
+    analysis = read(analysis_path)
     rows, report = analysis['rows'], analysis['report']
     manifest = frozen['manifest']
     assert analysis['manifest'] == manifest
@@ -54,16 +78,20 @@ def audit(root):
     goals = manifest['goals']
     assert len(slots) == 57 and len(goals) == 8
     assert report['status'] == seal['status']
-    deadline_met = seal['finished_ns'] <= read(root/'execution.json')['deadline_ns']
+    deadline_met = (seal['finished_ns'] <= read(root/'execution.json')['deadline_ns']
+                    and seal.get('original_clock_epoch_matches', True))
     if not deadline_met:
-        assert 'hard serial deadline exceeded' in report['errors']
+        assert any(error in report['errors'] for error in [
+            'hard serial deadline exceeded',
+            'recovery outside original serial deadline/clock epoch'])
         assert report['status'] == 'INVALID' and not report['valid']
     result = dict(epoch=manifest['epoch'], reported_status=report['status'],
                   closed=True, rows=len(rows), raw_rows=len(analysis['raw_rows']),
                   independent_of_benchmark_tools=True,
                   deadline_met=deadline_met,
-                  analysis_sha256=sha(root/'analysis.json'),
-                  complete_sha256=sha(root/'complete.json'),
+                  analysis_sha256=sha(analysis_path),
+                  closure_path=str(seal_path), closure_sha256=sha(seal_path),
+                  original_controller_exit=2 if recovery is not None else None,
                   manifest_sha256=sha(root/'manifest.json'))
     # A failed/incomplete epoch is retained, never treated as a smaller cohort.
     if len(rows) != 57 or any(r['status'] != 'complete' for r in rows):
@@ -149,6 +177,11 @@ def audit(root):
         order = goals[slot['rotation']:] + goals[:slot['rotation']]
         first, first_ns = events[1]
         clock, cold_ns = events[2][0]['clock'], events[2][1]
+        assert set(row['clock']) == set(clock)
+        for key, value in clock.items():
+            assert (Decimal(row['clock'][key]) == Decimal(value)
+                    if key in ['elapsed_seconds','excluded_seconds','ordinary_seconds']
+                    else row['clock'][key] == value)
         assert first['event']=='public-first' and first['goal']==order[0]
         assert first['ranking']==oracle['rankings'][order[0]]
         restore = 'loaded' if learned else ('none' if slot['role']=='reference' else 'skipped')
@@ -251,7 +284,8 @@ if __name__=='__main__':
     with localcontext() as context:
         context.prec=50
         context.rounding=ROUND_HALF_EVEN
-        result=audit(Path(sys.argv[1]).resolve())
+        result=audit(Path(sys.argv[1]).resolve(),
+                     Path(sys.argv[3]).resolve() if len(sys.argv)>3 else None)
     result['audit_source_sha256']=sha(__file__)
     with Path(sys.argv[2]).open('x') as stream:
         json.dump(result,stream,indent=2)

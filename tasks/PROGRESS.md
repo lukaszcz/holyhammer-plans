@@ -18,8 +18,8 @@
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): lifecycle `c8bad7f912` passes the reviewed
-  normal workflow, including integration, codec400, REPL28, restart33 and real
-  E/Metis proof. Full fresh-reference performance gate remains.
+  normal workflow. Full57 is a valid failure: 483/512 latency, 66/66 reference
+  checks pass. Restore and MeSh latency repairs are in progress.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -32,7 +32,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: complete the full fresh-reference performance comparison.
+TASK18: repair the valid full57 latency failures, then rerun the frozen gate.
 
 ## 3. Completion log
 
