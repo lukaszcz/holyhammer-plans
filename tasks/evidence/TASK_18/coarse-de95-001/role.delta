@@ -1,0 +1,59 @@
+--- current-approved/role
++++ instrumented/role
+@@ -1,4 +1,4 @@
+-val _ = loadPath := "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-002/materials" :: !loadPath;
++val _ = loadPath := "/tmp/task18-coarse-de95-8dk_7fi0" :: !loadPath;
+ (* Corrected cold accounting. Parent cold ends at receipt of the complete
+    flushed first ranking. Post-cold includes setup/restore/method work and
+    output; only the audited union of shared ordinary imports is excluded.
+@@ -130,6 +130,7 @@
+    checkpoint, not absence of a call. Ordinary arms receive the same explicit
+    controls and must skip the file AND certificate/library/count setup. *)
+ val (loaded,restore_seconds) = timed (fn () =>
++  hhRestoreCoarse.run "observed-restore-total" (fn () =>
+   if learned then let
+     val _ = hhStartupBenchBridge.recorder := recorder
+     val _ = hhStartupBenchBridge.path := checkpoint
+@@ -143,7 +144,7 @@
+     val _ = ensure "boundary callback rejected" (!hhStartupBenchBridge.accepted)
+   in case !hhStartupBenchBridge.result of SOME result => result
+        | NONE => raise Fail "boundary callback did not complete" end
+-  else H.hh_learning_load {path=checkpoint,recorder=NONE,methods=[filter]})
++  else H.hh_learning_load {path=checkpoint,recorder=NONE,methods=[filter]}))
+ val _ = ensure "public load outcome/active population"
+   (case loaded of H.LearningLoaded {observations,active,inactive} =>
+       learned andalso observations=n andalso active=n andalso inactive=0
+@@ -162,7 +163,9 @@
+   ("row",quote row),("method",quote method),("state",quote state),
+   ("rotation",Int.toString rotation),("n","128")]
+ val (first_id,first_goal) = hd ordered
+-val (first,rank_seconds) = timed (fn () => ranking (select first_goal))
++val _ = hhRestoreCoarse.scope := "first"
++val (first,rank_seconds) = timed (fn () =>
++  hhRestoreCoarse.leg "public-ranking" (fn () => ranking (select first_goal)))
+ val post_seconds = elapsed post_clock
+ val imports_first = TheoryReader.benchmark_imports ()
+ val _ = ensure "theory import accounting" (#calls imports_first > preloaded_calls)
+@@ -213,8 +216,12 @@
+ (* Exactly 20 complete rounds, in the same cyclic ORIGINAL goal order.
+    Each observation is ONE actual public call. No unmeasured rank, preliminary
+    batch, per-goal setup, result cache, or division of a batch clock. *)
++val warm_ordinal = ref 0
+ fun warm round (id,goal) = let
+-  val (result,seconds) = timed (fn () => ranking (select goal))
++  val _ = hhRestoreCoarse.scope := "warm/" ^ Int.toString (!warm_ordinal)
++  val _ = warm_ordinal := !warm_ordinal + 1
++  val (result,seconds) = timed (fn () => hhRestoreCoarse.leg "public-ranking"
++    (fn () => ranking (select goal)))
+   in emit (common "warm" @ [("round",Int.toString round),
+     ("goal",quote id),("seconds",number seconds),
+     ("ranking",array quote result)]) end
+@@ -222,6 +229,8 @@
+ val _ = if qualifying then app (warm 0) (tl ordered)
+   else app (fn round => app (warm round) ordered)
+        (List.tabulate (20,fn i => i))
++
++val _ = hhRestoreCoarse.emit ()
+ 
+ (* Exact semantic diagnostics ONLY AFTER all timed calls. Ordinary selectors
+    must not be made learning-dependent by their audit. The full learned

@@ -1,0 +1,582 @@
+{
+  "entries": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/PLAN.txt": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/PLAN.txt",
+      "sha256": "f1664df3760a6adc0b647c9096402376bee0c030c05bbb5f26836a64e2d8a597"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/STAGE.txt": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/STAGE.txt",
+      "sha256": "5d83f532977925ba50d02460c7d259f369659c343a8c43ea075c79158464febd"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/analyze_coarse.py": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/analyze_coarse.py",
+      "sha256": "ca0e7330ca5df48cc2a22738f5dab163c8397d02d987882a65da3b2cc06dbdb5"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhDeltaIO.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhDeltaIO.sig",
+      "sha256": "f1c7e1ea40a47d78bad807befda7dc384906df65ed8f3f318b26eb2bb4339955"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhDeltaIO.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhDeltaIO.sml",
+      "sha256": "2f9a3c3ef9148f97d9372b03480cb9c03f37e93dddd3abf75f7e8091dd072365"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhDirectKnn.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhDirectKnn.sig",
+      "sha256": "add94c869cf15852afd6dfadae017fab173286bc67b57487e222e975d21f060f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhDirectKnn.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhDirectKnn.sml",
+      "sha256": "b7190ffdd09856f491b00e1234b56c50b08fbe94fda450141de12bb3a7e554af"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhLearnDelta.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhLearnDelta.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhLearnDelta.sml",
+      "sha256": "d0a04b9298f4a8ef6e6885abcab74a1f91d89e0e68066c43b30c2b6aec684f9b"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMash.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMash.sig",
+      "sha256": "145a3f0726ee5ab8d5b82504befd02c4b0c9a257f8eb283008d5e959845dad7a"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMash.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMash.sml",
+      "sha256": "c012f3d820684a29879f27c95716bdc544f6508c2e4fd3e856ae41519338dc59"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMePo.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMePo.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMePo.sml",
+      "sha256": "fba65ea1c1eeae83e8eb5e68171b28d69dbf091bce777a04cdaec41719286823"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMesh.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMesh.sig",
+      "sha256": "31d11a9dfde4cb2b283b2b1ca74ded19ec9f2ac5e7b9fe2f040ad57bcc87a48f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhMesh.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhMesh.sml",
+      "sha256": "56ab8da19f300ca02b69c7fa6f5aac0a0fc5d7707bda1997bfc7c9880d49cd0f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhNB.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhNB.sig",
+      "sha256": "3031aaec25addad86891543e7e5d68294cb2b979c59dba7b224850564feaf4db"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhNB.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhNB.sml",
+      "sha256": "8a5412ad1fa7333e1e868710ce471cb64513d853213c105a0bb5390ed46630cf"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhNBData.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/hhNBData.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/hhNBData.sml",
+      "sha256": "a66a06becfd8bea105e9a0f71c811da17a741bd065e2541fe1ea3a7bb4c0c683"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/holyHammer.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/holyHammer.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/holyHammer.sml",
+      "sha256": "0da8c9eec5cdb63a00979871c359da9860ada7747daf7a00fa1b0f35318ce502"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/mlFeature.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/mlFeature.sig",
+      "sha256": "ec0ee380dad82c620eb52382a4b751369b86fbcd190b445bc8e3bca627da7423"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/baseline/mlFeature.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/baseline/mlFeature.sml",
+      "sha256": "b6dd704e4378e4d3bcfe375f77be73782d71ed9a6bc5c695ce275f21c72650e2"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/commands.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/commands.json",
+      "sha256": "3a7855cd60dcbb18082963e178c633359860fcb72171e45a397fdb37a09d457c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/materials/hh-role.exe": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hh-role.exe",
+      "sha256": "cbe5879f3904f4ac463246aab928434f74dee8a9096ff102205351174d3dd6bf",
+      "sole_generated_output": true
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/materials/hh-role.state": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hh-role.state",
+      "sha256": "0a5dec7e625ab570b01862c7790a69f4752b741dcce1ec912c81df4922cff797",
+      "sole_generated_output": true
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/materials/hhScreenRoles.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hhScreenRoles.sml",
+      "sha256": "c116c94bd39b7611703653da99f819e022a43cd1567d1fec280c10007632d8ac"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/materials/hhStartupBenchBridge.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hhStartupBenchBridge.sml",
+      "sha256": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/normal-metadata-002.exit": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/normal-metadata-002.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/normal-metadata-002.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/normal-metadata-002.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/normal-metadata.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/normal-metadata.log",
+      "sha256": "401bfea1561bdd0b5e1307c95e4d73b2e6aa41be93c5d1afb3f036f79e814696"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhDeltaIO.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDeltaIO.sig",
+      "sha256": "f1c7e1ea40a47d78bad807befda7dc384906df65ed8f3f318b26eb2bb4339955"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhDeltaIO.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDeltaIO.sml",
+      "sha256": "5a0b28b9262515ab8d1ca9a13ca88d1ad34fa38c2783f3cdd2c813e119876277"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhDirectKnn.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDirectKnn.sig",
+      "sha256": "add94c869cf15852afd6dfadae017fab173286bc67b57487e222e975d21f060f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhDirectKnn.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDirectKnn.sml",
+      "sha256": "b7190ffdd09856f491b00e1234b56c50b08fbe94fda450141de12bb3a7e554af"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhLearnDelta.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhLearnDelta.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhLearnDelta.sml",
+      "sha256": "ba8de2b5afc169e4bd13d5c92a09c963b8a1074bf281807c37b1647cbb3466a3"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMash.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMash.sig",
+      "sha256": "145a3f0726ee5ab8d5b82504befd02c4b0c9a257f8eb283008d5e959845dad7a"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMash.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMash.sml",
+      "sha256": "bc6662247f739f022d6435f20299c9a3de31e3eae82af19addf06f52a01bb047"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMePo.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMePo.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMePo.sml",
+      "sha256": "fba65ea1c1eeae83e8eb5e68171b28d69dbf091bce777a04cdaec41719286823"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMesh.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMesh.sig",
+      "sha256": "31d11a9dfde4cb2b283b2b1ca74ded19ec9f2ac5e7b9fe2f040ad57bcc87a48f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhMesh.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMesh.sml",
+      "sha256": "56ab8da19f300ca02b69c7fa6f5aac0a0fc5d7707bda1997bfc7c9880d49cd0f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhNB.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNB.sig",
+      "sha256": "3031aaec25addad86891543e7e5d68294cb2b979c59dba7b224850564feaf4db"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhNB.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNB.sml",
+      "sha256": "8a5412ad1fa7333e1e868710ce471cb64513d853213c105a0bb5390ed46630cf"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhNBData.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhNBData.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNBData.sml",
+      "sha256": "0c9a3be1134e8cf970d00abc28096bb2ee61d3df13fd7d8b227093d34f1f7fb4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/hhRestoreCoarse.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhRestoreCoarse.sml",
+      "sha256": "ba74fc0a6ec4733d172cde6043d3e2ec7d8219593673137d00deb09569a08f7e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/holyHammer.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/holyHammer.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/holyHammer.sml",
+      "sha256": "8cf4d63c59cb45f179dcec70350217c5a0b9dcc281b55e3fe24014c4ee9b2281"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/mlFeature.sig": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/mlFeature.sig",
+      "sha256": "ec0ee380dad82c620eb52382a4b751369b86fbcd190b445bc8e3bca627da7423"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/private/mlFeature.sml": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/mlFeature.sml",
+      "sha256": "b6dd704e4378e4d3bcfe375f77be73782d71ed9a6bc5c695ce275f21c72650e2"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-diagnostic.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-diagnostic.done",
+      "sha256": "a1756a14f1a48b7c2b7126d0cde0b0cca00c0b0e96f8b8444e818e6ab899901e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-diagnostic.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-diagnostic.json",
+      "sha256": "1463d030d3b9ec5d8f7d931d9d027eb344d861f5e150c68bc7578acb780e8202"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-diagnostic.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-diagnostic.log",
+      "sha256": "342c17c5b70e4766dbd5bc41a69b7d7550e8a16b6a9c93a6713b54914d060efd"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-diagnostic.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-diagnostic.resources",
+      "sha256": "5efa65f14dbcf66443e5efcadf14c38c034996a2ab3f835062d1c3165938f630"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-diagnostic.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-diagnostic.started",
+      "sha256": "bded1d2c0a26196c07f90e70269dfbc973c00e2ec462513480f433a3446cd870"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-verification.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-verification.done",
+      "sha256": "653742834f8cf9ad7f2dd243ed061cc09e59a646a25259b30cf92cd914b4c6df"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-verification.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-verification.json",
+      "sha256": "d45e5e674f52a86bc083d5aa4aeb206198007f7a7efd8ee9de161d47994442b2"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-verification.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-verification.log",
+      "sha256": "46ecf70c9e262c60fdcfd1247c4f215e23013f32f7580ac482ee0f7b7506634f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-verification.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-verification.resources",
+      "sha256": "dcca1457e90908f44f50c042b31c53800c473667515647635aaa09636783dbb5"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/E-verification.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/E-verification.started",
+      "sha256": "bc0ea4c83f54ca8d4ab66153c83d42e21d9c0e96603b24b96aae2709737084a7"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-diagnostic.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-diagnostic.done",
+      "sha256": "e8b640aa0c1a30d9f045413b17014fc329ae7f354717a5a858a01c10701df069"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-diagnostic.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-diagnostic.json",
+      "sha256": "4384f93756d1d463ed2df5ac3183d7f0eac3d41b1eaa9946d790c71297b736b2"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-diagnostic.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-diagnostic.log",
+      "sha256": "bc280232ffbc4a19e1555614d65ccd4727d7350df987f64b98786c1f1514b305"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-diagnostic.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-diagnostic.resources",
+      "sha256": "581dbf42f4ba489b8907a1164c7e15b4cfe69ab166193d7ca1c0ccba56aa7e87"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-diagnostic.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-diagnostic.started",
+      "sha256": "caccb2e3e8fe0c7416890fa53144ac9da52d3dc667e2f26350a4f11709500dc4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-verification.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-verification.done",
+      "sha256": "3604d9dce2bf7b89b1dad6daac4db21653dfddab23138efaa406588ca127d9a9"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-verification.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-verification.json",
+      "sha256": "daabe4cb4c04339c765555e9561965d75834543c1f2e0efc039279d7b70aef95"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-verification.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-verification.log",
+      "sha256": "1b159c406a15015fc6f1bcaacd63ad39e32d564042c8656b0926ce3e79da4b21"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-verification.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-verification.resources",
+      "sha256": "1eb27f3509fd5ad69074ca867f3d82db87b2ba3346d58942c9fdb3b5ad696254"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/M-verification.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/M-verification.started",
+      "sha256": "29b4f231c5d95a46e2f7b405e37ff5656825b3caee616aad2db9e2dd3ee57459"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/build-state.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/build-state.done",
+      "sha256": "d891fcae01deff26e6d6e1e4ad3e837f8b9e051746565d670c5800f49bbb6191"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/build-state.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/build-state.json",
+      "sha256": "c25ac359171c7a9c5d3b585aa79d206bb742848849d4c1fca31d84c898c02272"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/build-state.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/build-state.log",
+      "sha256": "0417e686c4060cd3c590b2e9bf6b3750b8181922e5a30a16d74f4ce43c135dd3"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/build-state.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/build-state.resources",
+      "sha256": "96ee069ac78054693f87f241b46db280eca33b52e6c467bc0adca453fdfe07a7"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/build-state.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/build-state.started",
+      "sha256": "f1bd841e12a2044445996074ffc03cbf66a9a72caf5ed9a657d6c56cbf0bc07b"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/export-image.done": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/export-image.done",
+      "sha256": "30b71f36c09c4d55a5f43e5ad1a6fd714e6afc42713a3b2a297644c8b943b391"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/export-image.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/export-image.json",
+      "sha256": "1215cfabd77bd0abdeff88e17696e803a6e56584d39c03fdc364b6d0cd4f9aaf"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/export-image.log": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/export-image.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/export-image.resources": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/export-image.resources",
+      "sha256": "a65d47e7ab492a947ecbd6afa9c1698312f4dd63c08b62490caa6116d87ef9b9"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/rows/export-image.started": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/rows/export-image.started",
+      "sha256": "1d5f23efa75976722ad39a553037d68abb54baf8c72ca6e11faf919c31688686"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/run_phase.py": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/run_phase.py",
+      "sha256": "544c531fdbca6881dbbad2693207cd8896ac19188b357227323bc035a54ee12a"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/semantic-inputs.json": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/semantic-inputs.json",
+      "sha256": "e40e3b35e2ef9332c47ad24bc7625694121ac3dd5c1119d4c2cec4b0434a1549"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/verify_state.py": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/verify_state.py",
+      "sha256": "59a5d82782f7ec6435ce667800dfa7eaee45f2b52ccd0c9ae948cfe89d7caa26"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhDeltaIO.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhDeltaIO.ui",
+      "sha256": "e4640eb7e13e51fa2e9ffac77bd2394eac108ac62742666a8a97ee2519e8a3ce"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhDeltaIO.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhDeltaIO.uo",
+      "sha256": "49544b049a561af1eb35121720b1678494ad9ff32f9704f372fc5589166ec329"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhDirectKnn.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhDirectKnn.ui",
+      "sha256": "c47ba996f10e377b83ccb0a3abe6138547a1f6c1a41ef8a436a07361492ab562"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhDirectKnn.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhDirectKnn.uo",
+      "sha256": "b60cf508d8befa44a9d4c6542f2090a4ce0666a854475bbbdb701bdb6524675d"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhLearnDelta.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "14a90c5986b8d28f9d57a68580f125118725abc86bda48c7a1dc979dffe17db3"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhLearnDelta.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "2be09ce8a7d3994f8c2642fd295838c85ab266de5331d70da8f34f92dae253bb"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMash.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMash.ui",
+      "sha256": "f5021150f7ac87ad23fe2ff219b041ad20053fae2781d6148e187ff7cb3ba7a3"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMash.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMash.uo",
+      "sha256": "a42670b5abb83df56f88e788f8654cf27e2be9b2f1a5f9ef770fca4697399862"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMePo.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMePo.ui",
+      "sha256": "7479252e2a3d70e6fc3f2ddc4c8746f4dd2340313ceb4a7de4937bad8ba16ee5"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMePo.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMePo.uo",
+      "sha256": "5200dd3fca9c40736434033b3f493b27c87407ee6e7aa8a5e715798c94570c63"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMesh.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMesh.ui",
+      "sha256": "376d0e7da8df264e70c56d6f3a68412f3aaa1344b7850c7e078ba1b111a51db3"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhMesh.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhMesh.uo",
+      "sha256": "38ce4029045217bb1185350c669c5ed1580a4739c91b3b68b2d8ab4e12ac67ab"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhNB.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhNB.ui",
+      "sha256": "09d83e26dd86b3565cb18c40470f30f0d41185f195456408e620d98e27605d00"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhNB.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhNB.uo",
+      "sha256": "96cec43c52ad20ef77654d52f726672b56da3f85ad94b98f346bea82d0a3eecc"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhNBData.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhNBData.ui",
+      "sha256": "2cd40515c0e9b432ee2586304f407c2670d65077f2f37147e5feedffa1ca75e0"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhNBData.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhNBData.uo",
+      "sha256": "fe40fccc27205825cae9f38efc2718ac84e483f97e0aec3832353a353899bb14"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhRestoreCoarse.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhRestoreCoarse.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhRestoreCoarse.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhRestoreCoarse.uo",
+      "sha256": "7dc8b39825422587f661d173f7f9abe15000a8109f81e071e1d944830f757361"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhScreenRoles.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhScreenRoles.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhScreenRoles.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhScreenRoles.uo",
+      "sha256": "f4aef0de4ad7072c593d730e85e0d795fc6ce46bdffc6462b3cc3863ebc19231"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhStartupBenchBridge.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhStartupBenchBridge.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/hhStartupBenchBridge.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/hhStartupBenchBridge.uo",
+      "sha256": "99bd259052d98e3ab3df57ff649d168272b5d4d5ada729c83c8368247e95cd19"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/holyHammer.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/holyHammer.ui",
+      "sha256": "2671cc4767a303059f195ba166a4fd5ceacad2eaf0e897be6d2315ed5ffdbdaf"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/holyHammer.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/holyHammer.uo",
+      "sha256": "4cd3040d59e9b47ed6e195a0843865e833acb14f96550b173d714d7751041e4a"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/mlFeature.ui": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/mlFeature.ui",
+      "sha256": "9ba272ccc8cf5800d1b2c8cfaced781f1cae4be047f2bc40993d8a1d61e16a37"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/.hol/objs/mlFeature.uo": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/.hol/objs/mlFeature.uo",
+      "sha256": "bf7ed23ed4723ec710d88e048e5bd65e5ec1ecc72b9b433a7ae8deabccac7590"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/Holmakefile": {
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage/Holmakefile",
+      "sha256": "12bb41a1f81be3ba9ee005d236b183bde753ecb033d7b1f87075f54447c1eeb1"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhDeltaIO.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDeltaIO.sig",
+      "sha256": "f1c7e1ea40a47d78bad807befda7dc384906df65ed8f3f318b26eb2bb4339955"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhDeltaIO.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDeltaIO.sml",
+      "sha256": "5a0b28b9262515ab8d1ca9a13ca88d1ad34fa38c2783f3cdd2c813e119876277"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhDirectKnn.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDirectKnn.sig",
+      "sha256": "add94c869cf15852afd6dfadae017fab173286bc67b57487e222e975d21f060f"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhDirectKnn.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhDirectKnn.sml",
+      "sha256": "b7190ffdd09856f491b00e1234b56c50b08fbe94fda450141de12bb3a7e554af"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhLearnDelta.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhLearnDelta.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhLearnDelta.sml",
+      "sha256": "ba8de2b5afc169e4bd13d5c92a09c963b8a1074bf281807c37b1647cbb3466a3"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMash.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMash.sig",
+      "sha256": "145a3f0726ee5ab8d5b82504befd02c4b0c9a257f8eb283008d5e959845dad7a"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMash.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMash.sml",
+      "sha256": "bc6662247f739f022d6435f20299c9a3de31e3eae82af19addf06f52a01bb047"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMePo.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMePo.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMePo.sml",
+      "sha256": "fba65ea1c1eeae83e8eb5e68171b28d69dbf091bce777a04cdaec41719286823"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMesh.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMesh.sig",
+      "sha256": "31d11a9dfde4cb2b283b2b1ca74ded19ec9f2ac5e7b9fe2f040ad57bcc87a48f"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhMesh.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhMesh.sml",
+      "sha256": "56ab8da19f300ca02b69c7fa6f5aac0a0fc5d7707bda1997bfc7c9880d49cd0f"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhNB.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNB.sig",
+      "sha256": "3031aaec25addad86891543e7e5d68294cb2b979c59dba7b224850564feaf4db"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhNB.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNB.sml",
+      "sha256": "8a5412ad1fa7333e1e868710ce471cb64513d853213c105a0bb5390ed46630cf"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhNBData.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhNBData.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhNBData.sml",
+      "sha256": "0c9a3be1134e8cf970d00abc28096bb2ee61d3df13fd7d8b227093d34f1f7fb4"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhRestoreCoarse.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/hhRestoreCoarse.sml",
+      "sha256": "ba74fc0a6ec4733d172cde6043d3e2ec7d8219593673137d00deb09569a08f7e"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhScreenRoles.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hhScreenRoles.sml",
+      "sha256": "c116c94bd39b7611703653da99f819e022a43cd1567d1fec280c10007632d8ac"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/hhStartupBenchBridge.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/materials/hhStartupBenchBridge.sml",
+      "sha256": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/holyHammer.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/holyHammer.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/holyHammer.sml",
+      "sha256": "8cf4d63c59cb45f179dcec70350217c5a0b9dcc281b55e3fe24014c4ee9b2281"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/mlFeature.sig": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/mlFeature.sig",
+      "sha256": "ec0ee380dad82c620eb52382a4b751369b86fbcd190b445bc8e3bca627da7423"
+    },
+    "/tmp/task18-coarse-de95-8dk_7fi0/mlFeature.sml": {
+      "original_alias": true,
+      "retained_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/private/mlFeature.sml",
+      "sha256": "b6dd704e4378e4d3bcfe375f77be73782d71ed9a6bc5c695ce275f21c72650e2"
+    }
+  },
+  "generated_runtime_copies": 0,
+  "note": "Frozen records keep original logical paths; resolve through exact entries before prefix mapping. Stage source aliases resolve directly to retained private/materials source. Shared external inputs retain original paths.",
+  "original_alias_count": 23,
+  "original_frozen_records_unchanged": true,
+  "original_owner": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001",
+  "prefix_mapping": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001",
+    "/tmp/task18-coarse-de95-8dk_7fi0": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001/stage"
+  },
+  "readback_verified": true,
+  "retained_owner": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/coarse-de95-001",
+  "retained_pin_count": 80,
+  "retention_operation": "owner same-filesystem rename; small stage metadata cross-filesystem move (copy then unlink); generated runtimes moved by rename only"
+}

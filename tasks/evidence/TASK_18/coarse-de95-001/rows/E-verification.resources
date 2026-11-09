@@ -1,0 +1,11 @@
+{"argv":["/usr/bin/python3","-B","/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001/verify_state.py","E"],"cwd":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-coarse-de95/.agent-files/coarse-de95-001","env":{"HOLDIR":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle","HOME":"/home/lukasz","LANG":"C.UTF-8","PATH":"/usr/bin:/bin"},"event":"before-launch"}
+{"event":"launch","ns":6728758390137219}
+{"event":"pid","pid":22}
+{"event":"bytes","length":65536,"ns":6728759352317225,"offset":0}
+{"event":"bytes","length":65536,"ns":6728759359034752,"offset":65536}
+{"event":"bytes","length":65536,"ns":6728759365064485,"offset":131072}
+{"event":"bytes","length":65536,"ns":6728759371222481,"offset":196608}
+{"event":"bytes","length":65536,"ns":6728759377276459,"offset":262144}
+{"event":"bytes","length":65536,"ns":6728759383359145,"offset":327680}
+{"event":"bytes","length":59348,"ns":6728759389519370,"offset":393216}
+{"event":"exit","events":[{"end":452564,"ns":6728759389519370}],"finished_ns":6728759396223436,"interrupted":false,"max_rss_kib":28132,"oom":false,"returncode":0,"started_ns":6728758390137219,"system_seconds":"0.175487","timed_out":false,"user_seconds":"0.792713"}
