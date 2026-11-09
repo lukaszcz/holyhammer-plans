@@ -1,0 +1,57 @@
+{
+  "integration_revision": "740e6fda7b35569ed41f5abe4af0041fab731486",
+  "relocation_sha256": "d0c221f1ec4ea0b17449f49bc94ab6c672ce95ebc4ed26d5450e6056c2446e78",
+  "review_sha256": "5e63e3bca958dfe754f4733abb3ef2a27ce269d7d173c4c1f2614fd0d06995ab",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/style-repair-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "output": "Verified 51 files; no writes\n",
+      "finished_utc": "2026-11-09T14:28:15.770184+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-style-repair"
+      ],
+      "exit": 0,
+      "output": "",
+      "finished_utc": "2026-11-09T14:28:15.773678+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "branch",
+        "-D",
+        "task18-style-repair"
+      ],
+      "exit": 0,
+      "output": "Deleted branch task18-style-repair (was 4412c61b66).\n",
+      "finished_utc": "2026-11-09T14:28:15.777874+00:00"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/style-repair-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "output": "Verified 51 files; restored immutable hardlinks\n",
+      "finished_utc": "2026-11-09T14:28:15.819210+00:00"
+    }
+  ],
+  "status": "REMOVED_RETAINED_PATHS_RESTORED_READBACK_EXACT",
+  "protected_clock_unchanged": true
+}

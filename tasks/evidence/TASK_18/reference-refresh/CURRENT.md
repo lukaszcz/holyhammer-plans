@@ -1,5 +1,48 @@
 # TASK18 current status: IN PROGRESS
 
+Normal006 passed all nine tool/core phases, then integration stopped on
+18 over-80-column lines. Its [failure audit](../normal-workflow-006/FAILURE-REVIEW.md)
+verifies the actual successes and preserves the failed primitive exit.
+The exact two-file formatting/fixture-anchor fix is committed privately as
+`740e6fda7b`; [review](../style-repair-001/REVIEW.md) proves unchanged SML
+and all nine emitted fixture token streams, with actual h4pedant/preparation
+passes. Its worktree and branch are removed after durable readback retention.
+Normal007 reuses those nine unchanged core/tool results and runs only the six
+remaining integration/HH/documented/public/E phases. Its
+[binding review](../normal-workflow-007/BOUND-REVIEW.md) checks all 99 inputs,
+29 immutable predecessor records and ten entry runtime readbacks. Integration
+has passed the former style failure and is progressing through libraries.
+No current full400/public-workflow or performance acceptance is claimed yet.
+The full57 renderer selects a two-phase untimed candidate-image preparation;
+48 timed validators will establish required semantics without an extra single-M
+qualification run. Schedule, fixed inputs and 512+66 checks stay unchanged.
+
+The measured materializer and source-index repairs are integrated privately
+as `809d074474`. The old renderer constructs and validates complete semantic
+keys once; checked owners adopt those values. A witnessed ordered source map
+avoids repeated insertion on the certified identity-preserving path. Generic
+fallback, shared quotas and explicit transient ownership remain intact.
+The materializer close/refund transition is now interrupt-masked. Independent
+[component](../direct-emitter-001/REVIEW.md),
+[source-index](../ordered-sources-001/REVIEW.md) and
+[merged execution](../integrated-repair-001/EXECUTION-REVIEW.md) reviews close
+all findings. Prior codec395/NB51/restart4 evidence is reused with the exact
+atomic delta and merged10 checks; the new full400 suite is not yet claimed.
+Both implementation worktrees and branches are removed with verified durable
+readback. Normal006 is bound to this commit for fifteen required serial phases,
+including the affected HH regression chain, documented workflow and real E
+ADD1. It is followed by the full fresh-reference engineering protocol, not
+another single-candidate feasibility loop. No performance acceptance is claimed.
+
+The single updated coarse probe passes full M semantics. Its eight exclusive
+buckets total 16.016065 s; complete identity construction accounts for
+4.405700 s within that total (16,742 keys), and source-index publication costs
+0.780029 s. [Execution review](../coarse-text-001/EXECUTION-REVIEW.md)
+reproduces all input, stage, clock and semantic checks. These timings are
+uncredited diagnostic evidence. The coarse worktree/branch is removed after
+same-inode retention, with each generated runtime retained once. Its completed
+verify has actual exit0; no additional observed child census is claimed.
+
 Text-backed checked identities are integrated privately as `da7053a82e`.
 Each complete identity is constructed once as its actual semantic value;
 indexed receipts remain, and temporary cursors close after validation unwinds.

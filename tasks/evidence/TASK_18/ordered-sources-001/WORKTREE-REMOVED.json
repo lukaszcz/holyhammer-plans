@@ -1,0 +1,56 @@
+{
+  "integration_revision": "809d074474437047645dd379e329a7c363123281",
+  "ready_sha256": "57a324300093c92fef45e0edee5949a4d009167c1f2dc27e6ea3b7a69fd3b000",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/ordered-sources-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "output": "Verified 73 files; no writes\n",
+      "finished_utc": "2026-11-09T14:11:14.102317+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-ordered-sources"
+      ],
+      "exit": 0,
+      "output": "",
+      "finished_utc": "2026-11-09T14:11:14.105932+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "branch",
+        "-D",
+        "task18-ordered-sources"
+      ],
+      "exit": 0,
+      "output": "Deleted branch task18-ordered-sources (was 4412c61b66).\n",
+      "finished_utc": "2026-11-09T14:11:14.110056+00:00"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/ordered-sources-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "output": "Verified 73 files; restored immutable hardlinks\n",
+      "finished_utc": "2026-11-09T14:11:14.153766+00:00"
+    }
+  ],
+  "status": "REMOVED_RETAINED_PATHS_RESTORED_READBACK_EXACT",
+  "protected_clock_unchanged": true
+}

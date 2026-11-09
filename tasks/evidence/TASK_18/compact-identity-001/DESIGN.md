@@ -2,9 +2,10 @@
 
 Decision: retain one internal identity algebra and one admission/scoring
 engine, with checked receipts backed by their actual canonical identity
-strings. M019 passes semantics but takes 17.006 s to restore and 22.937 s
-charged cold. Repeated unequal virtual-key planning remains expensive.
-The representation change below has no performance acceptance yet. The
+strings. The current coarse probe isolates 4.406 s spent constructing
+16,742 complete keys through the virtual emitter. The repaired path reuses
+the existing materializer and its direct goal buffer. It has no performance
+acceptance yet. The
 plan's numerical gates and public persistence semantics remain unchanged.
 Earlier virtual-only designs and their measured results remain in history.
 
@@ -14,8 +15,10 @@ Keep TextIdentity(string) and CheckedIdentity(owner,int) inside the opaque
 delta representation. A checked owner's immutable string vector contains
 exactly its complete binding/document semantic identities. These are the
 identity values used by the State, not a second cache of retained virtual
-keys. Emit each complete key once before publication; do not retain cached
-goal strings or intermediate subject/feature encodings. Existing public
+keys. During the logical-size pass, the existing materializer renders and
+validates each binding/document once before exact control-key comparison.
+Checked owners adopt those cached complete strings without a second output
+debit. Temporary goal/subject outputs are not published. Existing public
 string signatures and exact canonical bytes remain unchanged.
 
 Owner length/text/comparison operations read those actual strings. Preserve
@@ -51,8 +54,10 @@ without partial replay or captured-fact publication.
 Charge the complete parsed arena, temporary cursor, key/fact metadata and
 attachment workspace to the same 32 MiB pool. Actual semantic identity bytes
 remain subject to the existing cumulative expanded/output/source and state
-bounds. Parsed graph data, helper strings and mutable work arrays have no
-semantic-data exemption.
+bounds. The existing materializer's temporary canonical outputs retain their
+original cumulative output accounting; its cache closes before publication.
+No new cache exemption is introduced. Parsed graph/index metadata and mutable
+traversal or resolver arrays have no semantic-data exemption.
 
 Reserve the new text-vector pointer/header fee, 32+8*(bindings+documents),
 explicitly before construction and include it in compact preflight. Keep it
@@ -62,21 +67,35 @@ row retention remains 56 bytes per key plus 24 per binding; the separately
 reserved text-vector fee survives exactly once. There are no limit increases
 or unbounded caches.
 
-The virtual cursor remains temporary validation/construction machinery.
-Semantic validation term reads debit original owner work; cursor reads use
-the current comparison guard through a separate accessor over the same wire.
-Validation-node traversal retains its semantic accessor. No temporal phase
-switch is needed.
+The virtual cursor serves only exact logical-size/control comparisons and
+closes after that whole callee unwinds. The old materializer remains charged
+through checked_rows validation/certification. Close it after those callees
+unwind and before replay or outer stamp lookups. Semantic validation reads
+keep their original work debits; no temporal phase switch is introduced.
 
-Keep cursor workspace charged through every checked_rows validation callee.
-After that callee unwinds, close the cursor before replay and outer stamp
-lookups. Owner closures must retain actual strings and only required receipt
+Admission uses the actual changed lifetimes. With current scratch already
+including old materializer storage, let F be factory plus text-vector fees,
+V temporary cursor storage, P controls/planning peak and R checked-row peak.
+Conservatively require F+max(V+P,R+P) to fit remaining room. Never subtract
+old storage from a phase where it is still live. The memo's validated-only
+control marker cannot be returned as canonical text. Mask storage clearing
+and fee refund as one idempotent close transition.
+
+After the old materializer closes, only complete semantic strings remain. Owner closures must retain actual strings and only required receipt
 metadata, never a virtual renderer or its traversal arrays. Remaining proof
 callbacks use only their currentness fence. Keep parsed metadata charges
 conservative while atoms, bindings, documents or borrowed wire refs remain
 reachable. Do not release the whole arena merely because traversal ended.
 Failure cleanup releases separately owned fees exactly once, after aliases
 and callees unwind, including exceptions and queued interruption.
+
+The identity-preserving checked table also proves strict observation-key
+order. An optional same-pool builder may filter that row stream into ordered
+source-key pairs and construct the same map directly. Its transient list,
+extra nodes and frontier are charged before allocation; denial uses the old
+fold before effects. Generic, mixed-descriptor and rebound-alias paths keep
+the ordinary fold. This reuses a validated order witness, never numeric-ID
+order. Release temporary fees after unwind, including failure and queued IRQ.
 
 ## Delta-to-NB handoff
 
@@ -124,9 +143,10 @@ related ownership/lifetime edits before the affected full codec/restart and
 attachment checks. Retain negative controls where they establish sensitivity.
 
 Integrate only reviewed exact file deltas, commit and remove completed owned
-worktrees after durable readback retention. Run a new ordinary fixed-M source
-epoch after a meaningful source repair; never retry an unchanged failed
-timing sample. Reuse the fixed corpus, independent oracles, ordinary module
-route and existing diagnostic runner. No extra activation probes or repeated
+worktrees after durable readback retention. Use bounded diagnostics only to
+resolve an identified uncertainty; never retry an unchanged failed timing
+sample. Complete the required normal-runtime workflow and full fresh-reference
+engineering protocol after the reviewed repair batch. Reuse the fixed corpus,
+independent oracles, ordinary module route and existing runners. No extra activation probes or repeated
 source inventories. Full engineering and final public workflow gates remain
 required; a feasibility result alone cannot complete TASK18.
