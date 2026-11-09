@@ -73,6 +73,19 @@ Share document union, proof eligibility/deduplication, supplied-count
 corrections, sparse merging and floating-point compilation. No second model
 or attachment algorithm.
 
+NB's existing proof comparator orders length before bytes. Use the pure
+identity size accessor followed by lexical identity comparison to retain that
+order without rendering. Preserve lazy fact/document translation at the old
+demand points; eagerly resolving mixed Text keys may change first failure.
+
+NBData's transient identity maps and receipt workspace also need ownership.
+The view workspace helper optionally reserves their proved complete peak in
+the same retained owner meter before callbacks. Denial uses ordinary
+attachment before effects. Release after the callee unwinds on every exit;
+no transient mapper/resolver may escape into the numeric model. Size bounds
+use checked arithmetic and include construction frontiers. The helper is an
+internal trusted-caller seam, not a separate budget or model cache.
+
 Fact IDs differ from candidate slots; preserve aliases and complete-premise
 resolution before purity filtering. A saved document matches a baseline
 document only with exact compatibility/schema, matched saved binding and raw
