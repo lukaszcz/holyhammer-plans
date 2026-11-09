@@ -21,7 +21,9 @@
   `75ae7a30b9`; three further repairs reviewed and integrated.
   Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
   Normal012 AI/HH/heap/REPL28/restart33 evidence independently passes;
-  normal011's premature stop is preserved. Reviewed full57 epoch004 is running.
+  normal011's premature stop is preserved. Audited full57 epoch004 is a valid
+  failure: 485/512 latency, 66/66 reference checks pass; cold/warm repairs
+  continue from its recorded failures.
   Merged repair worktrees are removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
