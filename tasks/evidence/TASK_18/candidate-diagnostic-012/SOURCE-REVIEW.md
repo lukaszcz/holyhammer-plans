@@ -1,0 +1,7 @@
+# Candidate M012 unbound recipe review
+
+APPROVED as an unbound ordinary feasibility recipe only. SOURCEa38eda98598d64802302d5518b9d3bdb9e404f67d16240923b5b9fbce9df7e86, PREPARATIONe19997a67f59f124a2005a9c13b2d83c0d463ab7f193183e379f395b9efc3514. No findings; no native/build or qualification.
+
+Verified all17 local pins. Inverting owner012→011 and epoch012→011 reproduces the approved ordinary M011 role, both nonempty loader records, complete four-phase commands and M verifier byte-exactly. The full role below loadPath retains candidate69940ca5079e4769ea220b486ec00c30f16a84aa65576d53143825bf7f25c738. Runner, binder, bridge and immutable67 manifest remain byte-exact M011; semantic manifest changes only its scope description. No sampling helper/import, forced profiling preload or save wrapper is selected. Existing fixed M6785/full8192 projection/160 rankings/eight goals/279 scopes/preload14 and original clock math remain unchanged; the verifier reads the new012 image's actual build-state ledger.
+
+All binding/seal/rows/state/executable outputs were absent. The binder still uses M-resume's complete physical preimage ledger, retaining only exact changed modules after the final clean committed implementation batch. Typed-reference and numeric-builder component reviews, corrected numeric coverage, combined narrow pass, final commit/root grant and final bound-input audit remain prerequisites. This source approval authorizes no launch or acceptance inference by itself.

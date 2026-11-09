@@ -38,10 +38,13 @@ acceptance is claimed. The restore-only CPU sampling run now passes all four pha
 semantics, with [independent review](../sampling-profile-001/EXECUTION-REVIEW.md).
 It reuses all 24 M011 module preimages, keeps the candidate body unchanged,
 and records 332 raw function rows. The resulting typed-reference/decimal-width repair is integrated as
-`a7061d948c` after 340 checks and independent source/execution review. A
-bounded decoder-local numeric counter builder is being implemented on the
-existing V2 meter, with reviewed early closure of obsolete hash/symbol memos.
-An ordinary M012 measurement will follow the reviewed combined batch. These are CPU sample counts, not calls, allocations or walltime;
+`a7061d948c` after 340 checks and independent source/execution review. The bounded decoder-local numeric counter builder is integrated as
+`298ebfc32c`, using the existing V2 meter and reviewed early closure of obsolete
+hash/symbol memos. Its corrected 340 checks and final combined 345 checks pass;
+independent source/execution reviews close all findings. The compiler-failure
+and initially incomplete frequency-failure coverage epochs remain retained.
+Ordinary M012 is bound to this commit and awaits the final input audit before
+one measurement; no timing benefit is claimed yet. These are CPU sample counts, not calls, allocations or walltime;
 GC summary/component rows overlap. The profile grants no latency acceptance.
 
 Earlier entries below retain their recorded source/runtime scope.
@@ -49,7 +52,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`a7061d948c`, including the reviewed reader/observer batch (`952ebea4ae`),
+`298ebfc32c`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,
