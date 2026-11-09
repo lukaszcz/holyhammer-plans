@@ -9,8 +9,15 @@ two focused checks pass. [Source review](../text-identities-001/SOURCE-REVIEW.md
 and [actual execution review](../text-identities-001/EXECUTION-REVIEW.md) close
 all findings. The worktree and branch are removed after exact readback
 retention, including one durable copy of the generated restart child.
-Ordinary metadata passes. M020 is bound; its performance result and the
-full engineering/final normal-workflow gates remain pending.
+Ordinary metadata passes. M020 passes all four phases, full M semantics and
+completed zero-child verification, but performance remains unmet: 48.450 s
+parent, 23.394 s charged cold, 16.069 s restore and 2.803 s first ranking.
+Result SHA256 `708d0a81f71ad29e7f1020d4c86cc9c4cc053f246ec289f8a923117de754b9ce`.
+One updated coarse probe reuses the existing eight exclusive buckets after
+these major source changes, adding only a nested complete-identity construction
+sample/count. Older coarse timings predate this representation and cannot
+locate its remaining cost. No unchanged timing retry or new profiling framework
+is authorized. The full engineering/final workflow gates remain pending.
 
 The exact-reflexivity repair is integrated privately as `f0974068da` after
 three focused native checks and a negative control that rejects the original
