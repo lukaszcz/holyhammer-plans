@@ -1,0 +1,54 @@
+{
+  "status": "REMOVED_EXACT_OWNED_WORKTREE_AND_BRANCH_RESTORED_IMMUTABLE_EVIDENCE_PATHS",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures",
+  "branch": "task18-captured-match-fixtures",
+  "A_revision": "4f1d521da03da9132086e9a6fce03cb93a6be76e",
+  "retention_ready_sha256": "cc22f6afd3b3aeb856436e571a265566f9171f2e808198c130d0dc174f96a6cc",
+  "removal_preflight_sha256": "cfde31943db0e77f9adae5429a6f98d10d7ea22bb6569a4bd3ae5b47d6f05e6d",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        ".agent-files/task18-captured-match-fixtures"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-captured-match-fixtures"
+      ],
+      "exit": 0
+    }
+  ],
+  "regular_files": 8,
+  "bytes": 18733,
+  "all_hashes_and_same_inode_readback": true,
+  "readonly_files": true,
+  "AGENTS_symlink": "CLAUDE.md",
+  "restored_original_paths": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/CLAUDE.md",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/src/holyhammer/AGENTS.md",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/helpers.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/valid.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/mismatch.sml",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/README.txt",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/SOURCE.json",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/.agent-files/captured-match-fixtures-001/BASE.json",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-fixtures/AGENTS.md"
+  ],
+  "gitdir_absent": "/home/lukasz/work/HOL/repo/.git/worktrees/task18-captured-match-fixtures",
+  "historical_dot_git_absent": true,
+  "branch_absent": true,
+  "original_SOURCE_sha256": "da5dff01a072821e7e935db372fce1ccee519a01f9d642ebc0328cdfaf9e4fd0",
+  "original_mk_fun_ty_spelling_preserved": true,
+  "composed_fixture_correction": "Norm component source004 retained separately; original delegated fragment intentionally unchanged.",
+  "no_runtime_image_archive_or_external_input_copy": true,
+  "native_started": false,
+  "scope": "Exactly declared eight regular files and one AGENTS symlink; no inventory/framework or other worktree touched."
+}

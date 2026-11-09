@@ -1,13 +1,13 @@
 # TASK18 current status: IN PROGRESS
 
-Latest diagnostic: ordinary candidate014 passes all four phases and full M
-semantics at private source `3091176a80`: 43.343 s parent cold, 18.666 s
-charged post-load cold, 12.685 s public restore and 1.568 s first ranking.
+Latest diagnostic: ordinary candidate015 passes all four phases and full M
+semantics at private source `4f1d521da0`: 42.856 s parent cold, 18.252 s
+charged post-load cold, 12.277 s public restore and 1.578 s first ranking.
 All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 137
 sealed inputs and completed zero-HOL-child verification pass. Result SHA256:
-`2172149b7fcb2009f92f5573bad2af793e2075c13349b856bdda72af6e3e269a`.
-Independent [execution review](../candidate-diagnostic-014/EXECUTION-REVIEW.md)
-approves this single diagnostic. It shows little measured gain over M013;
+`3ae2f815e8bce343641cac539d4dca1dca5be6907e7f014fdb81c05a2c341200`.
+Independent [execution review](../candidate-diagnostic-015/EXECUTION-REVIEW.md)
+approves this single diagnostic. It shows modest measured gain over M014;
 performance acceptance remains unmet. No replacement full engineering screen
 has passed. The separate probe below confirms optional bulk admission.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s
@@ -48,8 +48,14 @@ memo adoption across postpublication interruption. Source and actual staged
 runtime bytes match; temporary test stages are removed. Fixture compilation
 and exception-expectation failures remain retained, with reviewed corrections.
 [Execution review](../captured-match-001/EXECUTION-REVIEW.md).
-Neither component has received performance acceptance. Component worktree
-cleanup is underway before the next ordinary M diagnostic. The empty-state
+Neither component has received performance acceptance. All three component
+worktrees and branches are removed after verified read-only retention. The
+ordinary M015 diagnostic passes at this commit, reusing 23 unchanged module
+preimages, the current prefix, fixed corpus and independent oracles. A finite
+source trace confirms cold memo preservation and authorization before target
+lookup. Actual optional matcher admission/adoption counts remain unmeasured;
+a small private scalar probe is being prepared before selecting another fix.
+The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
 1.625 s first ranking. All 160 exact rankings, the complete empty projection,

@@ -31,7 +31,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: compare the current reference, finish restore repair and acceptance checks.
+TASK18: finish restore performance repair, normal workflow and acceptance checks.
 
 ## 3. Completion log
 
