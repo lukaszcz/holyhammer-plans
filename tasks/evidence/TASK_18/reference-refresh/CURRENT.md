@@ -17,11 +17,21 @@ zero-HOL-child verification pass. Independent
 [execution review](../reference-diagnostic-002/EXECUTION-REVIEW.md) approves
 this single diagnostic. It confirms a feasibility overage in candidate013,
 without substituting for the full 57-process engineering screen.
-The next bounded implementation targets retained premise registration: use
+The new batch improves retained premise registration using
 optional checked source-ID membership to avoid repeated long-string lookups,
 while preserving first insertion order, admission policy and all fixed limits.
 Removed comparison work need not retain its old incidental resource outcome;
 this follows the existing documented operational-meter policy.
+The V2-only retained-map builder shares admission/provenance policy with
+ordinary updates and uses bounded optional scratch. Both components pass 357
+focused checks with independent source and actual-execution approval. A quota
+error-family defect and fixture-only owner/V1/Thread mistakes were corrected;
+the failed Thread compilation and unstarted preparations remain preserved.
+The combined 362-check run and its independent composition/execution reviews
+pass. The exact batch is committed privately as `3091176a80`; M014 will
+measure it before the one final normal-runtime integration milestone.
+Its fixed factory allowance is explicitly 1,024 bytes in the same 32 MiB
+scratch pool, with ordinary fallback. Neither component has timing credit.
 
 The separately instrumented coarse003 run passes full M semantics and its
 independent [execution audit](../coarse-v2-profile-003/EXECUTION-REVIEW.md).
@@ -85,7 +95,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`b53538c559`, including the reviewed reader/observer batch (`952ebea4ae`),
+`3091176a80`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,

@@ -1,0 +1,51 @@
+{
+  "status": "SCOPED_WORKTREE_AND_BRANCH_REMOVED_IMMUTABLE_HISTORY_RESTORED",
+  "integration_revision": "3091176a80155426c52db9154d3ed978a5b3b5e3",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-retained-bulk",
+  "branch": "task18-retained-bulk",
+  "mapping_sha256": "03567050d9bd8ae77782b3b47265c4cae07445efb1d67a713da3210ff475d504",
+  "retention_ready_sha256": "093473d798d5fe313e17510e8c9a848c7d59bbfe07ab8f0f4d5a445a3429ff64",
+  "restorer_sha256": "dda35675a9df6320225dd998bc2b61b9258d4815077bb6d9d243c3f8717e9a8c",
+  "files": 207,
+  "regular_files": 206,
+  "symlinks": 1,
+  "bytes": 8798782,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-retained-bulk"
+      ],
+      "exit_code": 0,
+      "scoped_git_metadata_escalation": true
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-retained-bulk"
+      ],
+      "exit_code": 0,
+      "scoped_git_metadata_escalation": true
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/retained-bulk-001/component-001/restore_paths.py"
+      ],
+      "exit_code": 0,
+      "result": "FINITE_PATHS_RESTORED_VERIFIED"
+    }
+  ],
+  "git_marker_absent": true,
+  "exact_common_worktree_metadata_absent": true,
+  "exact_branch_absent": true,
+  "restored_original_paths_same_inode_and_readonly": true,
+  "preserved_unstarted001_compile_failure002_pass003": true,
+  "no_runtime_prefix_compiler_or_heap_copy": true,
+  "no_external_requalification_or_broad_inventory": true
+}
