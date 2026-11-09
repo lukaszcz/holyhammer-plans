@@ -1,0 +1,3 @@
+git worktree remove --force .agent-files/task18-typed-recipe-refs
+git branch -D task18-typed-recipe-refs
+python3 -B .agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/restore_paths.py --restore

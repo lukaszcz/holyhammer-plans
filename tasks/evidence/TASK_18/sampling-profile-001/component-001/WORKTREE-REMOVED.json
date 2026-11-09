@@ -1,0 +1,43 @@
+{
+  "status": "SAMPLING_WORKTREE_BRANCH_REMOVED_READONLY_SAME_INODE_REPLAY_VERIFIED",
+  "time": "2026-11-09T00:45:10.484003+00:00",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-sampling-profile",
+  "branch": "task18-sampling-profile",
+  "branch_deleted_from": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "commands": [
+    {
+      "command": "git worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-sampling-profile",
+      "exit_code": 255,
+      "note": "Default sandbox common Git admin directory was read-only; retained payload remained safe."
+    },
+    {
+      "command": "git worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-sampling-profile",
+      "exit_code": 0,
+      "scoped_escalation": true
+    },
+    {
+      "command": "git branch -D task18-sampling-profile",
+      "exit_code": 0,
+      "scoped_escalation": true
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/sampling-profile-001/component-001/restore_paths.py",
+      "exit_code": 0,
+      "output": "FINITE_PATHS_RESTORED_VERIFIED files65 bytes447360218 git_worktree=false"
+    }
+  ],
+  "relocation_sha256": "a9789e2ecc4fbcc5bd9b804b048c17019b5c5c62226f8b40131a2eb9a1c17e08",
+  "restore_script_sha256": "dda35675a9df6320225dd998bc2b61b9258d4815077bb6d9d243c3f8717e9a8c",
+  "restore_script_byteexact_prior": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/symbol-certificate-admission-001/component-001/restore_paths.py",
+  "file_count": 65,
+  "payload_bytes": 447360218,
+  "all_regular_retained_and_replay_same_inode_readonly": true,
+  "AGENTS2_symlinks_and_targets_resolve": true,
+  "original_path_has_git": false,
+  "actual_images_log_single_physical_copy": true,
+  "raw_profile_historical_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-sampling-profile/.agent-files/sampling-profile-001/raw-profile.tsv",
+  "raw_profile_sha256": "67c17d90f6a35aca84c4d0a240957872471aa2bd63315339f8bb39603495db50",
+  "runtime_or_image_copied": false,
+  "external_pins_or_current_A_requalified": false,
+  "scope": "Only declared sampling owner tree and two AGENTS symlinks/targets retained. Allsource/actual4phase state+exe+profile/semanticlog/receipts preserved; no product code or unrelated worktree changed; no native."
+}

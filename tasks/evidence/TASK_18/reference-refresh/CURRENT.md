@@ -37,9 +37,11 @@ restart. The small improvement remains insufficient; no full engineering
 acceptance is claimed. The restore-only CPU sampling run now passes all four phases and full M
 semantics, with [independent review](../sampling-profile-001/EXECUTION-REVIEW.md).
 It reuses all 24 M011 module preimages, keeps the candidate body unchanged,
-and records 332 raw function rows. Count accumulation, integer formatting,
-comparisons and graph walks are being traced to source before choosing the
-next repairs. These are CPU sample counts, not calls, allocations or walltime;
+and records 332 raw function rows. The resulting typed-reference/decimal-width repair is integrated as
+`a7061d948c` after 340 checks and independent source/execution review. A
+bounded decoder-local numeric counter builder is being implemented on the
+existing V2 meter, with reviewed early closure of obsolete hash/symbol memos.
+An ordinary M012 measurement will follow the reviewed combined batch. These are CPU sample counts, not calls, allocations or walltime;
 GC summary/component rows overlap. The profile grants no latency acceptance.
 
 Earlier entries below retain their recorded source/runtime scope.
@@ -47,7 +49,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`f39086a0c4`, including the reviewed reader/observer batch (`952ebea4ae`),
+`a7061d948c`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,

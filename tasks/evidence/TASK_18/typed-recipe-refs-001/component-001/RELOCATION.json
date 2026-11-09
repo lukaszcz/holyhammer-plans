@@ -1,0 +1,690 @@
+{
+  "status": "FINITE_SAME_INODE_COMPONENT_RETAINED_READBACK_EXACT",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs",
+  "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner",
+  "branch": "task18-typed-recipe-refs",
+  "branch_base": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "A_HEAD_at_retention": "a7061d948c2caf0053d6c2d9802413ea309798f3",
+  "declared_roots": [
+    ".agent-files/typed-recipe-refs-001",
+    "src/holyhammer/hhLearnDelta.sig",
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/delta-codec-test/hhAuthority.sig",
+    "src/holyhammer/delta-codec-test/hhAuthority.sml",
+    "src/holyhammer/delta-codec-test/legacy-goal.sml",
+    "src/holyhammer/delta-codec-test/length-inject.py",
+    "src/holyhammer/delta-codec-test/reference/README.txt",
+    "src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/selftest.sml",
+    "AGENTS.md",
+    "src/holyhammer/AGENTS.md"
+  ],
+  "files": [
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/AGENTS.md",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/AGENTS.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/AGENTS.md",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/AGENTS.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/length-inject.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/length-inject.py",
+      "sha256": "9fd5787f6b5452a8f8278c4acb07f2095cf62471af0ee4fb421e6111457a92e1",
+      "bytes": 4148
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/README.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/README.txt",
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d",
+      "bytes": 826
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886",
+      "bytes": 10895
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/run.sh",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "5a874507e5f3f566057ac4067e782e93d951fcec789ffb1b911a3f943b1ed1c2",
+      "bytes": 116674
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/selftest.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "8487b2e5e889ce8ab2b8d54a26bb4df21132d9a218b6216767bedf3ec32b33e4",
+      "bytes": 191435
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "4b7d7b43dbf1d4a6867641ea7223848bcf0b291c1ebaec2c459915f414a3c0cd",
+      "bytes": 288873
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/BASE.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/BASE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/BASE.json",
+      "sha256": "4088cbc4d7c90623ddf88ee5022fec978f6b100e4a3e7c68887a10513d891e76",
+      "bytes": 2269
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/helper-001/DESIGN.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/helper-001/DESIGN.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/helper-001/DESIGN.txt",
+      "sha256": "bd99e93005d738101eb1a7f9f33c1377a3f608462e69a96f1b039c23519e9545",
+      "bytes": 1244
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/helper-001/SOURCE.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/helper-001/SOURCE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/helper-001/SOURCE.json",
+      "sha256": "09481a5821299b48e9e8f8a671346a6f7d1d25f2645aac385466ceb437fe2989",
+      "bytes": 461
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/helper-001/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/helper-001/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/helper-001/hhLearnDelta.sml",
+      "sha256": "e1a1b6cea2b00e86514046b2c7031cc894790af74a53b7a935b3640f5c422ce3",
+      "bytes": 289795
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/helper-001/production.patch",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/helper-001/production.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/helper-001/production.patch",
+      "sha256": "51034a262690de99fa30be7e8f729dbe8cdd2612871c32314a3a2e7b5014745b",
+      "bytes": 9635
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/COMMAND.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/COMMAND.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/COMMAND.json",
+      "sha256": "476ce56c8c64e3b11a80887a07b31f3d869a33b5e8a1580dfc10406e9824f5b8",
+      "bytes": 567
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/EXIT.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/EXIT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/EXIT.json",
+      "sha256": "32303527d794b7add7b66110716c051f1b6ca82fc59e759b93f7b28137cf6b93",
+      "bytes": 86
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/INPUTS.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/INPUTS.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/INPUTS.json",
+      "sha256": "3d7367c5681800e4c2bf1fa7b1fb6472cfc282691eb9ae515d0478f30440e593",
+      "bytes": 4087
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/POSTRUN.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/POSTRUN.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/POSTRUN.json",
+      "sha256": "9290f4b5552b4acb51b040c944c10a48044d8b71f76ff90376c0c32216f0f66a",
+      "bytes": 4708
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/PREPARED.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/PREPARED.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/PREPARED.json",
+      "sha256": "c6bf9bfab7c29d87fff10a669b282993bb6e84729e857b128559966f00bfeb47",
+      "bytes": 349
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/RESULT.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/RESULT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/RESULT.json",
+      "sha256": "5be4c94cbd94f3091b346282a5a1c0b14c8c739fd089eff52da079429cfbec97",
+      "bytes": 5530
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/ROOT-GRANT.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/ROOT-GRANT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/ROOT-GRANT.json",
+      "sha256": "8e3282797ce98f36853cc15119ac08b182b1c76d13b1533481de4b878e62c3a1",
+      "bytes": 307
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/STARTED.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/STARTED.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/STARTED.json",
+      "sha256": "67d5785d3a9dc332bcf166a2531908bbb2843ee93c32964647ecaeb94fef9b79",
+      "bytes": 683
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/driver.patch",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/driver.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/driver.patch",
+      "sha256": "dd5ef01597d9a8fddaf422a5ba837a447b7f020fa5e36dedff024623ea749c89",
+      "bytes": 1056
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/driver.sh",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/driver.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/driver.sh",
+      "sha256": "264d6db36c22e9084a70ef97b673206ef0ac680b1299ffd7d00e2ca24820f600",
+      "bytes": 125883
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/launch.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/launch.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/launch.py",
+      "sha256": "37a7af26478e814704c44a937ebf217f165ded33c67be917e6e21d30fcba5a33",
+      "bytes": 763
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/native.log",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/native.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/native.log",
+      "sha256": "116bab38ea19653ba92fecfa56706dc849b0b9c3dc265a41738af1eb70eec24f",
+      "bytes": 38099
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/resources.log",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/resources.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/resources.log",
+      "sha256": "2ab623a3150d609f678242a37e470ba9acff30bd5131f8529d1757fd3f0a60ed",
+      "bytes": 1009
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/retain-stage.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/retain-stage.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/retain-stage.py",
+      "sha256": "a78a20da59e689dae6c0d91cea02973e50c097782cf70077adea4ce891d723c9",
+      "bytes": 1122
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/length-inject.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/length-inject.py",
+      "sha256": "fa21160e182304e09ea91704bc7167a1bc62e853de6b07b07d00b1a9c1178663",
+      "bytes": 4458
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/README.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/README.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/README.txt",
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d",
+      "bytes": 826
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/reference/original-materializer.sml",
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886",
+      "bytes": 10895
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/run.sh",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/run.sh",
+      "sha256": "f72c95c020ffeacf58b61adb68b2fa2cb79b8ef4bb3148d509f0a101aa976af2",
+      "bytes": 125477
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/selftest.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/delta-codec-test/selftest.sml",
+      "sha256": "9aa07c217a95fb29bc1e3ae4b90074cc28dab187b3f9f214739b3b1ee10b7fa1",
+      "bytes": 192912
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/source/hhLearnDelta.sml",
+      "sha256": "e1a1b6cea2b00e86514046b2c7031cc894790af74a53b7a935b3640f5c422ce3",
+      "bytes": 289795
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.ui.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhAuthority.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.ui.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/hhLearnDelta.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/locks/selftest.uo.lock",
+      "sha256": "54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5",
+      "bytes": 3
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sig.d",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhAuthority.sml.d",
+      "sha256": "3b03908daeaa2831c26655a707b83b3791bd2c387e20e04351567568bc67bf6b",
+      "bytes": 32
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sig.d",
+      "sha256": "3d578ec7de2ca317a442e1230ef0da8c3a678b58b92892a25ca2c6f4767eff3f",
+      "bytes": 406
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/hhLearnDelta.sml.d",
+      "sha256": "2c055e62450a5121602e1d03654ad9e4ed562723cb6bd117a987fb8468d44c31",
+      "bytes": 1340
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/lastmaker",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/lastmaker",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/lastmaker",
+      "sha256": "ac57c0e349f041493f4482cefc7d5df8d1ba1f8971533c7d0abea0fa7de63024",
+      "bytes": 85
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/legacy-goal.sml.d",
+      "sha256": "0035b9f40c9b15ae6ae4a7882c7ca8bb30345eb7a17ef1a245dc6d4bcf15ebd2",
+      "bytes": 381
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/make-deps/selftest.sml.d",
+      "sha256": "13236708d3213f0526728467168959e47b52eb80a97ce111f86b2ceb037ddc62",
+      "bytes": 1214
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.ui",
+      "sha256": "cc5fd43c803648245a19f0e4b7f85a75ce2339bcfccece627ac25bd227a28776",
+      "bytes": 121
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhAuthority.uo",
+      "sha256": "fd4718676bd825b8c60c23d3587d00de388dc149a77350e82f3f285f8fe3532d",
+      "bytes": 167
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "09a2edfb312dfcb647790624e9f27ecc542f044e21a2a6184dddcd973e3752ec",
+      "bytes": 278
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "be66b839fabd31cd38abde6289484d07740eb05927cc04f3921466a0666494eb",
+      "bytes": 583
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.ui",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.uo",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/.hol/objs/selftest.uo",
+      "sha256": "1a6fa5d1e7d7295cb29120960bd22e920e9c6d186719780ab8129ca98554ea7b",
+      "bytes": 535
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/Holmakefile",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/Holmakefile",
+      "sha256": "99843440467bdfbe945f7f88bc13a361654831d8201298afd31cdd5a81306b4c",
+      "bytes": 282
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sig",
+      "sha256": "7859e172ff1c401bbfc72d40f3d8abdb9b73bbde4b45650d1e1335bc1b8f30b0",
+      "bytes": 18608
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/hhLearnDelta.sml",
+      "sha256": "24feb26ed7d0ddfba4643be892c442c052e261dbeadfe6b34634f63de44b4db8",
+      "bytes": 415875
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage/selftest.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage/selftest.sml",
+      "sha256": "9aa07c217a95fb29bc1e3ae4b90074cc28dab187b3f9f214739b3b1ee10b7fa1",
+      "bytes": 192912
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/native-001/stage-manifest.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/native-001/stage-manifest.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/native-001/stage-manifest.json",
+      "sha256": "56d4ae718c83c44d8f7d95ccedd3ce4d175af92431fa05d6931967de515978ab",
+      "bytes": 4211
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/REVIEW.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/REVIEW.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/REVIEW.txt",
+      "sha256": "3a5ea9154415630c1507b4a7a810fedf0c4f1a07d3af0bdb421c1cb3a5ef0bdf",
+      "bytes": 1231
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/SOURCE.json",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/SOURCE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/SOURCE.json",
+      "sha256": "5547fe862447707430fcaaab230ef222eb765d786f12f6f700fa8cbb17681804",
+      "bytes": 2716
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/changes.patch",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/changes.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/changes.patch",
+      "sha256": "5dc2434870a8888a475c9a3d36ba74f799a1b89aeec20ba321ea29f6dff88c8a",
+      "bytes": 21888
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/length-inject.py",
+      "sha256": "fa21160e182304e09ea91704bc7167a1bc62e853de6b07b07d00b1a9c1178663",
+      "bytes": 4458
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/README.txt",
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d",
+      "bytes": 826
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886",
+      "bytes": 10895
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "f72c95c020ffeacf58b61adb68b2fa2cb79b8ef4bb3148d509f0a101aa976af2",
+      "bytes": 125477
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "9aa07c217a95fb29bc1e3ae4b90074cc28dab187b3f9f214739b3b1ee10b7fa1",
+      "bytes": 192912
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/source-001/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "e1a1b6cea2b00e86514046b2c7031cc894790af74a53b7a935b3640f5c422ce3",
+      "bytes": 289795
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/transform-check/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/transform-check/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/transform-check/hhLearnDelta.sml",
+      "sha256": "88371622e729de5a5e5ed883c4cbfe4da7ab0424e353a0c03a4b364f3bde88e0",
+      "bytes": 330197
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/transform-check/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/transform-check/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/transform-check/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": ".agent-files/typed-recipe-refs-001/transform-check/transform.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/.agent-files/typed-recipe-refs-001/transform-check/transform.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/.agent-files/typed-recipe-refs-001/transform-check/transform.py",
+      "sha256": "8025e4f11e717930b28dcb56aa80daf045f02ec3e627dfc760281275d3ca36da",
+      "bytes": 29494
+    },
+    {
+      "relative": "AGENTS.md",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/AGENTS.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/AGENTS.md",
+      "sha256": "d0e993c229e09feddf8595e1dd1cf6e747402b797ca7774b3dec69a4e9ab5a63",
+      "bytes": 2937
+    },
+    {
+      "relative": "src/holyhammer/AGENTS.md",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/AGENTS.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/AGENTS.md",
+      "sha256": "052e60f65107805b86488f416a4116ff306ba3a3792a00b5c07e74ac988a0c95",
+      "bytes": 4580
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "6d418e4ac733101ded3e2dc304bb22b0b6679389555ba78ad72975860d99c812",
+      "bytes": 766
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "e999c81b51d2a905b5ea8e284c992b8229a8bad874cd14e27e82c410e6dfc1a1",
+      "bytes": 1661
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "bytes": 14994
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/length-inject.py",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/length-inject.py",
+      "sha256": "fa21160e182304e09ea91704bc7167a1bc62e853de6b07b07d00b1a9c1178663",
+      "bytes": 4458
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/reference/README.txt",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/reference/README.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/reference/README.txt",
+      "sha256": "c199258bae6e5e8f31a56561b24382ceafe058ddf6e37e68d6db28f9b8dc4f1d",
+      "bytes": 826
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "sha256": "bc82ddb25edb97b6e24fbf7f375327a0fff5ff0e38f9ed8b1da50a89eac3d886",
+      "bytes": 10895
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/run.sh",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "f72c95c020ffeacf58b61adb68b2fa2cb79b8ef4bb3148d509f0a101aa976af2",
+      "bytes": 125477
+    },
+    {
+      "relative": "src/holyhammer/delta-codec-test/selftest.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/delta-codec-test/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "9aa07c217a95fb29bc1e3ae4b90074cc28dab187b3f9f214739b3b1ee10b7fa1",
+      "bytes": 192912
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sig",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/hhLearnDelta.sig",
+      "sha256": "c3a56686278df4abfb325d27d114cb1f3ad1346c6eefd3d14345f54d07cd7acd",
+      "bytes": 10304
+    },
+    {
+      "relative": "src/holyhammer/hhLearnDelta.sml",
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-typed-recipe-refs/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/typed-recipe-refs-001/component-001/owner/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "e1a1b6cea2b00e86514046b2c7031cc894790af74a53b7a935b3640f5c422ce3",
+      "bytes": 289795
+    }
+  ]
+}
