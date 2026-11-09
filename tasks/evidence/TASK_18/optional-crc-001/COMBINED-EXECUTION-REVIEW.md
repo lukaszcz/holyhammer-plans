@@ -1,0 +1,11 @@
+# Dense plus CRC combined execution review
+
+APPROVED, no findings. Combined RESULT `4f22ff91d97a12070e720038b94bd3718db90d4209d2e13ffc76925645c216a5` and POSTRUN `920d84ef39e3c132a421548d8dcec8d15899742c520296558918f9eabb68d6b7` agree with frozen combined SOURCEbb519e58. Harness PID3 exited0;49.90s and peakRSS4,383,664KiB. No performance conclusion follows from selftest duration.
+
+Verified29 actual input pins,15 prepared source and nine evidence pins, all command/grant/prepared/start/exit/log/resource identities and exact two-line driver adaptation. All45 retained stage files total2,428,675 bytes and read back exactly; original tmp stage is absent. Staged merged D/signature/selftest/provider derivative and sidecars match approved artifacts. Both generated D and provider derivative .uo metadata actually name existing Lock and original source paths. A remains clean at dense d5f52ac during this audit, with no premature integration claim.
+
+Actual main log contains exactly381 successful labels: passing dense376 is the ordered prefix, followed by the same five passing CRC groups as standalone377. This retains72-cell dense metadata, geometry/fault/matcher controls and all prior assertions. Native provider is explicitly selected at `/usr/lib/aarch64-linux-gnu/libz.so.1.3`, version1.3; actual and retained readback hash match52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3. No portable-only lifetime skip occurred.
+
+Actual separate restart checks ran as distinct PID64 and72, both exit0, with cached-native=true then cleared=true/missing=true/native=true. Parent hierarchy is exactly known state0/numheap/hol.state; reload adds only the owned child. Retained child1,592,360 bytes hashes7f17517e20264b658d0e6126bb6fad28d477c77e3ab13fe6b4a1a78e8f36f47f. Logs/exits/hierarchy match POSTRUN. Reviewed sequential512MiB/GC1 sidecar commands wait and check status before4GiB main execution; derivative is unchanged from standalone pass.
+
+Component/provider/caller/source/restart reviews are reused; this closes actual functional integration only. Exact prepared-source A installation/commit, supported normal metadata refresh, ordinaryM feasibility, normal workflow and Task18 acceptance remain separate. No native rerun, source/A edit, inventory or qualification performed in this independent review.

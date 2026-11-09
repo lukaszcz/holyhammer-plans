@@ -1,0 +1,43 @@
+{
+  "status": "OWN_WORKTREE_AND_BRANCH_REMOVED_HISTORICAL_PATHS_RESTORED_VERIFIED",
+  "time": "2026-11-09T07:47:16.348386+00:00",
+  "A_HEAD": "ee9ef637d1bb5faa116fabb4c1919162fe54e0f4",
+  "READY_sha256": "d3f8ebcf357c1914e1d6625a52059c27d35f6b345ad4b027cfb8f0c08c563eba",
+  "RELOCATION_sha256": "ef2c6dda5dc4f4f43d8c29c10ec498afc3ae0c11ec6f25d068438808cb6a2726",
+  "files": 324,
+  "bytes": 15662260,
+  "commands": [
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/optional-crc-001/component-001/restore_paths.py --verify-only",
+      "exit": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-optional-crc",
+      "exit": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-optional-crc",
+      "exit": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/optional-crc-001/component-001/restore_paths.py",
+      "exit": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/optional-crc-001/component-001/restore_paths.py --verify-only",
+      "exit": 0
+    }
+  ],
+  "branch_delete_output": "Deleted branch task18-optional-crc (was 4412c61b66).",
+  "registered_worktree": false,
+  "branch_exists": false,
+  "historical_git_file": false,
+  "all_paths_same_inode_readonly": true,
+  "retained_and_replayed_byte_verification": true,
+  "runtime_or_image_copies": false,
+  "critical_M016_library": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-optional-crc/.agent-files/optional-crc-001/native-002/runtime-assets/libz.so.1.3",
+    "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+  },
+  "native_started": false
+}

@@ -1,13 +1,13 @@
 # TASK18 current status: IN PROGRESS
 
-Latest diagnostic: ordinary candidate015 passes all four phases and full M
-semantics at private source `4f1d521da0`: 42.856 s parent cold, 18.252 s
-charged post-load cold, 12.277 s public restore and 1.578 s first ranking.
-All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 137
+Latest diagnostic: ordinary candidate016 passes all four phases and full M
+semantics at private source `ee9ef637d1`: 42.730 s parent cold, 18.059 s
+charged post-load cold, 12.148 s public restore and 1.493 s first ranking.
+All 8,192 observations, 160 exact warm rankings, 14 actual preloads, 145
 sealed inputs and completed zero-HOL-child verification pass. Result SHA256:
-`3ae2f815e8bce343641cac539d4dca1dca5be6907e7f014fdb81c05a2c341200`.
-Independent [execution review](../candidate-diagnostic-015/EXECUTION-REVIEW.md)
-approves this single diagnostic. It shows modest measured gain over M014;
+`d0e9aeac9419edaf6b74f97b886c30f238ca69165c24048a1f03b1e3b19cc1a1`.
+Independent [execution review](../candidate-diagnostic-016/EXECUTION-REVIEW.md)
+approves this single diagnostic. It shows modest measured gain over M015;
 performance acceptance remains unmet. No replacement full engineering screen
 has passed. The separate probe below confirms optional bulk admission.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s
@@ -65,9 +65,21 @@ and independent source/execution review. The original traversal, discovery
 ordinals, guard order and pointer search order are preserved; new fixed helper
 metadata is explicitly prepaid within unchanged limits. The fixture extraction
 scope defect was corrected before any native launch. Its component worktree
-and branch are removed after verified retention. Optional CRC acceleration is
-under independent review;
-the next ordinary M observation waits for the combined reviewed batch.
+and branch are removed after verified retention. Optional bounded native CRC
+and compact storage are combined as `ee9ef637d1` after 381 checks and two real,
+serial 512 MiB provider save/restart checks. Independent source and actual
+execution reviews pass. The native library is identified by canonical path,
+version and retained-byte hash; unavailable backends use the original SML
+checksum. The actual normal Holmake metadata refresh includes the new Lock
+dependency. Both component worktrees and branches are removed after verified
+retention. Ordinary M016 passes all semantic checks but leaves performance
+unmet. A finite source trace confirms its code-only prefix has no old learning
+modules and its ordinary loader binds the committed combined D before its
+consumers. V2 checks both outer and owner CRC through the new checksum path;
+actual optional native selection remains unobserved in ordinary logs. One
+updated coarse diagnostic reuses the eight existing buckets and adds native/
+SML checksum invocation counts. Earlier coarse timings predate the intervening
+reader/count/CRC changes; the new diagnostic grants no timing acceptance.
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
@@ -139,7 +151,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`d5f52ac80f`, including the reviewed reader/observer batch (`952ebea4ae`),
+`ee9ef637d1`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,

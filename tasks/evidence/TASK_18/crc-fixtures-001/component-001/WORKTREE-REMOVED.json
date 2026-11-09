@@ -1,0 +1,61 @@
+{
+  "status": "OWN_CRC_FIXTURE_WORKTREE_AND_BRANCH_REMOVED_IMMUTABLE_PATHS_RESTORED",
+  "time": "2026-11-09T07:43:09.271321+00:00",
+  "A_HEAD": "ee9ef637d1bb5faa116fabb4c1919162fe54e0f4",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-crc-fixtures",
+  "branch": "task18-crc-fixtures",
+  "retention_sha256": "57a27a56ad9051b1bcb4de0d2570ce09baef4e8eb4ab776b298d40dca02312a3",
+  "relocation_sha256": "378648717113bdd282b300f3125a6a5ef82c3514da0a7e4f10f10258ea6b0b1f",
+  "files": 10,
+  "bytes": 17718,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/crc-fixtures-001/component-001/restore_paths.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "git",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-crc-fixtures"
+      ],
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+      "exit": 0,
+      "scoped_escalation": true
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "-D",
+        "task18-crc-fixtures"
+      ],
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+      "exit": 0,
+      "scoped_escalation": true
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/crc-fixtures-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0
+    }
+  ],
+  "git_worktree_registered": false,
+  "branch_exists": false,
+  "historical_git_marker_exists": false,
+  "all_paths_same_inode_and_readonly": true,
+  "exact_byte_readback": "Existing restorer verified all10 SHA256 before removal and during restoration.",
+  "source_sha256": "b2f625cb71bce1cd7be787fd53b82452409bc82292a7feb68817b96f6432b3c9",
+  "no_runtime_or_product_copies": true,
+  "no_native_execution": true
+}

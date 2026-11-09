@@ -1,0 +1,11 @@
+# Optional CRC full source review
+
+APPROVED, no open findings. Corrected SOURCE002 `ec9f3b25919336372c261fd9eee4c7127345e354e9ee9dbc7d2a7e21a3dc9376` closes the stale public-target fixture issue recorded in FULL-SOURCE-001-REVIEW.md. All provider and caller findings are previously closed.
+
+All15 source and declared evidence pins checked. Exact correction `777b5691f3c9e5b79f6d7df273fbbc62c8a6620008a166df1053cc8d5c285f93` changes only the added selftest parity fixture: creates cmf_simple locally, uses its fresh V2 wire/context for both public decodes and corrupts that same wire. Every native/SML counter, stored-state, room, live-buffer and exact MalformedCRC predicate remains. Other14 source inputs, product84ab3e0c, runner, staged D/signature, provider derivative and both sidecars remain unchanged. Frozen001 and unstarted native001 are preserved.
+
+Completed full001 main review applies: exact original372 assertions plus two independently authored vector/classifier controls and three lifecycle/shared-resource/scoped-buffer controls, with real native calls, same-meter boundary/denial/fallback, true alloca completion, exact first causes and real deferred self-interrupt delivery, balanced one-buffer lifetime and fresh checksum retry. Approved provider003/caller wiring stays exact apart from ABI whitespace. Public signature/format, original4096 first guard, same32MiB cap and <=69632 optional fee remain intact.
+
+Norm independently approved restart sidecars in RESTART-SOURCE-REVIEW.md (`5a1e6ae0c78a25b78a293c7b6267a530980b52a3f1b6ba182bd1e2ffdd1d96de`): exact provider-only derivative, MLHeapLifecycle incremental child save/load, declared parent hierarchy, metadata and real volatile reset/missing/recovery protocol. They run serially at512MiB before the4GiB main selftest, with two separate checks, no extra main labels or copied parent heaps. Total main377 +2 restart checks and predeclared240s remain outcomes-independent.
+
+Source approval only. Actual native compilation, generated Lock metadata, selected canonical library/version/hash, hierarchy/child receipts, stage retention and independent execution review remain pending. Final dense+CRC integration and ordinary M/normal workflow/Task18 acceptance are separate gates. No native, A edit, new inventory or qualification performed in this review.
