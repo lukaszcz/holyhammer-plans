@@ -1,5 +1,37 @@
 # TASK18 current status: IN PROGRESS
 
+Normal007 passed main HH1248, scheduler6, NB574 and observation52 checks,
+then persistence exited139 during quse-bulk's weak-policy/fullGC case.
+Its [failure audit](../normal-workflow-007/FAILURE-REVIEW.md) preserves all
+actual passing/failed receipts and corrects the earlier sequence-boundary
+assumption: upto-parallel's core-theories directly includes HolyHammer.
+The missing later tests are not labelled passed.
+
+The one-file QUse repair is committed privately as `c8bad7f912`.
+An ordinary holder now receives a fresh weak cell per registration; weak
+cells restored from saved state are not assigned new owners. Independent
+[review](../quse-gc-001/REVIEW.md) verifies saved-empty old-code SIGSEGV versus
+fixed bulk35, saved-live40, and focused passive17/limit4/chunk9/failure2.
+No GC test, weak ownership or Eager/ABA/revocation policy was removed.
+The exact RTS fault instruction is not claimed. The worktree and branch are
+removed after 255-file read-only same-inode retention and owned-stage cleanup.
+
+Normal008 reuses only the five proven unaffected tools. Its four affected
+HOL/heap rebuilds pass, and ordinary integration is running under the fixed
+runtime. [Binding review](../normal-workflow-008/BOUND-REVIEW.md) checks all
+107 input pins, 20 predecessor records, five runtime entry identities, and
+ten fresh declared phases. The integration3600s bound is functional only;
+all final performance limits remain unchanged. Earlier application passes
+remain historical until this current chain completes.
+
+Changing QUse invalidates one of the four prefix frontend preimages.
+The existing generator has prepared prefix002: of13 regenerated files,
+only corrected QUse changes. Actual prefix builds wait for normal008.
+The final57 thin renderer selects actual normal-closure evidence and a
+common corrected prefix for both roles; no single-M qualification or extra
+16-arm preflight is required. All512 latency and66 reference-validity checks,
+fixed inputs/oracles and rotation/resource rules remain mandatory.
+
 Normal006 passed all nine tool/core phases, then integration stopped on
 18 over-80-column lines. Its [failure audit](../normal-workflow-006/FAILURE-REVIEW.md)
 verifies the actual successes and preserves the failed primitive exit.

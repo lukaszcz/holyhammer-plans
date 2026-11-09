@@ -17,9 +17,9 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): repaired source at lifecycle `740e6fda7b`.
-  Nine normal core/tool phases pass; six-phase continuation runs after the
-  reviewed style-only fix. Full fresh-reference performance gate remains.
+- TASK_18 — unblocked (in progress): saved-state QUse GC repair at lifecycle
+  `c8bad7f912` is reviewed; affected runtimes rebuilt and integration runs.
+  Public workflows and full fresh-reference performance gate remain.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
