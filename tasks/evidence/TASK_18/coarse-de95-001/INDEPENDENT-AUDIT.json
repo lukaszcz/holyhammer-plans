@@ -1,0 +1,28 @@
+{
+  "status": "PASS_DIAGNOSTIC_REVIEW",
+  "acceptance": false,
+  "current_module_bindings": 40,
+  "phases": 6,
+  "states": {
+    "E": {
+      "profile_samples": 2425,
+      "events": 165,
+      "warm_calls": 160,
+      "goals": 8,
+      "exclusive_sum_ns": 4645419000,
+      "unattributed_ns": 2325331000,
+      "raw_sha256": "342c17c5b70e4766dbd5bc41a69b7d7550e8a16b6a9c93a6713b54914d060efd",
+      "summary_sha256": "2d5f395f40f6c9477acedc7536ae22dad33d975cdfb77832adb1f9ebfff63573"
+    },
+    "M": {
+      "profile_samples": 2439,
+      "events": 165,
+      "warm_calls": 160,
+      "goals": 8,
+      "exclusive_sum_ns": 10893844000,
+      "unattributed_ns": 849712000,
+      "raw_sha256": "bc280232ffbc4a19e1555614d65ccd4727d7350df987f64b98786c1f1514b305",
+      "summary_sha256": "9db75db83a6175bc8e068451c33beb1478c9ef6449aa03ab4e36c60b64a99532"
+    }
+  }
+}
