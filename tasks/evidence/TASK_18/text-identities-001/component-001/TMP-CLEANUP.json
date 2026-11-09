@@ -1,0 +1,42 @@
+{
+  "status": "OWN_DECLARED_TMP_STAGES_REMOVED_AFTER_DURABLE_READBACK",
+  "utc": "2026-11-09T13:26:15.109186+00:00",
+  "paths": [
+    {
+      "original_stage": "/tmp/hh-text-identities-001",
+      "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/text-identities-001/component-001/owner/.agent-files/text-identities-001/retained-stages/codec",
+      "source_files_verified": 10,
+      "loader_files_verified": 12,
+      "all_recorded_sources_and_loaders_readback_exact": true,
+      "removed": true
+    },
+    {
+      "original_stage": "/tmp/hh-text-focused-001",
+      "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/text-identities-001/component-001/owner/.agent-files/text-identities-001/retained-stages/focused",
+      "source_files_verified": 10,
+      "loader_files_verified": 6,
+      "all_recorded_sources_and_loaders_readback_exact": true,
+      "removed": true
+    },
+    {
+      "original_stage": "/tmp/hh-text-identities-nb-001",
+      "retained_stage": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/text-identities-001/component-001/owner/.agent-files/text-identities-001/retained-stages/nb",
+      "source_files_verified": 13,
+      "loader_files_verified": 14,
+      "all_recorded_sources_and_loaders_readback_exact": true,
+      "removed": true
+    }
+  ],
+  "frozen_retained_files_checked": 139,
+  "all_frozen_retained_files_unchanged": true,
+  "source_record_sha256": "f9cece0bd12256c44375b0fda354de8cb0c2ffe62c1869f2ab09c89c906f323a",
+  "loader_record_sha256": "271d2a2a69d8b093dd4e2922cc4642e04bcd86f2978dfe8a1cad5f7915d5aa53",
+  "raw_acceptance_logs_and_exits": "All codec395/restart4/NB51/focused2 raw logs and0 exits already durable under owner E. Earlier failed attempt raw logs also retained by the139-file manifest.",
+  "own_restart_child": {
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/text-identities-001/component-001/owner/.agent-files/text-identities-001/runtime/crc-provider.state",
+    "sha256": "5a6d0b108a0d4339110d266b9ac10517b5b26511f54ebbd9280514285c073587",
+    "original_already_removed_by_verified_transfer": true
+  },
+  "additional_tmp_only_required_artifacts": false,
+  "scope": "Only three exact own declared /tmp stage directories removed. No frozen files, A product/runtime, worktree/branch, shared heaps, or M020 inputs mutated."
+}

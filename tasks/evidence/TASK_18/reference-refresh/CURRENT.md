@@ -1,5 +1,17 @@
 # TASK18 current status: IN PROGRESS
 
+Text-backed checked identities are integrated privately as `da7053a82e`.
+Each complete identity is constructed once as its actual semantic value;
+indexed receipts remain, and temporary cursors close after validation unwinds.
+The extra pointer-vector fee is explicitly prepaid under the unchanged limit.
+All 395 codec checks, four real restart checks, 51 NB attachment checks and
+two focused checks pass. [Source review](../text-identities-001/SOURCE-REVIEW.md)
+and [actual execution review](../text-identities-001/EXECUTION-REVIEW.md) close
+all findings. The worktree and branch are removed after exact readback
+retention, including one durable copy of the generated restart child.
+Ordinary metadata passes. M020 is bound; its performance result and the
+full engineering/final normal-workflow gates remain pending.
+
 The exact-reflexivity repair is integrated privately as `f0974068da` after
 three focused native checks and a negative control that rejects the original
 branch. Independent [review](../identity-reflexivity-001/REVIEW.md) closes all
