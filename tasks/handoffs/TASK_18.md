@@ -2,8 +2,9 @@
 
 Current source: lifecycle `de95f9e463`, combining independently reviewed restore,
 selector and snapshot-key repairs. Their402 codec/four child/51 setup,
-1319 semantic/ten public, and13 focused/28 workflow checks pass. Normal010 is
-validating the combined documented workflow; performance remains open.
+1319 semantic/ten public, and13 focused/28 workflow checks pass. Normal010's
+combined build, fresh heap, original REPL28 and public restart33 pass;
+current performance remains open.
 The preceding normal008 workflow at `c8bad7f912` passed all fifteen phases;
 unchanged component evidence remains reusable. See the
 [normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).

@@ -7,7 +7,10 @@ All inventory fences remain; Context identity follows its documented key
 contract. The exact two-file merge correspondence is retained in
 `import-integration-001/MERGE-CHECK.json`. All three implementation worktrees
 created for this repair batch are removed after durable retention. Normal010
-is validating the combined workflow before the new full57.
+passes all four phases: affected objects, fresh learning heap, original REPL28
+and public restart33. Independent
+[closure review](../normal-workflow-010/EXECUTION-REVIEW.md) passes with no
+findings. The two untimed candidate phases and new full57 remain pending.
 
 Normal009 at `340abfba5c` passed affected objects and fresh learning-heap build,
 then the documented REPL stopped at27/28: observed theory import followed by

@@ -18,8 +18,8 @@
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): reviewed repairs landed privately as
-  `de95f9e463`; identity repair passes13 focused+28 workflow checks.
-  Final combined workflow and new full57 remain.
+  `de95f9e463`; combined build/heap/REPL28/restart33 pass.
+  New full57 preparation and performance gate remain.
   Prior full57: valid failure,483/512 latency and66/66 reference checks pass.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
