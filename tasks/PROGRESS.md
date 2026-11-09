@@ -20,8 +20,9 @@
 - TASK_18 — unblocked (in progress): reviewed repairs landed privately as
   `75ae7a30b9`; three further repairs reviewed and integrated.
   Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
-  E/M profiling is closed; affected AI/HH build and public workflow checks
-  precede full57 epoch004. Merged repair worktrees are removed.
+  E/M profiling and AI checks pass; normal012 continues HH/public checks
+  after an audited premature stop of normal011. Full57 epoch004 is pending.
+  Merged repair worktrees are removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
