@@ -1,0 +1,42 @@
+--- audit_actual.py
++++ audit_actual_003.py
+@@ -1,6 +1,8 @@
+ """Read closed actual receipts; import no benchmark tools and launch nothing.
+ 
+-Usage: python3 -B audit_actual.py EPOCH OUTPUT_JSON [RECOVERY_RESULT_DIRECTORY]
++Usage: python3 -B audit_actual_003.py EPOCH OUTPUT_JSON [RECOVERY_RESULT_DIRECTORY]
++Normal completion requires the reviewed accounting002 clock transport.
++The original audit_actual.py and legacy/recovery evidence remain unchanged.
+ Arithmetic follows reference-refresh-004/audit_arithmetic.py, preserving
+ failed decisions instead of requiring a historical all-PASS outcome.
+ """
+@@ -45,6 +47,14 @@
+     frozen = read(root/'manifest.json')
+     assert sha(root/'manifest.json') == read(root/'frozen.json')['sha256']
+     if recovery is None:
++        # Only this reviewed normalizer may change raw Decimal clock values
++        # to strings. Legacy/recovery receipts keep their original audit.
++        controller_hash = ('cc625b23d661a0ccdb031c033f5278d95'
++                           'e45d361d8db8e7ed946eb3bb82fb5db')
++        assert frozen['version'] == 'task18-postcold-controller-enumtype-v2'
++        assert frozen['manifest']['schema_version'] == 'task18-postcold-enumtype-v2'
++        assert frozen['files']['tools/controller.py'] == controller_hash
++        assert sha(root/'tools/controller.py') == controller_hash
+         for name, digest in seal['hashes'].items():
+             assert sha(root/name) == digest, name
+         actual = {str(p.relative_to(root)) for p in (root/'rows').iterdir()}
+@@ -178,6 +188,14 @@
+         first, first_ns = events[1]
+         clock, cold_ns = events[2][0]['clock'], events[2][1]
+         assert set(row['clock']) == set(clock)
++        if recovery is None:
++            # Match the declared serializer exactly, without accepting other
++            # numeric spellings or conversions anywhere else in the clock.
++            expected_clock = dict(clock)
++            for key in ('elapsed_seconds', 'excluded_seconds', 'ordinary_seconds'):
++                if isinstance(clock[key], Decimal):
++                    expected_clock[key] = str(clock[key])
++            assert row['clock'] == expected_clock
+         for key, value in clock.items():
+             assert (Decimal(row['clock'][key]) == Decimal(value)
+                     if key in ['elapsed_seconds','excluded_seconds','ordinary_seconds']
