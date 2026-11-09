@@ -1,0 +1,10 @@
+CRC_RESTART_PROCESS load pid=70
+CRC_RESTART_LOADED /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0
+CRC_RESTART_LOADED /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination/numheap
+CRC_RESTART_LOADED /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state
+CRC_RESTART_LOADED /tmp/hh-delta-codec-test.dATICg4c/crc-provider.state
+CRC provider reload clears old pointers and retries absence ...              CRC_RESTART_RESUMED cleared=true missing=true native=true
+OK
+Compact checked bytes stay pure after saved reload and restore ...           OK
+COMPACT_RESTART_LOAD_DONE
+CRC_RESTART_LOAD_DONE

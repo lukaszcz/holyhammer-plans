@@ -1,0 +1,17 @@
+{
+  "cwd": "/tmp",
+  "environment": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=20",
+    "900",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-world-fence/.agent-files/world-fence-001/run-codec-001.sh"
+  ],
+  "stdout_stderr": "codec-001.log",
+  "tool_session": 59056,
+  "native_lane": "next_diagnostic released explicitly; root implementation grant"
+}

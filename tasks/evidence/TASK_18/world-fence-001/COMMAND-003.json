@@ -1,0 +1,18 @@
+{
+  "cwd": "/tmp",
+  "environment": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "argv": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=20",
+    "900",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/run-codec-003.sh"
+  ],
+  "stdout_stderr": "codec-003.log",
+  "tool_session": 52676,
+  "reason": "Independent review F1 fixture correctness correction; root authorized changed-fixture existing harness",
+  "native_lane": "Planner session76538 primitiveEXIT0 confirmed before launch"
+}

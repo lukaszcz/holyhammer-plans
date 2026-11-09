@@ -1,0 +1,24 @@
+{
+  "primitive_exit": 0,
+  "tool_session": 52676,
+  "source_sha256": "37a0ab770f9d55bc6efdac9493d8d47bc3df544c45c7e2903bca7ebe6d663603",
+  "log_sha256": "46c145997da16197d1bcaa71ef96225909d54db6ac51c474afb89a5ace206c1b",
+  "ok_labels": 419,
+  "children": {
+    "crc-save": {
+      "exit": 0,
+      "log_sha256": "876a45652ff3f76c5d7b965696ec2394e1670a499ff838a16de8e5ecf2779baf",
+      "ok_labels": 2
+    },
+    "crc-restart": {
+      "exit": 0,
+      "log_sha256": "0f330acc6a6e93830f9198fac0fff6d9102dd8afd2ccdf146619c4129d0cc7b1",
+      "ok_labels": 2
+    }
+  },
+  "stage": "/tmp/hh-delta-codec-test.C7h50CXI",
+  "status": "PASS_FUNCTIONAL_INCREMENTAL_REVIEW_PENDING",
+  "finding": "F1 pending namespace extension availability/dirty gates corrected and new regression passed",
+  "product_unchanged_from_source002": true,
+  "timing_run": false
+}

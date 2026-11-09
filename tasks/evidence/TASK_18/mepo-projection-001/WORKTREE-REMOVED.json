@@ -1,0 +1,21 @@
+{
+  "status": "REMOVED_AUTHORIZED_MERGED_WORKTREE_BRANCH_AND_EXACT_STAGES",
+  "completed_utc": "2026-11-09T23:25:05.359857+00:00",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection",
+  "branch": "task18-mepo-projection",
+  "verified_head_before_removal": "160144e7d1364ffaf4e016d132ea1c8674c67050",
+  "worktree_absent": true,
+  "branch_absent": true,
+  "removed_owned_stages": [
+    "/tmp/hh-mepo-projection.sP2cLDBX",
+    "/tmp/hh-mepo-projection.yV0uX2GR"
+  ],
+  "preflight_sha256": "fae039d6ca047fa7a32205e67ee734c4f4a12cd78010d90efc6945ba32115d08",
+  "retained_readback_files": 10,
+  "guidance_overlays_preserved": [],
+  "pre_cleanup_allocated_kib": 3780,
+  "size_note": "Directory allocation before removal, not an exact filesystem free-space delta; retained hardlinks and concurrent normal013 can affect free space.",
+  "generated_binary_policy": "Generated child states are disposable after recorded reload proof; no future reuse dependency, no heap/binary copies; borrowed lifecycle paths excluded.",
+  "protected": "Lifecycle A, normal013 stages/source, shared heaps/FFI, prior frozen engineering004 and retained evidence were not removed or modified.",
+  "nested_git_commit": false
+}

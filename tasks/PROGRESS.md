@@ -17,14 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed repairs landed privately as
-  `75ae7a30b9`; three further repairs reviewed and integrated.
-  Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
-  Normal012 AI/HH/heap/REPL28/restart33 evidence independently passes;
-  normal011's premature stop is preserved. Audited full57 epoch004 is a valid
-  failure: 485/512 latency, 66/66 reference checks pass; cold/warm repairs
-  continue from its recorded failures.
-  Merged repair worktrees are removed.
+- TASK_18 — unblocked (in progress): further cold/warm repairs independently
+  reviewed and merged privately as `ecb269e481`.
+  Full57 epoch004 is an audited valid failure:485/512 latency,66/66 reference.
+  Normal013 runs affected integration/public checks; unchanged component
+  evidence is reused. Merged repair worktrees and scratch stages are removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -37,7 +34,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: finish and independently review the cold/warm repairs, then pass full57.
+TASK18: finish normal013, bind the tested candidate, then pass full57.
 
 ## 3. Completion log
 

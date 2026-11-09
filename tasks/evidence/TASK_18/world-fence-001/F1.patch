@@ -1,0 +1,50 @@
+diff --git a/src/holyhammer/delta-codec-test/hhAuthority.sml b/src/holyhammer/delta-codec-test/hhAuthority.sml
+index 43abe9d02b..e98b6ab0e4 100644
+--- a/src/holyhammer/delta-codec-test/hhAuthority.sml
++++ b/src/holyhammer/delta-codec-test/hhAuthority.sml
+@@ -24,7 +24,8 @@ struct
+     (case marker of NONE => true | SOME committed => !committed))
+   fun namespace_fence_extendable (fence as (saved,marker)) =
+     namespace_fence_current fence orelse
+-    (saved = !generation andalso case (marker,!pending) of
++    (!available andalso not (!dirty) andalso
++     saved = !generation andalso case (marker,!pending) of
+        (NONE,SOME _) => true
+      | (SOME a,SOME b) => !a orelse PolyML.pointerEq (a,b)
+      | _ => false)
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 9677798878..876bb14cc8 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5406,4 +5406,31 @@ val _=check "world fence: namespace check propagates Interrupt"
+ val _=check "world fence: shared checks deduplicate; standalone guards remain"
+   (D.test_world_certificates (v2c_context "world certificates") symbol_inner)
+ 
++val _=check "world fence: pending extension rejects dirty or unavailable"
++  (Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original => let
++      val saved=valOf(hhAuthority.capture_namespace_fence ())
++      val _=hhAuthority.fixture_begin ()
++      val outcome=Exn.capture (fn () =>
++        Thread_Attributes.with_attributes original (fn _ => let
++          val pending=valOf(hhAuthority.capture_namespace_fence ())
++          val fences=[saved,pending]
++          fun accepted ()=List.all hhAuthority.namespace_fence_extendable
++            fences
++          fun rejected ()=List.all
++            (not o hhAuthority.namespace_fence_extendable) fences
++          val clean=accepted ()
++          val _=hhAuthority.fixture_dirty true
++          val dirty=rejected ()
++          val _=hhAuthority.fixture_dirty false
++          val _=hhAuthority.fixture_available false
++          val unavailable=rejected ()
++          val _=hhAuthority.fixture_available true
++        in clean andalso dirty andalso unavailable andalso accepted ()
++        end)) ()
++      val _=hhAuthority.fixture_available true
++      val _=hhAuthority.fixture_dirty false
++      val _=hhAuthority.fixture_commit ()
++    in Exn.release outcome end))
++
+ end

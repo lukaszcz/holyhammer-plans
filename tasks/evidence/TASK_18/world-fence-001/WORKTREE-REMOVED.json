@@ -1,0 +1,25 @@
+{
+  "status": "REMOVED_AUTHORIZED_MERGED_WORKTREE_BRANCH_AND_EXACT_STAGES",
+  "completed_utc": "2026-11-09T23:25:05.352346+00:00",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-world-fence",
+  "branch": "task18-world-fence",
+  "verified_head_before_removal": "756642a5e9c1e257f7e9a37b6f9b8675b06402fd",
+  "worktree_absent": true,
+  "branch_absent": true,
+  "removed_owned_stages": [
+    "/tmp/hh-delta-codec-test.nCfOxh5y",
+    "/tmp/hh-delta-codec-test.rMFlwHFe",
+    "/tmp/hh-delta-codec-test.TAsQeaFZ",
+    "/tmp/hh-delta-codec-test.dATICg4c",
+    "/tmp/hh-delta-codec-test.lXrJLShr",
+    "/tmp/hh-delta-codec-test.C7h50CXI"
+  ],
+  "preflight_sha256": "a6951892cd0aaf1ab63d5ad2331ebb3321ef573dc17552ac7b94a2f6b57bf8c2",
+  "retained_readback_files": 58,
+  "guidance_overlays_preserved": [],
+  "pre_cleanup_allocated_kib": 188560,
+  "size_note": "Directory allocation before removal, not an exact filesystem free-space delta; retained hardlinks and concurrent normal013 can affect free space.",
+  "generated_binary_policy": "Generated child states are disposable after recorded reload proof; no future reuse dependency, no heap/binary copies; borrowed lifecycle paths excluded.",
+  "protected": "Lifecycle A, normal013 stages/source, shared heaps/FFI, prior frozen engineering004 and retained evidence were not removed or modified.",
+  "nested_git_commit": false
+}

@@ -1,0 +1,25 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/tmp/hh-mepo-projection.sP2cLDBX/hhMePo.sml:700: error: Type error in function application.
+   Function: pair_compare : 'a cmp * 'b cmp -> ('a * 'b) cmp
+   Argument: Int.compare : int * int -> order
+   Reason:
+      Can't unify 'a cmp * 'b cmp to int * int -> order (Incompatible types)
+Found near ref (dempty (pair_compare Int.compare Int.compare))
+/tmp/hh-mepo-projection.sP2cLDBX/hhMePo.sml:700: error: Type error in function application.
+   Function: pair_compare Int.compare : ('a * 'b) cmp
+   Argument: Int.compare : int * int -> order
+   Reason:
+      Can't unify ('a * 'b) * ('a * 'b) to int * int -> order
+         (Incompatible types)
+Found near ref (dempty (pair_compare Int.compare Int.compare))
+/tmp/hh-mepo-projection.sP2cLDBX/hhMePo.sml:700: error: Type error in function application.
+   Function: dempty : ('a * 'a -> order) -> ('a, 'b) dict
+   Argument: (pair_compare Int.compare Int.compare) : order
+   Reason: Can't unify order to 'a * 'a -> order (Incompatible types)
+Found near ref (dempty (pair_compare Int.compare Int.compare))
+error in quse /tmp/hh-mepo-projection.sP2cLDBX/hhMePo.sml : Fail "Static Errors"
+error in load hhMePo : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
+Retained MePo stage: /tmp/hh-mepo-projection.sP2cLDBX

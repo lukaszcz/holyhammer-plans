@@ -1,0 +1,260 @@
+{
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-world-fence",
+  "branch": "task18-world-fence",
+  "expected_head": "756642a5e9c1e257f7e9a37b6f9b8675b06402fd",
+  "verified_retained_files": 58,
+  "retained_readback": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-002/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "07e930ad0bb7968be4cdb470171c7f67f45d38c4c0555edd9f26d87b18a83ccf"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-002/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-002/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "2fec22199968fb588f066258721415689af550194be9cf0948942b5b33d2b5a4"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-002/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "a612676611ad91eb15944adba2588b308cf66b8ae8bf170e2fd97d0ae0a41f92"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-002/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "03df532e6abfd8b39e68f63f9a92a241ef8d51f8ccf3fabe8b2e594eb2cbd876"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/hhLearnDelta.sml",
+      "sha256": "98d0cfa0e89aff96bd5b49ec4b76469dfa3494bc548ac103206facfe5f8b1456"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/hhLearnDelta.sig",
+      "sha256": "4e09caaf0dfc3b449d9f75c6fea6bfb3cca8ead2c7e998bf263be553f45867db"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/hhAuthority.sml",
+      "sha256": "2fec22199968fb588f066258721415689af550194be9cf0948942b5b33d2b5a4"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/selftest.sml",
+      "sha256": "9dc92bc54fe987bd779c81a2f440940177ce6349524d0c1130d9a17493ca0e3f"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/Holmakefile",
+      "sha256": "cab4bf7b027031a74de55fd1e205f10d993cd07bae2e0c767417b6fd60d37194"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/crc-save.log",
+      "sha256": "7f14dfcd7ad10396bc972f591725515814cec14c011eb93a75e598aa5f77ed0b"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/crc-save.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/crc-restart.log",
+      "sha256": "3e9bed270496d29732ec6ace58e8d6d05141122483eebf958e8ea5772ebc7383"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/crc-restart.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/hhLearnDelta.ui",
+      "sha256": "e2cd9c2b8bf6a89901e847a54d2b68f5652377cd9986f0f12fe1ea9aa19f041a"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/hhLearnDelta.uo",
+      "sha256": "8a39e4f47ed540d5cf9b4fdec364438a23bd0cd11f922b52fb3ca9060c4eff72"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/hhAuthority.ui",
+      "sha256": "f4719ec67c083c00182965049a4f2f9b328768cf6a0959e5de3b8d5f1eff41c1"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/hhAuthority.uo",
+      "sha256": "be5ce33fd53dc9d6f79280af95f205e2810d8ccd353fe49b20c516878c71bf71"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-001/.hol/objs/selftest.uo",
+      "sha256": "4cbfabf237c624661c38a274e4c160c4c3e3849a1a79b065fb0963317a3de4e2"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/hhLearnDelta.sml",
+      "sha256": "5c3cbade9ae65a6ec7a0596997c80c389adef3a1f39253d16dd9c4e15abf1bac"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/hhLearnDelta.sig",
+      "sha256": "4e09caaf0dfc3b449d9f75c6fea6bfb3cca8ead2c7e998bf263be553f45867db"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/hhAuthority.sml",
+      "sha256": "2fec22199968fb588f066258721415689af550194be9cf0948942b5b33d2b5a4"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/selftest.sml",
+      "sha256": "03df532e6abfd8b39e68f63f9a92a241ef8d51f8ccf3fabe8b2e594eb2cbd876"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/Holmakefile",
+      "sha256": "cab4bf7b027031a74de55fd1e205f10d993cd07bae2e0c767417b6fd60d37194"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/crc-save.log",
+      "sha256": "71c622f49117f2f91459b77ffc0182d1e7dd7b8c6b27387f465465b0e3f96242"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/crc-save.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/crc-restart.log",
+      "sha256": "64498ee66903b38ca5b18b03b52add2247a2b90ce9aa19d7260df025d675afef"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/crc-restart.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/hhLearnDelta.ui",
+      "sha256": "20f7f246a49e4598bcbd606b7f79eb9aa6f3589c86094cff799ab9d51abe98c1"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/hhLearnDelta.uo",
+      "sha256": "21b096e2688ab00f8653de168201320f571adf1fcc3dbb4800909583feed152c"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/hhAuthority.ui",
+      "sha256": "54bc8bc17f3dee7b6057c34cee99503b8ecd06fa0ec72ad57b43e1bbc30e8464"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/hhAuthority.uo",
+      "sha256": "ac72ac6f5fee95cd0026f6de51cdf669654cbd3323dd29a318eee6eaa8008d8d"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-002/.hol/objs/selftest.uo",
+      "sha256": "f56c172479d973f0412036d1cfcff326aad5baf368527a35067a769866e76b15"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-003/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "07e930ad0bb7968be4cdb470171c7f67f45d38c4c0555edd9f26d87b18a83ccf"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-003/src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-003/src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-003/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "a612676611ad91eb15944adba2588b308cf66b8ae8bf170e2fd97d0ae0a41f92"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/source-003/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "b39ce90a9e738859b75eba2a0c36f43409698766359e899d33fc6ca1bccb051f"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/hhLearnDelta.sml",
+      "sha256": "5c3cbade9ae65a6ec7a0596997c80c389adef3a1f39253d16dd9c4e15abf1bac"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/hhLearnDelta.sig",
+      "sha256": "4e09caaf0dfc3b449d9f75c6fea6bfb3cca8ead2c7e998bf263be553f45867db"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/selftest.sml",
+      "sha256": "b39ce90a9e738859b75eba2a0c36f43409698766359e899d33fc6ca1bccb051f"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/Holmakefile",
+      "sha256": "cab4bf7b027031a74de55fd1e205f10d993cd07bae2e0c767417b6fd60d37194"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/crc-save.log",
+      "sha256": "876a45652ff3f76c5d7b965696ec2394e1670a499ff838a16de8e5ecf2779baf"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/crc-save.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/crc-restart.log",
+      "sha256": "0f330acc6a6e93830f9198fac0fff6d9102dd8afd2ccdf146619c4129d0cc7b1"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/crc-restart.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/hhLearnDelta.ui",
+      "sha256": "fd8eef4cad8845eaa0b7a1056d32561c26788a51baff184932501a7719da3b1d"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/hhLearnDelta.uo",
+      "sha256": "5fb8acc76072a51636956b03880aeb944b29b8b63d37e7c3615a36524bb01b8f"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/hhAuthority.ui",
+      "sha256": "ecc97c5e0f9ff1e82f90954d6b4e42ca628306b296103f0cf1e1676cd3043411"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/hhAuthority.uo",
+      "sha256": "eaee5ba0e9afad8de2472e5cc7535eddd66708b5dd76454c892e5108f5456077"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/world-fence-001/generated-003/.hol/objs/selftest.uo",
+      "sha256": "f883f6e2bff1ee6bcaaef00958bf9f7c3ec85849609c0cd7b0ce8c5f92f8e4f9"
+    }
+  ],
+  "preserved_guidance": [],
+  "exact_owned_stages": [
+    "/tmp/hh-delta-codec-test.nCfOxh5y",
+    "/tmp/hh-delta-codec-test.rMFlwHFe",
+    "/tmp/hh-delta-codec-test.TAsQeaFZ",
+    "/tmp/hh-delta-codec-test.dATICg4c",
+    "/tmp/hh-delta-codec-test.lXrJLShr",
+    "/tmp/hh-delta-codec-test.C7h50CXI"
+  ],
+  "pre_cleanup_allocated_kib": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-world-fence": 157792,
+    "/tmp/hh-delta-codec-test.nCfOxh5y": 956,
+    "/tmp/hh-delta-codec-test.rMFlwHFe": 9292,
+    "/tmp/hh-delta-codec-test.TAsQeaFZ": 960,
+    "/tmp/hh-delta-codec-test.dATICg4c": 9300,
+    "/tmp/hh-delta-codec-test.lXrJLShr": 960,
+    "/tmp/hh-delta-codec-test.C7h50CXI": 9300
+  },
+  "authorization": "Root explicit postmerge cleanup grant after ecb269e481 integration/composition PASS; all native owners closed",
+  "binary_policy": "Generated child states are disposable after recorded reload proof; no future reuse dependency, no heap/binary copies; borrowed lifecycle paths excluded."
+}

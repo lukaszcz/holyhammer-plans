@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "base_source": "75ae7a30b9de7f8336c00af716e818ff4d772a13",
+  "repair_base": "97e02b0cad",
+  "changed_files": [
+    "src/holyhammer/hhMePo.sml",
+    "src/holyhammer/mepo-projection-test/run.sh",
+    "src/holyhammer/mepo-projection-test/selftest.sml",
+    "src/holyhammer/selftest.sml"
+  ],
+  "stable_signature_unchanged": true,
+  "assertions": 52,
+  "new_fixture_assertions": 11,
+  "existing_and_public_MePo_assertions": 41,
+  "projection_terms": 105,
+  "native_processes_final": 2,
+  "native_exit_final": 0,
+  "command": "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle HH_MEPO_KEEP=1 timeout 300 sh src/holyhammer/mepo-projection-test/run.sh",
+  "working_directory": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection",
+  "native_limits": "Each process GC1/maxheap2048; harness timeout300",
+  "performance_acceptance": false,
+  "source_frozen_during_each_run": true,
+  "initial_failure": "Compile-only first run used curried pair_compare instead of required tuple argument; no assertions executed. Fixed one line and reran the full focused workflow; original failure retained.",
+  "rerun_reason": "Correct source compile error; required coverage had not executed.",
+  "coverage": [
+    "Exact legacy feature order/types and raw typed-key frequencies over105 rich/generated formulas, virtual restricted applications, partial logical heads, binders, boolean/functional equality, COND, sets and polymorphic MAP",
+    "All alias/fact payloads and all three bonus recipes; exact old scorer/ranker including tied names, assumptions, local fallback, threshold retries, dirty epochs and typed shadows",
+    "Deterministic request score misses exactly3 for3 bonus recipes and1 across threshold-only retries",
+    "Empty/nonpositive bounds, nonfinite intermediate weight guard, explicit bounded-stamp wrap reset (or unbounded-host advancement) and old special-fact insertion"
+  ],
+  "allocation_scope": "Ephemeral decomposition is discarded per fact. Immutable ordered feature profiles share only indices/shadows; each original fact and stature remains. Numeric score/stamp arrays exist only within one mepo_rank request; no ranking/model history.",
+  "score_inputs": "Ordered feature IDs determine pconst names/patterns, weights, shadows and sum order; score ID also includes exact default simp/local/plain bonus precedence. Chained weights are fixed within one request. Every prepare_dirty call advances the score epoch; same-table threshold retries reuse it.",
+  "style": "All added lines <=80 with no tabs/trailing whitespace; full inherited H selftest width warnings retained unchanged."
+}

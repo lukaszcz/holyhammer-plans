@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-flat-goal-plan/src/holyhammer/delta-codec-test/length-inject.py", line 95, in inject
+    replace('        val generation = !epoch\n',
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-flat-goal-plan/src/holyhammer/delta-codec-test/length-inject.py", line 30, in replace
+    assert source.count(old) == count, (old, source.count(old))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('        val generation = !epoch\n', 4)

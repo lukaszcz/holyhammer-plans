@@ -1,0 +1,38 @@
+{
+  "base_source": "75ae7a30b9de7f8336c00af716e818ff4d772a13",
+  "repair_base": "97e02b0cad",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection/src/holyhammer/hhMePo.sml": {
+      "bytes": 48853,
+      "sha256": "ff2c83517a4485c42b2b1d3d60ced25394fa72587261748818af8626dd8ca106"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection/src/holyhammer/selftest.sml": {
+      "bytes": 1498019,
+      "sha256": "7130012f5c77f048ab9b19eafe6ebe5b53db36ed615eb0942fb98d55ebd8fd15"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection/src/holyhammer/mepo-projection-test/selftest.sml": {
+      "bytes": 6889,
+      "sha256": "2fea4c07e6a32765bba3437697f9c021d7da6ce662f9350166fac6576fcb8c61"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection/src/holyhammer/mepo-projection-test/run.sh": {
+      "bytes": 2366,
+      "sha256": "f0d2bc8e04335a0780f67a36b50ac7e0344c967c312c8c1d56930a102f404f6e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-projection/src/holyhammer/hhMePo.sig": {
+      "bytes": 4134,
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": {
+      "bytes": 41352264,
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": {
+      "bytes": 14374286,
+      "sha256": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": {
+      "bytes": 3343104,
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959"
+    }
+  }
+}

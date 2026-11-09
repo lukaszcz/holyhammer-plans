@@ -1,0 +1,2073 @@
+diff --git a/src/holyhammer/delta-codec-test/hhAuthority.sig b/src/holyhammer/delta-codec-test/hhAuthority.sig
+index 163026125e..eeb1854e2a 100644
+--- a/src/holyhammer/delta-codec-test/hhAuthority.sig
++++ b/src/holyhammer/delta-codec-test/hhAuthority.sig
+@@ -7,6 +7,11 @@ sig
+   val capture_namespace_fence : unit -> namespace_fence option
+   val namespace_fence_current : namespace_fence -> bool
+   val namespace_fence_extendable : namespace_fence -> bool
++  val fixture_available : bool -> unit
++  val fixture_dirty : bool -> unit
++  val fixture_checks : unit -> int
++  val fixture_reset_checks : unit -> unit
++  val fixture_check_probe : (unit -> unit) -> unit
+   val fixture_begin : unit -> unit
+   val fixture_commit : unit -> unit
+   val namespace_generation : unit -> IntInf.int option
+diff --git a/src/holyhammer/delta-codec-test/hhAuthority.sml b/src/holyhammer/delta-codec-test/hhAuthority.sml
+index 9eee2e3290..e98b6ab0e4 100644
+--- a/src/holyhammer/delta-codec-test/hhAuthority.sml
++++ b/src/holyhammer/delta-codec-test/hhAuthority.sml
+@@ -5,13 +5,27 @@ struct
+   val generation = ref (0 : IntInf.int)
+   val pending = ref (NONE : bool ref option)
+   type namespace_fence = IntInf.int * bool ref option
+-  fun capture_namespace_fence () = SOME (!generation,!pending)
+-  fun namespace_fence_current (saved,marker) = saved = !generation andalso
++  val available = ref true
++  val dirty = ref false
++  val checks = ref 0
++  val check_probe = ref (fn () => ())
++  fun fixture_available value = available := value
++  fun fixture_dirty value = dirty := value
++  fun fixture_checks () = !checks
++  fun fixture_reset_checks () = checks := 0
++  fun fixture_check_probe probe = check_probe := probe
++  fun capture_namespace_fence () =
++    if !available andalso not (!dirty) then SOME (!generation,!pending)
++    else NONE
++  fun namespace_fence_current (saved,marker) =
++    (checks := !checks+1; (!check_probe) ();
++    !available andalso not (!dirty) andalso saved = !generation andalso
+     not (Option.isSome (!pending)) andalso
+-    (case marker of NONE => true | SOME committed => !committed)
++    (case marker of NONE => true | SOME committed => !committed))
+   fun namespace_fence_extendable (fence as (saved,marker)) =
+     namespace_fence_current fence orelse
+-    (saved = !generation andalso case (marker,!pending) of
++    (!available andalso not (!dirty) andalso
++     saved = !generation andalso case (marker,!pending) of
+        (NONE,SOME _) => true
+      | (SOME a,SOME b) => !a orelse PolyML.pointerEq (a,b)
+      | _ => false)
+diff --git a/src/holyhammer/delta-codec-test/length-inject.py b/src/holyhammer/delta-codec-test/length-inject.py
+index c5df9f7b3e..f6c2618654 100644
+--- a/src/holyhammer/delta-codec-test/length-inject.py
++++ b/src/holyhammer/delta-codec-test/length-inject.py
+@@ -2,7 +2,7 @@
+ from pathlib import Path
+ 
+ 
+-def inject(source, reference):
++def inject(source, reference, planner_reference):
+     oracle = Path(reference).read_text()
+     assert oracle.count('    fun materializer meter') == 1
+     oracle = oracle.replace('    fun materializer meter',
+@@ -21,9 +21,15 @@ def inject(source, reference):
+     assert oracle.count('nodes=graph_nodes,') == 1
+     oracle = oracle.replace('nodes=graph_nodes,',
+         'nodes=fn all=>if all then graph_nodes else raise Fail "oracle types",')
++    prior = Path(planner_reference).read_text()
++    assert prior.count('    fun materializer meter') == 1
++    prior = prior.replace('    fun materializer meter',
++                          '    fun test_planned_materializer meter', 1)
+     anchor = '    fun vector_list values ='
+     assert source.count(anchor) == 1
+-    source = source.replace(anchor, oracle + anchor)
++    source = source.replace(anchor,
++        "    datatype field = Atom of int | Number of int\n" +
++        oracle + prior + anchor)
+ 
+     def replace(old, new, count=1):
+         nonlocal source
+@@ -69,7 +75,7 @@ def inject(source, reference):
+     replace('      val output_limit = #output captured_identity_limits',
+             '      val output_limit = case !test_length_output_limit of\n'
+             '          NONE => #output captured_identity_limits\n'
+-            '        | SOME n => n', 2)
++            '        | SOME n => n', 3)
+     old = '''      fun output_size amount =
+         if amount >= 0 andalso amount <= IntInf.fromInt output_limit then
+           IntInf.toInt amount
+@@ -79,7 +85,7 @@ def inject(source, reference):
+       in if amount >= 0 andalso amount <= IntInf.fromInt output_limit then
+           IntInf.toInt amount
+         else raise CodecFailure (Resource "v2 canonical output") end'''
+-    replace(old, new, 2)
++    replace(old, new, 3)
+     replace('      fun decimal n = (step meter (); Int.toString n)',
+             '      fun decimal n =\n'
+             '        ((!test_length_event) ("decimal",IntInf.fromInt n);\n'
+@@ -87,15 +93,15 @@ def inject(source, reference):
+     replace('      fun decimal n = (step meter (); decimal_text n)',
+             '      fun decimal n =\n'
+             '        ((!test_length_event) ("decimal",IntInf.fromInt n);\n'
+-            '         step meter (); decimal_text n)')
++            '         step meter (); decimal_text n)', 2)
+     replace('        fun number n = (step meter (); unsigned_digits n)',
+             '        fun number n =\n'
+             '          ((!test_length_event) ("decimal",IntInf.fromInt n);\n'
+-            '           step meter (); unsigned_digits n)')
++            '           step meter (); unsigned_digits n)', 2)
+     replace('        val generation = !epoch\n',
+             '        val generation = !epoch\n'
+             '        val _ = (!test_length_event)\n'
+-            '          ("epoch",IntInf.fromInt generation)\n', 5)
++            '          ("epoch",IntInf.fromInt generation)\n', 7)
+     replace('          | field_size (Number n) = '
+             '(step meter (); decimal_width n)',
+             '          | field_size (Number n) =\n'
+diff --git a/src/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml b/src/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml
+new file mode 100644
+index 0000000000..f14fbf0c43
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml
+@@ -0,0 +1,453 @@
++    fun materializer meter
++        ({atoms,types,terms,goals,bindings,documents,descriptors,...}:arena) =
++    let
++      val output_limit = #output captured_identity_limits
++      val type_count = Vector.length types
++      val term_count = table_length terms
++      val node_count = type_count+term_count
++      (* Scalar arrays share disjoint type/term slots. Publish a local ID
++         before its epoch; interrupted writes cannot expose a fresh mark. *)
++      val goal_count = Vector.length goals
++      val binding_offset = goal_count
++      val document_offset = binding_offset+Vector.length bindings
++      val cache_count = document_offset+Vector.length documents
++      (* The only retained pointer to these mutable work arrays is storage.
++         Closing after row validation drops them before returning the fee. *)
++      val storage = let
++        val _ = cells meter node_count 8
++        val marks = Array.array(node_count,0)
++        val _ = cells meter node_count 8
++        val ids = Array.array(node_count,0)
++        val _ = cells meter cache_count 8
++        val texts = Array.array(cache_count,"")
++        val _ = cells meter cache_count 8
++        val lengths = Array.array(cache_count,~1)
++      in ref(SOME(marks,ids,texts,lengths)) end
++      fun arrays () = case !storage of SOME values=>values | NONE=>
++        raise CodecFailure (Internal "closed v2 materializer")
++      fun marks () = #1(arrays())
++      fun local_ids () = #2(arrays())
++      fun texts () = #3(arrays())
++      fun lengths () = #4(arrays())
++      fun close () = Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn _=>
++          case !storage of NONE=>() | SOME _=>
++            (storage:=NONE;release meter (128+16*node_count+16*cache_count)))
++      val epoch = ref 0
++      val planning_peak=ref 0
++      val node_peak=ref 0
++      fun atom i = Vector.sub (atoms,reference (Vector.length atoms) i)
++      fun output_size amount =
++        if amount >= 0 andalso amount <= IntInf.fromInt output_limit then
++          IntInf.toInt amount
++        else raise CodecFailure (Resource "v2 canonical output")
++      fun decimal n = (step meter (); decimal_text n)
++      fun frame_size n = IntInf.fromInt (decimal_width n+1) +
++        IntInf.fromInt n
++      fun sequence_size tag lengths = output_size
++        (foldl (fn (n,total) => total+frame_size n)
++          (frame_size (size tag)) lengths)
++      fun sequence_checked tag fields = let
++        val n = sequence_size tag (map size fields)
++        val _ = output meter n
++      in sequence tag fields end
++      fun vector_map f values = let
++        fun loop i acc = if i=Vector.length values then rev acc else
++          let val value = f (Vector.sub(values,i))
++          in loop (i+1) (value::acc) end
++      in loop 0 [] end
++      fun memo_length offset bound i make = let
++        val j = offset+reference bound i
++        val prior = Array.sub(lengths(),j)
++      in if prior >= 0 then prior else let
++        val value = make ()
++        val _ = Array.update(lengths(),j,value)
++      in value end end
++      val virtual_marker = "\001"
++      fun memo_text offset bound i make = let
++        val j = offset+reference bound i
++        val prior = Array.sub(texts(),j)
++      in if size prior > 0 andalso prior<>virtual_marker then prior else let
++        val value = make ()
++        val _ = Array.update(texts(),j,value)
++      in value end end
++      (* Length-only traversal shares the renderer's local IDs and epochs.
++         Keep its virtual metadata charges and decimal step positions, even
++         though no definition, field, reversal or decimal string is built. *)
++      fun unsigned_digits n = if n<10 then 1 else
++        1+unsigned_digits (n div 10)
++      fun length_frame n = IntInf.fromInt n+
++        IntInf.fromInt(unsigned_digits n+1)
++      fun goal_length i = let
++        val _ = epoch := !epoch+1
++        val generation = !epoch
++        val next = ref 0
++        val nodes = ref (length_frame (size "nodes"))
++        val metadata = ref 0
++        fun number n = (step meter (); unsigned_digits n)
++        fun atom_frame n = length_frame (size (atom n))
++        fun number_frame n = length_frame (number n)
++        fun reserve_fields count = let
++          val amount = 192+96*count
++          val _ = reserve meter amount
++        in metadata := !metadata+amount end
++        fun emit_reserved tag fields = let
++          val size = output_size (length_frame (size tag)+fields)
++          val id = !next
++          val _ = if id < 4194304 then ()
++            else raise CodecFailure (Resource "v2 local recipes")
++          val _ = next := id+1
++          val _ = nodes := !nodes+length_frame size
++        in id end
++        fun emit count tag fields =
++          (reserve_fields count; emit_reserved tag (fields ()))
++        fun marked offset bound j make = let
++          val _ = step meter ()
++          val at = offset+reference bound j
++          val old = Array.sub(marks(),at)
++        in if old=generation then Array.sub(local_ids(),at) else let
++          val id = make ()
++          val _ = Array.update(local_ids(),at,id)
++          val _ = Array.update(marks(),at,generation)
++        in id end end
++        fun assigned offset bound j =
++          Array.sub(local_ids(),offset+reference bound j)
++        fun depth d = if d <= 4096 then () else
++          raise CodecFailure (Resource "v2 recipe depth")
++        fun typ d j = (depth d; marked 0 type_count j (fn () =>
++          case Vector.sub(types,j) of Var n =>
++              emit 1 "v" (fn () => atom_frame n)
++          | Oper (thy,name,args) => let
++              val _ = reserve_fields (Vector.length args+2)
++              val _ = Vector.app (fn child => ignore (typ (d+1) child)) args
++              val thy_size = atom_frame thy
++              val name_size = atom_frame name
++              (* Every child has completed before any parent decimal step.
++                 Borrow args again; do not revisit typ or build an ID list. *)
++              val fields = Vector.foldl (fn (child,total) =>
++                total+number_frame (assigned 0 type_count child))
++                (thy_size+name_size) args
++            in emit_reserved "t" fields end))
++        fun term d j = (depth d; marked type_count term_count j (fn () =>
++          case table_sub(terms,j) of
++              Free (name,t) => let val t = typ 0 t
++                in emit 2 "F" (fn () => let
++                  val name_size = atom_frame name
++                  val type_size = number_frame t
++                in name_size+type_size end) end
++            | Bound (n,t) => let val t = typ 0 t
++                in emit 2 "B" (fn () => let
++                  val index_size = number_frame n
++                  val type_size = number_frame t
++                in index_size+type_size end) end
++            | Const (thy,name,t) => let val t = typ 0 t
++                in emit 3 "C" (fn () => let
++                  val thy_size = atom_frame thy
++                  val name_size = atom_frame name
++                  val type_size = number_frame t
++                in thy_size+name_size+type_size end) end
++            | Apply (f,x) => let
++                val f = term (d+1) f
++                val x = term (d+1) x
++              in emit 2 "A" (fn () => let
++                val fun_size = number_frame f
++                val arg_size = number_frame x
++              in fun_size+arg_size end) end
++            | Abs (t,b) => let
++                val t = typ 0 t
++                val b = term (d+1) b
++              in emit 2 "L" (fn () => let
++                val type_size = number_frame t
++                val body_size = number_frame b
++              in type_size+body_size end) end))
++        val {hypotheses,conclusion} = Vector.sub(goals,i)
++        val hyp_count = Vector.length hypotheses
++        val _ = cells meter hyp_count 96
++        val _ = Vector.app (fn goal => ignore (term 0 goal)) hypotheses
++        val conclusion = term 0 conclusion
++        val nodes_size = output_size (!nodes)
++        val hyp_total = Vector.foldl (fn (goal,total) =>
++          total+number_frame (assigned type_count term_count goal))
++          (length_frame (size "hyp")) hypotheses
++        val hyp_size = output_size hyp_total
++        val conclusion_size = number conclusion
++        val goal_length = output_size (length_frame (size "goal-dag")+
++          length_frame nodes_size+length_frame hyp_size+
++          length_frame conclusion_size)
++        val _ = planning_peak := Int.max(!planning_peak,
++          !metadata+32+96*hyp_count)
++        val _ = node_peak := Int.max(!node_peak,!next)
++        val _ = release meter (!metadata+32+96*hyp_count)
++      in goal_length end
++      fun goal_plan render i = let
++        val _ = epoch := !epoch+1
++        val generation = !epoch
++        val next = ref 0
++        val definitions = ref ([] : (string * field list * int) list)
++        val metadata = ref 0
++        fun field_size (Atom a) = size (atom a)
++          | field_size (Number n) = (step meter (); decimal_width n)
++        fun reserve_fields count = let
++          val amount = 192+96*count
++          val _ = reserve meter amount
++        in metadata := !metadata+amount end
++        fun emit_reserved tag fields = let
++          val size = sequence_size tag (map field_size fields)
++          val id = !next
++          val _ = if id < 4194304 then ()
++            else raise CodecFailure (Resource "v2 local recipes")
++          val _ = next := id+1
++          val _ = definitions := (tag,fields,size):: !definitions
++        in id end
++        fun emit tag fields =
++          (reserve_fields (length fields); emit_reserved tag fields)
++        fun marked offset bound j make = let
++          val _ = step meter ()
++          val at = offset+reference bound j
++          val old = Array.sub(marks(),at)
++        in if old=generation then Array.sub(local_ids(),at) else let
++          val id = make ()
++          val _ = Array.update(local_ids(),at,id)
++          val _ = Array.update(marks(),at,generation)
++        in id end end
++        fun depth d = if d <= 4096 then () else
++          raise CodecFailure (Resource "v2 recipe depth")
++        fun typ d j = (depth d; marked 0 type_count j (fn () =>
++          case Vector.sub(types,j) of Var n => emit "v" [Atom n]
++          | Oper (thy,name,args) => let
++              (* Parent fields and vector_map's lists exist while children
++                 render. Reserve them before traversal, not after the list. *)
++              val _ = reserve_fields (Vector.length args+2)
++              val ids = vector_map (fn child => Number (typ (d+1) child)) args
++            in emit_reserved "t" (Atom thy::Atom name::ids) end))
++        fun term d j = (depth d; marked type_count term_count j (fn () =>
++          case table_sub(terms,j) of
++              Free (name,t) => let val t = typ 0 t
++                in emit "F" [Atom name,Number t] end
++            | Bound (n,t) => let val t = typ 0 t
++                in emit "B" [Number n,Number t] end
++            | Const (thy,name,t) => let val t = typ 0 t
++                in emit "C" [Atom thy,Atom name,Number t] end
++            | Apply (f,x) => let
++                val f = term (d+1) f
++                val x = term (d+1) x
++              in emit "A" [Number f,Number x] end
++            | Abs (t,b) => let
++                val t = typ 0 t
++                val b = term (d+1) b
++              in emit "L" [Number t,Number b] end))
++        val {hypotheses,conclusion} = Vector.sub(goals,i)
++        val hyp_count = Vector.length hypotheses
++        val _ = cells meter hyp_count 96
++        val hypotheses = vector_map (term 0) hypotheses
++        val conclusion = term 0 conclusion
++        val ordered = rev (!definitions)
++        val nodes_size = sequence_size "nodes" (map #3 ordered)
++        val hypothesis_texts = map decimal hypotheses
++        val hyp_size = sequence_size "hyp" (map size hypothesis_texts)
++        val conclusion = decimal conclusion
++        val goal_length = sequence_size "goal-dag"
++          [nodes_size,hyp_size,size conclusion]
++        fun field (Atom n) = atom n | field (Number n) = decimal n
++        fun virtual_node (tag,fields,planned) = let
++          val values = map field fields
++          val actual = sequence_size tag (map size values)
++          val _ = output meter actual
++        in if actual=planned then () else
++          raise CodecFailure (Internal "v2 goal node size") end
++        fun validate () = let
++          val _ = List.app virtual_node ordered
++          val actual_nodes = sequence_size "nodes" (map #3 ordered)
++          val _ = output meter actual_nodes
++          val _ = if actual_nodes=nodes_size then () else
++            raise CodecFailure (Internal "v2 goal nodes size")
++          val actual_hyp = sequence_size "hyp" (map size hypothesis_texts)
++          val _ = output meter actual_hyp
++          val _ = if actual_hyp=hyp_size then () else
++            raise CodecFailure (Internal "v2 goal hyp size")
++          val actual_goal = sequence_size "goal-dag"
++            [actual_nodes,actual_hyp,size conclusion]
++          val _ = output meter actual_goal
++        in if actual_goal=goal_length then () else
++          raise CodecFailure (Internal "v2 goal total size") end
++        val value = if not render then (validate();NONE) else SOME (let
++          (* The complete length was checked above. Keep every original
++             decimal, size check and output debit in its original order;
++             only the unpublished construction buffer is shared. *)
++          val buffer = CharArray.array(goal_length,#"\000")
++          val position = ref 0
++          fun literal text = let
++            val count = size text
++            val _ = if count <= goal_length- !position then () else
++              raise CodecFailure (Internal "v2 goal write bounds")
++            val _ = CharArray.copyVec
++              {src=text,dst=buffer,di= !position}
++          in position := !position+count end
++          fun prefix count = (literal (decimal_text count); literal ":")
++          fun framed text = (prefix (size text); literal text)
++          fun at expected = if !position=expected then () else
++            raise CodecFailure (Internal "v2 goal write size")
++          val _ = framed "goal-dag"
++          val _ = prefix nodes_size
++          val nodes_end = !position+nodes_size
++          val _ = framed "nodes"
++          fun node (tag,fields,planned) = let
++            val values = map field fields
++            val actual = sequence_size tag (map size values)
++            val _ = output meter actual
++            val _ = if actual=planned then () else
++              raise CodecFailure (Internal "v2 goal node size")
++            val _ = prefix actual
++            val finish = !position+actual
++            val _ = framed tag
++            val _ = List.app framed values
++          in at finish end
++          val _ = List.app node ordered
++          val actual_nodes = sequence_size "nodes" (map #3 ordered)
++          val _ = output meter actual_nodes
++          val _ = if actual_nodes=nodes_size then at nodes_end else
++            raise CodecFailure (Internal "v2 goal nodes size")
++          val actual_hyp = sequence_size "hyp" (map size hypothesis_texts)
++          val _ = output meter actual_hyp
++          val _ = if actual_hyp=hyp_size then () else
++            raise CodecFailure (Internal "v2 goal hyp size")
++          val _ = prefix actual_hyp
++          val hyp_end = !position+actual_hyp
++          val _ = framed "hyp"
++          val _ = List.app framed hypothesis_texts
++          val _ = at hyp_end
++          val actual_goal = sequence_size "goal-dag"
++            [actual_nodes,actual_hyp,size conclusion]
++          val _ = output meter actual_goal
++          val _ = if actual_goal=goal_length then () else
++            raise CodecFailure (Internal "v2 goal total size")
++          val _ = framed conclusion
++          val _ = at goal_length
++        in CharArray.vector buffer end)
++        val _ = planning_peak := Int.max(!planning_peak,
++          !metadata+32+96*hyp_count)
++        val _ = node_peak := Int.max(!node_peak,!next)
++        val _ = release meter (!metadata+32+96*hyp_count)
++      in {length=goal_length,text=value} end
++      fun goal_size i = memo_length 0 goal_count i
++        (fn () => goal_length i)
++      fun goal_text i = memo_text 0 goal_count i (fn () => let
++        val expected = goal_size i
++        val {length,text} = goal_plan true i
++        val _ = if expected=length then () else
++          raise CodecFailure (Internal "v2 goal size")
++      in valOf text end)
++      fun memo_validation offset bound i make = let
++        val j=offset+reference bound i
++      in if size(Array.sub(texts(),j))>0 then () else
++        (make();Array.update(texts(),j,virtual_marker)) end
++      fun validate_goal i = memo_validation 0 goal_count i (fn()=>let
++        val expected=goal_size i
++        val {length,...}=goal_plan false i
++      in if expected=length then () else
++        raise CodecFailure (Internal "v2 goal size") end)
++      (* Borrow the materializer's epoch marks instead of retaining another
++         global visited array or a list of nodes for every goal. *)
++      fun graph_nodes all_nodes i = let
++        val _ = reference (Vector.length goals) i
++        val _ = epoch := !epoch+1
++        val generation = !epoch
++        val pending = ref ([]:int list)
++        val charged = ref 0
++        fun visit offset bound d j children = let
++          val _ = step meter ()
++          val _ = if d <= 4096 then () else
++            raise CodecFailure (Resource "recipe depth")
++          val at = offset+reference bound j
++          val old = Array.sub(marks(),at)
++        in if old=generation then () else
++          (children ();
++           if all_nodes orelse at<type_count then
++             (reserve meter 64; charged := !charged+64;
++              pending := (offset+j):: !pending) else ();
++           Array.update(local_ids(),at,0);
++           Array.update(marks(),at,generation)) end
++        fun typ d j = visit 0 type_count d j (fn () =>
++          case Vector.sub(types,j) of Var _ => ()
++          | Oper (_,_,args) => Vector.app (typ (d+1)) args)
++        fun term d j = visit type_count term_count d j (fn () =>
++          case table_sub(terms,j) of Free (_,t) => typ (d+1) t
++          | Bound (_,t) => typ (d+1) t | Const (_,_,t) => typ (d+1) t
++          | Apply (f,x) => (term (d+1) f; term (d+1) x)
++          | Abs (t,b) => (typ (d+1) t; term (d+1) b))
++        val result = Exn.capture (fn () => let
++          val {hypotheses,conclusion} = Vector.sub(goals,i)
++          val _ = Vector.app (term 0) hypotheses
++          val _ = term 0 conclusion
++        in rev (!pending) end) ()
++      in case result of Exn.Res value => value | Exn.Exn error =>
++        (release meter (!charged); Exn.reraise error) end
++      fun release_nodes nodes = release meter (64*length nodes)
++      fun descriptor i = Vector.sub
++        (descriptors,reference (Vector.length descriptors) i)
++      fun binding_size i =
++        memo_length binding_offset (Vector.length bindings) i (fn () => let
++        val {descriptor=d,name,goal} = Vector.sub(bindings,i)
++        val {compatibility,...} = descriptor d
++      in sequence_size "saved-premise"
++        [size (atom compatibility),size (atom name),goal_size goal] end)
++      fun refs_map f values = rev
++        (refs_foldl meter (fn (value,acc) => f value::acc) [] values)
++      fun document_size i =
++        memo_length document_offset (Vector.length documents) i (fn () => let
++        val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
++        val {compatibility,schema,...} = descriptor d
++        val subject_size = case subject of
++            Anonymous g => sequence_size "anonymous" [goal_size g]
++          | Saved b => sequence_size "saved" [binding_size b]
++        val features_size = sequence_size "features"
++          (refs_map (size o atom) raw)
++      in sequence_size "document" [size (atom compatibility),
++        size (atom schema),subject_size,features_size] end)
++      fun binding_text i =
++        memo_text binding_offset (Vector.length bindings) i (fn () => let
++        val {descriptor=d,name,goal} = Vector.sub(bindings,i)
++        val {compatibility,...} = descriptor d
++        val statement = goal_text goal
++      in sequence_checked "saved-premise"
++        [atom compatibility,atom name,statement] end)
++      fun document_text i =
++        memo_text document_offset (Vector.length documents) i (fn () => let
++        val {descriptor=d,subject,raw,...} = Vector.sub(documents,i)
++        val {compatibility,schema,...} = descriptor d
++        val subject = case subject of
++            Anonymous g => sequence_checked "anonymous" [goal_text g]
++          | Saved b => sequence_checked "saved" [binding_text b]
++        val features = sequence_checked "features" (refs_map atom raw)
++      in sequence_checked "document"
++        [atom compatibility,atom schema,subject,features] end)
++      fun validate_binding i = memo_validation binding_offset
++        (Vector.length bindings) i (fn()=>let
++          val {descriptor=d,name,goal}=Vector.sub(bindings,i)
++          val {compatibility,...}=descriptor d
++          val _=validate_goal goal
++          val n=sequence_size "saved-premise"
++            [size(atom compatibility),size(atom name),goal_size goal]
++        in output meter n end)
++      fun validate_document i = memo_validation document_offset
++        (Vector.length documents) i (fn()=>let
++          val {descriptor=d,subject,raw,...}=Vector.sub(documents,i)
++          val {compatibility,schema,...}=descriptor d
++          val subject_size=case subject of Anonymous g=>
++              (validate_goal g;sequence_size "anonymous" [goal_size g])
++            | Saved b=>
++              (validate_binding b;sequence_size "saved" [binding_size b])
++          val _=output meter subject_size
++          val feature_size=sequence_size "features" (refs_map (size o atom) raw)
++          val _=output meter feature_size
++          val n=sequence_size "document" [size(atom compatibility),
++            size(atom schema),subject_size,feature_size]
++        in output meter n end)
++    in {goal=goal_text,binding=binding_text,document=document_text,
++        goal_size=goal_size,binding_size=binding_size,
++        document_size=document_size,nodes=graph_nodes,
++        release_nodes=release_nodes,validate_goal=validate_goal,
++        validate_binding=validate_binding,validate_document=validate_document,
++        close=close,storage_fee=128+16*node_count+16*cache_count,
++        planning_peak=fn()=> !planning_peak,
++        node_peak=fn()=> !node_peak}:materialized end
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 2ba4b7b3dd..a131c1828e 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -597,12 +597,12 @@ replace_once('            val _ = close_counters ()\n',
+   '              (test_counter_initial,test_counter_scratch meter)::\n'
+   '              !test_counter_cleanup\n')
+ # Observe only actual completed-workspace release; never export row arrays.
+-replace_once('  fun decode_v2_owner certify current ctx prepared =',
++replace_once('  fun decode_v2_owner_source certify source prepared = let',
+   '  val test_workspace_keep = ref false\n'
+   '  val test_workspace_drops = ref\n'
+   '    ([] : (int * int * int * int * int * int * int) list)\n'
+   '  fun test_workspace_scratch (V2Syntax.Meter {scratch,...}) = !scratch\n'
+-  '  fun decode_v2_owner certify current ctx prepared =')
++  '  fun decode_v2_owner_source certify source prepared = let')
+ replace_once('      val _ = release_rows array_bytes',
+   '      val test_before = test_workspace_scratch meter\n'
+   '      val _ = if !test_workspace_keep then ()\n'
+@@ -1286,13 +1286,14 @@ PYCODE
+ # The frozen old materializer is test-owned; no external checkout is needed.
+ python3 - "$stage/hhLearnDelta.sml" \
+   "$here/reference/original-materializer.sml" \
+-  "$here/length-inject.py" <<'PYLEN'
++  "$here/length-inject.py" \
++  "$here/reference/planned-materializer-75ae.sml" <<'PYLEN'
+ from pathlib import Path
+ import runpy
+ import sys
+ p = Path(sys.argv[1])
+ inject = runpy.run_path(sys.argv[3])['inject']
+-p.write_text(inject(p.read_text(), sys.argv[2]))
++p.write_text(inject(p.read_text(), sys.argv[2], sys.argv[4]))
+ PYLEN
+ # The scan probes exist only in this isolated build and do not expose a
+ # production constructor or an unmetered codec entry point.
+@@ -1323,6 +1324,8 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_refs_interrupts : unit -> bool
+   val test_width_boundaries : unit -> bool
+   val test_refs_mode : bool -> (unit -> 'a) -> 'a * int
++  val test_world_guard : context -> context -> int -> bool
++  val test_world_certificates : context -> string -> bool
+   val test_symbol_capacity : context -> string -> bool
+   val test_symbol_eviction : context -> string -> bool
+   val test_symbol_rollback : context -> string -> bool
+@@ -1350,6 +1353,10 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_length_trace : unit -> bool
+   val test_length_limits : unit -> bool
+   val test_length_interrupts : unit -> bool
++  val test_planner_trace : string -> bool
++  val test_planner_limits : unit -> bool
++  val test_planner_interrupts : string -> bool
++  val test_planner_prefixes : unit -> bool
+   val test_serialize_v2_numbers : unit -> bool
+   val test_exact_index_hints : unit -> bool
+   val test_exact_index_growth : unit -> bool
+@@ -2934,19 +2941,18 @@ in {atoms=vector ["'a","thy","wide","x"],descriptors=vector [],
+     conclusion=0}],bindings=vector [],documents=vector [],rows=vector []} end
+ fun outcome (Exn.Res value) = "ok:" ^ value
+   | outcome (Exn.Exn error) = General.exnMessage error
+-fun run original data limit budget stop evict mixed =
++fun run_factory factory make limit budget stop evict mode =
+   codec_guard 1000000 (fn () => let
+     val before_context=Context.snapshot ()
+     val before_serial=Context.mutation_serial ()
+     val meter=V.new_meter ()
++    val data=make meter
+     val V.Meter {scratch,peak,work,output,...}=meter
+     val _ = case budget of NONE => () | SOME n => let
+       val Codec.Work {expansion,expansion_limit,...}= !work
+     in work := Codec.Work {index=ref 0,expansion=expansion,
+       index_limit=n,expansion_limit=expansion_limit} end
+     val _ = V.test_length_output_limit := limit
+-    val factory=if original then V.test_original_materializer
+-      else V.materializer
+     val view=factory meter data
+     val _ = V.test_length_output_limit := NONE
+     val optional=if evict then let
+@@ -2961,8 +2967,17 @@ fun run original data limit budget stop evict mixed =
+     fun event value =
+       (events := value:: !events; position := !position+1;
+        if stop=SOME (!position) then raise Interrupt else ())
+-    fun action () = if not mixed then
++    fun action () = if mode=0 then
+         Int.toString (#goal_size view 0)
++      else if mode=2 then let
++        fun one (i,_,rest) = let
++          val expected= #goal_size view i
++          val _= #validate_goal view i
++          val text= #goal view i
++          val cached= #goal view i
++          val _= #validate_goal view i
++        in (Int.toString expected ^ ":" ^ text ^ ":" ^ cached)::rest end
++      in String.concat(Vector.foldri one [] (#goals data)) end
+       else let
+         val n= #goal_size view 0
+         val cached= #goal_size view 0
+@@ -2994,6 +3009,10 @@ fun run original data limit budget stop evict mixed =
+       before_serial=Context.mutation_serial ()
+   in (outcome result,first_trace,first_metrics,retry,retry_trace,
+       final_metrics,unchanged) end) ()
++fun run original data limit budget stop evict mixed =
++  run_factory (if original then V.test_original_materializer
++    else V.materializer) (fn _=>data) limit budget stop evict
++      (if mixed then 1 else 0)
+ fun pair data limit budget stop evict mixed =
+   run true data limit budget stop evict mixed=
+   run false data limit budget stop evict mixed
+@@ -3039,6 +3058,56 @@ fun interrupts () = let
+       (case retry of SOME value => String.isPrefix "ok:" value
+         | NONE => false) andalso current end
+ in List.all check (List.tabulate(count,fn i => i+1)) end
++fun planner_run prior make limit budget stop evict =
++  run_factory (if prior then V.test_planned_materializer
++    else V.materializer) make limit budget stop evict 2
++fun planner_pair make limit budget stop evict =
++  planner_run true make limit budget stop evict =
++  planner_run false make limit budget stop evict
++fun parsed wire meter = V.parse meter
++  {owner=wire,start=0,len=size wire}
++fun planner_trace wire = let
++  val cases=map arena [0,1,9,10,99,100,999,1000]
++  val owned=List.all(fn data=>planner_pair (fn _=>data)
++    NONE NONE NONE false) cases
++in owned andalso planner_pair (parsed wire) NONE NONE NONE false end
++fun planner_limits () = let
++  val make=fn _=>arena 100
++  val outputs=List.all(fn n=>planner_pair make (SOME n) NONE NONE false)
++    [0,1,16,32,64,128,256,1024]
++  val work=List.all(fn n=>planner_pair make NONE (SOME n) NONE false)
++    [0,1,4,9,24,64,128,256]
++  val denied=List.all(fn data=>planner_pair (fn _=>data)
++    NONE NONE NONE false) [wide false,wide true]
++in outputs andalso work andalso denied andalso
++  planner_pair make NONE NONE NONE true end
++fun planner_interrupts wire = let
++  val make=parsed wire
++  val (_,events,_,_,_,_,_)=planner_run true make NONE NONE NONE false
++  val kinds=Lib.mk_set(map #1 events)
++  fun positions kind=let
++    val all=List.mapPartial(fn(i,(name,_))=>if name=kind then SOME(i+1)
++      else NONE) (ListPair.zip(List.tabulate(length events,I),events))
++  in [hd all,List.nth(all,length all div 2),List.last all] end
++  val cuts=Lib.mk_set(List.concat(map positions kinds))
++  fun one at=planner_pair make NONE NONE (SOME at) false andalso
++    let val (first,_,_,retry,_,_,current)=
++      planner_run false make NONE NONE (SOME at) false
++    in String.isSubstring "Interrupt" first andalso current andalso
++      (case retry of SOME text=>String.isPrefix "ok:" text | NONE=>false)
++    end
++in length cuts>=10 andalso List.all one cuts end
++fun planner_prefixes () = let
++  fun data n = let
++    val {descriptors,types,terms,goals,bindings,documents,rows,...}=arena 100
++    val atom=String.implode(List.tabulate(n,fn i=>
++      if i mod 7=0 then #"\000" else if i mod 11=0 then #"\255" else #"x"))
++  in {atoms=vector[atom,"thy","pair","triple","x","bool","C",""],
++      descriptors=descriptors,types=types,terms=terms,goals=goals,
++      bindings=bindings,documents=documents,rows=rows}:V.arena end
++in List.all(fn n=>planner_pair (fn _=>data n) NONE NONE NONE false)
++  [0,1,9,10,99,100,248,254,255,256,257,999,8193] end
++
+ end
+ fun test_length_equivalence () = LengthFixture.equivalent ()
+ fun test_length_trace () = LengthFixture.trace ()
+@@ -3046,6 +3115,11 @@ fun test_length_limits () = LengthFixture.limits ()
+ fun test_length_interrupts () = LengthFixture.interrupts ()
+ 
+ 
++fun test_planner_trace wire = LengthFixture.planner_trace wire
++fun test_planner_limits () = LengthFixture.planner_limits ()
++fun test_planner_interrupts wire = LengthFixture.planner_interrupts wire
++fun test_planner_prefixes () = LengthFixture.planner_prefixes ()
++
+ structure RenderFixture = struct
+ structure V = Codec.V2Syntax
+ val long_atom=String.concat(List.tabulate(8193,fn _ => "x"))
+@@ -3222,6 +3296,111 @@ in first andalso retry andalso hit andalso miss andalso irq andalso
+    recover andalso ordinary andalso propagated andalso entry_retry end
+ 
+ 
++fun test_world_guard ctx other mode = let
++  fun capture live namespace = V2World.capture {context=ctx,
++    environment=Context.snapshot (),generation=Context.mutation_serial (),
++    namespace=namespace,live=live}
++  fun fresh live = valOf(capture live
++    (hhAuthority.capture_namespace_fence ()))
++  fun denied action = ((action (); false) handle
++    CodecFailure (Unauthorized _) => true | _ => false)
++  val world = fresh false
++  fun check () = V2World.check world
++in case mode of
++    0 => let
++      val owned=Codec.validation_context (Codec.SharedWorld world)
++      val Context {compatibility=expected,...}=ctx
++      val Context {compatibility=actual,...}=owned
++      val Context {compatibility=foreign,...}=other
++    in check (); actual=expected andalso actual<>foreign end
++  | 1 => let val prior=Context.snapshot ()
++         in Context.restore prior; denied check end
++  | 2 => let
++      val _=hhAuthority.fixture_dirty true
++      val result=denied check
++      val _=hhAuthority.fixture_dirty false
++    in result end
++  | 3 => let
++      val (_,value)=hd(#allVal PolyML.globalNameSpace ())
++      val _=hhAuthority.fixture_enter ("world_fence_write",value)
++    in denied check end
++  | 4 => let
++      val _=hhAuthority.fixture_begin ()
++      val pending=hhAuthority.capture_namespace_fence ()
++      val rejected=denied(fn () => ignore(capture false pending))
++      val old_rejected=denied check
++      val _=hhAuthority.fixture_commit ()
++      val committed=valOf(capture false pending)
++      val _=V2World.check committed
++      val _=check ()
++    in rejected andalso old_rejected end
++  | 5 => let
++      val _=Context.restore(Context.snapshot ())
++      val ordinary=Option.isSome(capture false
++        (hhAuthority.capture_namespace_fence ()))
++      val authority=denied(fn () => ignore(capture true
++        (hhAuthority.capture_namespace_fence ())))
++    in ordinary andalso authority end
++  | 6 => let
++      val _=hhAuthority.fixture_available false
++      val absent=capture false (hhAuthority.capture_namespace_fence ())
++      val _=hhAuthority.fixture_available true
++    in not(Option.isSome absent) andalso Option.isSome(capture false
++       (hhAuthority.capture_namespace_fence ())) end
++  | 7 => let
++      val _=hhAuthority.fixture_check_probe (fn () => raise Interrupt)
++      val result=((check (); false) handle Interrupt => true | _ => false)
++      val _=hhAuthority.fixture_check_probe (fn () => ())
++    in result end
++  | _ => false
++end
++
++fun test_world_certificates ctx wire = codec_guard Codec.limit (fn () => let
++  fun prepare () = let
++    val meter=Codec.V2Syntax.new_meter ()
++    val arena=Codec.V2Syntax.parse meter {owner=wire,start=0,len=size wire}
++  in Codec.V2Syntax.prepare meter arena end
++  val world=valOf(V2World.capture {context=ctx,
++    environment=Context.snapshot (),generation=Context.mutation_serial (),
++    namespace=hhAuthority.capture_namespace_fence (),live=false})
++  val generic_prepared=prepare ()
++  val callbacks=ref 0
++  fun callback () = (callbacks:= !callbacks+1; V2World.check world)
++  val _=hhAuthority.fixture_reset_checks ()
++  val generic=Codec.new_v2_certificates callback ctx generic_prepared
++  val generic_checks=hhAuthority.fixture_checks ()
++  val callback_count= !callbacks
++  val _= #close generic ()
++  val shared_prepared=prepare ()
++  val _=hhAuthority.fixture_reset_checks ()
++  val shared=Codec.new_v2_certificates_source
++    (Codec.SharedWorld world) shared_prepared
++  val shared_checks=hhAuthority.fixture_checks ()
++  val _= #close shared ()
++  val _=hhAuthority.fixture_available false
++  val absent=V2World.capture {context=ctx,
++    environment=Context.snapshot (),generation=Context.mutation_serial (),
++    namespace=hhAuthority.capture_namespace_fence (),live=false}
++  val _=hhAuthority.fixture_available true
++  val fallback=Codec.new_v2_certificates (fn () => ()) ctx (prepare ())
++  val _= #test_activate fallback 0
++  val later_capture=not(Option.isSome absent) andalso
++    #test_cached fallback 0
++  val _= #close fallback ()
++  val weak_prepared=prepare ()
++  val weak=Codec.new_v2_certificates (fn () => ()) ctx weak_prepared
++  val _=Context.restore(Context.snapshot ())
++  val weak_reject=((#current weak (); false) handle
++    CodecFailure (Unauthorized _) => true | _ => false)
++  val _= #close weak ()
++  val stopped=Exn.capture (fn () => Codec.new_v2_certificates
++    (fn () => raise Interrupt) ctx (prepare ())) ()
++  val interrupted=case stopped of Exn.Exn Interrupt => true | _ => false
++in generic_checks=3*shared_checks andalso shared_checks>0 andalso
++   callback_count=2*shared_checks andalso later_capture andalso
++   weak_reject andalso interrupted
++end) ()
++
+ structure SymbolAdmissionFixture = struct
+ structure V = Codec.V2Syntax
+ fun scratch (V.Meter {scratch,...}) = !scratch
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 8a3b3dd636..51158b880f 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5382,4 +5382,64 @@ val _=check
+   "prechecked recipes preserve semantics and fuel; canonical replay fails closed"
+   (D.test_prechecked_layout())
+ 
++fun world_case mode = let
++  val data=ci_saved()
++  val other=ci_saved()
++in D.test_world_guard (#target data) (#target other) mode end
++val _=check "world fence: shared entry obtains context only from capability"
++  (D.test_world_guard (v2c_context "world owner")
++    (v2c_context "other owner") 0)
++val _=check "world fence: restoring identical snapshot invalidates serial"
++  (world_case 1)
++val _=check "world fence: dirty namespace rejects without publication"
++  (world_case 2)
++val _=check "world fence: namespace write invalidates captured generation"
++  (world_case 3)
++val _=check "world fence: pending command rejects; committed fence is usable"
++  (world_case 4)
++val _=check "world fence: authority requires live capture independently"
++  (world_case 5)
++val _=check "world fence: unavailable capture retains independent fallback"
++  (world_case 6)
++val _=check "world fence: namespace check propagates Interrupt"
++  (world_case 7)
++val _=check "world fence: shared checks deduplicate; standalone guards remain"
++  (D.test_world_certificates (v2c_context "world certificates") symbol_inner)
++
++val _=check "world fence: pending extension rejects dirty or unavailable"
++  (Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original => let
++      val saved=valOf(hhAuthority.capture_namespace_fence ())
++      val _=hhAuthority.fixture_begin ()
++      val outcome=Exn.capture (fn () =>
++        Thread_Attributes.with_attributes original (fn _ => let
++          val pending=valOf(hhAuthority.capture_namespace_fence ())
++          val fences=[saved,pending]
++          fun accepted ()=List.all hhAuthority.namespace_fence_extendable
++            fences
++          fun rejected ()=List.all
++            (not o hhAuthority.namespace_fence_extendable) fences
++          val clean=accepted ()
++          val _=hhAuthority.fixture_dirty true
++          val dirty=rejected ()
++          val _=hhAuthority.fixture_dirty false
++          val _=hhAuthority.fixture_available false
++          val unavailable=rejected ()
++          val _=hhAuthority.fixture_available true
++        in clean andalso dirty andalso unavailable andalso accepted ()
++        end)) ()
++      val _=hhAuthority.fixture_available true
++      val _=hhAuthority.fixture_dirty false
++      val _=hhAuthority.fixture_commit ()
++    in Exn.release outcome end))
++
++val _=check "goal planner: exact75ae owned and wire callback traces"
++  (D.test_planner_trace (#wire v2_collision_result))
++val _=check "goal planner: canonical byte and work caps keep exact failure order"
++  (D.test_planner_limits ())
++val _=check "goal planner: callback IRQ cuts preserve wire retry and ownership"
++  (D.test_planner_interrupts (#wire v2_collision_result))
++val _=check "goal planner: fixed prefix edges preserve canonical control bytes"
++  (D.test_planner_prefixes ())
++
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 3cb67d22e5..d8e2ecd587 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -78,6 +78,7 @@ in digits n (if n < 0 then 2 else 1) end
+ (* A fixed input-independent formatting constant, not an identity cache.
+    Keep all per-call guards and output/metadata charges at their callers. *)
+ val decimal_text_table = Vector.tabulate (256,Int.toString)
++val decimal_frame_table = Vector.map (fn text=>text ^ ":") decimal_text_table
+ fun decimal_text n =
+   if n >= 0 andalso n < Vector.length decimal_text_table then
+     Vector.sub(decimal_text_table,n)
+@@ -1576,6 +1577,45 @@ fun view_saved_document (ProjectionView {owner,...}) value = case value of
+       let val IdentityOwner {saved,...}=owner in saved i end else NONE
+ 
+ 
++(* One private transaction owns these immutable capture fields. This is not
++   a cached successful answer: every use checks the live world again. *)
++structure V2World :>
++sig
++  type t
++  val capture : {context:context,environment:Context.t,
++    generation:IntInf.int,namespace:hhAuthority.namespace_fence option,
++    live:bool} -> t option
++  val check : t -> unit
++  val context : t -> context
++  val fields : t -> {environment:Context.t,generation:IntInf.int,
++    namespace:hhAuthority.namespace_fence option}
++end =
++struct
++  datatype t = World of {context:context,environment:Context.t,key:unit ref,
++    generation:IntInf.int,namespace:hhAuthority.namespace_fence,live:bool}
++  fun check (World {context=ctx,environment,key,generation,namespace,
++                   live}) =
++    if current_context ctx andalso
++      PolyML.pointerEq(environment,Context.snapshot ()) andalso
++      PolyML.pointerEq(key,Context.snapshot_key (Context.snapshot ())) andalso
++      generation=Context.mutation_serial () andalso
++      namespace_generation_matches (SOME namespace) andalso
++      (not live orelse live_context ctx) andalso
++      PolyML.pointerEq(environment,Context.snapshot ()) andalso
++      generation=Context.mutation_serial () then ()
++    else raise CodecFailure (Unauthorized "stale v2 capture")
++  fun capture {context,environment,generation,namespace,live} =
++    case namespace of NONE => NONE | SOME fence => let
++      val world = World {context=context,environment=environment,
++        key=Context.snapshot_key environment,generation=generation,
++        namespace=fence,live=live}
++      val _ = check world
++    in SOME world end
++  fun context (World {context,...}) = context
++  fun fields (World {environment,generation,namespace,...}) =
++    {environment=environment,generation=generation,namespace=SOME namespace}
++end
++
+ structure Codec =
+ struct
+   val limit = 285212672
+@@ -3327,7 +3367,7 @@ fun native_crc32_try meter (span as {len,...}) =
+     (* Output strings use the existing cumulative expanded-byte/output limits.
+        The 32MiB scratch ceiling instead covers graph/index metadata and
+        transient lists, so final compatibility values are not charged twice. *)
+-    datatype field = Atom of int | Number of int
++    datatype planned_node = PlannedType of typ | PlannedTerm of term
+     type materialized =
+       {goal:int -> string,binding:int -> string,document:int -> string,
+        goal_size:int -> int,binding_size:int -> int,document_size:int -> int,
+@@ -3415,15 +3455,34 @@ fun native_crc32_try meter (span as {len,...}) =
+         1+unsigned_digits (n div 10)
+       fun length_frame n = IntInf.fromInt n+
+         IntInf.fromInt(unsigned_digits n+1)
+-      fun goal_length i = let
++      (* Preserve the length walk's exact callback order. A render plan
++         retains already-read immutable scalar fields, never another wire
++         getter. Wire constructors are rebuilt only after their node fee,
++         so they cannot extend an uncharged lifetime through child walks.
++         At most128 bytes cover the largest scalar constructor,
++         wrapper, ID pair and both list spines, below the fixed192-byte fee.
++         Argument vectors stay owned by the arena. Header decimal strings
++         retain their original hypothesis fee and callback positions. *)
++      fun goal_walk collect i = let
+         val _ = epoch := !epoch+1
+         val generation = !epoch
+         val next = ref 0
+         val nodes = ref (length_frame (size "nodes"))
+         val metadata = ref 0
++        val pending = if collect then
++          SOME(ref([] : (int * planned_node) list)) else NONE
++        val hyp_texts = if collect then SOME(ref([] : string list))
++          else NONE
++        fun remember at make = case pending of NONE=>()
++          | SOME values=>values := (at,make()) :: !values
+         fun number n = (step meter (); unsigned_digits n)
+         fun atom_frame n = length_frame (size (atom n))
+         fun number_frame n = length_frame (number n)
++        fun hypothesis_frame n = let
++          val width = number n
++          val _ = case hyp_texts of NONE=>() | SOME values=>
++            values := decimal_text n :: !values
++        in length_frame width end
+         fun reserve_fields count = let
+           val amount = 192+96*count
+           val _ = reserve meter amount
+@@ -3451,8 +3510,9 @@ fun native_crc32_try meter (span as {len,...}) =
+           Array.sub(local_ids(),offset+reference bound j)
+         fun depth d = if d <= 4096 then () else
+           raise CodecFailure (Resource "v2 recipe depth")
+-        fun typ d j = (depth d; marked 0 type_count j (fn () =>
+-          case Vector.sub(types,j) of Var n =>
++        fun typ d j = (depth d; marked 0 type_count j (fn () => let
++          val node = Vector.sub(types,j)
++          val id = case node of Var n =>
+               emit 1 "v" (fn () => atom_frame n)
+           | Oper (thy,name,args) => let
+               val _ = reserve_fields (Vector.length args+2)
+@@ -3464,137 +3524,168 @@ fun native_crc32_try meter (span as {len,...}) =
+               val fields = Vector.foldl (fn (child,total) =>
+                 total+number_frame (assigned 0 type_count child))
+                 (thy_size+name_size) args
+-            in emit_reserved "t" fields end))
++            in emit_reserved "t" fields end
++          val _ = remember j (fn()=>PlannedType node)
++        in id end))
+         fun term d j = (depth d; marked type_count term_count j (fn () =>
+           case table_sub(terms,j) of
+-              Free (name,t) => let val t = typ 0 t
+-                in emit 2 "F" (fn () => let
++              Free (name,t) => let
++                val local_t = typ 0 t
++                val id = emit 2 "F" (fn () => let
+                   val name_size = atom_frame name
+-                  val type_size = number_frame t
+-                in name_size+type_size end) end
+-            | Bound (n,t) => let val t = typ 0 t
+-                in emit 2 "B" (fn () => let
++                  val type_size = number_frame local_t
++                in name_size+type_size end)
++                val _ = remember (type_count+j)
++                  (fn()=>PlannedTerm(Free(name,t)))
++              in id end
++            | Bound (n,t) => let
++                val local_t = typ 0 t
++                val id = emit 2 "B" (fn () => let
+                   val index_size = number_frame n
+-                  val type_size = number_frame t
+-                in index_size+type_size end) end
+-            | Const (thy,name,t) => let val t = typ 0 t
+-                in emit 3 "C" (fn () => let
++                  val type_size = number_frame local_t
++                in index_size+type_size end)
++                val _ = remember (type_count+j)
++                  (fn()=>PlannedTerm(Bound(n,t)))
++              in id end
++            | Const (thy,name,t) => let
++                val local_t = typ 0 t
++                val id = emit 3 "C" (fn () => let
+                   val thy_size = atom_frame thy
+                   val name_size = atom_frame name
+-                  val type_size = number_frame t
+-                in thy_size+name_size+type_size end) end
++                  val type_size = number_frame local_t
++                in thy_size+name_size+type_size end)
++                val _ = remember (type_count+j)
++                  (fn()=>PlannedTerm(Const(thy,name,t)))
++              in id end
+             | Apply (f,x) => let
+-                val f = term (d+1) f
+-                val x = term (d+1) x
+-              in emit 2 "A" (fn () => let
+-                val fun_size = number_frame f
+-                val arg_size = number_frame x
+-              in fun_size+arg_size end) end
++                val local_f = term (d+1) f
++                val local_x = term (d+1) x
++                val id = emit 2 "A" (fn () => let
++                  val fun_size = number_frame local_f
++                  val arg_size = number_frame local_x
++                in fun_size+arg_size end)
++                val _ = remember (type_count+j)
++                  (fn()=>PlannedTerm(Apply(f,x)))
++              in id end
+             | Abs (t,b) => let
+-                val t = typ 0 t
+-                val b = term (d+1) b
+-              in emit 2 "L" (fn () => let
+-                val type_size = number_frame t
+-                val body_size = number_frame b
+-              in type_size+body_size end) end))
++                val local_t = typ 0 t
++                val local_b = term (d+1) b
++                val id = emit 2 "L" (fn () => let
++                  val type_size = number_frame local_t
++                  val body_size = number_frame local_b
++                in type_size+body_size end)
++                val _ = remember (type_count+j)
++                  (fn()=>PlannedTerm(Abs(t,b)))
++              in id end))
+         val {hypotheses,conclusion} = Vector.sub(goals,i)
+         val hyp_count = Vector.length hypotheses
+         val _ = cells meter hyp_count 96
+         val _ = Vector.app (fn goal => ignore (term 0 goal)) hypotheses
+         val conclusion = term 0 conclusion
++        val ordered = case pending of NONE=>[] | SOME values=>rev(!values)
+         val nodes_size = output_size (!nodes)
+         val hyp_total = Vector.foldl (fn (goal,total) =>
+-          total+number_frame (assigned type_count term_count goal))
++          total+hypothesis_frame (assigned type_count term_count goal))
+           (length_frame (size "hyp")) hypotheses
++        val hypothesis_texts = case hyp_texts of NONE=>[]
++          | SOME values=>rev(!values)
+         val hyp_size = output_size hyp_total
+         val conclusion_size = number conclusion
++        val conclusion_text = if collect then decimal_text conclusion else ""
+         val goal_length = output_size (length_frame (size "goal-dag")+
+           length_frame nodes_size+length_frame hyp_size+
+           length_frame conclusion_size)
+-        val _ = planning_peak := Int.max(!planning_peak,
+-          !metadata+32+96*hyp_count)
+-        val _ = node_peak := Int.max(!node_peak,!next)
+-        val _ = release meter (!metadata+32+96*hyp_count)
+-      in goal_length end
++      in {length=goal_length,ordered=ordered,nodes_size=nodes_size,
++          hyp_size=hyp_size,hypothesis_texts=hypothesis_texts,
++          conclusion_text=conclusion_text,generation=generation,
++          metadata= !metadata+32+96*hyp_count,node_count= !next} end
++      fun finish_goal metadata count =
++        (planning_peak := Int.max(!planning_peak,metadata);
++         node_peak := Int.max(!node_peak,count);
++         release meter metadata)
++      fun goal_length i = let
++        val {length,metadata,node_count,...} = goal_walk false i
++        val _ = finish_goal metadata node_count
++      in length end
+       fun goal_plan render i = let
+-        val _ = epoch := !epoch+1
+-        val generation = !epoch
+-        val next = ref 0
+-        val definitions = ref ([] : (string * field list * int) list)
+-        val metadata = ref 0
+-        fun field_size (Atom a) = size (atom a)
+-          | field_size (Number n) = (step meter (); decimal_width n)
+-        fun reserve_fields count = let
+-          val amount = 192+96*count
+-          val _ = reserve meter amount
+-        in metadata := !metadata+amount end
+-        fun emit_reserved tag fields = let
+-          val size = sequence_size tag (map field_size fields)
+-          val id = !next
+-          val _ = if id < 4194304 then ()
+-            else raise CodecFailure (Resource "v2 local recipes")
+-          val _ = next := id+1
+-          val _ = definitions := (tag,fields,size):: !definitions
+-        in id end
+-        fun emit tag fields =
+-          (reserve_fields (length fields); emit_reserved tag fields)
+-        fun marked offset bound j make = let
+-          val _ = step meter ()
+-          val at = offset+reference bound j
+-          val old = Array.sub(marks(),at)
+-        in if old=generation then Array.sub(local_ids(),at) else let
+-          val id = make ()
+-          val _ = Array.update(local_ids(),at,id)
+-          val _ = Array.update(marks(),at,generation)
+-        in id end end
+-        fun depth d = if d <= 4096 then () else
+-          raise CodecFailure (Resource "v2 recipe depth")
+-        fun typ d j = (depth d; marked 0 type_count j (fn () =>
+-          case Vector.sub(types,j) of Var n => emit "v" [Atom n]
+-          | Oper (thy,name,args) => let
+-              (* Parent fields and vector_map's lists exist while children
+-                 render. Reserve them before traversal, not after the list. *)
+-              val _ = reserve_fields (Vector.length args+2)
+-              val ids = vector_map (fn child => Number (typ (d+1) child)) args
+-            in emit_reserved "t" (Atom thy::Atom name::ids) end))
+-        fun term d j = (depth d; marked type_count term_count j (fn () =>
+-          case table_sub(terms,j) of
+-              Free (name,t) => let val t = typ 0 t
+-                in emit "F" [Atom name,Number t] end
+-            | Bound (n,t) => let val t = typ 0 t
+-                in emit "B" [Number n,Number t] end
+-            | Const (thy,name,t) => let val t = typ 0 t
+-                in emit "C" [Atom thy,Atom name,Number t] end
+-            | Apply (f,x) => let
+-                val f = term (d+1) f
+-                val x = term (d+1) x
+-              in emit "A" [Number f,Number x] end
+-            | Abs (t,b) => let
+-                val t = typ 0 t
+-                val b = term (d+1) b
+-              in emit "L" [Number t,Number b] end))
+-        val {hypotheses,conclusion} = Vector.sub(goals,i)
+-        val hyp_count = Vector.length hypotheses
+-        val _ = cells meter hyp_count 96
+-        val hypotheses = vector_map (term 0) hypotheses
+-        val conclusion = term 0 conclusion
+-        val ordered = rev (!definitions)
+-        val nodes_size = sequence_size "nodes" (map #3 ordered)
+-        val hypothesis_texts = map decimal hypotheses
+-        val hyp_size = sequence_size "hyp" (map size hypothesis_texts)
+-        val conclusion = decimal conclusion
+-        val goal_length = sequence_size "goal-dag"
+-          [nodes_size,hyp_size,size conclusion]
+-        fun field (Atom n) = atom n | field (Number n) = decimal n
+-        fun virtual_node (tag,fields,planned) = let
+-          val values = map field fields
++        val {length=goal_length,ordered,nodes_size,hyp_size,
++             hypothesis_texts,conclusion_text=conclusion,generation,
++             metadata,node_count} = goal_walk true i
++        fun assigned offset bound j =
++          Array.sub(local_ids(),offset+reference bound j)
++        fun type_id j = assigned 0 type_count j
++        fun term_id j = assigned type_count term_count j
++        fun number_size n = frame_size (decimal_width n)
++        fun atom_size n = frame_size (size(atom n))
++        fun planned tag fields = IntInf.toInt(frame_size(size tag)+fields)
++        val node_bytes = ref(frame_size(size "nodes"))
++        val emitted = ref 0
++        (* Scalar payloads are private to this one walk. The local-ID map
++           remains live and no later traversal starts before emission ends. *)
++        fun with_node use (at,payload) = let
++          val _ = if Array.sub(marks(),at)=generation andalso
++            Array.sub(local_ids(),at)= !emitted then () else
++              raise CodecFailure (Internal "v2 goal plan epoch")
++          val _ = emitted := !emitted+1
++        in case payload of
++            PlannedType (Var n) =>
++              use "v" (planned "v" (atom_size n)) [atom n]
++          | PlannedType (Oper(thy,name,args)) => let
++              val expected = Vector.foldl (fn(child,total)=>
++                total+number_size(type_id child))
++                (atom_size thy+atom_size name) args
++              val thy_text = atom thy
++              val name_text = atom name
++              val values = vector_map (decimal o type_id) args
++            in use "t" (planned "t" expected)
++              (thy_text::name_text::values) end
++          | PlannedTerm (Free(name,t)) => let
++              val t = type_id t
++              val expected = planned "F" (atom_size name+number_size t)
++              val name_text = atom name
++              val type_text = decimal t
++            in use "F" expected [name_text,type_text] end
++          | PlannedTerm (Bound(n,t)) => let
++              val t = type_id t
++              val expected = planned "B" (number_size n+number_size t)
++              val index_text = decimal n
++              val type_text = decimal t
++            in use "B" expected [index_text,type_text] end
++          | PlannedTerm (Const(thy,name,t)) => let
++              val t = type_id t
++              val expected = planned "C"
++                (atom_size thy+atom_size name+number_size t)
++              val thy_text = atom thy
++              val name_text = atom name
++              val type_text = decimal t
++            in use "C" expected [thy_text,name_text,type_text] end
++          | PlannedTerm (Apply(f,x)) => let
++              val f = term_id f
++              val x = term_id x
++              val expected = planned "A" (number_size f+number_size x)
++              val fun_text = decimal f
++              val arg_text = decimal x
++            in use "A" expected [fun_text,arg_text] end
++          | PlannedTerm (Abs(t,b)) => let
++              val t = type_id t
++              val b = term_id b
++              val expected = planned "L" (number_size t+number_size b)
++              val type_text = decimal t
++              val body_text = decimal b
++            in use "L" expected [type_text,body_text] end
++        end
++        fun checked_node tag values expected = let
+           val actual = sequence_size tag (map size values)
+           val _ = output meter actual
+-        in if actual=planned then () else
+-          raise CodecFailure (Internal "v2 goal node size") end
++          val _ = if actual=expected then () else
++            raise CodecFailure (Internal "v2 goal node size")
++          val _ = node_bytes := !node_bytes+frame_size actual
++        in actual end
+         fun validate () = let
+-          val _ = List.app virtual_node ordered
+-          val actual_nodes = sequence_size "nodes" (map #3 ordered)
++          fun node tag expected values =
++            ignore(checked_node tag values expected)
++          val _ = List.app (with_node node) ordered
++          val actual_nodes = output_size (!node_bytes)
+           val _ = output meter actual_nodes
+           val _ = if actual_nodes=nodes_size then () else
+             raise CodecFailure (Internal "v2 goal nodes size")
+@@ -3608,9 +3699,6 @@ fun native_crc32_try meter (span as {len,...}) =
+         in if actual_goal=goal_length then () else
+           raise CodecFailure (Internal "v2 goal total size") end
+         val value = if not render then (validate();NONE) else SOME (let
+-          (* The complete length was checked above. Keep every original
+-             decimal, size check and output debit in its original order;
+-             only the unpublished construction buffer is shared. *)
+           val buffer = CharArray.array(goal_length,#"\000")
+           val position = ref 0
+           fun literal text = let
+@@ -3620,7 +3708,9 @@ fun native_crc32_try meter (span as {len,...}) =
+             val _ = CharArray.copyVec
+               {src=text,dst=buffer,di= !position}
+           in position := !position+count end
+-          fun prefix count = (literal (decimal_text count); literal ":")
++          fun prefix count = if count>=0 andalso count<256 then
++              literal(Vector.sub(decimal_frame_table,count))
++            else (literal (decimal_text count); literal ":")
+           fun framed text = (prefix (size text); literal text)
+           fun at expected = if !position=expected then () else
+             raise CodecFailure (Internal "v2 goal write size")
+@@ -3628,19 +3718,15 @@ fun native_crc32_try meter (span as {len,...}) =
+           val _ = prefix nodes_size
+           val nodes_end = !position+nodes_size
+           val _ = framed "nodes"
+-          fun node (tag,fields,planned) = let
+-            val values = map field fields
+-            val actual = sequence_size tag (map size values)
+-            val _ = output meter actual
+-            val _ = if actual=planned then () else
+-              raise CodecFailure (Internal "v2 goal node size")
++          fun node tag expected values = let
++            val actual = checked_node tag values expected
+             val _ = prefix actual
+             val finish = !position+actual
+             val _ = framed tag
+             val _ = List.app framed values
+           in at finish end
+-          val _ = List.app node ordered
+-          val actual_nodes = sequence_size "nodes" (map #3 ordered)
++          val _ = List.app (with_node node) ordered
++          val actual_nodes = output_size (!node_bytes)
+           val _ = output meter actual_nodes
+           val _ = if actual_nodes=nodes_size then at nodes_end else
+             raise CodecFailure (Internal "v2 goal nodes size")
+@@ -3661,10 +3747,7 @@ fun native_crc32_try meter (span as {len,...}) =
+           val _ = framed conclusion
+           val _ = at goal_length
+         in CharArray.vector buffer end)
+-        val _ = planning_peak := Int.max(!planning_peak,
+-          !metadata+32+96*hyp_count)
+-        val _ = node_peak := Int.max(!node_peak,!next)
+-        val _ = release meter (!metadata+32+96*hyp_count)
++        val _ = finish_goal metadata node_count
+       in {length=goal_length,text=value} end
+       fun goal_size i = memo_length 0 goal_count i
+         (fn () => goal_length i)
+@@ -4251,15 +4334,31 @@ fun native_crc32_try meter (span as {len,...}) =
+      environment:Context.t,generation:IntInf.int}
+   (* The only issuer closes over one privately prepared arena and capture.
+      No wire field can supply the fresh scope reference or select a proof. *)
+-  fun new_v2_certificates current ctx prepared =
+-    V2Syntax.with_prepared prepared
++  datatype v2_validation_source =
++      Standalone of {current:unit -> unit,context:context}
++    | SharedWorld of V2World.t
++  fun validation_context (Standalone {context,...}) = context
++    | validation_context (SharedWorld world) = V2World.context world
++  fun validation_current (Standalone {current,...}) = current
++    | validation_current (SharedWorld world) = fn () => V2World.check world
++  fun new_v2_certificates_source source prepared = let
++    val ctx = validation_context source
++    val current = validation_current source
++    val world = case source of Standalone _ => NONE
++      | SharedWorld value => SOME value
++  in V2Syntax.with_prepared prepared
+       (fn {arena,view,legacy_size,meter,...} => let
+       val {atoms,types,terms,goals,bindings,descriptors,...}
+         :V2Syntax.arena = arena
+       val Context {compatibility=now,schema=now_schema,names,...} = ctx
+-      val environment = Context.snapshot ()
+-      val generation = Context.mutation_serial ()
+-      val namespace = hhAuthority.capture_namespace_fence ()
++      val {environment,generation,namespace} = case world of
++          SOME fence => V2World.fields fence
++        | NONE => let
++            val environment = Context.snapshot ()
++            val generation = Context.mutation_serial ()
++            val namespace = hhAuthority.capture_namespace_fence ()
++          in {environment=environment,generation=generation,
++              namespace=namespace} end
+       val scope = ref ()
+       val definition_scope = ref ()
+       val fuel = V2Syntax.owner_work meter legacy_size
+@@ -4271,8 +4370,9 @@ fun native_crc32_try meter (span as {len,...}) =
+       val _ = V2Syntax.reserve meter 4096
+       val graph = new_recipe_graph NONE arities fuel [] true false count
+         (fn _ => ()) (PrecheckedLayout definition_scope)
+-      fun check_current () =
+-        (current ();
++      fun check_current () = case world of
++          SOME fence => V2World.check fence
++        | NONE => (current ();
+          if PolyML.pointerEq(environment,Context.snapshot ()) andalso
+            generation=Context.mutation_serial () andalso
+            PolyML.pointerEq(environment,Context.snapshot ()) andalso
+@@ -4632,7 +4732,13 @@ fun native_crc32_try meter (span as {len,...}) =
+     in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
+         captured_binding=captured_binding,
+         captured_binding_exact=captured_binding_exact,
+-        current=check_current,close=close_symbols,view=view,arena=arena} end)
++        current=check_current,close=close_symbols,view=view,arena=arena} end) end
++
++  (* Standalone callers retain the independent capture and the exact two
++     callback invocations around its guard, even for a weak/no-op callback. *)
++  fun new_v2_certificates current ctx prepared =
++    new_v2_certificates_source
++      (Standalone {current=current,context=ctx}) prepared
+ 
+   (* Canonical strings are the immutable semantic keys. The owner keeps
+      receipt metadata alongside those values, without retaining the renderer
+@@ -6031,8 +6137,10 @@ fun native_crc32_try meter (span as {len,...}) =
+   (* Only the private, completely preflighted arena reaches this adapter.
+      Source IDs tag documents and bindings separately; rebound IDs name exact
+      canonical strings and have their independent admission-bound domain. *)
+-  fun decode_v2_owner certify current ctx prepared =
+-    V2Syntax.with_prepared prepared
++  fun decode_v2_owner_source certify source prepared = let
++    val ctx = validation_context source
++    val current = validation_current source
++  in V2Syntax.with_prepared prepared
+       (fn {arena,view,meter,legacy_size,compact,...} => let
+       val row_owned=ref 0
+       fun row_cells count bytes=case compact of NONE=>
+@@ -6077,7 +6185,7 @@ fun native_crc32_try meter (span as {len,...}) =
+       val rebound_next = ref 0
+       val source_rebound = Array.array(if is_compact then 0 else nd+nb,
+         NONE : (identity*int) option)
+-      val proofs = new_v2_certificates current ctx prepared
++      val proofs = new_v2_certificates_source source prepared
+       val feature_hash = new_atom_hash_memo meter atoms
+       val compact_owner=Option.map
+         (fn mode=>checked_identity_owner meter ctx (#current proofs)
+@@ -6374,7 +6482,13 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _=row_owned:=0
+             in () end)
+     in case outcome of Exn.Res loaded=>loaded
+-      | Exn.Exn error=>(discard();Exn.reraise error) end)
++      | Exn.Exn error=>(discard();Exn.reraise error) end) end
++
++  fun decode_v2_owner certify current ctx prepared =
++    decode_v2_owner_source certify
++      (Standalone {current=current,context=ctx}) prepared
++  fun decode_v2_owner_world world certify prepared =
++    decode_v2_owner_source certify (SharedWorld world) prepared
+ 
+   fun decode certify ctx wire = let
+     val Context {names=target_names,...} = ctx
+@@ -7218,6 +7332,9 @@ fun decode_snapshot_v2 {context=ctx,authority} wire =
+       (case authority of NONE => true | SOME _ => live_context ctx) then ()
+       else raise CodecFailure (Unauthorized "stale v2 capture")
+     val _ = current ()
++    val world = V2World.capture {context=ctx,environment=environment,
++      generation=generation,namespace=namespace,
++      live=Option.isSome authority}
+     val _ = if size wire>=24 andalso size wire<=Codec.limit then () else
+       raise CodecFailure (Resource "wire length")
+     val meter = Codec.V2Syntax.new_meter ()
+@@ -7263,7 +7380,10 @@ fun decode_snapshot_v2 {context=ctx,authority} wire =
+         val logical = Codec.V2Syntax.with_prepared prepared
+           (fn {legacy_size,...} => legacy_size)
+       in (logical,fn () =>
+-        (2,Codec.decode_v2_owner certify current ctx prepared)) end
++        (2,case world of NONE =>
++             Codec.decode_v2_owner certify current ctx prepared
++           | SOME fence =>
++             Codec.decode_v2_owner_world fence certify prepared)) end
+       else if magic="HHDLTA01" then
+         (Codec.V2Syntax.claim_source meter (IntInf.fromInt n);
+          (n,fn () => (1,Codec.decode certify ctx
+diff --git a/src/holyhammer/hhMePo.sml b/src/holyhammer/hhMePo.sml
+index 09975b1b91..11ebd7660d 100644
+--- a/src/holyhammer/hhMePo.sml
++++ b/src/holyhammer/hhMePo.sml
+@@ -343,6 +343,145 @@ fun count_fact ((thy, term), table) =
+ fun count_fact_consts facts =
+   foldl count_fact (empty_frequency_table ()) facts
+ 
++(* One real-term decomposition supplies both projections. These views live
++   for one fact only; raw multiplicities are accumulated while building them.
++   Formula routing subsequently reads the opened binders and typed heads. *)
++datatype projection_head =
++    ProjectConst of pconst
++  | ProjectVar of term * pconst option
++  | ProjectAbs of term * projection_view
++  | ProjectOther
++and projection_view = ProjectView of
++  {term : term, head : projection_head, arguments : projection_view list}
++
++fun projection_view raw bound tm frequency =
++  let
++    val (head, arguments) = strip_comb tm
++    val (projected_head, frequency) =
++      if is_const head then
++        let val p = const_ptype head
++        in (ProjectConst p,
++            if raw then increment_frequency p frequency else frequency) end
++      else if is_var head then
++        let
++          val p = if List.exists (fn v => aconv v head) bound then NONE
++                  else SOME (free_ptype head)
++        in (ProjectVar (head, p),
++            case (raw, p) of (true, SOME p) => increment_frequency p frequency
++              | _ => frequency) end
++      else if is_abs head then
++        let
++          val (variable, body) = dest_abs head
++          val (body, frequency) =
++            projection_view raw (variable :: bound) body frequency
++        in (ProjectAbs (variable, body), frequency) end
++      else (ProjectOther, frequency)
++    fun project_arguments [] frequency result = (rev result, frequency)
++      | project_arguments (argument :: rest) frequency result =
++          let val (view, frequency) =
++                projection_view raw bound argument frequency
++          in project_arguments rest frequency (view :: result) end
++    val (arguments, frequency) = project_arguments arguments frequency []
++  in (ProjectView {term = tm, head = projected_head, arguments = arguments},
++      frequency) end
++
++fun project_fact thy tm frequency =
++  let
++    val theory = (pseudo_theory_name thy, (0, []))
++    val (view, frequency) = projection_view true [] tm
++      (increment_frequency theory frequency)
++    fun term_of (ProjectView {term, ...}) = term
++    fun feature_view bound term =
++      #1 (projection_view false bound term (empty_frequency_table ()))
++    fun add p table = add_pconst_to_table p table
++    fun do_term bound (view, table) = do_term_ext bound false view table
++    and do_term_ext bound ext_arg
++        (ProjectView {head, arguments, ...}) table =
++      let
++        val table = case head of
++            ProjectConst (p as (name, _)) =>
++              if set_const name orelse irrelevant_const name then table
++              else add p table
++          | ProjectVar (variable, cached) =>
++              if List.exists (fn v => aconv v variable) bound then table
++              else add (case cached of SOME p => p
++                         | NONE => free_ptype variable) table
++          | ProjectAbs (variable, body) =>
++              let
++                val table = if null arguments andalso not ext_arg then
++                    add (pseudo_abs_name,
++                      (order_of_type (type_of variable) + 1, [])) table
++                  else table
++              in do_term (variable :: bound) (body, table) end
++          | ProjectOther => table
++      in foldl (do_term bound) table arguments end
++    and do_term_or_formula bound ext_arg view table =
++      if type_of (term_of view) = Type.bool then do_formula bound view table
++      else do_term_ext bound ext_arg view table
++    and do_formula bound
++        (view as ProjectView {term, arguments, ...}) table =
++      if is_forall term then do_quantifier dest_forall bound view table
++      else if is_exists term then do_quantifier dest_exists bound view table
++      else if is_exists1 term then do_quantifier dest_exists1 bound view table
++      else if is_imp_only term orelse is_conj term orelse is_disj term then
++        (case arguments of [left, right] =>
++            do_formula bound right (do_formula bound left table)
++          | _ => raise Fail "MePo projection: binary formula")
++      else if is_neg term then
++        (case arguments of [operand] => do_formula bound operand table
++          | _ => raise Fail "MePo projection: negation")
++      else if is_eq term then
++        (case arguments of [left, right] =>
++            do_term_or_formula bound true right
++              (do_term_or_formula bound false left table)
++          | _ => raise Fail "MePo projection: equality")
++      else if is_cond term then
++        (case arguments of [condition, left, right] =>
++            do_term_or_formula bound false right
++              (do_term_or_formula bound false left
++                (do_formula bound condition table))
++          | _ => raise Fail "MePo projection: conditional")
++      else if is_res_forall term then
++        do_restricted dest_res_forall bound view table
++      else if is_res_exists term then
++        do_restricted dest_res_exists bound view table
++      else do_term_ext bound false view table
++    and do_quantifier dest bound
++        (ProjectView {term, arguments, ...}) table =
++      case arguments of
++          [ProjectView {head = ProjectAbs (variable, body),
++                        arguments = [], ...}] =>
++            do_formula (variable :: bound) body table
++        | _ => let val (variable, body) = dest term
++                   val bound = variable :: bound
++               in do_formula bound (feature_view bound body) table end
++    and do_restricted dest bound
++        (ProjectView {term, arguments, ...}) table =
++      case arguments of
++          [ProjectView {term = restriction_term,
++             head, arguments = operands},
++           ProjectView {head = ProjectAbs (variable, body),
++                        arguments = [], ...}] =>
++            let
++              val bound = variable :: bound
++              (* Only features see this application. Raw counting already
++                 visited the real restriction in its outer scope. *)
++              val argument = ProjectView {term = variable,
++                head = ProjectVar (variable, NONE), arguments = []}
++              val restricted = ProjectView
++                {term = mk_comb (restriction_term, variable), head = head,
++                 arguments = operands @ [argument]}
++            in do_formula bound body (do_formula bound restricted table) end
++        | _ => let
++            val (variable, restriction, body) = dest term
++            val bound = variable :: bound
++            val restricted = feature_view bound (mk_comb (restriction,variable))
++          in do_formula bound (feature_view bound body)
++               (do_formula bound restricted table) end
++    val features = do_formula [] view
++      (add theory (empty_pconst_table ()))
++  in (pconsts_of_table features, frequency) end
++
+ fun pconst_freq match table (name, ptype) =
+   case Redblackmap.peek (table, name) of
+       NONE => 0
+@@ -511,7 +650,7 @@ val ext_thmid = "boolTheory.EQ_EXT"
+ type cached_fact =
+   {thmid : string, theory : string, concl : term,
+    pconsts : pconst list, stature : hhStature.stature,
+-   indices : (int * int list) list}
++   indices : (int * int list) list, score_id : int}
+ 
+ type context =
+   {current_theory : string, facts : cached_fact list,
+@@ -519,7 +658,8 @@ type context =
+    special_facts : cached_fact list,
+    frequency_table : frequency_table,
+    weights : (pconst * real * real) vector,
+-   weights_by_name : (string, int list) Redblackmap.dict}
++   weights_by_name : (string, int list) Redblackmap.dict,
++   score_count : int}
+ 
+ type captured_fact =
+   {thmid : string, theory : string, concl : term,
+@@ -528,7 +668,8 @@ type captured_fact =
+ fun cache_fact {thmid, theory, concl, stature} =
+   (hhReadinessMetrics.checkpoint ();
+    {thmid = thmid, theory = theory, concl = concl,
+-    pconsts = pconsts_in_term theory concl, stature = stature, indices = []})
++    pconsts = pconsts_in_term theory concl, stature = stature,
++    indices = [], score_id = 0})
+ 
+ fun frequency_of_facts facts =
+   count_fact_consts (map (fn fact => (#theory fact, #concl fact)) facts)
+@@ -552,6 +693,12 @@ fun compile current cached frequency_table =
+     (* The fold above is already sorted, with the last EQUAL key retained.
+        Preserve feature IDs without rebuilding persistent insertion paths. *)
+     val numbered = Redblackmap.fromOrderedList compare (number features 0)
++    (* Ordered feature IDs determine every shadow and summation position.
++       Sharing their immutable indices keeps all fact/alias payloads intact. *)
++    val profiles = ref (dempty (list_compare Int.compare))
++    val profile_count = ref 0
++    val scores = ref (dempty (pair_compare (Int.compare,Int.compare)))
++    val score_count = ref 0
+     fun with_indices
+         ({thmid, theory, concl, pconsts, stature, ...} : cached_fact) =
+       let
+@@ -560,9 +707,29 @@ fun compile current cached frequency_table =
+           (i, List.mapPartial (fn ((name', ty'), j) =>
+             if i <> j andalso name = name' andalso match_ptype (ty', ty)
+             then SOME j else NONE) ids)
++        val key = map #2 ids
++        val (profile, indices) = case Redblackmap.peek (!profiles, key) of
++            SOME saved => saved
++          | NONE => let
++              val saved = (!profile_count, map index ids)
++              val _ = profile_count := !profile_count + 1
++              val _ = profiles := dadd key saved (!profiles)
++            in saved end
++        (* The default scorer observes precisely this stature precedence;
++           definition/induction metadata remains on each original fact. *)
++        val bonus = if #simp stature then 0
++                    else if #local_ stature then 1 else 2
++        val score_key = (profile, bonus)
++        val score_id = case Redblackmap.peek (!scores, score_key) of
++            SOME i => i
++          | NONE => let
++              val i = !score_count
++              val _ = score_count := i + 1
++              val _ = scores := dadd score_key i (!scores)
++            in i end
+       in
+         {thmid = thmid, theory = theory, concl = concl, pconsts = pconsts,
+-         stature = stature, indices = map index ids}
++         stature = stature, indices = indices, score_id = score_id}
+       end
+     val weights = Vector.fromList (map (fn p =>
+       (p, rel_pconst_weight default_fudge frequency_table p,
+@@ -587,13 +754,20 @@ fun compile current cached frequency_table =
+        #thmid fact = ext_thmid orelse
+        List.exists (equal (#thmid fact)) special_set_thmids) facts,
+      frequency_table = frequency_table, weights = weights,
+-     weights_by_name = weights_by_name} end
++     weights_by_name = weights_by_name, score_count = !score_count} end
+   end
+ 
+ fun make_context {current_theory, facts} =
+-  let val cached = map cache_fact facts in
+-    compile current_theory cached (frequency_of_facts cached)
+-  end
++  let
++    fun project ({thmid, theory, concl, stature}, (cached, frequency)) =
++      let
++        val _ = hhReadinessMetrics.checkpoint ()
++        val (pconsts, frequency) = project_fact theory concl frequency
++        val fact = {thmid = thmid, theory = theory, concl = concl,
++          pconsts = pconsts, stature = stature, indices = [], score_id = 0}
++      in (fact :: cached, frequency) end
++    val (cached, frequency) = foldl project ([],empty_frequency_table ()) facts
++  in compile current_theory (rev cached) frequency end
+ 
+ (* Worker-facing constructor.  All theorem values and classification have
+    already been captured by the foreground owner; this path never performs a
+@@ -957,7 +1131,22 @@ fun rank_with (fudge : fudge) prepare prepare_dirty
+       map #thmid (take max_facts with_specials)
+     end
+ 
+-fun mepo_rank (context as {facts, weights, weights_by_name, ...} : context)
++(* Before reusing a wrapped stamp, invalidate BOTH kinds of request-local
++   marks. Unbounded Int implementations cannot overflow this generation. *)
++fun advance_generation generation dirty_stamps score_stamps =
++  let
++    val reset = case Int.maxInt of
++        SOME limit => !generation = limit
++      | NONE => false
++    val stamp = if reset then 0 else !generation + 1
++    val _ = if reset then
++        (Array.modify (fn _ => ~1) dirty_stamps;
++         Array.modify (fn _ => ~1) score_stamps) else ()
++    val _ = generation := stamp
++  in stamp end
++
++fun mepo_rank
++    (context as {facts, weights, weights_by_name, score_count, ...} : context)
+       goal max_facts =
+   if max_facts <= 0 orelse null facts then [] else
+   let
+@@ -986,6 +1175,8 @@ fun mepo_rank (context as {facts, weights, weights_by_name, ...} : context)
+     val status = Array.array (count, 0)
+     val initialized = ref false
+     val dirty_stamps = Array.array (count, 0)
++    val score_stamps = Array.array (score_count, ~1)
++    val score_values = RealArray.array (score_count, 0.0)
+     val generation = ref 0
+     fun update_status rel i =
+       let val (p, _, _) = Vector.sub (weights, i) in
+@@ -1029,6 +1220,16 @@ fun mepo_rank (context as {facts, weights, weights_by_name, ...} : context)
+     fun eligible_score (fact : cached_fact) =
+       if List.exists (fn (i, _) => Array.sub (status, i) = 1) (#indices fact)
+       then score fact else 0.0
++    fun memo_score (fact : cached_fact) =
++      let val i = #score_id fact in
++        if Array.sub (score_stamps, i) = !generation then
++          RealArray.sub (score_values, i)
++        else let
++          val value = eligible_score fact
++          val _ = RealArray.update (score_values, i, value)
++          val _ = Array.update (score_stamps, i, !generation)
++        in value end
++      end
+     fun prepare rel _ =
+       (if !initialized then () else
+          (dfoldl (fn (name, _, ()) =>
+@@ -1036,11 +1237,10 @@ fun mepo_rank (context as {facts, weights, weights_by_name, ...} : context)
+                 NONE => ()
+               | SOME indices => List.app (update_status rel) indices) () rel;
+           initialized := true);
+-       eligible_score)
++       memo_score)
+     fun prepare_dirty old new =
+       let
+-        val stamp = !generation + 1
+-        val _ = generation := stamp
++        val stamp = advance_generation generation dirty_stamps score_stamps
+         (* Relevance tables only grow. Preserve the name-change criterion,
+            even when a changed name leaves all its membership states equal.
+            No full feature scan is needed, including threshold restarts. *)
+diff --git a/src/holyhammer/mepo-projection-test/run.sh b/src/holyhammer/mepo-projection-test/run.sh
+new file mode 100755
+index 0000000000..11f2704225
+--- /dev/null
++++ b/src/holyhammer/mepo-projection-test/run.sh
+@@ -0,0 +1,63 @@
++#!/bin/sh
++# Private projection/counter seam; the production signature stays unchanged.
++set -eu
++here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++source_dir=$(CDPATH= cd -- "$here/.." && pwd)
++: "${HOLDIR:?set HOLDIR to an existing configured HOL installation}"
++stage=$(mktemp -d "${TMPDIR:-/tmp}/hh-mepo-projection.XXXXXXXX")
++cleanup () {
++  if [ "${HH_MEPO_KEEP:-0}" = 1 ]; then
++    printf 'Retained MePo stage: %s\n' "$stage"
++  else
++    rm -rf "$stage"
++  fi
++}
++trap cleanup 0
++trap 'exit 129' HUP
++trap 'exit 130' INT
++trap 'exit 143' TERM
++cp "$source_dir/hhMePo.sig" "$source_dir/hhMePo.sml" "$stage/"
++cp "$here/selftest.sml" "$stage/ProjectionChecks.sml"
++python3 - "$stage" "$source_dir/selftest.sml" <<'PY'
++from pathlib import Path
++import sys
++stage = Path(sys.argv[1])
++p = stage / 'hhMePo.sml'
++s = p.read_text()
++anchor = 'structure hhMePo :> hhMePo ='
++assert s.count(anchor) == 1
++s = s.replace(anchor, 'structure hhMePo =')
++anchor = '    fun eligible_score (fact : cached_fact) =\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '    fun eligible_score (fact : cached_fact) =\n'
++    '      (test_score_misses := !test_score_misses + 1;\n')
++anchor = '      then score fact else 0.0\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '      then score fact else 0.0)\n')
++anchor = 'fun mepo_rank\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, 'val test_score_misses = ref 0\n\n' + anchor)
++p.write_text(s)
++source = Path(sys.argv[2]).read_text()
++start = source.index('fun mepo_has_pconst')
++end = source.index('fun test_hhMePo_live_context_constructor')
++entry = '''structure selftest = struct
++open HolKernel boolLib aiLib testutils
++fun expect label truth = (tprint label;
++  if truth then OK () else die ("FAILED: " ^ label))
++fun run_primary f = f ()
++''' + source[start:end] + '\nend\n'
++(stage / 'selftest.sml').write_text(entry)
++PY
++cat > "$stage/Holmakefile" <<MAKE
++INCLUDES = $HOLDIR/src/holyhammer
++ProjectionChecks.uo: hhMePo.uo
++selftest.uo: hhMePo.uo
++MAKE
++(cd "$stage" && "$HOLDIR/bin/Holmake" --holdir="$HOLDIR" \
++  --holstate="$HOLDIR/bin/hol.state" --no_prereqs \
++  hhMePo.uo ProjectionChecks.uo selftest.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
++    "--holstate=$HOLDIR/bin/hol.state" hhMePo.uo ProjectionChecks.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
++    "--holstate=$HOLDIR/bin/hol.state" hhMePo.uo selftest.uo)
+diff --git a/src/holyhammer/mepo-projection-test/selftest.sml b/src/holyhammer/mepo-projection-test/selftest.sml
+new file mode 100644
+index 0000000000..54ecaa5c2b
+--- /dev/null
++++ b/src/holyhammer/mepo-projection-test/selftest.sml
+@@ -0,0 +1,148 @@
++structure selftest = struct
++open HolKernel boolLib aiLib testutils
++structure M = hhMePo
++
++fun expect label truth = (tprint label;
++  if truth then OK () else die ("FAILED: " ^ label))
++fun same_ptype ((n,ts),(m,us)) = n=m andalso
++  ListPair.allEq (fn (t,u) => Type.compare (t,u)=EQUAL) (ts,us)
++fun same_pconst ((n,t),(m,u)) = n=m andalso same_ptype (t,u)
++fun same_features (xs,ys) = ListPair.allEq same_pconst (xs,ys)
++fun same_frequencies (xs,ys) = ListPair.allEq
++  (fn ((p,n),(q,m)) => n=m andalso same_pconst (p,q)) (xs,ys)
++fun frequencies table = M.frequency_entries table
++
++val p = mk_var ("p",bool)
++val q = mk_var ("q",bool)
++val x = mk_var ("x",bool)
++val y = mk_var ("y",bool)
++val f = mk_var ("f",mk_type ("fun",[bool,bool]))
++val predicate = mk_var ("predicate",mk_type ("fun",[bool,bool]))
++val negation = fst (strip_comb (mk_neg p))
++val conjunction = fst (strip_comb (mk_conj (p,q)))
++val equality = fst (strip_comb (mk_eq (p,q)))
++val universal = fst (strip_comb (mk_forall (x,p)))
++val restriction_lambda = mk_abs (y,mk_conj (x,y))
++val logical_partial = mk_comb (conjunction,p)
++val equality_partial = mk_comb (equality,p)
++val nested = mk_abs (x,mk_abs (y,mk_conj (x,y)))
++val abstraction = mk_abs (x,mk_comb (f,x))
++val rich_terms =
++  [p, T, mk_conj (p,q), mk_disj (p,q), mk_imp (p,q), mk_neg p,
++   mk_eq (mk_conj (p,q),mk_disj (q,p)),
++   mk_forall (x,mk_imp (x,p)), mk_exists (x,mk_conj (x,p)),
++   mk_exists1 (x,mk_eq (x,p)), mk_cond (p,q,mk_neg q),
++   mk_eq (mk_cond (p,f,abstraction),abstraction),
++   mk_eq (abstraction,mk_abs (y,mk_comb (f,y))),
++   mk_eq (mk_comb (abstraction,p),q), mk_eq (nested,nested),
++   mk_res_forall (x,predicate,mk_imp (x,p)),
++   mk_res_exists (x,negation,mk_conj (x,q)),
++   mk_res_forall (x,logical_partial,mk_disj (x,q)),
++   mk_res_exists (x,equality_partial,mk_eq (x,q)),
++   mk_res_forall (x,restriction_lambda,mk_eq (x,p)),
++   mk_res_forall (predicate,universal,mk_comb (predicate,p)),
++   ``(MAP : ('a -> 'b) -> 'a list -> 'b list) = MAP``,
++   ``(MAP : (num -> num) -> num list -> num list) = MAP``,
++   ``!s x. x IN s ==> (x IN {y | y IN s})``,
++   ``LET (\x:bool. x /\ p) q``]
++fun generated seed =
++  let
++    val a = List.nth (rich_terms, seed mod length rich_terms)
++    val b = List.nth (rich_terms, (seed*7+3) mod length rich_terms)
++  in case seed mod 7 of
++      0 => mk_conj (a,b)
++    | 1 => mk_eq (a,b)
++    | 2 => mk_cond (p,a,b)
++    | 3 => mk_forall (x,mk_imp (a,b))
++    | 4 => mk_res_exists (x,logical_partial,mk_conj (a,b))
++    | 5 => mk_exists1 (y,mk_disj (a,b))
++    | _ => mk_neg (mk_conj (a,a))
++  end
++val terms = rich_terms @ List.tabulate (80,generated)
++val entries = Portable.mapi
++  (fn i => fn tm => ("Fixture" ^ Int.toString (i mod 3),tm)) terms
++val _ = let
++  fun step ((thy,tm),(frequency,verified)) =
++    let
++      val (actual,frequency') = M.project_fact thy tm frequency
++      val expected = M.pconsts_in_term thy tm
++    in (frequency',verified andalso same_features (actual,expected)) end
++  val (actual,verified) = foldl step (M.empty_frequency_table (),true) entries
++  val expected = M.count_fact_consts entries
++  in
++    expect "paired features retain exact legacy order/types on rich formulas"
++      verified;
++    expect "paired raw counts retain all occurrences and exact typed keys"
++      (same_frequencies (frequencies actual,frequencies expected))
++  end
++
++val plain : hhStature.stature =
++  {simp=false,local_=false,def=false,induction=false}
++val local_ : hhStature.stature =
++  {simp=false,local_=true,def=false,induction=false}
++val simp : hhStature.stature =
++  {simp=true,local_=true,def=true,induction=false}
++fun fact name tm stature = {thmid=name,theory="Fixture",concl=tm,
++  stature=stature}
++fun context facts = M.make_context {current_theory="Fixture",facts=facts}
++fun parity context goals counts = List.all (fn goal => List.all (fn n =>
++  M.mepo_rank context goal n =
++    M.mepo_rank_with_fudge M.default_fudge context goal n) counts) goals
++val aliases = List.tabulate (24,fn i =>
++  fact ("FixtureTheory.alias" ^ Int.toString (i mod 13))
++    (mk_conj (p,q)) (case i mod 3 of 0 => plain | 1 => local_ | _ => simp))
++val alias_context = context aliases
++val _ = expect "profiles share indices but retain all fact/alias payloads"
++  (length (#facts alias_context)=24 andalso #score_count alias_context=3 andalso
++   List.all (fn f => #indices f = #indices (hd (#facts alias_context)))
++     (#facts alias_context))
++val _ = expect "alias recipes retain all bonus classes and exact tied ranking"
++  (parity alias_context [([],p),([q],p),([],T)] [~1,0,1,5,29])
++val _ = let
++  val _ = M.test_score_misses := 0
++  val _ = M.mepo_rank alias_context ([],p) 5
++  in expect "request scores compute each exact alias/bonus recipe once"
++    (!M.test_score_misses=3) end
++val threshold = context [fact "FixtureTheory.threshold"
++  (list_mk_conj (p :: List.tabulate (60,fn i =>
++    mk_var ("noise" ^ Int.toString i,bool)))) plain]
++val _ = let
++  val _ = M.test_score_misses := 0
++  val ranked = M.mepo_rank threshold ([],p) 1
++  in expect "threshold-only retries reuse the unchanged recipe score"
++    (ranked=["FixtureTheory.threshold"] andalso !M.test_score_misses=1) end
++val chain = List.tabulate (8,fn i => mk_var ("chain" ^ Int.toString i,bool))
++val chain_context = context (List.tabulate (7,fn i =>
++  fact ("FixtureTheory.step" ^ Int.toString i)
++    (mk_conj (List.nth (chain,i),List.nth (chain,i+1))) plain))
++val _ = expect "dirty relevance epochs preserve the original iterative kernel"
++  (parity chain_context [([],hd chain),([q],hd chain)] [1,3,7,20])
++val typed_context = context (Portable.mapi (fn i => fn tm =>
++  fact ("FixtureTheory.rich" ^ Int.toString (i mod 31)) tm
++    (case i mod 3 of 0 => plain | 1 => local_ | _ => simp)) terms)
++val _ = expect "rich typed/shadow profiles match the independent old scorer"
++  (parity typed_context
++    (map (fn tm => ([],tm)) rich_terms @ [([q],p),([],p)]) [1,5,17,130])
++val _ = expect "empty profiles and nonpositive bounds retain old behavior"
++  (parity (context []) [([],T),([p],q)] [~1,0,1,10] andalso
++   parity alias_context [([],p)] [~1,0])
++val _ = let
++  val malformed = M.compile "Fixture" (map M.cache_fact aliases)
++    (M.empty_frequency_table ())
++  in expect "nonfinite intermediate weights retain the old finite-score guard"
++    (parity malformed [([],p),([q],p)] [1,3,25]) end
++val _ = let
++  val old = case Int.maxInt of SOME n => n | NONE => 100
++  val generation = ref old
++  val dirty = Array.fromList [old,0,2]
++  val scores = Array.fromList [old,0,3]
++  val stamp = M.advance_generation generation dirty scores
++  val wanted = case Int.maxInt of
++      SOME _ => stamp=0 andalso
++        Array.foldl (fn (x,b) => x= ~1 andalso b) true dirty andalso
++        Array.foldl (fn (x,b) => x= ~1 andalso b) true scores
++    | NONE => stamp=101
++  in expect "stamp wrap invalidates dirty and score marks before reuse" wanted
++  end
++val _ = print "MePo paired projection and score recipe fixtures complete\n"
++end
+diff --git a/src/holyhammer/selftest.sml b/src/holyhammer/selftest.sml
+index 36636307f3..cc6fe57d2e 100644
+--- a/src/holyhammer/selftest.sml
++++ b/src/holyhammer/selftest.sml
+@@ -13934,6 +13934,27 @@ fun test_hhMePo_sparse_relevance_oracle () =
+ 
+ val _ = run_primary test_hhMePo_sparse_relevance_oracle
+ 
++fun test_hhMePo_alias_recipe_oracle () =
++  let
++    val p = mk_var ("recipe_p",bool)
++    val q = mk_var ("recipe_q",bool)
++    val simp : hhStature.stature =
++      {simp=true,local_=true,def=true,induction=false}
++    val facts = List.tabulate (36,fn i =>
++      mepo_fixture ("FixtureTheory.alias" ^ Int.toString (i mod 17)) "Fixture"
++        (boolSyntax.mk_conj (p,q))
++        (case i mod 3 of 0 => mepo_plain_stature
++          | 1 => mepo_local_stature | _ => simp))
++    val context = mepo_context "Fixture" facts
++    val goals = [([],p),([q],p),([],boolSyntax.T),([],p)]
++  in expect "hhMePo exact alias recipes preserve bonuses/ties/request freshness"
++    (List.all (fn goal => List.all (fn n =>
++      hhMePo.mepo_rank context goal n =
++        hhMePo.mepo_rank_with_fudge hhMePo.default_fudge context goal n)
++      [~1,0,1,7,36,40]) goals) end
++
++val _ = run_primary test_hhMePo_alias_recipe_oracle
++
+ fun test_hhMePo_special_facts () =
+   let
+     val p = Term.mk_var ("mepo_special_p", Type.bool)

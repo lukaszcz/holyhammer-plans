@@ -1,0 +1,31 @@
+{
+  "PATHMAP": {
+    "bytes": 21649,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/flat-goal-plan-001/PATHMAP.json",
+    "sha256": "220201db3abb7f8fd404196d77ea5e01965d1b123b0cd35848e9abfffe99d0ff"
+  },
+  "RESULT": {
+    "bytes": 4135,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/flat-goal-plan-001/RESULT.json",
+    "sha256": "93f84389f470147be26ccd8250e62bf0554d5ab34dd764220a9b9512fac60545"
+  },
+  "base": "fcb80b87decf77f9a595105a2b8bd81adb7e2cbb",
+  "branch": "task18-flat-goal-plan",
+  "changed_files": [
+    "src/holyhammer/hhLearnDelta.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/length-inject.py",
+    "src/holyhammer/delta-codec-test/selftest.sml",
+    "src/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml"
+  ],
+  "cleanup": "After independent review and merge, remove only this WT/branch and the exact owned stage. Source/control/raw/generated normal text descriptors retained; generated child state is disposable after the consumed reload proof.",
+  "commit": "f2123472bbf30a9d3515ec5ed521f082c2f13582",
+  "integration": "Apply only the five exact file deltas onto currentA75ae plus disjoint reviewed repairs. Do not merge sparse branch wholesale; AGENTS/CLAUDE working overlays excluded.",
+  "owned_stage": "/tmp/hh-delta-codec-test.arGZ0Yd0",
+  "patch": {
+    "bytes": 55254,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/flat-goal-plan-001/CHANGE.patch",
+    "sha256": "88270b149c9fe9cdd9b2586e9a9e0b13b5d5cc08f9b5cb656b0cbf093dbbf54a"
+  },
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-flat-goal-plan"
+}
