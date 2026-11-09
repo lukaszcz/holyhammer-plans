@@ -1,13 +1,22 @@
 # TASK18 current status: IN PROGRESS
 
-The repaired full57 cohort `task18-engineering-final-003` is running on
-`de95f9e463`. Its
+The repaired full57 cohort `task18-engineering-final-003` closed on
+`de95f9e463` as valid FAILURE:483/512 latency and66/66 reference checks pass.
+All57 processes/semantic validators passed; controller and completed
+zero-child replay both exit1 with identical reports. Serializer succeeds.
+Independent [actual result review](../engineering-57-001/RESULT-REVIEW-003.md)
+reproduces all578 decisions. Remaining failures are24 postload and5 warm p95:
+MeSh/E3, MeSh/R1, MeSh/G8, NB/M8 andMeSh/M9. Relative to002, NB/M's transfer
+warm failure resolves and MeSh/R's transfer warm failure appears;28 remain.
+One bounded update of the existing cost profile will locate actual remaining
+work before another source change. No unchanged cohort retry is authorized.
+Its
 [actual binding review](../engineering-57-001/FINAL-BINDING-REVIEW-003.md)
 passes with no findings: current normal010, two untimed candidate phases,
 40 module files, unchanged shared prefix, fixed workload/oracles and57 slots.
 Reviewed accounting002 fixes only the earlier Decimal-clock serialization.
-All512 latency and66 reference-validity checks remain required. This is a
-new source epoch after valid002 failure, not an unchanged retry or acceptance.
+All512 latency and66 reference-validity checks remain required; no current
+task acceptance is claimed. This new source epoch does not reverse002.
 
 The reviewed snapshot-key correction is integrated privately as `de95f9e463`.
 Its [review](../import-freshness-repair-001/REVIEW.md) binds13 focused and28

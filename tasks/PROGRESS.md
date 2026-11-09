@@ -19,8 +19,8 @@
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): reviewed repairs landed privately as
   `de95f9e463`; combined build/heap/REPL28/restart33 pass.
-  Repaired full57 cohort003 is running; performance gate remains.
-  Prior full57: valid failure,483/512 latency and66/66 reference checks pass.
+  Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
+  Bounded cold/warm cost profiling precedes the next repair.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,7 +33,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: validate the combined repairs and rerun the frozen full57 gate.
+TASK18: profile and repair the remaining cold/warm failures, then pass full57.
 
 ## 3. Completion log
 
