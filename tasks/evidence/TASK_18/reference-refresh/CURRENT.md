@@ -12,6 +12,12 @@ bound without the fixture alias. It improves on M016 (18.059 s charged cold,
 12.148 s restore), but the remaining gap requires further source repair;
 performance acceptance remains unmet. No replacement full engineering screen
 has passed. The separate probe below confirms optional bulk admission.
+The next repair follows the reviewed-source feasibility work in
+[compact identity design](../compact-identity-001/DESIGN.md): one delta
+identity/admission engine and an indexed frontend to the existing NB engine.
+Required restore validation and resource checks remain before load success;
+only construction of validated identity strings may be deferred. Both halves
+are assigned to independent implementation worktrees with independent review.
 Bare reference002 now passes on the same current coalesced prefix: 37.308 s
 parent cold and 10.127 s charged post-load cold. All 160 natural-kNN rankings,
 full corpus and 280 ordinary scopes pass; all 103 sealed inputs and completed
