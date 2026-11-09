@@ -77,6 +77,10 @@ NB's existing proof comparator orders length before bytes. Use the pure
 identity size accessor followed by lexical identity comparison to retain that
 order without rendering. Preserve lazy fact/document translation at the old
 demand points; eagerly resolving mixed Text keys may change first failure.
+The pure literal accessor distinguishes original Text from Checked keys so
+Text follows the original library resolver before any D metadata force.
+An O(1) view-size record supplies exact state counts for workspace admission;
+list wrappers and variable maps are constructed only inside that admission.
 
 NBData's transient identity maps and receipt workspace also need ownership.
 The view workspace helper optionally reserves their proved complete peak in

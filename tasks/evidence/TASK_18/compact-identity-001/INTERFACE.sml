@@ -3,10 +3,13 @@ type identity
 type projection_view
 val projection_view : context -> state -> projection_view option
 val view_current : projection_view -> unit
+val view_sizes : projection_view ->
+  {documents:int,observations:int,premises:int}
 val with_view_workspace : projection_view -> int -> (unit -> 'a) -> 'a option
 val identity_compare : identity * identity -> order
 val identity_size : identity -> int
 val identity_text : identity -> string
+val identity_literal : identity -> string option
 val view_documents : projection_view ->
   {identity:identity,features:int list} list
 val view_observations : projection_view ->
