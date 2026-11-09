@@ -1,0 +1,1320 @@
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge equals independent generic blend ...                        OK
+MeSh: pure merge preserves conclusion-equivalent first names ...             OK
+MeSh: weighted unknown fallback uses the supplied curve ...                  OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: weighted merge preserves callback failures ...                         OK
+MeSh: pure merge propagates key errors ...                                   OK
+MeSh: request weight cache starts empty ...                                  OK
+MeSh: request weights retain exact values and reuse ranks ...                OK
+MeSh: weight cache is local to each request ...                              OK
+MeSh: failed weights are not cached ...                                      OK
+MeSh: steep rank zero ...                                                    OK
+MeSh: steep rank three ...                                                   OK
+MeSh: smooth rank zero ...                                                   OK
+MeSh: smooth rank five ...                                                   OK
+MeSh: generic rank weighting preserves duplicates/order ...                  OK
+MeSh: named curves agree with supplied formula ...                           OK
+MeSh: empty average ...                                                      OK
+MeSh: average retains left-to-right addition ...                             OK
+MeSh: ceil SUM before integer division ...                                   OK
+MeSh: empty scaled average ...                                               OK
+MeSh: negative scaled average uses ceil then div ...                         OK
+MeSh: empty normalization ...                                                OK
+MeSh: normalizes entire list by top-N mean only ...                          OK
+MeSh: zero mean is not silently sanitized ...                                OK
+MeSh: zero cutoff preserves legacy division by zero ...                      OK
+MeSh: top-N normalization legacy literal ...                                 OK
+MeSh: top-N normalization independent oracle ...                             OK
+MeSh: unknown abstention legacy literal ...                                  OK
+MeSh: unknown abstention independent oracle ...                              OK
+MeSh: known omission is zero legacy literal ...                              OK
+MeSh: known omission is zero independent oracle ...                          OK
+MeSh: reverse insertion ties and dedup legacy literal ...                    OK
+MeSh: reverse insertion ties and dedup independent oracle ...                OK
+MeSh: proximity fallout is known, not unknown legacy literal ...             OK
+MeSh: proximity fallout is known, not unknown independent oracle ...         OK
+MeSh: no channels legacy literal ...                                         OK
+MeSh: no channels independent oracle ...                                     OK
+MeSh: single channel ignores weights and scores legacy literal ...           OK
+MeSh: single channel ignores weights and scores independent oracle ...       OK
+MeSh: single cutoff before dedup, no refill legacy literal ...               OK
+MeSh: single cutoff before dedup, no refill independent oracle ...           OK
+MeSh: single unknown cutoff before dedup legacy literal ...                  OK
+MeSh: single unknown cutoff before dedup independent oracle ...              OK
+MeSh: multiple unknown-only channels do not nominate legacy literal ...      OK
+MeSh: multiple unknown-only channels do not nominate independent oracle ...  OK
+MeSh: full selected tail contributes outside nomination cutoff legacy lit ...OK
+MeSh: full selected tail contributes outside nomination cutoff independen ...OK
+MeSh: first selected duplicate wins its contribution legacy literal ...      OK
+MeSh: first selected duplicate wins its contribution independent oracle ...  OK
+MeSh: selected beats simultaneous unknown flag legacy literal ...            OK
+MeSh: selected beats simultaneous unknown flag independent oracle ...        OK
+MeSh: zero channel weights keep reverse-insertion ties legacy literal ...    OK
+MeSh: zero channel weights keep reverse-insertion ties independent oracle ...OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: bounded independent blend oracle at every cutoff ...                   OK
+MeSh: pure keyed blend retains nonfinite and exception outcomes ...          OK
+MeSh: pure keyed blend matches independent relational oracle ...             OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: pure keyed blend retains complete-tail and signed-score behavior ...   OK
+MeSh: same conclusion/different hypotheses collapse ...                      OK
+MeSh: alpha aliases collapse despite different hypotheses ...                OK
+MeSh: distinct/unresolved conclusions do not collapse ...                    OK
+MeSh: identical unresolved names still equal without lookup ...              OK
+MeSh: pure keyed blend preserves alpha aliases and abstentions ...           OK
+MeSh: legacy proposition alias literal ...                                   OK
+MeSh: independent conclusion-only alias oracle ...                           OK
+MeSh: legacy alias unknown abstains ...                                      OK
+MeSh: single-channel conclusion dedup after cutoff ...                       OK
+MeSh: legacy chained/proximity/learner merge ...                             OK
+MeSh: proximity cutoff is exactly 100, remainder in input order ...          OK
+MeSh: chained intersection uses chained order, then reverse tie ...          OK
+MeSh: proximity intersection uses fact order, not unknown order ...          OK
+MeSh: conclusion-aware merge removes all used aliases ...                    OK
+MeSh: zero capacity still removes used unknowns ...                          OK
+MeSh: dependency order, name dedup, no recursive expansion ...               OK
+MeSh: truncate only after expansion ...                                      OK
+MeSh: dependency expansion retains conclusion aliases by name ...            OK
+MeSh: empty admission ...                                                    OK
+MeSh: nonpositive dependency bound ...                                       OK
+MeSh: nonpositive dependency bound ...                                       OK
+MeSh: bounded dependency expansion matches callback oracle ...               OK
+MeSh: dependency failures still propagate after the cap ...                  OK
+MeSh: exact 51/50 slack including negative div ...                           OK
+MeSh: finish excludes before truncating, refills, keeps order ...            OK
+MeSh: finish does not deduplicate ...                                        OK
+MeSh: exclude helper ...                                                     OK
+MeSh: finish all induction ...                                               OK
+MeSh: finish negative bound ...                                              OK
+MeSh: completed legs final literal ...                                       OK
+MeSh: late exclusion loses refill (legacy counterexample) ...                OK
+MeSh: final MeSh uses remaining MaSh unknowns ...                            OK
+MeSh: final MeSh deduplicates conclusion aliases ...                         OK
+MeSh: empty completed legs ...                                               OK
+NB: nonfinite products retain prior branch behavior ...                      OK
+NB: admission order ...                                                      OK
+NB: baseline population ...                                                  OK
+NB: baseline independent document frequencies ...                            OK
+NB: baseline independent sparse counts (including zeros) ...                 OK
+NB: baseline query 0 independent formula, all five parts ...                 OK
+NB: baseline query 0 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 0 production scores/order/duplicate pool ...              OK
+NB: baseline query 1 independent formula, all five parts ...                 OK
+NB: baseline query 1 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 1 production scores/order/duplicate pool ...              OK
+NB: baseline query 2 independent formula, all five parts ...                 OK
+NB: baseline query 2 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 2 production scores/order/duplicate pool ...              OK
+NB: baseline query 3 independent formula, all five parts ...                 OK
+NB: baseline query 3 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 3 production scores/order/duplicate pool ...              OK
+NB: baseline query 4 independent formula, all five parts ...                 OK
+NB: baseline query 4 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 4 production scores/order/duplicate pool ...              OK
+NB: baseline query 5 independent formula, all five parts ...                 OK
+NB: baseline query 5 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 5 production scores/order/duplicate pool ...              OK
+NB: baseline query 6 independent formula, all five parts ...                 OK
+NB: baseline query 6 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 6 production scores/order/duplicate pool ...              OK
+NB: baseline query 7 independent formula, all five parts ...                 OK
+NB: baseline query 7 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 7 production scores/order/duplicate pool ...              OK
+NB: baseline query 8 independent formula, all five parts ...                 OK
+NB: baseline query 8 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 8 production scores/order/duplicate pool ...              OK
+NB: baseline query 9 independent formula, all five parts ...                 OK
+NB: baseline query 9 exact pre-hoist accumulator oracle ...                  OK
+NB: baseline query 9 production scores/order/duplicate pool ...              OK
+NB: baseline query 10 independent formula, all five parts ...                OK
+NB: baseline query 10 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 10 production scores/order/duplicate pool ...             OK
+NB: baseline query 11 independent formula, all five parts ...                OK
+NB: baseline query 11 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 11 production scores/order/duplicate pool ...             OK
+NB: baseline query 12 independent formula, all five parts ...                OK
+NB: baseline query 12 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 12 production scores/order/duplicate pool ...             OK
+NB: baseline query 13 independent formula, all five parts ...                OK
+NB: baseline query 13 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 13 production scores/order/duplicate pool ...             OK
+NB: baseline query 14 independent formula, all five parts ...                OK
+NB: baseline query 14 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 14 production scores/order/duplicate pool ...             OK
+NB: baseline query 15 independent formula, all five parts ...                OK
+NB: baseline query 15 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 15 production scores/order/duplicate pool ...             OK
+NB: baseline query 16 independent formula, all five parts ...                OK
+NB: baseline query 16 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 16 production scores/order/duplicate pool ...             OK
+NB: baseline query 17 independent formula, all five parts ...                OK
+NB: baseline query 17 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 17 production scores/order/duplicate pool ...             OK
+NB: baseline query 18 independent formula, all five parts ...                OK
+NB: baseline query 18 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 18 production scores/order/duplicate pool ...             OK
+NB: baseline query 19 independent formula, all five parts ...                OK
+NB: baseline query 19 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 19 production scores/order/duplicate pool ...             OK
+NB: baseline query 20 independent formula, all five parts ...                OK
+NB: baseline query 20 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 20 production scores/order/duplicate pool ...             OK
+NB: baseline query 21 independent formula, all five parts ...                OK
+NB: baseline query 21 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 21 production scores/order/duplicate pool ...             OK
+NB: baseline query 22 independent formula, all five parts ...                OK
+NB: baseline query 22 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 22 production scores/order/duplicate pool ...             OK
+NB: baseline query 23 independent formula, all five parts ...                OK
+NB: baseline query 23 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 23 production scores/order/duplicate pool ...             OK
+NB: baseline query 24 independent formula, all five parts ...                OK
+NB: baseline query 24 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 24 production scores/order/duplicate pool ...             OK
+NB: baseline query 25 independent formula, all five parts ...                OK
+NB: baseline query 25 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 25 production scores/order/duplicate pool ...             OK
+NB: baseline query 26 independent formula, all five parts ...                OK
+NB: baseline query 26 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 26 production scores/order/duplicate pool ...             OK
+NB: baseline query 27 independent formula, all five parts ...                OK
+NB: baseline query 27 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 27 production scores/order/duplicate pool ...             OK
+NB: baseline query 28 independent formula, all five parts ...                OK
+NB: baseline query 28 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 28 production scores/order/duplicate pool ...             OK
+NB: baseline query 29 independent formula, all five parts ...                OK
+NB: baseline query 29 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 29 production scores/order/duplicate pool ...             OK
+NB: baseline query 30 independent formula, all five parts ...                OK
+NB: baseline query 30 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 30 production scores/order/duplicate pool ...             OK
+NB: baseline query 31 independent formula, all five parts ...                OK
+NB: baseline query 31 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 31 production scores/order/duplicate pool ...             OK
+NB: baseline query 32 independent formula, all five parts ...                OK
+NB: baseline query 32 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 32 production scores/order/duplicate pool ...             OK
+NB: baseline query 33 independent formula, all five parts ...                OK
+NB: baseline query 33 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 33 production scores/order/duplicate pool ...             OK
+NB: baseline query 34 independent formula, all five parts ...                OK
+NB: baseline query 34 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 34 production scores/order/duplicate pool ...             OK
+NB: baseline query 35 independent formula, all five parts ...                OK
+NB: baseline query 35 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 35 production scores/order/duplicate pool ...             OK
+NB: baseline query 36 independent formula, all five parts ...                OK
+NB: baseline query 36 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 36 production scores/order/duplicate pool ...             OK
+NB: baseline query 37 independent formula, all five parts ...                OK
+NB: baseline query 37 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 37 production scores/order/duplicate pool ...             OK
+NB: baseline query 38 independent formula, all five parts ...                OK
+NB: baseline query 38 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 38 production scores/order/duplicate pool ...             OK
+NB: baseline query 39 independent formula, all five parts ...                OK
+NB: baseline query 39 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 39 production scores/order/duplicate pool ...             OK
+NB: baseline query 40 independent formula, all five parts ...                OK
+NB: baseline query 40 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 40 production scores/order/duplicate pool ...             OK
+NB: baseline query 41 independent formula, all five parts ...                OK
+NB: baseline query 41 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 41 production scores/order/duplicate pool ...             OK
+NB: baseline query 42 independent formula, all five parts ...                OK
+NB: baseline query 42 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 42 production scores/order/duplicate pool ...             OK
+NB: baseline query 43 independent formula, all five parts ...                OK
+NB: baseline query 43 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 43 production scores/order/duplicate pool ...             OK
+NB: baseline query 44 independent formula, all five parts ...                OK
+NB: baseline query 44 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 44 production scores/order/duplicate pool ...             OK
+NB: baseline query 45 independent formula, all five parts ...                OK
+NB: baseline query 45 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 45 production scores/order/duplicate pool ...             OK
+NB: baseline query 46 independent formula, all five parts ...                OK
+NB: baseline query 46 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 46 production scores/order/duplicate pool ...             OK
+NB: baseline query 47 independent formula, all five parts ...                OK
+NB: baseline query 47 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 47 production scores/order/duplicate pool ...             OK
+NB: baseline query 48 independent formula, all five parts ...                OK
+NB: baseline query 48 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 48 production scores/order/duplicate pool ...             OK
+NB: baseline query 49 independent formula, all five parts ...                OK
+NB: baseline query 49 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 49 production scores/order/duplicate pool ...             OK
+NB: baseline query 50 independent formula, all five parts ...                OK
+NB: baseline query 50 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 50 production scores/order/duplicate pool ...             OK
+NB: baseline query 51 independent formula, all five parts ...                OK
+NB: baseline query 51 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 51 production scores/order/duplicate pool ...             OK
+NB: baseline query 52 independent formula, all five parts ...                OK
+NB: baseline query 52 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 52 production scores/order/duplicate pool ...             OK
+NB: baseline query 53 independent formula, all five parts ...                OK
+NB: baseline query 53 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 53 production scores/order/duplicate pool ...             OK
+NB: baseline query 54 independent formula, all five parts ...                OK
+NB: baseline query 54 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 54 production scores/order/duplicate pool ...             OK
+NB: baseline query 55 independent formula, all five parts ...                OK
+NB: baseline query 55 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 55 production scores/order/duplicate pool ...             OK
+NB: baseline query 56 independent formula, all five parts ...                OK
+NB: baseline query 56 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 56 production scores/order/duplicate pool ...             OK
+NB: baseline query 57 independent formula, all five parts ...                OK
+NB: baseline query 57 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 57 production scores/order/duplicate pool ...             OK
+NB: baseline query 58 independent formula, all five parts ...                OK
+NB: baseline query 58 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 58 production scores/order/duplicate pool ...             OK
+NB: baseline query 59 independent formula, all five parts ...                OK
+NB: baseline query 59 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 59 production scores/order/duplicate pool ...             OK
+NB: baseline query 60 independent formula, all five parts ...                OK
+NB: baseline query 60 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 60 production scores/order/duplicate pool ...             OK
+NB: baseline query 61 independent formula, all five parts ...                OK
+NB: baseline query 61 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 61 production scores/order/duplicate pool ...             OK
+NB: baseline query 62 independent formula, all five parts ...                OK
+NB: baseline query 62 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 62 production scores/order/duplicate pool ...             OK
+NB: baseline query 63 independent formula, all five parts ...                OK
+NB: baseline query 63 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 63 production scores/order/duplicate pool ...             OK
+NB: baseline query 64 independent formula, all five parts ...                OK
+NB: baseline query 64 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 64 production scores/order/duplicate pool ...             OK
+NB: baseline query 65 independent formula, all five parts ...                OK
+NB: baseline query 65 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 65 production scores/order/duplicate pool ...             OK
+NB: baseline query 66 independent formula, all five parts ...                OK
+NB: baseline query 66 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 66 production scores/order/duplicate pool ...             OK
+NB: baseline query 67 independent formula, all five parts ...                OK
+NB: baseline query 67 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 67 production scores/order/duplicate pool ...             OK
+NB: baseline query 68 independent formula, all five parts ...                OK
+NB: baseline query 68 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 68 production scores/order/duplicate pool ...             OK
+NB: baseline query 69 independent formula, all five parts ...                OK
+NB: baseline query 69 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 69 production scores/order/duplicate pool ...             OK
+NB: baseline query 70 independent formula, all five parts ...                OK
+NB: baseline query 70 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 70 production scores/order/duplicate pool ...             OK
+NB: baseline query 71 independent formula, all five parts ...                OK
+NB: baseline query 71 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 71 production scores/order/duplicate pool ...             OK
+NB: baseline query 72 independent formula, all five parts ...                OK
+NB: baseline query 72 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 72 production scores/order/duplicate pool ...             OK
+NB: baseline query 73 independent formula, all five parts ...                OK
+NB: baseline query 73 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 73 production scores/order/duplicate pool ...             OK
+NB: baseline query 74 independent formula, all five parts ...                OK
+NB: baseline query 74 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 74 production scores/order/duplicate pool ...             OK
+NB: baseline query 75 independent formula, all five parts ...                OK
+NB: baseline query 75 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 75 production scores/order/duplicate pool ...             OK
+NB: baseline query 76 independent formula, all five parts ...                OK
+NB: baseline query 76 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 76 production scores/order/duplicate pool ...             OK
+NB: baseline query 77 independent formula, all five parts ...                OK
+NB: baseline query 77 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 77 production scores/order/duplicate pool ...             OK
+NB: baseline query 78 independent formula, all five parts ...                OK
+NB: baseline query 78 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 78 production scores/order/duplicate pool ...             OK
+NB: baseline query 79 independent formula, all five parts ...                OK
+NB: baseline query 79 exact pre-hoist accumulator oracle ...                 OK
+NB: baseline query 79 production scores/order/duplicate pool ...             OK
+NB: canonical pool equals independent generic pool ...                       OK
+NB: generic reordered tie keeps source order literal rank ...                OK
+NB: generic duplicate tie retains repeats literal rank ...                   OK
+NB: generic subset and unknown filtering literal rank ...                    OK
+NB: baseline hand-counted B ...                                              OK
+NB: pure target retains self prior only ...                                  OK
+NB: zero feature row has T=1000, no zero sparse cells ...                    OK
+NB: distinct-score ordering literal rank ...                                 OK
+NB: distinct-score capacity truncation literal rank ...                      OK
+NB: zero capacity literal rank ...                                           OK
+NB: negative capacity literal rank ...                                       OK
+NB: empty pool literal rank ...                                              OK
+NB: unknown-only pool literal rank ...                                       OK
+NB: hand prior ...                                                           OK
+NB: hand positive ...                                                        OK
+NB: hand absent ...                                                          OK
+NB: hand negative ...                                                        OK
+NB: known zero weight removes exactly that negative term ...                 OK
+NB: cancelled duplicate weight remains a present query key ...               OK
+NB: unknown zero or nonzero weights do not remove negatives ...              OK
+NB: generic attachment retains exact baseline object ...                     OK
+NB: baseline/delta exact union population ...                                OK
+NB: baseline/delta exact union independent document frequencies ...          OK
+NB: baseline/delta exact union independent sparse counts (including zeros ...OK
+NB: baseline/delta exact union query 0 independent formula, all five part ...OK
+NB: baseline/delta exact union query 0 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 0 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 1 independent formula, all five part ...OK
+NB: baseline/delta exact union query 1 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 1 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 2 independent formula, all five part ...OK
+NB: baseline/delta exact union query 2 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 2 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 3 independent formula, all five part ...OK
+NB: baseline/delta exact union query 3 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 3 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 4 independent formula, all five part ...OK
+NB: baseline/delta exact union query 4 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 4 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 5 independent formula, all five part ...OK
+NB: baseline/delta exact union query 5 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 5 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 6 independent formula, all five part ...OK
+NB: baseline/delta exact union query 6 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 6 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 7 independent formula, all five part ...OK
+NB: baseline/delta exact union query 7 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 7 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 8 independent formula, all five part ...OK
+NB: baseline/delta exact union query 8 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 8 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 9 independent formula, all five part ...OK
+NB: baseline/delta exact union query 9 exact pre-hoist accumulator oracle ...OK
+NB: baseline/delta exact union query 9 production scores/order/duplicate  ...OK
+NB: baseline/delta exact union query 10 independent formula, all five par ...OK
+NB: baseline/delta exact union query 10 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 10 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 11 independent formula, all five par ...OK
+NB: baseline/delta exact union query 11 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 11 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 12 independent formula, all five par ...OK
+NB: baseline/delta exact union query 12 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 12 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 13 independent formula, all five par ...OK
+NB: baseline/delta exact union query 13 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 13 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 14 independent formula, all five par ...OK
+NB: baseline/delta exact union query 14 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 14 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 15 independent formula, all five par ...OK
+NB: baseline/delta exact union query 15 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 15 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 16 independent formula, all five par ...OK
+NB: baseline/delta exact union query 16 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 16 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 17 independent formula, all five par ...OK
+NB: baseline/delta exact union query 17 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 17 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 18 independent formula, all five par ...OK
+NB: baseline/delta exact union query 18 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 18 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 19 independent formula, all five par ...OK
+NB: baseline/delta exact union query 19 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 19 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 20 independent formula, all five par ...OK
+NB: baseline/delta exact union query 20 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 20 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 21 independent formula, all five par ...OK
+NB: baseline/delta exact union query 21 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 21 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 22 independent formula, all five par ...OK
+NB: baseline/delta exact union query 22 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 22 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 23 independent formula, all five par ...OK
+NB: baseline/delta exact union query 23 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 23 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 24 independent formula, all five par ...OK
+NB: baseline/delta exact union query 24 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 24 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 25 independent formula, all five par ...OK
+NB: baseline/delta exact union query 25 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 25 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 26 independent formula, all five par ...OK
+NB: baseline/delta exact union query 26 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 26 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 27 independent formula, all five par ...OK
+NB: baseline/delta exact union query 27 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 27 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 28 independent formula, all five par ...OK
+NB: baseline/delta exact union query 28 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 28 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 29 independent formula, all five par ...OK
+NB: baseline/delta exact union query 29 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 29 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 30 independent formula, all five par ...OK
+NB: baseline/delta exact union query 30 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 30 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 31 independent formula, all five par ...OK
+NB: baseline/delta exact union query 31 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 31 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 32 independent formula, all five par ...OK
+NB: baseline/delta exact union query 32 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 32 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 33 independent formula, all five par ...OK
+NB: baseline/delta exact union query 33 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 33 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 34 independent formula, all five par ...OK
+NB: baseline/delta exact union query 34 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 34 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 35 independent formula, all five par ...OK
+NB: baseline/delta exact union query 35 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 35 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 36 independent formula, all five par ...OK
+NB: baseline/delta exact union query 36 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 36 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 37 independent formula, all five par ...OK
+NB: baseline/delta exact union query 37 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 37 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 38 independent formula, all five par ...OK
+NB: baseline/delta exact union query 38 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 38 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 39 independent formula, all five par ...OK
+NB: baseline/delta exact union query 39 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 39 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 40 independent formula, all five par ...OK
+NB: baseline/delta exact union query 40 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 40 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 41 independent formula, all five par ...OK
+NB: baseline/delta exact union query 41 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 41 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 42 independent formula, all five par ...OK
+NB: baseline/delta exact union query 42 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 42 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 43 independent formula, all five par ...OK
+NB: baseline/delta exact union query 43 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 43 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 44 independent formula, all five par ...OK
+NB: baseline/delta exact union query 44 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 44 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 45 independent formula, all five par ...OK
+NB: baseline/delta exact union query 45 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 45 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 46 independent formula, all five par ...OK
+NB: baseline/delta exact union query 46 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 46 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 47 independent formula, all five par ...OK
+NB: baseline/delta exact union query 47 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 47 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 48 independent formula, all five par ...OK
+NB: baseline/delta exact union query 48 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 48 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 49 independent formula, all five par ...OK
+NB: baseline/delta exact union query 49 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 49 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 50 independent formula, all five par ...OK
+NB: baseline/delta exact union query 50 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 50 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 51 independent formula, all five par ...OK
+NB: baseline/delta exact union query 51 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 51 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 52 independent formula, all five par ...OK
+NB: baseline/delta exact union query 52 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 52 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 53 independent formula, all five par ...OK
+NB: baseline/delta exact union query 53 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 53 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 54 independent formula, all five par ...OK
+NB: baseline/delta exact union query 54 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 54 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 55 independent formula, all five par ...OK
+NB: baseline/delta exact union query 55 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 55 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 56 independent formula, all five par ...OK
+NB: baseline/delta exact union query 56 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 56 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 57 independent formula, all five par ...OK
+NB: baseline/delta exact union query 57 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 57 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 58 independent formula, all five par ...OK
+NB: baseline/delta exact union query 58 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 58 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 59 independent formula, all five par ...OK
+NB: baseline/delta exact union query 59 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 59 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 60 independent formula, all five par ...OK
+NB: baseline/delta exact union query 60 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 60 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 61 independent formula, all five par ...OK
+NB: baseline/delta exact union query 61 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 61 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 62 independent formula, all five par ...OK
+NB: baseline/delta exact union query 62 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 62 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 63 independent formula, all five par ...OK
+NB: baseline/delta exact union query 63 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 63 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 64 independent formula, all five par ...OK
+NB: baseline/delta exact union query 64 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 64 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 65 independent formula, all five par ...OK
+NB: baseline/delta exact union query 65 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 65 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 66 independent formula, all five par ...OK
+NB: baseline/delta exact union query 66 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 66 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 67 independent formula, all five par ...OK
+NB: baseline/delta exact union query 67 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 67 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 68 independent formula, all five par ...OK
+NB: baseline/delta exact union query 68 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 68 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 69 independent formula, all five par ...OK
+NB: baseline/delta exact union query 69 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 69 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 70 independent formula, all five par ...OK
+NB: baseline/delta exact union query 70 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 70 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 71 independent formula, all five par ...OK
+NB: baseline/delta exact union query 71 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 71 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 72 independent formula, all five par ...OK
+NB: baseline/delta exact union query 72 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 72 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 73 independent formula, all five par ...OK
+NB: baseline/delta exact union query 73 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 73 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 74 independent formula, all five par ...OK
+NB: baseline/delta exact union query 74 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 74 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 75 independent formula, all five par ...OK
+NB: baseline/delta exact union query 75 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 75 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 76 independent formula, all five par ...OK
+NB: baseline/delta exact union query 76 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 76 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 77 independent formula, all five par ...OK
+NB: baseline/delta exact union query 77 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 77 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 78 independent formula, all five par ...OK
+NB: baseline/delta exact union query 78 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 78 production scores/order/duplicate ...OK
+NB: baseline/delta exact union query 79 independent formula, all five par ...OK
+NB: baseline/delta exact union query 79 exact pre-hoist accumulator oracl ...OK
+NB: baseline/delta exact union query 79 production scores/order/duplicate ...OK
+NB: updated hand-counted A ...                                               OK
+NB: updated hand-counted B ...                                               OK
+NB: unchanged row counts survive global IDF update ...                       OK
+NB: unchanged row receives new N/DF, not old weighted negatives ...          OK
+NB: IDF-only update really changes unchanged row score ...                   OK
+NB: old immutable model after attachment population ...                      OK
+NB: old immutable model after attachment independent document frequencies ...OK
+NB: old immutable model after attachment independent sparse counts (inclu ...OK
+NB: old immutable model after attachment query 0 independent formula, all ...OK
+NB: old immutable model after attachment query 0 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 0 production scores/order/ ...OK
+NB: old immutable model after attachment query 1 independent formula, all ...OK
+NB: old immutable model after attachment query 1 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 1 production scores/order/ ...OK
+NB: old immutable model after attachment query 2 independent formula, all ...OK
+NB: old immutable model after attachment query 2 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 2 production scores/order/ ...OK
+NB: old immutable model after attachment query 3 independent formula, all ...OK
+NB: old immutable model after attachment query 3 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 3 production scores/order/ ...OK
+NB: old immutable model after attachment query 4 independent formula, all ...OK
+NB: old immutable model after attachment query 4 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 4 production scores/order/ ...OK
+NB: old immutable model after attachment query 5 independent formula, all ...OK
+NB: old immutable model after attachment query 5 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 5 production scores/order/ ...OK
+NB: old immutable model after attachment query 6 independent formula, all ...OK
+NB: old immutable model after attachment query 6 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 6 production scores/order/ ...OK
+NB: old immutable model after attachment query 7 independent formula, all ...OK
+NB: old immutable model after attachment query 7 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 7 production scores/order/ ...OK
+NB: old immutable model after attachment query 8 independent formula, all ...OK
+NB: old immutable model after attachment query 8 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 8 production scores/order/ ...OK
+NB: old immutable model after attachment query 9 independent formula, all ...OK
+NB: old immutable model after attachment query 9 exact pre-hoist accumula ...OK
+NB: old immutable model after attachment query 9 production scores/order/ ...OK
+NB: old immutable model after attachment query 10 independent formula, al ...OK
+NB: old immutable model after attachment query 10 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 10 production scores/order ...OK
+NB: old immutable model after attachment query 11 independent formula, al ...OK
+NB: old immutable model after attachment query 11 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 11 production scores/order ...OK
+NB: old immutable model after attachment query 12 independent formula, al ...OK
+NB: old immutable model after attachment query 12 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 12 production scores/order ...OK
+NB: old immutable model after attachment query 13 independent formula, al ...OK
+NB: old immutable model after attachment query 13 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 13 production scores/order ...OK
+NB: old immutable model after attachment query 14 independent formula, al ...OK
+NB: old immutable model after attachment query 14 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 14 production scores/order ...OK
+NB: old immutable model after attachment query 15 independent formula, al ...OK
+NB: old immutable model after attachment query 15 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 15 production scores/order ...OK
+NB: old immutable model after attachment query 16 independent formula, al ...OK
+NB: old immutable model after attachment query 16 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 16 production scores/order ...OK
+NB: old immutable model after attachment query 17 independent formula, al ...OK
+NB: old immutable model after attachment query 17 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 17 production scores/order ...OK
+NB: old immutable model after attachment query 18 independent formula, al ...OK
+NB: old immutable model after attachment query 18 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 18 production scores/order ...OK
+NB: old immutable model after attachment query 19 independent formula, al ...OK
+NB: old immutable model after attachment query 19 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 19 production scores/order ...OK
+NB: old immutable model after attachment query 20 independent formula, al ...OK
+NB: old immutable model after attachment query 20 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 20 production scores/order ...OK
+NB: old immutable model after attachment query 21 independent formula, al ...OK
+NB: old immutable model after attachment query 21 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 21 production scores/order ...OK
+NB: old immutable model after attachment query 22 independent formula, al ...OK
+NB: old immutable model after attachment query 22 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 22 production scores/order ...OK
+NB: old immutable model after attachment query 23 independent formula, al ...OK
+NB: old immutable model after attachment query 23 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 23 production scores/order ...OK
+NB: old immutable model after attachment query 24 independent formula, al ...OK
+NB: old immutable model after attachment query 24 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 24 production scores/order ...OK
+NB: old immutable model after attachment query 25 independent formula, al ...OK
+NB: old immutable model after attachment query 25 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 25 production scores/order ...OK
+NB: old immutable model after attachment query 26 independent formula, al ...OK
+NB: old immutable model after attachment query 26 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 26 production scores/order ...OK
+NB: old immutable model after attachment query 27 independent formula, al ...OK
+NB: old immutable model after attachment query 27 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 27 production scores/order ...OK
+NB: old immutable model after attachment query 28 independent formula, al ...OK
+NB: old immutable model after attachment query 28 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 28 production scores/order ...OK
+NB: old immutable model after attachment query 29 independent formula, al ...OK
+NB: old immutable model after attachment query 29 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 29 production scores/order ...OK
+NB: old immutable model after attachment query 30 independent formula, al ...OK
+NB: old immutable model after attachment query 30 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 30 production scores/order ...OK
+NB: old immutable model after attachment query 31 independent formula, al ...OK
+NB: old immutable model after attachment query 31 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 31 production scores/order ...OK
+NB: old immutable model after attachment query 32 independent formula, al ...OK
+NB: old immutable model after attachment query 32 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 32 production scores/order ...OK
+NB: old immutable model after attachment query 33 independent formula, al ...OK
+NB: old immutable model after attachment query 33 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 33 production scores/order ...OK
+NB: old immutable model after attachment query 34 independent formula, al ...OK
+NB: old immutable model after attachment query 34 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 34 production scores/order ...OK
+NB: old immutable model after attachment query 35 independent formula, al ...OK
+NB: old immutable model after attachment query 35 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 35 production scores/order ...OK
+NB: old immutable model after attachment query 36 independent formula, al ...OK
+NB: old immutable model after attachment query 36 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 36 production scores/order ...OK
+NB: old immutable model after attachment query 37 independent formula, al ...OK
+NB: old immutable model after attachment query 37 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 37 production scores/order ...OK
+NB: old immutable model after attachment query 38 independent formula, al ...OK
+NB: old immutable model after attachment query 38 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 38 production scores/order ...OK
+NB: old immutable model after attachment query 39 independent formula, al ...OK
+NB: old immutable model after attachment query 39 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 39 production scores/order ...OK
+NB: old immutable model after attachment query 40 independent formula, al ...OK
+NB: old immutable model after attachment query 40 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 40 production scores/order ...OK
+NB: old immutable model after attachment query 41 independent formula, al ...OK
+NB: old immutable model after attachment query 41 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 41 production scores/order ...OK
+NB: old immutable model after attachment query 42 independent formula, al ...OK
+NB: old immutable model after attachment query 42 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 42 production scores/order ...OK
+NB: old immutable model after attachment query 43 independent formula, al ...OK
+NB: old immutable model after attachment query 43 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 43 production scores/order ...OK
+NB: old immutable model after attachment query 44 independent formula, al ...OK
+NB: old immutable model after attachment query 44 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 44 production scores/order ...OK
+NB: old immutable model after attachment query 45 independent formula, al ...OK
+NB: old immutable model after attachment query 45 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 45 production scores/order ...OK
+NB: old immutable model after attachment query 46 independent formula, al ...OK
+NB: old immutable model after attachment query 46 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 46 production scores/order ...OK
+NB: old immutable model after attachment query 47 independent formula, al ...OK
+NB: old immutable model after attachment query 47 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 47 production scores/order ...OK
+NB: old immutable model after attachment query 48 independent formula, al ...OK
+NB: old immutable model after attachment query 48 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 48 production scores/order ...OK
+NB: old immutable model after attachment query 49 independent formula, al ...OK
+NB: old immutable model after attachment query 49 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 49 production scores/order ...OK
+NB: old immutable model after attachment query 50 independent formula, al ...OK
+NB: old immutable model after attachment query 50 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 50 production scores/order ...OK
+NB: old immutable model after attachment query 51 independent formula, al ...OK
+NB: old immutable model after attachment query 51 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 51 production scores/order ...OK
+NB: old immutable model after attachment query 52 independent formula, al ...OK
+NB: old immutable model after attachment query 52 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 52 production scores/order ...OK
+NB: old immutable model after attachment query 53 independent formula, al ...OK
+NB: old immutable model after attachment query 53 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 53 production scores/order ...OK
+NB: old immutable model after attachment query 54 independent formula, al ...OK
+NB: old immutable model after attachment query 54 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 54 production scores/order ...OK
+NB: old immutable model after attachment query 55 independent formula, al ...OK
+NB: old immutable model after attachment query 55 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 55 production scores/order ...OK
+NB: old immutable model after attachment query 56 independent formula, al ...OK
+NB: old immutable model after attachment query 56 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 56 production scores/order ...OK
+NB: old immutable model after attachment query 57 independent formula, al ...OK
+NB: old immutable model after attachment query 57 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 57 production scores/order ...OK
+NB: old immutable model after attachment query 58 independent formula, al ...OK
+NB: old immutable model after attachment query 58 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 58 production scores/order ...OK
+NB: old immutable model after attachment query 59 independent formula, al ...OK
+NB: old immutable model after attachment query 59 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 59 production scores/order ...OK
+NB: old immutable model after attachment query 60 independent formula, al ...OK
+NB: old immutable model after attachment query 60 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 60 production scores/order ...OK
+NB: old immutable model after attachment query 61 independent formula, al ...OK
+NB: old immutable model after attachment query 61 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 61 production scores/order ...OK
+NB: old immutable model after attachment query 62 independent formula, al ...OK
+NB: old immutable model after attachment query 62 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 62 production scores/order ...OK
+NB: old immutable model after attachment query 63 independent formula, al ...OK
+NB: old immutable model after attachment query 63 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 63 production scores/order ...OK
+NB: old immutable model after attachment query 64 independent formula, al ...OK
+NB: old immutable model after attachment query 64 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 64 production scores/order ...OK
+NB: old immutable model after attachment query 65 independent formula, al ...OK
+NB: old immutable model after attachment query 65 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 65 production scores/order ...OK
+NB: old immutable model after attachment query 66 independent formula, al ...OK
+NB: old immutable model after attachment query 66 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 66 production scores/order ...OK
+NB: old immutable model after attachment query 67 independent formula, al ...OK
+NB: old immutable model after attachment query 67 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 67 production scores/order ...OK
+NB: old immutable model after attachment query 68 independent formula, al ...OK
+NB: old immutable model after attachment query 68 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 68 production scores/order ...OK
+NB: old immutable model after attachment query 69 independent formula, al ...OK
+NB: old immutable model after attachment query 69 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 69 production scores/order ...OK
+NB: old immutable model after attachment query 70 independent formula, al ...OK
+NB: old immutable model after attachment query 70 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 70 production scores/order ...OK
+NB: old immutable model after attachment query 71 independent formula, al ...OK
+NB: old immutable model after attachment query 71 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 71 production scores/order ...OK
+NB: old immutable model after attachment query 72 independent formula, al ...OK
+NB: old immutable model after attachment query 72 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 72 production scores/order ...OK
+NB: old immutable model after attachment query 73 independent formula, al ...OK
+NB: old immutable model after attachment query 73 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 73 production scores/order ...OK
+NB: old immutable model after attachment query 74 independent formula, al ...OK
+NB: old immutable model after attachment query 74 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 74 production scores/order ...OK
+NB: old immutable model after attachment query 75 independent formula, al ...OK
+NB: old immutable model after attachment query 75 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 75 production scores/order ...OK
+NB: old immutable model after attachment query 76 independent formula, al ...OK
+NB: old immutable model after attachment query 76 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 76 production scores/order ...OK
+NB: old immutable model after attachment query 77 independent formula, al ...OK
+NB: old immutable model after attachment query 77 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 77 production scores/order ...OK
+NB: old immutable model after attachment query 78 independent formula, al ...OK
+NB: old immutable model after attachment query 78 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 78 production scores/order ...OK
+NB: old immutable model after attachment query 79 independent formula, al ...OK
+NB: old immutable model after attachment query 79 exact pre-hoist accumul ...OK
+NB: old immutable model after attachment query 79 production scores/order ...OK
+NB: repeated attachment retains exact baseline ...                           OK
+NB: duplicate delta input is union, not addition population ...              OK
+NB: duplicate delta input is union, not addition independent document fre ...OK
+NB: duplicate delta input is union, not addition independent sparse count ...OK
+NB: duplicate delta input is union, not addition query 0 independent form ...OK
+NB: duplicate delta input is union, not addition query 0 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 0 production score ...OK
+NB: duplicate delta input is union, not addition query 1 independent form ...OK
+NB: duplicate delta input is union, not addition query 1 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 1 production score ...OK
+NB: duplicate delta input is union, not addition query 2 independent form ...OK
+NB: duplicate delta input is union, not addition query 2 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 2 production score ...OK
+NB: duplicate delta input is union, not addition query 3 independent form ...OK
+NB: duplicate delta input is union, not addition query 3 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 3 production score ...OK
+NB: duplicate delta input is union, not addition query 4 independent form ...OK
+NB: duplicate delta input is union, not addition query 4 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 4 production score ...OK
+NB: duplicate delta input is union, not addition query 5 independent form ...OK
+NB: duplicate delta input is union, not addition query 5 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 5 production score ...OK
+NB: duplicate delta input is union, not addition query 6 independent form ...OK
+NB: duplicate delta input is union, not addition query 6 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 6 production score ...OK
+NB: duplicate delta input is union, not addition query 7 independent form ...OK
+NB: duplicate delta input is union, not addition query 7 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 7 production score ...OK
+NB: duplicate delta input is union, not addition query 8 independent form ...OK
+NB: duplicate delta input is union, not addition query 8 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 8 production score ...OK
+NB: duplicate delta input is union, not addition query 9 independent form ...OK
+NB: duplicate delta input is union, not addition query 9 exact pre-hoist  ...OK
+NB: duplicate delta input is union, not addition query 9 production score ...OK
+NB: duplicate delta input is union, not addition query 10 independent for ...OK
+NB: duplicate delta input is union, not addition query 10 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 10 production scor ...OK
+NB: duplicate delta input is union, not addition query 11 independent for ...OK
+NB: duplicate delta input is union, not addition query 11 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 11 production scor ...OK
+NB: duplicate delta input is union, not addition query 12 independent for ...OK
+NB: duplicate delta input is union, not addition query 12 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 12 production scor ...OK
+NB: duplicate delta input is union, not addition query 13 independent for ...OK
+NB: duplicate delta input is union, not addition query 13 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 13 production scor ...OK
+NB: duplicate delta input is union, not addition query 14 independent for ...OK
+NB: duplicate delta input is union, not addition query 14 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 14 production scor ...OK
+NB: duplicate delta input is union, not addition query 15 independent for ...OK
+NB: duplicate delta input is union, not addition query 15 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 15 production scor ...OK
+NB: duplicate delta input is union, not addition query 16 independent for ...OK
+NB: duplicate delta input is union, not addition query 16 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 16 production scor ...OK
+NB: duplicate delta input is union, not addition query 17 independent for ...OK
+NB: duplicate delta input is union, not addition query 17 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 17 production scor ...OK
+NB: duplicate delta input is union, not addition query 18 independent for ...OK
+NB: duplicate delta input is union, not addition query 18 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 18 production scor ...OK
+NB: duplicate delta input is union, not addition query 19 independent for ...OK
+NB: duplicate delta input is union, not addition query 19 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 19 production scor ...OK
+NB: duplicate delta input is union, not addition query 20 independent for ...OK
+NB: duplicate delta input is union, not addition query 20 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 20 production scor ...OK
+NB: duplicate delta input is union, not addition query 21 independent for ...OK
+NB: duplicate delta input is union, not addition query 21 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 21 production scor ...OK
+NB: duplicate delta input is union, not addition query 22 independent for ...OK
+NB: duplicate delta input is union, not addition query 22 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 22 production scor ...OK
+NB: duplicate delta input is union, not addition query 23 independent for ...OK
+NB: duplicate delta input is union, not addition query 23 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 23 production scor ...OK
+NB: duplicate delta input is union, not addition query 24 independent for ...OK
+NB: duplicate delta input is union, not addition query 24 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 24 production scor ...OK
+NB: duplicate delta input is union, not addition query 25 independent for ...OK
+NB: duplicate delta input is union, not addition query 25 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 25 production scor ...OK
+NB: duplicate delta input is union, not addition query 26 independent for ...OK
+NB: duplicate delta input is union, not addition query 26 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 26 production scor ...OK
+NB: duplicate delta input is union, not addition query 27 independent for ...OK
+NB: duplicate delta input is union, not addition query 27 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 27 production scor ...OK
+NB: duplicate delta input is union, not addition query 28 independent for ...OK
+NB: duplicate delta input is union, not addition query 28 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 28 production scor ...OK
+NB: duplicate delta input is union, not addition query 29 independent for ...OK
+NB: duplicate delta input is union, not addition query 29 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 29 production scor ...OK
+NB: duplicate delta input is union, not addition query 30 independent for ...OK
+NB: duplicate delta input is union, not addition query 30 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 30 production scor ...OK
+NB: duplicate delta input is union, not addition query 31 independent for ...OK
+NB: duplicate delta input is union, not addition query 31 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 31 production scor ...OK
+NB: duplicate delta input is union, not addition query 32 independent for ...OK
+NB: duplicate delta input is union, not addition query 32 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 32 production scor ...OK
+NB: duplicate delta input is union, not addition query 33 independent for ...OK
+NB: duplicate delta input is union, not addition query 33 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 33 production scor ...OK
+NB: duplicate delta input is union, not addition query 34 independent for ...OK
+NB: duplicate delta input is union, not addition query 34 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 34 production scor ...OK
+NB: duplicate delta input is union, not addition query 35 independent for ...OK
+NB: duplicate delta input is union, not addition query 35 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 35 production scor ...OK
+NB: duplicate delta input is union, not addition query 36 independent for ...OK
+NB: duplicate delta input is union, not addition query 36 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 36 production scor ...OK
+NB: duplicate delta input is union, not addition query 37 independent for ...OK
+NB: duplicate delta input is union, not addition query 37 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 37 production scor ...OK
+NB: duplicate delta input is union, not addition query 38 independent for ...OK
+NB: duplicate delta input is union, not addition query 38 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 38 production scor ...OK
+NB: duplicate delta input is union, not addition query 39 independent for ...OK
+NB: duplicate delta input is union, not addition query 39 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 39 production scor ...OK
+NB: duplicate delta input is union, not addition query 40 independent for ...OK
+NB: duplicate delta input is union, not addition query 40 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 40 production scor ...OK
+NB: duplicate delta input is union, not addition query 41 independent for ...OK
+NB: duplicate delta input is union, not addition query 41 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 41 production scor ...OK
+NB: duplicate delta input is union, not addition query 42 independent for ...OK
+NB: duplicate delta input is union, not addition query 42 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 42 production scor ...OK
+NB: duplicate delta input is union, not addition query 43 independent for ...OK
+NB: duplicate delta input is union, not addition query 43 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 43 production scor ...OK
+NB: duplicate delta input is union, not addition query 44 independent for ...OK
+NB: duplicate delta input is union, not addition query 44 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 44 production scor ...OK
+NB: duplicate delta input is union, not addition query 45 independent for ...OK
+NB: duplicate delta input is union, not addition query 45 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 45 production scor ...OK
+NB: duplicate delta input is union, not addition query 46 independent for ...OK
+NB: duplicate delta input is union, not addition query 46 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 46 production scor ...OK
+NB: duplicate delta input is union, not addition query 47 independent for ...OK
+NB: duplicate delta input is union, not addition query 47 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 47 production scor ...OK
+NB: duplicate delta input is union, not addition query 48 independent for ...OK
+NB: duplicate delta input is union, not addition query 48 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 48 production scor ...OK
+NB: duplicate delta input is union, not addition query 49 independent for ...OK
+NB: duplicate delta input is union, not addition query 49 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 49 production scor ...OK
+NB: duplicate delta input is union, not addition query 50 independent for ...OK
+NB: duplicate delta input is union, not addition query 50 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 50 production scor ...OK
+NB: duplicate delta input is union, not addition query 51 independent for ...OK
+NB: duplicate delta input is union, not addition query 51 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 51 production scor ...OK
+NB: duplicate delta input is union, not addition query 52 independent for ...OK
+NB: duplicate delta input is union, not addition query 52 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 52 production scor ...OK
+NB: duplicate delta input is union, not addition query 53 independent for ...OK
+NB: duplicate delta input is union, not addition query 53 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 53 production scor ...OK
+NB: duplicate delta input is union, not addition query 54 independent for ...OK
+NB: duplicate delta input is union, not addition query 54 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 54 production scor ...OK
+NB: duplicate delta input is union, not addition query 55 independent for ...OK
+NB: duplicate delta input is union, not addition query 55 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 55 production scor ...OK
+NB: duplicate delta input is union, not addition query 56 independent for ...OK
+NB: duplicate delta input is union, not addition query 56 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 56 production scor ...OK
+NB: duplicate delta input is union, not addition query 57 independent for ...OK
+NB: duplicate delta input is union, not addition query 57 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 57 production scor ...OK
+NB: duplicate delta input is union, not addition query 58 independent for ...OK
+NB: duplicate delta input is union, not addition query 58 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 58 production scor ...OK
+NB: duplicate delta input is union, not addition query 59 independent for ...OK
+NB: duplicate delta input is union, not addition query 59 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 59 production scor ...OK
+NB: duplicate delta input is union, not addition query 60 independent for ...OK
+NB: duplicate delta input is union, not addition query 60 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 60 production scor ...OK
+NB: duplicate delta input is union, not addition query 61 independent for ...OK
+NB: duplicate delta input is union, not addition query 61 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 61 production scor ...OK
+NB: duplicate delta input is union, not addition query 62 independent for ...OK
+NB: duplicate delta input is union, not addition query 62 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 62 production scor ...OK
+NB: duplicate delta input is union, not addition query 63 independent for ...OK
+NB: duplicate delta input is union, not addition query 63 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 63 production scor ...OK
+NB: duplicate delta input is union, not addition query 64 independent for ...OK
+NB: duplicate delta input is union, not addition query 64 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 64 production scor ...OK
+NB: duplicate delta input is union, not addition query 65 independent for ...OK
+NB: duplicate delta input is union, not addition query 65 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 65 production scor ...OK
+NB: duplicate delta input is union, not addition query 66 independent for ...OK
+NB: duplicate delta input is union, not addition query 66 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 66 production scor ...OK
+NB: duplicate delta input is union, not addition query 67 independent for ...OK
+NB: duplicate delta input is union, not addition query 67 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 67 production scor ...OK
+NB: duplicate delta input is union, not addition query 68 independent for ...OK
+NB: duplicate delta input is union, not addition query 68 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 68 production scor ...OK
+NB: duplicate delta input is union, not addition query 69 independent for ...OK
+NB: duplicate delta input is union, not addition query 69 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 69 production scor ...OK
+NB: duplicate delta input is union, not addition query 70 independent for ...OK
+NB: duplicate delta input is union, not addition query 70 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 70 production scor ...OK
+NB: duplicate delta input is union, not addition query 71 independent for ...OK
+NB: duplicate delta input is union, not addition query 71 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 71 production scor ...OK
+NB: duplicate delta input is union, not addition query 72 independent for ...OK
+NB: duplicate delta input is union, not addition query 72 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 72 production scor ...OK
+NB: duplicate delta input is union, not addition query 73 independent for ...OK
+NB: duplicate delta input is union, not addition query 73 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 73 production scor ...OK
+NB: duplicate delta input is union, not addition query 74 independent for ...OK
+NB: duplicate delta input is union, not addition query 74 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 74 production scor ...OK
+NB: duplicate delta input is union, not addition query 75 independent for ...OK
+NB: duplicate delta input is union, not addition query 75 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 75 production scor ...OK
+NB: duplicate delta input is union, not addition query 76 independent for ...OK
+NB: duplicate delta input is union, not addition query 76 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 76 production scor ...OK
+NB: duplicate delta input is union, not addition query 77 independent for ...OK
+NB: duplicate delta input is union, not addition query 77 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 77 production scor ...OK
+NB: duplicate delta input is union, not addition query 78 independent for ...OK
+NB: duplicate delta input is union, not addition query 78 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 78 production scor ...OK
+NB: duplicate delta input is union, not addition query 79 independent for ...OK
+NB: duplicate delta input is union, not addition query 79 exact pre-hoist ...OK
+NB: duplicate delta input is union, not addition query 79 production scor ...OK
+NB: empty attachment shares baseline ...                                     OK
+NB: empty attachment population ...                                          OK
+NB: empty attachment independent document frequencies ...                    OK
+NB: empty attachment independent sparse counts (including zeros) ...         OK
+NB: empty attachment query 0 independent formula, all five parts ...         OK
+NB: empty attachment query 0 exact pre-hoist accumulator oracle ...          OK
+NB: empty attachment query 0 production scores/order/duplicate pool ...      OK
+NB: empty attachment query 1 independent formula, all five parts ...         OK
+NB: empty attachment query 1 exact pre-hoist accumulator oracle ...          OK
+NB: empty attachment query 1 production scores/order/duplicate pool ...      OK
+NB: zero IDF population ...                                                  OK
+NB: zero IDF independent document frequencies ...                            OK
+NB: zero IDF independent sparse counts (including zeros) ...                 OK
+NB: zero IDF query 0 independent formula, all five parts ...                 OK
+NB: zero IDF query 0 exact pre-hoist accumulator oracle ...                  OK
+NB: zero IDF query 0 production scores/order/duplicate pool ...              OK
+NB: zero IDF query 1 independent formula, all five parts ...                 OK
+NB: zero IDF query 1 exact pre-hoist accumulator oracle ...                  OK
+NB: zero IDF query 1 production scores/order/duplicate pool ...              OK
+NB: zero IDF query 2 independent formula, all five parts ...                 OK
+NB: zero IDF query 2 exact pre-hoist accumulator oracle ...                  OK
+NB: zero IDF query 2 production scores/order/duplicate pool ...              OK
+NB: zero IDF query 3 independent formula, all five parts ...                 OK
+NB: zero IDF query 3 exact pre-hoist accumulator oracle ...                  OK
+NB: zero IDF query 3 production scores/order/duplicate pool ...              OK
+NB: ubiquitous feature contributes no likelihood terms ...                   OK
+NB: document-only dynamic IDF population ...                                 OK
+NB: document-only dynamic IDF independent document frequencies ...           OK
+NB: document-only dynamic IDF independent sparse counts (including zeros) ...OK
+NB: document-only dynamic IDF query 0 independent formula, all five parts ...OK
+NB: document-only dynamic IDF query 0 exact pre-hoist accumulator oracle ... OK
+NB: document-only dynamic IDF query 0 production scores/order/duplicate p ...OK
+NB: document-only dynamic IDF query 1 independent formula, all five parts ...OK
+NB: document-only dynamic IDF query 1 exact pre-hoist accumulator oracle ... OK
+NB: document-only dynamic IDF query 1 production scores/order/duplicate p ...OK
+NB: document-only dynamic IDF query 2 independent formula, all five parts ...OK
+NB: document-only dynamic IDF query 2 exact pre-hoist accumulator oracle ... OK
+NB: document-only dynamic IDF query 2 production scores/order/duplicate p ...OK
+NB: document-only attachment retains row and baseline ...                    OK
+NB: before new-feature evidence literal rank ...                             OK
+NB: after new-feature evidence literal rank ...                              OK
+NB: single-use incremental flip population ...                               OK
+NB: single-use incremental flip independent document frequencies ...         OK
+NB: single-use incremental flip independent sparse counts (including zero ...OK
+NB: single-use incremental flip query 0 independent formula, all five par ...OK
+NB: single-use incremental flip query 0 exact pre-hoist accumulator oracl ...OK
+NB: single-use incremental flip query 0 production scores/order/duplicate ...OK
+NB: single-use incremental flip query 1 independent formula, all five par ...OK
+NB: single-use incremental flip query 1 exact pre-hoist accumulator oracl ...OK
+NB: single-use incremental flip query 1 production scores/order/duplicate ...OK
+NB: single-use incremental flip query 2 independent formula, all five par ...OK
+NB: single-use incremental flip query 2 exact pre-hoist accumulator oracl ...OK
+NB: single-use incremental flip query 2 production scores/order/duplicate ...OK
+NB: single-use incremental flip query 3 independent formula, all five par ...OK
+NB: single-use incremental flip query 3 exact pre-hoist accumulator oracl ...OK
+NB: single-use incremental flip query 3 production scores/order/duplicate ...OK
+NB: count-one negative contributes zero ...                                  OK
+NB: rank flip retained baseline ...                                          OK
+NB: empty population/candidate/count tables population ...                   OK
+NB: empty population/candidate/count tables independent document frequenc ...OK
+NB: empty population/candidate/count tables independent sparse counts (in ...OK
+NB: empty population/candidate/count tables query 0 independent formula,  ...OK
+NB: empty population/candidate/count tables query 0 exact pre-hoist accum ...OK
+NB: empty population/candidate/count tables query 0 production scores/ord ...OK
+NB: empty population/candidate/count tables query 1 independent formula,  ...OK
+NB: empty population/candidate/count tables query 1 exact pre-hoist accum ...OK
+NB: empty population/candidate/count tables query 1 production scores/ord ...OK
+NB: empty population/candidate/count tables query 2 independent formula,  ...OK
+NB: empty population/candidate/count tables query 2 exact pre-hoist accum ...OK
+NB: empty population/candidate/count tables query 2 production scores/ord ...OK
+NB: empty candidate universe literal rank ...                                OK
+NB: empty learned document counts in population ...                          OK
+NB: document-only update shares empty baseline ...                           OK
+NB: same context reuses immutable delta ...                                  OK
+NB: aggregated counts match replay with alias/unknown ...                    OK
+NB: distinct saved binding identities ...                                    OK
+NB: anonymous and saved aliases are separate documents ...                   OK
+NB: alias premises target admitted candidate once ...                        OK
+NB: attachment keeps baseline ...                                            OK
+NB: duplicate evidence is not retrained ...                                  OK
+NB: reset restores baseline counts ...                                       OK
+NB: incompatible evidence stays inactive ...                                 OK
+NB: recontexted counts match replay ...                                      OK
+NB: mismatched captured theorem is rejected ...                              OK
+NB: baseline duplicate counts match replay ...                               OK
+NB: saved baseline proof is not counted twice ...                            OK
+NB: anonymous proof of saved statement adds a use ...                        OK
+NB: cross-run heap ties and duplicate names literal rank ...                 OK
+NB: run/merge ties at boundary literal rank ...                              OK
+NB: reverse caller tie order literal rank ...                                OK
+NB: distinct scores and identical A/T rows literal rank ...                  OK
+NB: tied capacity truncation literal rank ...                                OK
+hhMePo keeps all Isabelle defaults in its fudge record ...                   OK
+hhMePo type variables match arbitrary instances ...                          OK
+hhMePo concrete type matching is structural ...                              OK
+hhMePo match_ptype ignores order in the I direction ...                      OK
+hhMePo match_ptype distinguishes the swap direction ...                      OK
+hhMePo match_ptype accepts a shorter instance list only ...                  OK
+hhMePo extracts polymorphic constant type arguments ...                      OK
+hhMePo adds one collision-free theory pseudo-constant ...                    OK
+hhMePo strips the complete formula skeleton ...                              OK
+hhMePo traverses restricted quantifier predicates and bodies ...             OK
+hhMePo skips set constants but traverses their arguments ...                 OK
+hhMePo records unapplied abstractions ...                                    OK
+hhMePo suppresses an equality RHS abstraction ...                            OK
+hhMePo raw frequency counts repeated function occurrences ...                OK
+hhMePo raw frequency counts repeated arguments ...                           OK
+hhMePo raw frequency retains conjunction ...                                 OK
+hhMePo raw frequency retains polymorphic equality ...                        OK
+hhMePo raw frequency counts each fact's theory once ...                      OK
+hhMePo frequency matching sums polymorphic instances ...                     OK
+hhMePo frequency matching keeps concrete instances distinct ...              OK
+hhMePo absent frequencies are total and zero ...                             OK
+hhMePo raw frequencies ignore binders and abs pseudo-constants ...           OK
+hhMePo relevant rarity weight is verbatim ...                                OK
+hhMePo irrelevant frequency and order curve is verbatim ...                  OK
+hhMePo applies free and chained multipliers in fact_weight ...               OK
+hhMePo uses fixed abstraction and theory weights ...                         OK
+hhMePo simp status shadows the local stature bonus ...                       OK
+hhMePo accepts all perfect and at most twelve imperfect facts ...            OK
+hhMePo purges only sub-0.001 hopeless facts at iteration five ...            OK
+hhMePo retries an empty first iteration at half threshold ...                OK
+hhMePo falls back from a constant-free goal to local facts ...               OK
+hhMePo adds assumptions to the goal and chained tables ...                   OK
+hhMePo invalidates cached weights for newly relevant constants ...           OK
+hhMePo keeps duplicate-thmid candidate payloads distinct ...                 OK
+hhMePo full loop reaches iteration-five hopeless purging ...                 OK
+hhMePo optimized scorer preserves empty and nonpositive bounds ...           OK
+hhMePo optimized scorer matches literal iteration on fixtures ...            OK
+hhMePo context restriction preserves requested pool order ...                OK
+hhMePo sparse relevance matches original typed loop exactly ...              OK
+hhMePo inserts set and arity-extensionality facts at index 45 ...            OK
+selector kernel repair fixtures complete

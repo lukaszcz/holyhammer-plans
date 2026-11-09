@@ -1,0 +1,358 @@
+diff --git a/src/holyhammer/hhMash.sml b/src/holyhammer/hhMash.sml
+index f8bf292c1a..e855ebe3d6 100644
+--- a/src/holyhammer/hhMash.sml
++++ b/src/holyhammer/hhMash.sml
+@@ -96,7 +96,7 @@ fun mesh_with weight ({keys, ...} : context) {n, mepo, mash, unknown} =
+         SOME conclusion => hhMesh.Conclusion conclusion
+       | NONE => hhMesh.Name name
+   in
+-    hhMesh.mesh_facts_keyed key n
++    hhMesh.mesh_facts_keyed_pure key n
+       [(0.5, (hhMesh.weight_facts weight mepo, [])),
+        (0.5, (hhMesh.weight_facts weight mash, unknown))]
+   end
+diff --git a/src/holyhammer/hhMePo.sml b/src/holyhammer/hhMePo.sml
+index 862d9830f4..09975b1b91 100644
+--- a/src/holyhammer/hhMePo.sml
++++ b/src/holyhammer/hhMePo.sml
+@@ -1023,11 +1023,20 @@ fun mepo_rank (context as {facts, weights, weights_by_name, ...} : context)
+           in if Real.isFinite result then result else 0.0 end
+         else 0.0
+       end
++    (* Without a relevant feature the original sum unconditionally returns
++       zero. Its reads and arithmetic are pure; avoid summing irrelevant
++       weights for these facts. Eligible facts keep the exact old sum. *)
++    fun eligible_score (fact : cached_fact) =
++      if List.exists (fn (i, _) => Array.sub (status, i) = 1) (#indices fact)
++      then score fact else 0.0
+     fun prepare rel _ =
+       (if !initialized then () else
+-         (Vector.appi (fn (i, _) => update_status rel i) weights;
++         (dfoldl (fn (name, _, ()) =>
++            case Redblackmap.peek (weights_by_name, name) of
++                NONE => ()
++              | SOME indices => List.app (update_status rel) indices) () rel;
+           initialized := true);
+-       score)
++       eligible_score)
+     fun prepare_dirty old new =
+       let
+         val stamp = !generation + 1
+diff --git a/src/holyhammer/hhMesh.sig b/src/holyhammer/hhMesh.sig
+index 90a95fbf35..8138b05235 100644
+--- a/src/holyhammer/hhMesh.sig
++++ b/src/holyhammer/hhMesh.sig
+@@ -32,6 +32,9 @@ sig
+   (* key equality must be exactly the intended equivalence relation. *)
+   val mesh_facts_keyed : (string -> key) -> int -> mesh_channel list ->
+     string list
++  (* Total, pure keys only; request-local candidate cells and key reuse. *)
++  val mesh_facts_keyed_pure : (string -> key) -> int -> mesh_channel list ->
++    string list
+   val merge_mash_channels_keyed : (string -> key) ->
+     {max_facts : int, suggestions : string list, facts : string list,
+      chained : string list, unknown : string list} ->
+diff --git a/src/holyhammer/hhMesh.sml b/src/holyhammer/hhMesh.sml
+index b30a80b576..31e62cebe9 100644
+--- a/src/holyhammer/hhMesh.sml
++++ b/src/holyhammer/hhMesh.sml
+@@ -155,6 +155,60 @@ fun mesh_facts_keyed key max_facts channels =
+   in map #3 (take max_facts (Listsort.sort compare
+     (Portable.mapi score candidates))) end
+ 
++(* Pure total keys permit one request-local canonical key per name. Only
++   candidate cells need retaining: selected tails still contribute, and all
++   means and per-channel arithmetic retain their original evaluation order. *)
++fun mesh_facts_keyed_pure key max_facts channels =
++  if length channels < 2 orelse max_facts <= 0 then
++    mesh_facts_keyed key max_facts channels
++  else
++    let
++      val memo = ref (Redblackmap.mkDict String.compare)
++      fun canonical name = case Redblackmap.peek (!memo, name) of
++          SOME k => k
++        | NONE => let val k = key name in
++            memo := Redblackmap.insert (!memo, name, k); k end
++      val empty = Redblackmap.mkDict key_compare
++      fun add ((_, (selected, _)), (seen, candidates, count)) =
++        foldl (fn ((name, _), (seen, candidates, count)) =>
++          let val k = canonical name in
++            case Redblackmap.peek (seen, k) of
++                SOME _ => (seen, candidates, count)
++              | NONE => (Redblackmap.insert (seen, k, count),
++                  (name, count) :: candidates, count + 1)
++          end) (seen, candidates, count) (take max_facts selected)
++      val (indices, candidates, count) = foldl add (empty, [], 0) channels
++      fun prepare (weight, (selected, unknown)) =
++        let
++          val mean = average (map #2 (take max_facts selected))
++          val scores = Array.array (count, NONE : real option)
++          val abstains = Array.array (count, false)
++          fun select (name, value) =
++            case Redblackmap.peek (indices, canonical name) of
++                NONE => ()
++              | SOME i => (case Array.sub (scores, i) of
++                  SOME _ => ()
++                | NONE => Array.update (scores, i, SOME (value / mean)))
++          fun abstain name =
++            case Redblackmap.peek (indices, key name) of
++                NONE => ()
++              | SOME i => Array.update (abstains, i, true)
++          val _ = List.app select selected
++          val _ = List.app abstain unknown
++        in (weight, scores, abstains) end
++      val prepared = map prepare channels
++      fun contribution i (weight, scores, abstains) =
++        case Array.sub (scores, i) of
++            SOME value => SOME (weight * value)
++          | NONE => if Array.sub (abstains, i) then NONE else SOME 0.0
++      fun score order (name, i) =
++        (scaled_average (List.mapPartial (contribution i) prepared),
++         order, name)
++      fun compare ((x, i, _), (y, j, _)) =
++        case Int.compare (y, x) of EQUAL => Int.compare (i, j) | order => order
++    in map #3 (take max_facts (Listsort.sort compare
++         (Portable.mapi score candidates))) end
++
+ fun mesh_facts max_facts channels = mesh_facts_keyed Name
+   max_facts channels
+ 
+@@ -194,7 +248,7 @@ fun merge_mash_channels_keyed key =
+ fun merge_mash_channels_keyed_pure_with weight key
+     (parameters as {max_facts, suggestions, unknown, ...}) =
+   if not (null unknown) orelse max_facts <= 0 then
+-    merge_channels_with weight (mesh_facts_keyed key)
++    merge_channels_with weight (mesh_facts_keyed_pure key)
+       (fn (a, b) => key_compare (key a, key b) = EQUAL) parameters
+   else
+     let
+diff --git a/src/holyhammer/hhMeshSelftest.sml b/src/holyhammer/hhMeshSelftest.sml
+index c4d37e32f2..3dd294fc9b 100644
+--- a/src/holyhammer/hhMeshSelftest.sml
++++ b/src/holyhammer/hhMeshSelftest.sml
+@@ -232,6 +232,45 @@ let
+       (oracle (op =) n channels) (M.mesh_facts n channels))
+       [~3, 0, 1, 2, 3, 9]) bounded
+ 
++  fun blend_outcome blend n channels =
++    case Exn.capture (fn () => blend keyed n channels) () of
++        Exn.Res names => (SOME names, "")
++      | Exn.Exn error => (NONE, General.exnName error)
++  val exceptional_channels =
++    [[(0.5, ([("a", 1.0), ("b", ~1.0)], [])),
++      (0.5, ([("c", 1.0)], ["alias-a"]))],
++     [(1.0, ([("a", Real.posInf)], [])), (0.0, ([], []))],
++     [(1.0, ([("a", Real.maxFinite), ("b", Real.maxFinite)], [])),
++      (1.0, ([("alias-a", 1.0)], []))]]
++  val _ = check "pure keyed blend retains nonfinite and exception outcomes"
++    (List.all (fn channels => List.all (fn n =>
++      blend_outcome M.mesh_facts_keyed_pure n channels =
++        blend_outcome M.mesh_facts_keyed n channels) [~1, 0, 1, 2, 7])
++      exceptional_channels)
++
++  val blend_names = Vector.fromList
++    ["a", "alias-a", "b", "alias-b", "c", "d", "missing"]
++  fun generated_channels seed = List.tabulate (seed mod 5, fn channel =>
++    (Real.fromInt ((seed + channel) mod 4) / 3.0,
++     (List.tabulate ((seed * 7 + channel * 3) mod 19, fn i =>
++        (Vector.sub (blend_names, (seed + channel * 3 + i * i) mod 7),
++         Real.fromInt (1 + (seed * 3 + channel + i) mod 13))),
++      List.tabulate ((seed + channel) mod 9, fn i =>
++        Vector.sub (blend_names, (seed + i * 3) mod 7)))))
++  val _ = check "pure keyed blend matches independent relational oracle"
++    (List.all (fn seed => List.all (fn n =>
++      let val channels = generated_channels seed in
++        M.mesh_facts_keyed_pure keyed n channels =
++          oracle equivalent n channels andalso
++        M.mesh_facts_keyed_pure termkey n channels =
++          oracle term_equivalent n channels
++      end) [~2, 0, 1, 2, 4, 9, 21]) (List.tabulate (90, fn i => i)))
++  val _ = List.app (fn n => List.app (fn channels =>
++    equal "pure keyed blend retains complete-tail and signed-score behavior"
++      (oracle equivalent n channels)
++      (M.mesh_facts_keyed_pure keyed n channels)) bounded)
++    [~3, 0, 1, 2, 3, 9]
++
+   (* Conceptual facts carry hypotheses, but the injected projection exposes
+      conclusions only. This is deliberately NOT whole-theorem identity. *)
+   val p = mk_var ("p", Type.bool)
+@@ -260,6 +299,17 @@ let
+   val aliases : M.mesh_channel list =
+     [(0.5, ([("same", 1.0), ("left", 0.5)], [])),
+      (0.5, ([("different_hyp", 1.0), ("right", 0.5)], []))]
++  fun conclusion_key name = case conclusion name of
++      SOME term => M.Conclusion term | NONE => M.Name name
++  val _ = check "pure keyed blend preserves alpha aliases and abstentions"
++    (List.all (fn n => List.all (fn channels =>
++      M.mesh_facts_keyed_pure conclusion_key n channels = oracle eq n channels)
++      [aliases,
++       [(0.5, ([("alpha", 1.0)], [])),
++        (0.5, ([("other", 1.0)], ["alpha_alias"]))],
++       [(0.5, ([("same", 1.0), ("different_hyp", 8.0)], [])),
++        (0.5, ([("other", 1.0), ("alpha", 2.0)], ["missing"]))]])
++      [~1, 0, 1, 2, 5])
+   val _ = equal "legacy proposition alias literal"
+     ["same", "right", "left"] (M.mesh_facts_by eq 3 aliases)
+   val _ = equal "independent conclusion-only alias oracle"
+diff --git a/src/holyhammer/hhNB.sml b/src/holyhammer/hhNB.sml
+index 9c0e56d3ee..09faddb3ba 100644
+--- a/src/holyhammer/hhNB.sml
++++ b/src/holyhammer/hhNB.sml
+@@ -1067,7 +1067,11 @@ fun prepare (Model {df, population, ...}) goal =
+    accumulator's exact operation and order, including floating-point ties. *)
+ fun query (model as Model {rows, weighted_negative, ...}) goal =
+   let
+-    val prepared = prepare model goal
++    (* These products depend only on the prepared query, not the row.
++       Keep the original left-associated expressions and accumulator order. *)
++    val prepared = map (fn (f, w, idf) =>
++      let val weighted = w * idf
++      in (f, weighted, weighted * ~18.0) end) (prepare model goal)
+     fun score finish i =
+       let
+         val {row = {frequencies = {keys, ...}, ...}, positive, prior, ...} =
+@@ -1078,13 +1082,13 @@ fun query (model as Model {rows, weighted_negative, ...}) goal =
+               if j = size then finish prior pos absent (0.2 * neg)
+               else loop ([], j + 1, pos, absent,
+                          neg + RealVector.sub (negative_cells, j))
+-          | loop (rest as (f, w, idf) :: tail, j, pos, absent, neg) =
++          | loop (rest as (f, weighted, missing) :: tail, j, pos, absent, neg) =
+               if j = size then
+-                loop (tail, j, pos, absent + w * idf * ~18.0, neg)
++                loop (tail, j, pos, absent + missing, neg)
+               else case Int.compare (f, Vector.sub (keys, j)) of
+-                  LESS => loop (tail, j, pos, absent + w * idf * ~18.0, neg)
++                  LESS => loop (tail, j, pos, absent + missing, neg)
+                 | EQUAL => loop (tail, j + 1,
+-                    pos + w * idf * RealVector.sub (positive, j), absent, neg)
++                    pos + weighted * RealVector.sub (positive, j), absent, neg)
+                 | GREATER => loop (rest, j + 1, pos, absent,
+                     neg + RealVector.sub (negative_cells, j))
+       in loop (prepared, 0, 0.0, 0.0, 0.0) end
+diff --git a/src/holyhammer/hhNBSelftest.sml b/src/holyhammer/hhNBSelftest.sml
+index b57f7a081d..bc313ed895 100644
+--- a/src/holyhammer/hhNBSelftest.sml
++++ b/src/holyhammer/hhNBSelftest.sml
+@@ -94,6 +94,46 @@ fun formula ({population, df, rows} : oracle) query name =
+            negative = negative, total = prior + positive + absent + negative}
+            : N.score_parts option end
+ 
++(* Exact pre-hoist arithmetic, expressed as independent relational folds.
++   Each accumulator visits its ascending feature subsequence; no production
++   query preparation, merge, row scorer, or ranking helper is used. *)
++fun legacy_formula ({population, df, rows} : oracle) query name =
++  case lookup name rows of NONE => NONE
++    | SOME ({total, frequencies} : N.counts) =>
++      let
++        val t = Real.fromInt total
++        fun idf f = Math.ln (Real.fromInt population) -
++          Math.ln (Real.fromInt (valOf (lookup f df)))
++        fun query_weight f =
++          case List.filter (fn (g, _) => f = g) query of
++              [] => NONE
++            | (_, first) :: rest => SOME
++                (foldl (fn ((_, w), sum) => sum + w) first rest)
++        val prepared = List.mapPartial (fn (f, _) =>
++          Option.map (fn w => (f, w)) (query_weight f)) df
++        val positive = foldl (fn ((f, w), sum) =>
++          case lookup f frequencies of NONE => sum
++            | SOME count => sum + w * idf f *
++                Math.ln (5.0 * Real.fromInt count / t)) 0.0 prepared
++        val absent = foldl (fn ((f, w), sum) =>
++          if Option.isSome (lookup f frequencies) then sum
++          else sum + w * idf f * ~18.0) 0.0 prepared
++        val negative = 0.2 * foldl (fn ((f, count), sum) =>
++          if Option.isSome (query_weight f) then sum else
++            sum + idf f * Math.ln
++              (1.0 - Real.fromInt (count - 1) / t)) 0.0 frequencies
++        val prior = 30.0 * Math.ln t
++      in SOME {prior = prior, positive = positive, absent = absent,
++           negative = negative, total = prior + positive + absent + negative}
++           : N.score_parts option end
++
++fun exact_real (x, y) = Real.== (x, y) orelse
++  (Real.isNan x andalso Real.isNan y)
++fun exact_parts (a : N.score_parts, b : N.score_parts) =
++  ListPair.allEq exact_real
++    ([#prior a, #positive a, #absent a, #negative a, #total a],
++     [#prior b, #positive b, #absent b, #negative b, #total b])
++
+ fun close x y = Real.isFinite x andalso Real.isFinite y andalso
+   Real.abs (x - y) <= 1.0E~10 * Real.max (1.0, Real.abs x)
+ fun close_parts (a : N.score_parts, b : N.score_parts) =
+@@ -147,6 +187,11 @@ let
+               of (SOME a, SOME b) => close_parts (a, b) | _ => false) names
+              andalso not (Option.isSome
+                (N.score_parts model query "missing")));
++          check (label ^ " exact pre-hoist accumulator oracle")
++            (List.all (fn name =>
++              case (legacy_formula oracle query name,
++                    N.score_parts model query name) of
++                  (SOME a, SOME b) => exact_parts (a, b) | _ => false) names);
+           check (label ^ " production scores/order/duplicate pool")
+             (ListPair.allEq (fn ((a, x), (b, y)) => a = b andalso close x y)
+               (wanted, actual))
+@@ -177,6 +222,19 @@ let
+     [(1, 0.0)], [(1, 1.0), (1, ~1.0)], [(1, ~2.0), (4, 0.25)],
+     [(777, 100.0)], [(3, 0.5), (1, 0.25), (3, 1.5), (1, 0.75)],
+     [(5, 1.0)], [(2, 0.0), (5, 0.0)]]
++  val generated_queries = List.tabulate (70, fn seed =>
++    List.tabulate (seed mod 13, fn i =>
++      ((seed + i * 3) mod 7,
++       Real.fromInt ((seed * 5 + i * 7) mod 19 - 9) / 4.0)))
++  val queries = queries @ generated_queries
++  val _ = check "nonfinite products retain prior branch behavior"
++    (List.all (fn query => List.all (fn name =>
++      case (legacy_formula (batch_oracle base) query name,
++            N.score_parts initial query name) of
++          (SOME a, SOME b) => exact_parts (a, b) | _ => false) names)
++      [[(1, Real.posInf)], [(1, Real.negInf), (4, 0.0)],
++       [(1, Real.posInf), (1, Real.negInf)],
++       [(777, Real.posInf)], [(1, Real.maxFinite), (4, Real.maxFinite)]])
+   val _ = equal "admission order" names (N.names baseline)
+   val _ = verify "baseline" base initial queries
+   (* Compare the canonical baseline pool to a distinct but equal list.  The
+diff --git a/src/holyhammer/selftest.sml b/src/holyhammer/selftest.sml
+index 4ca10a054b..5cca4f795a 100644
+--- a/src/holyhammer/selftest.sml
++++ b/src/holyhammer/selftest.sml
+@@ -13877,6 +13877,39 @@ fun test_hhMePo_loop_thresholds_and_goal_context () =
+ 
+ val _ = run_primary test_hhMePo_loop_thresholds_and_goal_context
+ 
++fun test_hhMePo_sparse_relevance_oracle () =
++  let
++    val a = Type.mk_vartype "'a"
++    val types = [Type.bool, a, Type.mk_type ("fun", [a, a]),
++      Type.mk_type ("fun", [Type.bool, Type.bool])]
++    fun proposition seed =
++      let
++        val ty = List.nth (types, seed mod length types)
++        val x = Term.mk_var ("typed_x_" ^ Int.toString (seed mod 7), ty)
++        val f = Term.mk_var ("typed_f_" ^ Int.toString (seed mod 5),
++          Type.mk_type ("fun", [ty, ty]))
++      in boolSyntax.mk_eq (Term.mk_comb (f, x), x) end
++    fun fixture seed =
++      let val facts = List.tabulate (37, fn i =>
++        mepo_fixture ("FixtureTheory.row" ^ Int.toString (i mod 29))
++          (if i mod 3 = 0 then "Fixture" else "Other")
++          (if i mod 4 = 0 then proposition (i + seed) else
++             boolSyntax.mk_conj (proposition (i + seed),
++               proposition (seed * 7 + i * 3)))
++          (if i mod 5 = 0 then mepo_local_stature else mepo_plain_stature))
++          val context = mepo_context "Fixture" facts
++          val goals = [( [], proposition seed),
++            ([proposition (seed + 3)], proposition (seed + 8)),
++            ([], boolSyntax.T)]
++      in List.all (fn goal => List.all (fn n =>
++        hhMePo.mepo_rank context goal n =
++          hhMePo.mepo_rank_with_fudge hhMePo.default_fudge context goal n)
++        [~1, 0, 1, 5, 17, 50]) goals end
++  in expect "hhMePo sparse relevance matches original typed loop exactly"
++    (List.all fixture (List.tabulate (16, fn i => i))) end
++
++val _ = run_primary test_hhMePo_sparse_relevance_oracle
++
+ fun test_hhMePo_special_facts () =
+   let
+     val p = Term.mk_var ("mepo_special_p", Type.bool)
