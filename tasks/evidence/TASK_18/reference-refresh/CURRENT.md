@@ -16,17 +16,22 @@ No GC test, weak ownership or Eager/ABA/revocation policy was removed.
 The exact RTS fault instruction is not claimed. The worktree and branch are
 removed after 255-file read-only same-inode retention and owned-stage cleanup.
 
-Normal008 reuses only the five proven unaffected tools. Its four affected
-HOL/heap rebuilds pass, and ordinary integration is running under the fixed
-runtime. [Binding review](../normal-workflow-008/BOUND-REVIEW.md) checks all
-107 input pins, 20 predecessor records, five runtime entry identities, and
-ten fresh declared phases. The integration3600s bound is functional only;
-all final performance limits remain unchanged. Earlier application passes
-remain historical until this current chain completes.
+Normal008 passes all ten fresh phases and reuses five unaffected tools,
+covering the fifteen required phases at `c8bad7f912`. Integration, codec400,
+captured setup51, documented REPL28, public restart33 and real E/Metis proof
+all pass. The frozen normal closure is retained at lifecycle
+`.agent-files/task18-normal-workflow-008/NORMAL-CLOSURE.json`, SHA256
+`aca7c03e2ce83de6abc0ac6da64cc6105bbd2c970a55d80ce1752e780290f6f4`.
+Independent [execution review](../normal-workflow-008/EXECUTION-REVIEW.md)
+closes with no remaining findings; the earlier
+[binding review](../normal-workflow-008/BOUND-REVIEW.md) remains applicable.
+The native lane is released for corrected prefix preparation. The functional
+integration3600s bound changes no performance limit. Full fresh-reference
+performance acceptance remains open.
 
 Changing QUse invalidates one of the four prefix frontend preimages.
 The existing generator has prepared prefix002: of13 regenerated files,
-only corrected QUse changes. Actual prefix builds wait for normal008.
+only corrected QUse changes. Actual prefix builds now follow accepted normal008.
 The final57 thin renderer selects actual normal-closure evidence and a
 common corrected prefix for both roles; no single-M qualification or extra
 16-arm preflight is required. All512 latency and66 reference-validity checks,
