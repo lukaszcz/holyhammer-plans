@@ -36,11 +36,16 @@ Cross-owner comparison must not nest owner locks: a conservative fallback
 renders one checked key, releases that lock, then compares with the other
 owner's virtual key. Workspace admission locks must not cover resolver
 callbacks that can themselves compare identities.
-Retained wire readers must not charge a completed load's work counter during
-later pure operations. Preserve the original owner debits through outer
-controls, stamps, projection and the final public-load fence. Only then may
-already-validated immutable reads switch to the current operation's ambient
-comparison guard. No work cap is reset, enlarged or bypassed during load.
+Wire-backed term reads distinguish semantic validation from exact virtual
+comparison by purpose. One immutable getter implementation supplies a semantic
+view charged to the original owner work counter and a cursor view charged to
+the current operation's ambient comparison guard. Validation, layout, lengths,
+matching and validation-node traversal retain their owner debits. Virtual byte
+planning, comparison and emission use the cursor view, including outer stamp
+lookups before publication. Eager Text comparisons did not repeat recipe
+decoding work. No temporal phase switch, completed-load debit, cap increase or
+validation bypass is required. All outer controls, stamps, projection and the
+final public-load fence still finish before success.
 
 ## Mode and resource ownership
 

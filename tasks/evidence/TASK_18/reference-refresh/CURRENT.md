@@ -1,5 +1,18 @@
 # TASK18 current status: IN PROGRESS
 
+Checked virtual identities and indexed NB attachment are integrated privately
+as `98294b4ae1`. All 393 codec checks, four real restart checks, 51 indexed
+attachment checks and the final real comparison/validation budget regression
+pass. Independent source and [execution review](../compact-identity-001/EXECUTION-REVIEW.md)
+close all findings, including the exact selftest build prerequisites. The
+stamped-load defect was repeated charging of semantic decode work during
+virtual comparison; purpose-specific accessors preserve validation work and
+charge virtual reads to the current comparison guard. No limits changed.
+All three component worktrees and branches are removed after verified
+read-only retention. The ordinary metadata refresh passes at the integrated
+commit. M018 is prepared; its performance result and the final normal workflow
+remain pending. No full replacement engineering screen has passed.
+
 Latest diagnostic: ordinary candidate017 passes all four phases and full M
 semantics at private source `d13cb4c6b6`: 41.694 s parent cold, 16.885 s
 charged post-load cold, 10.920 s public restore and 1.520 s first ranking.

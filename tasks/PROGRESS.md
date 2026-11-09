@@ -17,8 +17,9 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): 385 codec and 40 setup checks pass at
-  lifecycle `d13cb4c6b6`; normal workflow and performance gates remain.
+- TASK_18 — unblocked (in progress): checked identities and indexed NB land at
+  lifecycle `98294b4ae1`; 393 codec, four restart and 51 setup checks pass.
+  Normal metadata passes; full workflow and performance gates remain.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

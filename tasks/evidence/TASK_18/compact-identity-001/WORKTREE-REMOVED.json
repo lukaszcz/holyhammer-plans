@@ -1,0 +1,56 @@
+{
+  "integration_revision": "98294b4ae1",
+  "ready_sha256": "1416d448ecdaf337e9a0e694a90b9897ac9e4b356a489a9bd710ef00d224037b",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-identity-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "output": "Verified 1240 files; no writes\n",
+      "finished_utc": "2026-11-09T12:35:19.940436+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-identities"
+      ],
+      "exit": 0,
+      "output": "",
+      "finished_utc": "2026-11-09T12:35:19.983934+00:00"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "branch",
+        "-D",
+        "task18-compact-identities"
+      ],
+      "exit": 0,
+      "output": "Deleted branch task18-compact-identities (was 4412c61b66).\n",
+      "finished_utc": "2026-11-09T12:35:19.990837+00:00"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-identity-001/component-001/restore_paths.py",
+        "--restore"
+      ],
+      "exit": 0,
+      "output": "Verified 1240 files; restored immutable hardlinks\n",
+      "finished_utc": "2026-11-09T12:35:20.287023+00:00"
+    }
+  ],
+  "status": "REMOVED_RETAINED_PATHS_RESTORED_READBACK_EXACT",
+  "protected_clock_unchanged": true
+}
