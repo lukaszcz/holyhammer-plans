@@ -40,13 +40,16 @@ bytes fit within 5,174,123 available. Full semantics and independent execution
 review pass; private timings are uncredited. Its worktree is removed. No
 bulk-fee repair follows from this probe.
 
-The typed captured-goal writer passes 366 focused component checks and
-independent source/execution review, including all prior 362 checks. It is
-not yet integrated into the lifecycle candidate. Its first fixture signature
-compile failure remains retained; the corrected fixture passes without a
-product change. The exact captured-goal matcher and paired memo adoption
-are being completed and independently reviewed before one combined batch.
-Neither component has received performance acceptance. The empty-state
+The typed captured-goal writer and exact matcher are integrated privately as
+`4f1d521da0` after 372 focused checks and independent source/execution review.
+All prior 366 checks and six matcher groups pass, including actual queued
+prepublication interruption, same-fact retry, namespace ABA and atomic paired
+memo adoption across postpublication interruption. Source and actual staged
+runtime bytes match; temporary test stages are removed. Fixture compilation
+and exception-expectation failures remain retained, with reviewed corrections.
+[Execution review](../captured-match-001/EXECUTION-REVIEW.md).
+Neither component has received performance acceptance. Component worktree
+cleanup is underway before the next ordinary M diagnostic. The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and
 1.625 s first ranking. All 160 exact rankings, the complete empty projection,
@@ -117,7 +120,7 @@ Earlier entries below retain their recorded source/runtime scope.
 The active task is TASK18; TASK19-27 await their predecessor tasks. Missing
 historical material is not a blocker. Main remains at `d64f90b20c` (TASK17).
 The lifecycle candidate is in the separate `task18-lifecycle` worktree at
-`3091176a80`, including the reviewed reader/observer batch (`952ebea4ae`),
+`4f1d521da0`, including the reviewed reader/observer batch (`952ebea4ae`),
 interrupt-fixture repair (`f46c352c28`), compatible identity reuse
 (`bf5745860d`) and private restore overlap (`ccdd580774`). Earlier fixes
 cover decimal parsing, count rows, kernel traversal,

@@ -1,0 +1,89 @@
+{
+  "status": "WORKTREE_AND_BRANCH_REMOVED_FINITE_IMMUTABLE_PATHS_RESTORED",
+  "started": "2026-11-09T05:32:36.802115+00:00",
+  "A_HEAD": "4f1d521da03da9132086e9a6fce03cb93a6be76e",
+  "branch": "task18-captured-typed-intern",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-typed-intern",
+  "relocation_sha256": "7baf7f4f4f95152fd91fafc4ed2c8542b4c090e81cfe6ed61fb92ce36bdad8bc",
+  "files": 177,
+  "bytes": 7205909,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-typed-intern-001/component-001/restore_paths.py",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"VERIFIED_NO_MUTATION\", \"files\": 177, \"bytes\": 7205909}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-typed-intern"
+      ],
+      "exit": 255,
+      "stdout": "",
+      "stderr": "error: failed to delete '/home/lukasz/work/HOL/repo/.git/worktrees/task18-captured-typed-intern': Read-only file system\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-typed-intern"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "branch",
+        "-D",
+        "task18-captured-typed-intern"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": "Deleted branch task18-captured-typed-intern (was 4412c61b66).\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-typed-intern-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"FINITE_PATHS_RESTORED_VERIFIED\", \"files\": 177, \"bytes\": 7205909, \"git_worktree\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-typed-intern-001/component-001/restore_paths.py",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"VERIFIED_NO_MUTATION\", \"files\": 177, \"bytes\": 7205909}\n",
+      "stderr": ""
+    }
+  ],
+  "completed": "2026-11-09T05:33:18.905549+00:00",
+  "same_inode_readonly": true,
+  "no_git": true,
+  "no_runtime_copies": true,
+  "sandbox_note": "Initial Git metadata removal failed read-only; exact removal and branch deletion completed with approved narrow escalation."
+}

@@ -17,8 +17,8 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): 362 integrated checks pass; typed writer
-  passes 366 component checks; matcher and performance gates remain.
+- TASK_18 — unblocked (in progress): 372 integrated checks pass at lifecycle
+  `4f1d521da0`; performance gates remain.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
