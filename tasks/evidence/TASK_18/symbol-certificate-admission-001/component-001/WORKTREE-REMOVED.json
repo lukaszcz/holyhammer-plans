@@ -1,0 +1,45 @@
+{
+  "status": "INTEGRATED_SYMBOL_WORKTREE_BRANCH_REMOVED_READONLY_REPLAY_VERIFIED",
+  "time": "2026-11-09T00:01:17.860356+00:00",
+  "A_HEAD_during_staged335_cleanup": "92b1cf57c237fda68bef40384ef4f2e8d1251a0e",
+  "integration_SOURCE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-restore-batch-001/SOURCE.json",
+  "integration_SOURCE_sha256": "54f41d8828cf8de93127cd6ec0ed17cce066a1da2057322eaea9925a3da3407d",
+  "original_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-certificate-admission",
+  "branch": "task18-symbol-certificate-admission",
+  "branch_deleted_from": "4412c61b667836afeb6402f6be20b03a771a4692",
+  "commands": [
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/symbol-certificate-admission-001/component-001/restore_paths.py --verify-only",
+      "exit_code": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-certificate-admission",
+      "exit_code": 0
+    },
+    {
+      "command": "git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-symbol-certificate-admission",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/symbol-certificate-admission-001/component-001/restore_paths.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/symbol-certificate-admission-001/component-001/restore_paths.py --verify-only",
+      "exit_code": 0
+    }
+  ],
+  "relocation_sha256": "7757be54e0912435838633718c623728d296a2563cf351f1f8878a50e8610420",
+  "file_count": 97,
+  "payload_bytes": 3963651,
+  "all_regular_retained_and_replay_same_inode_readonly": true,
+  "original_path_has_git": false,
+  "historical_SOURCE_path_restored_readonly": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-certificate-admission/.agent-files/symbol-certificate-admission-001/source-001/SOURCE.json",
+  "historical_SOURCE_sha256": "2769048e086e51d0ea2f1dc774ec7a46ee01caca1f0f6ea2dafb94868b9780b7",
+  "before_worktree_allocated_KiB": 160968,
+  "after_minimal_replay_allocated_KiB": 4232,
+  "reduced_original_path_allocated_KiB": 156736,
+  "runtime_or_image_copied": false,
+  "current_A_old_BASE_requalified": false,
+  "scope": "Only own integrated SymbolCertificate worktree/branch removed. FiniteBASE/helper/source/330actual17pins/25stage metadata+10codecfiles+AGENTS preserved; A/M011/otherworktrees untouched. No native."
+}

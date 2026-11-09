@@ -1,0 +1,9 @@
+# Symbol certificate execution review
+
+APPROVED narrow330 functionality/compiler execution. RESULT `2a315abfe0364093f66332d4bf5d5cb12afb4299381314d8cd097ffa1dac30cd`, POSTRUN `5355d54ea23c5cbde0dac3c6d650ee9087e70030e6a0730595add932805044e2`, SOURCE `2769048e086e51d0ea2f1dc774ec7a46ee01caca1f0f6ea2dafb94868b9780b7`. No findings; no M/performance or Task18 acceptance.
+
+Independently verified all17 INPUTS hashes equal the POSTRUN before/after map, all ten frozen source pins and unchanged runtime3, the stage-manifest pin, all25 retained stage entries totaling626529 bytes, actual three uo hashes and their original temporary-stage paths. The exact original temporary directory is absent. COMMAND equals STARTED.command; STARTED/EXIT agree on PID3 and actual exit0, session89616. GNU time reports39.57 seconds, maximum RSS3512224 KiB, exit0; timeout180/heap4096/GC1 retained.
+
+Native driver changes only the fixed input directory and stage-retention trap relative to frozen run.sh. Replaying its actual Python transformations, frozen original-materializer injector and appended SML/signature hooks reproduces both actual staged product files byte-exactly. This read-only reviewer launched no ML/native process or build.
+
+Actual native.log has precisely330 successful labels, identical to RESULT.all_labels; the first325 match the independently retained direct-writer native001 log (RESULT76e97335680200d615288264459c27cbd1e179ca41ba32d205f120fbd96e5d60). The final five are exactly the reviewed capacity/debit, mandatory eviction, Fail/IRQ rollback, deferred self-IRQ publication, and current-fence/full-public-restore checks. In particular the deferred IRQ check returned success, establishing delivery plus retained published fee and cached retry under the real Thread_Attributes primitive. Source and full fixture reviews remain linked separately.

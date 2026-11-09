@@ -1,0 +1,13 @@
+# Final restore batch335 execution review
+
+APPROVED actual corrected native002 functionality/compiler execution. RESULT `bdb75dc657b775a474068a1499fb7769115ecea552cfb65bf9999931ebfffe03`, POSTRUN `6b1fedee14d31d2f8a41b79f95180a9bc6c124916c62eff40b9289ad78ded8ef`, SOURCE `54f41d8828cf8de93127cd6ec0ed17cce066a1da2057322eaea9925a3da3407d`. No remaining findings. This closes the combined narrow gate; no M011 timing, performance or Task18 acceptance is established.
+
+Independently verified result-linked receipt hashes/sizes, all17 INPUTS hashes and identical POSTRUN map, all ten frozen A source identities, unchanged runtime3, all25 retained stage files totaling640123 bytes, and six ui/uo metadata hashes. The three uo records reference the original declared stage; that temporary directory is absent. COMMAND equals STARTED.command and explicitly uses native002 resources.log and driver.sh with cwd/tmp. STARTED/EXIT agree on PID4/exit0 (session55513). GNU time reports37.61 seconds, maximum RSS3433876 KiB and exit0; timeout180/heap4096/GC1 unchanged.
+
+The driver changes only the fixed input directory and stage-retention trap. Replaying its Python source transformations, frozen length injector and complete appended SML/signature fragments reproduces actual consumed staged product and signature byte-exactly. No ML/native process or build was launched by the reviewer.
+
+The actual log has precisely335 successful labels in the independently verified order: complete actual direct-writer325 log (RESULT76e97335...), corrected actual lookup327's last five (RESULT763d3a65...), and actual certificate330's last five (RESULT2a315abf...). This establishes merged control/callback compatibility and all reviewed accounting/IRQ/fence/state assertions. It does not invent a prior execution of A92's intermediate combined330 source.
+
+Retained native001 RESULT `b5215573d35322cd6adf7eef23dc25a44f1f705ecbbfd2898adb8f4f85684c7c` is INVALID_SETUP: actual PID4/exit125, zero checks, no stage or compilation. Its COMMAND still named historical327 resources/driver paths; /usr/bin/time failed opening the read-only old resources path before running the driver. Independently read back its17 prepared pins and the six historical327 receipt/log/resource pins unchanged. Source54f never changed. Native002 corrects only explicit command/output paths and is a separately recorded root-authorized ordinary run, not a rewritten passing001 result.
+
+Source integration approval: SOURCE-REVIEW.md SHAa69c747f2c29813f5346ed22f4ffdf8fdebbff151edef3c2618ca192218dcc84. All component/source/execution findings are closed; final committed A binding and the separately authorized M011 feasibility run remain subsequent gates.
