@@ -53,8 +53,15 @@ worktrees and branches are removed after verified read-only retention. The
 ordinary M015 diagnostic passes at this commit, reusing 23 unchanged module
 preimages, the current prefix, fixed corpus and independent oracles. A finite
 source trace confirms cold memo preservation and authorization before target
-lookup. Actual optional matcher admission/adoption counts remain unmeasured;
-a small private scalar probe is being prepared before selecting another fix.
+lookup. The independently reviewed private scalar probe confirms all 8,550
+bindings enter cold, pass every optional admission, match and adopt. All
+denial, mismatch and cold-ineligible counts are zero. Full M semantics and
+completed zero-HOL-child verification pass; probe timings are uncredited.
+[Execution review](../captured-match-applicability-001/EXECUTION-REVIEW.md).
+Its worktree and branch are removed after verified same-inode retention.
+No allowance change follows from this result. The next bounded repair targets
+ordinal graph storage and pointer-list copying inside the existing reader;
+its source and allocation contract are being prepared for independent review.
 The empty-state
 diagnostic reuses M014's existing executable and passes both phases: 35.057 s
 parent cold, 10.260 s charged post-load cold, 4.266 s public restore and

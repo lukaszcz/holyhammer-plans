@@ -1,0 +1,69 @@
+{
+  "status": "WORKTREE_AND_BRANCH_REMOVED_FINITE_READONLY_ORIGINAL_PATHS_RESTORED",
+  "time": "2026-11-09T06:09:30.482789+00:00",
+  "A_HEAD": "4f1d521da03da9132086e9a6fce03cb93a6be76e",
+  "branch": "task18-captured-match-applicability",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-match-applicability-001/component-001/restore_paths.py",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"VERIFIED_NO_MUTATION\", \"files\": 91, \"bytes\": 448742124}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "worktree",
+        "remove",
+        "--force",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-match-applicability"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/home/lukasz/work/HOL/worktrees/holyhammer",
+        "branch",
+        "-D",
+        "task18-captured-match-applicability"
+      ],
+      "sandbox": "require_escalated",
+      "exit": 0,
+      "stdout": "Deleted branch task18-captured-match-applicability (was 4412c61b66).\n"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-match-applicability-001/component-001/restore_paths.py"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"FINITE_PATHS_RESTORED_VERIFIED\", \"files\": 91, \"bytes\": 448742124, \"git_worktree\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-match-applicability-001/component-001/restore_paths.py",
+        "--verify-only"
+      ],
+      "exit": 0,
+      "stdout": "{\"status\": \"VERIFIED_NO_MUTATION\", \"files\": 91, \"bytes\": 448742124}\n",
+      "stderr": ""
+    }
+  ],
+  "files": 91,
+  "bytes": 448742124,
+  "RELOCATION_sha256": "5aa596d6dc692bc562eca56e561ccb88001d43d9857e7800b50b36d6c3736401",
+  "same_inode_readonly": true,
+  "no_git": true,
+  "no_runtime_or_image_copies": true
+}
