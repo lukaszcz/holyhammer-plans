@@ -1,139 +1,132 @@
-# Compact checked identities and indexed attachment
+# Checked identities and indexed attachment
 
-Decision: implement one internal identity algebra and one admission/scoring
-engine. M017 passes semantics but its 16.885 s charged cold result leaves
-about 5.745 s above the current reference feasibility ceiling. This design
-targets eager identity construction; it establishes no expected speedup.
-The plan's numerical gates and public persistence semantics remain unchanged.
+Decision: retain one internal identity algebra and one admission/scoring
+engine, with checked receipts backed by their actual canonical identity
+strings. M019 passes semantics but takes 17.006 s to restore and 22.937 s
+charged cold. Repeated unequal virtual-key planning remains expensive.
+The representation change below has no performance acceptance yet. The
+plan's numerical gates and public persistence semantics remain unchanged.
+Earlier virtual-only designs and their measured results remain in history.
 
 ## Identity representation
 
-Keep ordinary text identities and add owner-scoped checked V2 identities
-inside the opaque delta representation. Document keys, saved subjects,
-observation keys/premises and their maps use this single abstraction.
-Compatibility, schema, names and provenance remain strings. Central exact
-comparison, framed length and rendering operations replace direct string
-operations. Existing public signatures continue to accept/return strings.
-The same admission, provenance, quota, document and count rules serve both
-representations. Do not add a second State or replay engine.
+Keep TextIdentity(string) and CheckedIdentity(owner,int) inside the opaque
+delta representation. A checked owner's immutable string vector contains
+exactly its complete binding/document semantic identities. These are the
+identity values used by the State, not a second cache of retained virtual
+keys. Emit each complete key once before publication; do not retain cached
+goal strings or intermediate subject/feature encodings. Existing public
+string signatures and exact canonical bytes remain unchanged.
 
-Checked identities retain immutable original-owner recipes and exact length
-information. Exact virtual framed-byte cursors can compare without creating
-whole goal/binding/document strings. They must reproduce decimal framing,
-root-local postorder IDs and lexical bytes, with the existing bounded scan
-policy. Hashes, source-ID order, kernel equality and length order are not
-substitutes for canonical byte equality/order. Same-owner identity shortcuts
-require the checked table's exact injectivity evidence.
+Owner length/text/comparison operations read those actual strings. Preserve
+same-owner, same-index reflexivity; all unequal and cross-owner comparisons
+use exact canonical string order. Numeric IDs, hashes, source order and
+kernel equality never substitute for canonical byte equality or ordering.
+Indexed binding/theorem/saved-document receipts remain independent of string
+comparison. Their Context, generation, namespace and authority fences stay
+intact, and captured statement/identity Susps may remain cold.
 
-After publication comparison/rendering depend only on original immutable
-owner data, even when the ambient Context changes. Live authority/currentness
-guards remain separate. A deferred renderer constructs already validated
-bytes; it performs no postponed compatibility, theorem, canonicality or
-load-required resource validation. Preserve bounded cancellation and retry.
-Ordinary pure operations may overlap outside codec calls. Protect reusable
-cursor workspace with an owner-local lock and exception-safe cleanup.
-Cross-owner comparison must not nest owner locks: a conservative fallback
-renders one checked key, releases that lock, then compares with the other
-owner's virtual key. Workspace admission locks must not cover resolver
-callbacks that can themselves compare identities.
-Wire-backed term reads distinguish semantic validation from exact virtual
-comparison by purpose. One immutable getter implementation supplies a semantic
-view charged to the original owner work counter and a cursor view charged to
-the current operation's ambient comparison guard. Validation, layout, lengths,
-matching and validation-node traversal retain their owner debits. Virtual byte
-planning, comparison and emission use the cursor view, including outer stamp
-lookups before publication. Eager Text comparisons did not repeat recipe
-decoding work. No temporal phase switch, completed-load debit, cap increase or
-validation bypass is required. All outer controls, stamps, projection and the
-final public-load fence still finish before success.
+All parse/layout, root-local postorder canonicality, control collisions,
+ordering/uniqueness, payload/source/expanded/depth/work limits, authority,
+theorem matching, provenance, stamps and final publication checks finish
+before successful load. Construction of each semantic identity obeys the
+existing output/expanded limits before allocation. No work cap is reset,
+enlarged or bypassed. Ranking receives a complete numeric model and performs
+no restore validation, storage access or hidden identity construction.
 
-## Mode and resource ownership
+After publication pure views and comparisons depend on original immutable
+values, including after ambient Context changes. Live projection receipts
+have separate currentness checks. String operations need no shared cursor
+lock or nested owner locks. Ordinary updates/recontext preserve the same
+identity algebra and admission engine.
 
-Initially restrict the compact path to one outer V2 owner, one exact current
-compatibility/schema descriptor and supported checked key grammar. General
-cases retain the text path. Choose the mode before admission, ID marks or
-captured-fact memo effects. Optional room denial selects the text path;
-once compact work starts, errors abort without partial replay.
+## Workspace and lifetime
 
-Parse/layout and exact length planning stay eager. Before compact side
-effects, charge its complete retained arena/view/key/cursor/local-ID/match
-metadata and peak overlap to the same 32 MiB meter. Old workspace may be
-released only after actual aliases/callees unwind. Retaining parsed data or
-mutable traversal workspace is not a semantic-data exemption. Prefer compact
-bounded ordinal storage; prove that the intended workload can enter this
-path from the actual ownership calculation, not by lowering a fee blindly.
-No limit increases, unbounded caches or global selector state.
+The checked path remains optional and initially restricted to one outer V2
+owner, one exact current compatibility/schema descriptor and supported key
+grammar. Unsupported cases or initial optional-room denial use the existing
+Text path before side effects. Errors after checked construction begins abort
+without partial replay or captured-fact publication.
 
-Canonical order/uniqueness, control-atom collisions, lengths, payload/source/
-expanded/depth/work bounds, authority, exact theorem matching, provenance,
-stamps and rebind collisions must finish before public load success. Preserve
-mandatory admission and incidence callback positions. Removed incidental
-construction work follows the already adopted operational-meter policy;
-do not invent artificial work or weaken semantic quotas.
+Charge the complete parsed arena, temporary cursor, key/fact metadata and
+attachment workspace to the same 32 MiB pool. Actual semantic identity bytes
+remain subject to the existing cumulative expanded/output/source and state
+bounds. Parsed graph data, helper strings and mutable work arrays have no
+semantic-data exemption.
 
-Exact checked theorem-match receipts may leave captured statement/identity
-Susps cold instead of adopting rendered strings. Their scope, Context,
-generation, namespace, authority and final publication fences remain intact.
+Reserve the new text-vector pointer/header fee, 32+8*(bindings+documents),
+explicitly before construction and include it in compact preflight. Keep it
+separate from the existing 8192-byte factory allowance and row inventory.
+Do not pretend it fits an already assigned 256-byte-per-key peak. The final
+row retention remains 56 bytes per key plus 24 per binding; the separately
+reserved text-vector fee survives exactly once. There are no limit increases
+or unbounded caches.
+
+The virtual cursor remains temporary validation/construction machinery.
+Semantic validation term reads debit original owner work; cursor reads use
+the current comparison guard through a separate accessor over the same wire.
+Validation-node traversal retains its semantic accessor. No temporal phase
+switch is needed.
+
+Keep cursor workspace charged through every checked_rows validation callee.
+After that callee unwinds, close the cursor before replay and outer stamp
+lookups. Owner closures must retain actual strings and only required receipt
+metadata, never a virtual renderer or its traversal arrays. Remaining proof
+callbacks use only their currentness fence. Keep parsed metadata charges
+conservative while atoms, bindings, documents or borrowed wire refs remain
+reachable. Do not release the whole arena merely because traversal ended.
+Failure cleanup releases separately owned fees exactly once, after aliases
+and callees unwind, including exceptions and queued interruption.
 
 ## Delta-to-NB handoff
 
 D owns opaque identities, exact comparison, validated projection views and
-match receipts. D does not import NB or know library numeric IDs. NBData maps
-the view into the exact library identity domains, under an opaque receipt
-bound to Context/generation/library. Agree the narrow interface before code.
+match receipts. It imports no NB implementation or library numeric IDs.
+NBData maps that view into the exact library domains under a Context,
+generation and library receipt. Ordinary Text follows the original lazy
+library resolver before any D metadata forcing.
 
-Parameterize the existing NB attachment proof frontend by identity comparison
-and fact/document translation. Instantiate the existing string path with its
-original lazy resolver/demand order, and an indexed path with certified ints.
-Share document union, proof eligibility/deduplication, supplied-count
-corrections, sparse merging and floating-point compilation. No second model
-or attachment algorithm.
+The existing NB attachment frontend is parameterized by identity comparison
+and lazy fact/document translation. Both string and indexed instances share
+document union, complete-premise resolution before purity filtering, proof
+eligibility/deduplication, supplied-count corrections, sparse merging and
+floating-point compilation. There is no second model or attachment cache.
+NB's comparator remains length-first, then bytes. A pure literal accessor
+returns only original Text; checked metadata is not inferred from hashes.
 
-NB's existing proof comparator orders length before bytes. Use the pure
-identity size accessor followed by lexical identity comparison to retain that
-order without rendering. Preserve lazy fact/document translation at the old
-demand points; eagerly resolving mixed Text keys may change first failure.
-The pure literal accessor distinguishes original Text from Checked keys so
-Text follows the original library resolver before any D metadata force.
-An O(1) view-size record supplies exact state counts for workspace admission;
-list wrappers and variable maps are constructed only inside that admission.
+Fact IDs differ from candidate slots. Preserve aliases, pure premises and
+anonymous/unknown exact identities. A saved document matches a baseline
+only with exact compatibility/schema, matched saved binding and exact raw
+feature-string sequence/set identity. Equal numeric feature hashes are
+insufficient. Library metadata shares original maps/features and captured
+winner pointers; requested equal-goal theorems do not replace the winner.
 
-NBData's transient identity maps and receipt workspace also need ownership.
-The view workspace helper optionally reserves their proved complete peak in
-the same retained owner meter before callbacks. Denial uses ordinary
-attachment before effects. Release after the callee unwinds on every exit;
-no transient mapper/resolver may escape into the numeric model. Size bounds
-use checked arithmetic and include construction frontiers. The helper is an
-internal trusted-caller seam, not a separate budget or model cache.
+The view's O(1) sizes precede variable allocations. Reserve transient mapper
+workspace in the same retained owner pool before callbacks; denial selects
+ordinary attachment before effects. Admission locks cannot cover callbacks
+that compare identities. No transient mapper/resolver escapes into the
+numeric model. Release after the callee unwinds on every exit. An initially
+stale view returns NONE; attachment consumes view_current at its receipt
+boundaries. Pure operations after Context restoration remain supported.
 
-Fact IDs differ from candidate slots; preserve aliases and complete-premise
-resolution before purity filtering. A saved document matches a baseline
-document only with exact compatibility/schema, matched saved binding and raw
-feature-string-set equality. Equal numeric features do not prove identity.
-Anonymous/unknown identities get distinct exact local IDs outside baseline
-bounds. Account for ordinary updates/recontext as well as initial restore;
-avoid forcing all old strings merely because a new Text identity is added.
-Uncertified cases retain ordinary behavior.
+## Verification and integration
 
-Before first ranking the numeric model is complete. Ranking performs no
-deferred restore validation, IO or hidden materialization of all identities.
-Explicit public string views/save/update may render required identity bytes
-from their immutable checked recipes, within the existing bounds.
+Use independent implementation worktrees and independent source/execution
+review. Resolve every valid finding. Developer compile/test loops need no
+repeated prelaunch paperwork. Freeze consumed source while a harness runs,
+then retain its raw exits, actual stage/source correspondence and coverage.
 
-## Verification and implementation order
+Reuse applicable existing codec, restart, setup and NB math evidence. New
+coverage must establish single complete-key construction, real output-budget
+exhaustion before emission, explicit metadata ownership, post-close pure
+views, mixed Text/checked updates, failure/IRQ cleanup and restart. Batch
+related ownership/lifetime edits before the affected full codec/restart and
+attachment checks. Retain negative controls where they establish sensitivity.
 
-Two independent worktrees: D identity/codec/receipts, and NB/NBData indexed
-frontend. Agree a concise typed interface first. Independent review covers
-the design and every implementation; fix every valid finding. Use developer
-compile/test loops for narrow fixtures without repeated pre-launch approval.
-Freeze and review the final source and passing execution before integration.
-
-Reuse existing codec/setup/attachment oracles. Cover Text/virtual equality and
-order in both directions, all recipe constructors/shared roots, framing and
-collisions, exact boundary/fallback/ownership cleanup, interruption/retry,
-stale/currentness receipts, public views/save/restart/update/recontext, aliases,
-pure premises, raw-feature hash collisions and indexed/string score parity.
-Check final user workflow and normal006 at the affected milestone. Then use
-one frozen ordinary M diagnostic and the unchanged full acceptance protocol.
-No new profiling, workload generation, qualification framework or unchanged
-failed timing resampling is authorized by this design.
+Integrate only reviewed exact file deltas, commit and remove completed owned
+worktrees after durable readback retention. Run a new ordinary fixed-M source
+epoch after a meaningful source repair; never retry an unchanged failed
+timing sample. Reuse the fixed corpus, independent oracles, ordinary module
+route and existing diagnostic runner. No extra activation probes or repeated
+source inventories. Full engineering and final public workflow gates remain
+required; a feasibility result alone cannot complete TASK18.

@@ -5,8 +5,18 @@ three focused native checks and a negative control that rejects the original
 branch. Independent [review](../identity-reflexivity-001/REVIEW.md) closes all
 findings. The ordinary metadata refresh passes. Its worktree, branch and two
 original temporary stages are removed after verified durable retention.
-M019 is bound to this commit and awaits its single diagnostic run; the full
-engineering and final normal-workflow gates remain unmet.
+M019 passes all four phases, full projection/rankings, 156 sealed inputs and
+completed zero-child verification, but performance remains unmet: 48.052 s
+parent, 22.937 s charged cold, 17.006 s restore and 1.419 s first ranking.
+[Execution review](../candidate-diagnostic-019/EXECUTION-REVIEW.md) approves
+semantics and actual receipts; result SHA256
+`c35399151c04c6ab67468063a0636320740d9c4e048dff85dd77008c6ab88e4b`.
+The next repair retains canonical strings as actual checked identity values,
+with indexed receipts and an explicitly charged pointer vector. Temporary
+cursors close only after validation unwinds. See the updated
+[architecture decision](../compact-identity-001/DESIGN.md). Its focused and
+full affected checks are in progress; no performance claim or unchanged
+sample retry follows. Full engineering and final workflow gates remain.
 
 M018 passes full M semantics but regresses performance at `98294b4ae1`:
 63.570 s parent cold, 37.112 s charged cold, 31.286 s restore and 1.337 s
