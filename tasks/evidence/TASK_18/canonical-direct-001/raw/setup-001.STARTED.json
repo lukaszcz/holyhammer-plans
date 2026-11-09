@@ -1,0 +1,15 @@
+{
+  "pid": 3,
+  "argv": [
+    "timeout",
+    "--kill-after=5s",
+    "180s",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-canonical-direct/.agent-files/canonical-direct-001/run-setup-retained.sh"
+  ],
+  "cwd": "/tmp",
+  "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "started_ns": 6719869664497061,
+  "SOURCE_sha256": "0ecd07505e2f322eba78a69d32f9a6697b89a3dccb45a89d7147410fbe692e6d",
+  "execution_copy_sha256": "5f5d652951e35bafc90918991da9baff6b1a45c984db11800f137f627b52bbbc"
+}

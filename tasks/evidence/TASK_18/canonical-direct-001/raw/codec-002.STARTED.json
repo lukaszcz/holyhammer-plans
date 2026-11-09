@@ -1,0 +1,14 @@
+{
+  "pid": 3,
+  "argv": [
+    "timeout",
+    "--kill-after=5s",
+    "300s",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-canonical-direct/.agent-files/canonical-direct-001/run-codec-retained-002.sh"
+  ],
+  "cwd": "/tmp",
+  "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "started_ns": 6719684983763517,
+  "SOURCE_sha256": "a492211279bb8ab30880a5060c25ff011dedb602c826b0f4b0b6af67c2bac422"
+}

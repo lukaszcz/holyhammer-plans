@@ -2,10 +2,12 @@
 
 Decision: retain one internal identity algebra and one admission/scoring
 engine, with checked receipts backed by their actual canonical identity
-strings. The current coarse probe isolates 4.406 s spent constructing
-16,742 complete keys through the virtual emitter. The repaired path reuses
-the existing materializer and its direct goal buffer. It has no performance
-acceptance yet. The
+strings. The historical coarse probe isolated 4.406 s spent constructing
+16,742 complete keys through the virtual emitter. The current bounded repair
+reuses the existing materializer and direct goal buffer, then performs logical
+size/control comparisons on those complete strings without a virtual cursor.
+This repair passed independent review and is integrated privately as
+`340abfba5c`. Combined workflow and performance acceptance remain pending. The
 plan's numerical gates and public persistence semantics remain unchanged.
 Earlier virtual-only designs and their measured results remain in history.
 
@@ -51,7 +53,7 @@ grammar. Unsupported cases or initial optional-room denial use the existing
 Text path before side effects. Errors after checked construction begins abort
 without partial replay or captured-fact publication.
 
-Charge the complete parsed arena, temporary cursor, key/fact metadata and
+Charge the complete parsed arena, materializer, key/fact metadata and
 attachment workspace to the same 32 MiB pool. Actual semantic identity bytes
 remain subject to the existing cumulative expanded/output/source and state
 bounds. The existing materializer's temporary canonical outputs retain their
@@ -67,21 +69,30 @@ row retention remains 56 bytes per key plus 24 per binding; the separately
 reserved text-vector fee survives exactly once. There are no limit increases
 or unbounded caches.
 
-The virtual cursor serves only exact logical-size/control comparisons and
-closes after that whole callee unwinds. The old materializer remains charged
-through checked_rows validation/certification. Close it after those callees
-unwind and before replay or outer stamp lookups. Semantic validation reads
-keep their original work debits; no temporal phase switch is introduced.
+Both modes use the existing logical_size pass: construct and validate each
+complete key once, then use exact budgeted canonical-string comparisons for
+logical size and control collisions. There is no temporary virtual cursor.
+An explicit checked-mode receipt owns the factory fee. The materializer stays
+charged through checked_rows validation/certification; close it after those
+callees unwind and before replay or outer stamp lookups. Semantic validation
+reads keep their work debits; no temporal phase switch is introduced.
 
 Admission uses the actual changed lifetimes. With current scratch already
-including old materializer storage, let F be factory plus text-vector fees,
-V temporary cursor storage, P controls/planning peak and R checked-row peak.
-Conservatively require F+max(V+P,R+P) to fit remaining room. Never subtract
-old storage from a phase where it is still live. The memo's validated-only
-control marker cannot be returned as canonical text. Mask storage clearing
+including materializer storage, let F be factory plus text-vector fees,
+P controls/planning peak and R checked-row peak. Conservatively require
+F+max(P,R+P) to fit remaining room. Remove only storage that no longer exists;
+never subtract materializer or row storage while it is live. The memo's
+validated-only control marker cannot be returned as canonical text. Mask storage clearing
 and fee refund as one idempotent close transition.
 
-After the old materializer closes, only complete semantic strings remain. Owner closures must retain actual strings and only required receipt
+Neutral reachability retains only the type IDs its arity checks consume. It
+still traverses and checks every node, with unchanged marks, references, depth,
+work and retained type order. Scope, hypothesis ordering and live full-node
+validation remain unchanged. Full-render node/planning maxima still bound
+later validation; smaller neutral lists do not shrink that reservation.
+
+After the materializer closes, only complete semantic strings remain.
+Owner closures must retain actual strings and only required receipt
 metadata, never a virtual renderer or its traversal arrays. Remaining proof
 callbacks use only their currentness fence. Keep parsed metadata charges
 conservative while atoms, bindings, documents or borrowed wire refs remain

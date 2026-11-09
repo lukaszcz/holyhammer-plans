@@ -1,10 +1,22 @@
 # TASK18 current status: IN PROGRESS
 
-The current full57 cohort is a valid performance FAILURE: **483/512 latency
+Reviewed restore and selector repairs are integrated privately as
+`340abfba5c`: direct canonical-string validation replaces redundant virtual
+walks; neutral traversal retains only needed type IDs; MePo avoids irrelevant
+work; pure MeSh merging shares candidate cells; NB hoists exact query products.
+The [D review](../canonical-direct-001/REVIEW.md) closes402 codec,4 child and51
+setup checks; the [selector review](../mesh-latency-001/REVIEW.md) closes1319
+semantic and10 public checks. All findings are resolved. Exact13-file merge
+correspondence is retained in `integrated-latency-002/MERGE-CHECK.json`; its
+only deviation is one empty EOF newline removed to satisfy diff checks.
+Prior replaced files are retained once, without duplicating shared heaps.
+Combined documented workflow and a new full57 remain mandatory.
+
+The predecessor full57 cohort is a valid performance FAILURE: **483/512 latency
 checks pass; 66/66 reference-validity checks pass**. All57 native processes
 and validators completed normally. The29 failures are MeSh/E3, MeSh/G8,
 NB/M9 and MeSh/M9 (24 postload and5 warm). No task acceptance is claimed.
-Restore and MeSh latency repairs follow; no unchanged cohort retry is planned.
+The repairs above follow that failure; no unchanged cohort retry is planned.
 
 The original controller exited2 while serializing three retained Decimal
 clock fields, after collecting all57 rows. Its tools, manifest, receipts and

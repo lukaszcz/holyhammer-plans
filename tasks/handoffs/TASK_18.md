@@ -1,8 +1,10 @@
 # TASK18 — current implementation in progress
 
-Current source: lifecycle `c8bad7f912`. The reviewed normal008 workflow passes
-all fifteen required phases, including codec400, documented REPL28, public
-restart33 and the real E/Metis proof. See the
+Current source: lifecycle `340abfba5c`, combining independently reviewed restore
+and selector repairs. Their402 codec/four child/51 setup and1319 semantic/ten
+public checks pass. Combined documented workflow and performance remain open.
+The preceding normal008 workflow at `c8bad7f912` passed all fifteen phases;
+unchanged component evidence remains reusable. See the
 [normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).
 
 The full fresh-reference engineering cohort is retained at
@@ -14,7 +16,8 @@ read-only recovery used the same57 rows without rerunning native processes.
 See the [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
 Its
 [final binding review](../evidence/TASK_18/engineering-57-001/FINAL-BINDING-REVIEW.md)
-passes. Restore/MeSh repairs and current task acceptance remain pending.
+passes for its recorded predecessor source. Current combined workflow,
+new full57 and task acceptance remain pending.
 TASK19 remains dependent on current TASK18 acceptance.
 
 ## Historical accepted epoch
