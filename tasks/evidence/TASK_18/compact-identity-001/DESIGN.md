@@ -10,6 +10,9 @@ This repair passed independent review and is integrated privately as
 `340abfba5c`. Combined workflow and performance acceptance remain pending. The
 plan's numerical gates and public persistence semantics remain unchanged.
 Earlier virtual-only designs and their measured results remain in history.
+The subsequent bounded de95 diagnostic measured 2.103 s in active projection
+inside 2.286 s of checked publication. The approved follow-up rank repair is
+under functional validation; it has no new performance acceptance result.
 
 ## Identity representation
 
@@ -23,10 +26,16 @@ Checked owners adopt those cached complete strings without a second output
 debit. Temporary goal/subject outputs are not published. Existing public
 string signatures and exact canonical bytes remain unchanged.
 
-Owner length/text/comparison operations read those actual strings. Preserve
-same-owner, same-index reflexivity; all unequal and cross-owner comparisons
-use exact canonical string order. Numeric IDs, hashes, source order and
-kernel equality never substitute for canonical byte equality or ordering.
+Owner length/text operations read those actual strings. Derive an immutable
+exact byte-order rank vector once after logical_size, using the existing
+metered canonical comparator in bottom-up merge sort. Equal strings receive
+the same rank regardless of source ID. Same-owner, same-index reflexivity
+still returns immediately; unequal same-owner comparisons debit the existing
+comparison step once and compare these proved ranks. Cross-owner and Text
+comparisons retain the exact canonical byte comparator. Arbitrary numeric
+IDs, hashes, source order and kernel equality never establish byte equality
+or order. Rank derivation retains every strict index/comparison/byte debit;
+cap exhaustion aborts instead of falling back or resetting a work budget.
 Indexed binding/theorem/saved-document receipts remain independent of string
 comparison. Their Context, generation, namespace and authority fences stay
 intact, and captured statement/identity Susps may remain cold.
@@ -61,13 +70,14 @@ original cumulative output accounting; its cache closes before publication.
 No new cache exemption is introduced. Parsed graph/index metadata and mutable
 traversal or resolver arrays have no semantic-data exemption.
 
-Reserve the new text-vector pointer/header fee, 32+8*(bindings+documents),
-explicitly before construction and include it in compact preflight. Keep it
-separate from the existing 8192-byte factory allowance and row inventory.
-Do not pretend it fits an already assigned 256-byte-per-key peak. The final
-row retention remains 56 bytes per key plus 24 per binding; the separately
-reserved text-vector fee survives exactly once. There are no limit increases
-or unbounded caches.
+For N=bindings+documents, reserve 32+8*N separately for the adopted text
+vector and again for the immutable rank vector. Keep both outside the
+existing 8192-byte factory allowance and row inventory. Two prepaid integer
+arrays cost T=2*(32+8*N); sort reuses its spare array as rank workspace before
+constructing the final vector. Neither array escapes its derivation callee.
+Do not borrow their fees from an assigned 256-byte-per-key row peak. Final
+row retention remains 56 bytes per key plus 24 per binding; both separately
+reserved immutable vector fees survive exactly once. No limits increase.
 
 Both modes use the existing logical_size pass: construct and validate each
 complete key once, then use exact budgeted canonical-string comparisons for
@@ -78,12 +88,19 @@ callees unwind and before replay or outer stamp lookups. Semantic validation
 reads keep their work debits; no temporal phase switch is introduced.
 
 Admission uses the actual changed lifetimes. With current scratch already
-including materializer storage, let F be factory plus text-vector fees,
-P controls/planning peak and R checked-row peak. Conservatively require
-F+max(P,R+P) to fit remaining room. Remove only storage that no longer exists;
-never subtract materializer or row storage while it is live. The memo's
-validated-only control marker cannot be returned as canonical text. Mask storage clearing
-and fee refund as one idempotent close transition.
+including materializer storage, let F=8192+2*(32+8*N) be retained factory
+and vector fees, P controls/planning peak, R checked-row peak and T the two
+sorting arrays. Require F+max(P+T,R+P) to fit remaining room. Prepay F+T at
+optional admission, before any rank work; initial denial takes the generic
+path without partial rank state. After derivation returns, install only the
+immutable ranks and atomically refund T before checked_rows allocates.
+Failure owns the remaining exact fee in one masked idempotent receipt.
+Original materializer, canonical-output, proof and checked-row temporary
+lifetimes remain unchanged. Never subtract their storage while live. The
+memo's validated-only control marker cannot become canonical text. For the
+fixed M inventory N=16,742, retained ranks add 133,968 bytes; the conservative
+peak remains below 32 MiB. This workload calculation does not replace the
+general admission inequality or a strict resource/cancellation check.
 
 Neutral reachability retains only the type IDs its arity checks consume. It
 still traverses and checks every node, with unchanged marks, references, depth,
@@ -91,7 +108,8 @@ work and retained type order. Scope, hypothesis ordering and live full-node
 validation remain unchanged. Full-render node/planning maxima still bound
 later validation; smaller neutral lists do not shrink that reservation.
 
-After the materializer closes, only complete semantic strings remain.
+After the materializer closes, only complete semantic strings, their proved
+immutable order ranks and required receipt metadata remain.
 Owner closures must retain actual strings and only required receipt
 metadata, never a virtual renderer or its traversal arrays. Remaining proof
 callbacks use only their currentness fence. Keep parsed metadata charges
