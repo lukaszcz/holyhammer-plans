@@ -1,0 +1,11 @@
+# Bare reference002 execution review
+
+APPROVED; no execution findings. RESULT `66d89ffa8227f47f6ecba7df2c83da2284a64b851f849a2b658db2a501f0eb4b`, POSTRUN `a97aa28abf683474a9e2fc96d5c03ed270480c938a6b0fdc53b7209d667ccf91` and source/grant links read back correctly. The pre-launch missing-rows finding recorded in the source review was closed before either actual phase.
+
+All103 sealed paths, approved source/body/runner/helper identities and clean current b53538c5598c32fcaeddfe98262c3a9595972b71 guard remain exact. Both declared phases execute in order with approved commands and PID22, exit0; resource/start/done/log/output receipts match actual bytes. Diagnostic process duration64.502349514 s and maximum RSS4,394,460 KiB include all warm calls and untimed corpus export. No timeout, Interrupt or OOM occurred.
+
+The actual command starts the released bare new-hol/zero.state and reference.sml, not a candidate image. The first log line is reference-entered, before the unchanged body's natural graph imports. No learned load, save or profiler work appears. Independently parsed actual receiver offsets/timestamps and164 protocol records: first plus160 warm rankings match the independent natural-kNN oracle in eight-goal/20-round order, fixed controls match and nb_captures is0. Actual exported corpus passes the existing pure full-field projection comparison, including the original TF-IDF tolerance, without generating or qualifying new inputs.
+
+The actual cold ledger records EnumType preparation1 plus279 theory scopes, with280 balanced ordinary begins/ends and valid/quiescent thread accounting. Established pure Decimal receiver-clock validation gives parent cold37.307512464 s and charged post10.126588352 s. No candidate14-preload requirement is applied to this bare reference. Completed restart evidence records zero HOL children and only the two declared read-only Git checks.
+
+This is one current-prefix reference feasibility observation. M013 charged post18.719546207 s remains above this10.126588352 s observation; neither this run nor that comparison replaces the nine-reference/full512+66 engineering gates. No formal acceptance or additional native/profile/qualification run was performed by reviewer.

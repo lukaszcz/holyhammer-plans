@@ -10,6 +10,13 @@ Independent [execution review](../candidate-diagnostic-013/EXECUTION-REVIEW.md)
 approves this scope with no findings. This single diagnostic supplies no
 full engineering acceptance; older reference timings are contextual only.
 No replacement full engineering screen has passed.
+Bare reference002 now passes on the same current coalesced prefix: 37.308 s
+parent cold and 10.127 s charged post-load cold. All 160 natural-kNN rankings,
+full corpus and 280 ordinary scopes pass; all 103 sealed inputs and completed
+zero-HOL-child verification pass. Independent
+[execution review](../reference-diagnostic-002/EXECUTION-REVIEW.md) approves
+this single diagnostic. It confirms a feasibility overage in candidate013,
+without substituting for the full 57-process engineering screen.
 The next bounded implementation targets retained premise registration: use
 optional checked source-ID membership to avoid repeated long-string lookups,
 while preserving first insertion order, admission policy and all fixed limits.
