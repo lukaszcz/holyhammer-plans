@@ -20,7 +20,8 @@
 - TASK_18 — unblocked (in progress): reviewed repairs landed privately as
   `de95f9e463`; combined build/heap/REPL28/restart33 pass.
   Full57 cohort003 valid failure:483/512 latency,66/66 reference checks pass.
-  Bounded cold/warm cost profiling precedes the next repair.
+  Bounded E/M profiling is closed; exact-order and namespace reuse repairs
+  are in progress in independent worktrees. No new latency pass claimed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,7 +34,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: profile and repair the remaining cold/warm failures, then pass full57.
+TASK18: finish and independently review the cold/warm repairs, then pass full57.
 
 ## 3. Completion log
 
