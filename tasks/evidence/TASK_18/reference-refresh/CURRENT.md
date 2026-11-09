@@ -43,8 +43,20 @@ and records 332 raw function rows. The resulting typed-reference/decimal-width r
 hash/symbol memos. Its corrected 340 checks and final combined 345 checks pass;
 independent source/execution reviews close all findings. The compiler-failure
 and initially incomplete frequency-failure coverage epochs remain retained.
-Ordinary M012 is bound to this commit and awaits the final input audit before
-one measurement; no timing benefit is claimed yet. These are CPU sample counts, not calls, allocations or walltime;
+Ordinary M012 passes all four phases and full M semantics: parent cold
+43.857 s, charged post-load cold 19.206 s and public restore 13.731 s. All 137
+sealed inputs and completed zero-HOL-child verification pass; independent
+execution review passes. Latency remains insufficient. The reused residual CPU profile now passes four phases, full semantics
+and independent review, retaining 324 raw function rows. Counter increments
+and string comparisons remain prominent; the formatting entries are lower.
+The diagnostic supplies no call, allocation or wall-time counts, and its GC
+rows overlap. Its worktree has been removed after verified retention.
+
+The next source repairs are a conservative row-workspace lifetime boundary
+(release only nonescaping array charges after the checked-row call unwinds)
+and pure decimal emission/width cleanup. Escaping data and proofs remain
+charged; the 32 MiB limit is unchanged. No fresh qualification or unchanged
+reference resampling is planned. These are CPU sample counts, not calls, allocations or walltime;
 GC summary/component rows overlap. The profile grants no latency acceptance.
 
 Earlier entries below retain their recorded source/runtime scope.
