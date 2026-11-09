@@ -30,6 +30,17 @@ owner data, even when the ambient Context changes. Live authority/currentness
 guards remain separate. A deferred renderer constructs already validated
 bytes; it performs no postponed compatibility, theorem, canonicality or
 load-required resource validation. Preserve bounded cancellation and retry.
+Ordinary pure operations may overlap outside codec calls. Protect reusable
+cursor workspace with an owner-local lock and exception-safe cleanup.
+Cross-owner comparison must not nest owner locks: a conservative fallback
+renders one checked key, releases that lock, then compares with the other
+owner's virtual key. Workspace admission locks must not cover resolver
+callbacks that can themselves compare identities.
+Retained wire readers must not charge a completed load's work counter during
+later pure operations. Preserve the original owner debits through outer
+controls, stamps, projection and the final public-load fence. Only then may
+already-validated immutable reads switch to the current operation's ambient
+comparison guard. No work cap is reset, enlarged or bypassed during load.
 
 ## Mode and resource ownership
 
