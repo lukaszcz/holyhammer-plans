@@ -1,0 +1,20 @@
+{
+  "branch": "codex/task18-nb-recipes",
+  "independent_review": "PENDING; WT retained until review+integration.",
+  "patch": {
+    "sha256": "90ea145a69d58c62009eeb545c32e48e06c3d3ffc9d44d0f551c20c26f41af64",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-recipes-001/repair.patch"
+  },
+  "repair_base": "acf737b21a3c4908ec9f60d1fd7dd65e97212060",
+  "repair_commit": "a5f86ce14f71a6bd08018b247aeb49ffdc81ca8a",
+  "result": {
+    "sha256": "ea57563a455cdf8f3fec4a87ca4c76af633d2de73ba9f283abbad55621701af5",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-recipes-001/RESULT.json"
+  },
+  "source": {
+    "sha256": "182d22a14627daaa01162c0e6b1b075ce731119cea134534c5bc136c2cebba8a",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-recipes-001/SOURCE.json"
+  },
+  "tested": "Actual1105PASS/EXIT0/4.912s, oneNB-only workflow. No MePo rerun or engineering/performance claim.",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-recipes"
+}

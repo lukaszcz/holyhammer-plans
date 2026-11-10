@@ -1,0 +1,20 @@
+{
+  "integration_commit": "d24786f53c",
+  "parent_integration_commit": "e92ad20fda",
+  "preserved_evidence": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-recipes-001",
+  "preserved_guidance": [
+    "WORKTREE-AGENTS.md",
+    "WORKTREE-CLAUDE.md"
+  ],
+  "removal_evidence": {
+    "branch_show_ref_exit": 1,
+    "owned_tmp_stage_exists": false,
+    "registration_present": false,
+    "worktree_exists": false
+  },
+  "removed_branch": "codex/task18-nb-recipes",
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-recipes",
+  "repair_commit": "a5f86ce14f71a6bd08018b247aeb49ffdc81ca8a",
+  "scope": "Exact owned NB worktree and branch only. Test stage had already been removed perSTAGE-CLEANUP.json. No A/runtime/FFI/otherworktree/artifact changes, tests or audits.",
+  "status_before_removal": "clean; no tracked changes or untracked files"
+}

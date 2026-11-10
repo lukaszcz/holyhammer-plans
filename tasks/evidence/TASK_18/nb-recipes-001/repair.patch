@@ -1,0 +1,526 @@
+diff --git a/src/holyhammer/hhNB.sig b/src/holyhammer/hhNB.sig
+index 9b6502d7ec..2ee88fd1fc 100644
+--- a/src/holyhammer/hhNB.sig
++++ b/src/holyhammer/hhNB.sig
+@@ -44,11 +44,14 @@ sig
+      frontends may complete context-owned retryable canonical string memos;
+      those callbacks never run in numeric construction/scoring shards.
+      Sparse rows use parallel integer vectors and unboxed positive/negative
+-     RealVector logs independent of DF. Flat CSR postings retain candidate
+-     and local-cell indices into those logs, not copies of the logs.
+-     Every projection directly sums current-IDF negatives in ascending row
+-     feature order for ALL rows, then freezes initials and CSR. Unchanged
+-     raw counts/logs remain shared; no incremental-IDF rounding correction.
++     RealVector logs independent of DF. Exact total/key/count recipes share
++     immutable coefficients; distinct candidates keep their original names,
++     identities, order and count views. Current models project each used
++     recipe once with current IDF, preserving ascending feature arithmetic.
++     All used recipes are scored before pool filtering; repeated rows borrow
++     the same request-local score. Immutable diagnostics expand original row
++     order. Unchanged raw counts/logs remain shared; no incremental-IDF
++     rounding correction or retained interning builder.
+      Private builders/correction scratch are discarded. Synchronous row
+      shards (at most eight and the processor count) use existing parmap_exact
+      and join even after startup failure. They access only numeric data. No
+diff --git a/src/holyhammer/hhNB.sml b/src/holyhammer/hhNB.sml
+index 90368d5f0a..da61474746 100644
+--- a/src/holyhammer/hhNB.sml
++++ b/src/holyhammer/hhNB.sml
+@@ -73,6 +73,7 @@ type numeric_tables =
+    documents : document_table,
+    proofs : (proof_key, unit) Redblackmap.dict,
+    df : frequencies, population : int, rows : compiled vector,
++   classes : compiled vector, row_classes : int vector,
+    feature_index : feature_index, df_counts : int vector,
+    log_df : RealVector.vector}
+ datatype numeric_core = NumericCore of
+@@ -86,11 +87,13 @@ datatype baseline = Baseline of
+    documents : document_table,
+    proofs : (proof_key, unit) Redblackmap.dict,
+    df : frequencies, population : int, rows : compiled vector,
++   classes : compiled vector, row_classes : int vector,
+    feature_index : feature_index, df_counts : int vector,
+    log_df : RealVector.vector}
+ datatype model = Model of
+   {baseline : baseline, df : frequencies, population : int,
+-   rows : compiled vector, weighted_negative : RealVector.vector vector}
++   rows : compiled vector, classes : compiled vector,
++   row_classes : int vector, weighted_negative : RealVector.vector vector}
+ 
+ fun bump amount key table =
+   let val n = amount + (case Redblackmap.peek (table, key) of
+@@ -278,6 +281,83 @@ fun compile_unweighted_rows_bounded limit (rows : row vector) =
+   in Vector.concat (row_shards_bounded limit (Vector.length rows) shard) end
+ fun compile_unweighted_rows rows = compile_unweighted_rows_bounded 7 rows
+ 
++(* An integer recipe is sufficient for exact equality of all coefficients.
++   Hashes select private buckets only; every hit compares the complete total
++   and ordered key/count vectors. Builders and their class-number refs never
++   escape. Seed coefficients are immutable and DF-independent; projected
++   negatives always belong to the newly built model's current DF. *)
++fun recipe_equal ({total=t,frequencies={keys=ks,counts=ns}} : row,
++                  {total=u,frequencies={keys=ls,counts=ms}} : row) =
++  let
++    val size=Vector.length ks
++    fun loop i = i=size orelse
++      (Vector.sub(ks,i)=Vector.sub(ls,i) andalso
++       Vector.sub(ns,i)=Vector.sub(ms,i) andalso loop(i+1))
++  in t=u andalso size=Vector.length ls andalso
++     Vector.length ns=Vector.length ms andalso loop 0 end
++fun recipe_hash ({total,frequencies={keys,counts}} : row) =
++  let
++    fun mix (n,w)=Word.xorb(Word.*(w,0w65599),Word.fromInt n)
++    fun loop i w = if i=Vector.length keys then w else
++      loop (i+1) (mix(Vector.sub(counts,i),mix(Vector.sub(keys,i),w)))
++  in loop 0 (mix(Vector.length keys,Word.fromInt total)) end
++fun partition_recipes hash (seed : compiled vector) (rows : row vector) =
++  let
++    val buckets=ref (Array.array(256,[] :
++      (word * row * compiled option * int option ref) list))
++    val count=ref 0
++    val sources=ref ([] : (row * compiled option) list)
++    val classes=ref 0
++    fun position size w=Word.toInt(Word.andb(w,Word.fromInt(size-1)))
++    fun insert entry =
++      let
++        val a= !buckets
++        val (w,_,_,_)=entry
++        val i=position (Array.length a) w
++        val _=Array.update(a,i,entry::Array.sub(a,i))
++        val _=count:= !count+1
++      in if !count<=2*Array.length a then () else
++        let
++          val b=Array.array(2*Array.length a,[])
++          fun move (entry as (w,_,_,_)) =
++            let val i=position (Array.length b) w
++            in Array.update(b,i,entry::Array.sub(b,i)) end
++        in Array.app (List.app move) a; buckets:=b end
++      end
++    val _=Vector.app (fn compiled=>let val row= #row compiled
++      in insert(hash row,row,SOME compiled,ref NONE) end) seed
++    fun intern row =
++      let
++        val w=hash row
++        fun seek []=NONE
++          | seek ((v,old,compiled,index)::rest)=
++              if w=v andalso recipe_equal(row,old)
++              then SOME(compiled,index) else seek rest
++        val (compiled,index)=case seek
++            (Array.sub(!buckets,position (Array.length(!buckets)) w)) of
++              SOME entry=>entry
++            | NONE=>let val index=ref NONE
++                in insert(w,row,NONE,index); (NONE,index) end
++      in case !index of SOME i=>i | NONE=>
++        let val i= !classes
++        in classes:=i+1; index:=SOME i;
++           sources:=(row,compiled):: !sources; i end
++      end
++    val indices=Vector.map intern rows
++  in {indices=indices,sources=Vector.fromList(List.rev(!sources))} end
++fun compile_recipes_bounded limit seed rows =
++  let
++    val {indices,sources}=partition_recipes recipe_hash seed rows
++    val pending=Vector.foldr (fn ((row,old),rest)=>
++      case old of NONE=>row::rest | SOME _=>rest) [] sources
++    val fresh=compile_unweighted_rows_bounded limit (Vector.fromList pending)
++    val next=ref 0
++    val classes=Vector.map (fn (_,old)=>case old of SOME value=>value
++      | NONE=>let val i= !next
++          in next:=i+1; Vector.sub(fresh,i) end) sources
++  in {rows=Vector.map (fn i=>Vector.sub(classes,i)) indices,
++      classes=classes,row_classes=indices} end
++
+ (* State-specific IDF weights are applied once; row vectors remain immutable.
+    Each query still adds these products in the legacy row-feature order. *)
+ fun project_rows {keys, weights, slot, frozen_index}
+@@ -644,14 +724,16 @@ fun compile_indexed_core_bounded limit
+         val rows = Vector.tabulate (size, fn j => finish (first + j))
+       in rows end
+     val shards = row_shards_bounded limit (Vector.length cs) shard
+-    val compiled = compile_unweighted_rows_bounded limit (Vector.concat shards)
++    val compiled = compile_recipes_bounded limit (Vector.fromList [])
++      (Vector.concat shards)
+   in NumericCore {fact_bound=fact_bound,document_bound=document_bound,
+        tables={candidates = cs,
+        admitted_pool = Vector.foldr (fn (c, ns) => #name c :: ns) [] cs,
+        admitted_indices = List.tabulate (Vector.length cs, fn i => i),
+        names = names, identities = identities,
+        documents = docs, proofs = proofs, df = df, population = population,
+-       rows = compiled, feature_index = feature_index,
++       rows = #rows compiled, classes = #classes compiled,
++       row_classes = #row_classes compiled, feature_index = feature_index,
+        df_counts = df_counts, log_df = log_df}} end
+ 
+ fun bind_indexed_core (resolver:identity_resolver)
+@@ -660,11 +742,13 @@ fun bind_indexed_core (resolver:identity_resolver)
+     #documents resolver=document_bound then () else
+     raise ERR "bind_indexed_core" "resolver identity bounds differ"
+   val {candidates,admitted_pool,admitted_indices,names,identities,documents,
+-       proofs,df,population,rows,feature_index,df_counts,log_df} = tables
++       proofs,df,population,rows,classes,row_classes,feature_index,df_counts,
++       log_df} = tables
+ in Baseline {candidates=candidates,resolver=resolver,
+   admitted_pool=admitted_pool,admitted_indices=admitted_indices,names=names,
+   identities=identities,documents=documents,proofs=proofs,df=df,
+-  population=population,rows=rows,feature_index=feature_index,
++  population=population,rows=rows,classes=classes,row_classes=row_classes,
++  feature_index=feature_index,
+   df_counts=df_counts,log_df=log_df} end
+ 
+ fun compile_indexed_bounded limit
+@@ -722,12 +806,14 @@ fun document_matches (Baseline
+       | SOME i => SOME (vector_list_equal (Vector.sub(rows,i)) (features fs))
+ 
+ fun empty (baseline as Baseline
+-      {df, population, rows, feature_index, df_counts, log_df, ...}) =
++      {df, population, rows, classes, row_classes, feature_index, df_counts,
++       log_df, ...}) =
+   let val weighted_negative =
+     project_rows
+-      (projection_builder feature_index df_counts log_df df population) rows
++      (projection_builder feature_index df_counts log_df df population) classes
+   in Model {baseline = baseline, df = df, population = population,
+-       rows = rows, weighted_negative = weighted_negative} end
++       rows = rows, classes = classes, row_classes = row_classes,
++       weighted_negative = weighted_negative} end
+ fun names (Baseline {admitted_pool, ...}) = admitted_pool
+ fun baseline_statistics (Baseline {population, df, ...}) =
+   {population = population, frequencies = df}
+@@ -740,7 +826,7 @@ fun 'id attach_internal identity_compare
+       documents = {indices = base_doc_indices,
+                    features = base_doc_features},
+       proofs = base_proofs, df = base_df,
+-      population = base_population, rows, feature_index, df_counts,
++      population = base_population, rows, classes, feature_index, df_counts,
+       log_df, ...})
+       {documents, observations, had_source_proofs} supplied
+       {fact, document = resolve_document} =
+@@ -947,19 +1033,23 @@ fun 'id attach_internal identity_compare
+           in finish (i, Vector.sub (rows, i)) end)
+       in changed end
+     val shards = row_shards (Vector.length indices) shard
+-    val compiled = compile_unweighted_rows (Vector.concat shards)
+-    (* Linear pointer-only overlay: unchanged raw counts and log vectors
+-       remain shared with the exact original baseline. *)
++    val changed = Vector.concat shards
++    (* Finish every original callback/correction before interning. Candidate
++       order and cardinality remain unchanged; only immutable equal recipes
++       share coefficients. The temporary seed index is discarded on return. *)
+     val next = ref 0
+-    val allrows = Vector.mapi (fn (i, row) =>
++    val rawrows = Vector.mapi (fn (i, old) =>
+       if !next < Vector.length indices andalso
+          Vector.sub (indices, !next) = i then
+-        let val replacement = Vector.sub (compiled, !next)
++        let val replacement = Vector.sub (changed, !next)
+         in next := !next + 1; replacement end
+-      else row) rows
+-    val weighted_negative = project_rows builder allrows
++      else #row old) rows
++    val compiled = compile_recipes_bounded 7 classes rawrows
++    val weighted_negative = project_rows builder (#classes compiled)
+   in Model {baseline = baseline, df = df, population = population,
+-       rows = allrows, weighted_negative = weighted_negative} end
++       rows = #rows compiled, classes = #classes compiled,
++       row_classes = #row_classes compiled,
++       weighted_negative = weighted_negative} end
+ 
+ (* Unknown external identities are interned exactly for this attachment.
+    The required opaque tables scale with caller input and die on return.
+@@ -1065,7 +1155,8 @@ fun prepare (Model {df, population, ...}) goal =
+ 
+ (* Merge ascending query and row features while preserving each legacy
+    accumulator's exact operation and order, including floating-point ties. *)
+-fun query (model as Model {rows, weighted_negative, ...}) goal =
++fun query (model as Model {classes, row_classes, weighted_negative, ...})
++      goal =
+   let
+     (* These products depend only on the prepared query, not the row.
+        Keep the original left-associated expressions and accumulator order. *)
+@@ -1075,7 +1166,7 @@ fun query (model as Model {rows, weighted_negative, ...}) goal =
+     fun score finish i =
+       let
+         val {row = {frequencies = {keys, ...}, ...}, positive, prior, ...} =
+-          Vector.sub (rows, i)
++          Vector.sub (classes, i)
+         val negative_cells = Vector.sub (weighted_negative, i)
+         val size = Vector.length keys
+         fun loop ([], j, pos, absent, neg) =
+@@ -1097,7 +1188,9 @@ fun query (model as Model {rows, weighted_negative, ...}) goal =
+        negative = negative, total = prior + positive + absent + negative}
+     fun total prior positive absent negative =
+       prior + positive + absent + negative
+-  in {parts = score parts, total = score total} end
++  in {parts = fn i=>score parts (Vector.sub(row_classes,i)),
++      total = fn i=>score total (Vector.sub(row_classes,i)),
++      class_total = score total} end
+ 
+ fun score_parts (model as Model {baseline = Baseline {names, ...}, ...})
+     goal name = Option.map (#parts (query model goal))
+@@ -1130,22 +1223,26 @@ fun score_ranges_with_shards shards count range join_two join_four =
+       in join_four (a, b, c, d) end
+   end
+ 
+-fun score_values_with_shards shards (model as Model {rows, ...}) goal =
++fun score_values_with_shards shards
++      (model as Model {classes,row_classes,...}) goal =
+   let
+-    val score = #total (query model goal)
+-    val count = Vector.length rows
++    val score = #class_total (query model goal)
++    val count = Vector.length classes
+     fun range first size = RealVector.tabulate (size, fn i => score (first+i))
+-  in score_ranges_with_shards shards count range
+-       (fn (a,b) => RealVector.concat [a,b])
+-       (fn (a,b,c,d) => RealVector.concat [a,b,c,d]) end
++    val values = score_ranges_with_shards shards count range
++      (fn (a,b) => RealVector.concat [a,b])
++      (fn (a,b,c,d) => RealVector.concat [a,b,c,d])
++  in RealVector.tabulate(Vector.length row_classes,
++       fn i=>RealVector.sub(values,Vector.sub(row_classes,i))) end
+ 
+ (* Workers write disjoint ascending ranges and every started task joins
+    before the caller sorts or releases this array. Its cells never escape
+    through the public immutable score-vector API. *)
+-fun score_array_with_shards shards (model as Model {rows, ...}) goal =
++fun score_class_array_with_shards shards
++      (model as Model {classes,...}) goal =
+   let
+-    val score = #total (query model goal)
+-    val count = Vector.length rows
++    val score = #class_total (query model goal)
++    val count = Vector.length classes
+     val values = RealArray.array (count, 0.0)
+     fun range first size =
+       let
+@@ -1157,6 +1254,13 @@ fun score_array_with_shards shards (model as Model {rows, ...}) goal =
+       (fn _ => ()) (fn _ => ())
+   in values end
+ 
++(* Preserve row-indexed diagnostic arrays as well as immutable vectors.
++   Production rank compares class cells directly and needs no row expansion. *)
++fun score_array_with_shards shards (model as Model {row_classes,...}) goal =
++  let val values=score_class_array_with_shards shards model goal
++  in RealArray.tabulate(Vector.length row_classes,
++       fn i=>RealArray.sub(values,Vector.sub(row_classes,i))) end
++
+ fun score_values model goal = score_values_with_shards 4 model goal
+ 
+ fun scores (model as Model {baseline = Baseline {names, ...}, ...})
+@@ -1206,11 +1310,12 @@ fun prefix_sort k ordr xs =
+       in sorting xs [] 0 end
+ 
+ fun rank_with_shards shards (model as Model {baseline = Baseline
+-      {candidates, admitted_pool, admitted_indices, names, ...}, ...})
++      {candidates, admitted_pool, admitted_indices, names, ...},
++       row_classes, ...})
+       {pool, goal_features, n} =
+   if n <= 0 then [] else
+   let
+-    val values = score_array_with_shards shards model goal_features
++    val values = score_class_array_with_shards shards model goal_features
+     (* The standard admitted pool needs neither name lookups, SOME wrappers
+        nor name/score tuples. Generic pools retain caller order and repeats;
+        unknown names (including non-admitted aliases) are still filtered. *)
+@@ -1218,7 +1323,8 @@ fun rank_with_shards shards (model as Model {baseline = Baseline
+         admitted_indices
+       else List.mapPartial (fn name => Redblackmap.peek (names, name)) pool
+     fun compare (a, b) = Real.compare
+-      (RealArray.sub (values, b), RealArray.sub (values, a))
++      (RealArray.sub (values, Vector.sub(row_classes,b)),
++       RealArray.sub (values, Vector.sub(row_classes,a)))
+   in map (fn i => #name (Vector.sub (candidates, i)))
+        (prefix_sort n compare indices) end
+ 
+diff --git a/src/holyhammer/rank-allocation-test/run.sh b/src/holyhammer/rank-allocation-test/run.sh
+index 258d647c58..d78816681c 100755
+--- a/src/holyhammer/rank-allocation-test/run.sh
++++ b/src/holyhammer/rank-allocation-test/run.sh
+@@ -37,6 +37,8 @@ MAKE
+   "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
+     "--holstate=$HOLDIR/bin/hol.state" hhNB.uo selftest.uo)
+ 
+-# MePo's existing focused workflow keeps the rich independent old kernels.
+-HH_MEPO_KEEP=${HH_ALLOCATION_KEEP:-0} \
+-  sh "$source_dir/mepo-projection-test/run.sh"
++# The NB-only repair reuses unchanged MePo evidence explicitly.
++if [ "${HH_NB_ONLY:-0}" != 1 ]; then
++  HH_MEPO_KEEP=${HH_ALLOCATION_KEEP:-0} \
++    sh "$source_dir/mepo-projection-test/run.sh"
++fi
+diff --git a/src/holyhammer/rank-allocation-test/selftest.sml b/src/holyhammer/rank-allocation-test/selftest.sml
+index 05a3755ca7..6df380ace7 100644
+--- a/src/holyhammer/rank-allocation-test/selftest.sml
++++ b/src/holyhammer/rank-allocation-test/selftest.sml
+@@ -7,12 +7,42 @@ fun expect label truth = (tprint label;
+ (* Frozen ecb rank kernel: full immutable score vectors followed by the
+    existing exact prefix sort. This preserves its nonfinite/error eligibility,
+    which cannot be replaced by a generic total-order heap oracle. *)
++(* Frozen pre-interning arithmetic over every original candidate row.
++   Only the immutable negative-vector lookup follows its new class routing.
++   Unlike production scoring, equal recipes are deliberately recomputed. *)
++fun legacy_values shards
++      (model as N.Model {rows,row_classes,weighted_negative,...}) goal =
++  let
++    val prepared=map (fn(f,w,idf)=>let val weighted=w*idf
++      in (f,weighted,weighted* ~18.0) end) (N.prepare model goal)
++    fun score i = let
++      val {row={frequencies={keys,...},...},positive,prior,...}=
++        Vector.sub(rows,i)
++      val negatives=Vector.sub(weighted_negative,Vector.sub(row_classes,i))
++      val size=Vector.length keys
++      fun loop ([],j,pos,absent,neg)=
++            if j=size then prior+pos+absent+0.2*neg
++            else loop([],j+1,pos,absent,neg+RealVector.sub(negatives,j))
++        | loop(rest as (f,weighted,missing)::tail,j,pos,absent,neg)=
++            if j=size then loop(tail,j,pos,absent+missing,neg)
++            else case Int.compare(f,Vector.sub(keys,j)) of
++              LESS=>loop(tail,j,pos,absent+missing,neg)
++            | EQUAL=>loop(tail,j+1,
++                pos+weighted*RealVector.sub(positive,j),absent,neg)
++            | GREATER=>loop(rest,j+1,pos,absent,
++                neg+RealVector.sub(negatives,j))
++    in loop(prepared,0,0.0,0.0,0.0) end
++    fun range first size=RealVector.tabulate(size,fn i=>score(first+i))
++  in N.score_ranges_with_shards shards (Vector.length rows) range
++    (fn(a,b)=>RealVector.concat[a,b])
++    (fn(a,b,c,d)=>RealVector.concat[a,b,c,d]) end
++
+ fun legacy_rank shards (model as N.Model {baseline = N.Baseline
+       {candidates,admitted_pool,admitted_indices,names,...},...})
+     {pool,goal_features,n} =
+   if n<=0 then [] else
+   let
+-    val values = N.score_values_with_shards shards model goal_features
++    val values = legacy_values shards model goal_features
+     val indices = if PolyML.pointerEq (pool,admitted_pool) then admitted_indices
+       else List.mapPartial (fn name => Redblackmap.peek (names,name)) pool
+     fun compare (a,b) = Real.compare
+@@ -49,9 +79,13 @@ val queries = [[],[(1,1.0)],[(3,~2.0),(1,0.5)],[(2,0.0)],
+   [(2,Real.posInf)],[(1,Real.posInf),(1,Real.negInf)]]
+ fun check_arrays model = List.all (fn shards => List.all (fn query =>
+   let
++    val expected = legacy_values shards model query
+     val vector = N.score_values_with_shards shards model query
+     val array = N.score_array_with_shards shards model query
+-  in RealVector.length vector=RealArray.length array andalso
++  in RealVector.length vector=RealVector.length expected andalso
++     RealVector.foldli (fn(i,x,yes)=>
++       yes andalso same_real(x,RealVector.sub(expected,i))) true vector
++     andalso RealVector.length vector=RealArray.length array andalso
+      RealVector.foldli (fn (i,x,yes) =>
+        yes andalso same_real (x,RealArray.sub (array,i))) true vector end)
+   queries) [2,4]
+@@ -68,8 +102,8 @@ val _ = expect "NB rank keeps vector-kernel aliases/ties/errors/nonfinite rules"
+     [N.names small_baseline,["missing","b","a","alias-a","a","empty"]]
+     queries [~1,0,1,2,9]) [small,attached])
+ 
+-(* More than 8192 rows enters the production numeric shard branches when
+-   this runtime has four physical processors. Equal-score rows stress ties. *)
++(* More than8192 candidate rows expand two shared scoring classes.
++   Equal-score aliases still stress the original candidate-order ties. *)
+ val large_candidates = List.tabulate (8193,fn i =>
+   candidate ("row" ^ Int.toString i) ("identity" ^ Int.toString i)
+     (if i mod 2=0 then "hot" else "cold"))
+@@ -84,14 +118,20 @@ val _ = expect "NB two/four shard ranking preserves original bounded-sort order"
+     [large_names,rev large_names,["missing","row1","row0","row1","row8"]]
+     [[],[(1,1.0)]] [0,1,3,31,8200])
+ val _ = let
+-  val N.Model {baseline,df,population,rows,weighted_negative} = large
+-  val last = Vector.length rows-1
+-  val poisoned_rows = Vector.mapi (fn (i,row) =>
++  val N.Model {baseline,df,population,rows,classes,row_classes,
++    weighted_negative} = large
++  val last = Vector.sub(row_classes,Vector.length rows-1)
++  (* Poison the authoritative class belonging to the unselected last row.
++     All of its original aliases now expose that same malformed recipe. *)
++  val poisoned_classes = Vector.mapi (fn (i,row) =>
+     if i<>last then row else
+       {row= #row row,positive=RealVector.fromList [],
+-       negative= #negative row,prior= #prior row}) rows
++       negative= #negative row,prior= #prior row}) classes
++  val poisoned_rows=Vector.map (fn i=>Vector.sub(poisoned_classes,i))
++    row_classes
+   val poisoned = N.Model {baseline=baseline,df=df,population=population,
+-    rows=poisoned_rows,weighted_negative=weighted_negative}
++    rows=poisoned_rows,classes=poisoned_classes,row_classes=row_classes,
++    weighted_negative=weighted_negative}
+   val args = {pool=["row1"],goal_features=[(1,1.0)],n=1}
+   fun rejected f = case Exn.capture f () of
+       Exn.Exn Subscript => true | Exn.Exn Interrupt => raise Interrupt
+@@ -129,6 +169,75 @@ val _ = let
+   in expect "NB range runner joins started siblings before a score failure"
+     (rejected andalso joined) end
+ 
++(* Distinct recipes also cross the production scoring-class shard boundary;
++   candidate cardinality alone must no longer claim that coverage. *)
++val distinct_documents=List.tabulate(8193,fn i=>
++  doc ("doc"^Int.toString i) [i])
++val distinct_candidates=List.tabulate(8193,fn i=>
++  candidate ("name"^Int.toString i) ("fact"^Int.toString i)
++    ("doc"^Int.toString i))
++val distinct_model=N.empty(N.compile{documents=distinct_documents,
++  candidates=distinct_candidates,observations=[]})
++val distinct_pool=map #name distinct_candidates
++val _=expect "NB distinct recipes exercise joined two/four scoring shards"
++  (check_arrays distinct_model andalso
++   check_rank distinct_model [distinct_pool,rev distinct_pool]
++     [[],[(1,1.0),(7000,~2.0)]] [1,31])
++fun class_count (N.Model {classes,...})=Vector.length classes
++fun same_class (N.Model {row_classes,...}) a b =
++  Vector.sub(row_classes,a)=Vector.sub(row_classes,b)
++val joined=N.attach small_baseline
++  {documents=[doc "proof" [1,3]],observations=
++    [{document="proof",premises=["ia","ix"],effective=[],active=true}]}
++val _=expect "NB exact recipes share, split and rejoin without merging facts"
++  (class_count small=3 andalso same_class small 0 1 andalso
++   class_count attached=4 andalso not(same_class attached 0 1) andalso
++   class_count joined=3 andalso same_class joined 0 1 andalso
++   length(N.names small_baseline)=4 andalso
++   N.counts joined "a"=N.counts joined "alias-a" andalso
++   N.counts small "a"=N.counts small "alias-a")
++val _=let
++  val N.Model {rows,...}=small
++  val first= #row(Vector.sub(rows,0))
++  val distinct={total=1001,frequencies= #frequencies first}:N.row
++  val different={total= #total first,frequencies=
++    {keys=Vector.fromList[1,2],counts=Vector.fromList[999,1000]}}:N.row
++  val raw=Vector.fromList[first,first,distinct,different,
++    #row(Vector.sub(rows,2)),#row(Vector.sub(rows,3))]
++  val {indices,sources}=N.partition_recipes (fn _=>0w0)
++    (Vector.fromList[]) raw
++  in expect "NB recipe hash collisions retain exact totals keys and counts"
++    (Vector.foldr op:: [] indices=[0,0,1,2,3,4] andalso
++     Vector.length sources=5) end
++val _=let
++  val N.Model {rows=before_rows,weighted_negative=before_neg,
++    row_classes=before_ids,...}=small
++  val N.Model {rows=after_rows,weighted_negative=after_neg,
++    row_classes=after_ids,...}=joined
++  val old=Vector.sub(before_neg,Vector.sub(before_ids,2))
++  val fresh=Vector.sub(after_neg,Vector.sub(after_ids,2))
++  in expect "NB attach reuses exact logs but projects the current model DF"
++    (PolyML.pointerEq(Vector.sub(before_rows,2),Vector.sub(after_rows,2))
++     andalso not(same_real(RealVector.sub(old,0),RealVector.sub(fresh,0)))
++     andalso check_arrays joined) end
++val _=let
++  val hits=ref 0
++  exception SuppliedFailure
++  val result=Exn.capture(fn()=>N.attach_count_rows small_baseline
++    {documents=[doc "proof" [1,3]],observations=[],counts=
++      [("ia",{total=1,frequencies=fn emit=>
++        (hits:= !hits+1; emit(1,1); raise SuppliedFailure)}),
++       ("ix",{total=1,frequencies=fn emit=>
++        (hits:= !hits+1; emit(1,1))})]})()
++  val rejected=case result of Exn.Exn SuppliedFailure=>true
++    | Exn.Exn Interrupt=>raise Interrupt | _=>false
++  val retry=N.attach small_baseline
++    {documents=[doc "proof" [1,3]],observations=
++      [{document="proof",premises=["ia","ix"],effective=[],active=true}]}
++  in expect "NB supplied callback failure aborts before recipe publication"
++    (rejected andalso !hits>0 andalso class_count small=3 andalso
++     class_count retry=3 andalso check_arrays retry) end
++
+ val _ = hhNBSelftest.run expect
+ val _ = print "NB allocation and existing semantic fixtures complete\n"
+ end
