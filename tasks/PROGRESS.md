@@ -17,11 +17,10 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed MePo repair `6161f91da0`
-  passes focused61, fixed transfer128 and normal024 public workflow28/33.
-  Epoch007 remains INVALID; all failure evidence retained. Owned worktrees
-  and closed stages are removed. Preparing epoch008; all512 latency and66
-  reference checks remain required. Latest valid006 failed484/512 and66/66.
+- TASK_18 — unblocked (in progress): source `6161f91da0` passes normal024.
+  Epoch010 is a valid failure:479/512 latency,66/66 reference; all57 semantic
+  validators pass. Reviewed restore repair is next; no unchanged retry.
+  User scope: finish18, commit/update progress, STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -34,8 +33,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: bind the reviewed repaired source, then pass and independently audit
-one new frozen full57 epoch. No unchanged retry or completion claim.
+TASK18: repair measured restore/warm costs, then pass and independently audit
+one new frozen full57 epoch. No partial completion or unchanged retry.
 
 ## 3. Completion log
 

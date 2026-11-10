@@ -22,9 +22,13 @@ separates scheduling from score epochs, with61 focused checks and exact
 Epoch007 remains INVALID: transfer ranking mismatches at slot04 stopped the
 cohort after5 processes;52 slots never started and no latency gate is accepted
 ([outcome](evidence/TASK_18/engineering-57-001/RESULT-REVIEW007.md)).
-All prior failures remain retained. Worktrees and closed stages are removed.
-Prefix003 is unchanged and qualified; epoch008 preparation reuses it.
-Every new full57 latency/reference gate remains required. TASK18 is open.
+Epoch010 is a valid failure on source `6161f91da0`:479/512 latency and66/66
+reference checks pass; all57 native processes and semantic validators pass.
+Independent [outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW010.md)
+classifies29 postload and4 warm-p95 failures. Exactly one completed verification
+returns1 with unchanged report hashes and zero HOL children. A bounded source
+repair is required before a new epoch. All prior failures remain retained.
+User scope is finish TASK18, commit, update progress and STOP before TASK19.
 
 Milestone: M4. Depends on: TASK_17.
 

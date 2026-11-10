@@ -1,18 +1,15 @@
 # TASK18 current status: IN PROGRESS
 
 Current source `6161f91da0` passes reviewed normal024 public workflow28/33,
-focused MePo61 and exact fixed transfer128 oracle/resolve checks. Independent
-[repair](../mepo-scheduling-epochs-001/REVIEW.md) and
-[functional](../normal-workflow-024/REVIEW.md) reviews pass without findings.
-Epoch007 is retained INVALID: five native0 processes, validators0/0/0/0/2,
-52 unstarted; no512/66 gate acceptance. The repeatable transfer mismatch came
-from status-only dirtiness controlling requeue/purge behavior; separate epochs
-restore the generic algorithm's scheduling. The unchanged completed replay
-returns2 with analysis/complete hashes unchanged; independent
-[outcome audit](../engineering-57-001/RESULT-REVIEW007.md) closes.
-All owned worktrees/closed stages are removed. Shared prefix003 is unchanged
-and reviewed ready; preparing new008 controls. Latest valid006 remains a
-latency failure484/512 with66/66 reference. Every new gate remains required.
+focused MePo61 and exact fixed transfer128 oracle/resolve checks. Epoch010 is
+a valid failure:479/512 latency and66/66 reference validity. All57 native
+processes and semantic validators pass; the MePo mismatch is resolved.
+Independent [outcome audit](../engineering-57-001/RESULT-REVIEW010.md) reproduces
+all decisions and classifies29 postload and4 warm-p95 failures. Exactly one
+completed verification exits1, starts zero HOL children and preserves report
+hashes. No unchanged retry or task acceptance follows. A bounded measured-cost
+source repair is in progress. Prefix003 and unchanged functional evidence are
+reused. User scope: finish18, commit/update progress, STOP before TASK19.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on
