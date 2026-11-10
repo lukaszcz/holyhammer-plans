@@ -1,0 +1,735 @@
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 3da22754f5..9c3db180af 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -266,11 +266,11 @@ replace_once('val row = case Redblackmap.peek (!staged_counts,p) of',
+   'val _ = test_count_cache_misses := !test_count_cache_misses+1\n'
+   '                      val row = case Redblackmap.peek (!staged_counts,p) of')
+ replace_once('(batch_premises all_ps premises)\n'
+-  '                (batch_counts false indexed_ps ps)',
++  '                (batch_counts NONE false indexed_ps ps)',
+   '(if !test_persistent_membership then register_premises\n'
+   '                 else batch_premises all_ps premises)\n'
+   '                (if !test_ordinary_counts then update_counts\n'
+-  '                 else batch_counts false indexed_ps ps)')
++  '                 else batch_counts NONE false indexed_ps ps)')
+ replace_once('bound (bytes + extra <= #payload_bytes limits)',
+   'bound (bytes + extra <= !test_payload_limit)')
+ replace_once('val seen_premises = Array.array (rebound_id_count,false)',
+@@ -296,11 +296,11 @@ replace_once('| _ => generic_active ()\n',
+ replace_once('val premise_ids = Redblackmap.fromOrderedList',
+   'val premise_ids = if !test_persistent_membership then premise_ids else\n'
+   '              Redblackmap.fromOrderedList')
+-replace_once('(fn old => update_document_with_old batch_df (old ()))\n'
++replace_once('(fn old => update_document_with_old (batch_df NONE) (old ()))\n'
+   '                classified',
+   '(if !test_persistent_df then (fn _ => test_original_update_document)\n'
+   '                 else fn old =>\n'
+-  '                   update_document_with_old batch_df (old ()))\n'
++  '                   update_document_with_old (batch_df NONE) (old ()))\n'
+   '                classified')
+ replace_once('premise_ids,ndocs,active,bytes,incidences,...} =\n'
+   '              provisional',
+@@ -592,20 +592,42 @@ replace_once('  datatype numeric_counter =',
+   '    | test_counter_scratch '
+   '(SOME (V2Syntax.Meter {scratch,...})) = !scratch\n'
+   '  datatype numeric_counter =')
++replace_once('  type count_hint_pool =',
++  '  val test_hint_hits = ref 0\n'
++  '  val test_hint_writes = ref 0\n'
++  '  val test_hint_reclaims = ref 0\n'
++  '  val test_hint_publish = ref (fn () => ())\n'
++  '  type count_hint_pool =')
++replace_once('(n:= !n+1;true)',
++  '(test_hint_hits:= !test_hint_hits+1;n:= !n+1;true)')
++replace_once('    val saved=SOME cell\n',
++  '    val _ = test_hint_writes:= !test_hint_writes+1\n'
++  '    val saved=SOME cell\n')
++replace_once('    val _ = Array.update(keys,i,f)\n',
++  '    val _ = Array.update(keys,i,f)\n'
++  '    val _ = (!test_hint_publish) ()\n')
++replace_once('(#enabled pool:=false;finish_numeric_hints pool meter visit)',
++  '(test_hint_reclaims:= !test_hint_reclaims+1;\n'
++  '       #enabled pool:=false;finish_numeric_hints pool meter visit)')
+ replace_once('fun move (f,n,()) = let\n',
+   'fun move (f,n,()) = let\n'
+   '          val _ = (!test_counter_rebuild_probe) ()\n')
+-replace_once('(counter := replacement; V2Syntax.release meter release)',
+-  '(counter := replacement; V2Syntax.release meter release;\n'
++replace_once('(set_numeric_core counter replacement;\n'
++  '                 V2Syntax.release meter release)',
++  '(set_numeric_core counter replacement; V2Syntax.release meter release;\n'
+   '                 test_counter_promotions := !test_counter_promotions+1)')
+ replace_once('(SOME meter) (#current proofs) ctx table',
+   '(if !test_counter_tree then NONE else SOME meter) '
+   '(#current proofs) ctx table')
+ replace_once('in increment_numeric_counter meter cells f end',
+   'in increment_numeric_counter meter cells f;\n'
+-  '                    (case !cells of NumericBuckets _ =>\n'
++  '                    (case numeric_core cells of NumericBuckets _ =>\n'
+   '                       test_counter_frequency_owned := true\n'
+   '                     | _ => ()) end')
++replace_once('          val cell=increment_numeric_cell reclaim (SOME meter) counter f\n',
++  '          val cell=increment_numeric_cell reclaim (SOME meter) counter f\n'
++  '          val _=case numeric_core counter of NumericBuckets _ =>\n'
++  '            test_counter_frequency_owned:=true | _=>()\n')
+ replace_once('fun restore_checked meter current ctx table =\n',
+   'fun restore_checked meter current ctx table =\n')
+ replace_once('    val restore_fuel = case !shared_restore',
+@@ -1185,16 +1207,16 @@ def inject(source):
+     replace('  fun active_bulk meter ctx (rows:checked_row list)',
+         '  fun test_active_impl meter ctx (rows:checked_row list)')
+     # Limit events to the actual active helper, avoiding old retained controls.
+-    replace('(counter := replacement; V2Syntax.release meter release;\n'
++    replace('(set_numeric_core counter replacement; V2Syntax.release meter release;\n'
+             '                 test_counter_promotions := '
+             '!test_counter_promotions+1)',
+-            'let val old_charge = case !counter of\n'
++            'let val old_charge = case numeric_core counter of\n'
+             '                  NumericBuckets {charge,...} => charge\n'
+             '                | _ => 0\n'
+             '                val new_charge = case replacement of\n'
+             '                  NumericBuckets {charge,...} => charge\n'
+             '                | _ => 0\n'
+-            '              in counter := replacement;\n'
++            '              in set_numeric_core counter replacement;\n'
+             '                 V2Syntax.release meter release;\n'
+             '                 test_active_numeric_live :=\n'
+             '                   !test_active_numeric_live+\n'
+@@ -1225,13 +1247,13 @@ def inject(source):
+           '            (rev (!documents))\n'
+           '          val _ = (!test_active_builder_probe) "frozen"\n        in State')
+     source=source[:start]+fragment+source[stop:]
+-    wrapper='''  fun active_bulk meter ctx rows register update update_df = let
++    wrapper='''  fun active_bulk meter ctx rows register update update_df finish_hints = let
+     val V2Syntax.Meter {scratch,...} = meter
+     val initial = !scratch
+     val numeric_initial = !test_active_numeric_live
+     val _ = test_active_attempts := !test_active_attempts+1
+     val result = Exn.capture (fn () => test_active_impl meter ctx rows
+-      register update update_df) ()
++      register update update_df finish_hints) ()
+     val _ = test_active_balanced :=
+       (!test_active_balanced andalso
+        !scratch=initial+ !test_active_numeric_live-numeric_initial)
+@@ -1386,6 +1408,11 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_planner_limits : unit -> bool
+   val test_planner_interrupts : string -> bool
+   val test_planner_prefixes : unit -> bool
++  val test_cell_hint_sequences : unit -> bool
++  val test_cell_hint_growth : unit -> bool
++  val test_cell_hint_guards : unit -> bool
++  val test_cell_hint_faults : unit -> bool
++  val test_cell_hint_atomic : unit -> bool
+   val test_ecb_planner_trace : string -> bool
+   val test_ecb_planner_limits : unit -> bool
+   val test_ecb_planner_interrupts : string -> bool
+@@ -4735,7 +4762,8 @@ fun test_active_direct room plain ctx groups =
+       val result = Exn.capture (fn () =>
+         Thread_Attributes.with_attributes original (fn _ =>
+           if plain then SOME(foldl insert (empty ctx) selected)
+-          else Codec.active_bulk meter ctx rows register update update_df)) ()
++          else Codec.active_bulk meter ctx rows register (fn _=>update)
++            (fn _=>update_df) (fn _=>()))) ()
+       val _ = codec_restore_step := saved
+       val _ = test_active_direct_trace := rev (!trace)
+       val clean = !scratch=fill
+@@ -4949,6 +4977,160 @@ fun test_checked_identity_output limit action =
+       val _=Codec.V2Syntax.test_length_output_limit:=old
+     in Exn.release result end)
+ 
++
++structure CellHintFixture = struct
++open Codec
++structure V=V2Syntax
++fun values counter = ordered_numeric_counter(ref(numeric_core counter))
++fun scratch(V.Meter{scratch,...}) = !scratch
++fun oracle updates = foldl(fn(fs,t)=>foldl(fn(f,t)=>dadd f
++  (1+(case Redblackmap.peek(t,f) of NONE=>0 | SOME n=>n)) t) t fs)
++  (dempty Int.compare) updates
++fun protected action = Thread_Attributes.with_attributes
++  Thread_Attributes.no_interrupts (fn original=>let
++    val old= !codec_restore_step
++    val result=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++      (fn _=>action())) ()
++    val _=codec_restore_step:=old
++    val _=test_hint_publish:=(fn()=>())
++  in Exn.release result end)
++fun run cached uniform updates stop kind = protected(fn()=>let
++  val meter=V.new_meter()
++  val _=V.reserve meter 256
++  val pool:count_hint_pool={enabled=ref true,live=ref 0}
++  val total=ref 0
++  val first=case updates of []=>[] | fs::_=>fs
++  val counter=if uniform then new_uniform_counter first total
++    else new_numeric_counter()
++  fun visit f=f counter
++  val reclaim=reclaim_numeric_hints pool (SOME meter) visit
++  val events=ref []
++  val _=codec_restore_step:=(fn n=>(events:=n:: !events;
++    if length(!events)=stop then
++      if kind=0 then raise CodecFailure(Resource "restore work")
++      else if kind=1 then raise Interrupt
++      else Thread.interrupt(Thread.self()) else ()))
++  fun bump fs=let val prior= !total val _=total:=prior+1
++    in if cached then increment_cached_features reclaim pool meter
++        prior counter fs
++      else increment_count_features (SOME meter) prior counter fs end
++  val outcome=Exn.capture(fn()=>List.app bump updates) ()
++  val got=values counter
++  val _=finish_numeric_hints pool (SOME meter) visit
++  val clean= !(#live pool)=0 andalso
++    (case !counter of NumericCellHints _=>false | _=>true)
++  val _=close_numeric_counter (SOME meter) counter
++  val _=V.release meter 256
++  val result=case outcome of Exn.Res()=>"ok"
++    | Exn.Exn(CodecFailure(Resource name))=>name
++    | Exn.Exn Interrupt=>"interrupt"
++    | Exn.Exn error=>General.exnMessage error
++in (got,rev(!events),result,clean andalso scratch meter=0) end)
++val changes=[[~17,0,3],[~17,0,5],[~17,0,5],[0,3],[0,3,8,13],[],[5]]
++fun sequences () = let
++  val _=test_hint_hits:=0
++  fun one uniform = let
++    val actual=run true uniform changes ~1 0
++    val expected=run false uniform changes ~1 0
++  in actual=expected andalso #1 actual=dlist(oracle changes) andalso
++    #3 actual="ok" andalso #4 actual end
++in List.all one [false,true] andalso !test_hint_hits>0 end
++fun growth () = let
++  fun one denied=protected(fn()=>let
++    val meter=V.new_meter()
++    val _=V.reserve meter 256
++    val pool:count_hint_pool={enabled=ref true,live=ref 0}
++    val counter=new_numeric_counter()
++    val alias=counter
++    val _=List.app(increment_numeric_counter(SOME meter) counter) [0,1,2]
++    val original=case numeric_core counter of NumericTree t=>dfind 0 t
++      | _=>raise Fail "seed grew"
++    val room=if denied then 0 else 8000
++    val fill=V.scratch_limit-256-room
++    val _=V.reserve meter fill
++    fun visit f=f counter
++    val reclaim=reclaim_numeric_hints pool (SOME meter) visit
++    val _=test_hint_reclaims:=0
++    val _=ensure_numeric_hints reclaim pool meter counter 128
++    val _=increment_cached_features reclaim pool meter 0 alias [0,1,2,3]
++    val same=case numeric_core counter of NumericBuckets{buckets,...}=>
++        not denied andalso Array.length buckets=2 andalso
++        PolyML.pointerEq(original,dfind 0 (Array.sub(buckets,
++          counter_position(Array.length buckets) 0)))
++      | NumericFixed t=>denied andalso PolyML.pointerEq(original,dfind 0 t)
++      | _=>false
++    val got=values counter=[(0,2),(1,2),(2,2),(3,1)]
++    val disabled=not(!(#enabled pool)) andalso !(#live pool)=0 andalso
++      !test_hint_reclaims=1
++    val _=finish_numeric_hints pool (SOME meter) visit
++    val _=close_numeric_counter (SOME meter) counter
++    val _=V.release meter (fill+256)
++  in same andalso got andalso disabled andalso scratch meter=0 end)
++in one false andalso one true end
++fun guards () = protected(fn()=>let
++  val meter=V.new_meter() val _=V.reserve meter 256
++  val pool:count_hint_pool={enabled=ref true,live=ref 0}
++  val total=ref 0
++  val counter=new_uniform_counter [1,2] total
++  fun visit f=f counter
++  val reclaim=reclaim_numeric_hints pool (SOME meter) visit
++  fun bump fs=let val n= !total val _=total:=n+1
++    in increment_cached_features reclaim pool meter n counter fs end
++  val _=bump [1,2] val _=bump [1,2]
++  val uniform=numeric_hint_capacity counter=0
++  val _=bump [2,3]
++  val _=test_hint_hits:=0
++  val old_writes= !test_hint_writes
++  val _=bump [2,3]
++  val hits= !test_hint_hits=2 andalso !test_hint_writes=old_writes
++  val expected=values counter=[(1,2),(2,4),(3,2)]
++  val fired=ref false
++  val _=codec_restore_step:=(fn _=>if !fired then () else
++    (fired:=true;close_numeric_counter (SOME meter) counter))
++  val stopped=Exn.capture(fn()=>bump [2,3]) ()
++  val closed=case stopped of Exn.Exn(CodecFailure(Internal "closed counter"))
++    =>true | _=>false
++  val _=finish_numeric_hints pool (SOME meter) visit
++  val _=close_numeric_counter (SOME meter) counter
++  val _=V.release meter 256
++in uniform andalso hits andalso expected andalso closed andalso
++  !(#live pool)=0 andalso scratch meter=0 end)
++fun faults () = let
++  val count=foldl(fn(fs,n)=>length fs+n) 0 changes
++  fun one stop kind=let
++    val actual=run true false changes stop kind
++    val expected=run false false changes stop kind
++  in actual=expected andalso #4 actual end
++in List.all(fn stop=>List.all(one stop) [0,1,2])
++  (List.tabulate(count,fn i=>i+1)) andalso sequences() end
++fun atomic () = protected(fn()=>let
++  fun one asynchronous=let
++    val meter=V.new_meter() val _=V.reserve meter 256
++    val pool:count_hint_pool={enabled=ref true,live=ref 0}
++    val counter=new_numeric_counter()
++    fun visit f=f counter
++    val reclaim=reclaim_numeric_hints pool (SOME meter) visit
++    val _=increment_cached_features reclaim pool meter 0 counter [1]
++    val _=test_hint_publish:=(fn()=>if asynchronous then
++      Thread.interrupt(Thread.self()) else raise Interrupt)
++    val outcome=Exn.capture(fn()=>increment_cached_features reclaim pool
++      meter 1 counter [2]) ()
++    val _=test_hint_publish:=(fn()=>())
++    val _=increment_cached_features reclaim pool meter 2 counter [2]
++    val exact=values counter=[(1,1),(2,2)]
++    val interrupted=case outcome of Exn.Exn Interrupt=>true | _=>false
++    val _=finish_numeric_hints pool (SOME meter) visit
++    val _=close_numeric_counter (SOME meter) counter
++    val _=V.release meter 256
++  in exact andalso interrupted andalso scratch meter=0 end
++in one false andalso one true end)
++end
++fun test_cell_hint_sequences () = CellHintFixture.sequences()
++fun test_cell_hint_growth () = CellHintFixture.growth()
++fun test_cell_hint_guards () = CellHintFixture.guards()
++fun test_cell_hint_faults () = CellHintFixture.faults()
++fun test_cell_hint_atomic () = CellHintFixture.atomic()
++
+ end
+ SML
+ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index c0ce170ff0..78aeab6018 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5509,4 +5509,15 @@ val _=check "goal allocation: exact ecb output/work/scratch/eviction failures"
+ val _=check "goal allocation: exact ecb IRQ cleanup and retry in both modes"
+   (D.test_ecb_planner_interrupts (#wire v2_collision_result))
+ 
++val _=check "cell hints: heterogeneous positional overlap matches old values/debits"
++  (D.test_cell_hint_sequences ())
++val _=check "cell hints: aliases, growth and exact room denial keep authority"
++  (D.test_cell_hint_growth ())
++val _=check "cell hints: uniform promotion, no hit writes and Closed hooks"
++  (D.test_cell_hint_guards ())
++val _=check "cell hints: quota and IRQ cuts unwind cleanly and retry exactly"
++  (D.test_cell_hint_faults ())
++val _=check "cell hints: partial key/cell publication remains an exact hint"
++  (D.test_cell_hint_atomic ())
++
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 4628fc9879..f9f0ff8dfe 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -5432,6 +5432,48 @@ fun native_crc32_try meter (span as {len,...}) =
+          heads:(int * int ref) list array,heap:int array,
+          used:int ref,grow:bool ref,charge:int}
+     | NumericClosed
++    | NumericCellHints of {core:numeric_counter,keys:int array,
++        cells:int ref option array,charge:int,live:int ref}
++  type count_hint_pool = {enabled:bool ref,live:int ref}
++  fun numeric_core counter = case !counter of
++      NumericCellHints {core,...} => core | core => core
++  (* Always write the canonical row ref, never a detached inner ref.
++     This helper cannot call a callback or return a hint-array alias. *)
++  fun set_numeric_core counter core = case !counter of
++      NumericCellHints {keys,cells,charge,live,...} =>
++        counter := NumericCellHints
++          {core=core,keys=keys,cells=cells,charge=charge,live=live}
++    | _ => counter := core
++  fun take_numeric_hints counter = case !counter of
++      NumericCellHints {core,charge,live,...} =>
++        (counter := core; live := !live-charge; charge)
++    | _ => 0
++  fun clear_numeric_hints meter counter =
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn _ => let
++        (* The take callee unwinds before its arrays/header fee is reused. *)
++        val charge = take_numeric_hints counter
++        val _ = if charge=0 then () else case meter of
++            SOME meter => V2Syntax.release meter charge
++          | NONE =>
++              raise CodecFailure (Internal "unmetered cell hints")
++      in charge end)
++  (* One extra cleanup scan at most: pressure disables admission for this
++     publication; normal finish sees zero after such a scan. P is bounded
++     by checked binding/row input, not feature products. Like the existing
++     counter close pass, this is input-linear ownership cleanup, with no
++     semantic step debit or new work-limit failure. *)
++  fun finish_numeric_hints (pool:count_hint_pool) meter visit =
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn _=>if !(#live pool)=0 then () else
++        (visit (fn counter=>ignore(clear_numeric_hints meter counter));
++         if !(#live pool)=0 then () else
++           raise CodecFailure (Internal "cell hint account")))
++  fun reclaim_numeric_hints (pool:count_hint_pool) meter visit () =
++    if not(!(#enabled pool)) then () else
++      (#enabled pool:=false;finish_numeric_hints pool meter visit)
++  fun numeric_hint_capacity counter = case !counter of
++      NumericCellHints {keys,...} => Array.length keys | _ => 0
+   fun new_numeric_counter () = ref (NumericTree (dempty Int.compare))
+   fun new_uniform_counter features total =
+     ref (NumericUniform {features=features,total=total})
+@@ -5447,8 +5489,8 @@ fun native_crc32_try meter (span as {len,...}) =
+     fun loop power height = if power>=count+1 then 2*height+2
+       else loop (2*power) (height+1)
+   in loop 1 0 end
+-  fun counter_replacement original meter counter = let
+-    val (width,count,obsolete) = case !counter of
++  fun counter_replacement reclaim original meter counter = let
++    val (width,count,obsolete) = case numeric_core counter of
+         NumericTree table => (1,Redblackmap.numItems table,0)
+       | NumericBuckets {buckets,used,charge,...} =>
+           (Array.length buckets,!used,charge)
+@@ -5456,6 +5498,8 @@ fun native_crc32_try meter (span as {len,...}) =
+           raise CodecFailure (Internal "uniform counter growth")
+       | NumericFixed _ => raise CodecFailure (Internal "fixed counter growth")
+       | NumericClosed => raise CodecFailure (Internal "closed counter")
++      | NumericCellHints _ =>
++          raise CodecFailure (Internal "nested cell hints")
+     val next = 2*width
+     val permanent = counter_metadata next
+     val temporary = 96*IntInf.fromInt count +
+@@ -5463,6 +5507,8 @@ fun native_crc32_try meter (span as {len,...}) =
+     val needed = permanent+temporary
+   in if count<=2*width orelse count<4 then NONE else let
+     val V2Syntax.Meter {scratch,peak,...} = meter
++    val _ = if needed>IntInf.fromInt(V2Syntax.scratch_limit- !scratch)
++      then reclaim () else ()
+   in if needed>IntInf.fromInt(V2Syntax.scratch_limit- !scratch) then NONE
+     else let
+       val amount = IntInf.toInt needed
+@@ -5476,7 +5522,7 @@ fun native_crc32_try meter (span as {len,...}) =
+         fun move (f,n,()) = let
+           val i = counter_position next f
+         in Array.update(buckets,i,dadd f n (Array.sub(buckets,i))) end
+-        val _ = case !counter of
++        val _ = case numeric_core counter of
+             NumericTree table => Redblackmap.foldl move () table
+           | NumericBuckets {buckets=old,...} => Array.app
+               (fn table => Redblackmap.foldl move () table) old
+@@ -5485,6 +5531,8 @@ fun native_crc32_try meter (span as {len,...}) =
+           | NumericFixed _ =>
+               raise CodecFailure (Internal "fixed counter growth")
+           | NumericClosed => raise CodecFailure (Internal "closed counter")
++          | NumericCellHints _ =>
++              raise CodecFailure (Internal "nested cell hints")
+         val charge = IntInf.toInt permanent
+       in NumericBuckets {buckets=buckets,heads=heads,heap=heap,
+            used=ref count,grow=ref true,charge=charge} end)) ()
+@@ -5494,45 +5542,53 @@ fun native_crc32_try meter (span as {len,...}) =
+           (replacement,obsolete+IntInf.toInt temporary)
+     end
+   end end
+-  fun counter_growth_due counter = case !counter of
++  fun counter_growth_due counter = case numeric_core counter of
+       NumericTree table => Redblackmap.numItems table>=4
+     | NumericBuckets {buckets,used,grow,...} =>
+         !grow andalso !used>2*Array.length buckets
+     | _ => false
+-  fun grow_numeric_counter NONE _ = ()
+-    | grow_numeric_counter (SOME meter) counter =
++  fun grow_numeric_counter reclaim NONE _ = ()
++    | grow_numeric_counter reclaim (SOME meter) counter =
+         if not(counter_growth_due counter) then () else
+         (* Replacement's borrowed old maps are out of scope before swap. *)
+         Thread_Attributes.with_attributes
+           Thread_Attributes.no_interrupts (fn original =>
+-            case counter_replacement original meter counter of NONE =>
++            case counter_replacement reclaim original meter counter of NONE =>
+                 (* Replay only retains more metadata until freeze. A failed
+                    growth cannot fit later; keep its balanced authority. *)
+-                (case !counter of NumericTree table =>
+-                    counter := NumericFixed table
++                (case numeric_core counter of NumericTree table =>
++                    set_numeric_core counter (NumericFixed table)
+                   | NumericBuckets {grow,...} => grow := false
+                   | _ => ())
+             | SOME (replacement,release) =>
+-                (counter := replacement; V2Syntax.release meter release))
+-  fun increment_numeric_counter meter counter f = let
++                (set_numeric_core counter replacement;
++                 V2Syntax.release meter release))
++  fun increment_numeric_cell reclaim meter counter f = let
+     fun increment table = case Redblackmap.peek(table,f) of
+-        SOME n => (n := !n+1; NONE)
+-      | NONE => SOME (dadd f (ref 1) table)
+-    val added = case !counter of
+-        NumericTree table => (case increment table of NONE => false
+-          | SOME next => (counter := NumericTree next; true))
+-      | NumericFixed table => (case increment table of NONE => false
+-          | SOME next => (counter := NumericFixed next; true))
++        SOME n => (n := !n+1; (n,NONE))
++      | NONE => let val n=ref 1 in (n,SOME(dadd f n table)) end
++    val (cell,added) = case numeric_core counter of
++        NumericTree table => (case increment table of (n,NONE)=>(n,false)
++          | (n,SOME next) =>
++              (set_numeric_core counter (NumericTree next); (n,true)))
++      | NumericFixed table => (case increment table of (n,NONE)=>(n,false)
++          | (n,SOME next) =>
++              (set_numeric_core counter (NumericFixed next); (n,true)))
+       | NumericBuckets {buckets,used,...} => let
+           val i = counter_position (Array.length buckets) f
+-        in case increment (Array.sub(buckets,i)) of NONE => false
+-          | SOME next => (Array.update(buckets,i,next);
+-              used := !used+1; true) end
++        in case increment (Array.sub(buckets,i)) of (n,NONE)=>(n,false)
++          | (n,SOME next) => (Array.update(buckets,i,next);
++              used := !used+1; (n,true)) end
+       | NumericUniform _ =>
+           raise CodecFailure (Internal "uniform scalar increment")
+       | NumericClosed => raise CodecFailure (Internal "closed counter")
+-    val _ = if added then grow_numeric_counter meter counter else ()
+-  in () end
++      | NumericCellHints _ =>
++          raise CodecFailure (Internal "nested cell hints")
++    val _ = if added then grow_numeric_counter reclaim meter counter else ()
++  in cell end
++  fun no_counter_reclaim () = ()
++  fun increment_numeric_counter meter counter f =
++    ignore(increment_numeric_cell no_counter_reclaim meter counter f)
+   (* Only admitted compact bulk rows use a uniform counter. Its features
+      are borrowed from a checked document and its total is the same semantic
+      cell owned by that premise's row. Exact ordered equality, including an
+@@ -5542,12 +5598,12 @@ fun native_crc32_try meter (span as {len,...}) =
+      equal updates pay their linear comparisons from their own feature work.
+      Promotion visits the prior features once, never prior_total times. *)
+   fun prepare_count_features prior_total counter incoming =
+-    case !counter of NumericUniform {features,...} =>
++    case numeric_core counter of NumericUniform {features,...} =>
+       if PolyML.pointerEq(features,incoming) orelse features=incoming then true
+       else let
+         val table = foldl (fn (f,t) => dadd f (ref prior_total) t)
+           (dempty Int.compare) features
+-        val _ = counter := NumericTree table
++        val _ = set_numeric_core counter (NumericTree table)
+       in false end
+     | _ => false
+   fun increment_count_features meter prior_total cells fs = let
+@@ -5557,8 +5613,89 @@ fun native_crc32_try meter (span as {len,...}) =
+   in if prepare_count_features prior_total cells fs then
+       List.app (fn _ => (!codec_restore_step) 50) fs
+     else List.app feature fs end
++  (* Two arrays plus live SOME cells: at most32C bytes. The48C fee
++     includes replacement/assignment frontiers;1024 covers both wrapper
++     versions, factories and cleanup. Arrays are only positional hints. *)
++  fun ensure_numeric_hints reclaim (pool:count_hint_pool)
++      meter counter count =
++    if not(!(#enabled pool)) then () else
++    if (case numeric_core counter of NumericUniform _=>true
++      | NumericClosed=>true | NumericCellHints _=>true | _=>false) then ()
++    else if count<0 orelse count> #features limits then reclaim ()
++    else if count<=numeric_hint_capacity counter then () else let
++      val admitted=Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn original=>let
++          val _ = clear_numeric_hints (SOME meter) counter
++          val charge=1024+48*count
++        in if not(V2Syntax.optional_cells meter (charge-32) 1) then false
++          else let
++            val built=Exn.capture(fn()=>Thread_Attributes.with_attributes
++              original (fn _=>
++                NumericCellHints {core=numeric_core counter,
++                  keys=Array.array(count,0),cells=Array.array(count,NONE),
++                  charge=charge,live= #live pool})) ()
++          in case built of Exn.Exn error =>
++              (V2Syntax.release meter charge; Exn.reraise error)
++            | Exn.Res value => (counter:=value;
++                #live pool := !(#live pool)+charge; true) end
++        end)
++    in if admitted then () else reclaim () end
++  fun increment_hint counter i f = case !counter of
++      NumericCellHints {core,keys,cells,...} =>
++        (case core of NumericUniform _=>false | NumericClosed=>false
++          | NumericCellHints _=>false
++          | _ => if i<0 orelse i>=Array.length keys then false else
++              if Array.sub(keys,i)<>f then false else
++                case Array.sub(cells,i) of NONE=>false | SOME n=>
++                  (n:= !n+1;true))
++    | _ => false
++  fun publish_hint keys cells i f cell = let
++    val saved=SOME cell
++    (* Allocate first, then invalidate before changing the key. Even an
++       exceptional interrupted publication cannot pair a new key/old cell. *)
++    val _ = Array.update(cells,i,NONE)
++    val _ = Array.update(keys,i,f)
++  in Array.update(cells,i,saved) end
++  fun remember_hint counter i f cell =
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn _=>case !counter of
++        NumericCellHints {core,keys,cells,...} =>
++          (case core of NumericUniform _=>() | NumericClosed=>()
++            | NumericCellHints _=>()
++            | _ => if i<0 orelse i>=Array.length keys then () else
++                case Array.sub(cells,i) of
++                    SOME old=>if Array.sub(keys,i)=f andalso
++                        PolyML.pointerEq(old,cell) then () else
++                      publish_hint keys cells i f cell
++                  | NONE=>publish_hint keys cells i f cell)
++      | _ => ())
++  fun increment_cached_features reclaim (pool:count_hint_pool)
++      meter prior_total counter fs = let
++    val invalid=case numeric_core counter of NumericUniform _=>true
++      | NumericClosed=>true | _=>false
++    val _ = if invalid then
++      ignore(clear_numeric_hints (SOME meter) counter) else ()
++  in if prepare_count_features prior_total counter fs then
++      List.app (fn _=>(!codec_restore_step) 50) fs
++    else let
++      val _ = ensure_numeric_hints reclaim pool meter counter (length fs)
++      fun feature [] _ = () | feature(f::rest) i = let
++        val _ = (!codec_restore_step) 50
++        (* A callback can clear a hint or close a counter. Check the CURRENT
++           authority kind; a hint never bypasses its ordinary error. *)
++        val invalid=case numeric_core counter of NumericUniform _=>true
++          | NumericClosed=>true | _=>false
++        val _ = if invalid then
++          ignore(clear_numeric_hints (SOME meter) counter) else ()
++        val _ = if increment_hint counter i f then () else let
++          val cell=increment_numeric_cell reclaim (SOME meter) counter f
++        in remember_hint counter i f cell end
++      in feature rest (i+1) end
++    in feature fs 0 end end
+   fun ordered_numeric_counter counter = case !counter of
+       NumericUniform {features,total} => map (fn f => (f,!total)) features
++    | NumericCellHints _ =>
++        raise CodecFailure (Internal "unstripped cell hints")
+     | NumericTree table => map (fn (f,n) => (f,!n)) (dlist table)
+     | NumericFixed table => map (fn (f,n) => (f,!n)) (dlist table)
+     | NumericClosed => raise CodecFailure (Internal "closed counter")
+@@ -5606,6 +5743,7 @@ fun native_crc32_try meter (span as {len,...}) =
+         val _ = prepare 0
+       in merge [] end
+   fun close_numeric_counter meter counter = let
++    val _ = clear_numeric_hints meter counter
+     val charge = case !counter of NumericBuckets {charge,...} => charge
+       | _ => 0
+     val _ = counter := NumericClosed
+@@ -5782,7 +5920,7 @@ fun native_crc32_try meter (span as {len,...}) =
+     val height = ceil_log2 (count+1)
+   in 4096+384*count+1024*(height+1) end
+   fun active_bulk meter ctx (rows:checked_row list)
+-      register update update_df = let
++      register update update_df finish_hints = let
+     val charge = active_bulk_bytes rows
+   in Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+     (fn original =>
+@@ -5790,6 +5928,11 @@ fun native_crc32_try meter (span as {len,...}) =
+       else let
+         val result = Exn.capture (fn () =>
+           Thread_Attributes.with_attributes original (fn _ => let
++          (*256 of the fixed4096 covers this controller/capture/frontier;
++             remaining3840 covers scalar builders/map wrappers. No new
++             pinned header reduces the pre-existing growth headroom. *)
++          val pool:count_hint_pool={enabled=ref true,live=ref 0}
++          val outcome=Exn.capture(fn()=>let
+           val State {lineage,epoch,...} = empty ctx
+           val observations = ref ([] : (observation_key * entry) list)
+           val documents = ref ([] : (identity * doc_state) list)
+@@ -5854,7 +5997,7 @@ fun native_crc32_try meter (span as {len,...}) =
+                   (* The old-entry demand, first-activation DF callback and
+                      later count callback keep their ordinary sequence. *)
+                   val prior = old_document ()
+-                  val (next,df',ndocs') = update_document_state update_df
++                  val (next,df',ndocs') = update_document_state (update_df pool)
+                     prior amount document (!df,!ndocs)
+                   val _ = case prior of NONE =>
+                       (finish_document ();
+@@ -5864,7 +6007,7 @@ fun native_crc32_try meter (span as {len,...}) =
+                   val _ = (df := df'; ndocs := ndocs')
+                 in observation_count := !observation_count+1 end
+                 val _ = if amount=0 then () else
+-                  counts := update indexed_ps ps 1 effective
++                  counts := update pool indexed_ps ps 1 effective
+                     (#features document) (!counts)
+                 val _ = premise_ids := registered
+                 val _ = active := !active+amount
+@@ -5886,7 +6029,10 @@ fun native_crc32_try meter (span as {len,...}) =
+              ndocs= !ndocs,active= !active,bytes= !bytes,
+              incidences= !incidences} end
+           handle Reject _ =>
+-            raise CodecFailure (Resource "semantic state"))) ()
++            raise CodecFailure (Resource "semantic state")) ()
++          val cleanup = Exn.capture finish_hints pool
++        in case outcome of Exn.Exn error=>Exn.reraise error
++          | Exn.Res value=>(Exn.release cleanup;value) end)) ()
+         (* No accumulator/frontier alias survives this callee. On failure
+            the unpublished attempt aborts; marked callbacks are not replayed. *)
+         val _ = V2Syntax.release meter charge
+@@ -5977,6 +6123,12 @@ fun native_crc32_try meter (span as {len,...}) =
+                maps once. All quota and duplicate decisions stay in add. *)
+             val staged_counts = ref (dempty identity_compare)
+             val staged_df = new_numeric_counter ()
++            fun visit_counters f = Redblackmap.app
++              (fn (_,(_,cells))=>f cells) (!staged_counts)
++            fun finish_hints pool =
++              finish_numeric_hints pool meter visit_counters
++            fun reclaim_hints pool =
++              reclaim_numeric_hints pool meter visit_counters
+             (* These IDs were interned from exact rebound text while the
+                rows were validated. Include pure premises in admission;
+                count-row metadata intentionally excludes them. No admission
+@@ -5996,12 +6148,17 @@ fun native_crc32_try meter (span as {len,...}) =
+             (* Admission still owns document activity and first activation.
+                Only the unpublished numeric DF cells are deferred; no quota
+                or duplicate decision reads provisional DF. *)
+-            fun batch_df amount fs unchanged = let
++            fun batch_df pool amount fs unchanged = let
++              val reclaim=case pool of NONE=>no_counter_reclaim
++                | SOME pool=>reclaim_hints pool
+               val _ = if amount = 1 then () else
+                 raise CodecFailure (Internal "restore document increment")
+               fun document_feature f = let
+                 val _ = (!codec_restore_step) 50
+-              in increment_numeric_counter meter staged_df f end
++              in case pool of NONE=>
++                    increment_numeric_counter meter staged_df f
++                  | SOME pool=>ignore(increment_numeric_cell
++                      reclaim meter staged_df f) end
+               val _ = List.app document_feature fs
+             in unchanged end
+             (* A wire ID has one checked target binding throughout this
+@@ -6009,8 +6166,10 @@ fun native_crc32_try meter (span as {len,...}) =
+                observation. Different source IDs still meet in the exact
+                canonical identity map, including cross-descriptor aliases. *)
+             val staged_by_source = Array.array (source_id_count,NONE)
+-            fun batch_counts uniform indexed_ps expected_ps
++            fun batch_counts pool uniform indexed_ps expected_ps
+                 amount ps fs unchanged = let
++              val reclaim=case pool of NONE=>no_counter_reclaim
++                | SOME pool=>reclaim_hints pool
+               val _ = if amount = 1 then () else
+                 raise CodecFailure (Internal "restore count increment")
+               val _ = if PolyML.pointerEq (ps,expected_ps) orelse
+@@ -6037,7 +6196,10 @@ fun native_crc32_try meter (span as {len,...}) =
+                       in row end
+                 val prior_total = !total
+                 val _ = total := prior_total + 1
+-                val _ = increment_count_features meter prior_total cells fs
++                val _ = case (pool,meter) of
++                    (SOME pool,SOME meter)=>increment_cached_features
++                      reclaim pool meter prior_total cells fs
++                  | _=>increment_count_features meter prior_total cells fs
+               in () end
+               val _ = List.app premise indexed_ps
+             in unchanged end
+@@ -6051,8 +6213,8 @@ fun native_crc32_try meter (span as {len,...}) =
+                 else raise CodecFailure (Internal "restore context")
+               val t = add_with_document_lookup cached_document_lookup
+                 (batch_premises all_ps premises)
+-                (batch_counts false indexed_ps ps)
+-                (fn old => update_document_with_old batch_df (old ()))
++                (batch_counts NONE false indexed_ps ps)
++                (fn old => update_document_with_old (batch_df NONE) (old ()))
+                 classified
+                 {epoch=epoch s,observation=o1} s
+               in case #outcome t of Rejected _ =>
+@@ -6082,7 +6244,10 @@ fun native_crc32_try meter (span as {len,...}) =
+                     (case Vector.sub(descriptors,0) of (c,s,_) =>
+                       c=compatibility andalso s=schema) then
+                     (case active_bulk meter ctx rows
+-                        batch_premises (batch_counts direct_ids) batch_df of
++                        batch_premises
++                        (fn pool=>batch_counts
++                          (if direct_ids then SOME pool else NONE) direct_ids)
++                        (fn pool=>batch_df(SOME pool)) finish_hints of
+                        SOME state => state | NONE => generic_active ())
+                   else generic_active ()
+               | _ => generic_active ()

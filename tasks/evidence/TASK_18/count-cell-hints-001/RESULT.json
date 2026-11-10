@@ -1,0 +1,30 @@
+{
+  "status": "PASS functional only; independent final review pending",
+  "commit": "5cd105cc2abff4e82544ae95a4bb83cf1fe0b977",
+  "base": "8fe391ba9d4c5239eaa755aacec1509f096be03a",
+  "A_revision": "d24786f53cb1e9f065de0606b3143698fa983873",
+  "patch_sha256": "ae5bd971d2054d98e25c622ffc02d4eff71d922997775b6a8f6b956665bdff63",
+  "epochs": {
+    "001": {
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-cell-hints-001/epoch-001/SOURCE.json",
+      "source_sha256": "899a9f5d488d09733ab8e0e7151dfc83a3e23d12db254130393bf2f58f58f949",
+      "exit": 1,
+      "stage": "/tmp/hh-delta-codec-test.L7lRHWa2",
+      "raw_sha256": "326ba17483fb73a47accfb86d0efe5bacb4329b8b6ec0eba315407af691ddacf"
+    },
+    "002": {
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-cell-hints-001/epoch-002/SOURCE.json",
+      "source_sha256": "bb0efe54dad84e7abe7084431e3bf3948254f195297a21728f779b7ee36916bd",
+      "exit": 0,
+      "stage": "/tmp/hh-delta-codec-test.Ft65cJ5t",
+      "raw_sha256": "83e63b5dc24782a88821247f11803d45980c63b976c56a99768a1de241bf95b9"
+    }
+  },
+  "main_assertions": 438,
+  "child_assertions": 4,
+  "coverage": "Existing433 plus five new real-helper checks; both child primitive0/DONE. No timing/performance acceptance.",
+  "failure_001": "Main exit1 at aggregate active-builder fault check; fixture frequency-owned observer incorrectly included DF. Corrected002 confines it to actual count paths. Product source bytes identical across epochs; unchanged external assertion PASS.",
+  "native_lane": "released; all owned processes closed",
+  "retained_runtime": "No runtime copies. Both epochs consumed explicit A HOLDIR/hol.state and local first-loaded staged D.",
+  "pathmap_sha256": "6cf1b368e1aca31aed98239a62d4682891d56d1273413395327bf31d2335241b"
+}
