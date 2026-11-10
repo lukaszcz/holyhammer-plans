@@ -1,0 +1,26 @@
+{
+  "integration_commit": "33a99e5ee7",
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-uniform",
+  "removed_branch": "codex/task18-count-uniform",
+  "prior_head": "b46d53b20b9290613f2895682136983b1f8f55ad",
+  "status_before_removal": "clean, no tracked changes or untracked files",
+  "preserved_evidence": [
+    ".agent-files/tasks/evidence/TASK_18/uniform-count-001",
+    ".agent-files/tasks/evidence/TASK_18/uniform-count-002",
+    ".agent-files/tasks/evidence/TASK_18/uniform-count-003"
+  ],
+  "preserved_local_guidance": {
+    "WORKTREE-AGENTS.md": "52c7a070a2de6b01cd34fbb54e0dcf34ea7c0761a3dfa2523afa2b588bbd5a99"
+  },
+  "source_preservation": "COMPLETE.patch preserves full a4db80ca3e\u2192b46 implementation; SOURCE.json exact3source pins matched before removal; root applied full patch to A33a99e5ee7 after independent PASS.",
+  "removal_proof": {
+    "worktree_exists": false,
+    "branch_show_ref_exit": 1,
+    "worktree_registration_present": false
+  },
+  "native_stages": {
+    "/tmp/hh-delta-codec-test.0pfQD4VW": false,
+    "/tmp/hh-delta-codec-test.CSYuzfGR": false
+  },
+  "scope": "Only exact owned counter worktree and branch removed; tmp stages already absent via runner exit traps. No runtime/image/protectedFFI/otherworktree changes, no tests/profile rerun."
+}

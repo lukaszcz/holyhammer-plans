@@ -24,7 +24,7 @@
   epoch005 completed INVALID:61/66 reference checks, all57 semantic validators.
   Current M diagnostic is reviewed; its worktree was removed. Cold repairs
   are reviewed and integrated as `33a99e5ee7`: length426 checks, counter430;
-  metered-promotion finding closed. Their worktrees are being cleaned.
+  metered-promotion finding closed; both worktrees/stages/branches removed.
   Request-local NB/MePo allocation repair remains in an independent worktree.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
