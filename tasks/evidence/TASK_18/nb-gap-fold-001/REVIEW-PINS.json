@@ -1,0 +1,15 @@
+{
+  "verdict": "PASS",
+  "commit": "12b5244eeceb2cf951f6162c1b4a13472b4c18e2",
+  "distinct_coverage": 1574,
+  "files": {
+    "RESULT.json": "b672ab890c035fe9e15b74e9b4f9a5647b9ffe7ee9dfcbd0d2239f4560061b26",
+    "repair.patch": "9997a7e2b0c4626faa1f3e693701fd81864d02a392ce4624d28edb01b4f0ab5f",
+    "source/hhNB.sml": "f4fd5c534ccebae1cbf073d8266265f72a733c848664d35c430016b28c1b85cc",
+    "source/hhNBSelftest.sml": "0a1a48fe1e32a02adfd49f6ef0428b26b4eb10b0fe468d17379dbb4f1a58bdf6",
+    "validation/run-002.log": "5f866825cdcf917c860f2402a8e2e2173c67d7e1364a1d6edf63b9f6f6cc19f1",
+    "validation/run-002.exit.json": "bf5173776cf1b9808d6fff2baf5850ab9ab7d01de2bb0cae722141424443dc54",
+    "validation/run-003.log": "78bcbb9682d4370de822c84613b4a08d0451d015fdd923d6b2dc32fe0763a7d4",
+    "validation/run-003.exit.json": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087"
+  }
+}

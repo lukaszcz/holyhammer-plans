@@ -1,0 +1,22 @@
+{
+  "status": "functional PASS; independent review pending",
+  "commit": "d74ba512526e77a1edba27158c5f39eab01f24bc",
+  "base": "04cf02254e",
+  "borrowed_A": "323ec9f4ba7f85b6bb5c87fb8153534b30b9f373",
+  "main_checks": 475,
+  "child_checks": 4,
+  "primitive_exit": 0,
+  "patch_sha256": "1ff25314c19dbdecfc58499499bd8fd0a4edd7464bc2abfec4bfa7bd991eb809",
+  "type_id_patch_sha256": "0f7cb9cf8fb692321118daff3553a9981215f115d290c64ebf44fa9a62d14a2b",
+  "source_pretest_sha256": "7ee5a0da7fd577039fa2031acb1330e2a5ee1fedec2185fbb1d5dfa131783d8d",
+  "raw_sha256": "ba4e9dea2551798b5c4c319293f9aa2eb3f2bf46f65ca377fed0f804c01cee53",
+  "pathmap_sha256": "d46c3872d065586c2873c5ffe81d7a9120832d47b270e916150ecd1793fc536b",
+  "source": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-type-id-equality/src/holyhammer/hhLearnDelta.sml": "1c7dc0e3dd014d651e5428e4c05e8fd39de80e40449f51f9e44107c9dbe3e37a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-type-id-equality/src/holyhammer/delta-codec-test/run.sh": "6cbdb927e87b7ab0fe0abe6ab285778864a5ab70e440ac48afdf5d21d29f5a98",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-type-id-equality/src/holyhammer/delta-codec-test/type-id-inject.py": "9e9fe4945ba39054ef63c2cf4daa06554fd29a4b89214f07c10c3772b301a540",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-type-id-equality/src/holyhammer/delta-codec-test/type-id-fixture.sml": "0476f01cc2f130bd0db07acaf30bec4d75cc6faa8047f442e04d2de5027d36cc"
+  },
+  "semantics": "Graph-private canonical type IDs only under validated V2 layout; structural fallback for synthetic, V1 and custom comparison observers. One initial expansion debit remains; actual comparison work reduces. Logical unfolded scope limits unchanged. No new cache/quota/public API or performance acceptance.",
+  "composition": "Includes independently reviewed lazy-selected expression move commit8769bb31e7; same exact combined D used in this run."
+}

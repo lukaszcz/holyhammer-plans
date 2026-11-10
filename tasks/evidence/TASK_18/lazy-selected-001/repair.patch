@@ -1,0 +1,28 @@
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index ea6c64618e..e616907e57 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -7109,9 +7109,6 @@ fun native_crc32_try meter (span as {len,...}) =
+                   with_retained_registration meter (#binding_count source)
+                     (fn i => #premises (Vector.sub(#rows source,i))) build
+               | _ => build plain_registration
+-            val selected = List.concat (List.mapPartial
+-              (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
+-                map (fn obs => (obs,ps,all_ps)) os) projected) rows)
+             (* The unpublished projection only grows. Keep count cells local
+                and mutable during decoding, then publish ordered immutable
+                maps once. All quota and duplicate decisions stay in add. *)
+@@ -7226,8 +7223,11 @@ fun native_crc32_try meter (span as {len,...}) =
+               Thread_Attributes.no_interrupts (fn original => let
+             val outcome = Exn.capture (fn () =>
+               Thread_Attributes.with_attributes original (fn _ => let
+-            fun generic_active () =
+-              foldl insert_active (empty ctx) selected
++            fun generic_active () = let
++              val selected = List.concat (List.mapPartial
++                (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
++                  map (fn obs => (obs,ps,all_ps)) os) projected) rows)
++            in foldl insert_active (empty ctx) selected end
+             (* A singleton checked descriptor owns every V2 document and
+                binding reference. Both exact current strings are required;
+                this is not a hash/ID/authority approximation. V1 and all

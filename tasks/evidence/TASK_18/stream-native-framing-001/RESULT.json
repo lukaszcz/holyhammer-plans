@@ -1,0 +1,37 @@
+{
+  "status": "FUNCTIONAL_PASS_INDEPENDENT_REVIEW_PENDING",
+  "commit": "15583fe429b95688b26f7fdc17aadb3910e0628a",
+  "seam": "19bb7ce87b1b52f159c39ba8d4afa078310cdeb5",
+  "borrowed_revision": "231c541313f301c17da13de3452d3e1c2f4453b1",
+  "patch_sha256": "ee5892fb115fac03fb56f670aae317f075ed266d45223d663480c9007e72ff5a",
+  "source_sha256": "8a1429ac7b38501ef8c20c1b6d94857977a86d1d1c9cb8cbaef02895fa6c4dc0",
+  "primitive_exit": 0,
+  "main_checks": 471,
+  "child_checks": {
+    "crc-save": {
+      "exit": 0,
+      "checks": 2
+    },
+    "crc-restart": {
+      "exit": 0,
+      "checks": 2
+    }
+  },
+  "frozen_input_readbacks": 28,
+  "scope": "existingcodec471+4, oneproductfunction only; no new assertions orinjectorchanges",
+  "native_lane": "RELEASED",
+  "performance_acceptance": false,
+  "owned_stage": "/tmp/hh-delta-codec-test.LKeebiyc",
+  "runtime_or_heap_copies": 0,
+  "raw": {
+    "run.sh": "85e60118b611f24799ce0ad251970df7852ffc823e912d0a9fab2865f740aa79",
+    "frozen-001.json": "c1d01f6e1b0bea4da5aa051d6810ccd197a5b1656ad1461eefdd71143f437b31",
+    "run-001.log": "a5ae24e570eb7cf1ddfd7717db27f510e5eb030bc3e20328a14b1034088c142d",
+    "run-001.resources": "11e6af67819656bc7880e868b387f7d0d27db4f811ab8310fee557c806c8f4be",
+    "run-001.exit.json": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087",
+    "crc-save.log": "b7121342fe28dcf3ec14ed4ecf87f7a5246ece955beeaa065a4d9b9bfef3e1cf",
+    "crc-save.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "crc-restart.log": "e0159002ee01764a75a99caa084acbc7ff11ba0de6bd6be811694718b7219048",
+    "crc-restart.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

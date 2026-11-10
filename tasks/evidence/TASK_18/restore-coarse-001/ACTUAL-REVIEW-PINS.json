@@ -1,0 +1,35 @@
+{
+  "verdict": "PASS_DIAGNOSTIC_ONLY",
+  "revision": "a1a2cfe939f9670891cf5319de5119da4c636717",
+  "artifact_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001",
+  "raw_log_sha256": "75eb3f63eafee00a515fd1f0b9ea5abf33bb820899d3c60cbe165ba77752b5b4",
+  "files": {
+    "SOURCE.json": "bead0283e9d00b13ee676a81a447e8e5c4948173eb5cdb252f95b51c85d271d3",
+    "commands.json": "c1c152a1334891334e6c7674ee7e468eea7bb53571492b7f3aeb804e6833f178",
+    "SEMANTICS.json": "18439531f5364d8a6144f426e2d534222f3717cde1e46e17cced3fe446822f1f",
+    "PRODUCED-IMAGES.json": "81cb04e8b86dcc9c6a857dc857929db493f7ea5222f802b3a5c2ac3142d489c1",
+    "metadata.exit.json": "d2b8d917e639b4b7cc362bd43440a144a26b0864a9e6fe1bf9911dfbe0f01649",
+    "build-state.exit.json": "e3c89c7daa9da19179b580136715fe05689f08825354fb1352260bac2f69d89c",
+    "export-image.exit.json": "234448c14f4420a085fa84c9658d9819043a7742cc034a0a3873d38ea16b5406",
+    "M-diagnostic.exit.json": "0b4d7eb5ccff49d0eed1ea9512f5f9aa7b5f737fdafc02175924797f5c1f4e3e",
+    "verify.exit.json": "2ab37b08cb387ce9927bb79ff88198b300bc445a5fb4c88f107b644756aad6a0",
+    "metadata.resources": "7b2e4af4ba1df2e9790554d660fb0ee8a194789d3fd9629d796026c87cf0fd63",
+    "build-state.resources": "9ea9bb0cb6454ade40acdd2ddf7eb45a48f50226c8f21647edee3d17ae77cd02",
+    "export-image.resources": "93bf089ef13803ffeb4f10c1154bb429dc4b0099aaaf8acb9fafc823ea53260c",
+    "M-diagnostic.resources": "f67787f461eac3a92fab428052a3364520aecddcfbdc45d9f909c8c546ae87ae",
+    "verify.resources": "111abab17dac864eeda61694cb126144b6b8bdb1878ec7a3c29fbda2033ed8f1",
+    "build-state.log": "120bef214c6f2ad9f9f6ef8cb72cd207e0c7910d2f5e17810d355e1c3312a1f1",
+    "verify.log": "7b52ca9530593bdcb516d3c666d0b7873af2305e6e2468f780107d0fc18fafd6"
+  },
+  "produced_images": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/hh-role.state": {
+      "bytes": 36764375,
+      "sha256": "03ede5dafa58537dbda983a32e5a791194d53c4f9160580f203ff8742670ec74"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/hh-role.exe": {
+      "bytes": 139344424,
+      "sha256": "87f51e914f60542f6a2ffebaf3e6f1fbd8f8297176eae985cecd3607849a3c5c"
+    }
+  },
+  "samples_sha256": "677b4077a125c19df74dee33d72da1ca8cfdf5c97ea10bff5b0bc2ebf5b0eba6"
+}

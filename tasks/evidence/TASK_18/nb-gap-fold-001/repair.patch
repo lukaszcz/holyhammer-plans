@@ -1,0 +1,138 @@
+diff --git a/src/holyhammer/hhNB.sml b/src/holyhammer/hhNB.sml
+index 1d3bf24b46..3453f34613 100644
+--- a/src/holyhammer/hhNB.sml
++++ b/src/holyhammer/hhNB.sml
+@@ -1191,6 +1191,7 @@ fun query (model as Model
+     val prepared = map (fn (f, w, idf) =>
+       let val weighted = w * idf
+       in (f, weighted, weighted * ~18.0) end) (prepare model goal)
++    val query_size = length prepared
+     fun score mode finish i =
+       let
+         val {row = {frequencies = {keys, ...}, ...}, positive, prior, ...} =
+@@ -1222,15 +1223,31 @@ fun query (model as Model
+                  else seek lo middle end
+           in if first=size orelse f<=Vector.sub(keys,first) then first
+              else seek (first+1) size end
++        (* Between exact query matches the old merge only adds negative
++           cells. Keep that same left fold, without inspecting row keys or
++           redispatching the query head for every negative cell. *)
++        fun negatives stop j sum = if j=stop then sum else
++          negatives stop (j+1) (sum+RealVector.sub(negative_cells,j))
++        fun gaps ([],j,pos,absent,neg) =
++              finish prior pos absent (0.2*negatives size j neg)
++          | gaps ((f,weighted,missing)::tail,j,pos,absent,neg) = let
++              val next=lower_bound f j
++              val neg=negatives next j neg
++            in if next<size andalso Vector.sub(keys,next)=f then
++                gaps(tail,next+1,
++                  pos+weighted*RealVector.sub(positive,next),absent,neg)
++              else gaps(tail,next,pos,absent+missing,neg)
++            end
+         fun first_match [] _ absent =
+               finish prior 0.0 absent (0.2*RealVector.sub(prefixes,size))
+           | first_match (rest as (f,_,missing)::tail) first absent =
+               let val j=lower_bound f first
+               in if j<size andalso Vector.sub(keys,j)=f then
+-                  loop(rest,j,0.0,absent,RealVector.sub(prefixes,j))
++                  gaps(rest,j,0.0,absent,RealVector.sub(prefixes,j))
+                 else first_match tail j (absent+missing)
+               end
+-      in case (Vector.sub(prefix_modes,i),mode) of
++      in if size<=query_size then loop(prepared,0,0.0,0.0,0.0) else
++        case (Vector.sub(prefix_modes,i),mode) of
+           (SOME built,SOME current) => if built=current then
+             first_match prepared 0 0.0 else loop(prepared,0,0.0,0.0,0.0)
+         | _ => loop(prepared,0,0.0,0.0,0.0) end
+diff --git a/src/holyhammer/hhNBSelftest.sml b/src/holyhammer/hhNBSelftest.sml
+index 692d95fa5e..436748cfa3 100644
+--- a/src/holyhammer/hhNBSelftest.sml
++++ b/src/holyhammer/hhNBSelftest.sml
+@@ -5,6 +5,8 @@
+    expected scores use those counts, never hhNB.counts/score_parts/scores. *)
+ structure hhNBSelftest : sig
+   val run : (string -> bool -> unit) -> unit
++  val run_gaps : (hhNB.model -> (int * real) list -> string ->
++    hhNB.score_parts option) -> (string -> bool -> unit) -> unit
+   val run_rounding : (hhNB.model -> (int * real) list -> string ->
+     hhNB.score_parts option) -> (hhNB.model -> (int * real) list -> string ->
+     hhNB.score_parts option) -> (string -> bool -> unit) -> unit
+@@ -696,4 +698,78 @@ fun run_rounding original unguarded expect = let
+        (case result of Exn.Exn(Fail "rounding restore probe")=>true
+          |_=>false)end)
+ in () end
++
++(* Match locations may be sought, but every accumulator still follows the
++   frozen merge's exact operations over the same already projected cells. *)
++fun run_gaps original expect = let
++  fun check label value=expect ("NB gaps: "^label) value
++  fun with_mode mode action =
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn attributes=>let
++        val prior=IEEEReal.getRoundingMode()
++        val _=IEEEReal.setRoundingMode mode
++        val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++          attributes (fn _=>action()))()
++        val _=IEEEReal.setRoundingMode prior
++      in Exn.release result end)
++  val modes=[IEEEReal.TO_NEAREST,IEEEReal.TO_NEGINF,
++    IEEEReal.TO_POSINF,IEEEReal.TO_ZERO]
++  val evens=List.tabulate(129,fn i=>2*i)
++  val documents=[{identity="long",features=evens},
++    {identity="support",features= ~1::259::List.tabulate(129,fn i=>2*i+1)},
++    {identity="uses-a",features=List.tabulate(65,fn i=>4*i)},
++    {identity="uses-b",features=evens},
++    {identity="ends",features=[0,256]},{identity="empty",features=[]}]
++  val candidates=map(fn(name,identity,document)=>
++    {name=name,identity=identity,document=document,pure=false})
++    [("long","long","long"),("alias","alias","long"),
++     ("ends","ends","ends"),("empty","empty","empty")]
++  val observations=map(fn document=>
++    {document=document,premises=["long","alias"],
++     effective=["long","alias"],active=true})["uses-a","uses-b"]
++  val pool=["missing","alias","empty","long","alias","ends"]
++  val queries=[[],[(0,1.0)],[(256,1.0)],[(~1,1.0),(259,~0.5)],
++    [(0,1.0),(1,~0.5),(64,2.0),(65,0.25),(256,~1.0),(259,0.5)],
++    [(0,~0.0),(0,0.0),(128,1.0),(256,~1.0)],
++    [(0,1.0E16),(64,~1.0E16),(256,1.0)],
++    [(0,Real.maxFinite),(256,Real.maxFinite)],
++    [(0,Real.posInf),(128,0.0),(256,Real.negInf)],
++    [(0,Real.posInf),(0,Real.negInf)],
++    List.tabulate(260,fn i=>(i-1,Real.fromInt(i mod 5-2)/4.0))] @
++    List.tabulate(24,fn seed=>List.tabulate(seed mod 17+1,fn j=>
++      ((seed*7+j*29) mod 262-1,
++       Real.fromInt((seed+j*5) mod 19-9)/8.0)))
++  fun expected model query=List.mapPartial(fn name=>Option.map
++    (fn p=>(name,#total p)) (original model query name)) pool
++  fun same_result (Exn.Res a,Exn.Res b)=a=b
++    | same_result (Exn.Exn a,Exn.Exn b)=General.exnName a=General.exnName b
++    | same_result _=false
++  fun test_mode mode=with_mode mode(fn()=>let
++    val baseline=N.compile {documents=documents,candidates=candidates,
++      observations=observations}
++    val model=N.empty baseline
++    val names=N.names baseline
++    val _=check "interleaved gaps preserve all five old bit patterns"
++      (List.all(fn query=>List.all(fn name=>
++        bit_parts(valOf(original model query name),
++          valOf(N.score_parts model query name)))names)queries)
++    val _=check "public scores preserve aliases, duplicates and all bits"
++      (List.all(fn query=>ListPair.allEq(fn((n,x),(m,y))=>n=m andalso
++        PackRealBig.toBytes x=PackRealBig.toBytes y)
++        (expected model query,N.scores model
++          {pool=pool,goal_features=query}))queries)
++    val _=check "old sort ties, nonfinite errors and both rankers agree"
++      (List.all(fn query=>List.all(fn n=>let
++        val wanted=Exn.capture(fn()=>map #1
++          (List.take(Listsort.sort(fn((_,a),(_,b))=>Real.compare(b,a))
++            (expected model query),Int.min(n,length(expected model query)))))()
++        fun actual rank=Exn.capture(fn()=>rank model
++          {pool=pool,goal_features=query,n=n})()
++      in same_result(wanted,actual N.rank) andalso
++        same_result(wanted,actual N.rank_two_shards)end)[1,3,9])queries)
++    val negative= #negative(valOf(original model [(0,1.0)] "long"))
++  in check "real negative gaps retain nonzero contribution"
++    (Real.isFinite negative andalso not(Real.==(negative,0.0))) end)
++  val _=List.app test_mode modes
++in () end
+ end

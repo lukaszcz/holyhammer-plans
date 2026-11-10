@@ -1,0 +1,47 @@
+{
+  "status": "FUNCTIONAL_PASS_INDEPENDENT_REVIEW_PENDING",
+  "commit": "12b5244eeceb2cf951f6162c1b4a13472b4c18e2",
+  "seam": "0c98c05aa66b1213eeb7cb8b2158857e8c8d612a",
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-gap-fold-001/repair.patch",
+    "sha256": "9997a7e2b0c4626faa1f3e693701fd81864d02a392ce4624d28edb01b4f0ab5f"
+  },
+  "changed_sources": {
+    "hhNB.sml": "f4fd5c534ccebae1cbf073d8266265f72a733c848664d35c430016b28c1b85cc",
+    "hhNBSelftest.sml": "0a1a48fe1e32a02adfd49f6ef0428b26b4eb10b0fe468d17379dbb4f1a58bdf6"
+  },
+  "actual001": {
+    "primitive_exit": 1,
+    "coverage_credit": 0,
+    "reason": "newfixture effective bool/string-list type error"
+  },
+  "actual002": {
+    "primitive_exit": 1,
+    "prior_checks_pass": 1558,
+    "whole_run_pass": false,
+    "reason": "newfixture duplicate statement identity rejected"
+  },
+  "actual003": {
+    "primitive_exit": 0,
+    "gap_assertions": 16
+  },
+  "distinct_coverage": 1574,
+  "source_pin_readbacks": 50,
+  "native_lane": "RELEASED",
+  "performance_acceptance": false,
+  "runtime_copies": 0,
+  "raw": {
+    "run-001.log": "6293e0e3d983ac3fca393c672877042de13152c8add4e056f23c910fc1a5180b",
+    "run-001.exit.json": "bf5173776cf1b9808d6fff2baf5850ab9ab7d01de2bb0cae722141424443dc54",
+    "run-001.resources": "5af0ee62c16035c47859197035f438e7cf9bcdc741cba2e7568298dd1183a08c",
+    "run-002.log": "5f866825cdcf917c860f2402a8e2e2173c67d7e1364a1d6edf63b9f6f6cc19f1",
+    "run-002.exit.json": "bf5173776cf1b9808d6fff2baf5850ab9ab7d01de2bb0cae722141424443dc54",
+    "run-002.resources": "71f9cb3bbcf3d917279d71d0d5212ba82dc3247c316413e61bcf4c1df89ca643",
+    "run-003.log": "78bcbb9682d4370de822c84613b4a08d0451d015fdd923d6b2dc32fe0763a7d4",
+    "run-003.exit.json": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087",
+    "run-003.resources": "b22e5c293edf6b0a79387d739966505f48511c4872867586814c9232cda567cf",
+    "frozen-001.json": "038958a82027755805f8186c6788fd1dc6ee32b4aa5f618838fb909860b3c895",
+    "frozen-002.json": "dba5629d3a28f755992a186cde33755b1785d99206cfaae58b466af0926d6d0d",
+    "frozen-003.json": "695bd084a45d4dc8d0a79dcad345d0b0cf44c52e03bd687d3648c7c5e49f5eab"
+  }
+}

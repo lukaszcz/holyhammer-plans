@@ -1,0 +1,5 @@
+{"argv":["python3","-B","/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/verify.py"],"cwd":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001","env":{"HOME":"/home/lukasz","LANG":"C.UTF-8","PATH":"/usr/bin:/bin"},"event":"before-launch"}
+{"event":"launch","ns":6800196023312741}
+{"event":"pid","pid":3}
+{"event":"bytes","length":52,"ns":6800197280252181,"offset":0}
+{"event":"exit","events":[{"end":52,"ns":6800197280252181}],"finished_ns":6800197309394480,"interrupted":false,"max_rss_kib":1357436,"oom":false,"returncode":0,"started_ns":6800196023312741,"system_seconds":"0.6709959999999999","timed_out":false,"user_seconds":"0.591997"}

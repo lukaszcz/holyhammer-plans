@@ -1,0 +1,99 @@
+{
+  "commit": "593b06a920ee549f85b5abcc3f7b78d94376c6d9",
+  "seam": "0c98c05aa66b1213eeb7cb8b2158857e8c8d612a",
+  "borrowed_revision": "a1a2cfe939f9670891cf5319de5119da4c636717",
+  "stage": "/tmp/hh-nb-gap-fold.8kjr209t",
+  "scope": "1553existing+5roundinggroups+16gap assertions; no performance claim",
+  "files": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/hhNB.sml",
+      "bytes": 66626,
+      "sha256": "f4fd5c534ccebae1cbf073d8266265f72a733c848664d35c430016b28c1b85cc"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/hhNB.sig",
+      "bytes": 9528,
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/hhNBSelftest.sml",
+      "bytes": 39386,
+      "sha256": "ba39db5aacf43e57008f92edd2778980a7bba2febb463cce9f640c333226cebb"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/nb-test/selftest.sml",
+      "bytes": 68898,
+      "sha256": "16b2f35e422649fca75f977d0ea95f1c48da9c4145de51cd7cf30767a56fa595"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/nb-test/pre-prefix-query.sml",
+      "bytes": 2171,
+      "sha256": "b8687c8c8a1c21125fdcc45684de8a3af379f0ae46b8879ad5ab3b7cbad6cdbd"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/src/holyhammer/nb-test/pre-mode-guard-query.sml",
+      "bytes": 3330,
+      "sha256": "cd1a48f43961488656e80942f6d828f3c47dd8e4a58573417d9645f2425afe23"
+    },
+    {
+      "path": "/tmp/hh-nb-gap-fold.8kjr209t/hhNB.sml",
+      "bytes": 72129,
+      "sha256": "8ada12410b980f0b74ad88c59bf71a04a4ad1c59735b9bcac27e30fbd33b0a7d"
+    },
+    {
+      "path": "/tmp/hh-nb-gap-fold.8kjr209t/hhNB.sig",
+      "bytes": 9711,
+      "sha256": "0afe2829181c1979f108840ed33e7bd07b31a4781a86cb8d5bad716640e0e360"
+    },
+    {
+      "path": "/tmp/hh-nb-gap-fold.8kjr209t/hhNBSelftest.sml",
+      "bytes": 39386,
+      "sha256": "ba39db5aacf43e57008f92edd2778980a7bba2febb463cce9f640c333226cebb"
+    },
+    {
+      "path": "/tmp/hh-nb-gap-fold.8kjr209t/selftest.sml",
+      "bytes": 69055,
+      "sha256": "a0967b9c907de2738e131a330292d9e8f19b1e7113a156a965f576f3124c40a3"
+    },
+    {
+      "path": "/tmp/hh-nb-gap-fold.8kjr209t/Holmakefile",
+      "bytes": 469,
+      "sha256": "5af63fb87c2fc37e7111408e4c401c80fa798cf966d3c077198060d6d2b5a46f"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-gap-fold/.agent-files/nb-gap-fold-001/run.sh",
+      "bytes": 378,
+      "sha256": "a1e9423e1632bd5874192455940efc26fb706c749162b216961f0310164d0568"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "bytes": 41352264,
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "bytes": 3343104,
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state.min",
+      "bytes": 7738280,
+      "sha256": "b28150cd27d6e0b4ba16362fdd09f226613a8945a7e92f2986d8e5b949504a11"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/hhNBData.uo",
+      "bytes": 617,
+      "sha256": "52a2b4c521fb060cfba150d8b6ecbddc3e79a7ebcc728f2ecf2bb41a8fea9dab"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/holyHammer.uo",
+      "bytes": 1308,
+      "sha256": "8d0ede73c566cb6d0e99917f69954a27d8021e5816ccb5c470385c4144b30540"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/hhMeshSelftest.uo",
+      "bytes": 207,
+      "sha256": "9bba3be34d80ec3169952ade6f686f63e75e4e50826e3e9c6345ac11fa40fdd0"
+    }
+  ]
+}

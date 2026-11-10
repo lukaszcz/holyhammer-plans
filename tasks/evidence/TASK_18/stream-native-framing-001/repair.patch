@@ -1,0 +1,38 @@
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 562105a2ff..ea6c64618e 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -4454,10 +4454,10 @@ fun native_crc32_try meter (span as {len,...}) =
+           hypotheses=Vector.length(#hypotheses(Vector.sub(goals,i)))}
+         val read= #filled writer actual
+         val position=ref(6+ #hypotheses header)
+-        val node_bytes=ref(frame_size(size "nodes"))
++        val node_bytes=ref(length_frame(size "nodes"))
+         fun decimal_width_step n=(step meter();decimal_width n)
+-        fun number at n=frame_size(decimal_width_step(read(at+3+n)))
+-        fun atom_field at n=frame_size(size(atom(read(at+3+n))))
++        fun number at n=length_frame(decimal_width_step(read(at+3+n)))
++        fun atom_field at n=length_frame(size(atom(read(at+3+n))))
+         fun numbers at fields n total=if n=fields then total else
+           numbers at fields (n+1) (total+number at n)
+         fun one ()=let
+@@ -4480,14 +4480,16 @@ fun native_crc32_try meter (span as {len,...}) =
+             | 6=>let val ty=number at 0 val body=number at 1
+                  in ("L",ty+body) end
+             | _=>raise CodecFailure (Internal "stream node constructor")
+-          val amount=output_size(frame_size(size tag)+payload)
++          val amount=goal_output_size(length_frame(size tag)+payload)
+           val _=output meter amount
+           val _=if amount=expected then () else
+             raise CodecFailure (Internal "v2 goal node size")
+-        in node_bytes:= !node_bytes+frame_size amount end
++          val framed=length_frame amount
++        in node_bytes:=if !node_bytes>output_limit-framed then
++             output_limit+1 else !node_bytes+framed end
+         fun nodes n=if n=0 then () else (one();nodes(n-1))
+         val _=nodes node_count
+-        val actual_nodes=output_size(!node_bytes)
++        val actual_nodes=goal_output_size(!node_bytes)
+         val _=output meter actual_nodes
+         val _=if actual_nodes=nodes_size then () else
+           raise CodecFailure (Internal "v2 goal nodes size")

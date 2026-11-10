@@ -1,0 +1,44 @@
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+/tmp/hh-nb-gap-fold.8kjr209t/hhNBSelftest.sml:747: error: Type error in function application.
+   Function: N.compile :
+      {candidates: N.candidate list,
+        documents: N.document list, observations: N.observation list} ->
+        N.baseline
+   Argument:
+      {documents = documents, candidates = candidates,
+        observations = observations} :
+      {candidates:
+        {document: string, identity: string, name: string, pure: bool} list,
+        documents: {features: int list, identity: string} list,
+        observations:
+        {active: bool,
+          document: string, effective: bool, premises: string list} list}
+   Reason:
+      Can't unify string list (*In Basis*) with bool (*In Basis*)
+         (Different type constructors)
+Found near
+  N.compile
+  {documents = documents, candidates = candidates,
+    observations = observations}
+error in quse /tmp/hh-nb-gap-fold.8kjr209t/hhNBSelftest.sml : Fail "Static Errors"
+error in load hhNBSelftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

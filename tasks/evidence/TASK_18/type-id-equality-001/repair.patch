@@ -1,0 +1,253 @@
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index a3b824aa46..9c7e016678 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5414,6 +5414,7 @@ SML
+ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+ python3 "$here/scalar-goal-inject.py" "$stage"
+ python3 "$here/stream-goal-inject.py" "$stage"
++python3 "$here/type-id-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/delta-codec-test/type-id-fixture.sml b/src/holyhammer/delta-codec-test/type-id-fixture.sml
+new file mode 100644
+index 0000000000..f50acbcb9a
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/type-id-fixture.sml
+@@ -0,0 +1,138 @@
++structure TypeIdFixture = struct
++open Codec
++fun result (Exn.Res ())="ok"
++  | result (Exn.Exn Interrupt)="interrupt"
++  | result (Exn.Exn (Fail s))="fail:"^s
++  | result (Exn.Exn (CodecFailure(Resource s)))="resource:"^s
++  | result (Exn.Exn (CodecFailure(Internal s)))="internal:"^s
++  | result (Exn.Exn e)="other:"^General.exnMessage e
++fun run disabled canonical mode remaining observer =
++  codec_guard 1000000 (fn()=>let
++    val old_disabled= !test_type_ids_disabled
++    val old_bytes= !codec_compare_bytes
++    val old_steps= !codec_compare_steps
++    val _=test_type_ids_disabled:=disabled
++    val events=ref ([]:int list)
++    val calls=ref 0
++    fun compare ()=(calls:= !calls+1;events:=0:: !events;
++      if observer=2 then raise Interrupt else old_steps())
++    val _=if observer=0 then () else
++      (codec_compare_steps:=compare;
++       codec_compare_bytes:=(fn n=>(events:=n:: !events;old_bytes n)))
++    val Work{index,expansion,...}=new_work 1000000
++    val fuel=Work{index=index,expansion=expansion,
++      index_limit=8000000,expansion_limit=4000000}
++    val owner=ref()
++    val layout=if canonical then PrecheckedLayout owner
++      else RetainCanonical(SOME owner)
++    val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++      fuel [] false false 30 (fn _=>()) layout
++    fun define i parts=ignore(#verified graph
++      (CheckedDefinition(owner,i,parts)))
++    fun funty a b=[Text "t",Text "min",Text "fun",Index a,Index b]
++    fun prepare ()=let
++      val _=define 0 [Text "v",Text "'a"]
++      val _=define 1 [Text "t",Text "min",Text "bool"]
++      fun deep i=if i=11 then () else
++        (define i (funty (if i=2 then 0 else i-1)
++          (if i=2 then 0 else i-1));deep(i+1))
++      val _=deep 2
++      val _=define 11 (funty (if mode=1 then 2 else 10) 1)
++      val _=define 12 [Text "C",Text "fixture",Text "P",Index 11]
++      val _=define 13 [Text "F",Text "x",Index 10]
++      val _=define 14 [Text "B",Index 0,Index 0]
++      val _=define 15 [Text "L",Index 0,Index 14]
++    in () end
++    fun action ()=let
++      val _=prepare()
++      val _=calls:=0
++      val _=events:=[]
++      val _=expansion:=4000000-remaining
++      val _=if mode=3 then ignore(#verified graph
++          (CheckedDefinition(ref(),16,[Text "F",Text "x",Index 0])))
++        else if mode=4 then define 16 [Text "F",Text "x",Index 29]
++        else define 16 [Text "A",Index 12,
++          Index(if mode=1 then 15 else if mode=2 then 14 else 13)]
++      val _=if mode>=3 then () else #scope graph ([],Index 16)
++    in () end
++    val outcome=Exn.capture action ()
++    val spent= !expansion-(4000000-remaining)
++    val trace=rev(!events)
++    val _=codec_compare_bytes:=old_bytes
++    val _=codec_compare_steps:=old_steps
++    val _=test_type_ids_disabled:=old_disabled
++  in (result outcome,spent,trace) end)()
++fun semantic ()=List.all(fn mode=>let
++    val (a,_,_)=run true true mode 4000000 0
++    val (b,_,_)=run false true mode 4000000 0
++    val (c,_,_)=run false false mode 4000000 0
++    val expected=case mode of 0=>"ok" | 1=>"ok"
++      | 2=>"fail:application domain"
++      | 3=>"internal:recipe certificate scope" | _=>"fail:forward"
++  in a=expected andalso a=b andalso a=c end) [0,1,2,3,4]
++fun work ()=let
++  val (old,old_work,_)=run true true 0 4000000 0
++  val (fast,fast_work,_)=run false true 0 4000000 0
++  val (zero,_,_)=run false true 0 0 0
++  val (small,_,_)=run false true 0 fast_work 0
++  val (short,_,_)=run false true 0 (fast_work-1) 0
++in old="ok" andalso fast=old andalso old_work>fast_work+1000 andalso
++  zero="resource:expansion work" andalso small="ok" andalso
++  short="resource:expansion work" end
++fun hooks ()=let
++  val old=run true true 0 4000000 1
++  val current=run false true 0 4000000 1
++  val (good,_,trace)=current
++  val irq_old=run true true 0 4000000 2
++  val irq_current=run false true 0 4000000 2
++  val (interrupted,_,_)=irq_current
++  val (retry,_,_)=run false true 0 4000000 0
++in good="ok" andalso length trace>1000 andalso old=current andalso
++  irq_old=irq_current andalso interrupted="interrupt" andalso retry="ok"
++end
++fun scope_test disabled depth shared = codec_guard 1000000 (fn()=>let
++  val old= !test_type_ids_disabled
++  val _=test_type_ids_disabled:=disabled
++  val count=if shared then 5+3*depth else 4+depth
++  val fuel=Work{index=ref 0,expansion=ref 0,
++    index_limit=8000000,expansion_limit=200000000}
++  val owner=ref()
++  val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++    fuel [] false false count (fn _=>()) (PrecheckedLayout owner)
++  fun define i parts=ignore(#verified graph
++    (CheckedDefinition(owner,i,parts)))
++  val _=define 0 [Text "t",Text "min",Text "bool"]
++  val _=define 1 [Text "t",Text "min",Text "fun",Index 0,Index 0]
++  val _=if shared then define 2
++      [Text "t",Text "min",Text "fun",Index 0,Index 1] else ()
++  val const=if shared then 3 else 2
++  val leaf=if shared then 4 else 3
++  val _=define const [Text "C",Text "fixture",Text "P",
++    Index(if shared then 2 else 1)]
++  val _=define leaf [Text "F",Text "p",Index 0]
++  fun build 0 last=last
++    | build n last=if shared then let
++        val i=5+3*(depth-n)
++        val _=define i [Text "A",Index const,Index last]
++        val _=define(i+1)[Text "A",Index i,Index last]
++      in build(n-1)(i+1) end else let
++        val i=4+depth-n
++        val _=define i [Text "A",Index const,
++          Index last]
++      in build(n-1)i end
++  val outcome=Exn.capture(fn()=>
++    #scope graph([],Index(build depth leaf)))()
++  val _=test_type_ids_disabled:=old
++in result outcome end)()
++fun limits ()=
++  (* A shared Boolean DAG exceeds the literal expanded-node cap without
++     approaching the separate depth or actual-expansion-work limits. *)
++  scope_test false 22 true="resource:scope depth/work" andalso
++  scope_test true 22 true="resource:scope depth/work" andalso
++  List.all(fn disabled=>scope_test disabled 4096 false="ok" andalso
++    scope_test disabled 4097 false="resource:scope depth/work") [false,true]
++end
++fun test_type_ids_semantics ()=TypeIdFixture.semantic()
++fun test_type_ids_work ()=TypeIdFixture.work()
++fun test_type_ids_hooks ()=TypeIdFixture.hooks()
++fun test_type_ids_limits ()=TypeIdFixture.limits()
+diff --git a/src/holyhammer/delta-codec-test/type-id-inject.py b/src/holyhammer/delta-codec-test/type-id-inject.py
+new file mode 100644
+index 0000000000..3bf80aae3d
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/type-id-inject.py
+@@ -0,0 +1,37 @@
++"""Stage-only observers for private canonical-type proof lookups."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++a = '  fun new_recipe_graph live arities fuel descriptors'
++assert s.count(a) == 1
++s = s.replace(a, '  val test_type_ids_disabled = ref false\n' + a)
++a = 'if canonical_types andalso standard_type_hooks () andalso'
++assert s.count(a) == 1
++s = s.replace(a, 'if canonical_types andalso not(!test_type_ids_disabled)\n'
++                 '          andalso standard_type_hooks () andalso')
++p.write_text(before_end(s, (here / 'type-id-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++names = ['semantics', 'work', 'hooks', 'limits']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_type_ids_' + n + ' : unit -> bool\n' for n in names)))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "type IDs: canonical, synthetic and invalid outcomes match"
++  (D.test_type_ids_semantics())
++val _=check "type IDs: proof lookup charges actual work with strict limits"
++  (D.test_type_ids_work())
++val _=check "type IDs: custom hooks retain exact trace, IRQ and retry"
++  (D.test_type_ids_hooks())
++val _=check "type IDs: unfolded scope node/depth limits remain strict"
++  (D.test_type_ids_limits())
++'''))
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index ea6c64618e..370c0c7455 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2094,7 +2094,24 @@ struct
+         raise CodecFailure (Resource "expansion work")
+       else type_fuel := !type_fuel + amount
+     end
+-    fun tysame (a,b) = (charge (); case (a,b) of
++    (* Only the private V2 issuer follows unique canonical type layout.
++       Its nonnegative IDs are exact identities within this graph. Synthetic
++       types and canonical replay retain structural comparison. A proof lookup
++       spends one expansion unit, reducing actual string/recursive work; the
++       independent scope node/depth limits below still count unfolded visits.
++       Custom comparison observers retain their original calls and order. *)
++    val canonical_types = case layout of PrecheckedLayout _ => true
++      | RetainCanonical _ => false
++    fun standard_type_hooks () =
++      (PolyML.pointerEq (!codec_compare_bytes,spend_scan) andalso
++       PolyML.pointerEq (!codec_compare_steps,spend_comparison)) orelse
++      (PolyML.pointerEq (!codec_compare_bytes,codec_compare_bytes_noop) andalso
++       PolyML.pointerEq (!codec_compare_steps,codec_compare_steps_noop))
++    fun type_id (V (i,_)) = i | type_id (T (i,_,_,_,_)) = i
++    fun tysame (a,b) = (charge ();
++      if canonical_types andalso standard_type_hooks () andalso
++          type_id a >= 0 andalso type_id b >= 0 then type_id a=type_id b
++      else case (a,b) of
+         (V (_,x),V (_,y)) => same_type_name (x,y)
+       | (T (_,a,b,x,_),T (_,c,d,y,_)) => same_type_name (a,c) andalso
+           same_type_name (b,d) andalso
+@@ -7109,9 +7126,6 @@ fun native_crc32_try meter (span as {len,...}) =
+                   with_retained_registration meter (#binding_count source)
+                     (fn i => #premises (Vector.sub(#rows source,i))) build
+               | _ => build plain_registration
+-            val selected = List.concat (List.mapPartial
+-              (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
+-                map (fn obs => (obs,ps,all_ps)) os) projected) rows)
+             (* The unpublished projection only grows. Keep count cells local
+                and mutable during decoding, then publish ordered immutable
+                maps once. All quota and duplicate decisions stay in add. *)
+@@ -7226,8 +7240,11 @@ fun native_crc32_try meter (span as {len,...}) =
+               Thread_Attributes.no_interrupts (fn original => let
+             val outcome = Exn.capture (fn () =>
+               Thread_Attributes.with_attributes original (fn _ => let
+-            fun generic_active () =
+-              foldl insert_active (empty ctx) selected
++            fun generic_active () = let
++              val selected = List.concat (List.mapPartial
++                (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
++                  map (fn obs => (obs,ps,all_ps)) os) projected) rows)
++            in foldl insert_active (empty ctx) selected end
+             (* A singleton checked descriptor owns every V2 document and
+                binding reference. Both exact current strings are required;
+                this is not a hash/ID/authority approximation. V1 and all

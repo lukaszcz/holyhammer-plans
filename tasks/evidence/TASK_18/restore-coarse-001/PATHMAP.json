@@ -1,0 +1,132 @@
+{
+  "scope": "Single retention move of closed diagnostic; historical a1a2 baseline unchanged; generated state/exe retained once.",
+  "paths": [
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/BASELINE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/BASELINE.json",
+      "sha256": "1721f024204d546c8887b8a96b250f264daf07d2c91c7c3e8ec589f22514eb67"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/commands.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/commands.json",
+      "sha256": "c1c152a1334891334e6c7674ee7e468eea7bb53571492b7f3aeb804e6833f178"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/observer.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/observer.patch",
+      "sha256": "3868f901abbe99970ac0028e30bf1b49e3a829a5960f6386aae4ea1552f6bd2f"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/verify.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py",
+      "sha256": "18227a9ec179cbf54a0e670ba63ba224ade8b8d993f9035ba9d094109cc1e8c0"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/Holmakefile",
+      "sha256": "a2abe5e4fb775f13df9e2c62fe2d338ade4c9ed45218be179a936e2c0d13956b"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhLearnDelta.sml",
+      "sha256": "b9ccfb1ec7811734ce6de3a576a3f43cbbfb2555badcad1032fc8595a4d9964f"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhNB.sml",
+      "sha256": "7e49c5405c5b434f1f66c4ea06966fab7e710b47faa1ca44cfe9b151e3c72af4"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhRestoreCoarse.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhRestoreCoarse.sml",
+      "sha256": "9226be5ae5d7c318a682c19c8b3a440e5edd97a3d1baf40ce26bcd48d7499666"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhScreenRoles.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhScreenRoles.sml",
+      "sha256": "b34321f6b8d50bc4396c4f1bed746c48cafdf4f4d803388ce45727a305db5e04"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/hhStartupBenchBridge.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhStartupBenchBridge.sml",
+      "sha256": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/holyHammer.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-001/holyHammer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/holyHammer.sml",
+      "sha256": "edcddc1ef499044fcc7ac58cff9441cedde5e4104f5f86c68103f6811c9c07b2"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/hh-role.state",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/hh-role.state",
+      "bytes": 36764375,
+      "sha256": "03ede5dafa58537dbda983a32e5a791194d53c4f9160580f203ff8742670ec74"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/.agent-files/restore-coarse-001/hh-role.exe",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/hh-role.exe",
+      "bytes": 139344424,
+      "sha256": "87f51e914f60542f6a2ffebaf3e6f1fbd8f8297176eae985cecd3607849a3c5c"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhLearnDelta.sml",
+      "sha256": "b9ccfb1ec7811734ce6de3a576a3f43cbbfb2555badcad1032fc8595a4d9964f"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/hhNB.sml",
+      "sha256": "7e49c5405c5b434f1f66c4ea06966fab7e710b47faa1ca44cfe9b151e3c72af4"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/holyHammer.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/src/holyhammer/holyHammer.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/stage/holyHammer.sml",
+      "sha256": "edcddc1ef499044fcc7ac58cff9441cedde5e4104f5f86c68103f6811c9c07b2"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/AGENTS.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/preserved-guidance/AGENTS.md",
+      "sha256": "52c7a070a2de6b01cd34fbb54e0dcf34ea7c0761a3dfa2523afa2b588bbd5a99"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-001/CLAUDE.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/preserved-guidance/CLAUDE.md",
+      "sha256": "52c7a070a2de6b01cd34fbb54e0dcf34ea7c0761a3dfa2523afa2b588bbd5a99"
+    },
+    {
+      "old": "/tmp/task18-restore-coarse-prepare.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-coarse-001/prepare.py",
+      "sha256": "0ad2be6d8a308f48d2f8797c31d3b9717baac9c328dd174a4084ed45d059d12c"
+    }
+  ]
+}
