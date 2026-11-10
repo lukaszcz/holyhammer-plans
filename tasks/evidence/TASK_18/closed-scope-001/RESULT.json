@@ -1,0 +1,25 @@
+{
+  "status": "functional PASS; independent review pending",
+  "commit": "12ea8d3e6ad173dc48d6b442dbd4f8747e4aa832",
+  "base": "5e87a2de68",
+  "arity_commit": "7b5497c742",
+  "borrowed_A": "105f44122cca019f84671019268940f5028a0bb3",
+  "main_checks": 486,
+  "child_checks": 4,
+  "primitive_exit": 0,
+  "patch_sha256": "22777ce324a02d84f387529b58573eca15e9321e138eda727f571617749de402",
+  "scope_patch_sha256": "a26b7f3a0c46458d995be82b2e2f05884d6884eac4f50b03705b8a3a40ba7453",
+  "source_sha256": "9154884f32d7b9d92925c23f11ca7c5f48750db25b9de36d78c23de4d3941e3b",
+  "raw_sha256": "4967b3c40a411c2be493df0fa01c238ba457fdb757ab468a96f1bd5bcbea0749",
+  "pathmap_sha256": "4d82c382d47cb721a04ecd0da9c39f172dc7478d64581f1b30436159cdf936a1",
+  "source": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/hhLearnDelta.sml": "af66af0f6f643a0e52ed91731274370a2f1440a0c646147492a9415a1cb42069",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/delta-codec-test/run.sh": "65a952172053ad3e489075d1419d8a15d38b1ff0194e95800164d0f07b64b821",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/delta-codec-test/scope-proof-fixture.sml": "79b27cb8de79d91efae568affea826f532c12493c8f8f3cdb2789136d59ee095",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/delta-codec-test/scope-proof-inject.py": "0b3cfe3e191da775c05d65e31f95a787ef8eec09a4c26085d40863e7194efe23",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/delta-codec-test/arity-proof-fixture.sml": "41fa2d399af6cf6731a012d969aae87ccc99ff2f28c68a960b576a66906a5790",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/src/holyhammer/delta-codec-test/arity-proof-inject.py": "bf591512ec650e6e2dedc553386c61db32195aa3c99dde80f9063ccad269b76e"
+  },
+  "semantics": "Only successful closed nonleaf scope proofs; exact graph IDs, saturated logical node/depth summaries, actual lookup debits. Custom-hook/no-cache/RetainCanonical literal fallback. Optional shared-owner scope and arity storage; no new registration or public API. No performance/fullgate acceptance.",
+  "history": "One static-only wrapper-placement failure before native; source-pre-leaf-policy was never consumed. Sole actual codec source is SOURCE-002, nonleaf refinement included. All27 consumed input/dependency pins match after closure."
+}

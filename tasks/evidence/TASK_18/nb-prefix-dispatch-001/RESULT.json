@@ -1,0 +1,20 @@
+{
+  "status": "FUNCTIONAL_PASS_INDEPENDENT_REVIEW_PENDING",
+  "commit": "890743c02a32ac4b6ff623b59998bfb71596f908",
+  "seam": "b71e1b403bd0df15c7cc4d4f76ec40bcb502146f",
+  "source_sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+  "patch_sha256": "af2a3e2c8b3fb4872bc0d632d528c8b1eb5fa4b13a096b5bd34a461119da2736",
+  "primitive_exit": 0,
+  "checks": 1574,
+  "fixtures": "unchanged priorfull1574; frozenpreprefix+preguard built-cell oracles",
+  "frozen_input_readbacks": 18,
+  "native_lane": "RELEASED",
+  "performance_acceptance": false,
+  "raw": {
+    "run.sh": "9463d6cfb45414688fd1453511a5c005bbfc7c6a7fcf4c936e8d0e1a49f79602",
+    "run-001.log": "02f437ca8638a78247fd5e455149ae32ea324e4d7822169fc5d38934988d0c30",
+    "run-001.resources": "6e55ea608f3a8881e60ea791d21c46baa7cee8eb197076f6c5516f2f11922162",
+    "run-001.exit.json": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087",
+    "frozen-001.json": "5557e69f00f75cea71dfa933329142c7e553431cdef83de42abfa2f838692657"
+  }
+}

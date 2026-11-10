@@ -1,0 +1,876 @@
+diff --git a/src/holyhammer/delta-codec-test/arity-proof-fixture.sml b/src/holyhammer/delta-codec-test/arity-proof-fixture.sml
+new file mode 100644
+index 0000000000..ea438e36c0
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/arity-proof-fixture.sml
+@@ -0,0 +1,130 @@
++structure ArityProofFixture = struct
++open Codec
++structure V=V2Syntax
++fun rejected action = ((action();false)
++  handle Fail "foreign arity"=>true | _=>false)
++fun run enabled action=codec_guard Codec.limit (fn()=>let
++  val meter=V.new_meter()
++  val arity_proofs=ref(NONE:arity_proof_owner option)
++  val misses=ref 0
++  val atoms=Vector.fromList ["D","E","op","thy"]
++  val types=Vector.fromList
++    [V.Oper(3,2,Vector.fromList []),
++     V.Oper(3,2,Vector.fromList [0]),V.Var 0]
++  val offset=Vector.length types
++  val now="D"
++  val now_id=0
++  fun atom i=Vector.sub(atoms,i)
++  fun atom_id text=let
++    fun find a b=if a=b then NONE else let
++      val _=V.step meter()
++      val middle=a+(b-a) div 2
++    in case codec_string_compare(text,atom middle) of
++        EQUAL=>SOME middle | LESS=>find a middle
++      | GREATER=>find(middle+1)b end
++  in find 0 (Vector.length atoms) end
++  val registered=ref(dempty(list_compare Int.compare))
++  fun close()=retire_arity_proofs meter arity_proofs
++  fun install()=Thread_Attributes.with_attributes
++    Thread_Attributes.no_interrupts
++    (fn _=>arity_proofs:=allocate_arity_proofs meter offset)
++  (* Model the existing proof owner's shared callback; production adds no
++     registry cell. This host fixture controls that owner explicitly. *)
++  val V.Meter{evictions,...}=meter
++  val _=evictions:=[ref(SOME close)]
++  val _=if enabled then install() else ()
++  (* REGISTER_ARITIES *)
++  val outcome=Exn.capture action
++    {call=register_arities,meter=meter,slot=arity_proofs,misses=misses,
++     install=install,close=close}
++  val cleanup=Exn.capture close()
++in case outcome of Exn.Exn error=>Exn.reraise error
++  | Exn.Res result=>(Exn.release cleanup;result) end)()
++fun reuse()=run true (fn {call,meter,slot,misses,...}=>let
++  val _=call "D" [0,0,2,3]
++  val first= !misses
++  val _=call "D" [0]
++  val hit= !misses=first andalso cached_arity_proof slot 0=0
++  val _=call "E" [0,0]
++  val other= !misses=first+1 andalso cached_arity_proof slot 0=1
++  val _=call "D" [0]
++  val changed= !misses=first+2 andalso cached_arity_proof slot 0=0
++  val V.Meter{work,...}=meter
++  val Work{index,index_limit,...}= !work
++  val prior= !index
++  val _=index:=index_limit
++  val limited=((call "D" [0];false)
++    handle CodecFailure(Resource "index work")=>true | _=>false)
++  val _=index:=prior
++in first=1 andalso hit andalso other andalso changed andalso limited end)
++fun foreign()=List.all(fn enabled=>run enabled
++  (fn {call,slot,...}=>let
++    val _=call "D" [0]
++    val mismatch=rejected(fn()=>call "D" [1])
++    val _=call "E" [1]
++    val other=rejected(fn()=>call "E" [0])
++    val _=call "D" [0]
++  in mismatch andalso other andalso
++    (not enabled orelse cached_arity_proof slot 0=0) end)) [false,true]
++fun lifecycle()=run true (fn {call,meter,slot,misses,install,close}=>let
++  val V.Meter{scratch,...}=meter
++  val fee=1056+8*3
++  val initial= !scratch
++  val _=call "D" [0]
++  (* Leave223 bytes so the actual old224-byte miss reservation evicts
++     the helper between its scalar peek and reacquired remember. *)
++  val amount=V.scratch_limit- !scratch-223
++  val _=V.reserve meter amount
++  val _=call "E" [0]
++  val evicted=not(Option.isSome(!slot))
++  val _=V.release meter amount
++  val old= !misses
++  val _=call "E" [0]
++  val fallback= !misses=old+1 andalso !scratch=448
++  val _=install()
++  val _=call "D" [0]
++  val retry=cached_arity_proof slot 0=0
++  val _=close()
++  val _=close()
++  val refunded= !scratch=448
++  val fill=V.scratch_limit- !scratch
++  val _=V.reserve meter fill
++  val _=install()
++  val denied=not(Option.isSome(!slot)) andalso !scratch=V.scratch_limit
++  val _=V.release meter fill
++  val _=call "D" [0]
++in initial=fee andalso evicted andalso fallback andalso retry andalso
++  refunded andalso denied andalso !scratch=448 end)
++fun hooks()=run true (fn {call,slot,misses,...}=>let
++  val _=call "D" [0]
++  val old_bytes= !codec_compare_bytes
++  val old_steps= !codec_compare_steps
++  val events=ref([]:int list)
++  val interrupt=ref false
++  fun compared()=(events:=0:: !events;
++    if !interrupt then raise Interrupt else old_steps())
++  val _=codec_compare_steps:=compared
++  val _=codec_compare_bytes:=
++    (fn n=>(events:=n:: !events;old_bytes n))
++  val outcome=Exn.capture(fn()=>let
++    val prior= !misses
++    val _=call "D" [0]
++    val first=rev(!events)
++    val _=events:=[]
++    val _=call "D" [0]
++    val exact=first=rev(!events) andalso not(null first) andalso
++      !misses=prior+2
++    val _=interrupt:=true
++    val irq=((call "D" [0];false) handle Interrupt=>true | _=>false)
++    val _=interrupt:=false
++    val _=call "D" [0]
++  in exact andalso irq end)()
++  val _=codec_compare_bytes:=old_bytes
++  val _=codec_compare_steps:=old_steps
++  val _=call "D" [0]
++in Exn.release outcome andalso cached_arity_proof slot 0=0 end)
++end
++fun test_arity_proof_reuse()=ArityProofFixture.reuse()
++fun test_arity_proof_foreign()=ArityProofFixture.foreign()
++fun test_arity_proof_lifecycle()=ArityProofFixture.lifecycle()
++fun test_arity_proof_hooks()=ArityProofFixture.hooks()
+diff --git a/src/holyhammer/delta-codec-test/arity-proof-inject.py b/src/holyhammer/delta-codec-test/arity-proof-inject.py
+new file mode 100644
+index 0000000000..6fff76c14d
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/arity-proof-inject.py
+@@ -0,0 +1,40 @@
++"""Stage-only tests of the exact private arity registration body."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++start = s.index('      fun register_arities descriptor ids = let')
++stop = s.index('      datatype symbol_certificate', start)
++body = s[start:stop]
++anchor = '              val _ = V2Syntax.reserve meter 224'
++assert body.count(anchor) == 1
++body = body.replace(anchor, '              val _=misses:= !misses+1\n' + anchor)
++fixture = (here / 'arity-proof-fixture.sml').read_text()
++assert fixture.count('(* REGISTER_ARITIES *)') == 1
++fixture = fixture.replace('(* REGISTER_ARITIES *)', body)
++s = before_end(s, fixture)
++p.write_text(s)
++p = stage / 'hhLearnDelta.sig'
++names = ['reuse', 'foreign', 'lifecycle', 'hooks']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_arity_proof_' + n + ' : unit -> bool\n' for n in names)))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "arity proofs: exact descriptor/type reuse charges lookup"
++  (D.test_arity_proof_reuse())
++val _=check "arity proofs: foreign same-name arity mismatches stay rejected"
++  (D.test_arity_proof_foreign())
++val _=check "arity proofs: denial, eviction, close and retry own exact refunds"
++  (D.test_arity_proof_lifecycle())
++val _=check "arity proofs: custom hooks keep old misses and IRQ retry"
++  (D.test_arity_proof_hooks())
++'''))
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 9c7e016678..9758b8f2b8 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -949,10 +949,10 @@ wrapper = '''      fun captured_binding authorized binding fact =
+               (!test_match_balanced andalso !scratch=initial)
+           in Exn.release outcome end)
+ '''
+-replace_once('''      val _ = check_current ()
+-    in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
+-''', wrapper+'''      val _ = check_current ()
+-    in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
++replace_once('''      val outcome=Exn.capture(fn()=>
++        (allocate_arities();allocate_scopes();check_current();
++''', wrapper+'''      val outcome=Exn.capture(fn()=>
++        (allocate_arities();allocate_scopes();check_current();
+ ''')
+ # Count both original/current step probes without altering their guards.
+ step_probe = 'then (reserve 64; used := !used+1; (!test_typed_step) ())'
+@@ -5415,6 +5415,8 @@ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+ python3 "$here/scalar-goal-inject.py" "$stage"
+ python3 "$here/stream-goal-inject.py" "$stage"
+ python3 "$here/type-id-inject.py" "$stage"
++python3 "$here/arity-proof-inject.py" "$stage"
++python3 "$here/scope-proof-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+new file mode 100644
+index 0000000000..4d27a7003f
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+@@ -0,0 +1,167 @@
++structure ScopeProofFixture = struct
++open Codec
++structure V=V2Syntax
++fun result value=TypedRefsFixture.outcome value
++fun scratch (V.Meter{scratch,...})= !scratch
++fun with_cache count capacity enabled action=let
++  val meter=V.new_meter()
++  val slot=ref(NONE:closed_scope_data option)
++  val previous=(!V.test_scope_capacity,!V.test_scope_enabled)
++  val _=V.test_scope_capacity:=capacity
++  val _=V.test_scope_enabled:=enabled
++  val outcome=Exn.capture(fn()=>
++    (V.allocate_closed_scopes meter count slot;action(meter,slot)))()
++  val _=V.clear_closed_scopes meter slot
++  val _=V.test_scope_capacity:= #1 previous
++  val _=V.test_scope_enabled:= #2 previous
++  val _=if scratch meter=0 then () else raise Fail "scope fee leak"
++in Exn.release outcome end
++fun run enabled capacity custom stop=codec_guard 1000000 (fn()=>
++  with_cache 40 capacity enabled (fn (_,slot)=>let
++    val owner=ref()
++    val Work{index,expansion,...}=new_work 1000000
++    val fuel=Work{index=index,expansion=expansion,
++      index_limit=8000000,expansion_limit=4000000}
++    val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++      fuel [] false false 40 (fn _=>())
++      (ScopedPrecheckedLayout(owner,slot))
++    fun define i parts=ignore(#verified graph
++      (CheckedDefinition(owner,i,parts)))
++    fun ty i a b=define i
++      [Text "t",Text "min",Text "fun",Index a,Index b]
++    val _=define 0 [Text "t",Text "min",Text "bool"]
++    val _=define 1 [Text "v",Text "'a"]
++    val _=define 2 [Text "v",Text "'b"]
++    val _=List.app(fn(i,a,b)=>ty i a b)
++      [(3,0,0),(4,0,3),(5,1,0),(6,2,0),(7,5,0),(8,6,0),
++       (9,1,1),(10,9,0),(11,2,1),(12,11,0)]
++    fun constant i t=define i [Text "C",Text "fixture",Text "P",Index t]
++    fun apply i f x=define i [Text "A",Index f,Index x]
++    fun abs i t b=define i [Text "L",Index t,Index b]
++    val _=constant 13 4
++    val _=define 14 [Text "F",Text "p",Index 0]
++    val _=apply 15 13 14
++    val _=apply 16 15 14
++    val _=abs 17 1 16
++    val _=abs 18 2 16
++    val _=constant 19 7
++    val _=constant 20 8
++    val _=apply 21 19 17
++    val _=apply 22 20 18
++    val _=define 23 [Text "B",Index 0,Index 1]
++    val _=abs 24 1 23
++    val _=constant 25 10
++    val _=apply 26 25 24
++    val _=abs 27 2 23
++    val _=constant 28 12
++    val _=apply 29 28 27
++    val _=define 32 [Text "B",Index 0,Index 0]
++    val old_bytes= !codec_compare_bytes
++    val old_steps= !codec_compare_steps
++    val old_event= !test_refs_event
++    val trace=ref ([]:int list)
++    val calls=ref 0
++    val _=if not custom then () else
++      (codec_compare_steps:=(fn()=>
++         (trace:=0:: !trace;old_steps()));
++       codec_compare_bytes:=(fn n=>(trace:=n:: !trace;old_bytes n)))
++    val _=test_refs_event:=(fn event=>(old_event event;
++      if #1 event<>"expansion" then () else
++        (calls:= !calls+1;if stop=SOME(!calls) then raise Interrupt else ())))
++    val _=test_scope_hits:=0
++    val before= !expansion
++    fun scope id=result(Exn.capture(fn()=> #scope graph([],Index id))())
++    val outcomes=map scope [21,22,26,29,32,21]
++    val spent= !expansion-before
++    val hits= !test_scope_hits
++    val _=test_refs_event:=old_event
++    val _=codec_compare_bytes:=old_bytes
++    val _=codec_compare_steps:=old_steps
++  in (outcomes,spent,hits,rev(!trace)) end))()
++val expected=["ok","ok","ok","fail:unbound or mistyped",
++  "fail:unbound or mistyped","ok"]
++fun semantics ()=let
++  val (old,_,_,_)=run false NONE false NONE
++  val (actual,_,hits,_)=run true NONE false NONE
++in old=expected andalso actual=old andalso hits>0 end
++fun collision ()=let
++  val (old,_,_,_)=run false NONE false NONE
++  val (actual,_,_,_)=run true (SOME 1) false NONE
++  val (denied,_,_,_)=run true (SOME 0) false NONE
++in actual=old andalso denied=old end
++fun work ()=let
++  val (old,a,_,_)=run false NONE false NONE
++  val (actual,b,hits,_)=run true NONE false NONE
++in old=actual andalso hits>0 andalso b<a end
++fun hooks ()=let
++  val old=run false NONE true NONE
++  val actual=run true NONE true NONE
++  val (a,_,hits,events)=actual
++  val interrupted=run true NONE true (SOME 3)
++  val baseline=run false NONE true (SOME 3)
++in old=actual andalso a=expected andalso hits=0 andalso not(null events)
++  andalso interrupted=baseline andalso semantics() end
++fun limits ()=let
++  fun one depth shared=with_cache (5+3*depth) NONE true (fn (_,slot)=>let
++    val previous= !V.test_scope_override
++    val _=V.test_scope_override:=SOME slot
++    val outcome=Exn.capture(fn()=>TypeIdFixture.scope_test false depth shared)()
++    val _=V.test_scope_override:=previous
++  in Exn.release outcome end)
++in one 22 true="resource:scope depth/work" andalso
++  one 4096 false="ok" andalso
++  one 4097 false="resource:scope depth/work" end
++fun allocation ()=let
++  fun one room kind=let
++    val meter=V.new_meter()
++    val slot=ref(NONE:closed_scope_data option)
++    val amount=2080+96*4
++    val initial=V.scratch_limit-room
++    val _=V.reserve meter initial
++    val saved= !V.test_scope_probe
++    val _=V.test_scope_probe:=(fn event=>
++      if event="paid" andalso (kind=1 orelse kind=4) then
++        raise Fail "scope allocation"
++      else if event="paid" andalso kind=2 then raise Interrupt
++      else if event="installed" andalso kind=3 then
++        Thread.interrupt(Thread.self())
++      else if event="refunded" andalso kind=4 then
++        Thread.interrupt(Thread.self()) else ())
++    val outcome=Exn.capture(fn()=>Thread_Attributes.with_attributes
++      Thread_Attributes.private_interrupts(fn _=>
++        V.allocate_closed_scopes meter 4 slot))()
++    val _=V.test_scope_probe:=saved
++    val expected=if room<amount then
++        result outcome="ok" andalso not(Option.isSome(!slot)) andalso
++        scratch meter=initial
++      else if kind=0 then result outcome="ok" andalso
++        Option.isSome(!slot) andalso scratch meter=initial+amount
++      else (result outcome=(if kind=1 orelse kind=4 then
++          "fail:scope allocation" else "interrupt")) andalso
++        not(Option.isSome(!slot)) andalso scratch meter=initial
++    val _=V.clear_closed_scopes meter slot
++  in expected andalso scratch meter=initial end
++in one (2080+96*4-1) 0 andalso
++  List.all(fn k=>one (2080+96*4) k) [0,1,2,3,4] end
++fun owner ctx wire=SymbolAdmissionFixture.with_scope ctx wire
++  (fn(meter,proof)=>let
++    val scope_fee= #test_scope_fee proof()
++    val total= #test_total_charge proof()
++    val initial=scratch meter
++    val amount=V.scratch_limit-initial+1
++    val _=V.reserve meter amount
++    val _=V.release meter amount
++    val evicted= #test_scope_fee proof()=0 andalso
++      #test_generation proof()=1 andalso scratch meter=initial-total
++    val Context{compatibility,...}=ctx
++    val p= #neutral proof compatibility 0
++    val _= #use_neutral proof compatibility 0 p
++  in scope_fee>0 andalso evicted andalso #test_scope_fee proof()=0 end)
++end
++fun test_scope_proofs_semantics ()=ScopeProofFixture.semantics()
++fun test_scope_proofs_collision ()=ScopeProofFixture.collision()
++fun test_scope_proofs_work ()=ScopeProofFixture.work()
++fun test_scope_proofs_hooks ()=ScopeProofFixture.hooks()
++fun test_scope_proofs_limits ()=ScopeProofFixture.limits()
++fun test_scope_proofs_allocation ()=ScopeProofFixture.allocation()
++fun test_scope_proofs_owner ctx wire=ScopeProofFixture.owner ctx wire
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-inject.py b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+new file mode 100644
+index 0000000000..782440b3e7
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+@@ -0,0 +1,92 @@
++"""Private scope proof observations in the existing codec fixture."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++
++
++def replace(old, new):
++    global s
++    assert s.count(old) == 1, (old, s.count(old))
++    s = s.replace(old, new)
++
++
++replace('  type closed_scope_data =',
++        '  val test_scope_hits = ref 0\n  type closed_scope_data =')
++replace('(work:= !work+n-1;loose:=0;nodes:=n;height:=h)',
++        '(test_scope_hits:= !test_scope_hits+1;\n'
++        '                 work:= !work+n-1;loose:=0;nodes:=n;height:=h)')
++replace('    fun allocate_closed_scopes meter count slot =',
++        '    val test_scope_enabled = ref true\n'
++        '    val test_scope_capacity = ref (NONE : int option)\n'
++        '    val test_scope_override = ref\n'
++        '      (NONE : closed_scope_data option ref option)\n'
++        '    val test_scope_probe = ref (fn (_ : string) => ())\n'
++        '    fun allocate_closed_scopes meter count slot =')
++replace('val capacity=Int.min(count,#observations limits)',
++        'val capacity=case !test_scope_capacity of SOME n=>n\n'
++        '          | NONE=>Int.min(count,#observations limits)')
++replace('if capacity<=0 orelse\n              not(optional_cells',
++        'if not(!test_scope_enabled) orelse capacity<=0 orelse\n'
++        '              not(optional_cells')
++replace('else (paid:=true;slot:=SOME',
++        'else (paid:=true;(!test_scope_probe) "paid";slot:=SOME')
++replace('height=ref 0,charge=amount})))()',
++        'height=ref 0,charge=amount};\n'
++        '              (!test_scope_probe) "installed")))()')
++replace('(paid:=false;slot:=NONE;release meter amount)',
++        '(paid:=false;slot:=NONE;release meter amount;\n'
++        '             (!test_scope_probe) "refunded")')
++# Preserve symbol-specific admission measurements; account every helper when
++# the existing assertion checks whole-owner eviction/refund.
++replace('test_charge=fn () => !symbol_charge,',
++        'test_charge=fn () => !symbol_charge,\n'
++        '        test_scope_fee=fn()=>case !closed_scopes of NONE=>0\n'
++        '          | SOME {charge,...}=>charge,\n'
++        '        test_total_charge=fn()=> !symbol_charge+\n'
++        '          (case !arity_proofs of NONE=>0\n'
++        '            | SOME owner=> #charge owner)+\n'
++        '          (case !closed_scopes of NONE=>0\n'
++        '            | SOME {charge,...}=>charge),')
++replace('fun eviction ctx wire = with_scope ctx wire (fn (meter,proof) => let\n'
++        '  val base= #test_charge proof ()',
++        'fun eviction ctx wire = with_scope ctx wire (fn (meter,proof) => let\n'
++        '  val base= #test_total_charge proof ()')
++# Reuse the independent existing cap generator with only its private layout
++# supplied by a real prepaid cache, not a copied scope implementation.
++replace('(PrecheckedLayout owner)\n  fun define i parts=',
++        '(case !V2Syntax.test_scope_override of NONE=>PrecheckedLayout owner\n'
++        '      | SOME slot=>ScopedPrecheckedLayout(owner,slot))\n'
++        '  fun define i parts=')
++p.write_text(before_end(s, (here / 'scope-proof-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++names = ['semantics', 'collision', 'work', 'hooks', 'limits', 'allocation']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_scope_proofs_' + n + ' : unit -> bool\n' for n in names) +
++    '  val test_scope_proofs_owner : context -> string -> bool\n'))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "scope proofs: closed sharing, environments and open Bound checks"
++  (D.test_scope_proofs_semantics())
++val _=check "scope proofs: exact slot collisions and denial use old semantics"
++  (D.test_scope_proofs_collision())
++val _=check "scope proofs: successful reuse lowers actual expansion work"
++  (D.test_scope_proofs_work())
++val _=check "scope proofs: custom hooks keep old trace and IRQ retry"
++  (D.test_scope_proofs_hooks())
++val _=check "scope proofs: expanded-node and depth failure frontiers remain"
++  (D.test_scope_proofs_limits())
++val _=check "scope proofs: exact admission, faults and queued IRQ refund"
++  (D.test_scope_proofs_allocation())
++val _=check "scope proofs: existing owner evicts, disables and closes hints"
++  (D.test_scope_proofs_owner (v2c_context "scope owner") symbol_inner)
++'''))
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 370c0c7455..52d97858ee 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2066,18 +2066,30 @@ struct
+   datatype graph_field = Text of string | Index of int
+   datatype checked_definition = CheckedDefinition of
+     unit ref * int * graph_field list
++  type closed_scope_data =
++    {slots:(int * int * int) option array,loose:int ref,nodes:int ref,
++     height:int ref,charge:int}
++  (* Return only a scalar receipt, after the last data borrower unwinds. *)
++  fun detach_closed_scopes slot = case !slot of NONE=>0
++    | SOME ({charge,...}:closed_scope_data)=>(slot:=NONE;charge)
+   datatype recipe_layout = RetainCanonical of unit ref option
+                          | PrecheckedLayout of unit ref
++                         | ScopedPrecheckedLayout of
++                             unit ref * closed_scope_data option ref
+   fun new_recipe_graph live arities fuel descriptors
+       active eager count reserve_native layout = let
+     val expected_scope = case layout of RetainCanonical scope => scope
+       | PrecheckedLayout scope => SOME scope
++      | ScopedPrecheckedLayout (scope,_) => SOME scope
+     val live : live_validation option = live
+     datatype rty = V of int * string
+                  | T of int * string * string * rty list * IntInf.int
+-    datatype rtm = Free of string * rty | Bound of int * rty
++    (* Scalar IDs add no wrapper object. The largest term is now40 bytes,
++       still below the existing type constructor's48-byte node bound. *)
++    datatype rtm = Free of int * string * rty | Bound of int * int * rty
+                  | Const of int * string * string * rty
+-                 | Apply of rtm * rtm * rty | Abs of rty * rtm * rty
++                 | Apply of int * rtm * rtm * rty
++                 | Abs of int * rty * rtm * rty
+     datatype recipe = Ty of rty * int | Tm of rtm
+     fun charge () = spend_expansion fuel 1
+     fun index_charge () = spend_index fuel 1
+@@ -2100,8 +2112,8 @@ struct
+        spends one expansion unit, reducing actual string/recursive work; the
+        independent scope node/depth limits below still count unfolded visits.
+        Custom comparison observers retain their original calls and order. *)
+-    val canonical_types = case layout of PrecheckedLayout _ => true
+-      | RetainCanonical _ => false
++    val canonical_types = case layout of RetainCanonical _ => false
++      | PrecheckedLayout _ => true | ScopedPrecheckedLayout _ => true
+     fun standard_type_hooks () =
+       (PolyML.pointerEq (!codec_compare_bytes,spend_scan) andalso
+        PolyML.pointerEq (!codec_compare_steps,spend_comparison)) orelse
+@@ -2121,9 +2133,9 @@ struct
+     (* Only canonical replay consumes this bookkeeping. A prepared V2 arena
+        has already passed layout validation; its typed graph still performs
+        every semantic construction and scope/live check below. *)
+-    val references = case layout of PrecheckedLayout _ => NONE
+-      | RetainCanonical _ => SOME (Array.array
++    val references = case layout of RetainCanonical _ => SOME (Array.array
+           (count, NONE : (int * graph_field list) option))
++      | PrecheckedLayout _ => NONE | ScopedPrecheckedLayout _ => NONE
+     (* Frame decoding is canonical and injective, so a sequence of exact
+        atom IDs is an exact identity for its framed recipe. *)
+     val (atom,_) = new_atom_index index_charge atom_hash 200000000 limit
+@@ -2145,9 +2157,9 @@ struct
+     fun ty i = case get i of Ty (t,_) => t | _ => raise Fail "type sort"
+     fun tydepth i = case get i of Ty (_,d) => d | _ => raise Fail "type sort"
+     fun tm i = case get i of Tm t => t | _ => raise Fail "term sort"
+-    fun typ (Free (_,t)) = t | typ (Bound (_,t)) = t
++    fun typ (Free (_,_,t)) = t | typ (Bound (_,_,t)) = t
+       | typ (Const (_,_,_,t)) = t
+-      | typ (Apply (_,_,t)) = t | typ (Abs (_,_,t)) = t
++      | typ (Apply (_,_,_,t)) = t | typ (Abs (_,_,_,t)) = t
+     fun native_type t = let
+       val _ = charge ()
+       val id = case t of V (i,_) => i | T (i,_,_,_,_) => i
+@@ -2280,8 +2292,8 @@ struct
+             val typ = type_recipe i thy name ts
+             val _ = if eager then validate_type i typ else ()
+           in Ty (typ,depth) end
+-        | [Text "F",Text name,t] => Tm (Free (name,ty t))
+-        | [Text "B",n,t] => Tm (Bound (field_index n,ty t))
++        | [Text "F",Text name,t] => Tm (Free (i,name,ty t))
++        | [Text "B",n,t] => Tm (Bound (i,field_index n,ty t))
+         | [Text "C",Text thy,Text name,t] => let val typ = ty t
+             val _ = if eager then validate_constant thy name typ else ()
+           in Tm (Const (i,thy,name,typ)) end
+@@ -2290,9 +2302,9 @@ struct
+                  if tysame (d,typ x') then r
+                  else raise Fail "application domain"
+               | _ => raise Fail "application function"
+-          in Tm (Apply (f',x',result)) end
++          in Tm (Apply (i,f',x',result)) end
+         | [Text "L",t,b] => let val arg = ty t and body = tm b
+-          in Tm (Abs (arg,body,type_recipe ~1 "min" "fun" [arg,typ body])) end
++          in Tm (Abs (i,arg,body,type_recipe ~1 "min" "fun" [arg,typ body])) end
+         | _ => raise Fail "node shape"
+       val _ = Array.update(recipes,i,SOME recipe)
+       (* Keep the validated references for the canonical-order walk.  The
+@@ -2345,15 +2357,84 @@ struct
+       val _ = if !work <= 4194304 andalso depth <= 4096 then ()
+               else raise CodecFailure (Resource "scope depth/work")
+     in case t of
+-        Bound (i,typ) => if i < length env andalso tysame (List.nth(env,i),typ)
+-                         then () else raise Fail "unbound or mistyped"
+-      | Apply (f,x,_) => (scope (depth+1) env f; scope (depth+1) env x)
+-      | Abs (typ,b,_) => scope (depth+1) (typ::env) b
++        Bound (_,i,typ) =>
++          if i < length env andalso tysame (List.nth(env,i),typ)
++          then () else raise Fail "unbound or mistyped"
++      | Apply (_,f,x,_) => (scope (depth+1) env f; scope (depth+1) env x)
++      | Abs (_,typ,b,_) => scope (depth+1) (typ::env) b
+       | _ => () end
++    (* Admission creates all summary storage before a walk. Standard scope
++       calls only local fuel and standard comparator primitives: no reserve
++       or arbitrary callback can evict a borrowed data block mid-walk. *)
++    val summarized = case layout of ScopedPrecheckedLayout (_,slot) =>
++        if standard_type_hooks () then !slot else NONE
++      | _ => NONE
+     fun root id = let val t = tm id
+       val _ = if tysame (typ t,type_recipe ~1 "min" "bool" []) then ()
+               else raise Fail "non-boolean goal"
+-    in scope 0 [] t end
++    in case summarized of NONE=>scope 0 [] t
++      | SOME {slots,loose,nodes,height,...}=>let
++        fun node_id (Free(i,_,_))=i | node_id(Bound(i,_,_))=i
++          | node_id(Const(i,_,_,_))=i | node_id(Apply(i,_,_,_))=i
++          | node_id(Abs(i,_,_,_))=i
++        fun add a b=if a>=4194305-b then 4194305 else a+b
++        fun above n=Int.min(4097,n+1)
++        (* Three prepaid result refs avoid a tuple allocation at every
++           unfolded visit. Certificates allocate only into empty paid slots. *)
++        fun leaf n=(loose:=n;nodes:=1;height:=0)
++        (* Unusable proofs retain the literal failure frontier. Entry
++           debits have already happened exactly once at this node. *)
++        fun frontier depth env t=case t of
++            Bound(_,i,typ)=>if i<length env andalso
++                tysame(List.nth(env,i),typ) then ()
++              else raise Fail "unbound or mistyped"
++          | Apply(_,f,x,_)=>(scope(depth+1)env f;scope(depth+1)env x)
++          | Abs(_,typ,b,_)=>scope(depth+1)(typ::env)b
++          | _=>()
++        fun walk depth env t = let
++          val _=work:= !work+1
++          val _=charge()
++          val _=if depth<=4096 then spend_expansion fuel depth
++            else raise CodecFailure(Resource "scope depth/work")
++          val _=if !work<=4194304 then ()
++            else raise CodecFailure(Resource "scope depth/work")
++          val id=node_id t
++        in case Array.sub(slots,id mod Array.length slots) of
++            SOME(saved,n,h)=>if saved<>id then miss depth env t
++              else if n<=4194304-(!work-1) andalso h<=4096-depth then
++                (work:= !work+n-1;loose:=0;nodes:=n;height:=h)
++              (* This cannot return: a proved positive closed subtree which
++                 does not fit must hit its literal node/depth/fuel frontier.
++                 No stale result refs are consumed after that failure. *)
++              else frontier depth env t
++          | NONE=>miss depth env t
++        end
++        and miss depth env t=let
++          val _=body depth env t
++          val id=node_id t
++          val at=id mod Array.length slots
++        in if !loose<>0 orelse !nodes<=1 then ()
++          else case Array.sub(slots,at) of SOME _=>()
++          | NONE=>Array.update(slots,at,SOME(id,!nodes,!height)) end
++        and body depth env t=case t of
++            Bound(_,i,typ)=>
++              (if i<length env andalso tysame(List.nth(env,i),typ)
++               then () else raise Fail "unbound or mistyped";
++               leaf(if i>=4096 then 4097 else i+1))
++          | Apply(_,f,x,_)=>let
++              val _=walk(depth+1)env f
++              val left_loose= !loose and left_nodes= !nodes
++              val left_height= !height
++              val _=walk(depth+1)env x
++            in loose:=Int.max(left_loose,!loose);
++               nodes:=add 1 (add left_nodes (!nodes));
++               height:=above(Int.max(left_height,!height)) end
++          | Abs(_,typ,b,_)=>
++              (walk(depth+1)(typ::env)b;
++               loose:=Int.max(0,!loose-1);nodes:=add 1 (!nodes);
++               height:=above(!height))
++          | _=>leaf 0
++      in walk 0 [] t end end
+     in app root hyps; root result end
+     fun chain EQUAL f = f () | chain x _ = x
+     fun namecmp ((a,b),(c,d)) =
+@@ -2372,14 +2453,14 @@ struct
+     fun termcmp (a,b) = (charge ();
+       if rank a <> rank b then Int.compare (rank a,rank b) else
+       case (a,b) of
+-          (Free (x,t),Free (y,u)) =>
++          (Free (_,x,t),Free (_,y,u)) =>
+             chain (codec_string_compare (x,y)) (fn () => tycmp (t,u))
+-        | (Bound (i,_),Bound (j,_)) => Int.compare (i,j)
++        | (Bound (_,i,_),Bound (_,j,_)) => Int.compare (i,j)
+         | (Const (_,a,b,t),Const (_,c,d,u)) =>
+             chain (namecmp ((a,b),(c,d))) (fn () => tycmp (t,u))
+-        | (Apply (f,x,_),Apply (g,y,_)) =>
++        | (Apply (_,f,x,_),Apply (_,g,y,_)) =>
+             chain (termcmp (f,g)) (fn () => termcmp (x,y))
+-        | (Abs (t,x,_),Abs (u,y,_)) =>
++        | (Abs (_,t,x,_),Abs (_,u,y,_)) =>
+             chain (tycmp (t,u)) (fn () => termcmp (x,y))
+         | _ => raise Fail "term comparator")
+     fun ordered_roots hyps = if ordered termcmp (map tm hyps) then ()
+@@ -2743,6 +2824,32 @@ struct
+       if amount >= 0 andalso amount <= !scratch then
+         scratch := !scratch-amount
+       else raise CodecFailure (Internal "v2 scratch release")
++    fun clear_closed_scopes meter slot =
++      Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++        (fn _=>let val amount=detach_closed_scopes slot
++         in release meter amount end)
++    (* No helper survives optional denial. The caller's existing graph
++       controller owns the thin holder and this allocation's paid flag.
++       Each96-byte slot prepays pointer, SOME, triple and construction peak;
++       2048 covers array/record headers, three refs and root dispatchers.
++       Empty slots fill once; collisions never replace or allocate. *)
++    fun allocate_closed_scopes meter count slot =
++      if Option.isSome(!slot) then () else let
++        val capacity=Int.min(count,#observations limits)
++        val amount=2080+96*capacity
++        val paid=ref false
++        val outcome=Exn.capture(fn()=>Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>
++            if capacity<=0 orelse
++              not(optional_cells meter (amount-32) 1) then ()
++            else (paid:=true;slot:=SOME
++              {slots=Array.array(capacity,NONE),loose=ref 0,nodes=ref 0,
++               height=ref 0,charge=amount})))()
++        fun close ()=Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>if not(!paid) then () else
++            (paid:=false;slot:=NONE;release meter amount))
++      in case outcome of Exn.Res()=>()
++        | Exn.Exn error=>(ignore(Exn.capture close());Exn.reraise error) end
+     fun cells meter count bytes = let
+       val n = IntInf.fromInt count * IntInf.fromInt bytes + 32
+     in if count < 0 orelse n > IntInf.fromInt scratch_limit then
+@@ -5279,6 +5386,51 @@ fun native_crc32_try meter (span as {len,...}) =
+     | validation_context (SharedWorld world) = V2World.context world
+   fun validation_current (Standalone {current,...}) = current
+     | validation_current (SharedWorld world) = fn () => V2World.check world
++  (* The existing proof owner supplies the thin slot and eviction callback.
++     The optional receipt owns every array/helper object. Retirement returns
++     only a scalar after clearing the sole array holder; its callee unwinds
++     before the caller refunds that receipt. No array borrow crosses reserve. *)
++  type arity_proof_owner =
++    {peek:int -> int,remember:int -> int -> unit,retire:unit -> unit,
++     charge:int}
++  fun detach_arity_proofs (slot:arity_proof_owner option ref) =
++    case !slot of NONE=>0 | SOME owner=>let
++    val amount= #charge owner
++    val _= #retire owner ()
++    val _=slot:=NONE
++  in amount end
++  fun retire_arity_proofs meter slot = Thread_Attributes.with_attributes
++    Thread_Attributes.no_interrupts (fn _=>let
++      val amount=detach_arity_proofs slot
++    in V2Syntax.release meter amount end)
++  fun allocate_arity_proofs meter count = let
++    val fixed=1056
++    val fits=count>0 andalso count<=(V2Syntax.scratch_limit-fixed) div 8
++    val amount=if fits then fixed+8*count else 0
++  in if not fits orelse
++      not(V2Syntax.optional_cells meter (amount-32) 1) then NONE
++    else ((let
++      val values=ref(SOME(Array.array(count,~1)))
++      fun peek i=case !values of NONE=> ~1
++        | SOME array=>Array.sub(array,i)
++      fun remember i descriptor=case !values of NONE=>()
++        | SOME array=>Array.update(array,i,descriptor)
++      fun retire ()=values:=NONE
++    in SOME {peek=peek,remember=remember,retire=retire,charge=amount}
++      :arity_proof_owner option
++    end) handle error=>(V2Syntax.release meter amount;Exn.reraise error))
++  end
++  fun cached_arity_proof (slot:arity_proof_owner option ref) i=
++    case !slot of NONE=> ~1
++    | SOME owner=> #peek owner i
++  fun remember_arity_proof (slot:arity_proof_owner option ref) i descriptor=
++    case !slot of NONE=>()
++    | SOME owner=> #remember owner i descriptor
++  fun standard_arity_hooks () =
++    (PolyML.pointerEq(!codec_compare_bytes,spend_scan) andalso
++     PolyML.pointerEq(!codec_compare_steps,spend_comparison)) orelse
++    (PolyML.pointerEq(!codec_compare_bytes,codec_compare_bytes_noop) andalso
++     PolyML.pointerEq(!codec_compare_steps,codec_compare_steps_noop))
+   fun new_v2_certificates_source source prepared = let
+     val ctx = validation_context source
+     val current = validation_current source
+@@ -5306,8 +5458,11 @@ fun native_crc32_try meter (span as {len,...}) =
+          and charged input edges, after exact logical/payload preflight. Its
+          optional indexes stay empty on verified structured definitions. *)
+       val _ = V2Syntax.reserve meter 4096
++      (* The thin holder is part of the existing4096-byte graph controller;
++         all arrays, summary records and three result refs are optional. *)
++      val closed_scopes=ref(NONE : closed_scope_data option)
+       val graph = new_recipe_graph NONE arities fuel [] true false count
+-        (fn _ => ()) (PrecheckedLayout definition_scope)
++        (fn _ => ()) (ScopedPrecheckedLayout(definition_scope,closed_scopes))
+       fun check_current () = case world of
+           SOME fence => V2World.check fence
+         | NONE => (current ();
+@@ -5346,6 +5501,11 @@ fun native_crc32_try meter (span as {len,...}) =
+          using atom IDs. This avoids retaining concatenated per-root keys;
+          the optional registry's allocation stays in charged scratch. *)
+       val registered = ref (dempty (list_compare Int.compare))
++      val arity_proofs=ref(NONE : arity_proof_owner option)
++      fun close_arities ()=retire_arity_proofs meter arity_proofs
++      (* This owner-local array remembers only a successful exact descriptor
++         proof for one global canonical type. Misses keep the authoritative
++         name/arity registry, including foreign same-name disagreements. *)
+       fun atom_id text = let
+         fun find a b = if a=b then NONE else let
+           val _ = V2Syntax.step meter ()
+@@ -5364,15 +5524,23 @@ fun native_crc32_try meter (span as {len,...}) =
+           case Vector.sub(types,i) of V2Syntax.Var _ => ()
+           | V2Syntax.Oper (thy,name,args) => let
+               val _ = V2Syntax.step meter ()
++              val cached=standard_arity_hooks () andalso
++                cached_arity_proof arity_proofs i=descriptor_id
++            in if cached then () else let
++              (* A peek has returned only an integer before this reserve,
++                 which may evict the owner. Reacquire only after success. *)
+               val _ = V2Syntax.reserve meter 224
+               val key = [descriptor_id,thy,name]
+-            in case Redblackmap.peek(!registered,key) of
+-                NONE => registered := dadd key (Vector.length args)
+-                  (!registered)
+-              | SOME n =>
+-                  (V2Syntax.release meter 224;
+-                   if n=Vector.length args then () else
+-                     raise Fail "foreign arity") end
++              val _ = case Redblackmap.peek(!registered,key) of
++                  NONE => registered := dadd key (Vector.length args)
++                    (!registered)
++                | SOME n =>
++                    (V2Syntax.release meter 224;
++                     if n=Vector.length args then () else
++                       raise Fail "foreign arity")
++            in if standard_arity_hooks () then
++                remember_arity_proof arity_proofs i descriptor_id else ()
++            end end
+       in app one ids end
+       datatype symbol_certificate = SymbolCertificate of unit ref * int
+       (* One successful live property per exact global node, not a second
+@@ -5389,8 +5557,11 @@ fun native_crc32_try meter (span as {len,...}) =
+       val symbol_generation = ref 0
+       val symbol_registration = ref
+         (NONE : (unit -> unit) option ref option)
++      fun clear_closed_scopes () =
++        V2Syntax.clear_closed_scopes meter closed_scopes
+       fun clear_symbols () =
+-        (symbols := NoSymbols; symbol_generation := 1;
++        (clear_closed_scopes();close_arities();
++         symbols := NoSymbols;symbol_generation := 1;
+          V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
+       val _ = if proposed=0 orelse
+         not (V2Syntax.optional_cells meter (proposed+4) 8) then () else let
+@@ -5403,6 +5574,16 @@ fun native_crc32_try meter (span as {len,...}) =
+             val _ = symbol_registration := SOME cell
+           in evictions := cell:: !evictions end
+           else clear_symbols () end
++      (* Reuse the existing optional owner's registration and lifetime. *)
++      fun allocate_scopes () =
++        if proposed=0 orelse !symbol_generation<>0 orelse
++          (case !symbols of NoSymbols=>true | _=>false) then ()
++        else V2Syntax.allocate_closed_scopes meter count closed_scopes
++      fun allocate_arities ()=Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn _=>
++          if !symbol_generation<>0 orelse proposed=0 orelse
++            (case !symbols of NoSymbols=>true | _=>false) then ()
++          else arity_proofs:=allocate_arity_proofs meter offset)
+       fun close_symbols () =
+         (clear_symbols ();
+          Option.app (fn cell => cell := NONE) (!symbol_registration);
+@@ -5722,11 +5903,14 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _=V2Syntax.release meter 1024
+             in Exn.release outcome end)
+       end
+-      val _ = check_current ()
+-    in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
+-        captured_binding=captured_binding,
+-        captured_binding_exact=captured_binding_exact,
+-        current=check_current,close=close_symbols,view=view,arena=arena}
++      val outcome=Exn.capture(fn()=>
++        (allocate_arities();allocate_scopes();check_current();
++         {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
++          captured_binding=captured_binding,
++          captured_binding_exact=captured_binding_exact,
++          current=check_current,close=close_symbols,view=view,arena=arena}))()
++    in case outcome of Exn.Res value=>value
++      | Exn.Exn error=>(ignore(Exn.capture close_symbols());Exn.reraise error)
+       end) end
+ 
+   (* Standalone callers retain the independent capture and the exact two

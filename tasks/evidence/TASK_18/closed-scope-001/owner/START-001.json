@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-10T16:50:38.415198+00:00",
+  "source": "SOURCE-002.json",
+  "command": {
+    "argv": [
+      "timeout",
+      "600",
+      "sh",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-closed-scope/.agent-files/closed-scope-001/RUN-FROZEN.sh"
+    ],
+    "cwd": "/tmp",
+    "env": {
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+    },
+    "expected_main": 486,
+    "expected_child": 4,
+    "stage": "/tmp/hh-delta-codec-test.cTGYmpDo"
+  }
+}

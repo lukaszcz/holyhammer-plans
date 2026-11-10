@@ -1,0 +1,20 @@
+{
+  "commit": "12ea8d3e6ad173dc48d6b442dbd4f8747e4aa832",
+  "D_sha256": "af66af0f6f643a0e52ed91731274370a2f1440a0c646147492a9415a1cb42069",
+  "repair.patch": "22777ce324a02d84f387529b58573eca15e9321e138eda727f571617749de402",
+  "scope-only.patch": "a26b7f3a0c46458d995be82b2e2f05884d6884eac4f50b03705b8a3a40ba7453",
+  "RESULT.json": "29f99fc93e06dbacc3479debe033ac140975d841dea20485e08ed9536351035b",
+  "owner/SOURCE-002.json": "9154884f32d7b9d92925c23f11ca7c5f48750db25b9de36d78c23de4d3941e3b",
+  "owner/codec-001.log": "4967b3c40a411c2be493df0fa01c238ba457fdb757ab468a96f1bd5bcbea0749",
+  "owner/EXIT-001.json": "be8b089a927abb90951691a62b374bbae52555d52f062ea3ea413ec32a15330c",
+  "PATHMAP.json": "4d82c382d47cb721a04ecd0da9c39f172dc7478d64581f1b30436159cdf936a1",
+  "consumed_readbacks": 27,
+  "actual_checks": 486,
+  "children": 4,
+  "primitive_exits": [
+    0,
+    0,
+    0
+  ],
+  "source_files": 6
+}
