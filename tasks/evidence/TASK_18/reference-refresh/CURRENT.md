@@ -1,16 +1,18 @@
 # TASK18 current status: IN PROGRESS
 
-Current source `12ca9fd0b9` privately integrates reviewed DB binding IDs and
-consumer migration ([core review](../binding-ids-core-001/REVIEW.md),
-[consumer review](../binding-ids-consumers-001/REVIEW.md)); both owned worktrees
-are removed. New runtime assertions remain unrun. Normal017 stops before DB
-compilation on three overlong packed-owner lines; formatting repair and review
-are in progress. Normal016 remains an observed-import refresh failure; the
-single import-only diagnostic did not reproduce it and proves no cause.
-Epoch006 remains the latest valid engineering result:484/512 latency,66/66
-reference. Every required gate remains open; historical entries below retain
-their original source/runtime scope. Four predecessor heap parents (60.4MB)
-are retained once in binding-ids-integration-001 before the affected rebuild.
+Current source `0d49ec88fa` privately integrates reviewed ranking/restore,
+DB identities and consumers ([core](../binding-ids-core-001/REVIEW.md),
+[consumers](../binding-ids-consumers-001/REVIEW.md)), and narrow fixture fixes.
+All16 DB identity assertions pass. Normal021 is running HH validation after
+normal020 hit the root-chosen900s functional timeout without an assertion
+failure. The unchanged suite now has the existing3600s functional allowance;
+performance limits remain unchanged. Earlier normal016 import failure and
+normal017/018/019 fixture failures remain retained. All owned implementation
+worktrees are removed. Prefix003 source/control review passes; native output
+binding and required public workflows remain pending. Epoch006 remains the
+latest valid engineering result:484/512 latency,66/66 reference. Four old heap
+parents are retained once (60.4MB); historical entries below keep their original
+source/runtime scope. No current task completion is claimed.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on

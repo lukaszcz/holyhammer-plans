@@ -1,0 +1,3 @@
+PASS — commit199ddfb73036f412f31dedf6714734d6d8f74ab0 vs42378ba2d55ef3797fab919c4085e2567862162b changes only the unsupported private setter call to public Thm.setCT "OtherCurrent"; exact patch/source pins verified.
+FinalThm public signature exports setCT:string→unit; implementation performs the same Context update for this fresh unsealed target, without Theory.new_theory/export effects. Captured historical-context relative-name assertions and subsequent Context.restore are byte-unchanged; no production source changes.
+No findings. Retained whole-file strict style EXIT0 verified; native assertions remain UNRUN pending root affected-core milestone, and normal018 compilefailure is not relabelled passed.

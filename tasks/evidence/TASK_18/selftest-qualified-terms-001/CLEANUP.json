@@ -1,0 +1,19 @@
+{
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-selftest-qualified-terms",
+  "removed_branch": "task18-selftest-qualified-terms",
+  "verified_head": "c0fd8f66896c844588e6ddc1d666dd04679e7551",
+  "integration_head": "0d49ec88fa",
+  "clean_before_removal": true,
+  "absent_after_removal": true,
+  "source_verification": "integrated selftest, final WT selftest and retained source byte hashes equal RESULT.json SHA256; repair.patch SHA256 verified",
+  "preserved": [
+    "source/src/holyhammer/selftest.sml",
+    "repair.patch",
+    "RESULT.json",
+    "HANDOFF.md",
+    "REVIEW.md",
+    "introduced-name-audit.txt"
+  ],
+  "native_stages_created": [],
+  "prefix003_untouched": true
+}

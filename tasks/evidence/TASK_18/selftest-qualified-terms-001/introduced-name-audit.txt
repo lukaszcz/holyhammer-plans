@@ -1,0 +1,16 @@
+@@ -10466,12 +10466,36 @@ fun test_hhDirectKnn () =
+@@ -13877,6 +13901,60 @@ fun test_hhMePo_loop_thresholds_and_goal_context () =
++fun test_hhMePo_sparse_relevance_oracle () =
++    val a = Type.mk_vartype "'a"
++    val types = [Type.bool, a, Type.mk_type ("fun", [a, a]),
++      Type.mk_type ("fun", [Type.bool, Type.bool])]
++        val x = Term.mk_var ("typed_x_" ^ Int.toString (seed mod 7), ty)
++        val f = Term.mk_var ("typed_f_" ^ Int.toString (seed mod 5),
++      in boolSyntax.mk_eq (Term.mk_comb (f, x), x) end
++             boolSyntax.mk_conj (proposition (i + seed),
++            ([], boolSyntax.T)]
++fun test_hhMePo_alias_recipe_oracle () =
++    val p = mk_var ("recipe_p",bool)
++    val q = mk_var ("recipe_q",bool)
++        (boolSyntax.mk_conj (p,q))
++    val goals = [([],p),([q],p),([],boolSyntax.T),([],p)]

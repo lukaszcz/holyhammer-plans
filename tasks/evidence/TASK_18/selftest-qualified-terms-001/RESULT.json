@@ -1,0 +1,38 @@
+{
+  "commit": "c0fd8f66896c844588e6ddc1d666dd04679e7551",
+  "seam": "3cd1896ca3b93e7a53c14ace7ea3e897b8e83da2",
+  "source_A": "089adcfdeb669153b66e529b93bc6bb7e80febeb",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-selftest-qualified-terms",
+  "changed_file": "src/holyhammer/selftest.sml",
+  "sha256": "ca8f6b220194631f3014fffcd0e296c48175586448f043c2588e2b6d4ce063bd",
+  "bytes": 1498039,
+  "patch_sha256": "fa477d22fc15e100a0044680d70deb86383f300b6555def9373005780901c074",
+  "checks": [
+    {
+      "command": [
+        "/home/lukasz/work/HOL/worktrees/holyhammer/tools/h4pedant/h4pedant",
+        "src/holyhammer"
+      ],
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-selftest-qualified-terms",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "3cd1896ca3b93e7a53c14ace7ea3e897b8e83da2",
+        "c0fd8f66896c844588e6ddc1d666dd04679e7551"
+      ],
+      "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-selftest-qualified-terms",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "native_executed": false,
+  "assertions_changed": false,
+  "bounded_audit": "added recipe functions since normal008; only these two unqualified mk_var/bool occurrences found"
+}
