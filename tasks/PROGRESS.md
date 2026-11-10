@@ -17,16 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): further cold/warm repairs independently
-  reviewed and merged privately as `ecb269e481`.
-  Full57 epoch004 is an audited valid failure:485/512 latency,66/66 reference.
-  Normal013 affected compile/fixtures/heap/REPL28/restart33 independently pass;
-  epoch005 completed INVALID:61/66 reference checks, all57 semantic validators.
-  Current M diagnostic is reviewed; its worktree was removed. Cold repairs
-  are reviewed: length426 checks, counter430; metered finding closed and
-  worktrees removed. Ranking allocation repair passed1154 applicable checks,
-  reviewed and merged as `aa4ba06229`; all new worktrees/stages removed.
-  Normal014 combined workflow is starting; no new engineering pass claimed.
+- TASK_18 — unblocked (in progress): candidate `aa4ba06229` reviewed; normal014
+  compile/fixtures/heap/REPL28/restart33 pass. All new worktrees/stages removed.
+  Last valid full57 epoch004 failed485/512 latency with66/66 reference;
+  epoch005 was INVALID (reference61/66). Reviewed cold/ranking repairs are
+  preparing epoch006; no current engineering acceptance claimed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

@@ -9,7 +9,9 @@ Current execution: TASK18 remains open. Full57 epoch004 is a valid latency
 failure (485/512, reference66/66); epoch005 is invalid (reference61/66).
 The current M diagnostic is reviewed in
 [evidence](evidence/TASK_18/coarse-ecb-001/ACTUAL-REVIEW.md). Restore and ranking
-repairs are in progress; passing focused tests does not satisfy the full gate.
+repairs are reviewed in candidate `aa4ba06229`; the combined normal014
+workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
+Epoch006 preparation is underway. These results do not satisfy the full gate.
 
 Milestone: M4. Depends on: TASK_17.
 
