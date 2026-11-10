@@ -1,15 +1,18 @@
 # TASK18 current status: IN PROGRESS
 
-Current source `9fe827a7bb` passes independently reviewed normal023
-functional closure ([review](../normal-workflow-023/REVIEW.md)): full core/HH,
-DB16, direct binding checks, originalREPL28 and publicrestart33. The original
-observed-import case now passes; no runtime cause for016 is claimed. All prior
-failures and fixture corrections remain retained. All owned implementation
-worktrees and closed test stages are removed; sole heap and raw logs remain.
-Prefix003 is executing the reviewed three build commands and unchanged zero
-restart. Epoch006 remains the latest valid engineering result:484/512 latency,
-66/66 reference. All new full57 gates remain required, unchanged. No current
-task completion is claimed; historical entries below keep their source scope.
+Current source `6161f91da0` passes reviewed normal024 public workflow28/33,
+focused MePo61 and exact fixed transfer128 oracle/resolve checks. Independent
+[repair](../mepo-scheduling-epochs-001/REVIEW.md) and
+[functional](../normal-workflow-024/REVIEW.md) reviews pass without findings.
+Epoch007 is retained INVALID: five native0 processes, validators0/0/0/0/2,
+52 unstarted; no512/66 gate acceptance. The repeatable transfer mismatch came
+from status-only dirtiness controlling requeue/purge behavior; separate epochs
+restore the generic algorithm's scheduling. The unchanged completed replay
+returns2 with analysis/complete hashes unchanged; independent
+[outcome audit](../engineering-57-001/RESULT-REVIEW007.md) closes.
+All owned worktrees/closed stages are removed. Shared prefix003 is unchanged
+and reviewed ready; preparing new008 controls. Latest valid006 remains a
+latency failure484/512 with66/66 reference. Every new gate remains required.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on

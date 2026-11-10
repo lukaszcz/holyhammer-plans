@@ -1,0 +1,63 @@
+{
+  "source_seam": "7b844c4e0d",
+  "A_revision": "9fe827a7bbf097bae3e86d7bbd0d9c4c458334c2",
+  "files": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/hhMePo.sml",
+      "sha256": "c66a8074fe1d77b8f6d4c4d86993914ac329f3c42047cc52d7fe1ac2efeed44a",
+      "bytes": 49998
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88",
+      "bytes": 4134
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/selftest.sml",
+      "sha256": "ca8f6b220194631f3014fffcd0e296c48175586448f043c2588e2b6d4ce063bd",
+      "bytes": 1498039
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/mepo-projection-test/run.sh",
+      "sha256": "c6baa1d7b4ca31c95dce28e47b61a7157d8e1e8996bb30d243a3ee4206052199",
+      "bytes": 3757
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/mepo-projection-test/selftest.sml",
+      "sha256": "149f53e7a420f5f32d87adffa272c33188009e9027aacda5e37d9344ecc84612",
+      "bytes": 14529
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770",
+      "bytes": 41352264
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "e759d0d881151e3fedb90f66a208f76ac9328ea4eb369efe53e4c439ff5a1b5b",
+      "bytes": 14757766
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959",
+      "bytes": 3343104
+    }
+  ],
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/.agent-files/mepo-scheduling-epochs-001/run-001.resources",
+    "timeout",
+    "--kill-after=5s",
+    "300",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs/src/holyhammer/mepo-projection-test/run.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "HH_MEPO_KEEP": "1"
+  },
+  "scope": "existingtwo-process MePo exactoracle workflow only; no timing/profile"
+}

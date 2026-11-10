@@ -1,0 +1,68 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+paired features retain exact legacy order/types on rich formulas ...         OK
+paired raw counts retain all occurrences and exact typed keys ...            OK
+monotone typed states retain reverse and absorbing matches ...               OK
+profiles share indices but retain all fact/alias payloads ...                OK
+alias recipes retain all bonus classes and exact tied ranking ...            OK
+unchanged relevance keeps score epochs and all aliases ...                   OK
+request scores compute each exact alias/bonus recipe once ...                OK
+threshold-only retries reuse the unchanged recipe score ...                  OK
+dirty relevance epochs preserve the original iterative kernel ...            OK
+actual typed shadow dependencies retain exact old ranking ...                OK
+rich typed/shadow profiles match the independent old scorer ...              OK
+empty profiles and nonpositive bounds retain old behavior ...                OK
+nonfinite intermediate weights retain the old finite-score guard ...         OK
+byte stamp wrap clears both mark arrays before epoch one ...                 OK
+more than two byte epoch cycles never revive stale marks ...                 OK
+independent epoch wraps preserve the other owner's live marks ...            OK
+MePo delayed typed trace: steps=9 parity=true actual=10
+name growth retains delayed typed relevance beyond hopeless purge ...        OK
+delayed typed aliases retain ties and request-local repeat order ...         OK
+MePo byte wrap trace: steps=271 parity=true actual=271 expected=271
+real ranking crosses byte wrap with old relevance intact ...                 OK
+only actual status changes advance real ranking epochs ...                   OK
+MePo paired projection and score recipe fixtures complete
+hhMePo keeps all Isabelle defaults in its fudge record ...                   OK
+hhMePo type variables match arbitrary instances ...                          OK
+hhMePo concrete type matching is structural ...                              OK
+hhMePo match_ptype ignores order in the I direction ...                      OK
+hhMePo match_ptype distinguishes the swap direction ...                      OK
+hhMePo match_ptype accepts a shorter instance list only ...                  OK
+hhMePo extracts polymorphic constant type arguments ...                      OK
+hhMePo adds one collision-free theory pseudo-constant ...                    OK
+hhMePo strips the complete formula skeleton ...                              OK
+hhMePo traverses restricted quantifier predicates and bodies ...             OK
+hhMePo skips set constants but traverses their arguments ...                 OK
+hhMePo records unapplied abstractions ...                                    OK
+hhMePo suppresses an equality RHS abstraction ...                            OK
+hhMePo raw frequency counts repeated function occurrences ...                OK
+hhMePo raw frequency counts repeated arguments ...                           OK
+hhMePo raw frequency retains conjunction ...                                 OK
+hhMePo raw frequency retains polymorphic equality ...                        OK
+hhMePo raw frequency counts each fact's theory once ...                      OK
+hhMePo frequency matching sums polymorphic instances ...                     OK
+hhMePo frequency matching keeps concrete instances distinct ...              OK
+hhMePo absent frequencies are total and zero ...                             OK
+hhMePo raw frequencies ignore binders and abs pseudo-constants ...           OK
+hhMePo relevant rarity weight is verbatim ...                                OK
+hhMePo irrelevant frequency and order curve is verbatim ...                  OK
+hhMePo applies free and chained multipliers in fact_weight ...               OK
+hhMePo uses fixed abstraction and theory weights ...                         OK
+hhMePo simp status shadows the local stature bonus ...                       OK
+hhMePo accepts all perfect and at most twelve imperfect facts ...            OK
+hhMePo purges only sub-0.001 hopeless facts at iteration five ...            OK
+hhMePo retries an empty first iteration at half threshold ...                OK
+hhMePo falls back from a constant-free goal to local facts ...               OK
+hhMePo adds assumptions to the goal and chained tables ...                   OK
+hhMePo invalidates cached weights for newly relevant constants ...           OK
+hhMePo keeps duplicate-thmid candidate payloads distinct ...                 OK
+hhMePo full loop reaches iteration-five hopeless purging ...                 OK
+hhMePo optimized scorer preserves empty and nonpositive bounds ...           OK
+hhMePo optimized scorer matches literal iteration on fixtures ...            OK
+hhMePo context restriction preserves requested pool order ...                OK
+hhMePo sparse relevance matches original typed loop exactly ...              OK
+hhMePo exact alias recipes preserve bonuses/ties/request freshness ...       OK
+hhMePo inserts set and arity-extensionality facts at index 45 ...            OK
+Retained MePo stage: /tmp/hh-mepo-projection.O1x7XRy6

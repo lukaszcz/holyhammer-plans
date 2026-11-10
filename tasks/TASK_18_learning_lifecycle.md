@@ -14,14 +14,17 @@ workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
 Epoch006 is an independently audited valid failure:484/512 latency and66/66
 reference checks ([review](evidence/TASK_18/engineering-57-001/RESULT-REVIEW006.md)).
 A further source repair is required; these results do not satisfy the full gate.
-Current candidate `9fe827a7bb` passes independently reviewed normal023
-functional closure ([review](evidence/TASK_18/normal-workflow-023/REVIEW.md)):
-full core/HH, DB16, direct bindings, originalREPL28 and publicrestart33.
-The original observed-import case passes; normal016's machine cause remains
-unproved. Earlier failures and all fixture corrections remain retained.
-All owned implementation worktrees and closed test stages are removed.
-Shared timing prefix003 is building. Every new full57 latency/reference gate
-remains required; no performance limit changed and TASK18 remains open.
+Current candidate `6161f91da0` passes reviewed normal024 functional closure
+([review](evidence/TASK_18/normal-workflow-024/REVIEW.md)). Its MePo repair
+separates scheduling from score epochs, with61 focused checks and exact
+128-name parity for the failed transfer case
+([repair review](evidence/TASK_18/mepo-scheduling-epochs-001/REVIEW.md)).
+Epoch007 remains INVALID: transfer ranking mismatches at slot04 stopped the
+cohort after5 processes;52 slots never started and no latency gate is accepted
+([outcome](evidence/TASK_18/engineering-57-001/RESULT-REVIEW007.md)).
+All prior failures remain retained. Worktrees and closed stages are removed.
+Prefix003 is unchanged and qualified; epoch008 preparation reuses it.
+Every new full57 latency/reference gate remains required. TASK18 is open.
 
 Milestone: M4. Depends on: TASK_17.
 

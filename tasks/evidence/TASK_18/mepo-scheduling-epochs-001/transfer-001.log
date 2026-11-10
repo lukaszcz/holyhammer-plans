@@ -1,0 +1,152 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(lim) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Theory.callhooks: Hook ThmSetData.onload.grammar failed on event TheoryLoaded(sigma_algebra) with problem GrammarError "Attempt to have differently associated infixes (RIGHT and LEFT) at same level(250)">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''a">>
+<<HOL warning: Type.mk_vartype: non-standard syntax: "''b">>
+<<HOL warning: type_grammar.new_abbreviation: Replacing old mapping from set to α basis_emit$set>>
+<<HOL message: Created theory "ReferenceContext">>
+TRANSFER_RANK transferTheory.right_unique_EQ
+TRANSFER_RANK transferTheory.right_unique_def
+TRANSFER_RANK transferTheory.bi_unique_def
+TRANSFER_RANK transferTheory.left_unique_EQ
+TRANSFER_RANK transferTheory.bi_unique_EQ
+TRANSFER_RANK transferTheory.left_unique_def
+TRANSFER_RANK transferTheory.bi_unique_implied
+TRANSFER_RANK transferTheory.bitotal_EQ
+TRANSFER_RANK transferTheory.eq_equalityp
+TRANSFER_RANK transferTheory.total_EQ
+TRANSFER_RANK transferTheory.OPTREL_left_unique
+TRANSFER_RANK transferTheory.surj_EQ
+TRANSFER_RANK transferTheory.OPTREL_right_unique
+TRANSFER_RANK transferTheory.LIST_REL_left_unique
+TRANSFER_RANK transferTheory.equalityp_def
+TRANSFER_RANK transferTheory.LIST_REL_right_unique
+TRANSFER_RANK transferTheory.ALL_DISTINCT_rule
+TRANSFER_RANK transferTheory.total_def
+TRANSFER_RANK transferTheory.total_total_sets
+TRANSFER_RANK transferTheory.surj_def
+TRANSFER_RANK transferTheory.surj_eqeq
+TRANSFER_RANK transferTheory.surj_sets
+TRANSFER_RANK transferTheory.OPTREL_surj
+TRANSFER_RANK transferTheory.OPTREL_total
+TRANSFER_RANK transferTheory.LIST_REL_surj
+TRANSFER_RANK transferTheory.LIST_REL_total
+TRANSFER_RANK transferTheory.FUN_REL_def
+TRANSFER_RANK transferTheory.equalityp_LIST_REL
+TRANSFER_RANK transferTheory.equalityp_OPTREL
+TRANSFER_RANK transferTheory.bitotal_def
+TRANSFER_RANK transferTheory.bitotal_implied
+TRANSFER_RANK transferTheory.COND_rule
+TRANSFER_RANK optionTheory.OPTREL_eq
+TRANSFER_RANK listTheory.LIST_REL_eq
+TRANSFER_RANK quotientTheory.FUN_REL_EQ
+TRANSFER_RANK transferTheory.EXISTS_bitotal
+TRANSFER_RANK transferTheory.ALL_IFF
+TRANSFER_RANK transferTheory.EXISTS_total_iff_imp
+TRANSFER_RANK transferTheory.EXISTS_total_imp_imp
+TRANSFER_RANK transferTheory.ALL_surj_iff_imp
+TRANSFER_RANK transferTheory.ALL_surj_imp_imp
+TRANSFER_RANK quotientTheory.FUN_REL_IMP
+TRANSFER_RANK quotientTheory.FUN_REL
+TRANSFER_RANK transferTheory.EQ_bi_unique
+TRANSFER_RANK quotientTheory.EXISTS_REGULAR
+TRANSFER_RANK boolTheory.IN_DEF
+TRANSFER_RANK boolTheory.EQ_EXT
+TRANSFER_RANK pred_setTheory.SPECIFICATION
+TRANSFER_RANK pred_setTheory.GSPECIFICATION
+TRANSFER_RANK quotientTheory.FORALL_REGULAR
+TRANSFER_RANK transferTheory.ALL_total_iff_cimp
+TRANSFER_RANK transferTheory.ALL_total_cimp_cimp
+TRANSFER_RANK transferTheory.EXISTS_surj_iff_cimp
+TRANSFER_RANK transferTheory.EXISTS_surj_cimp_cimp
+TRANSFER_RANK finite_setTheory.surjfns
+TRANSFER_RANK transferTheory.EXISTS_IFF_RRANGE
+TRANSFER_RANK transferTheory.equalityp_FUN_REL
+TRANSFER_RANK transferTheory.LET_rule
+TRANSFER_RANK quotientTheory.LEFT_RES_EXISTS_REGULAR
+TRANSFER_RANK quotientTheory.RIGHT_RES_EXISTS_REGULAR
+TRANSFER_RANK quotientTheory.RES_EXISTS_REGULAR
+TRANSFER_RANK transferTheory.cimp_disj
+TRANSFER_RANK transferTheory.cimp_imp
+TRANSFER_RANK transferTheory.option_CASE_CONG
+TRANSFER_RANK transferTheory.list_CASE_CONG
+TRANSFER_RANK transferTheory.EXISTS_IFF_RDOM
+TRANSFER_RANK transferTheory.FOLDL_rule
+TRANSFER_RANK transferTheory.FOLDR_rule
+TRANSFER_RANK transferTheory.eq_imp
+TRANSFER_RANK transferTheory.imp_conj
+TRANSFER_RANK transferTheory.imp_disj
+TRANSFER_RANK transferTheory.OPTION_BIND_rule
+TRANSFER_RANK transferTheory.ALL_total_RRANGE
+TRANSFER_RANK transferTheory.ALL_total_iff_imp_RRANGE
+TRANSFER_RANK transferTheory.ALL_surj_RDOM
+TRANSFER_RANK quotientTheory.LEFT_RES_FORALL_REGULAR
+TRANSFER_RANK quotientTheory.RES_FORALL_REGULAR
+TRANSFER_RANK quotientTheory.RIGHT_RES_FORALL_REGULAR
+TRANSFER_RANK transferTheory.OPTREL_MAP
+TRANSFER_RANK transferTheory.equalityp_PAIR_REL
+TRANSFER_RANK relationTheory.RRANGE
+TRANSFER_RANK transferTheory.MAP_rule
+TRANSFER_RANK finite_setTheory.MAP_relates
+TRANSFER_RANK relationTheory.RDOM_DEF
+TRANSFER_RANK listTheory.ALL_DISTINCT_MAP
+TRANSFER_RANK transferTheory.pair_CASE_CONG
+TRANSFER_RANK transferTheory.CONS_rule
+TRANSFER_RANK finite_setTheory.left_unique_rel_set
+TRANSFER_RANK listTheory.CONS_11
+TRANSFER_RANK listTheory.CONS_ACYCLIC
+TRANSFER_RANK finite_setTheory.rel_setEQ
+TRANSFER_RANK finite_setTheory.equalityp_relset
+TRANSFER_RANK finite_setTheory.right_unique_rel_set
+TRANSFER_RANK finite_setTheory.rel_set_def
+TRANSFER_RANK listTheory.NOT_EQ_LIST
+TRANSFER_RANK listTheory.EQ_LIST
+TRANSFER_RANK listTheory.list_11
+TRANSFER_RANK listTheory.LIST_NOT_EQ
+TRANSFER_RANK listTheory.LIST_REL_cons_I
+TRANSFER_RANK rich_listTheory.ALL_DISTINCT_SWAP
+TRANSFER_RANK transferTheory.FST_CORRECT
+TRANSFER_RANK transferTheory.SND_CORRECT
+TRANSFER_RANK listTheory.LIST_EQ_MAP_PAIR
+TRANSFER_RANK rich_listTheory.FOLDR_FOLDL
+TRANSFER_RANK finite_setTheory.RSUBSET_rel_set
+TRANSFER_RANK finite_setTheory.rel_set_RSUBSET
+TRANSFER_RANK rich_listTheory.COMM_MONOID_FOLDR
+TRANSFER_RANK rich_listTheory.COMM_MONOID_FOLDL
+TRANSFER_RANK listTheory.FOLDL_EQ_FOLDR
+TRANSFER_RANK transferTheory.COMMA_CORRECT
+TRANSFER_RANK transferTheory.SOME_rule
+TRANSFER_RANK transferTheory.TL_rule
+TRANSFER_RANK optionTheory.option_case_SOME_ID
+TRANSFER_RANK optionTheory.SOME_11
+TRANSFER_RANK optionTheory.OPTION_MAP_EQ_SOME
+TRANSFER_RANK optionTheory.OPTION_MAP_CONG
+TRANSFER_RANK optionTheory.OPTREL_CONG
+TRANSFER_RANK optionTheory.OPTREL_SOME
+TRANSFER_RANK optionTheory.OPTION_BIND_SOME
+TRANSFER_RANK optionTheory.OPTION_BIND_cong
+TRANSFER_RANK listTheory.MAP_TL
+TRANSFER_RANK listTheory.TL
+TRANSFER_RANK listTheory.UNZIP_MAP
+TRANSFER_RANK finite_setTheory.LIST_TO_SET_rel_set
+TRANSFER_RANK finite_setTheory.LIST_TO_SET_transfer
+TRANSFER_RANK listTheory.mem_exists_set
+TRANSFER_RANK listTheory.MAP_CONG
+TRANSFER_RANK listTheory.MAP_EQ_f
+fixed transfer public128 ranking matches frozen semantic oracle ...          OK
+Retained transfer stage: /tmp/hh-mepo-transfer.yr2OpYrG

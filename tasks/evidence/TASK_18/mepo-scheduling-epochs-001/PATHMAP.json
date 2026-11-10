@@ -1,0 +1,207 @@
+{
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-scheduling-epochs",
+  "branch": "task18-mepo-scheduling-epochs",
+  "owned_stages": [
+    "/tmp/hh-mepo-projection.O1x7XRy6",
+    "/tmp/hh-mepo-transfer.yr2OpYrG"
+  ],
+  "stage_roots": {
+    "projection": "/tmp/hh-mepo-projection.O1x7XRy6",
+    "transfer": "/tmp/hh-mepo-transfer.yr2OpYrG"
+  },
+  "files": [
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/hhMePo.sig",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/hhMePo.sig",
+        "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88",
+        "bytes": 4134
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/hhMePo.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/hhMePo.sml",
+        "sha256": "cb2e6f22d27b91d0b7d511c9b70263098b9bc37b874f25f029981e5b598aa24c",
+        "bytes": 50561
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/ProjectionChecks.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/ProjectionChecks.sml",
+        "sha256": "149f53e7a420f5f32d87adffa272c33188009e9027aacda5e37d9344ecc84612",
+        "bytes": 14529
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/selftest.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/selftest.sml",
+        "sha256": "97bfbeaf0b828afa760d08dbea4701aab11e0c7949c0c83da1e7aedfd16ccaef",
+        "bytes": 20967
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/Holmakefile",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/Holmakefile",
+        "sha256": "7116979b2a94b0a10e0e9421b88903f55463b7934f0a501e82d5661779be5ca6",
+        "bytes": 153
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/hhMePo.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/hhMePo.ui",
+        "sha256": "8393e45733f98b21588413ed556e8778dfeaa782d1f3c68547580f3a42e18046",
+        "bytes": 239
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/hhMePo.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/hhMePo.uo",
+        "sha256": "03ad45eb8d5b6af71bd6f12e0446b11fdd9b0a1524f650822ee642826494dfe5",
+        "bytes": 429
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/ProjectionChecks.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/ProjectionChecks.ui",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/ProjectionChecks.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/ProjectionChecks.uo",
+        "sha256": "ca074fcbd111a24a038acb534bf882316136dc048ff7287d5e9ac51555ffd129",
+        "bytes": 377
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/selftest.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/selftest.ui",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-projection.O1x7XRy6/.hol/objs/selftest.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/projection/.hol/objs/selftest.uo",
+        "sha256": "d9d220fd22cd94d61ea9bb0f5441d423ad7a14ca40ee8e24cf30046cefe6ee49",
+        "bytes": 409
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/hhMePo.sig",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/hhMePo.sig",
+        "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88",
+        "bytes": 4134
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/hhMePo.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/hhMePo.sml",
+        "sha256": "c66a8074fe1d77b8f6d4c4d86993914ac329f3c42047cc52d7fe1ac2efeed44a",
+        "bytes": 49998
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/holyHammer.sig",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/holyHammer.sig",
+        "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e",
+        "bytes": 5231
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/holyHammer.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/holyHammer.sml",
+        "sha256": "3bd218d0fb593fa3c5dd18a316aba496f0874de3bea24ad2576b0e37a72379d4",
+        "bytes": 64708
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/selftest.sml",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/selftest.sml",
+        "sha256": "b899d2bce24efbf4bcd3424641e985882f2fec4db228b8e24179f9bf87a0bf94",
+        "bytes": 2045
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/expected.txt",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/expected.txt",
+        "sha256": "785eed19c0d4e517db2072f334a8155717473d45a90c7c52b2765bf101059ca6",
+        "bytes": 3675
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/Holmakefile",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/Holmakefile",
+        "sha256": "1ac85d906d9ad0d4727d5605e183b0b07c6066be3db0c35fd186079307880f1a",
+        "bytes": 161
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/hhMePo.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/hhMePo.ui",
+        "sha256": "e08503243b1aba780c9415bd5a6bc1e41dd3cfd6a4495f5a506495ef9dd58afa",
+        "bytes": 235
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/hhMePo.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/hhMePo.uo",
+        "sha256": "79a79329f81dd4700e9193607e259c01079f1f9bd7b0247b68ea4b0559e8e9b9",
+        "bytes": 423
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/holyHammer.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/holyHammer.ui",
+        "sha256": "061b2b752ca5947a8b38c292036b86a311267468797dd0f0a4004453ce94b98a",
+        "bytes": 414
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/holyHammer.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/holyHammer.uo",
+        "sha256": "bbc4be3e98671ee3e9bbd16f4ed4f25f8e2900e584ed89be5ec6c10054d3844a",
+        "bytes": 1332
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/selftest.ui",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/selftest.ui",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": "/tmp/hh-mepo-transfer.yr2OpYrG/.hol/objs/selftest.uo",
+      "retained": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mepo-scheduling-epochs-001/fixtures/transfer/.hol/objs/selftest.uo",
+        "sha256": "5b0b1f97c4be74274b56317e2196cb0d707c5c187a4c49938655eaf3cb3efa72",
+        "bytes": 336
+      }
+    }
+  ],
+  "shared_runtime_copied": false
+}

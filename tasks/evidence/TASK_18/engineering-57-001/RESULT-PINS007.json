@@ -1,0 +1,62 @@
+{
+  "status": "INVALID",
+  "latency_acceptance": false,
+  "reference_validity_acceptance": false,
+  "native_exits": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "validator_exits": [
+    0,
+    0,
+    0,
+    0,
+    2
+  ],
+  "unstarted_slots": 52,
+  "files": {
+    ".agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-007/RUN-EXIT.json": {
+      "bytes": 406,
+      "sha256": "4cc605fbe04cfc1319664ce44205258f454f9fc4f21f2df073dafedc44a614ae"
+    },
+    ".agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-007/FULL57-COMPLETED-VERIFY.json": {
+      "bytes": 882,
+      "sha256": "18a8d7c81dc3a5c61c9cd60de5081fbb6dea5bfc8e56bbbf3f0d17ad0a2fc955"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/analysis.json": {
+      "bytes": 131242,
+      "sha256": "afd512f7c075a0721e657a41d05033641afb2bb6b18f16c4b62371326e59e9fc"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/complete.json": {
+      "bytes": 3440,
+      "sha256": "1f301fbcadef96732ab6da6e063867481fe3edb2b090d4cd4c10f1589738c9d7"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/execution.json": {
+      "bytes": 82,
+      "sha256": "d549eb9e8e992cb218322fc63cc91ef7eb0c5362272e4d80d41e136fd8c53b48"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/manifest.json": {
+      "bytes": 1004265,
+      "sha256": "024c2337240271779e842f67c23a673304da6f9843a28ce7038e31b70261008d"
+    },
+    ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RESULT-AUDIT007.json": {
+      "bytes": 2300,
+      "sha256": "511041cb22c5c523c3057475240539786e5ec2e2997c5423c7634eb3790d813b"
+    },
+    ".agent-files/tasks/evidence/TASK_18/engineering-57-001/MISMATCH-REVIEW007.md": {
+      "bytes": 3223,
+      "sha256": "3ccd78a7581caf7293e09eede1c91301a51a0ee907804799eb678c89713ec769"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/rows/slot-04.json": {
+      "bytes": 7627,
+      "sha256": "62357c5ba08560bdd25fbd0df8291436705388241ee10bc34a1c74cee96f3829"
+    },
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-007/rows/slot-04.log": {
+      "bytes": 575713,
+      "sha256": "f498b7c66a3ae4c2bd09a9179912724e3a6702655ea22bd86f3c3d888883d29d"
+    }
+  }
+}
