@@ -1,25 +1,24 @@
 # TASK18 current status: IN PROGRESS
 
-Current integrated/measured source is `6faf2626b3`. M011 original semantics
-pass165events/160rankings/fullM, with actual metadata confirming privateNBData
-and MePo loaded by H and NBData using privateD/NB. PackedDense admitted178123
-slots with2330595 scratch bytes available, but symbols/arity/scope each report
-one shared eviction; arity hits13718/misses702811 and scope reuse29007 show
-little retained cache use. Aggregates do not timestamp the eviction or isolate
-latency causes. Batch still admitted1/core8551/updates9886402. [Actual audit](../restore-cache-use-011/ACTUAL-REVIEW.md)
-retains45 counters,11 spans and bounded160warm records. Restore10.537431s/
-rank.257992s/post10.796725s/driver15.813261s remain insufficient. Prepare3.518323s
-and checkedrows2.618240s remain; replay.909723s. Child spans nest in parent,
-with GC moving between spans; no exclusive or causal claim is made.
+Current measured source is `0c5adcf182`. M012 passes original165events/
+160rankings/fullM, with actual metadata confirming privateNBData/MePo routing.
+Byte symbols admitted1/marks peak10543; Sparse49152 slots, queries1004544,
+hits54556/reused2395971; arity710656hits/5873misses. No shared cache eviction.
+Batch1/core8551/updates9886402. [Actual audit](../restore-cache-use-012/ACTUAL-REVIEW.md)
+retains47 counters,11 spans and bounded160warm records. Restore8.987639s/
+rank.405398s/post9.394326s/driver14.346299s remain insufficient. Prepare3.459784s,
+checkedrows1.716210s/replay.836529s/outer6.677688s leave2.309595s outsideD.
+Inclusive spans and bundled changes do not establish a causal saving.
 
-Warm transfer/HolSmt p9534.479/50.084ms are single instrumented M observations,
-not performance acceptance. M010's restore9.519838s and formal011's valid
-FAIL470/512latency,66/66reference/all57semantics remain unchanged evidence.
-Required final workflow/full gate stay open; no unchanged cohort retry or
-TASK19 work. Thirty-four source/metadata paths and12 unwrapped preimages are
-retained before only the owned M011 /tmp stage was removed. Sole raw/state/exe
-remain once. Fact-map51, Unit6 and Packed17 functional evidence are scoped
-components, not another full-main result. Earlier failures stay preserved.
+Warm transfer/HolSmt p9534.518/57.756ms are instrumented M diagnostics,
+not performance acceptance. Integral round0 has544.071ms maximum; no GC cause
+claimed. Formal011 stays validFAIL470/512latency+66/66reference/all57semantics.
+Codec integration001 failed after271main+save3/restart3 on a missing byte-hit
+stage observer; product freshness fence remains and corrected coverage is
+pending. Required final workflow/full gate stay open, STOP beforeTASK19.
+Thirty-four source/metadata paths and12 exact preimages were retained before
+only M012's owned/tmp stage was removed; sole raw/state/exe remain once.
+Earlier failures and component evidence retain their original scopes.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.

@@ -1,0 +1,101 @@
+{
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/SOURCE.json": "9c88eaabef566cf6e2d5485621cf921837eb702d42477a011d8d3932e9d0a633",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/commands.json": "dbf5d60cee709a04a017bfd773d2dbc980892e91636ea9d9255091284e7e4e04",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/SEMANTICS.json": "e68e60cbef3253a1ebb4d32dcd4bb2f1b5ae57d9d337889076ff4fea95acd5d2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/verify.log": "7b52ca9530593bdcb516d3c666d0b7873af2305e6e2468f780107d0fc18fafd6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/DEPENDENCY-CHECK.json": "8dd2bc30605c06b821a66dee07a8c9a7003dc16443d79f09c98b2ccc3e1c0277",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/IMAGES.json": "c1db0ef1766341b27674228b63b59592c4c30e8204598a52c90b87126e4fad02",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/metadata.exit.json": "ae7b2e1a3aaf6476f6d7940715ebf1c8a4e437501ea2a917fdab23ac6f0d56f3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/metadata.started.json": "0bfced2b73aed1f04612c19ec02229d7a08e32bdc0fddf0917f5e05c8f38a087",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/metadata.resources": "babb712bc9ddd29b05a0524ca67406514c226ae0715fa66001be6f5745977c72",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/build-state.exit.json": "3a06913bea76e962045ef168ad60a260ffde01b88c3c12dedcca1dadd3c04658",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/build-state.started.json": "8edb0d72be3e6e0447879880d559ee72882bf6b495ef6f4107275dba48cc0b5b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/build-state.resources": "a91ce2c80e17114c03efa479bcffea9246de6bbf1d67c2cc713fde0c682599db",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/export-image.exit.json": "5a228c7f4bdae34477ce8f998d0d07960653c8076a9d69c7c42b23088736d8f3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/export-image.started.json": "8dda51406c4eb2d0b704d784210ca9d21c24fb201861d7c06e75b614b7a1255c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/export-image.resources": "a31b2e8a8343c37d1ef8771e1fe20cd44bb8aaf84851b977cd0f8edd35bfece8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/M-diagnostic.exit.json": "e7f201ccc4449413ef4eae792e244ee0c5ccb6373ed3a58e2435060255b7fa59",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/M-diagnostic.started.json": "5b5b61cd8d26101aa0a7550ca497eded616e7f7a52d244eda60f6e1ad4ce6788",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/M-diagnostic.resources": "ec9af67fb679d3712e9a11c862809ecdf58aab280cc9f40bf72ee5e8365583b2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/verify.exit.json": "335774ab21d23088704ab9f1a4b2df0f5bb1b5251970cc1db3b9966e351667c8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/verify.started.json": "409870a52d02ca4314ace868309ce1eb789b8ef57600311adc616e64221343ff",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/verify.resources": "54fbdb0f2986d8041f7adeddd1df88da9cc3bcb5a3e713647cdc7a0547610f83",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-012/PATHMAP.json": "c3177ecb83c0b170068105e512cc8d5521707aa669655926758b598b6b76ce03"
+  },
+  "phases": {
+    "metadata": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 6827935741443920,
+      "max_rss_kib": 726772,
+      "user_seconds": "0.6899759999999999",
+      "system_seconds": "0.209032",
+      "finished_ns": 6827937524588501
+    },
+    "build-state": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 6827945706901481,
+      "max_rss_kib": 4371152,
+      "user_seconds": "16.03871",
+      "system_seconds": "2.83887",
+      "finished_ns": 6827966108219695
+    },
+    "export-image": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 6827972890570158,
+      "max_rss_kib": 393116,
+      "user_seconds": "1.094618",
+      "system_seconds": "0.37527",
+      "finished_ns": 6827975732475167
+    },
+    "M-diagnostic": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 6827984838862170,
+      "max_rss_kib": 4653488,
+      "user_seconds": "73.541489",
+      "system_seconds": "5.0336",
+      "finished_ns": 6828076940694139
+    },
+    "verify": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 6828155978108372,
+      "max_rss_kib": 1357136,
+      "user_seconds": "0.620688",
+      "system_seconds": "0.592702",
+      "finished_ns": 6828157215679407
+    }
+  },
+  "full_raw_sha256_from_original_verifier": "23090b42cdaffc799d3624813659a5565e61aa0ddf7bbac0f81100c114632273",
+  "source_postcheck_count": 24,
+  "metadata_edges_actually_verified": {
+    "holyHammer": {
+      "sha256": "f68f3171f891f1def3dec321adc9518e7f2e1a63b054710280ed59386e6b6bd7",
+      "private_dependencies": [
+        "hhNBData",
+        "hhMePo"
+      ]
+    },
+    "hhNBData": {
+      "sha256": "d7ee1bdaf03d8cc879f813fcb00a9f845a098706b916104f9c77de153ae5b4ea",
+      "private_dependencies": [
+        "hhLearnDelta",
+        "hhNB"
+      ]
+    }
+  }
+}

@@ -17,11 +17,12 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): integrated/measured source `6faf2626b3`;
-  M011 passes165events/160rankings/fullM. PackedDense admitted then shared
-  cache eviction observed; restore10.537s/driver15.813s remain insufficient.
-  Warm transfer/HolSmt p9534.479/50.084ms is diagnostic only. Formal011 stays
-  valid FAIL470/512latency,66/66reference/all57semantics. Open; STOP before19.
+- TASK_18 — unblocked (in progress): measured source `0c5adcf182`;
+  M012 passes165events/160rankings/fullM. Byte marks10543 and Sparse49152
+  slots retain caches without eviction; restore8.988s/driver14.346s still
+  insufficient. Warm transfer/HolSmt p9534.518/57.756ms is diagnostic only.
+  Codec001 fails after271+6 on missing byte-hit test observer; fix pending.
+  Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -34,9 +35,9 @@
 
 ## 2. Next unblocked task
 
-TASK18: use M011's measured cache-lifetime/remaining-cost evidence for bounded
-reviewed repairs, then exercise final affected workflow and all512latency/
-66reference/semantic gates. No unchanged cohort retry or causal GC claim.
+TASK18: resolve the codec observer coverage and measured remaining restore
+costs through bounded reviewed repairs, then final affected workflow and all
+512latency/66reference/semantic gates. No unchanged cohort retry/GC cause claim.
 Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log
