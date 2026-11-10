@@ -1,0 +1,31 @@
+{
+  "head": "0c5adcf182d158659a5592bd934a36ad86ea812e",
+  "parent": "e694b99302df5ef753f8c5aefdb5a0700dc795ec",
+  "review": "375d5f21f1d30c093e69c1cfa48bf9bbb1e6cc1c9015b87c7c69acf8469c032e",
+  "tested_commit": "7bb58dad89d684ac63dd4acefbb83feca1d3c2ac",
+  "component_source": [
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-fixture.sml",
+      "sha256": "67d3d2c1476df51c9d92c4e7eb709ef38b8ee2d6e6896e8ea0b6d32f500c11a7",
+      "component_exact": true
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-inject.py",
+      "sha256": "a0619051dc507e1fed008aa3c60b634047f5578f93704ece0c0df00c14966995",
+      "component_exact": true
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-selftest.sml",
+      "sha256": "bba4dac59d9c613daf98474a4a6329cc8327fc9b0a7240d148d7a39ec3fe45e4",
+      "component_exact": true
+    }
+  ],
+  "D_symbol_region_exact": true,
+  "D_symbol_region_sha256": "78b3a611932f331e27785893669d31e7f7a32cb92571f6eb29b081939c0269b3",
+  "D_integrated_sha256": "f392de239b4cfbce8049a01669a4f6e9f0895a8aa26d1fd552afb36cb20117ad",
+  "runner_exact_parent_plus_reviewed_hook": true,
+  "runner_git_mode": "100755",
+  "diff_check": 0,
+  "whole_D_equals_test_component": false,
+  "combined_full_codec_pending": true
+}

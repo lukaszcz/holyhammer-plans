@@ -1,0 +1,20 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.8eONkCPR/hhLearnDelta.sml:13331: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.8eONkCPR/hhLearnDelta.sml:13343: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.8eONkCPR/hhLearnDelta.sml:16761: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.8eONkCPR/hhLearnDelta.sml:16764: warning: (before) has infix status but was not preceded by op.
+<<HOL message: Created theory "task17_codec_fixture">>
+symbol certificates: exact64 fill and ordinary miss debits ...               OK
+symbol certificates: fee eviction never double releases ...                  OK
+symbol certificates: unpublished Fail and Interrupt roll back ...            OK
+symbol certificates: deferred IRQ keeps published fee ...                    OK
+symbol certificates: current fence remains exact ...                         OK
+symbol bytes: exact fees, shared neutral and literal kernel work ...         OK
+symbol bytes: arbitrary Standalone and custom hooks stay literal ...         OK
+symbol bytes: required eviction retires marks and refunds once ...           OK
+symbol bytes: IRQ, stale namespace and cleared owner publication ...         OK
+symbol bytes: public restore and bytes match literal certificates ...        OK

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "commit": "7bb58dad89d684ac63dd4acefbb83feca1d3c2ac",
+  "base": "92d569ebcee2c5eb8c8925e8e19b8cff219a750c",
+  "primitive_exit": 0,
+  "wall_seconds": 10.309319972991943,
+  "max_rss_kib": 747912,
+  "actual_assertions": 10,
+  "existing_assertions": 5,
+  "new_assertions": 5,
+  "full_codec_added_assertions": 5,
+  "full_codec_executed": false,
+  "labels": [
+    "symbol certificates: exact64 fill and ordinary miss debits ...               OK",
+    "symbol certificates: fee eviction never double releases ...                  OK",
+    "symbol certificates: unpublished Fail and Interrupt roll back ...            OK",
+    "symbol certificates: deferred IRQ keeps published fee ...                    OK",
+    "symbol certificates: current fence remains exact ...                         OK",
+    "symbol bytes: exact fees, shared neutral and literal kernel work ...         OK",
+    "symbol bytes: arbitrary Standalone and custom hooks stay literal ...         OK",
+    "symbol bytes: required eviction retires marks and refunds once ...           OK",
+    "symbol bytes: IRQ, stale namespace and cleared owner publication ...         OK",
+    "symbol bytes: public restore and bytes match literal certificates ...        OK"
+  ],
+  "pins": {
+    "SOURCE-PRETEST.json": "5cd820c23165dc8ffac92e5d33b12765c2105a58574ca9e7e0192f32ae9004a6",
+    "COMMAND.json": "8d1408bf8203fdbbe5721b3782c8821993abf3bc4f6a7f8bdef5a963ecab9b73",
+    "RUN-FOCUSED.sh": "99e5cdd06d759ca36b80ef08b0c4d54a775f7b332aa2735ad9eb31cd9b9b227d",
+    "START.json": "83bc04cc8fb3eb4120bf99620b47310fb0834a5b328a64738061b8260fd6aa5e",
+    "EXIT.json": "c61439b54f3ca0c88533a2b3f47b7cfa5ad498116600813f2a47212c724c2a80",
+    "native.log": "e4d6c1eb608f33a9ad445eebfa52e35814f326e4b15402a2d063fc9120ba918e",
+    "resources.txt": "a8125a1e6af1d2b64f9e2af9014ad7fb7d5624b26ac3ae5fb029594e06280fd7"
+  },
+  "postrun_declared_inputs": 17,
+  "all_match": true,
+  "retained_mappings": 27,
+  "performance_acceptance": false,
+  "module_route": "selftest.uo declares private hhLearnDelta/hhAuthority/hhNB/hhNBData, arithmeticTheory; descriptors retained"
+}

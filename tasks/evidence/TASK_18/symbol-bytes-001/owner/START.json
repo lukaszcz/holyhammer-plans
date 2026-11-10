@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-10T23:19:15.210212+00:00",
+  "argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-bytes/.agent-files/symbol-bytes-001/resources.txt",
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "180s",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-bytes/.agent-files/symbol-bytes-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-symbol-bytes"
+}

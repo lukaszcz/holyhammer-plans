@@ -1,0 +1,7 @@
+{
+  "base": "e694b99302df5ef753f8c5aefdb5a0700dc795ec",
+  "whole_patch_apply_check": 1,
+  "failure": "run.sh graph-nodes neighborhood changed by approved Observation/Balance hooks; mode100755 vs seam100644",
+  "approved_resolution": "apply reviewed patch excluding run.sh, insert exact reviewed one-line hook at unique graph-nodes anchor, preserve existing hooks/mode",
+  "source_changes": false
+}
