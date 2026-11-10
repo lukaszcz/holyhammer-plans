@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-10T02:42:57.009627+00:00",
+  "authorized": "ONE unchanged full57 engineering006 run, followed by one zero-HOL completed verification and independent audit",
+  "source_revision": "aa4ba062290c9e6f80ebefc92d070f9d6ee6552f",
+  "actual_binding_review_sha256": "68342e1717b0a062064ee491d8b901603d6a0c7b688bedf59dc344775b3026ff",
+  "preparation_result_sha256": "d9c87d9a0c6b7561d68860ec277f2290df07990059f7c3afec2f200e7523ff72",
+  "config_sha256": "0bafa809d8b2cf43164dae760a82810c44fb3301696e1012f28d555db12067e1",
+  "manifest_sha256": "0ce580eb690f4209a30b19dcff847d23c7ad1ed093ac2a419050c2e149d9eacf",
+  "protocol": "57 processes;512 latency;66 reference;160 warm each;4096MiB;GC1;600s/process;7200s serial;8GiB floor; unchanged fixed inputs/oracles/17tools",
+  "historical": "004 validFAIL and005 INVALID remain untouched",
+  "freeze": "No consumed source/test/runtime/input changes or other heavy work during timing"
+}

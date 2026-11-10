@@ -17,12 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): candidate `aa4ba06229` reviewed; normal014
-  compile/fixtures/heap/REPL28/restart33 pass. All new worktrees/stages removed.
-  Last valid full57 epoch004 failed485/512 latency with66/66 reference;
-  epoch005 was INVALID (reference61/66). Reviewed cold/ranking repairs are
-  frozen for reviewed epoch006; its full57 launch is authorized.
-  No current engineering acceptance claimed.
+- TASK_18 — unblocked (in progress): reviewed candidate `aa4ba06229` passes
+  normal014 functional workflow. Audited full57 epoch006 is a VALID failure:
+  484/512 latency,66/66 reference; all57 processes/validators and9120warm pass.
+  Remaining costs: MeShG/M and NBM postload, MeShtransfer warm p95. Bounded
+  source repair is required before another epoch. All new worktrees removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

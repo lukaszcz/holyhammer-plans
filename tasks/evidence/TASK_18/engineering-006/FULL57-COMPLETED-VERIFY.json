@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-accounting-002/controller.py",
+    "verify",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-006"
+  ],
+  "primitive_exit": 1,
+  "HOL_processes": 0,
+  "before": {
+    "analysis.json": "304f306080d0e1e0df5acdb434f3565794dde6c6b487346370b49ec4c5688e9d",
+    "complete.json": "ea23c9c0f344b9f229894b7f3b8394bda0d535bd3d71349198ef6304d495ed33",
+    "run.stdout": "af8b889b3455532c203035a6fda27a0ffc0cff9aa6bc9a6439f6100a7016c829"
+  },
+  "after": {
+    "analysis.json": "304f306080d0e1e0df5acdb434f3565794dde6c6b487346370b49ec4c5688e9d",
+    "complete.json": "ea23c9c0f344b9f229894b7f3b8394bda0d535bd3d71349198ef6304d495ed33",
+    "run.stdout": "af8b889b3455532c203035a6fda27a0ffc0cff9aa6bc9a6439f6100a7016c829"
+  },
+  "unchanged": true,
+  "stdout_sha256": "af8b889b3455532c203035a6fda27a0ffc0cff9aa6bc9a6439f6100a7016c829",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_matches_run": true,
+  "preparation_note": "First wrapper stopped at exclusive output creation because candidate-image readback already used completed-verify.stdout; no controller or HOL child launched. Full57 verification executed once under distinct names."
+}

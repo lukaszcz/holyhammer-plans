@@ -11,7 +11,9 @@ The current M diagnostic is reviewed in
 [evidence](evidence/TASK_18/coarse-ecb-001/ACTUAL-REVIEW.md). Restore and ranking
 repairs are reviewed in candidate `aa4ba06229`; the combined normal014
 workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
-Epoch006 preparation is underway. These results do not satisfy the full gate.
+Epoch006 is an independently audited valid failure:484/512 latency and66/66
+reference checks ([review](evidence/TASK_18/engineering-57-001/RESULT-REVIEW006.md)).
+A further source repair is required; these results do not satisfy the full gate.
 
 Milestone: M4. Depends on: TASK_17.
 
