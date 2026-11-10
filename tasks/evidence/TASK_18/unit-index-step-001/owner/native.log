@@ -1,0 +1,15 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-delta-codec-test.DfRlTpdQ/hhLearnDelta.sml:13249: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.DfRlTpdQ/hhLearnDelta.sml:13261: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.DfRlTpdQ/hhLearnDelta.sml:16679: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.DfRlTpdQ/hhLearnDelta.sml:16682: warning: (before) has infix status but was not preceded by op.
+unit index: alias and distinct owners match literal debit ...                [32m[1mOK[0m
+unit index: exact and large integer boundaries retain failures ...           [32m[1mOK[0m
+unit index: aggregate denial retains the old partial owner write ...         [32m[1mOK[0m
+unit index: changed Work and alias state are read afresh each call ...       [32m[1mOK[0m
+unit index: existing post-debit IRQ observers retain retry state ...         [32m[1mOK[0m
+unit index: existing scalar bytes, traces and quotas remain equal ...        [32m[1mOK[0m

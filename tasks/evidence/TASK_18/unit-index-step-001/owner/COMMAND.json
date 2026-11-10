@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "timeout",
+    "600",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-unit-index-step/.agent-files/unit-index-step-001/RUN-FOCUSED.sh"
+  ],
+  "borrowed_A": "200fa7a98c22e4f94d75395004d533093c3e6aa2",
+  "coverage": "ONLY six focused checks: five literal unit-debit groups plus existing scalar trace/quota regression. No full codec or children.",
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-unit-index-step",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "native_executed": false,
+  "timeout_seconds": 610
+}

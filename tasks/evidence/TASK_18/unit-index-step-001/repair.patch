@@ -1,0 +1,236 @@
+diff --git a/src/holyhammer/delta-codec-test/length-inject.py b/src/holyhammer/delta-codec-test/length-inject.py
+index 0404a1da5c..07faf10747 100644
+--- a/src/holyhammer/delta-codec-test/length-inject.py
++++ b/src/holyhammer/delta-codec-test/length-inject.py
+@@ -45,9 +45,9 @@ def inject(source, reference, planner_reference, ecb_reference):
+             '      (fn (_ : string * IntInf.int) => ())\n'
+             '    val test_length_output_limit = ref (NONE : int option)\n'
+             '    val scratch_limit = 33554432')
+-    replace('        else spend_index (!aggregate) 1\n'
++    replace('       else total := !total+1\n'
+             '    in if !test_exact_index_step_remaining=1 then',
+-            '        else spend_index (!aggregate) 1\n'
++            '       else total := !total+1\n'
+             '      val _ = (!test_length_event) ("step",1)\n'
+             '    in if !test_exact_index_step_remaining=1 then')
+     replace('    fun reserve (Meter {scratch,peak,evictions,...})'
+diff --git a/src/holyhammer/delta-codec-test/reference/unit-index-step-200fa.sml b/src/holyhammer/delta-codec-test/reference/unit-index-step-200fa.sml
+new file mode 100644
+index 0000000000..994e76b590
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/reference/unit-index-step-200fa.sml
+@@ -0,0 +1,6 @@
++    fun step (Meter {work,aggregate,...}) () = let
++      val Work {index,...} = !work
++      val Work {index=total,...} = !aggregate
++      val _ = spend_index (!work) 1
++    in if PolyML.pointerEq(index,total) then ()
++       else spend_index (!aggregate) 1 end
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index cca7e2a6d9..d2c872a312 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -512,18 +512,26 @@ replace_once('(* Boundary before any private validation certificate exists. *)'
+ # The owner calls this on staged source; no product flag or API is added.
+ def inject_exact_index_steps(source):
+     old = '''    fun step (Meter {work,aggregate,...}) () = let
+-      val Work {index,...} = !work
+-      val Work {index=total,...} = !aggregate
+-      val _ = spend_index (!work) 1
++      val Work {index,index_limit,...} = !work
++      val Work {index=total,index_limit=total_limit,...} = !aggregate
++      val _ = if 1 > index_limit- !index then
++        raise CodecFailure (Resource "index work")
++        else index := !index+1
+     in if PolyML.pointerEq(index,total) then ()
+-       else spend_index (!aggregate) 1 end'''
++       else if 1 > total_limit- !total then
++         raise CodecFailure (Resource "index work")
++       else total := !total+1 end'''
+     new = '''    val test_exact_index_step_remaining = ref 0
+     fun step (Meter {work,aggregate,...}) () = let
+-      val Work {index,...} = !work
+-      val Work {index=total,...} = !aggregate
+-      val _ = spend_index (!work) 1
++      val Work {index,index_limit,...} = !work
++      val Work {index=total,index_limit=total_limit,...} = !aggregate
++      val _ = if 1 > index_limit- !index then
++        raise CodecFailure (Resource "index work")
++        else index := !index+1
+       val _ = if PolyML.pointerEq(index,total) then ()
+-        else spend_index (!aggregate) 1
++       else if 1 > total_limit- !total then
++         raise CodecFailure (Resource "index work")
++       else total := !total+1
+     in if !test_exact_index_step_remaining=1 then
+          (test_exact_index_step_remaining := 0; raise Interrupt)
+        else if !test_exact_index_step_remaining>1 then
+@@ -5423,6 +5431,7 @@ python3 "$here/count-frequency-inject.py" "$stage"
+ python3 "$here/nohint-inject.py" "$stage"
+ python3 "$here/count-batch-inject.py" "$stage"
+ python3 "$here/logical-controls-inject.py" "$stage"
++python3 "$here/unit-index-step-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+diff --git a/src/holyhammer/delta-codec-test/unit-index-step-fixture.sml b/src/holyhammer/delta-codec-test/unit-index-step-fixture.sml
+new file mode 100644
+index 0000000000..e9f9ea1111
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/unit-index-step-fixture.sml
+@@ -0,0 +1,79 @@
++structure UnitIndexStepFixture = struct
++structure V=Codec.V2Syntax
++fun result(Exn.Res())="ok"
++  | result(Exn.Exn(CodecFailure(Resource s)))="resource:"^s
++  | result(Exn.Exn Interrupt)="interrupt"
++  | result(Exn.Exn e)=General.exnMessage e
++fun run old alias used limit other total_limit mode stop = let
++  val index=ref used
++  val total=if alias then index else ref other
++  fun make counter maximum=Codec.Work{index=counter,expansion=ref 0,
++    index_limit=maximum,expansion_limit=0}
++  val work=ref(make index limit)
++  val aggregate=ref(make total total_limit)
++  val meter=V.Meter{scratch=ref 0,peak=ref 0,output=ref 0,
++    work=work,aggregate=aggregate,payload=ref 0,source=ref 0,
++    evictions=ref[]}
++  val prior_event= !V.test_length_event
++  val prior_stop= !V.test_exact_index_step_remaining
++  val events=ref([]:(string*IntInf.int)list)
++  val calls=ref 0
++  fun event value=(events:=value:: !events;calls:= !calls+1;
++    if mode=1 andalso !calls=1 then
++      (work:=make(ref 40)41;aggregate:=make(ref 80)81)
++    else if mode=2 andalso !calls=1 then let val shared=ref 90
++      in work:=make shared 92;aggregate:=make shared 0 end
++    else if mode=3 andalso stop=SOME(!calls) then raise Interrupt else ())
++  val _=V.test_length_event:=event
++  val _=V.test_exact_index_step_remaining:=
++    (if mode=3 then 0 else case stop of NONE=>0 | SOME n=>n)
++  val step=if old then V.test_original_unit_step else V.step
++  fun state()=let
++    val Codec.Work{index,index_limit,...}= !work
++    val Codec.Work{index=total,index_limit=total_limit,...}= !aggregate
++  in (!index,index_limit,!total,total_limit,
++    PolyML.pointerEq(index,total)) end
++  fun call()=let val outcome=Exn.capture(step meter)()
++    in (result outcome,state(),!V.test_exact_index_step_remaining) end
++  val outcomes=List.tabulate(4,fn _=>call())
++  val _=V.test_length_event:=prior_event
++  val _=V.test_exact_index_step_remaining:=prior_stop
++in (outcomes,rev(!events)) end
++fun same alias used limit other total_limit mode stop=
++  run true alias used limit other total_limit mode stop=
++  run false alias used limit other total_limit mode stop
++fun aliases()=List.all(fn alias=>List.all(fn owner=>
++  List.all(fn total=>same alias 0 owner 0 total 0 NONE)
++    [0,1,2,4]) [0,1,2,4]) [false,true]
++fun boundaries()=List.all(fn n=>
++  same false n n n n 0 NONE andalso
++  same false n(n+1)n(n+1)0 NONE andalso
++  same true n(n+1)0 0 0 NONE)
++  [0,1,1073741823,2147483647,4611686018427387904]
++fun partial()=let
++  val (answers,_)=run false false 0 2 0 0 0 NONE
++  val first=List.nth(answers,0)
++  val second=List.nth(answers,1)
++  val third=List.nth(answers,2)
++in first=("resource:index work",(1,2,0,0,false),0) andalso
++  second=("resource:index work",(2,2,0,0,false),0) andalso
++  third=second andalso same false 0 2 0 0 0 NONE end
++fun replacements()=let
++  val (distinct,_)=run false false 0 10 0 10 1 NONE
++  val (shared,_)=run false false 0 10 0 10 2 NONE
++in List.nth(distinct,1)=("ok",(41,41,81,81,false),0) andalso
++  List.nth(shared,1)=("ok",(91,92,91,0,true),0) andalso
++  List.all(fn mode=>same false 0 10 0 10 mode NONE andalso
++    same true 0 10 0 0 mode NONE) [1,2] end
++fun interrupts()=List.all(fn mode=>List.all(fn cut=>let
++  val (outcomes,events)=run false false 0 10 0 10 mode(SOME cut)
++  val raised=List.exists(fn(answer,_,_)=>answer="interrupt")outcomes
++in raised andalso not(null events) andalso
++  same false 0 10 0 10 mode(SOME cut) andalso
++  same true 0 10 0 0 mode(SOME cut) end) [1,2,3]) [0,3]
++end
++fun test_unit_index_aliases()=UnitIndexStepFixture.aliases()
++fun test_unit_index_boundaries()=UnitIndexStepFixture.boundaries()
++fun test_unit_index_partial()=UnitIndexStepFixture.partial()
++fun test_unit_index_replacements()=UnitIndexStepFixture.replacements()
++fun test_unit_index_interrupts()=UnitIndexStepFixture.interrupts()
+diff --git a/src/holyhammer/delta-codec-test/unit-index-step-inject.py b/src/holyhammer/delta-codec-test/unit-index-step-inject.py
+new file mode 100644
+index 0000000000..a0e8d35e93
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/unit-index-step-inject.py
+@@ -0,0 +1,46 @@
++"""Literal old debit plus identical existing post-debit fixture observers."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++a = s.index('    fun step (Meter {work,aggregate,...}) () = let\n')
++b = s.index('    fun reconcile_work\n', a)
++actual = s[a:b]
++tail = actual[actual.index('      val _ = (!test_length_event)'):]
++old = (here / 'reference/unit-index-step-200fa.sml').read_text()
++assert old.startswith('    fun step (Meter {work,aggregate,...}) () = let\n')
++old = old.replace('fun step (Meter', 'fun test_original_unit_step (Meter', 1)
++old = old.replace('    in if PolyML.pointerEq(index,total) then ()',
++                  '      val _ = if PolyML.pointerEq(index,total) then ()', 1)
++assert old.endswith(' end\n')
++old = old[:-5] + '\n' + tail
++s = s[:b] + old + s[b:]
++p.write_text(before_end(s, (here / 'unit-index-step-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_unit_index_' + n + ' : unit -> bool\n' for n in
++    ['aliases', 'boundaries', 'partial', 'replacements', 'interrupts'])))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "unit index: alias and distinct owners match literal debit"
++  (D.test_unit_index_aliases())
++val _=check "unit index: exact and large integer boundaries retain failures"
++  (D.test_unit_index_boundaries())
++val _=check "unit index: aggregate denial retains the old partial owner write"
++  (D.test_unit_index_partial())
++val _=check "unit index: changed Work and alias state are read afresh each call"
++  (D.test_unit_index_replacements())
++val _=check "unit index: existing post-debit IRQ observers retain retry state"
++  (D.test_unit_index_interrupts())
++val _=check "unit index: existing scalar bytes, traces and quotas remain equal"
++  (D.test_scalar_goal_traces() andalso D.test_scalar_goal_limits())
++'''))
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 301f3bca23..4f1c19ae10 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2880,11 +2880,15 @@ struct
+        work=ref (new_work limit),aggregate=aggregate,
+        evictions=evictions}
+     fun step (Meter {work,aggregate,...}) () = let
+-      val Work {index,...} = !work
+-      val Work {index=total,...} = !aggregate
+-      val _ = spend_index (!work) 1
++      val Work {index,index_limit,...} = !work
++      val Work {index=total,index_limit=total_limit,...} = !aggregate
++      val _ = if 1 > index_limit- !index then
++        raise CodecFailure (Resource "index work")
++        else index := !index+1
+     in if PolyML.pointerEq(index,total) then ()
+-       else spend_index (!aggregate) 1 end
++       else if 1 > total_limit- !total then
++         raise CodecFailure (Resource "index work")
++       else total := !total+1 end
+     fun reconcile_work
+         (Work {index,expansion,...}) bytes = let
+       val Work {index_limit,expansion_limit,...} = new_work bytes

@@ -1,0 +1,9 @@
+# Fixed-unit indexed work debit
+
+Only V2Syntax.step changes. Its amount is the literal1, so the general spend_index amount<0 guard is provably false and IntInf.fromInt1 is exactly1. The same owner remaining-budget predicate1>limit-used is retained, followed by the same owner ref write. The same pointerEq on owner/aggregate index refs then decides whether to omit the aggregate debit; distinct aggregate bound and write remain after the owner write. Aggregate failure therefore preserves the original partial owner debit. No limit, quota or actual debit is removed or deferred.
+
+Every call rereads both current Work values before charging; no Work/limit/alias decision escapes a call. Work replacement or alias changes between calls are supported. The original spend_index functions contain only integer checks/writes and no callbacks, so removing their redundant Work-ref rereads introduces no observable reordering in the caller-serialized contract. Existing fixture post-debit probes stay after both actual debits and before return; the length and exact-index adapter anchors change mechanically to the new body. The literal200fa step oracle receives the exact same existing probe suffix, never a filtered trace.
+
+No ref, array, closure, owner or registry is added to production. Shared owner/aggregate calls remove one redundant Work-ref read/record match and one general helper call; distinct calls remove two. PointerEq still runs at its original point on every call. This is a source-level operation count, not a performance claim or claim about compiler inlining.
+
+Five direct differential groups cover alias/nonalias limits, exact/large IntInf boundaries, partial owner write on aggregate denial, Work and alias replacement by post-debit observers, and actual IRQ/retry state with both existing observer mechanisms. One additional group reuses the existing scalar byte/trace/quota checks. No full codec or child repeat is proposed.
