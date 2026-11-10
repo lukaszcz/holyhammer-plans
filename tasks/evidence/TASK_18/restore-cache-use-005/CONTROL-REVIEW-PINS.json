@@ -1,0 +1,21 @@
+{
+  "status": "PASS_ACTIVATED_SOURCE_CONTROL_ONLY",
+  "revision": "e3670b550a13e6be992ca876e69f444da4c817bd",
+  "prior_review": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-cache-use-004/CONTROL-REVIEW.md",
+  "verified_source_pins": 22,
+  "unchanged_A_preimages": 10,
+  "normalized_stage_assets": 14,
+  "native_executed_by_reviewer": false,
+  "files": {
+    "SOURCE.json": "d1a071ada20b8d9595995bdbbbf620cb73337cf48e44aa88ee779101b000666a",
+    "ACTIVATION.json": "8b76ee70ee9c8067e8291813c34e0de4477771f9a8ddc873a6b7b2fbbb09bfb8",
+    "commands.json": "1c892dc5d1fdd2dfe55640bb4f5d565a107cab716c3d10a8bcde3935d84dcfce",
+    "CONTROL-DELTA.patch": "34c6c833fd95c990a0a897a8ddd125b17ce11e8f80783ee7856682e73afe1cee",
+    "observer.patch": "34bacd9d16fd6a67f406c3a5a7931359700b2859f11acb6431fe77b8ce69636c",
+    "cache_counters.py": "8caad7535d0fd91f34a05b34742d9aefb7e5bae2a6d5bb32b856f6fa07ec6c29",
+    "prepare.py": "5e7172f676ca7105b3388acbd90c5b6bf38131c5d1a4c37c7663a182a3febbfb",
+    "verify.py": "18227a9ec179cbf54a0e670ba63ba224ade8b8d993f9035ba9d094109cc1e8c0",
+    "PLAN.txt": "0b4c42938093cb296e363b2cce368b9b28ce9fd143463e369f0cc093da1279b0",
+    "CONTROL-REVIEW.md": "a5b2ea52d330f0c6fae5c4a38b2e739343d5df487f4b298c943508f409cb0188"
+  }
+}
