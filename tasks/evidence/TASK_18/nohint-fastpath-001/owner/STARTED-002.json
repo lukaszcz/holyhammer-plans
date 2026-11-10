@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-10T19:24:25.666217+00:00",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "120",
+    "/usr/bin/time",
+    "-f",
+    "wall=%e\nmaxrss_kib=%M\nexit=%x",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nohint-fastpath/.agent-files/nohint-fastpath-001/resources-002.txt",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nohint-fastpath/.agent-files/nohint-fastpath-001/RUN-QUEUED.sh"
+  ],
+  "scope": "ONLY queued IRQ correctedgroup"
+}

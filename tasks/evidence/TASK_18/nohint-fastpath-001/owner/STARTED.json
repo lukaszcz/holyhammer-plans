@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-10T19:20:01.232987+00:00",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "600",
+    "/usr/bin/time",
+    "-f",
+    "wall=%e\nmaxrss_kib=%M\nexit=%x",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nohint-fastpath/.agent-files/nohint-fastpath-001/resources.txt",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nohint-fastpath/.agent-files/nohint-fastpath-001/RUN-FROZEN.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "source_revision": "dbf5e18cec50a116e3cffd05fcab76bc6e8de8fc",
+  "holdir_revision": "ca526676bd4b3d249bd6c0b7712e3d7c04b01996"
+}
