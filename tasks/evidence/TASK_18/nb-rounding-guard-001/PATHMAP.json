@@ -1,0 +1,33 @@
+{
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-rounding-guard",
+  "branch": "task18-nb-rounding-guard",
+  "control_prefix": {
+    "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-rounding-guard/.agent-files/nb-rounding-guard-001",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation"
+  },
+  "stages": [
+    {
+      "original": "/tmp/hh-nb-rounding-guard.m32ezupi",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/stage-001",
+      "files": [
+        "hhNB.sml",
+        "hhNB.sig",
+        "hhNBSelftest.sml",
+        "selftest.sml",
+        "Holmakefile"
+      ]
+    },
+    {
+      "original": "/tmp/hh-nb-rounding-witness.h73ad_z7",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/stage-002",
+      "files": [
+        "hhNB.sml",
+        "hhNB.sig",
+        "hhNBSelftest.sml",
+        "selftest.sml",
+        "Holmakefile"
+      ]
+    }
+  ],
+  "note": "001source copies and pre-style oracle copies retained under validation for frozen receipt version matching; no sole tmp dependencies."
+}

@@ -17,10 +17,10 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): epoch010 valid failure479/512 latency,
-  reference66/66; all57 semantic validators pass. Reviewed repairs integrated
-  `f1ab97002a` pass NB1553/codec463+4. Streaming remains; final public workflow
-  and new full57 required. User scope: finish18, commit, STOP before TASK19.
+- TASK_18 — unblocked (in progress): reviewed repairs `a1a2cfe939` and
+  normal025 functional closure pass (original REPL28/restart33). Only
+  engineering011 full57 acceptance remains; epoch010 stays479/512 FAIL.
+  Finish18, commit main, STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,8 +33,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: repair measured restore/warm costs, then pass and independently audit
-one new frozen full57 epoch. No partial completion or unchanged retry.
+TASK18: complete and independently audit engineering011 full57 under all
+512 latency/66 reference/semantic gates. Then commit/update and STOP before19.
 
 ## 3. Completion log
 

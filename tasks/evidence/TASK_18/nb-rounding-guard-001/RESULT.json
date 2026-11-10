@@ -1,0 +1,81 @@
+{
+  "status": "PASS_FUNCTIONAL_REVIEW_PENDING",
+  "commit": "ae243892d0e0b13d013729e364fb2fab9ebcf94f",
+  "tested_product_commit": "eba9303b65c49cfd450734440d9044f1e3352900",
+  "seam": "9e438cbc790d9aba070d4b6b9dd7cf6c223fd22f",
+  "patch": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/repair.patch",
+    "bytes": 20445,
+    "sha256": "8f4dcdf638fb197ebf8698e85a8b53a35b26d20f786d48a8a36a46aa05725c24"
+  },
+  "actual001": {
+    "primitive_exit": 0,
+    "checks": 1557,
+    "scope": "1553existing+4modegroups"
+  },
+  "actual002": {
+    "primitive_exit": 0,
+    "checks": 5,
+    "scope": "modegroupsonly, no1553repeat"
+  },
+  "unique_coverage": 1558,
+  "count_rule": "1553existing+final5modegroups; repeated4notaddedtwice",
+  "finite_witness": "NB_ROUNDING_WITNESS finite=true name=a old_negative=C0109FA957E45DE3 unguarded_negative=C0109FA957E45DE2",
+  "mode_contract": "actualprojectionmode/class; actualscoringmode once/range; caller query products unchanged; NONE/differ=>oldmerge0; no product setters",
+  "source_readback": "All15declared001 and15declared002 input pins match current or retained test-version copies; productionfiles unchanged between001/002/final; only2oracle declarations wrapped post002 token-identically",
+  "raw": {
+    "run-001.log": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/run-001.log",
+      "bytes": 120439,
+      "sha256": "cd99f17d508a56f8fda75c99617eac5821144c9a49a08d5d6703b7625f061ec6"
+    },
+    "run-001.resources": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/run-001.resources",
+      "bytes": 819,
+      "sha256": "1a0e025bc5fbc467e502a084fe45a7dda0bff18cdc59eaaf198f65f0df0dcfca"
+    },
+    "run-001.exit.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/run-001.exit.json",
+      "bytes": 22,
+      "sha256": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087"
+    },
+    "frozen-001.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/frozen-001.json",
+      "bytes": 3622,
+      "sha256": "44d50f160b732b5284c419ef139f55408cde58f16f3c0845dd2b6be680019240"
+    },
+    "mode-002.log": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/mode-002.log",
+      "bytes": 1460,
+      "sha256": "bed64644bfd187e8e59fd7bcee1fad42a00d19d4f60c1eb1238e25138091368c"
+    },
+    "mode-002.resources": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/mode-002.resources",
+      "bytes": 823,
+      "sha256": "cbbcb6476e30fc7f244197f0e66fe42f738891308a61c27da09ccf7e28546d1e"
+    },
+    "mode-002.exit.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/mode-002.exit.json",
+      "bytes": 22,
+      "sha256": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087"
+    },
+    "frozen-002.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/frozen-002.json",
+      "bytes": 3540,
+      "sha256": "197ec47b48946b671d31b7df3e4b9672d1ed389891629fda28e6e0b06e9c28cd"
+    },
+    "STATIC-CORRECTION.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/STATIC-CORRECTION.json",
+      "bytes": 826,
+      "sha256": "111ff70ae222da31d1979e5e267e484de344c1fe740114a3526bfe53b6702d81"
+    },
+    "strict-fixture-style.log": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/validation/strict-fixture-style.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_lane": "RELEASED",
+  "performance_acceptance": false,
+  "ownership": "WT+2owned/tmpstages kept until rootintegrationcleanupgrant"
+}

@@ -16,11 +16,18 @@ combined codec461+4 checks. Their one M diagnostic passes165 semantic events,
 NB scoring dominates the two warm-p95 cases with GC0 in both p95 calls.
 [Diagnostic review](evidence/TASK_18/current-M-001/ACTUAL-REVIEW.md).
 
-Further reviewed repairs are integrated as `f1ab97002a`: exact NB negative
-prefixes pass1553 checks, bounded goal-length arithmetic passes463+4.
-Second-walk streaming remains in progress. Final affected functional workflow
-and a new frozen full57 must pass before completion. Earlier results remain
-retained; no historical material is required for current acceptance.
+Final reviewed repairs are integrated as `a1a2cfe939`: exact NB negative
+prefixes with rounding-mode guards pass1553 checks plus5 mode groups; bounded
+goal lengths and second-walk streaming pass codec471+4. All review findings
+are resolved. Normal025 now has reviewed composed functional PASS: affected
+objects and fresh learning heap, corrected original REPL28 including real E,
+and restart33. The initial empty-filter4-of28 coverage failure stays retained;
+[closure review](evidence/TASK_18/normal-workflow-025/CLOSURE-REVIEW.md)
+confirms recovery without a rebuild. Its three owned temporary stages are
+removed after source/case-log retention. Only engineering011 full57 acceptance
+remains; binding identifies41 reused and3 changed module files, not a latency
+result. Earlier failures remain retained; unavailable historical material is
+not required for current acceptance.
 User scope: finish TASK18, commit/update progress, STOP before TASK19.
 
 Milestone: M4. Depends on: TASK_17.

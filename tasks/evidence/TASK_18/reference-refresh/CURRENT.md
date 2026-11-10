@@ -1,29 +1,30 @@
 # TASK18 current status: IN PROGRESS
 
-Current integrated source is `f1ab97002a`: reviewed scalar validation,
-neutral-proof sharing, exact NB negative prefixes and native bounded goal
-lengths. NB1553 and codec463+4 checks pass; each repair has independent review.
-Streaming allocation repair is still in progress. Final affected public
-workflow and one new frozen full57 remain required.
+Current integrated source remains `a1a2cfe939`: reviewed scalar validation,
+neutral sharing, bounded goal arithmetic/streaming, NB prefixes and exact
+rounding-mode guards. Codec471+4 and NB1553 baseline plus5 mode groups pass;
+all review findings are closed.
 
-Latest full57 epoch010 on `6161f91da0` is a valid FAILURE:479/512 latency,
-66/66 reference validity; all57 semantic validators pass. Independent
-[outcome audit](../engineering-57-001/RESULT-REVIEW010.md) reproduces all
-checks. Exactly one completed verification exits1, starts zero HOL children
-and preserves report hashes. No unchanged cohort retry is authorized.
+Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
+corrected original REPL28 including observed import/real E, and restart33.
+The initial native0/empty-filter4-of28 coverage failure remains retained;
+recovery changes only filter absence and its fresh temporary path, with no
+rebuild. [Actual review](../normal-workflow-025/REVIEW.md) and
+[composite review](../normal-workflow-025/CLOSURE-REVIEW.md) agree.
+All45 source/case-log pairs and11 initial filtered-attempt pins are retained;
+only its three owned stages were removed. The learning heap remains one copy.
+The reviewed streaming worktree/stages are also removed after full retention.
 
-The one current M diagnostic passes165 semantic events/160 rankings/fullM
-state parity ([review](../current-M-001/ACTUAL-REVIEW.md)). Restore remains
-11.557s. NB scoring dominates transfer/HolSmt p95, with GC0 in both p95 calls;
-MePo invalidation is not their critical leg. This guided the current repairs,
-not performance acceptance. The failed direct-CLI startup is preserved and
-its review corrected; the proper checkpoint/export route passes.
-
-Normal024 provides earlier public28/33 and unchanged kernel/MePo evidence;
-its affected D/NB paths require the final workflow. Core prefix003 is
-unchanged and reusable. Both completed repair worktrees/stages are removed,
-with necessary source/raw/evidence retained. User scope: finish18, commit and
-update progress, STOP before TASK19. No current performance acceptance.
+Only engineering011 acceptance remains. Its actual runtime binding has41
+reused and3 changed files across44 module files; untimed candidate preparation
+is underway. No011 outcome or current performance acceptance is claimed.
+Unchanged core/prefix003 and MePo evidence are reused within their scopes.
+Latest full57 epoch010 remains valid479/512 latency FAIL with66/66 reference
+and all57 semantics PASS ([audit](../engineering-57-001/RESULT-REVIEW010.md)).
+The reviewed one-M diagnostic retains165events/160rankings/fullM parity and
+identified restore/NB scoring costs; it supplies no performance credit.
+Historical failures and source-removal mappings remain preserved below.
+User scope: finish18, commit/update progress, STOP before TASK19.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on

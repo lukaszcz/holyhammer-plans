@@ -1,0 +1,33 @@
+{
+  "base_commit": "8bedc2fc37",
+  "borrowed_A_revision": "94c776e7c326ca725dbc250a1ebae9431e7d9d68",
+  "delta": "F4 optional2048 helper prepay/detach/unwind refund and explicit mandatory1024 residual bound; F5 O(1) checked HEAD unlink under private prepare invariant. No permanent fee increase.002pre-F4 retainedcommit0693a0d9a9.",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/.agent-files/packed-streaming-001/RUN-FROZEN-003.sh": "3c9b85ba3fe34b0b1297b0b9754403da6c456a8af8d8ec92a54148fc9a9950e4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/delta-codec-test/checked-identity-inject.py": "835854239375a765be7dca205c16c2112d9d21b1ec7d512f8086046119c70f3b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/delta-codec-test/run.sh": "a4e25eb5e71ff26b733fab551df1f5e550cfb113bcb5f5aa8d7ae6476b122372",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/delta-codec-test/scalar-goal-inject.py": "77a4c86a69a4ec41b5e4c947af709bb59be13986e65168ead2015209cbd93f5b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/delta-codec-test/stream-goal-fixture.sml": "679be53b5de3aabf4f4c26bc530ce18179da8b274678e7de7d13982cb403a5f1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/delta-codec-test/stream-goal-inject.py": "77033975bb44061e87f6c4b80c55da9d0f173d9dcb909108d9d9b3da6bc1a574",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/hhLearnDelta.sig": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-streaming/src/holyhammer/hhLearnDelta.sml": "27f727bd17fedd5d908a4fe926a488fe85c766f4905540e1a5fa74d69ed3474b",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/Holmakefile": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/crc-restart-selftest.sml": "ff5326b7c92dcfb471bcd86464b388b994ff07ada90fd6e78864a41cbcb42264",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/crc-save-selftest.sml": "8f2e91d024323bcdfaa0a4eb135a599db861b24add22ff73289e1bac3d16f671",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhAuthority.sig": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhAuthority.sml": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhLearnDelta.sig": "80ddc45c24ee0f0be4eeae27fce93b2de39d64c30a1c33f209ae94b8c2119aa7",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhLearnDelta.sml": "9e624640bfa3c71f672ceace8a3f5607d0206b3741744869feee9ba2b0798174",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhNB.sig": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhNB.sml": "b8f9b2a988fa2ea0e7e5ffb1394d7344d18875ce578f1e329ff99beae9067e56",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhNBData.sig": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/hhNBData.sml": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822",
+    "/tmp/hh-delta-codec-test.cIcMRvrE/selftest.sml": "06f872ece3325a6bd60853e96e46e89c9174313e165bdb1f6bf9c48acf183605"
+  },
+  "issues_closed": [
+    "F1: no extra output_size or size-ledger event before scalar decimal steps",
+    "F2: outer prepared capture closes builder after all preflight/attribute-restoration failures preserving original error",
+    "F3: separate prepare live-header peak and row post-freeze exact-refund peak in both admission gates; compactNONE dropsheaders"
+  ],
+  "native": "not started"
+}

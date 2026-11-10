@@ -1,0 +1,35 @@
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:12452: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:12464: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15374: error: Value or constructor (packed_room) has not been declared in structure V
+Found near
+  ... ... true fee (#total builder ()) (#maximum builder ())
+  (IntInf.fromInt V.limit)
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15375: error: Value or constructor (limit) has not been declared in structure V
+Found near
+  ... ... true fee (#total builder ()) (#maximum builder ())
+  (IntInf.fromInt V.limit)
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15386: error: Value or constructor (packed_room) has not been declared in structure V
+Found near
+  not (... ... 0 (... ... ()) (#maximum builder ()) (IntInf.fromInt V.limit))
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15387: error: Value or constructor (limit) has not been declared in structure V
+Found near
+  not (... ... 0 (... ... ()) (#maximum builder ()) (IntInf.fromInt V.limit))
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15389: error: Value or constructor (packed_room) has not been declared in structure V
+Found near
+  ... ... false 0 (#total builder ()) (#maximum builder ())
+  (IntInf.fromInt V.limit)
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15390: error: Value or constructor (limit) has not been declared in structure V
+Found near
+  ... ... false 0 (#total builder ()) (#maximum builder ())
+  (IntInf.fromInt V.limit)
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15392: error: Value or constructor (packed_room) has not been declared in structure V
+Found near
+  not (... ... 0 (... ... ()) (#maximum builder ()) (IntInf.fromInt V.limit))
+/tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml:15393: error: Value or constructor (limit) has not been declared in structure V
+Found near
+  not (... ... 0 (... ... ()) (#maximum builder ()) (IntInf.fromInt V.limit))
+error in quse /tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-delta-codec-test.Ui8dnRSQ/hhLearnDelta : Fail "Static Errors"
+error in load /tmp/hh-delta-codec-test.Ui8dnRSQ/CRCProviderRestart : Fail "Static Errors"
+error in load crc-save-selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

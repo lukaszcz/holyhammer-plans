@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS_SOURCE_CONTROLS_ONLY",
+  "control_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-025/recovery-001",
+  "files": {
+    "SOURCE.json": "5a0c02acda2a20c91383245f2fbaeb4982c93109442a91f2724d6da677f21e17",
+    "commands.json": "f3c8b8420553ddd08c0a01361afbcbb976a92ce2643ee5757fd57f9615e851a9",
+    "run-public-repl.sh": "b7aa7ac809944fcdc889173b6bea9dcc6b1a2153539e9642fb02a7afef146c3a"
+  },
+  "controller": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-accounting-002/controller.py",
+    "sha256": "cc625b23d661a0ccdb031c033f5278d95e45d361d8db8e7ed946eb3bb82fb5db"
+  },
+  "required_absent": [
+    "HH18_REPL_ONLY"
+  ],
+  "allowed_extra_env_keys": [
+    "PATH",
+    "HOME",
+    "LANG",
+    "TMPDIR"
+  ],
+  "native": "NOT_RUN_BY_REVIEWER"
+}

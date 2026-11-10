@@ -1,0 +1,387 @@
+diff --git a/src/holyhammer/delta-codec-test/stream-goal-fixture.sml b/src/holyhammer/delta-codec-test/stream-goal-fixture.sml
+index 6154c4e2cb..de53bb4ab8 100644
+--- a/src/holyhammer/delta-codec-test/stream-goal-fixture.sml
++++ b/src/holyhammer/delta-codec-test/stream-goal-fixture.sml
+@@ -80,9 +80,9 @@ fun room () = codec_guard 1000000 (fn()=>let
+   val view=V.materializer_with_stream (#capture builder)
+     (#stream builder) meter data
+   val _=Vector.appi(fn(i,_)=>ignore(#goal_size view i)) (#goals data)
+-  val fee= #header_fee builder ()
++  val fee= V.stream_header_fee (#header_owner builder)
+   fun admits ()=V.test_stream_packed_room meter data view true fee
+-    (#total builder()) (#maximum builder()) (IntInf.fromInt Codec.limit)
++    (!(#total builder)) (!(#maximum builder)) (IntInf.fromInt Codec.limit)
+   fun at n = let val _=V.reserve meter n
+     val result=admits()
+     val _=V.release meter n
+@@ -94,30 +94,85 @@ fun room () = codec_guard 1000000 (fn()=>let
+   val _=V.reserve meter n
+   val live=admits()
+   val old_false=not(V.test_stream_packed_room meter data view true 0
+-    (#total builder()) (#maximum builder()) (IntInf.fromInt Codec.limit))
++    (!(#total builder)) (!(#maximum builder)) (IntInf.fromInt Codec.limit))
+   val _= #drop_headers builder ()
+   val dead=V.test_stream_packed_room meter data view false 0
+-    (#total builder()) (#maximum builder()) (IntInf.fromInt Codec.limit)
++    (!(#total builder)) (!(#maximum builder)) (IntInf.fromInt Codec.limit)
+   val _=V.reserve meter 1
+   val denied=not(V.test_stream_packed_room meter data view false 0
+-    (#total builder()) (#maximum builder()) (IntInf.fromInt Codec.limit))
++    (!(#total builder)) (!(#maximum builder)) (IntInf.fromInt Codec.limit))
+   val _=V.release meter (n+1)
+   val _= #close builder ()
+   val _= #close view ()
+ in fee>0 andalso live andalso old_false andalso dead andalso denied
+   andalso !scratch=0 end) ()
+ 
++fun fixed () = codec_guard 1000000 (fn()=>let
++  val data=ScalarGoalFixture.arena 4097 257 10
++  val prior=V.materializer (V.new_meter()) data
++  val _=ignore(#goal_size prior 0)
++  val peak= #planning_peak prior ()
++  val _= #close prior ()
++  val meter as V.Meter {scratch,...}=V.new_meter()
++  val builder=V.new_program_builder meter (Vector.length(#goals data))
++  val view=V.materializer_with_stream (#capture builder)
++    (#stream builder) meter data
++  val amount=V.scratch_limit- !scratch-peak-2047
++  val _=V.reserve meter amount
++  val _=ignore(#goal_size view 0)
++  val denied=V.stream_header_fee (#header_owner builder)=0
++  val _=V.release meter amount
++  val _=Vector.appi(fn(i,_)=>ignore(#goal_size view i)) (#goals data)
++  val _= #enable builder ()
++  val _=Vector.appi(fn(i,_)=> #validate_goal view i) (#goals data)
++  val programs=Vector.foldr(fn(program,rest)=>
++    Word8Vector.foldr(op ::) [] program::rest) [] (#freeze builder())
++  val _= #close builder ()
++  val _= #close view ()
++  val (old,_,_,_,_)=recorded false false data NONE NONE
++in denied andalso old=SOME programs andalso !scratch=0 end) ()
++fun registry () = codec_guard 1000000 (fn()=>let
++  val data=ScalarGoalFixture.arena 4097 257 0
++  val meter as V.Meter {scratch,evictions,...}=V.new_meter()
++  val builder=V.new_program_builder meter (Vector.length(#goals data))
++  val view=V.materializer_with_stream (#capture builder)
++    (#stream builder) meter data
++  val original= !evictions
++  val baseline= !scratch
++  val _=ignore(#goal_size view 0)
++  val fee=V.stream_header_fee (#header_owner builder)
++  val registered=length(!evictions)=length original+1
++  val current= !evictions
++  val _=V.reserve meter 96
++  val intruder=ref(NONE : (unit -> unit) option)
++  val _=evictions:=intruder::current
++  val stopped=Exn.capture (#drop_headers builder) ()
++  val held=V.stream_header_fee (#header_owner builder)=fee
++  val _=evictions:=current
++  val _= #drop_headers builder ()
++  val same=PolyML.pointerEq(!evictions,original)
++  val _=V.release meter 96
++  val clean= !scratch=baseline
++  val _= #close builder ()
++  val _= #close view ()
++in fee>=2048 andalso registered andalso held andalso same andalso clean
++  andalso !scratch=0 andalso
++  (case stopped of Exn.Exn(CodecFailure(Internal
++    "stream registration order"))=>true | _=>false) end) ()
++
+ end
+ fun test_stream_goal_parity ()=StreamGoalFixture.parity()
+ fun test_stream_goal_fallback ()=StreamGoalFixture.fallback()
+ fun test_stream_goal_limits ()=StreamGoalFixture.limits()
+ fun test_stream_goal_room ()=StreamGoalFixture.room()
++fun test_stream_goal_fixed ()=StreamGoalFixture.fixed()
++fun test_stream_goal_registry ()=StreamGoalFixture.registry()
+ 
+ structure StreamGoalEarly = struct
+ structure V = Codec.V2Syntax
+ fun run wire = let
+   fun run enabled kind = codec_guard 1000000 (fn()=>let
+-    val meter as V.Meter {scratch,...}=V.new_meter()
++    val meter as V.Meter {scratch,evictions,...}=V.new_meter()
+     val arena=V.parse meter {owner=wire,start=0,len=size wire}
+     val previous= !V.test_stream_enabled
+     val _=V.test_stream_enabled:=enabled
+@@ -138,11 +193,12 @@ fun run wire = let
+       (#close view ();legacy_size))
+     val final= !scratch
+     val _=V.test_stream_enabled:=previous
+-  in (!fired,cause,balance,size,final) end) ()
+-  fun one kind=let val (fired,cause,balance,size,held)=run false kind
+-    val (fired',cause',balance',size',held')=run true kind
++  in (!fired,cause,balance,size,final,length(!evictions)) end) ()
++  fun one kind=let val (fired,cause,balance,size,held,registered)=run false kind
++    val (fired',cause',balance',size',held',registered')=run true kind
+   in fired andalso fired' andalso cause=cause' andalso
+-    balance=balance' andalso size=size' andalso held=held' end
++    balance=balance' andalso size=size' andalso held=held' andalso
++    registered=registered' end
+ in List.all one [0,1,2,3] end
+ end
+ fun test_stream_goal_early wire=StreamGoalEarly.run wire
+diff --git a/src/holyhammer/delta-codec-test/stream-goal-inject.py b/src/holyhammer/delta-codec-test/stream-goal-inject.py
+index d9bfecb064..3920f64204 100644
+--- a/src/holyhammer/delta-codec-test/stream-goal-inject.py
++++ b/src/holyhammer/delta-codec-test/stream-goal-inject.py
+@@ -17,13 +17,13 @@ def inject(stage, here):
+         assert text.count(old) == 1, (old, text.count(old))
+         text = text.replace(old, new)
+ 
+-    replace('    fun new_program_builder meter count = let',
++    replace('    fun allocate_stream_headers meter count drop = let',
+             '    val test_stream_enabled = ref true\n'
+             '    val test_stream_calls = ref 0\n'
+-            '    fun new_program_builder meter count = let')
+-    replace('if count>(scratch_limit-32) div 160 orelse',
+-            'if not(!test_stream_enabled) orelse\n'
+-            '               count>(scratch_limit-32) div 160 orelse')
++            '    fun allocate_stream_headers meter count drop = let')
++    replace('if not fits orelse not(optional_cells meter (amount-32) 1)',
++            'if not(!test_stream_enabled) orelse not fits orelse\n'
++            '             not(optional_cells meter (amount-32) 1)')
+     replace('val _=action(header,value)',
+             'val _=test_stream_calls:= !test_stream_calls+1\n'
+             '                   val _=(!test_identity_probe) "stream-before"\n'
+@@ -50,7 +50,7 @@ def inject(stage, here):
+     signature = stage / 'hhLearnDelta.sig'
+     signature.write_text(before_end(signature.read_text(),
+         ''.join('  val test_stream_goal_' + name + ' : unit -> bool\n'
+-                for name in ['parity', 'fallback', 'limits', 'room'])))
++                for name in ['parity', 'fallback', 'limits', 'room', 'fixed', 'registry'])))
+     signature.write_text(before_end(signature.read_text(),
+         '  val test_stream_goal_early : string -> bool\n'))
+     selftest = stage / 'selftest.sml'
+@@ -63,6 +63,10 @@ val _=check "stream goal: work/IRQ cuts keep old exception and debit order"
+   (D.test_stream_goal_limits())
+ val _=check "stream goal: exact retired header fee preserves tight row admission"
+   (D.test_stream_goal_room())
++val _=check "stream goal: optional fixed controller denial preserves old planner"
++  (D.test_stream_goal_fixed())
++val _=check "stream goal: registry retirement is O(1), checked and retryable"
++  (D.test_stream_goal_registry())
+ val _=check "stream goal: early preflight faults and IRQs release optional fees"
+   (D.test_stream_goal_early (#wire v2_constructor_result))
+ val _=check "stream goal: filled/validated faults and IRQs refund then retry"
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index e161b81622..a3b9013b8f 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -3424,6 +3424,76 @@ fun native_crc32_try meter (span as {len,...}) =
+     (* Only complete, validated programs become required identity values.
+        Candidate array and immutable-copy peaks stay charged until adoption.
+        The directory is separately prepaid by the compact factory. *)
++    (* Private prepare scope: layout registrations precede this owner;
++       payload/source/logical/canonical passes register no further caches.
++       Row/certificate registrations start only after this owner retires.
++       Check that contract instead of scanning/copying a registry prefix. *)
++    fun remove_stream_registration cell values = case values of
++        saved::rest=>if PolyML.pointerEq(saved,cell) then rest else
++          raise CodecFailure (Internal "stream registration order")
++      | []=>raise CodecFailure (Internal "missing stream registration")
++    type stream_header_owner =
++      {remember:int -> program_header -> unit,
++       copy:int -> program_header option,retire:unit -> int,charge:int}
++    (* The fixed optional receipt precedes every helper ref/closure. Slots
++       separately own their array, SOME and complete scalar header record.
++       No helper method calls a required allocation or semantic callback. *)
++    fun allocate_stream_headers meter count drop = let
++      val paid=ref false
++      val registration=ref(NONE : (unit -> unit) option ref option)
++      val fits=count>0 andalso count<=(scratch_limit-2080) div 160
++      val amount=if fits then 2080+160*count else 0
++      val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn _=>
++          if not fits orelse not(optional_cells meter (amount-32) 1)
++          then NONE else let
++            val _=paid:=true
++            val values=ref(SOME(Array.array(count,NONE :
++              program_header option)))
++            val cell=ref(SOME drop)
++            val _=registration:=SOME cell
++            val Meter {evictions,...}=meter
++            val _=evictions:=cell:: !evictions
++            fun remember i header=case !values of NONE=>()
++              | SOME array=>Array.update(array,i,SOME header)
++            fun copy i=case !values of NONE=>NONE | SOME array=>
++              (case Array.sub(array,i) of NONE=>NONE | SOME h=>SOME
++                {length= #length h,nodes_size= #nodes_size h,
++                 hyp_size= #hyp_size h,hypotheses= #hypotheses h,
++                 conclusion= #conclusion h,node_count= #node_count h,
++                 metadata= #metadata h})
++            fun retire () = let
++              val rest=remove_stream_registration cell (!evictions)
++            in values:=NONE;cell:=NONE;evictions:=rest;amount end
++          in SOME {remember=remember,copy=copy,retire=retire,charge=amount}
++            :stream_header_owner option end)) ()
++      fun close ()=Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn _=>if not(!paid) then () else
++          let val Meter {evictions,...}=meter
++              val _=Option.app(fn cell=>
++                (cell:=NONE;evictions:=
++                  remove_stream_registration cell (!evictions)))
++                (!registration)
++          in paid:=false;release meter amount end)
++    in case result of Exn.Res owner=>owner
++      | Exn.Exn error=>(ignore(Exn.capture close());Exn.reraise error) end
++    (* Retirement is a separate callee. After it unwinds the slot no longer
++       points at any helper; only its scalar receipt amount reaches release.
++       Stream execution copies a header under its own512-byte receipt and
++       leaves this callee before any required allocation or goal traversal. *)
++    fun stream_header_fee (slot:stream_header_owner option ref) =
++      case !slot of NONE=>0 | SOME owner=> #charge owner
++    fun copy_stream_header (slot:stream_header_owner option ref) i =
++      case !slot of NONE=>NONE | SOME owner=> #copy owner i
++    fun detach_stream_headers (slot:stream_header_owner option ref) =
++      case !slot of NONE=>0 | SOME owner=>let
++        val amount= #retire owner ()
++        val _=slot:=NONE
++      in amount end
++    fun retire_stream_headers meter slot =
++      Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++        (fn _=>let val amount=detach_stream_headers slot
++        in release meter amount end)
+     fun new_program_builder meter count = let
+       val total=ref (0:IntInf.int)
+       val maximum=ref (0:IntInf.int)
+@@ -3431,38 +3501,12 @@ fun native_crc32_try meter (span as {len,...}) =
+       val adopted=ref (0:IntInf.int)
+       val storage=ref (NONE : Word8Vector.vector array option)
+       val active=ref (NONE : (unit -> unit) option)
+-      (* Optional scalar headers never become identity authority. Their
+-         array, slot option and complete seven-word record are prepaid.
+-         The fixed controller owns the one eviction cell and dispatchers. *)
+-      val headers=ref (NONE : program_header option array option)
+-      val header_charge=ref 0
+-      val header_disabled=ref false
+-      val header_attempted=ref false
+-      fun clear_headers () = Thread_Attributes.with_attributes
+-        Thread_Attributes.no_interrupts (fn _=>let val amount= !header_charge
+-        in headers:=NONE;header_disabled:=true;header_charge:=0;
+-           release meter amount end)
+-      val header_registration=ref (NONE : (unit -> unit) option ref option)
+-      fun admit_headers () = let
+-        val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
+-          Thread_Attributes.no_interrupts (fn _=>
+-            if count>(scratch_limit-32) div 160 orelse
+-               not(optional_cells meter count 160) then
+-              header_disabled:=true
+-            else (header_charge:=32+160*count;
+-              headers:=SOME(Array.array(count,NONE : program_header option));
+-              let val cell=ref(SOME clear_headers)
+-                  val Meter {evictions,...}=meter
+-              in header_registration:=SOME cell;
+-                 evictions:=cell:: !evictions end))) ()
+-      in case result of Exn.Res()=>()
+-        | Exn.Exn error=>(ignore(Exn.capture clear_headers());
+-                         Exn.reraise error) end
++      val hint=ref(NONE : stream_header_owner option)
++      fun drop_headers ()=retire_stream_headers meter hint
+       fun remember i header = let
+-        val _=if !header_attempted orelse !header_disabled then () else
+-          (header_attempted:=true;admit_headers())
+-      in case !headers of NONE=>()
+-        | SOME values=>Array.update(values,i,SOME header) end
++        val _=if !summaries>0 orelse Option.isSome(!hint) then () else
++          hint:=allocate_stream_headers meter count drop_headers
++      in case !hint of NONE=>() | SOME owner=> #remember owner i header end
+       fun summary info = let val amount=packed_bytes info in
+         total:= !total+amount;
+         maximum:=IntInf.max(!maximum,amount);
+@@ -3564,30 +3608,31 @@ fun native_crc32_try meter (span as {len,...}) =
+          No array/slot escapes the copying callee. Required packed admission
+          includes this receipt together with planning and both byte buffers. *)
+       fun stream i action =
+-        if !header_disabled orelse not(Option.isSome(!storage)) then NONE
++        if not(Option.isSome(!hint)) orelse
++           not(Option.isSome(!storage)) then NONE
+         else let
+           val paid=ref false
+-          fun copy_header ()=case !headers of NONE=>NONE | SOME values=>
+-            case Array.sub(values,i) of NONE=>NONE | SOME h=>SOME
+-              {length= #length h,nodes_size= #nodes_size h,
+-               hyp_size= #hyp_size h,hypotheses= #hypotheses h,
+-               conclusion= #conclusion h,node_count= #node_count h,
+-               metadata= #metadata h}:program_header option
++          (* Explicit carrier bounds the two pre-reservation closures;
++             neither implicitly captures the complete builder environment. *)
++          val request={meter=meter,hint=hint,index=i,action=action,
++            begin_program=begin_program_with}
+           val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
+             Thread_Attributes.no_interrupts (fn original=>
+-              (reserve meter 512;paid:=true;
+-               Thread_Attributes.with_attributes original (fn _=>
+-                 case copy_header() of NONE=>NONE | SOME header=>let
++              (reserve (#meter request) 512;paid:=true;
++               Thread_Attributes.with_attributes original (fn _=>let
++                 val {meter,hint,index,action,begin_program}=request
++               in case copy_stream_header hint index of
++                   NONE=>NONE | SOME header=>let
+                    val opened=ref(NONE : program_stream option)
+-                   val writer=begin_program_with
+-                     (SOME(fn value=>opened:=SOME value)) i header
++                   val writer=begin_program
++                     (SOME(fn value=>opened:=SOME value)) index header
+                    val value=case (writer,!opened) of
+                        (SOME _,SOME value)=>value
+                      | _=>raise CodecFailure
+                          (Internal "stream writer unavailable")
+                    val _= #begin_nodes value ()
+                    val _=action(header,value)
+-                 in SOME(#length header) end)))) ()
++                 in SOME(#length header) end end)))) ()
+           fun close ()=Thread_Attributes.with_attributes
+             Thread_Attributes.no_interrupts (fn _=>
+               (Option.app(fn abort=>abort()) (!active);
+@@ -3611,19 +3656,16 @@ fun native_crc32_try meter (span as {len,...}) =
+               raise CodecFailure (Internal "missing packed goal") end)
+         val values=copied ()
+         val _=storage:=NONE
+-        val _=clear_headers()
+-        val _=Option.app(fn cell=>cell:=NONE) (!header_registration)
++        val _=drop_headers()
+       in values end
+       fun close ()=Thread_Attributes.with_attributes
+         Thread_Attributes.no_interrupts (fn _=>
+           (Option.app (fn abort=>abort()) (!active);storage:=NONE;
+-           clear_headers();
+-           Option.app(fn cell=>cell:=NONE) (!header_registration)))
++           drop_headers()))
+     in {capture={summary=summary,begin_program=begin_program}:program_capture,
+         stream={remember=remember,run=stream}:stream_capture,
+-        has_headers=fn()=>Option.isSome(!headers),
+-        header_fee=fn()=> !header_charge,drop_headers=clear_headers,
+-        total=fn()=> !total,maximum=fn()=> !maximum,
++        header_owner=hint,drop_headers=drop_headers,
++        total=total,maximum=maximum,
+         enable=enable,lookup=lookup,freeze=freeze,close=close} end
+     (* Packed programs and recipes are immutable, already checked values.
+        Only these borrowed tables and an opaque identity token escape. *)
+@@ -5046,10 +5088,12 @@ fun native_crc32_try meter (span as {len,...}) =
+       in Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+         (fn original=>let
+         fun packed_admitted ()=
+-          compact_room_with (#header_fee builder ()) meter arena view andalso
+-          packed_room meter arena view (#has_headers builder ())
+-            (#header_fee builder ()) (#total builder ())
+-            (#maximum builder ()) characters
++          compact_room_with (stream_header_fee (#header_owner builder))
++            meter arena view andalso
++          packed_room meter arena view
++            (stream_header_fee (#header_owner builder)>0)
++            (stream_header_fee (#header_owner builder)) (!(#total builder))
++            (!(#maximum builder)) characters
+         (* Optional lookup metadata must never make the original compact
+            factory lose room. Evict it once and retry the old decision. *)
+         val first_admission=compact_allowed andalso packed_admitted()
+@@ -5067,7 +5111,8 @@ fun native_crc32_try meter (span as {len,...}) =
+           checked_rank_charge arena+sorting_charge+extra
+         val compact = if not compact_allowed orelse
+             not(compact_room_with
+-              (if use_packed then #header_fee builder () else 0)
++              (if use_packed then
++                 stream_header_fee (#header_owner builder) else 0)
+               meter arena view) then NONE
+           else if not(optional_cells meter (factory_charge-32) 1) then NONE
+           else let

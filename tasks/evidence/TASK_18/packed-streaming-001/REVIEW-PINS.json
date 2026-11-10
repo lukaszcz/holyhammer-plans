@@ -1,0 +1,28 @@
+{
+  "commit": "5dc58dbfe4f377c5cd1e44d77e9ba32e84cbfc65",
+  "verdict": "PASS",
+  "findings_closed": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "count-clarity"
+  ],
+  "files": {
+    "RESULT.json": "f4100317dce8de2f0cfae91a8a98e64a8d62ab91f176e84cc77a910e6970a784",
+    "repair.patch": "29186b1334ee6f07f2c2b278575533de7ad2015f7c91f87b1ee4d9897fa0e7ae",
+    "owner/SOURCE-004.json": "27fc8d13430dc5859f79d264503f0c3be5fe987004f0f0b4952a56649f669a46",
+    "owner/F4-BOUND.md": "bca066e6d04223e09c19cbb631d7442dbd13c5b93c3c45b0817199f236adc275",
+    "owner/F6-BOUND.md": "610b9a2bfe10d8348a2d85195a7e56ac1ee93a4ccc141db5e183e4fc834e9432",
+    "owner/test-004/raw.log": "c3fb1bb773e8716541e3535e9e41f513feb9dd6226597c5e8c88580ac618c255",
+    "owner/test-004/EXIT.json": "73259196b61a25fac2e002d1a68139fdf396290f9c14c36745755683f5c17b90",
+    "owner/test-004/READBACK.json": "f4eb4f3bb46715f0b66d58919a3f47b4a1b19164ff631c14dcfbf14d916a1e0e",
+    "owner/test-004/resources.txt": "36dd36cdc147f0ccc06ec7af1e9a3ba38f110ba9013a341487a4651fe74359af",
+    "frozen004/crc-save.log": "9c37adb1e55a77a20ff868d45bae296a023d2fd91f0deac2931e728bd8cfa9ea",
+    "frozen004/crc-save.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "frozen004/crc-restart.log": "c2603dba7bef3e16f71fc3c9afbb5f9c75ee8d5859fdd442864bde1573c3f3c3",
+    "frozen004/crc-restart.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  }
+}

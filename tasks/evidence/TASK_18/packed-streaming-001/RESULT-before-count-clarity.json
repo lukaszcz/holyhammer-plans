@@ -1,0 +1,28 @@
+{
+  "base": "8bedc2fc37",
+  "child_assertions": 4,
+  "commit": "5dc58dbfe4f377c5cd1e44d77e9ba32e84cbfc65",
+  "exit_sha256": "73259196b61a25fac2e002d1a68139fdf396290f9c14c36745755683f5c17b90",
+  "history": "001 fixture-only compile failure retained;002 pre-F4 and003 pre-F6 functional471/469 evidence preserved unmodified; final004471+4 covers all F1-F6 fixes. No performance claim.",
+  "main_assertions": 471,
+  "patch_sha256": "29186b1334ee6f07f2c2b278575533de7ad2015f7c91f87b1ee4d9897fa0e7ae",
+  "primitive_exits": [
+    0,
+    0,
+    0
+  ],
+  "raw_sha256": "c3fb1bb773e8716541e3535e9e41f513feb9dd6226597c5e8c88580ac618c255",
+  "readback_sha256": "f4eb4f3bb46715f0b66d58919a3f47b4a1b19164ff631c14dcfbf14d916a1e0e",
+  "runtime": "Explicit A94c HOLDIR; f1ab compiled source/runtime unchanged except README. Borrowed heaps/FFI not copied.",
+  "source": {
+    "src/holyhammer/delta-codec-test/checked-identity-inject.py": "835854239375a765be7dca205c16c2112d9d21b1ec7d512f8086046119c70f3b",
+    "src/holyhammer/delta-codec-test/run.sh": "a4e25eb5e71ff26b733fab551df1f5e550cfb113bcb5f5aa8d7ae6476b122372",
+    "src/holyhammer/delta-codec-test/scalar-goal-inject.py": "77a4c86a69a4ec41b5e4c947af709bb59be13986e65168ead2015209cbd93f5b",
+    "src/holyhammer/delta-codec-test/stream-goal-fixture.sml": "341896964c911b8cfeb8a3e025a9182b7dc8a954fa3abef10841d0e59ee1ef89",
+    "src/holyhammer/delta-codec-test/stream-goal-inject.py": "77033975bb44061e87f6c4b80c55da9d0f173d9dcb909108d9d9b3da6bc1a574",
+    "src/holyhammer/hhLearnDelta.sml": "7eae27631e5cf0df27cc7dcbcdef010ddd1b9e895f1acbc43ff8cfc620501dbf"
+  },
+  "source004_sha256": "27fc8d13430dc5859f79d264503f0c3be5fe987004f0f0b4952a56649f669a46",
+  "status": "functional PASS; independent final review pending",
+  "worktree": "Retained until review/integration; only untracked local AGENTS guidance overlay remains."
+}

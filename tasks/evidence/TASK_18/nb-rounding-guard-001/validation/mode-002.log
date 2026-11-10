@@ -1,0 +1,26 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/postkernel/DBSearchParser.sml:83: warning: Matches are not exhaustive.
+Found near
+  fun
+     parse (stk as (... :: ...)) input ...
+           =
+           if idx = ... ... then eval stk else
+           let val ...; ... in case ... of ... end and
+     reduce stk = case stk of ... => ... | ... and
+     eval ... = case ... of ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+NB_ROUNDING_WITNESS finite=true name=a old_negative=C0109FA957E45DE3 unguarded_negative=C0109FA957E45DE2
+OK NB rounding: nearest build, all four query modes use old built cells
+OK NB rounding: all build modes retain nearest-query old fold
+OK NB rounding: attachment projection and query modes preserve old fold
+OK NB rounding: prior unguarded prefix diverges on a finite cross-mode case
+OK NB rounding: test failure restores original rounding mode
