@@ -1,0 +1,43 @@
+{
+  "integration_commit": "6faf2626b39653dfce4b803a3bc41ba1f02f5a63",
+  "parent": "f8df6b1e1a29b50044869e1b223ab035019a6832",
+  "component": "0c22e38cd5fca52a64ca749f1bc40e2fd8aa9ea8",
+  "exact_reviewed_diff_body": true,
+  "component_review_sha256": "53a227be4d00d57fb5d92735de01fef48fd511ae15cd5ce1b8956cc628af73ab",
+  "files": [
+    {
+      "path": "src/holyhammer/delta-codec-test/dense-scope-fixture.sml",
+      "sha256": "f4a1bf6492fb9f511d989bf72d49bf329e234b7c2714812292806daa5166c398",
+      "mode": "0o664"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/packed-dense-fixture.sml",
+      "sha256": "7139b77a96118519c68ead7d2f86797ea0437b255ea5e6fc9612abd4e9b5dff3",
+      "mode": "0o664"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/packed-dense-inject.py",
+      "sha256": "c89f06878f795ca37dd48caa8159a92831bde3e3559191eec77af25dbc1c80ca",
+      "mode": "0o664"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "ec6e91fc9c0ca7745366d170ed379c7c4b5ad71de48784092e8074d83998ef71",
+      "mode": "0o775"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scope-proof-inject.py",
+      "sha256": "03200170eb3177abfa943467938df704ef8cc35a1ca6daca21b98724422a5bd5",
+      "mode": "0o664"
+    },
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "2efcf0832d6686a0166b42ca4adeb04b2f8eefcc9ae419f2072709ce1f711dc6",
+      "mode": "0o664"
+    }
+  ],
+  "composition": "Exact reviewed Packed patch atop independently reviewed Unit-step; no whole-file identity claim for disjoint Unit-composed files. Existing run.sh mode0755 preserved.",
+  "diff_check_exit": 0,
+  "unrelated_untracked_A_files": "preserved untouched",
+  "integration_control_note": "Initial diff comparison excluded two new untracked fixture files; included them in the index, then exact reviewed body comparison passed before commit. No source correction or native rerun."
+}

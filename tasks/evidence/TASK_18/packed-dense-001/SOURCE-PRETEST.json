@@ -1,0 +1,90 @@
+{
+  "commit": "0c22e38cd5fca52a64ca749f1bc40e2fd8aa9ea8",
+  "baseline": "2bec7917f2f635e1da5c790c6f21fab594fbc24b",
+  "A_revision": "f8df6b1e1a29b50044869e1b223ab035019a6832",
+  "command": [
+    "timeout",
+    "180",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/packed-dense-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "expected_checks": 17,
+  "coverage": "Existing Sparse8 + literal two-array Dense4 + new packed Dense5. No full codec/children/native yet.",
+  "inputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/delta-codec-test/dense-scope-fixture.sml",
+      "sha256": "f4a1bf6492fb9f511d989bf72d49bf329e234b7c2714812292806daa5166c398"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/delta-codec-test/packed-dense-fixture.sml",
+      "sha256": "7139b77a96118519c68ead7d2f86797ea0437b255ea5e6fc9612abd4e9b5dff3"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/delta-codec-test/packed-dense-inject.py",
+      "sha256": "c89f06878f795ca37dd48caa8159a92831bde3e3559191eec77af25dbc1c80ca"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "8be6b793ad929a3fde45278bd494d5257d154618baa4935b8b28309d7dd2299c"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/delta-codec-test/scope-proof-inject.py",
+      "sha256": "03200170eb3177abfa943467938df704ef8cc35a1ca6daca21b98724422a5bd5"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-dense/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "d7dc1530a221a2796dcbe1419996bb690fac66f2edb74a227e42f1d6c2ad0146"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/packed-dense-001/RUN-FOCUSED.sh",
+      "sha256": "496c1c9855e4ab547377dac349e866152ac2b3d254dea668fc36227b64e089f1"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/packed-dense-001/focused-selftest.sml",
+      "sha256": "71a4e9c219c76ae675b7c5b42916243a1e4a4e53b067ff63d41bf3375d4f0bfa"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhLearnDelta.sml",
+      "sha256": "0b53770fb334a014aeafbf0c73335f0d5013a3dda5151badbed408cec575198f"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhLearnDelta.sig",
+      "sha256": "47dcfce2b04bafa567549b1b77a6d28a983d1ec84fbec71ecf8b046d4a61d2be"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhNBData.sml",
+      "sha256": "8213916b7a2d40aa228cba557e4d524c54482e0053305a5df0dc94d5088f6629"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/selftest.sml",
+      "sha256": "71a4e9c219c76ae675b7c5b42916243a1e4a4e53b067ff63d41bf3375d4f0bfa"
+    },
+    {
+      "path": "/tmp/hh-delta-codec-test.8wyZerA2/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    }
+  ],
+  "component_seam_A_revision": "200fa7a98c22e4f94d75395004d533093c3e6aa2",
+  "runtime_binding_note": "Unit-step integrated before runtime grant; borrowed kernel/runtime/NB/NBData/H unchanged, own private D remains exact component seam A200fa plus Packed. Final integration applies disjoint hunk atop Unit."
+}
