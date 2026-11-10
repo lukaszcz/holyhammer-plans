@@ -17,12 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): integrated source `200fa7a98c`;
-  M010 measured `4df9876c1d` passes165events/160rankings/fullM with Batch
-  admitted1 and8551 finalizations. Restore9.520s/driver14.403s remain
-  insufficient; warm transfer/HolSmt p9542.839/64.196ms is diagnostic only.
-  Formal011 stays valid FAIL470/512latency,66/66reference/all57semantics.
-  TASK18 stays open; STOP before TASK19.
+- TASK_18 — unblocked (in progress): integrated/measured source `6faf2626b3`;
+  M011 passes165events/160rankings/fullM. PackedDense admitted then shared
+  cache eviction observed; restore10.537s/driver15.813s remain insufficient.
+  Warm transfer/HolSmt p9534.479/50.084ms is diagnostic only. Formal011 stays
+  valid FAIL470/512latency,66/66reference/all57semantics. Open; STOP before19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -35,10 +34,10 @@
 
 ## 2. Next unblocked task
 
-TASK18: address measured remaining prepare/checked-row cost, then exercise
-final affected workflow and all512latency/66reference/semantic gates on the
-reviewed source. M010 is diagnostic evidence, not performance acceptance.
-No unchanged cohort retry. Commit/update progress and STOP before TASK19.
+TASK18: use M011's measured cache-lifetime/remaining-cost evidence for bounded
+reviewed repairs, then exercise final affected workflow and all512latency/
+66reference/semantic gates. No unchanged cohort retry or causal GC claim.
+Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log
 

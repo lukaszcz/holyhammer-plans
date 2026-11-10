@@ -1,0 +1,105 @@
+{
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/DEPENDENCY-CHECK.json": "9dfd1748144a89001d7e55d25c53229e827aef4c36ae4082b0661409a130ee77",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/IMAGES.json": "7321cdc95216aa012874ab2febf698bac259939a0b8eb41f516d46ae153189b3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/M-diagnostic.exit.json": "641b386d911d86dedd0e22b5f64e1b26038e59552f6f87c032da203290d02632",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/M-diagnostic.resources": "8ad82c3c184425cd3faf683c6ea036ffc1dacaa4cfc04bd518bb4b52b545be01",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/M-diagnostic.started.json": "364484b16ec78e8739443f6b9e00d61d58e6da4919eabaab5478cd6470099f03",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/PATHMAP.json": "952a90887fceb842843fef906badeac76ab219b3aaa7aa8358b99908a8e8f948",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/SEMANTICS.json": "a6a23de8a2a002e47de11e9d75ac90634f2d0b2baf05bbc59e5dc0f17e942b95",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/SOURCE.json": "fe76f463ea0e1e32b45c22df7f02098d8ace137f34299dd118e07efb6a3e3d75",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/build-state.exit.json": "78b8cbfc4f3e331e5ba01d2b2d25edaee234e095a0d9c7bbf9c8d2afc14b9dce",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/build-state.resources": "61fa35df2959fa4938534613d11011b679e8bb86744e198aaa44a28b3cc12919",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/build-state.started.json": "fd7306f60e9ab42d8ef51985c1e06229b07a1077694940d15f59f039e6f19338",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/commands.json": "d2fe04bd802838240f1b53335a757f7b230a024e390f8424adea206498cf0669",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/export-image.exit.json": "5a836593ffa19ee81161f192397ef71d627742eb50075e9ca0b4dd220bbffa02",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/export-image.resources": "9643fd383fde0c849ca4e72be32cec21ebe2a071fa1c430339b02fe27ff32c51",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/export-image.started.json": "3617b938e9bb4139f1369fce3e2dea58cf211ae20a0c56b769dd55fa4db30f36",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/metadata.exit.json": "d526837d52eaf1c6dbcdd409c11aeac9e05adb2ac8492cfc1794fd1f636bfe56",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/metadata.resources": "1dc3560c12e9e6860864ebcc5574976b4588904e487d41ea3dc28a8cb9a1f53c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/metadata.started.json": "1f2ce3862aa7e336e5ce82d864668927bbf14786398a357ced8269a05c8ec567",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/verify.exit.json": "ce69649025c016ac6c7f591657951fe22c8839871c108121764613556cbccefb",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/verify.log": "7b52ca9530593bdcb516d3c666d0b7873af2305e6e2468f780107d0fc18fafd6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/verify.resources": "6e9ad4a36ae1d28a7999804b801f0eff0517ce34ad6b3764ec939c4ef226f4db",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-011/verify.started.json": "af896df7427b46e5d57be340cc4af25870fcb9c733431dc080c46ed964583e8d"
+  },
+  "full_raw_sha256_from_original_verifier": "a118eaad1a7051582c517c26ce27bf323abbd73696c2b9b70e4505c5def966c3",
+  "metadata_edges_actually_verified": {
+    "hhNBData": {
+      "private_dependencies": [
+        "hhLearnDelta",
+        "hhNB"
+      ],
+      "sha256": "a88bbe41e9661509bc0f11f8610c1cec7d1c67af272d539b8608076acc3fc9c8"
+    },
+    "holyHammer": {
+      "private_dependencies": [
+        "hhNBData",
+        "hhMePo"
+      ],
+      "sha256": "fac0bf9bf7c5c60ccc3fa06ffc6b35c5596e1e8bc1947a31823306c89edd31c6"
+    }
+  },
+  "phases": {
+    "M-diagnostic": {
+      "finished_ns": 6825216605999088,
+      "interrupted": false,
+      "max_rss_kib": 4654692,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6825123663634885,
+      "system_seconds": "5.270604",
+      "timed_out": false,
+      "user_seconds": "74.670412"
+    },
+    "build-state": {
+      "finished_ns": 6825105559081839,
+      "interrupted": false,
+      "max_rss_kib": 4370896,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6825084616520006,
+      "system_seconds": "3.113134",
+      "timed_out": false,
+      "user_seconds": "16.295575"
+    },
+    "export-image": {
+      "finished_ns": 6825115758359319,
+      "interrupted": false,
+      "max_rss_kib": 726784,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6825112855624818,
+      "system_seconds": "0.434446",
+      "timed_out": false,
+      "user_seconds": "1.094002"
+    },
+    "metadata": {
+      "finished_ns": 6825076287012457,
+      "interrupted": false,
+      "max_rss_kib": 393116,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6825074382822150,
+      "system_seconds": "0.280806",
+      "timed_out": false,
+      "user_seconds": "0.8823059999999999"
+    },
+    "verify": {
+      "finished_ns": 6825228491676595,
+      "interrupted": false,
+      "max_rss_kib": 1357144,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6825225784609455,
+      "system_seconds": "0.684865",
+      "timed_out": false,
+      "user_seconds": "0.624877"
+    }
+  },
+  "post_source_pins_verified": 24,
+  "raw_scope": "first4MiB+last64KiB only; no fullstate parse/rehash",
+  "source_sha256": "fe76f463ea0e1e32b45c22df7f02098d8ace137f34299dd118e07efb6a3e3d75",
+  "stage_retained_mappings": 34,
+  "unwrapped_preimages": 12
+}
