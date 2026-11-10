@@ -1,0 +1,35 @@
+{
+  "release": "v5.9.2",
+  "version_evidence": "reuse count-frequencies-001/validation/library actual PolyML5.9.2 version receipt; no new native query",
+  "scope": "official matching-release source; no binary stack trace or installed source equivalence claimed",
+  "files": {
+    "FinalPolyML.sml": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/basis/FinalPolyML.sml",
+      "sha256": "75cb05d8a10b8fe1d0b7e375d6dc5e0dfb0a002830546a7be7caa7c9d3ee2ce9"
+    },
+    "InitialPolyML.ML": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/basis/InitialPolyML.ML",
+      "sha256": "e66095fbea4731069d5d5a2e09bae964cfd880f4a4684fcd93777df7b867e773"
+    },
+    "profiling.cpp": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/libpolyml/profiling.cpp",
+      "sha256": "534c470aa5064f18e7d074363a69b2210934bd0214f0571493027ce5b26a5e9c"
+    },
+    "profiling.h": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/libpolyml/profiling.h",
+      "sha256": "f6b06eb9eb9f90e8b0ebbc5f3de34330a6ebb189f2b102b5e096dc10f6d47aef"
+    },
+    "processes.cpp": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/libpolyml/processes.cpp",
+      "sha256": "3ac2def22ca70b763af255ea13e47be7524b90c74fd095cd1c1d56408b58a21b"
+    },
+    "locking.cpp": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/libpolyml/locking.cpp",
+      "sha256": "a595e9d512afd3140d58e9d4ae089f1c5339baef4115a290118a341a4b8b0c7c"
+    },
+    "locking.h": {
+      "url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/libpolyml/locking.h",
+      "sha256": "895f8b52a6ab513de190dcd83810392fd81d60013b3946f095771cdadbb816da"
+    }
+  }
+}
