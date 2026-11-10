@@ -1,0 +1,40 @@
+{
+  "status": "PASS_EXACT_SIX_FILE_MERGE",
+  "integrated_revision": "6932516ad9c603877faa8c793fc97397b5f2b8bc",
+  "isolated_head": "981563be7d58dcad17f5d98e7b428e4d2b241961",
+  "isolated_base": "636d4cda444fdbe7ca903fd7257d25db00b8845f",
+  "files": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "058ca32ccc4c33598727626e47d98f378b2d57d1e64db291892adc0af9da6433",
+      "preimage_sha256": "aa4f6ea5fc65d48e516ee1a0b5e5ad8dfb43fb9ea297ff73b37559299f139204"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "8ee56acc83e3221c22bde262d1422e02bceb2e20c88389897f2ec656ef669419",
+      "preimage_sha256": "5167aba389ced05d9f18e5daf7052a70997c4d733d7f6882faecf9974ffaa14e"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scope-proof-fixture.sml",
+      "sha256": "5b5fda4c535a83dab9897bb0b410e2b1fc3274844bcd5ab27109902f46cd2feb",
+      "preimage_sha256": "c134eb38287364606a20b34920a0a4bfdb4cf6d12a43a238f12e5cebde5ed345"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scope-proof-inject.py",
+      "sha256": "099cec0da455ce1783501a2c4b49f72f1b61f08394e13a2531eec9a85481b1bc",
+      "preimage_sha256": "fcfbc44f9651fa2bd8152754735e5ccae52437194cea4cb43dc6eb30a56be28e"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/dense-scope-fixture.sml",
+      "sha256": "fb69e4107aa67ab09b272c448472b536616e33a1d25416a8631b3b4d62adbada",
+      "preimage_sha256": null
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/dense-scope-inject.py",
+      "sha256": "ac26943e9b0e98c8015fcef66c748651b6bd18d055fac4f587736b408b3ea830",
+      "preimage_sha256": null
+    }
+  ],
+  "source_review_sha256": "5b7658f106de0902111cb815132a6f747931f03f1a441b9bc8106e6944bddbe2",
+  "scope": "Exact component/preimage bytes only; no native or M latency/admission claim."
+}

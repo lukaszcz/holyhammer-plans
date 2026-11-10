@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "head": "981563be7d58dcad17f5d98e7b428e4d2b241961",
+  "base": "636d4cda444fdbe7ca903fd7257d25db00b8845f",
+  "verified_retained_maps": 35,
+  "verified_frozen_source": 6,
+  "verified_stage_inputs": 13,
+  "actual_main": 506,
+  "actual_child": [
+    3,
+    3
+  ],
+  "primitive_exits": [
+    0,
+    0,
+    0
+  ],
+  "failed001": "reserved keyword parsefailure, zero assertions retained",
+  "files": {
+    "RESULT.json": "a57c08c99b80995a9570e875bb854b799a306d15a1db694c2bda5b0aff4bf899",
+    "repair.patch": "adc839095ade0f65f995bb999be594c3464b41b3934033c639362f618b1ac8e4",
+    "PROOF.md": "a69c9714ec7560bc52064a7baaab6c2c43856866f2c35d404fe2bb363144a733",
+    "PATHMAP.json": "ecbb52da092d7f0a52fe269102425a9407b29eb0a7afd3460357f961055a17ae",
+    "owner/SOURCE-PRETEST.json": "f0f279e51aca0bc47e0bcc199cfcf2eb9b4566a6697e2194d302c64cf6282029",
+    "owner/COMMAND.json": "7efe48f1452c5f4833aa1a5716fbc1b5e4b06af6bf857a11c8e172b9553fc012",
+    "owner/RUN-FROZEN.sh": "33280ecab673823c2be52cd4cc25dbe4b6588b381ed18f86d2d299850f8d3e27",
+    "owner/native.log": "eae8c43721c84c0974b83610d2ea145e05c3f77381806ff8c707a8d4d98e1dac",
+    "owner/EXIT.json": "2ac9469c42eb23dfc2f3cc360c69319687a693c910f15328f5f4b30dc2917eb3",
+    "owner/failed-001/native.log": "e2dc64fde318c01c71c75946f32f4a9b406d616719e5ca992e07dda9c93ad462",
+    "owner/failed-001/EXIT.json": "b73c91a144a061f52701ca2d3454b5fb956b69313a00a1090d8f2ad0a350a064",
+    "validation/crc-save.log": "3f7262b10b07f4fca297d98bb52b91a0f8080000e745fc291a73c0ec68fc9bee",
+    "validation/crc-save.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "validation/crc-restart.log": "c03ec214bb24372257653a4426d7af0f56f8c51725572ae6313e078407647adf",
+    "validation/crc-restart.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "REVIEW.md": "5b7658f106de0902111cb815132a6f747931f03f1a441b9bc8106e6944bddbe2"
+  },
+  "performance_acceptance": false
+}

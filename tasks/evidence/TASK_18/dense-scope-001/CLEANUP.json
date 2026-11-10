@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETE",
+  "integration_revision": "6932516ad9c603877faa8c793fc97397b5f2b8bc",
+  "owned_head": "981563be7d58dcad17f5d98e7b428e4d2b241961",
+  "removed_stages": [
+    "/tmp/hh-delta-codec-test.5pdJUtYb",
+    "/tmp/hh-delta-codec-test.B0FAggdY"
+  ],
+  "retention": "35 source/metadata mappings matched before removal; initial unused source-only D/selftest retained, original failed001 and corrected506+6 raw/source retained. Closed provider child heap was disposable after saved/restart checks; no runtime images copied.",
+  "scope": "Only exact owned dense stages; A/prefix/other worktrees unchanged.",
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dense-scope",
+  "removed_branch": "task18-dense-scope"
+}
