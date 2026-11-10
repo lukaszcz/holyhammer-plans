@@ -1,0 +1,36 @@
+{
+  "baseline": "9b9697ed92",
+  "commit": "7b2c5ff443",
+  "A_revision": "4df9876c1dbd459007542f19b191ef34dcb5e7d8",
+  "inputs": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-fact-map-reuse/src/holyhammer/hhNBData.sml",
+      "sha256": "8213916b7a2d40aa228cba557e4d524c54482e0053305a5df0dc94d5088f6629"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/fact-map-reuse-001/run.sh",
+      "sha256": "16383ea672856f8d16d0e113794cf494995fdd4b8b60a24a341d3b2700b43d0b"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-fact-map-reuse/src/holyhammer/captured-setup-test/run.sh",
+      "sha256": "5274c687c91c26f822d71ead4c87be56923a2334be149e94fbe5af0422fe7477"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-fact-map-reuse/src/holyhammer/captured-setup-test/selftest.sml",
+      "sha256": "83a64cac1a532c088a212fb0f1868c1cc2c193d2f0ef9df383245ad539a023f8"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-fact-map-reuse/src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+      "sha256": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619"
+    }
+  ],
+  "runtime": "Reuse configured A/bin/hol.state and A/bin tools; explicit holdir/heap/no_prereqs, no runtime build/copies.",
+  "command": [
+    "env",
+    "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "timeout",
+    "600",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/fact-map-reuse-001/run.sh"
+  ]
+}

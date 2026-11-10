@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "commit": "7b2c5ff443b309777d0c512f6a7b5badf6f70454",
+  "baseline": "9b9697ed9284ef4169fda2aba5255f394d25ec85",
+  "A_revision": "4df9876c1dbd459007542f19b191ef34dcb5e7d8",
+  "owned_files": [
+    "src/holyhammer/hhNBData.sml"
+  ],
+  "checks": 51,
+  "actual_exit": {
+    "returncode": 0,
+    "wall_seconds": 7.230839729309082,
+    "user_seconds": 6.89114,
+    "system_seconds": 0.794519,
+    "max_rss_kib": 578356,
+    "frozen_inputs_unchanged": true
+  },
+  "log_sha256": "ad1751f6883ad8a352fd92e550c9ea4685ae10bd4c5d14cb781759bbf7bc4b24",
+  "patch_sha256": "527e2e1f4e8131151c529215b2d9a8ea7cc91439908266ce950d730557d369a4",
+  "source_sha256": "8213916b7a2d40aa228cba557e4d524c54482e0053305a5df0dc94d5088f6629",
+  "coverage": "Unchanged existing captured-setup51 once: duplicate aliases, exact file restore, nonidentical fallback, callback/failure precedence, context ABA/IRQ and attachment ownership. No added mirror tests.",
+  "retention": "Generated stage/control source retained; stage and worktree remain until independent final review and integration grant."
+}

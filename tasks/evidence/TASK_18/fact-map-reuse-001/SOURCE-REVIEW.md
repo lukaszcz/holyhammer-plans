@@ -1,0 +1,7 @@
+PASS_SOURCE_CONTROL_ONLY; no findings, actual51 pending.
+
+Reviewed one-file7b2c5ff443 versus exactA4df selective9b9697ed92. Five declared source/control inputs and retained product copy match SOURCE-PRETEST. Public signatures are unchanged.
+
+Eligible restore constructs dnew String.compare facts at its original eligibility point and tests the same winning duplicate bindings in the same ordered traversal. Only after original eligible and check() does it pass that immutable local map to preparation_with_named. Preparation still captures its own Context snapshot/key+mutationserial before choosing/building named. Ordinary preparation passes NONE, preserving capture-before-mapbuild; ineligible restore and generic public calls use the literal old map construction. String comparator/map construction has no theorem, namespace, metric or other callback side effect. Immutable input/fact maps make this exactly the map the removed second dnew would produce, without cross-call reuse. All theorem freshness/capture, metadata, callbacks, errors and final context fences remain.
+
+Runner is the unchanged existing captured-setup harness with only explicit owned source path, retainedstage trap, and matching A HOLDIR/heap/no_prereqs/GC1 transport. Existing51 assertions/reference source are unchanged. It loads/instruments private current dependencies by the existing route, not a cached old NBData. No extra source inventory, runtime build or native execution by reviewer. Actual test and final receipt are still pending root lane grant.
