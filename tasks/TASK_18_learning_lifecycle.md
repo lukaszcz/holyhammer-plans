@@ -10,13 +10,14 @@ audited valid performance failure on `a1a2cfe939`:470/512 latency and66/66
 reference checks pass; all57 semantic validators pass, with no validity errors.
 Its 42 latency failures are 32 postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95.
 All 33 epoch010 failures remain and 9 more fail; no unchanged retry is authorized.
-Subsequent reviewed repairs are now integrated at `835e970140`, including
-scope/arity reuse, CountFreq Flat storage and the packed writer. Their M003
-probe passes165 events/160 rankings/fullM, with99.9956% frequency cells Flat;
-restore remains11.445s (rows3.818s,publication2.862s), so gain is insufficient.
-This diagnostic does not supersede formal011 or establish causal speedup.
-[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
-[M003 audit](evidence/TASK_18/restore-cache-use-003/ACTUAL-REVIEW.md).
+Current reviewed repairs are integrated at `e3670b550a`, including CountFreq,
+MeSh cold overlap, no-hint dispatch and graph fixes. M007 passes165 events/
+160 rankings/fullM with8192 active; dependency-owned MePo loading preserves
+bootstrap import chronology. Restore11.033s/rank.685s/driver16.728s remain
+insufficient;9,072,232 direct uncached updates are observed. GC shifts and warm
+samples are descriptive, with no causal speedup or formal acceptance claim.
+M004–006 failures remain retained. [Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
+[M007 audit](evidence/TASK_18/restore-cache-use-007/ACTUAL-REVIEW.md).
 
 Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
 combined codec461+4 checks. Their one M diagnostic passes165 semantic events,

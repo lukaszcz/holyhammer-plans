@@ -1,9 +1,16 @@
 # TASK18 current status: IN PROGRESS
 
-Current integrated source remains `a1a2cfe939`: reviewed scalar validation,
-neutral sharing, bounded goal arithmetic/streaming, NB prefixes and exact
-rounding-mode guards. Codec471+4 and NB1553 baseline plus5 mode groups pass;
-all review findings are closed.
+Current integrated source is `e3670b550a`: reviewed CountFreq, MeSh cold
+overlap, no-hint dispatch and graph fixes follow earlier repairs. M007 original
+semantics pass165events/160rankings/fullM,8192active; restore11.033s/rank.685s/
+driver16.728s remain insufficient. Its9,072,232 direct uncached updates prove
+the new route is used; bundled timing/GC shifts are not causal evidence.
+[Actual audit](../restore-cache-use-007/ACTUAL-REVIEW.md) and
+[initialization rule](../restore-cache-use-007/INITIALIZATION-ORDER.md) retain
+source, dependency-owned MePo order and bounded warm summary. M004interruption
+and005/006inactive failures stay history. Formal011 remains latest; no current
+performance acceptance. Normal025 below is scoped to its recorded source;
+final changed-source workflow follows the remaining repair milestone.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.

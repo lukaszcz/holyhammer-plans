@@ -1,0 +1,30 @@
+{
+  "status": "DIAGNOSTIC_INACTIVE_POPULATION_FAILURE",
+  "revision": "e3670b550a13e6be992ca876e69f444da4c817bd",
+  "M_returncode": 1,
+  "M_wall_seconds": 40.15925706,
+  "M_user_seconds": "38.050674",
+  "M_system_seconds": "3.543045",
+  "M_max_rss_kib": 4418512,
+  "loaded_result": {
+    "constructor": "LearningLoaded",
+    "active": 0,
+    "inactive": 8192,
+    "observations": 8192
+  },
+  "assertion_condition": "unchanged and failed",
+  "verify_executed": false,
+  "completed165events160rankings_fullM_performance": "UNOBSERVED",
+  "exact_cause": "unproved; loadorder diagnosis owned by mesh/root",
+  "raw_images_source_stage": "preserved once and untouched inE006/S006",
+  "evidence": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-006/SOURCE.json": "0c2cca40efa5ba2b80d2f2903560c3fe12b1cb81dcd8962cda66dc27fa6cf73e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-006/commands.json": "9d3341bf64b6d1afced16433351f1c8bfe4f2db70396f18c436d3d1ed9ae0f10",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-006/M.log": "d2b81ab5d721711dd4df481d7a67d33984938a6543cd2fcfbce144be38198972",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-006/M-diagnostic.exit.json": "e7a029b15d3d71f076ba8776acc77cb900b938671833609892be6f357d846260",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-006/PRODUCED-IMAGES.json": "070853f44a414bf0456a86ec8dd42cedf44021d64333e4c945df3997bb87f5b3"
+  },
+  "retained_paths": 38,
+  "retained_pathmap_sha256": "e8c1534d1153670853d4fc32b4e1ea0d90ac113b5b8011909497d25d4a451ea8",
+  "later007_observation": "rootreports publicfirst success/all8192active afterdependency-ownedMePoroute; fullsemanticverification pending"
+}
