@@ -23,9 +23,10 @@
   Normal013 affected compile/fixtures/heap/REPL28/restart33 independently pass;
   epoch005 completed INVALID:61/66 reference checks, all57 semantic validators.
   Current M diagnostic is reviewed; its worktree was removed. Cold repairs
-  are reviewed and integrated as `33a99e5ee7`: length426 checks, counter430;
-  metered-promotion finding closed; both worktrees/stages/branches removed.
-  Request-local NB/MePo allocation repair remains in an independent worktree.
+  are reviewed: length426 checks, counter430; metered finding closed and
+  worktrees removed. Ranking allocation repair passed1154 applicable checks,
+  reviewed and merged as `aa4ba06229`; its worktree is being removed.
+  Normal014 combined workflow is starting; no new engineering pass claimed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

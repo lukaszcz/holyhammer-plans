@@ -1,0 +1,488 @@
+diff --git a/src/holyhammer/hhMePo.sml b/src/holyhammer/hhMePo.sml
+index 11ebd7660d..76b79f6e8a 100644
+--- a/src/holyhammer/hhMePo.sml
++++ b/src/holyhammer/hhMePo.sml
+@@ -1131,17 +1131,16 @@ fun rank_with (fudge : fudge) prepare prepare_dirty
+       map #thmid (take max_facts with_specials)
+     end
+ 
+-(* Before reusing a wrapped stamp, invalidate BOTH kinds of request-local
+-   marks. Unbounded Int implementations cannot overflow this generation. *)
+-fun advance_generation generation dirty_stamps score_stamps =
++(* Zero is unmarked; live epochs are 1..255. Before reusing epoch one,
++   invalidate BOTH kinds of marks. Current relevance statuses stay intact. *)
++fun advance_generation (generation : Word8.word ref)
++    dirty_stamps score_stamps =
+   let
+-    val reset = case Int.maxInt of
+-        SOME limit => !generation = limit
+-      | NONE => false
+-    val stamp = if reset then 0 else !generation + 1
++    val reset = !generation = 0w255
++    val stamp = if reset then 0w1 else Word8.+ (!generation,0w1)
+     val _ = if reset then
+-        (Array.modify (fn _ => ~1) dirty_stamps;
+-         Array.modify (fn _ => ~1) score_stamps) else ()
++        (Word8Array.modify (fn _ => 0w0) dirty_stamps;
++         Word8Array.modify (fn _ => 0w0) score_stamps) else ()
+     val _ = generation := stamp
+   in stamp end
+ 
+@@ -1172,17 +1171,17 @@ fun mepo_rank
+             end)
+         in fn i => RealVector.sub (adjusted, i) end
+     (* 1 relevant, 0 irrelevant, 2 neutral (reverse match only). *)
+-    val status = Array.array (count, 0)
++    val status = Word8Array.array (count, 0w0)
+     val initialized = ref false
+-    val dirty_stamps = Array.array (count, 0)
+-    val score_stamps = Array.array (score_count, ~1)
++    val dirty_stamps = Word8Array.array (count, 0w0)
++    val score_stamps = Word8Array.array (score_count, 0w0)
+     val score_values = RealArray.array (score_count, 0.0)
+-    val generation = ref 0
++    val generation = ref (0w1 : Word8.word)
+     fun update_status rel i =
+       let val (p, _, _) = Vector.sub (weights, i) in
+-        Array.update (status, i,
+-          if pconst_hyper_mem match_ptype rel p then 1
+-          else if pconst_hyper_mem swapped_match rel p then 2 else 0)
++        Word8Array.update (status, i,
++          if pconst_hyper_mem match_ptype rel p then 0w1
++          else if pconst_hyper_mem swapped_match rel p then 0w2 else 0w0)
+       end
+     fun score (fact : cached_fact) =
+       let
+@@ -1190,18 +1189,18 @@ fun mepo_rank
+               (r, ir, has_rel, significant)
+           | sum ((i, shadows) :: rest) r ir has_rel significant =
+               let
+-                val state = Array.sub (status, i)
++                val state = Word8Array.sub (status, i)
+                 (* Inspect only visited features until significance is
+                    known; no request-sized copy of invariant flags. *)
+                 val significant' = significant orelse
+-                  (state <> 2 andalso
++                  (state <> 0w2 andalso
+                    not (odd_const_name (#1 (#1 (Vector.sub (weights, i))))))
+               in
+-                if state = 1 then
++                if state = 0w1 then
+                   sum rest (r + #2 (Vector.sub (weights, i))) ir
+                     true significant'
+-                else if state = 2 orelse List.exists
+-                  (fn j => Array.sub (status, j) = 1) shadows
++                else if state = 0w2 orelse List.exists
++                  (fn j => Word8Array.sub (status, j) = 0w1) shadows
+                 then sum rest r ir has_rel significant'
+                 else sum rest r (ir + irrelevant_weight i)
+                   has_rel significant'
+@@ -1218,16 +1217,17 @@ fun mepo_rank
+        zero. Its reads and arithmetic are pure; avoid summing irrelevant
+        weights for these facts. Eligible facts keep the exact old sum. *)
+     fun eligible_score (fact : cached_fact) =
+-      if List.exists (fn (i, _) => Array.sub (status, i) = 1) (#indices fact)
++      if List.exists (fn (i, _) => Word8Array.sub (status, i) = 0w1)
++          (#indices fact)
+       then score fact else 0.0
+     fun memo_score (fact : cached_fact) =
+       let val i = #score_id fact in
+-        if Array.sub (score_stamps, i) = !generation then
++        if Word8Array.sub (score_stamps, i) = !generation then
+           RealArray.sub (score_values, i)
+         else let
+           val value = eligible_score fact
+           val _ = RealArray.update (score_values, i, value)
+-          val _ = Array.update (score_stamps, i, !generation)
++          val _ = Word8Array.update (score_stamps, i, !generation)
+         in value end
+       end
+     fun prepare rel _ =
+@@ -1250,10 +1250,10 @@ fun mepo_rank
+                  NONE => ()
+                | SOME indices => List.app (fn i =>
+                    (update_status new i;
+-                    Array.update (dirty_stamps, i, stamp))) indices)
++                    Word8Array.update (dirty_stamps, i, stamp))) indices)
+           else ()) () new
+       in fn (fact : cached_fact) => List.exists
+-        (fn (i, _) => Array.sub (dirty_stamps, i) = stamp) (#indices fact)
++        (fn (i, _) => Word8Array.sub (dirty_stamps, i) = stamp) (#indices fact)
+       end
+   in
+     rank_with default_fudge prepare prepare_dirty context goal max_facts
+diff --git a/src/holyhammer/hhNB.sml b/src/holyhammer/hhNB.sml
+index 09faddb3ba..90368d5f0a 100644
+--- a/src/holyhammer/hhNB.sml
++++ b/src/holyhammer/hhNB.sml
+@@ -1103,16 +1103,10 @@ fun score_parts (model as Model {baseline = Baseline {names, ...}, ...})
+     goal name = Option.map (#parts (query model goal))
+       (Redblackmap.peek (names, name))
+ 
+-fun score_values_with_shards shards (model as Model {rows, ...}) goal =
++(* The same ranges, fork tree and joins serve immutable diagnostic vectors
++   and the ranker's one request-owned output array. No row is skipped. *)
++fun score_ranges_with_shards shards count range join_two join_four =
+   let
+-    (* Workers read only immutable numeric data and the prepared query.
+-       Each owns its result vector; the original candidate order is restored
+-       before the unchanged serial prefix sort. Nested joins also join every
+-       started worker on failures or interruption. *)
+-    val score = #total (query model goal)
+-    val count = Vector.length rows
+-    fun range first size = RealVector.tabulate (size, fn i =>
+-      score (first + i))
+     val processors = case Thread.numPhysicalProcessors () of
+         SOME n => n | NONE => Thread.numProcessors ()
+   in
+@@ -1122,7 +1116,7 @@ fun score_values_with_shards shards (model as Model {rows, ...}) goal =
+         val first = (count + 1) div 2
+         val (left, right) = smlParallel.fork_join
+           (fn () => range 0 first) (fn () => range first (count - first))
+-      in RealVector.concat [left, right] end
++      in join_two (left, right) end
+     else
+       let
+         val width = count div 4
+@@ -1133,9 +1127,36 @@ fun score_values_with_shards shards (model as Model {rows, ...}) goal =
+         val ((a, b), (c, d)) = smlParallel.fork_join
+           (fn () => smlParallel.fork_join (fn () => part 0) (fn () => part 1))
+           (fn () => smlParallel.fork_join (fn () => part 2) (fn () => part 3))
+-      in RealVector.concat [a, b, c, d] end
++      in join_four (a, b, c, d) end
+   end
+ 
++fun score_values_with_shards shards (model as Model {rows, ...}) goal =
++  let
++    val score = #total (query model goal)
++    val count = Vector.length rows
++    fun range first size = RealVector.tabulate (size, fn i => score (first+i))
++  in score_ranges_with_shards shards count range
++       (fn (a,b) => RealVector.concat [a,b])
++       (fn (a,b,c,d) => RealVector.concat [a,b,c,d]) end
++
++(* Workers write disjoint ascending ranges and every started task joins
++   before the caller sorts or releases this array. Its cells never escape
++   through the public immutable score-vector API. *)
++fun score_array_with_shards shards (model as Model {rows, ...}) goal =
++  let
++    val score = #total (query model goal)
++    val count = Vector.length rows
++    val values = RealArray.array (count, 0.0)
++    fun range first size =
++      let
++        val stop = first + size
++        fun loop i = if i = stop then () else
++          (RealArray.update (values, i, score i); loop (i+1))
++      in loop first end
++    val _ = score_ranges_with_shards shards count range
++      (fn _ => ()) (fn _ => ())
++  in values end
++
+ fun score_values model goal = score_values_with_shards 4 model goal
+ 
+ fun scores (model as Model {baseline = Baseline {names, ...}, ...})
+@@ -1189,7 +1210,7 @@ fun rank_with_shards shards (model as Model {baseline = Baseline
+       {pool, goal_features, n} =
+   if n <= 0 then [] else
+   let
+-    val values = score_values_with_shards shards model goal_features
++    val values = score_array_with_shards shards model goal_features
+     (* The standard admitted pool needs neither name lookups, SOME wrappers
+        nor name/score tuples. Generic pools retain caller order and repeats;
+        unknown names (including non-admitted aliases) are still filtered. *)
+@@ -1197,7 +1218,7 @@ fun rank_with_shards shards (model as Model {baseline = Baseline
+         admitted_indices
+       else List.mapPartial (fn name => Redblackmap.peek (names, name)) pool
+     fun compare (a, b) = Real.compare
+-      (RealVector.sub (values, b), RealVector.sub (values, a))
++      (RealArray.sub (values, b), RealArray.sub (values, a))
+   in map (fn i => #name (Vector.sub (candidates, i)))
+        (prefix_sort n compare indices) end
+ 
+diff --git a/src/holyhammer/mepo-projection-test/run.sh b/src/holyhammer/mepo-projection-test/run.sh
+index 11f2704225..0a8f2ee8cd 100755
+--- a/src/holyhammer/mepo-projection-test/run.sh
++++ b/src/holyhammer/mepo-projection-test/run.sh
+@@ -37,6 +37,14 @@ s = s.replace(anchor, '      then score fact else 0.0)\n')
+ anchor = 'fun mepo_rank\n'
+ assert s.count(anchor) == 1
+ s = s.replace(anchor, 'val test_score_misses = ref 0\n\n' + anchor)
++anchor = 'fun advance_generation (generation : Word8.word ref)\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, 'val test_generation_steps = ref 0\n\n' + anchor)
++anchor = '    val reset = !generation = 0w255\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor,
++    '    val _ = test_generation_steps :=\n'
++    '      !test_generation_steps + 1\n' + anchor)
+ p.write_text(s)
+ source = Path(sys.argv[2]).read_text()
+ start = source.index('fun mepo_has_pconst')
+diff --git a/src/holyhammer/mepo-projection-test/selftest.sml b/src/holyhammer/mepo-projection-test/selftest.sml
+index 54ecaa5c2b..c1577d5370 100644
+--- a/src/holyhammer/mepo-projection-test/selftest.sml
++++ b/src/holyhammer/mepo-projection-test/selftest.sml
+@@ -132,17 +132,64 @@ val _ = let
+   in expect "nonfinite intermediate weights retain the old finite-score guard"
+     (parity malformed [([],p),([q],p)] [1,3,25]) end
+ val _ = let
+-  val old = case Int.maxInt of SOME n => n | NONE => 100
+-  val generation = ref old
+-  val dirty = Array.fromList [old,0,2]
+-  val scores = Array.fromList [old,0,3]
++  val generation = ref (0w255 : Word8.word)
++  val dirty = Word8Array.fromList [0w255,0w1,0w2]
++  val scores = Word8Array.fromList [0w255,0w1,0w3]
+   val stamp = M.advance_generation generation dirty scores
+-  val wanted = case Int.maxInt of
+-      SOME _ => stamp=0 andalso
+-        Array.foldl (fn (x,b) => x= ~1 andalso b) true dirty andalso
+-        Array.foldl (fn (x,b) => x= ~1 andalso b) true scores
+-    | NONE => stamp=101
+-  in expect "stamp wrap invalidates dirty and score marks before reuse" wanted
++  in expect "byte stamp wrap clears both mark arrays before epoch one"
++    (stamp=0w1 andalso !generation=0w1 andalso
++     Word8Array.foldl (fn (x,b) => x=0w0 andalso b) true dirty andalso
++     Word8Array.foldl (fn (x,b) => x=0w0 andalso b) true scores)
++  end
++val _ = let
++  val generation = ref (0w1 : Word8.word)
++  val dirty = Word8Array.fromList [0w0,0w1]
++  val scores = Word8Array.fromList [0w0,0w1]
++  fun step 0 verified = verified
++    | step n verified =
++        let
++          val stamp = M.advance_generation generation dirty scores
++          val verified = verified andalso stamp<>0w0 andalso
++            (stamp<>0w1 orelse
++             (Word8Array.sub (dirty,1)=0w0 andalso
++              Word8Array.sub (scores,1)=0w0))
++          val _ = if stamp=0w1 then
++              (Word8Array.update (dirty,1,stamp);
++               Word8Array.update (scores,1,stamp)) else ()
++        in step (n-1) verified end
++  in expect "more than two byte epoch cycles never revive stale marks"
++    (step 600 true)
++  end
++val _ = let
++  val symbols = List.tabulate (271,fn i =>
++    mk_var ("long_chain" ^ Int.toString i,bool))
++  val chain_facts = List.tabulate (270,fn i =>
++    {thmid="LongTheory.step" ^ Int.toString i,
++     theory="Fixture",
++     concl=mk_conj (List.nth (symbols,i),List.nth (symbols,i+1)),
++     stature=plain})
++  (* Shared theory relevance keeps remote links above the hopeless cutoff,
++     but below admission until their adjacent chain symbol becomes relevant.
++     The delayed fact needs both an old relevant symbol and the final one.
++     Losing old statuses at stamp wrap would leave it below the threshold. *)
++  val delayed = {thmid="LongTheory.delayed",theory="Fixture",
++    concl=list_mk_conj (List.tabulate (100,fn _ => hd symbols) @
++      [List.nth (symbols,270)] @ List.tabulate (20,fn i =>
++        mk_var ("delayed_noise" ^ Int.toString i,bool))),stature=plain}
++  val context = M.make_context
++    {current_theory="Fixture",facts=chain_facts @ [delayed]}
++  val goal = ([],hd symbols)
++  val _ = M.test_generation_steps := 0
++  val actual = M.mepo_rank context goal 2000
++  val steps = !M.test_generation_steps
++  val original = M.mepo_rank_with_fudge M.default_fudge context goal 2000
++  val _ = print ("MePo byte wrap trace: steps=" ^ Int.toString steps ^
++    " parity=" ^ Bool.toString (actual=original) ^
++    " actual=" ^ Int.toString (length actual) ^
++    " expected=" ^ Int.toString (length chain_facts+1) ^ "\n")
++  in expect "real ranking crosses byte wrap with old relevance intact"
++    (steps>255 andalso actual=original andalso
++     actual=map #thmid chain_facts @ [#thmid delayed])
+   end
+ val _ = print "MePo paired projection and score recipe fixtures complete\n"
+ end
+diff --git a/src/holyhammer/rank-allocation-test/run.sh b/src/holyhammer/rank-allocation-test/run.sh
+new file mode 100755
+index 0000000000..258d647c58
+--- /dev/null
++++ b/src/holyhammer/rank-allocation-test/run.sh
+@@ -0,0 +1,42 @@
++#!/bin/sh
++# Existing NB oracles plus a private old-vector/new-array representation seam.
++set -eu
++here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
++source_dir=$(CDPATH= cd -- "$here/.." && pwd)
++: "${HOLDIR:?set HOLDIR to an existing configured HOL installation}"
++stage=$(mktemp -d "${TMPDIR:-/tmp}/hh-rank-allocation.XXXXXXXX")
++cleanup () {
++  if [ "${HH_ALLOCATION_KEEP:-0}" = 1 ]; then
++    printf 'Retained NB allocation stage: %s\n' "$stage"
++  else
++    rm -rf "$stage"
++  fi
++}
++trap cleanup 0
++trap 'exit 129' HUP
++trap 'exit 130' INT
++trap 'exit 143' TERM
++cp "$source_dir/hhNB.sig" "$source_dir/hhNB.sml" "$stage/"
++cp "$source_dir/hhNBSelftest.sml" "$stage/"
++cp "$here/selftest.sml" "$stage/selftest.sml"
++python3 - "$stage/hhNB.sml" <<'PY'
++from pathlib import Path
++import sys
++p = Path(sys.argv[1])
++s = p.read_text()
++anchor = 'structure hhNB :> hhNB ='
++assert s.count(anchor) == 1
++p.write_text(s.replace(anchor, 'structure hhNB ='))
++PY
++cat > "$stage/Holmakefile" <<MAKE
++INCLUDES = $HOLDIR/src/holyhammer
++selftest.uo: hhNB.uo hhNBSelftest.uo
++MAKE
++(cd "$stage" && "$HOLDIR/bin/Holmake" --holdir="$HOLDIR" \
++  --holstate="$HOLDIR/bin/hol.state" --no_prereqs hhNB.uo selftest.uo &&
++  "$HOLDIR/bin/hol" --gcthreads=1 --maxheap=2048 run \
++    "--holstate=$HOLDIR/bin/hol.state" hhNB.uo selftest.uo)
++
++# MePo's existing focused workflow keeps the rich independent old kernels.
++HH_MEPO_KEEP=${HH_ALLOCATION_KEEP:-0} \
++  sh "$source_dir/mepo-projection-test/run.sh"
+diff --git a/src/holyhammer/rank-allocation-test/selftest.sml b/src/holyhammer/rank-allocation-test/selftest.sml
+new file mode 100644
+index 0000000000..05a3755ca7
+--- /dev/null
++++ b/src/holyhammer/rank-allocation-test/selftest.sml
+@@ -0,0 +1,134 @@
++structure selftest = struct
++open HolKernel aiLib testutils
++structure N = hhNB
++fun expect label truth = (tprint label;
++  if truth then OK () else die ("FAILED: " ^ label))
++
++(* Frozen ecb rank kernel: full immutable score vectors followed by the
++   existing exact prefix sort. This preserves its nonfinite/error eligibility,
++   which cannot be replaced by a generic total-order heap oracle. *)
++fun legacy_rank shards (model as N.Model {baseline = N.Baseline
++      {candidates,admitted_pool,admitted_indices,names,...},...})
++    {pool,goal_features,n} =
++  if n<=0 then [] else
++  let
++    val values = N.score_values_with_shards shards model goal_features
++    val indices = if PolyML.pointerEq (pool,admitted_pool) then admitted_indices
++      else List.mapPartial (fn name => Redblackmap.peek (names,name)) pool
++    fun compare (a,b) = Real.compare
++      (RealVector.sub (values,b),RealVector.sub (values,a))
++  in map (fn i => #name (Vector.sub (candidates,i)))
++       (N.prefix_sort n compare indices) end
++
++fun same_real (a,b) =
++  (Real.== (a,b) andalso Real.signBit a=Real.signBit b) orelse
++  (Real.isNan a andalso Real.isNan b)
++fun same_outcome left right =
++  case (Exn.capture left (),Exn.capture right ()) of
++      (Exn.Res a,Exn.Res b) => a=b
++    | (Exn.Exn Interrupt,_) => raise Interrupt
++    | (_,Exn.Exn Interrupt) => raise Interrupt
++    | (Exn.Exn a,Exn.Exn b) => General.exnName a=General.exnName b
++    | _ => false
++fun doc identity features : N.document =
++  {identity=identity,features=features}
++fun candidate name identity document : N.candidate =
++  {name=name,identity=identity,document=document,pure=false}
++val documents = [doc "hot" [1,2],doc "cold" [2,3],doc "empty" []]
++val small_baseline = N.compile
++  {documents=documents,candidates=
++     [candidate "a" "ia" "hot",candidate "alias-a" "ix" "hot",
++      candidate "b" "ib" "cold",candidate "empty" "ie" "empty"],
++   observations=[]}
++val small = N.empty small_baseline
++val attached = N.attach small_baseline
++  {documents=[doc "proof" [1,3]],observations=
++    [{document="proof",premises=["ia","ib"],effective=[],active=true}]}
++val queries = [[],[(1,1.0)],[(3,~2.0),(1,0.5)],[(2,0.0)],
++  [(1,1.0),(1,~1.0)],[(777,Real.posInf)],[(1,Real.posInf)],
++  [(2,Real.posInf)],[(1,Real.posInf),(1,Real.negInf)]]
++fun check_arrays model = List.all (fn shards => List.all (fn query =>
++  let
++    val vector = N.score_values_with_shards shards model query
++    val array = N.score_array_with_shards shards model query
++  in RealVector.length vector=RealArray.length array andalso
++     RealVector.foldli (fn (i,x,yes) =>
++       yes andalso same_real (x,RealArray.sub (array,i))) true vector end)
++  queries) [2,4]
++fun check_rank model pools queries counts = List.all (fn shards =>
++  List.all (fn pool => List.all (fn query => List.all (fn n =>
++    let val args = {pool=pool,goal_features=query,n=n}
++    in same_outcome (fn () => legacy_rank shards model args)
++         (fn () => N.rank_with_shards shards model args) end) counts) queries)
++    pools) [2,4]
++val _ = expect "NB array scores exactly match immutable diagnostics"
++  (check_arrays small andalso check_arrays attached)
++val _ = expect "NB rank keeps vector-kernel aliases/ties/errors/nonfinite rules"
++  (List.all (fn model => check_rank model
++    [N.names small_baseline,["missing","b","a","alias-a","a","empty"]]
++    queries [~1,0,1,2,9]) [small,attached])
++
++(* More than 8192 rows enters the production numeric shard branches when
++   this runtime has four physical processors. Equal-score rows stress ties. *)
++val large_candidates = List.tabulate (8193,fn i =>
++  candidate ("row" ^ Int.toString i) ("identity" ^ Int.toString i)
++    (if i mod 2=0 then "hot" else "cold"))
++val large_baseline = N.compile
++  {documents=documents,candidates=large_candidates,observations=[]}
++val large = N.empty large_baseline
++val large_names = N.names large_baseline
++val _ = expect "NB disjoint shard writes retain every original score cell"
++  (check_arrays large)
++val _ = expect "NB two/four shard ranking preserves original bounded-sort order"
++  (check_rank large
++    [large_names,rev large_names,["missing","row1","row0","row1","row8"]]
++    [[],[(1,1.0)]] [0,1,3,31,8200])
++val _ = let
++  val N.Model {baseline,df,population,rows,weighted_negative} = large
++  val last = Vector.length rows-1
++  val poisoned_rows = Vector.mapi (fn (i,row) =>
++    if i<>last then row else
++      {row= #row row,positive=RealVector.fromList [],
++       negative= #negative row,prior= #prior row}) rows
++  val poisoned = N.Model {baseline=baseline,df=df,population=population,
++    rows=poisoned_rows,weighted_negative=weighted_negative}
++  val args = {pool=["row1"],goal_features=[(1,1.0)],n=1}
++  fun rejected f = case Exn.capture f () of
++      Exn.Exn Subscript => true | Exn.Exn Interrupt => raise Interrupt
++    | _ => false
++  in expect "NB still scores malformed rows outside the selected pool"
++    (List.all (fn shards =>
++      rejected (fn () => legacy_rank shards poisoned args) andalso
++      rejected (fn () => N.rank_with_shards shards poisoned args)) [2,4])
++  end
++val _ = let
++  val query_a = [(1,1.0)]
++  val query_b = [(3,~2.0)]
++  fun args query = {pool=large_names,goal_features=query,n=31}
++  val (left,right) = smlParallel.fork_join
++    (fn () => N.rank_two_shards large (args query_a))
++    (fn () => N.rank_two_shards large (args query_b))
++  in expect "concurrent NB ranks own independent request arrays"
++    (left=legacy_rank 2 large (args query_a) andalso
++     right=legacy_rank 2 large (args query_b)) end
++val _ = let
++  val processors = case Thread.numPhysicalProcessors () of
++      SOME n => n | NONE => Thread.numProcessors ()
++  val completed = Array.array (4,false)
++  exception FirstShard
++  fun range first size = if first=0 then raise FirstShard
++    else Array.update (completed,first div 2048,true)
++  val rejected = case Exn.capture (fn () => N.score_ranges_with_shards
++      4 8192 range (fn _ => ()) (fn _ => ())) () of
++        Exn.Exn FirstShard => true
++      | Exn.Exn Interrupt => raise Interrupt | _ => false
++  val joined = processors<4 orelse
++    List.all (fn i => Array.sub (completed,i)) [1,2,3]
++  val _ = print ("NB numeric shard coverage: processors=" ^
++    Int.toString processors ^ "\n")
++  in expect "NB range runner joins started siblings before a score failure"
++    (rejected andalso joined) end
++
++val _ = hhNBSelftest.run expect
++val _ = print "NB allocation and existing semantic fixtures complete\n"
++end
