@@ -25,7 +25,7 @@
   Current M diagnostic is reviewed; its worktree was removed. Cold repairs
   are reviewed: length426 checks, counter430; metered finding closed and
   worktrees removed. Ranking allocation repair passed1154 applicable checks,
-  reviewed and merged as `aa4ba06229`; its worktree is being removed.
+  reviewed and merged as `aa4ba06229`; all new worktrees/stages removed.
   Normal014 combined workflow is starting; no new engineering pass claimed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
