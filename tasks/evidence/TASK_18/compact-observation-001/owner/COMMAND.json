@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "timeout",
+    "180",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/.agent-files/compact-observation-001/RUN-FOCUSED.sh"
+  ],
+  "borrowed_A": "6faf2626b39653dfce4b803a3bc41ba1f02f5a63",
+  "coverage": "ONLY five compact-observation groups using literal old allocation expressions; exact public bytes/state and full callback trace. No full codec or children.",
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "native_executed": false,
+  "timeout_seconds": 190
+}

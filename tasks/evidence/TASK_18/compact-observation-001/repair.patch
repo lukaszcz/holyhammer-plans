@@ -1,0 +1,240 @@
+diff --git a/src/holyhammer/delta-codec-test/compact-observation-fixture.sml b/src/holyhammer/delta-codec-test/compact-observation-fixture.sml
+new file mode 100644
+index 0000000000..552907f5aa
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/compact-observation-fixture.sml
+@@ -0,0 +1,130 @@
++structure CompactObservationFixture = struct
++fun failure(CodecFailure(Resource s))="resource:"^s
++  | failure(CodecFailure(Malformed s))="malformed:"^s
++  | failure(CodecFailure(Internal s))="internal:"^s
++  | failure Interrupt="interrupt"
++  | failure e=General.exnMessage e
++fun run old compact mode authority stop = let
++  val theorem=arithmeticTheory.ADD1
++  val truth=DB.fetch "bool" "TRUTH"
++  val facts=[("p",theorem),("alias",theorem),("pure",truth)]
++  fun make_context compatibility schema facts=context
++    {environment=Context.snapshot(),compatibility=compatibility,
++     schema=schema,facts=facts}
++  val source=make_context "compact-observation" "features" facts
++  val target=make_context (if mode=3 then "foreign" else "compact-observation")
++    (if mode=4 then "other-features" else "features")
++    (if mode=1 then List.filter(fn(n,_)=>n<>"alias")facts else facts)
++  fun observation subject theorem fs ps origin=case human source
++      {subject=subject,theorem=theorem,features=fs,dependencies=SOME ps,
++       original_count=length ps,definition=false,provenance=origin} of
++        Verified value=>value | _=>raise Fail "observation fixture input"
++  val first=observation Anonymous truth ["x","y"]
++    ["p","alias","pure"] "z"
++  val second=observation Anonymous truth ["x","y"]
++    ["p","alias","pure"] "a"
++  val saved=observation(Saved "p")theorem ["saved"] ["p","alias"] "saved"
++  val pure=observation Anonymous truth ["pure"] ["pure"] "pure"
++  val state=foldl(fn(obs,s)=> #state(add{epoch=epoch s,observation=obs}s))
++    (empty source)[first,second,saved,pure]
++  val wire=encode_snapshot(SOME(hhAuthority.fixture "first"))state
++  val previous=(!Codec.test_compact_observation_old,
++    !Codec.test_compact_observation_reused,
++    !Codec.test_compact_premises_reused,!test_v2_probe,
++    !test_identity_probe,!Codec.V2Syntax.test_length_event)
++  val _=Codec.test_compact_observation_old:=old
++  val _=Codec.test_compact_observation_reused:=0
++  val _=Codec.test_compact_premises_reused:=0
++  val events=ref([]:(string*IntInf.int)list)
++  val calls=ref 0
++  fun event value=(events:=value:: !events;calls:= !calls+1;
++    if stop=SOME(!calls) then raise Interrupt else ())
++  val _=test_v2_probe:=(fn name=>event("v2:"^name,0))
++  val _=test_identity_probe:=(fn name=>event("identity:"^name,0))
++  val _=Codec.V2Syntax.test_length_event:=(fn(name,n)=>event("meter:"^name,n))
++  val _=hhAuthority.fixture_reset_checks()
++  val ns_calls=ref 0
++  val _=hhAuthority.fixture_check_probe(fn()=>
++    (ns_calls:= !ns_calls+1;event("current",IntInf.fromInt(!ns_calls));
++     if mode=5 andalso !ns_calls=3 then hhAuthority.fixture_dirty true
++     else ()))
++  val before_key=Context.snapshot_key(Context.snapshot())
++  val before_serial=Context.mutation_serial()
++  val answer=Exn.capture(fn()=>test_checked_identity_mode compact NONE
++    (fn()=>decode_snapshot{context=target,
++      authority=SOME(hhAuthority.fixture authority)}wire))()
++  val trace=rev(!events)
++  val checks=hhAuthority.fixture_checks()
++  val reused= !Codec.test_compact_observation_reused
++  val premises= !Codec.test_compact_premises_reused
++  val _=hhAuthority.fixture_check_probe(fn()=>())
++  val _=hhAuthority.fixture_dirty false
++  val (prior_old,prior_reused,prior_ps,prior_v2,prior_identity,prior_meter)=
++    previous
++  val _=Codec.test_compact_observation_old:=prior_old
++  val _=Codec.test_compact_observation_reused:=prior_reused
++  val _=Codec.test_compact_premises_reused:=prior_ps
++  val _=test_v2_probe:=prior_v2
++  val _=test_identity_probe:=prior_identity
++  val _=Codec.V2Syntax.test_length_event:=prior_meter
++  fun inspect stored=let val projected=snapshot_projection stored
++    in (usage projected,premise_counts projected,document_counts projected,
++      document_entries projected,observation_entries projected,
++      inactive_reasons projected,snapshot_retained_usage stored,
++      snapshot_inactive_count stored,encode_retained stored,
++      encode_snapshot(SOME(hhAuthority.fixture "first"))projected) end
++  val observed=case answer of Exn.Res(stored,stats)=>
++      ("ok",SOME(inspect stored), #chosen stats)
++    | Exn.Exn e=>(failure e,NONE,0)
++  val unchanged=before_key=Context.snapshot_key(Context.snapshot()) andalso
++    before_serial=Context.mutation_serial()
++in (observed,trace,checks,reused,premises,unchanged) end
++fun comparable(a,b,c,_,_,f)=(a,b,c,f)
++fun pair compact mode authority stop=
++  comparable(run true compact mode authority stop)=
++  comparable(run false compact mode authority stop)
++fun active()=let
++  val ((status,summary,chosen),_,_,reused,premises,unchanged)=
++    run false true 0 "second" NONE
++  val (_,_,_,old_reused,_,_)=run true true 0 "second" NONE
++in status="ok" andalso Option.isSome summary andalso chosen=1 andalso
++  reused>0 andalso premises>0 andalso old_reused=0 andalso unchanged andalso
++  pair true 0 "second" NONE end
++fun aliases()=let
++  val ((_,summary,_),_,_,_,_,_)=run false true 0 "second" NONE
++  val filtered=case summary of SOME(_,counts,_,_,observations,_,_,_,_,_)=>
++      length counts=2 andalso List.exists
++        (fn {premises,effective,...}=>length premises>length effective)
++        observations
++    | NONE=>false
++in filtered andalso pair true 0 "second" NONE end
++fun fallback()=List.all(fn(compact,mode,authority)=>let
++  val ((status,summary,chosen),_,_,reused,_,unchanged)=
++    run false compact mode authority NONE
++  val generic=not compact orelse mode=3 orelse mode=4
++in status="ok" andalso Option.isSome summary andalso unchanged andalso
++  (if generic then chosen=0 andalso reused=0 else true) andalso
++  (if authority="deny" then reused=0 else true) andalso
++  pair compact mode authority NONE end)
++  [(true,1,"second"),(true,0,"deny"),(true,3,"second"),
++   (true,4,"second"),(false,0,"second")]
++fun interrupts()=let
++  val (_,events,_,_,_,_)=run false true 0 "second" NONE
++  val cuts=Lib.mk_set[1,length events div 2+1,length events]
++  fun one cut=let
++    val ((status,_,_),_,_,_,_,unchanged)=run false true 0 "second"(SOME cut)
++    val ((retry,_,_),_,_,_,_,_)=run false true 0 "second" NONE
++  in status="interrupt" andalso retry="ok" andalso unchanged andalso
++    pair true 0 "second"(SOME cut) end
++in List.all one cuts end
++fun fences()=let
++  val ((status,_,_),trace,checks,_,_,_)=run false true 5 "second" NONE
++  val ((retry,_,_),_,_,_,_,_)=run false true 0 "second" NONE
++in status<>"ok" andalso checks>=3 andalso not(null trace) andalso
++  retry="ok" andalso pair true 5 "second" NONE end
++end
++fun test_compact_observation_active()=CompactObservationFixture.active()
++fun test_compact_observation_aliases()=CompactObservationFixture.aliases()
++fun test_compact_observation_fallback()=CompactObservationFixture.fallback()
++fun test_compact_observation_interrupts()=CompactObservationFixture.interrupts()
++fun test_compact_observation_fences()=CompactObservationFixture.fences()
+diff --git a/src/holyhammer/delta-codec-test/compact-observation-inject.py b/src/holyhammer/delta-codec-test/compact-observation-inject.py
+new file mode 100644
+index 0000000000..aebd5fbe70
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/compact-observation-inject.py
+@@ -0,0 +1,60 @@
++"""Literal old allocation choices with unchanged proof/callback operations."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++anchor = '  fun decode_v2_owner_source certify source prepared = let\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '  val test_compact_observation_old=ref false\n'
++              '  val test_compact_observation_reused=ref 0\n'
++              '  val test_compact_premises_reused=ref 0\n' + anchor)
++anchor = "val ps' = if is_compact then ps else map #1 targets"
++assert s.count(anchor) == 1
++s = s.replace(anchor, "val ps' = if is_compact andalso\n"
++              '                not(!test_compact_observation_old) then ps\n'
++              '              else map #1 targets')
++anchor = 'if is_compact then original else\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, 'if is_compact andalso\n'
++              '                not(!test_compact_observation_old) then original'
++              ' else\n')
++anchor = '        val _ = #current proofs ()\n      in (original,projected) end'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''        val _ = (case projected of NONE=>()
++          | SOME(os,_,_)=>
++            (if PolyML.pointerEq(original,os) then
++              test_compact_observation_reused:=
++                !test_compact_observation_reused+1 else ();
++             case os of Observation{premises,...}::_=>
++               if PolyML.pointerEq(ps,premises) then
++                 test_compact_premises_reused:=
++                   !test_compact_premises_reused+1 else ()
++             | []=>()))
++''' + anchor)
++p.write_text(before_end(s, (here / 'compact-observation-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_compact_observation_' + n + ' : unit -> bool\n' for n in
++    ['active', 'aliases', 'fallback', 'interrupts', 'fences'])))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "compact observations: exact old/new state and public bytes"
++  (D.test_compact_observation_active())
++val _=check "compact observations: aliases, pure targets and origin lists"
++  (D.test_compact_observation_aliases())
++val _=check "compact observations: inactive and generic paths stay literal"
++  (D.test_compact_observation_fallback())
++val _=check "compact observations: every selected IRQ retains callback order"
++  (D.test_compact_observation_interrupts())
++val _=check "compact observations: live namespace fences and retry stay exact"
++  (D.test_compact_observation_fences())
++'''))
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 1f414993f1..9f8212c0f9 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5433,6 +5433,7 @@ python3 "$here/nohint-inject.py" "$stage"
+ python3 "$here/count-batch-inject.py" "$stage"
+ python3 "$here/logical-controls-inject.py" "$stage"
+ python3 "$here/unit-index-step-inject.py" "$stage"
++python3 "$here/compact-observation-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 013ed22f80..08931091a7 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -8239,7 +8239,7 @@ fun native_crc32_try meter (span as {len,...}) =
+           ((let
+             val (key',subject') = target_document d
+             val targets = map rebind ids
+-            val ps' = map #1 targets
++            val ps' = if is_compact then ps else map #1 targets
+             val effective = List.mapPartial (fn (i,(p,pure)) =>
+               if pure then NONE else SOME(nd+i,p)) (ListPair.zip(ids,targets))
+             val all_ids = ListPair.map (fn (i,(p,_)) =>
+@@ -8250,7 +8250,11 @@ fun native_crc32_try meter (span as {len,...}) =
+                 then () else raise CodecFailure
+                   (Internal "checked identity preservation")
+               else track_collision rebound final_key (d,ids)
+-          in SOME(map (make(key',now,subject',ps') o atom) ordered_origins,
++          (* The compact owner has exact current descriptor strings and
++             immutable source keys. All target/proof operations above still
++             ran; their resulting keys/subject equal the original values. *)
++          in SOME((if is_compact then original else
++              map (make(key',now,subject',ps') o atom) ordered_origins),
+             effective,ListPair.zip(all_ids,ps')) end)
+           handle UnavailableBinding => NONE) else NONE
+         val _ = #current proofs ()

@@ -1,0 +1,14 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sml:13297: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sml:13309: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sml:16727: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sml:16730: warning: (before) has infix status but was not preceded by op.
+compact observations: exact old/new state and public bytes ...               [32m[1mOK[0m
+compact observations: aliases, pure targets and origin lists ...             [32m[1mOK[0m
+compact observations: inactive and generic paths stay literal ...            [32m[1mOK[0m
+compact observations: every selected IRQ retains callback order ...          [32m[1mOK[0m
+compact observations: live namespace fences and retry stay exact ...         [32m[1mOK[0m

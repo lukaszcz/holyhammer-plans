@@ -1,0 +1,104 @@
+{
+  "branch": "task18-compact-observation",
+  "branch_removed": true,
+  "integration_commit": "d307499f53328067a8436a49881b41aaa80871b5",
+  "protected": "A/prefix/runtime/otherWTs unchanged; no native/runtime copies.",
+  "removed_stage": "/tmp/hh-delta-codec-test.V7PXDRNm",
+  "retained_actual_stage_paths": 20,
+  "retained_frozen_aliases": [
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/.agent-files/compact-observation-001/COMMAND.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/owner/COMMAND.json",
+      "sha256": "88b14e1cd54c30cccd46b2f14602dd2186aaf301ac9d3f292c81f333b952d9e6"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/.agent-files/compact-observation-001/RUN-FOCUSED.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/owner/RUN-FOCUSED.sh",
+      "sha256": "5261ff4ac28e0f52df4d28fdc54db7e48fdb6301a15f0404ed8d123fca084a64"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/src/holyhammer/delta-codec-test/compact-observation-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/source/compact-observation-fixture.sml",
+      "sha256": "1e6c59030bfbb88a483c376191e22dc6a00d2f20a9127e4e571a0e2a584dd3ce"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/src/holyhammer/delta-codec-test/compact-observation-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/source/compact-observation-inject.py",
+      "sha256": "1b12188e2b8a6d37ce8da3d19c2c1c982d8a1815fc0870acbd416a6e7288e043"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/source/run.sh",
+      "sha256": "387354f4ad77c061440bb7aba8076ac1c0851791097cfd9b10350ac6eb1de8d5"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/source/hhLearnDelta.sml",
+      "sha256": "a5eb508b07305ffb214cf082b5db691bd172e62eee2d5c614e2cf82f2e707700"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/PROOF.md",
+      "sha256": "52bb9c5b8da0266c04d791c3ff83545814aadd0d2778e27be38c318d71210782"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/repair.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/repair.patch",
+      "sha256": "109687b1e6badc1826b964727de38519574c23743ee7fa235ae9e49ea8cbcb4c"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhLearnDelta.sig",
+      "sha256": "a0aac258d38eb4aa18fd2b39371477a405a872c371c9c80a66fe9fee46f6a63e"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhLearnDelta.sml",
+      "sha256": "8590b29db59bc82fb58851345de9851c3ebe88580962d0d2bf60257d5ef52aca"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/hhNBData.sml",
+      "sha256": "8213916b7a2d40aa228cba557e4d524c54482e0053305a5df0dc94d5088f6629"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.V7PXDRNm/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/compact-observation-001/stage/selftest.sml",
+      "sha256": "6b601454f9b489997843ccee7ae5bd98d99666e53a4b67edd7fcc9237cd8e44c"
+    }
+  ],
+  "source_status": "clean",
+  "status": "CLEANED_EXACT_OWNED_PATHS",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-observation",
+  "worktree_removed": true
+}
