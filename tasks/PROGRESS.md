@@ -21,7 +21,8 @@
   reviewed and merged privately as `ecb269e481`.
   Full57 epoch004 is an audited valid failure:485/512 latency,66/66 reference.
   Normal013 affected compile/fixtures/heap/REPL28/restart33 independently pass;
-  reviewed full57 epoch005 is running. Repair worktrees/scratch are removed.
+  epoch005 completed INVALID:61/66 reference checks, all57 semantic validators.
+  One current M cost diagnostic precedes further repair; worktrees are removed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -34,7 +35,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: complete and audit full57 epoch005; every latency/reference gate must pass.
+TASK18: diagnose and repair the remaining costs, then pass every full57 gate.
 
 ## 3. Completion log
 
