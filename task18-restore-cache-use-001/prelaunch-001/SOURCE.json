@@ -1,0 +1,24 @@
+{
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/BASELINE.json": "a9221918936f847077c7225dae9091163e4eab2b541561af88c7584861019b61",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/PLAN.txt": "d61256771a02359d9842d41ba7f9b500547ba1cc7efd620d20fe40e1a5662404",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/cache_counters.py": "b7acf6d6b4c9a01e0eca949095b452ab1e77680370f6086482fb9bf2b50c84b5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/commands.json": "b842b8cb439ae5539381e1eb6233e81209a4830129ed30bdb0a7fdea52ba57d4",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/counter-only.patch": "63dbc6b9da2b985186d0d8dca55869949fcabdd44bb598226c857a4c40987af3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/observer.patch": "bcb34c3936ea36918fe416372ea180ca77577c0b122db2a148c84f1cc1e44ded",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prepare.py": "e8dfc8e9adf55af63b9e019a0096f5cf72b4bbdb8af62fba09b859167af2649e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/verify.py": "18227a9ec179cbf54a0e670ba63ba224ade8b8d993f9035ba9d094109cc1e8c0",
+    "/tmp/task18-restore-cache-use-001/Holmakefile": "a2abe5e4fb775f13df9e2c62fe2d338ade4c9ed45218be179a936e2c0d13956b",
+    "/tmp/task18-restore-cache-use-001/hhLearnDelta.sig": "4aa09da7bbd350a7e3f0df40cbc76eaec5d1d925750183d46c78842c0fbd1f3f",
+    "/tmp/task18-restore-cache-use-001/hhLearnDelta.sml": "c4ffc3a5fba498c07ffb7da6551309c0f87ff144170d71f47addbd4d87125c07",
+    "/tmp/task18-restore-cache-use-001/hhNB.sig": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc",
+    "/tmp/task18-restore-cache-use-001/hhNB.sml": "7ec34eac06a186670ca0e84edc55415845739fa7f690cff362094fcc16e1bbbe",
+    "/tmp/task18-restore-cache-use-001/hhRestoreCoarse.sml": "9517428c09370293d3392e29d23e078c9623755f535f1bcb07fd1f645bc0f701",
+    "/tmp/task18-restore-cache-use-001/hhScreenRoles.sml": "086e3cef172a15cdce68b0eba7002e32c24d376f37d3171139ec05fa8b73b854",
+    "/tmp/task18-restore-cache-use-001/hhStartupBenchBridge.sml": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f",
+    "/tmp/task18-restore-cache-use-001/holyHammer.sig": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e",
+    "/tmp/task18-restore-cache-use-001/holyHammer.sml": "d52c5c404aa4b306502f93bb1b6b6cb60ef6f9ee5c9385423a86dfce44c94484"
+  },
+  "revision": "cf349be04bcedd87db52b0777254e3c60c4819f2",
+  "scope": "ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven unchanged coarse labels plus one20-scalar cache-use aggregate. Plain native refs only; no per-node logs/locks. Counts observe actual branches; no causal latency or acceptance claim. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation."
+}

@@ -1,0 +1,148 @@
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/stage/hhLearnDelta.sml b/tmp/task18-restore-cache-use-001/hhLearnDelta.sml
+index 1140c7f216..73900da8dd 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/stage/hhLearnDelta.sml
++++ b/tmp/task18-restore-cache-use-001/hhLearnDelta.sml
+@@ -2086,6 +2086,10 @@ struct
+   val cache_use_scope_cap_fallback = ref 0
+   val cache_use_scope_standard_eligible = ref 0
+   val cache_use_scope_evicted = ref 0
++  val cache_use_symbols_storage_denied = ref 0
++  val cache_use_symbols_registration_denied = ref 0
++  val cache_use_arity_denied = ref 0
++  val cache_use_scope_denied = ref 0
+   fun diagnostic_reset_cache_counts () = (
+     cache_use_symbols_proposed:=0;
+     cache_use_symbols_namespace:=0;
+@@ -2106,7 +2110,11 @@ struct
+     cache_use_scope_published:=0;
+     cache_use_scope_cap_fallback:=0;
+     cache_use_scope_standard_eligible:=0;
+-    cache_use_scope_evicted:=0)
++    cache_use_scope_evicted:=0;
++    cache_use_symbols_storage_denied:=0;
++    cache_use_symbols_registration_denied:=0;
++    cache_use_arity_denied:=0;
++    cache_use_scope_denied:=0)
+   fun diagnostic_cache_counts () = [
+     ("symbols_proposed",!cache_use_symbols_proposed),
+     ("symbols_namespace",!cache_use_symbols_namespace),
+@@ -2127,7 +2135,11 @@ struct
+     ("scope_published",!cache_use_scope_published),
+     ("scope_cap_fallback",!cache_use_scope_cap_fallback),
+     ("scope_standard_eligible",!cache_use_scope_standard_eligible),
+-    ("scope_evicted",!cache_use_scope_evicted)]
++    ("scope_evicted",!cache_use_scope_evicted),
++    ("symbols_storage_denied",!cache_use_symbols_storage_denied),
++    ("symbols_registration_denied",!cache_use_symbols_registration_denied),
++    ("arity_denied",!cache_use_arity_denied),
++    ("scope_denied",!cache_use_scope_denied)]
+   type closed_scope_data =
+     {slots:(int * int * int) option array,loose:int ref,nodes:int ref,
+      height:int ref,charge:int}
+@@ -2911,8 +2923,9 @@ struct
+         val paid=ref false
+         val outcome=Exn.capture(fn()=>Thread_Attributes.with_attributes
+           Thread_Attributes.no_interrupts (fn _=>
+-            if capacity<=0 orelse
+-              not(optional_cells meter (amount-32) 1) then ()
++            if capacity<=0 then () else
++              if not(optional_cells meter (amount-32) 1) then
++                (cache_use_scope_denied:= !cache_use_scope_denied+1)
+             else (paid:=true;slot:=SOME
+               {slots=Array.array(capacity,NONE),loose=ref 0,nodes=ref 0,
+                height=ref 0,charge=amount};
+@@ -5481,8 +5494,9 @@ fun native_crc32_try meter (span as {len,...}) =
+     val fixed=1056
+     val fits=count>0 andalso count<=(V2Syntax.scratch_limit-fixed) div 8
+     val amount=if fits then fixed+8*count else 0
+-  in if not fits orelse
+-      not(V2Syntax.optional_cells meter (amount-32) 1) then NONE
++  in if not fits then NONE else
++      if not(V2Syntax.optional_cells meter (amount-32) 1) then
++        (cache_use_arity_denied:= !cache_use_arity_denied+1;NONE)
+     else ((let
+       val values=ref(SOME(Array.array(count,~1)))
+       fun peek i=case !values of NONE=> ~1
+@@ -5647,8 +5661,9 @@ fun native_crc32_try meter (span as {len,...}) =
+          clear_closed_scopes();close_arities();
+          symbols := NoSymbols;symbol_generation := 1;
+          V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
+-      val _ = if proposed=0 orelse
+-        not (V2Syntax.optional_cells meter (proposed+4) 8) then () else let
++      val _ = if proposed=0 then () else
++        if not (V2Syntax.optional_cells meter (proposed+4) 8) then
++          (cache_use_symbols_storage_denied:= !cache_use_symbols_storage_denied+1) else let
+           val _ = symbol_charge := 64+8*proposed
+         in if V2Syntax.optional_cells meter 1 64 then let
+             val cell = ref (SOME (fn()=>
+@@ -5663,7 +5678,8 @@ fun native_crc32_try meter (span as {len,...}) =
+             val _ = cache_use_symbols_admitted:= !cache_use_symbols_admitted+1
+             val _ = symbol_registration := SOME cell
+           in evictions := cell:: !evictions end
+-          else clear_symbols () end
++          else (cache_use_symbols_registration_denied:= !cache_use_symbols_registration_denied+1;
++            clear_symbols ()) end
+       (* Reuse the existing optional owner's registration and lifetime. *)
+       fun allocate_scopes () =
+         if proposed=0 orelse !symbol_generation<>0 orelse
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/cache_counters.py b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/cache_counters.py
+index 2d6e95af8d..e3c2c1d331 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/cache_counters.py
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/cache_counters.py
+@@ -5,7 +5,8 @@ NAMES = ['symbols_proposed', 'symbols_namespace', 'symbols_admitted',
+          'arity_evicted', 'scope_admitted', 'scope_capacity',
+          'scope_queries', 'scope_hits', 'scope_misses', 'scope_collisions',
+          'scope_published', 'scope_cap_fallback', 'scope_standard_eligible',
+-         'scope_evicted']
++         'scope_evicted', 'symbols_storage_denied',
++         'symbols_registration_denied', 'arity_denied', 'scope_denied']
+ 
+ 
+ def instrument_cache_usage(text):
+@@ -100,6 +101,28 @@ def instrument_cache_usage(text):
+     replace('''| NONE=>Array.update(slots,at,SOME(id,!nodes,!height)) end''',
+             '| NONE=>(' + bump('scope_published') + ''';
+               Array.update(slots,at,SOME(id,!nodes,!height))) end''')
++    replace('''      val _ = if proposed=0 orelse
++        not (V2Syntax.optional_cells meter (proposed+4) 8) then () else let''',
++            '''      val _ = if proposed=0 then () else
++        if not (V2Syntax.optional_cells meter (proposed+4) 8) then
++          (''' + bump('symbols_storage_denied') + ''') else let''')
++    replace('''          else clear_symbols () end
++      (* Reuse the existing optional owner's registration and lifetime. *)''',
++            '''          else (''' + bump('symbols_registration_denied') + ''';
++            clear_symbols ()) end
++      (* Reuse the existing optional owner's registration and lifetime. *)''')
++    replace('''  in if not fits orelse
++      not(V2Syntax.optional_cells meter (amount-32) 1) then NONE
++    else ((let''',
++            '''  in if not fits then NONE else
++      if not(V2Syntax.optional_cells meter (amount-32) 1) then
++        (''' + bump('arity_denied') + ''';NONE)
++    else ((let''')
++    replace('''            if capacity<=0 orelse
++              not(optional_cells meter (amount-32) 1) then ()''',
++            '''            if capacity<=0 then () else
++              if not(optional_cells meter (amount-32) 1) then
++                (''' + bump('scope_denied') + ''')''')
+     assert text.endswith('end\n')
+     text = text[:-4] + '''fun diagnostic_reset_cache_counts () =
+   Codec.diagnostic_reset_cache_counts ()
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/prepare.py b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prepare.py
+index 6ac91b290a..6acc22a9eb 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/prepare.py
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prepare.py
+@@ -56,4 +56,4 @@ end
+ base=[str(P/'new-hol'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];env={'HOLDIR':str(A),'HOL_LEARNING_HEAP_BUILD':'1','HOME':'/home/lukasz','LANG':'C.UTF-8','PATH':'/usr/bin:/bin'};old=json.loads((M/'.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json').read_text());slot=next(x for x in old['manifest']['slots'] if (x['role'],x['method'],x['state'],x['rotation'])==('candidate','MeSh','M',0));command=old['launch'][slot['slot_id']]['command'];command['argv']=[str(E/'hh-role.exe'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];command['cwd']=str(E);command['env']['HHREF_EPOCH']='task18-restore-cache-use-001';command['env']['HHREF_ROW']='M-cache-use-001';command['timeout_seconds']=600
+ command.pop('executable_sha256',None)
+ commands={'metadata':{'argv':[str(A/'bin/Holmake'),'--holdir='+str(A),'--holstate='+str(A/'bin/hol.state'),'--no_prereqs','hhScreenRoles.uo'],'cwd':str(S),'env':{'HOLDIR':str(A)},'timeout_seconds':300},'build-state':{'argv':base+['buildheap','-b',str(P/'zero.state'),'-o',str(E/'hh-role.state')]+[str(S/(n+'.uo')) for n in ['hhRestoreCoarse','hhLearnDelta','hhNB','holyHammer','hhScreenRoles']],'cwd':str(S),'env':env,'timeout_seconds':300},'export-image':{'argv':base+['buildheap','-b',str(E/'hh-role.state'),'--exe=Task18ScreenEntry.main','-o',str(E/'hh-role.exe')],'cwd':str(S),'env':env,'timeout_seconds':180},'M-diagnostic':command,'verify':{'argv':['python3','-B',str(E/'verify.py')],'cwd':str(E),'env':{},'timeout_seconds':120}}
+-(E/'commands.json').write_text(json.dumps(commands,indent=2,sort_keys=True)+'\n');verify=(M/'.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py').read_text().replace('task18-engineering-final-010','task18-engineering-final-011');(E/'verify.py').write_text(verify);(E/'observer.patch').write_text(''.join(patch));(E/'BASELINE.json').write_text(json.dumps(baseline,indent=2,sort_keys=True)+'\n');files=[S/n for n in ['hhLearnDelta.sml','hhLearnDelta.sig','hhNB.sml','hhNB.sig','holyHammer.sml','holyHammer.sig','hhScreenRoles.sml','hhStartupBenchBridge.sml','hhRestoreCoarse.sml','Holmakefile']]+[E/n for n in ['commands.json','verify.py','observer.patch','BASELINE.json','cache_counters.py']];source={'revision':subprocess.check_output(['git','-C',str(A),'rev-parse','HEAD'],text=True).strip(),'files':{str(p):sha(p) for p in files},'scope':'ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven unchanged coarse labels plus one20-scalar cache-use aggregate. Plain native refs only; no per-node logs/locks. Counts observe actual branches; no causal latency or acceptance claim. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation.'};(E/'SOURCE.json').write_text(json.dumps(source,indent=2,sort_keys=True)+'\n');print('E',E);print('SOURCE',sha(E/'SOURCE.json'));print('COMMANDS',sha(E/'commands.json'));print('PATCH',sha(E/'observer.patch'));print('REV',source['revision'])
++(E/'commands.json').write_text(json.dumps(commands,indent=2,sort_keys=True)+'\n');verify=(M/'.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py').read_text().replace('task18-engineering-final-010','task18-engineering-final-011');(E/'verify.py').write_text(verify);(E/'observer.patch').write_text(''.join(patch));(E/'BASELINE.json').write_text(json.dumps(baseline,indent=2,sort_keys=True)+'\n');files=[S/n for n in ['hhLearnDelta.sml','hhLearnDelta.sig','hhNB.sml','hhNB.sig','holyHammer.sml','holyHammer.sig','hhScreenRoles.sml','hhStartupBenchBridge.sml','hhRestoreCoarse.sml','Holmakefile']]+[E/n for n in ['commands.json','verify.py','observer.patch','BASELINE.json','cache_counters.py']];source={'revision':subprocess.check_output(['git','-C',str(A),'rev-parse','HEAD'],text=True).strip(),'files':{str(p):sha(p) for p in files},'scope':'ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven unchanged coarse labels plus one24-scalar cache-use aggregate. Plain native refs only; no per-node logs/locks. Counts observe actual branches; no causal latency or acceptance claim. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation.'};(E/'SOURCE.json').write_text(json.dumps(source,indent=2,sort_keys=True)+'\n');print('E',E);print('SOURCE',sha(E/'SOURCE.json'));print('COMMANDS',sha(E/'commands.json'));print('PATCH',sha(E/'observer.patch'));print('REV',source['revision'])
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/PLAN.txt b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/PLAN.txt
+index 119bcec194..edd489cc1c 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/prelaunch-001/PLAN.txt
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-001/PLAN.txt
+@@ -1 +1,2 @@
+-ONE same-cf349 full-M cache-use diagnostic. Root executes existing commands metadata, build-state, export-image, M-diagnostic, verify serially after source/control review. Original165events/160rankings/fullM oracle and7 timing spans unchanged. Twenty aggregate native-int counters emit once after the run; they observe actual admission, standard-hook eligibility, direct-map lookup and eviction branches. Scope capacity is maximum actually admitted; misses include collisions, hits exclude cap-frontier fallback. Evictions count only a live owner/actual helper. No positive-route assertion: zeros are data. Plain refs have no per-operation logger/lock. Reset is once at public-load entry; measurement adds allocation/time overhead and earns no causal latency or acceptance credit. No native by preparer; A product/runtime/source unchanged.
++ONE same-cf349 full-M cache-use diagnostic. Root executes existing commands metadata, build-state, export-image, M-diagnostic, verify serially after source/control review. Original165events/160rankings/fullM oracle and7 timing spans unchanged. Twenty-four aggregate native-int counters emit once after the run; they observe actual admission, standard-hook eligibility, direct-map lookup and eviction branches. Scope capacity is maximum actually admitted; misses include collisions, hits exclude cap-frontier fallback. Evictions count only a live owner/actual helper. No positive-route assertion: zeros are data. Plain refs have no per-operation logger/lock. Reset is once at public-load entry; measurement adds allocation/time overhead and earns no causal latency or acceptance credit. No native by preparer; A product/runtime/source unchanged.
++Four denial counters count only actual failed optional reservations (symbol storage/registration, arity, scope), retaining original short-circuit eligibility and one evaluation. Prior20-counter packet is preserved unexecuted in prelaunch-001.

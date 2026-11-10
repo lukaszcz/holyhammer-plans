@@ -1,0 +1,34 @@
+{
+  "aggregate": {
+    "symbols_proposed": 178123,
+    "symbols_namespace": 1,
+    "symbols_admitted": 1,
+    "symbols_cleared": 1,
+    "symbols_evicted": 0,
+    "arity_admitted": 1,
+    "arity_hits": 710656,
+    "arity_misses": 5873,
+    "arity_standard_eligible": 716529,
+    "arity_evicted": 0,
+    "scope_admitted": 1,
+    "scope_capacity": 8192,
+    "scope_queries": 2622723,
+    "scope_hits": 58083,
+    "scope_misses": 2564640,
+    "scope_collisions": 2494732,
+    "scope_published": 8192,
+    "scope_cap_fallback": 0,
+    "scope_standard_eligible": 16742,
+    "scope_evicted": 0,
+    "symbols_storage_denied": 0,
+    "symbols_registration_denied": 0,
+    "arity_denied": 0,
+    "scope_denied": 0
+  },
+  "derived": {
+    "scope_hit_fraction": 0.0221460672743557,
+    "scope_collision_fraction": 0.9511991925948718,
+    "scope_collision_fraction_of_misses": 0.9727415933620314,
+    "arity_hit_fraction": 0.9918035417966335
+  }
+}

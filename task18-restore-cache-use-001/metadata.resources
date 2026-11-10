@@ -1,0 +1,8 @@
+{"argv":["/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake","--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle","--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state","--no_prereqs","hhScreenRoles.uo"],"cwd":"/tmp/task18-restore-cache-use-001","env":{"HOLDIR":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle","HOME":"/home/lukasz","LANG":"C.UTF-8","PATH":"/usr/bin:/bin"},"event":"before-launch"}
+{"event":"launch","ns":6806073120509460}
+{"event":"pid","pid":4}
+{"event":"bytes","length":43,"ns":6806073134366532,"offset":0}
+{"event":"bytes","length":53,"ns":6806073145339878,"offset":43}
+{"event":"bytes","length":86,"ns":6806073151141417,"offset":96}
+{"event":"bytes","length":22,"ns":6806073351943392,"offset":182}
+{"event":"exit","events":[{"end":43,"ns":6806073134366532},{"end":96,"ns":6806073145339878},{"end":148,"ns":6806073151141417},{"end":182,"ns":6806073151141417},{"end":204,"ns":6806073351943392}],"finished_ns":6806074983822972,"interrupted":false,"max_rss_kib":733600,"oom":false,"returncode":0,"started_ns":6806073120509460,"system_seconds":"0.17804899999999999","timed_out":false,"user_seconds":"0.7785639999999999"}
