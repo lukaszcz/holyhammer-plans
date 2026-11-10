@@ -18,10 +18,9 @@
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): epoch010 valid failure479/512 latency,
-  reference66/66; all57 semantic validators pass. Reviewed scalar/neutral
-  repairs integrated `6da74741ce`; focused450/456 and combined461+4 checks
-  pass. Reviewed M diagnostic165/160 passes semantics; NB scoring/cold
-  preparation repairs are in progress before a new full gate. STOP before19.
+  reference66/66; all57 semantic validators pass. Reviewed repairs integrated
+  `f1ab97002a` pass NB1553/codec463+4. Streaming remains; final public workflow
+  and new full57 required. User scope: finish18, commit, STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

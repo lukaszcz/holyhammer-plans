@@ -1,0 +1,221 @@
+diff --git a/src/holyhammer/hhNB.sml b/src/holyhammer/hhNB.sml
+index da61474746..dfcd04aa2f 100644
+--- a/src/holyhammer/hhNB.sml
++++ b/src/holyhammer/hhNB.sml
+@@ -93,7 +93,8 @@ datatype baseline = Baseline of
+ datatype model = Model of
+   {baseline : baseline, df : frequencies, population : int,
+    rows : compiled vector, classes : compiled vector,
+-   row_classes : int vector, weighted_negative : RealVector.vector vector}
++   row_classes : int vector, weighted_negative : RealVector.vector vector,
++   negative_prefix : RealVector.vector vector}
+ 
+ fun bump amount key table =
+   let val n = amount + (case Redblackmap.peek (table, key) of
+@@ -367,10 +368,21 @@ fun project_rows {keys, weights, slot, frozen_index}
+       let
+         val {row = {frequencies = {keys, ...}, ...}, negative, ...} =
+           Vector.sub (rows, first + j)
+-      in RealVector.tabulate (Vector.length keys, fn k =>
+-        RealVector.sub (weights, slot (Vector.sub (keys, k))) *
+-        RealVector.sub (negative, k)) end)
+-  in Vector.concat (row_shards (Vector.length rows) shard) end
++        val size = Vector.length keys
++        val cells = RealVector.tabulate (size, fn k =>
++          RealVector.sub (weights, slot (Vector.sub (keys, k))) *
++          RealVector.sub (negative, k))
++        (* A score starts its negative accumulator at 0.0. Before its first
++           matched key, this is the exact original left fold, including
++           signed zeros/nonfinite cells. No subtraction or reassociation. *)
++        val sum = ref 0.0
++        val prefix = RealVector.tabulate (size+1, fn k =>
++          if k=0 then 0.0 else
++            (sum := !sum+RealVector.sub(cells,k-1); !sum))
++      in (cells,prefix) end)
++    val projected = Vector.concat (row_shards (Vector.length rows) shard)
++  in {weighted_negative=Vector.map #1 projected,
++      negative_prefix=Vector.map #2 projected} end
+ 
+ fun projection_builder
+       ({keys = base_keys, frozen_index = base_index} : feature_index)
+@@ -808,12 +820,13 @@ fun document_matches (Baseline
+ fun empty (baseline as Baseline
+       {df, population, rows, classes, row_classes, feature_index, df_counts,
+        log_df, ...}) =
+-  let val weighted_negative =
++  let val {weighted_negative,negative_prefix} =
+     project_rows
+       (projection_builder feature_index df_counts log_df df population) classes
+   in Model {baseline = baseline, df = df, population = population,
+        rows = rows, classes = classes, row_classes = row_classes,
+-       weighted_negative = weighted_negative} end
++       weighted_negative = weighted_negative,
++       negative_prefix = negative_prefix} end
+ fun names (Baseline {admitted_pool, ...}) = admitted_pool
+ fun baseline_statistics (Baseline {population, df, ...}) =
+   {population = population, frequencies = df}
+@@ -1045,11 +1058,13 @@ fun 'id attach_internal identity_compare
+         in next := !next + 1; replacement end
+       else #row old) rows
+     val compiled = compile_recipes_bounded 7 classes rawrows
+-    val weighted_negative = project_rows builder (#classes compiled)
++    val {weighted_negative,negative_prefix} =
++      project_rows builder (#classes compiled)
+   in Model {baseline = baseline, df = df, population = population,
+        rows = #rows compiled, classes = #classes compiled,
+        row_classes = #row_classes compiled,
+-       weighted_negative = weighted_negative} end
++       weighted_negative = weighted_negative,
++       negative_prefix = negative_prefix} end
+ 
+ (* Unknown external identities are interned exactly for this attachment.
+    The required opaque tables scale with caller input and die on return.
+@@ -1155,7 +1170,8 @@ fun prepare (Model {df, population, ...}) goal =
+ 
+ (* Merge ascending query and row features while preserving each legacy
+    accumulator's exact operation and order, including floating-point ties. *)
+-fun query (model as Model {classes, row_classes, weighted_negative, ...})
++fun query (model as Model
++      {classes, row_classes, weighted_negative, negative_prefix, ...})
+       goal =
+   let
+     (* These products depend only on the prepared query, not the row.
+@@ -1168,6 +1184,7 @@ fun query (model as Model {classes, row_classes, weighted_negative, ...})
+         val {row = {frequencies = {keys, ...}, ...}, positive, prior, ...} =
+           Vector.sub (classes, i)
+         val negative_cells = Vector.sub (weighted_negative, i)
++        val prefixes = Vector.sub (negative_prefix, i)
+         val size = Vector.length keys
+         fun loop ([], j, pos, absent, neg) =
+               if j = size then finish prior pos absent (0.2 * neg)
+@@ -1182,7 +1199,26 @@ fun query (model as Model {classes, row_classes, weighted_negative, ...})
+                     pos + weighted * RealVector.sub (positive, j), absent, neg)
+                 | GREATER => loop (rest, j + 1, pos, absent,
+                     neg + RealVector.sub (negative_cells, j))
+-      in loop (prepared, 0, 0.0, 0.0, 0.0) end
++        (* Find the first exact match without walking its negative prefix.
++           Missing query terms still accumulate in their original order.
++           Once a match is found, the old merge owns every later operation;
++           a suffix sum or prefix difference would change rounding. *)
++        fun lower_bound f first =
++          let fun seek lo hi = if lo=hi then lo else let
++                val middle=lo+(hi-lo) div 2
++              in if Vector.sub(keys,middle)<f then seek (middle+1) hi
++                 else seek lo middle end
++          in if first=size orelse f<=Vector.sub(keys,first) then first
++             else seek (first+1) size end
++        fun first_match [] _ absent =
++              finish prior 0.0 absent (0.2*RealVector.sub(prefixes,size))
++          | first_match (rest as (f,_,missing)::tail) first absent =
++              let val j=lower_bound f first
++              in if j<size andalso Vector.sub(keys,j)=f then
++                  loop(rest,j,0.0,absent,RealVector.sub(prefixes,j))
++                else first_match tail j (absent+missing)
++              end
++      in first_match prepared 0 0.0 end
+     fun parts prior positive absent negative =
+       {prior = prior, positive = positive, absent = absent,
+        negative = negative, total = prior + positive + absent + negative}
+diff --git a/src/holyhammer/hhNBSelftest.sml b/src/holyhammer/hhNBSelftest.sml
+index bc313ed895..de8aff1693 100644
+--- a/src/holyhammer/hhNBSelftest.sml
++++ b/src/holyhammer/hhNBSelftest.sml
+@@ -127,6 +127,47 @@ fun legacy_formula ({population, df, rows} : oracle) query name =
+            negative = negative, total = prior + positive + absent + negative}
+            : N.score_parts option end
+ 
++(* Frozen old merge: coefficients are independently rebuilt from batch
++   counts/DF, not production models, projections, prefix or query helpers. *)
++fun merge_formula ({population,df,rows} : oracle) query name =
++  case lookup name rows of NONE => NONE
++    | SOME ({total,frequencies} : N.counts) => let
++        val cells=Vector.fromList frequencies
++        val t=Real.fromInt total
++        fun idf f=Math.ln(Real.fromInt population)-
++          Math.ln(Real.fromInt(valOf(lookup f df)))
++        fun query_weight f=case List.filter(fn(g,_)=>f=g) query of
++            []=>NONE
++          | (_,first)::rest=>SOME
++              (foldl(fn((_,w),sum)=>sum+w) first rest)
++        val prepared=List.mapPartial(fn(f,_)=>
++          Option.map(fn w=>let val weighted=w*idf f
++            in (f,weighted,weighted* ~18.0) end) (query_weight f)) df
++        fun positive j=let val (_,n)=Vector.sub(cells,j)
++          in Math.ln(5.0*Real.fromInt n/t) end
++        fun negative j=let val (f,n)=Vector.sub(cells,j)
++          in idf f*Math.ln(1.0-Real.fromInt(n-1)/t) end
++        val size=Vector.length cells
++        val prior=30.0*Math.ln t
++        fun finish pos absent neg = let val negative=0.2*neg
++          in {prior=prior,positive=pos,absent=absent,negative=negative,
++              total=prior+pos+absent+negative}:N.score_parts end
++        fun loop ([],j,pos,absent,neg)=
++              if j=size then finish pos absent neg else
++                loop([],j+1,pos,absent,neg+negative j)
++          | loop(rest as (f,weighted,missing)::tail,j,pos,absent,neg)=
++              if j=size then loop(tail,j,pos,absent+missing,neg) else
++                case Int.compare(f,#1(Vector.sub(cells,j))) of
++                    LESS=>loop(tail,j,pos,absent+missing,neg)
++                  | EQUAL=>loop(tail,j+1,pos+weighted*positive j,absent,neg)
++                  | GREATER=>loop(rest,j+1,pos,absent,neg+negative j)
++      in SOME(loop(prepared,0,0.0,0.0,0.0)) end
++
++fun bit_parts (a:N.score_parts,b:N.score_parts) =
++  ListPair.allEq(fn(x,y)=>PackRealBig.toBytes x=PackRealBig.toBytes y)
++    ([#prior a,#positive a,#absent a,#negative a,#total a],
++     [#prior b,#positive b,#absent b,#negative b,#total b])
++
+ fun exact_real (x, y) = Real.== (x, y) orelse
+   (Real.isNan x andalso Real.isNan y)
+ fun exact_parts (a : N.score_parts, b : N.score_parts) =
+@@ -235,6 +276,50 @@ let
+       [[(1, Real.posInf)], [(1, Real.negInf), (4, 0.0)],
+        [(1, Real.posInf), (1, Real.negInf)],
+        [(777, Real.posInf)], [(1, Real.maxFinite), (4, Real.maxFinite)]])
++  (* Long exact-negative prefixes, disjoint known query keys, the first
++     match at each boundary, multiple matches and missing query tails. *)
++  val prefix_features=List.tabulate(129,fn i=>2*i-130)
++  val prefix_batch : batch =
++    {documents=[doc "long" prefix_features,
++       doc "support" (~10000::10000::List.tabulate(130,fn i=>2*i-131)),
++       doc "empty" [],doc "ends" [~130,126]],
++     candidates=[candidate "long" "long" "long" false,
++       candidate "alias" "alias" "long" false,
++       candidate "empty" "empty" "empty" false,
++       candidate "ends" "ends" "ends" false],observations=[]}
++  val prefix_baseline=N.compile prefix_batch
++  val prefix_model=N.empty prefix_baseline
++  val prefix_oracle=batch_oracle prefix_batch
++  val prefix_names=N.names prefix_baseline
++  val prefix_queries=[[],[(~131,1.0),(125,~0.5)],[(~130,0.0)],
++    [(0,1.0)],[(126,1.0)],[(~10000,1.0),(126,2.0),(10000,~1.0)],
++    [(~10000,0.5),(~128,1.0),(126,~2.0),(10000,0.25)],
++    [(126,~0.0),(126,0.0),(10000,~0.0)],
++    [(~10000,Real.maxFinite),(126,1.0),(10000,~Real.maxFinite)],
++    [(~131,Real.posInf)],[(126,Real.posInf)],
++    [(126,Real.posInf),(126,Real.negInf)],
++    [(987654321,Real.posInf)],[(~10000,Real.negInf),(126,0.0)]]
++  val prefix_queries=prefix_queries @ List.tabulate(40,fn seed=>
++    List.tabulate(seed mod 11,fn j=>
++      (seed*7+j*13-150,Real.fromInt((seed+j*5) mod 17-8)/8.0)))
++  val _=List.app(fn(i,query)=>
++    check ("exact old merge prefix/no-match bits "^Int.toString i)
++      (List.all(fn name=>case
++          (merge_formula prefix_oracle query name,
++           N.score_parts prefix_model query name) of
++          (SOME old,SOME actual)=>bit_parts(old,actual) | _=>false)
++        prefix_names))
++    (ListPair.zip(List.tabulate(length prefix_queries,fn i=>i),
++      prefix_queries))
++  val _=check "prefix matches retain all-row scores, aliases and tie order"
++    (List.all(fn query=>let
++      val pool=["missing","alias","empty","long","alias","ends"]
++      val expected=List.mapPartial(fn name=>Option.map
++        (fn p=>(name,#total p)) (merge_formula prefix_oracle query name)) pool
++      val actual=N.scores prefix_model {pool=pool,goal_features=query}
++    in ListPair.allEq(fn((n,x),(m,y))=>n=m andalso
++      PackRealBig.toBytes x=PackRealBig.toBytes y) (expected,actual) end)
++      prefix_queries)
+   val _ = equal "admission order" names (N.names baseline)
+   val _ = verify "baseline" base initial queries
+   (* Compare the canonical baseline pool to a distinct but equal list.  The

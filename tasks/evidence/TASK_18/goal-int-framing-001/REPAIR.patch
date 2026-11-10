@@ -1,0 +1,157 @@
+diff --git a/src/holyhammer/delta-codec-test/length-inject.py b/src/holyhammer/delta-codec-test/length-inject.py
+index 6ddc13544d..0404a1da5c 100644
+--- a/src/holyhammer/delta-codec-test/length-inject.py
++++ b/src/holyhammer/delta-codec-test/length-inject.py
+@@ -85,11 +85,24 @@ def inject(source, reference, planner_reference, ecb_reference):
+           IntInf.toInt amount
+         else raise CodecFailure (Resource "v2 canonical output")'''
+     new = '''      fun output_size amount = let
+-        val _ = (!test_length_event) ("size",amount)
++        val _ = (!test_length_event) ("size",IntInf.min(amount,
++          IntInf.fromInt output_limit+1))
+       in if amount >= 0 andalso amount <= IntInf.fromInt output_limit then
+           IntInf.toInt amount
+         else raise CodecFailure (Resource "v2 canonical output") end'''
+     replace(old, new, 4)
++    # Failed sizes are not a public result. Normalize only rejected amounts
++    # so saturated native arithmetic and the exact frozen oracle expose the
++    # same failure boundary; all successful size events remain exact.
++    old = '''      fun goal_output_size amount =
++        if amount>=0 andalso amount<=output_limit then amount
++        else raise CodecFailure (Resource "v2 canonical output")'''
++    new = '''      fun goal_output_size amount = let
++        val _ = (!test_length_event) ("size",IntInf.min(
++          IntInf.fromInt amount,IntInf.fromInt output_limit+1))
++      in if amount>=0 andalso amount<=output_limit then amount
++        else raise CodecFailure (Resource "v2 canonical output") end'''
++    replace(old, new)
+     replace('      fun decimal n = (step meter (); Int.toString n)',
+             '      fun decimal n =\n'
+             '        ((!test_length_event) ("decimal",IntInf.fromInt n);\n'
+diff --git a/src/holyhammer/delta-codec-test/scalar-goal-fixture.sml b/src/holyhammer/delta-codec-test/scalar-goal-fixture.sml
+index a3e7c23e82..630a90025f 100644
+--- a/src/holyhammer/delta-codec-test/scalar-goal-fixture.sml
++++ b/src/holyhammer/delta-codec-test/scalar-goal-fixture.sml
+@@ -91,7 +91,35 @@ fun interrupts () = let
+   in String.isSubstring "Interrupt" first andalso unchanged andalso
+     (case retry of SOME text=>String.isPrefix "ok:" text | NONE=>false) end
+ in length cuts>=10 andalso List.all one cuts end
++(* Small fixture limits force aggregate saturation without a large arena.
++   Each node still fits; an invalid later conclusion must win over output. *)
++fun saturated invalid : V.arena =
++  {atoms=Vector.fromList["a","x"],descriptors=Vector.fromList[],
++   types=Vector.fromList[V.Var 0],
++   terms=V.owned_table(Vector.tabulate(12,fn _=>V.Free(1,0))),
++   goals=Vector.fromList[{hypotheses=Vector.tabulate(12,I),
++     conclusion=if invalid then 12 else 11}],
++   bindings=Vector.fromList[],documents=Vector.fromList[],
++   rows=Vector.fromList[]}
++fun saturation () = let
++  val data=saturated false
++  val (result,events,_,_,_,_,_)=current data (SOME 32) NONE NONE false
++  val epochs=List.filter(fn(name,_)=>name="epoch") events
++in pair data (SOME 32) NONE NONE false andalso
++  String.isSubstring "v2 canonical output" result andalso
++  length epochs=1 andalso
++  List.last events=("size",33) end
++fun later_error () = let
++  val data=saturated true
++  val (result,_,_,_,_,_,unchanged)=current data (SOME 32) NONE NONE false
++  val (_,events,_,_,_,_,_)=old data (SOME 32) NONE NONE false
++  val cuts=List.tabulate(length events,fn i=>i+1)
++  fun one at=pair data (SOME 32) NONE (SOME at) false
++in pair data (SOME 32) NONE NONE false andalso unchanged andalso
++  String.isSubstring "v2 reference" result andalso List.all one cuts end
+ end
++fun test_scalar_goal_saturation ()=ScalarGoalFixture.saturation()
++fun test_scalar_goal_later_error ()=ScalarGoalFixture.later_error()
+ fun test_scalar_goal_traces ()=ScalarGoalFixture.traces()
+ fun test_scalar_goal_fields ()=ScalarGoalFixture.fields()
+ fun test_scalar_goal_programs ()=ScalarGoalFixture.programs()
+diff --git a/src/holyhammer/delta-codec-test/scalar-goal-inject.py b/src/holyhammer/delta-codec-test/scalar-goal-inject.py
+index 50b4d4fca3..a7d26e3c89 100644
+--- a/src/holyhammer/delta-codec-test/scalar-goal-inject.py
++++ b/src/holyhammer/delta-codec-test/scalar-goal-inject.py
+@@ -40,7 +40,8 @@ def inject(stage, here):
+     signature = stage / 'hhLearnDelta.sig'
+     exports = ''.join('  val test_scalar_goal_' + name +
+                       ' : unit -> bool\n' for name in
+-                      ['traces', 'fields', 'programs', 'limits', 'interrupts'])
++                      ['traces', 'fields', 'programs', 'limits', 'interrupts',
++                       'saturation', 'later_error'])
+     signature.write_text(before_end(signature.read_text(), exports))
+     selftest = stage / 'selftest.sml'
+     selftest.write_text(before_end(selftest.read_text(),
+diff --git a/src/holyhammer/delta-codec-test/scalar-goal-selftest.sml b/src/holyhammer/delta-codec-test/scalar-goal-selftest.sml
+index aa8fb2fa63..2b2df0f65a 100644
+--- a/src/holyhammer/delta-codec-test/scalar-goal-selftest.sml
++++ b/src/holyhammer/delta-codec-test/scalar-goal-selftest.sml
+@@ -8,3 +8,7 @@ val _=check "scalar goal: exact output/work/scratch guards and optional denial"
+   (D.test_scalar_goal_limits())
+ val _=check "scalar goal: IRQ cuts preserve trace, ownership and exact retry"
+   (D.test_scalar_goal_interrupts())
++val _ = check "Native goal framing saturates only at original output check"
++  (D.test_scalar_goal_saturation())
++val _ = check "Native goal framing preserves later child error and every IRQ"
++  (D.test_scalar_goal_later_error())
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 0a9931e194..f4a41004df 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -3816,10 +3816,13 @@ fun native_crc32_try meter (span as {len,...}) =
+         if n>=0 andalso n<Vector.length unsigned_width_table then
+           Vector.sub(unsigned_width_table,n)
+         else if n<10 then 1 else 1+unsigned_digits (n div 10)
+-      fun length_frame n =
+-        if n>=0 andalso n<Vector.length unsigned_frame_size_table then
+-          Vector.sub(unsigned_frame_size_table,n)
+-        else IntInf.fromInt n+IntInf.fromInt(unsigned_digits n+1)
++      (* Admitted atom lengths are at most the wire limit. Successful
++         field reservations cap arity; even two maximal atom frames plus
++         all local-ID fields stay below 574 million on 31-bit integers. *)
++      fun length_frame n = n+unsigned_digits n+1
++      fun goal_output_size amount =
++        if amount>=0 andalso amount<=output_limit then amount
++        else raise CodecFailure (Resource "v2 canonical output")
+       (* Preserve the length walk's exact callback order. A render plan
+          retains already-read immutable scalar fields, never another wire
+          getter. Wire constructors are rebuilt only after their node fee,
+@@ -3851,12 +3854,16 @@ fun native_crc32_try meter (span as {len,...}) =
+           val _ = reserve meter amount
+         in metadata := !metadata+amount end
+         fun emit_reserved tag fields = let
+-          val size = output_size (length_frame (size tag)+fields)
++          val size = goal_output_size (length_frame (size tag)+fields)
+           val id = !next
+           val _ = if id < 4194304 then ()
+             else raise CodecFailure (Resource "v2 local recipes")
+           val _ = next := id+1
+-          val _ = nodes := !nodes+length_frame size
++          (* Keep traversing and charging after the aggregate exceeds the
++             output bound. Only the original nodes_size check may fail. *)
++          val framed = length_frame size
++          val _ = nodes := if !nodes>output_limit-framed then
++              output_limit+1 else !nodes+framed
+         in id end
+         fun assigned offset bound j =
+           Array.sub(local_ids(),offset+reference bound j)
+@@ -3959,16 +3966,16 @@ fun native_crc32_try meter (span as {len,...}) =
+         val _ = Vector.app (fn goal => ignore (term 0 goal)) hypotheses
+         val conclusion = term 0 conclusion
+         val ordered = case pending of NONE=>[] | SOME values=>rev(!values)
+-        val nodes_size = output_size (!nodes)
++        val nodes_size = goal_output_size (!nodes)
+         val hyp_total = Vector.foldl (fn (goal,total) =>
+           total+hypothesis_frame (assigned type_count term_count goal))
+           (length_frame (size "hyp")) hypotheses
+         val hypothesis_texts = case hyp_texts of NONE=>[]
+           | SOME values=>rev(!values)
+-        val hyp_size = output_size hyp_total
++        val hyp_size = goal_output_size hyp_total
+         val conclusion_size = number conclusion
+         val conclusion_text = if collect then decimal_text conclusion else ""
+-        val goal_length = output_size (length_frame (size "goal-dag")+
++        val goal_length = goal_output_size (length_frame (size "goal-dag")+
+           length_frame nodes_size+length_frame hyp_size+
+           length_frame conclusion_size)
+       in {length=goal_length,ordered=ordered,nodes_size=nodes_size,

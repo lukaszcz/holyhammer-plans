@@ -1,0 +1,35 @@
+{
+  "status": "PASS_FOCUSED_CODEC",
+  "implementation_commit": "ef757b1c6c4efa2dce70ac14da372e9b6fcfa838",
+  "baseline_commit": "4517e3a368a575a067bda32b9344a06318e297d8",
+  "borrowed_runtime_revision": "6da74741ce6411664deeba8b88a124ecab274703",
+  "primitive_exit": 0,
+  "main_assertions": 463,
+  "previous_assertions": 461,
+  "new_assertions": 2,
+  "child_scope": "Existing strict CRC save/restart gates completed successfully through unchanged harness chain (2save+2restart); original harness removes child logs on success, no separate rerun claimed.",
+  "wall_seconds": "131.56",
+  "max_rss_kib": 5144560,
+  "source_files": {
+    "src/holyhammer/hhLearnDelta.sml": "0011d2ac8a952496a5f1d22db411078fe21eaa70b977032fb28ad026ba3e43b5",
+    "src/holyhammer/delta-codec-test/length-inject.py": "52003a67e87d2055986deafc0f7ade67f5ae62ec0e5161c57360309cae1f97cd",
+    "src/holyhammer/delta-codec-test/scalar-goal-inject.py": "b90b599ecd0af151265b43a0e790d5cd25f0c716cf2f33955d296221b79a4d71",
+    "src/holyhammer/delta-codec-test/scalar-goal-fixture.sml": "d23465b7231d04fe46f446139bd19fd88f13286323b5d278e6d1803aaf5c3407",
+    "src/holyhammer/delta-codec-test/scalar-goal-selftest.sml": "bf79c4adf7b9c714fa0ea07e87cb7eb0558a561d7af6029818a16b4abaa32a2c"
+  },
+  "source_and_outer_stage_unchanged": true,
+  "patch_sha256": "b41d6250f1ccc25c99abc13dfd30bead282c9a1667a02e58b787106c3cc4742f",
+  "actual_receipts": {
+    "START.json": "f0359550c7b7ba3dd7d3bbc2c5af676aa04cbe10cd78f9e062646db0de1e64d8",
+    "native.log": "3be43d4f217d91f7674f3a061f92af22d1060b870fde00e6c933fbeaa4cdccde",
+    "native.resources": "d8d7ac3b38ae084a44ae0c104e38e93a157a4e444e93822d2fc3c9e0848ffc8c",
+    "EXIT.json": "613a51e31cab194daad4dd8adcc6b1d15bd6a188b23bc6e37a894b44432df89e",
+    "strict-style.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-preparation.log": "c9e1de02027a6169f1e968bec76053204ed095af724653ec1db18c02bf9bb8a5",
+    "PROOF.md": "33693d80de577b58acacf945be10a73a6d2e6ceaa7c5dc072b67c0df7c20b664"
+  },
+  "warnings": "Known unchanged legacy fixture before bindings only; no new-source warning.",
+  "performance_acceptance": false,
+  "worktree_retained_pending_review": true,
+  "outer_source_stage": "/tmp/task18-goal-int-framing-source-001"
+}

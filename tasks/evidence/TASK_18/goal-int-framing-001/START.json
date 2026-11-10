@@ -1,0 +1,15 @@
+{
+  "started_ns": 1794313428137395544,
+  "command": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-int-framing-001/native.resources",
+    "sh",
+    "/tmp/task18-goal-int-framing-source-001/src/holyhammer/delta-codec-test/run.sh"
+  ],
+  "cwd": "/tmp/task18-goal-int-framing-source-001",
+  "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "implementation_commit": "ef757b1c6c4efa2dce70ac14da372e9b6fcfa838",
+  "reused_runtime_revision": "6da74741ce6411664deeba8b88a124ecab274703"
+}

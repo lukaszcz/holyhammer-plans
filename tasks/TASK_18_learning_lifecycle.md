@@ -5,36 +5,23 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 remains open. Full57 epoch004 is a valid latency
-failure (485/512, reference66/66); epoch005 is invalid (reference61/66).
-The current M diagnostic is reviewed in
-[evidence](evidence/TASK_18/coarse-ecb-001/ACTUAL-REVIEW.md). Restore and ranking
-repairs are reviewed in candidate `aa4ba06229`; the combined normal014
-workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
-Epoch006 is an independently audited valid failure:484/512 latency and66/66
-reference checks ([review](evidence/TASK_18/engineering-57-001/RESULT-REVIEW006.md)).
-A further source repair is required; these results do not satisfy the full gate.
-Current candidate `6161f91da0` passes reviewed normal024 functional closure
-([review](evidence/TASK_18/normal-workflow-024/REVIEW.md)). Its MePo repair
-separates scheduling from score epochs, with61 focused checks and exact
-128-name parity for the failed transfer case
-([repair review](evidence/TASK_18/mepo-scheduling-epochs-001/REVIEW.md)).
-Epoch007 remains INVALID: transfer ranking mismatches at slot04 stopped the
-cohort after5 processes;52 slots never started and no latency gate is accepted
-([outcome](evidence/TASK_18/engineering-57-001/RESULT-REVIEW007.md)).
-Epoch010 is a valid failure on source `6161f91da0`:479/512 latency and66/66
-reference checks pass; all57 native processes and semantic validators pass.
-Independent [outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW010.md)
-classifies29 postload and4 warm-p95 failures. Exactly one completed verification
-returns1 with unchanged report hashes and zero HOL children. A bounded source
-repair is required before a new epoch. All prior failures remain retained.
-User scope is finish TASK18, commit, update progress and STOP before TASK19.
-Reviewed scalar validation and exact neutral-proof sharing are integrated in
-`6da74741ce`; their focused450/456 checks pass, including preserved resource
-and freshness contracts. Combined codec461+4 also passes; one M diagnostic
-passes semantics165/160/fullM. NB scoring dominates warm p95; restore remains
-11.557s in this diagnostic. Further scoring/preparation repairs are in progress.
-No performance acceptance is claimed for these repairs.
+Current execution: TASK18 is open. The latest full57 epoch010 is a valid
+performance failure:479/512 latency and66/66 reference checks pass; all57
+semantic validators pass. No unchanged cohort retry is authorized.
+[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW010.md).
+
+Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
+combined codec461+4 checks. Their one M diagnostic passes165 semantic events,
+160 rankings and full restored-state parity, but restore remains11.557s;
+NB scoring dominates the two warm-p95 cases with GC0 in both p95 calls.
+[Diagnostic review](evidence/TASK_18/current-M-001/ACTUAL-REVIEW.md).
+
+Further reviewed repairs are integrated as `f1ab97002a`: exact NB negative
+prefixes pass1553 checks, bounded goal-length arithmetic passes463+4.
+Second-walk streaming remains in progress. Final affected functional workflow
+and a new frozen full57 must pass before completion. Earlier results remain
+retained; no historical material is required for current acceptance.
+User scope: finish TASK18, commit/update progress, STOP before TASK19.
 
 Milestone: M4. Depends on: TASK_17.
 

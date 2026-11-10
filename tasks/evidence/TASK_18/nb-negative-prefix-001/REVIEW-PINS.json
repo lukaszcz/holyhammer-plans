@@ -1,0 +1,19 @@
+{
+  "commit": "16927dca49fb16a2baa68e788d58474bd2d1979d",
+  "source_files": {
+    "src/holyhammer/hhNB.sml": "b8f9b2a988fa2ea0e7e5ffb1394d7344d18875ce578f1e329ff99beae9067e56",
+    "src/holyhammer/hhNB.sig": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9",
+    "src/holyhammer/hhNBSelftest.sml": "269c53ca9b4cfc39e656935a984e11a2e6b857fd88351d97ca3583c6bbd6b366"
+  },
+  "actual_receipt_root": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-nb-negative-prefix/.agent-files/nb-negative-prefix-001",
+  "actual_receipts": {
+    "frozen-003.json": "6f69b02013bf614a6f4c9744354389a769a28b8359a207fd0e5ab8f84ced3751",
+    "run.sh": "daabdbd7c299a5f7a98ecd434adeb3d1a267b13a65aa378ac60fd6cfb680661f",
+    "run-003.log": "c4559db67b15dc0bca8cc7643b44a15ccc8d2449f5455c0a195ea333891c9340",
+    "run-003.resources": "6327b46d624b4da2270eefd33287637897790a9ce30bbaf9c06e8857c96daeb4",
+    "run-003.exit.json": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087"
+  },
+  "main_checks": 1553,
+  "old_checks": 1498,
+  "new_checks": 55
+}

@@ -1,23 +1,29 @@
 # TASK18 current status: IN PROGRESS
 
-Current source `6161f91da0` passes reviewed normal024 public workflow28/33,
-focused MePo61 and exact fixed transfer128 oracle/resolve checks. Epoch010 is
-a valid failure:479/512 latency and66/66 reference validity. All57 native
-processes and semantic validators pass; the MePo mismatch is resolved.
-Independent [outcome audit](../engineering-57-001/RESULT-REVIEW010.md) reproduces
-all decisions and classifies29 postload and4 warm-p95 failures. Exactly one
-completed verification exits1, starts zero HOL children and preserves report
-hashes. No unchanged retry or task acceptance follows. A bounded measured-cost
-source repair is in progress. Prefix003 and unchanged functional evidence are
-reused. User scope: finish18, commit/update progress, STOP before TASK19.
-Reviewed D repairs are integrated privately as `6da74741ce`: scalar validation
-avoids discarded decimal fields; exact neutral goals share completed proofs.
-Their focused450/456 checks pass; metering review F1 is fixed and retested.
-Combined codec461+4 passes. One M diagnostic passes165 events/160 rankings and
-fullM semantics ([review](../current-M-001/ACTUAL-REVIEW.md)). Its restore is
-11.557s; NB score dominates transfer/HolSmt p95 with GC0 in both p95 calls.
-Further bounded source repairs precede a new frozen full gate; no current
-performance acceptance is claimed.
+Current integrated source is `f1ab97002a`: reviewed scalar validation,
+neutral-proof sharing, exact NB negative prefixes and native bounded goal
+lengths. NB1553 and codec463+4 checks pass; each repair has independent review.
+Streaming allocation repair is still in progress. Final affected public
+workflow and one new frozen full57 remain required.
+
+Latest full57 epoch010 on `6161f91da0` is a valid FAILURE:479/512 latency,
+66/66 reference validity; all57 semantic validators pass. Independent
+[outcome audit](../engineering-57-001/RESULT-REVIEW010.md) reproduces all
+checks. Exactly one completed verification exits1, starts zero HOL children
+and preserves report hashes. No unchanged cohort retry is authorized.
+
+The one current M diagnostic passes165 semantic events/160 rankings/fullM
+state parity ([review](../current-M-001/ACTUAL-REVIEW.md)). Restore remains
+11.557s. NB scoring dominates transfer/HolSmt p95, with GC0 in both p95 calls;
+MePo invalidation is not their critical leg. This guided the current repairs,
+not performance acceptance. The failed direct-CLI startup is preserved and
+its review corrected; the proper checkpoint/export route passes.
+
+Normal024 provides earlier public28/33 and unchanged kernel/MePo evidence;
+its affected D/NB paths require the final workflow. Core prefix003 is
+unchanged and reusable. Both completed repair worktrees/stages are removed,
+with necessary source/raw/evidence retained. User scope: finish18, commit and
+update progress, STOP before TASK19. No current performance acceptance.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on
