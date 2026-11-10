@@ -1,0 +1,26 @@
+{
+  "D_composition": "Exact logical added/deleted hunk payload applied onto independently tested Batch parent. Whole D is not byte-equal to isolated Logical WT because Batch is also integrated.",
+  "component_base": "725e8a43757fd384860d4847613b5fcf4a8700ca",
+  "component_head": "842cbd9bc4114afd38c76fd051c7de73915c9e70",
+  "component_patch_sha256": "1128a1e3f74b51b0d344cf5a7bef904cd3f90ad7d9d0048815269599575fb72e",
+  "integrated_D_sha256": "f5373eae65e3481337e6c0d6fe6d3cf3a9c520beac4a371602ba4034774f1227",
+  "integration_commit": "4df9876c1dbd459007542f19b191ef34dcb5e7d8",
+  "native_acceptance": "Component five focused checks/0 and independent review apply; combined M010 remains root-owned/pending.",
+  "parent_batch_commit": "6f12a901228f0146380473201e3e6450f453837a",
+  "runner": "Only logical-controls injector line added after existing Count Batch injector; whole runner differs from isolated component due to Batch hook.",
+  "signature": "Exact unchanged signature bytes; no API change.",
+  "three_fixtures_exact": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/delta-codec-test/logical-controls-fixture.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-controls-fixture.sml",
+      "sha256": "e088491af458df78c815890b1ffd815b58c758eab8a6bd295cdb053670dd672f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/delta-codec-test/logical-controls-inject.py": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-controls-inject.py",
+      "sha256": "e1217fc13fffac5d0ebf9d4a232358d4f95f8238ed211ac5a26bdd23a60e697f"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/delta-codec-test/reference/logical-size-fe1.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-size-fe1.sml",
+      "sha256": "f287f280dee517a4c2b88b6b05a669e624420aa142592fbfd8f874dfb1464c74"
+    }
+  }
+}

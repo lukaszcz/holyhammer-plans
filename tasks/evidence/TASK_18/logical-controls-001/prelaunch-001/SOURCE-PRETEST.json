@@ -1,0 +1,27 @@
+{
+  "base": "725e8a43757fd384860d4847613b5fcf4a8700ca",
+  "borrowed_A": "fe1ffd72515218bd0a08227b1dcac7484c17f9a2",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/.agent-files/logical-controls-001/COMMAND.json": "64adde4735a8f81faa002ae51e8af0a3a6f11eacae055ff7fdf6d100964a5264",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/.agent-files/logical-controls-001/RUN-FOCUSED.sh": "31d5e2b7e83f0cf7d84970f51ff01b818fdd90dc3a2af9440edfdeece6c7d6ef",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/logical-controls-fixture.sml": "e3b30e8752fb0fa04983a0c5d6d4d4598cc0a9cd86ffe493ee5533e039d67e1e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/logical-controls-inject.py": "228e345366478d4ce3e93b600beb5a32f05eb013257020812bf86d66543c268f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/reference/logical-size-fe1.sml": "f287f280dee517a4c2b88b6b05a669e624420aa142592fbfd8f874dfb1464c74",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/run.sh": "ffa47121b25eaed3c4a9a9fbbefb95cbcf3574affa9f6bea25280959569d0d61",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/hhLearnDelta.sml": "d932f8ce8dff04147e10a6643091f7d09e71e2317fc8d2f88f0526ebf8912300",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/PROOF.md": "8945a5559b928baf31daabf2c9ff222588c7a82c818892d02b21a70e0911c7d6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/repair.patch": "65a32337d0aa4427f4bc8ac0e6a5a422a4c0a6bbac992bf2c2c12bcb47232fb4",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/Holmakefile": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhAuthority.sig": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhAuthority.sml": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sig": "e5f7e427fff71742c18d3e7954f3f6d52b92de2bb436276ad1d4dfa9948f6df8",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml": "bfd1fb9752fbb7f9bf2f1f472e6f9edd0b6df18f282651f8f3c6f8bb0bb1ea55",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhNB.sig": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhNB.sml": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhNBData.sig": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/hhNBData.sml": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822",
+    "/tmp/hh-delta-codec-test.IHEAgb0n/selftest.sml": "5d64dae92b900b1521812573e32592265f555684d0d5e81812618e119ccf4309"
+  },
+  "head": "2b11aac9782a99d97629b920b17f8482e7e894c2",
+  "scope": "Frozen source/control only; existing codec-generated stage trimmed at exact five logical-control check boundary. No native until review/root grant."
+}

@@ -1,0 +1,114 @@
+{
+  "branch": "task18-logical-controls",
+  "branch_removed": true,
+  "integration_commit": "4df9876c1dbd459007542f19b191ef34dcb5e7d8",
+  "merge_sha256": "4097af48bfccfd6ddcd81feea94c0be8678fd1d5c3a18e9d94e8ba73cacf498c",
+  "protected": "A, prefix and all other runtime/source/WT paths untouched.",
+  "removed_stages": [
+    "/tmp/hh-delta-codec-test.hezeO0AR",
+    "/tmp/hh-delta-codec-test.IHEAgb0n",
+    "/tmp/hh-delta-codec-test.jmSGeMbE"
+  ],
+  "retention": "Five source files,20 actual stage inputs/metadata and all actual raw/controls verified; two unique earlier never-executed generated source versions retained under unrun-prepared-stage; failed first cp stage held only exact retained D.",
+  "source_status_before_removal": "clean",
+  "status": "CLEANED_EXACT_OWNED_PATHS",
+  "vanished_frozen_paths_resolve": [
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/.agent-files/logical-controls-001/COMMAND.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/owner/COMMAND.json",
+      "sha256": "64adde4735a8f81faa002ae51e8af0a3a6f11eacae055ff7fdf6d100964a5264"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/.agent-files/logical-controls-001/RUN-FOCUSED.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/owner/RUN-FOCUSED.sh",
+      "sha256": "31d5e2b7e83f0cf7d84970f51ff01b818fdd90dc3a2af9440edfdeece6c7d6ef"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/logical-controls-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-controls-fixture.sml",
+      "sha256": "e088491af458df78c815890b1ffd815b58c758eab8a6bd295cdb053670dd672f"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/logical-controls-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-controls-inject.py",
+      "sha256": "e1217fc13fffac5d0ebf9d4a232358d4f95f8238ed211ac5a26bdd23a60e697f"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/reference/logical-size-fe1.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/logical-size-fe1.sml",
+      "sha256": "f287f280dee517a4c2b88b6b05a669e624420aa142592fbfd8f874dfb1464c74"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/run.sh",
+      "sha256": "ffa47121b25eaed3c4a9a9fbbefb95cbcf3574affa9f6bea25280959569d0d61"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/source/hhLearnDelta.sml",
+      "sha256": "d932f8ce8dff04147e10a6643091f7d09e71e2317fc8d2f88f0526ebf8912300"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/PROOF.md",
+      "sha256": "8945a5559b928baf31daabf2c9ff222588c7a82c818892d02b21a70e0911c7d6"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/repair.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/repair.patch",
+      "sha256": "1128a1e3f74b51b0d344cf5a7bef904cd3f90ad7d9d0048815269599575fb72e"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhLearnDelta.sig",
+      "sha256": "e5f7e427fff71742c18d3e7954f3f6d52b92de2bb436276ad1d4dfa9948f6df8"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhLearnDelta.sml",
+      "sha256": "05478b9afdbd6acd477c38c47249f65ad66cdded10e19a5e4a8b19f50ff7857d"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/hhNBData.sml",
+      "sha256": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.IHEAgb0n/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/logical-controls-001/stage/selftest.sml",
+      "sha256": "b34d0481043a5acecbf6ac5205c1cef7e2c117ba4b15d948a329a73a86f22f1c"
+    }
+  ],
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-logical-controls",
+  "worktree_removed": true
+}

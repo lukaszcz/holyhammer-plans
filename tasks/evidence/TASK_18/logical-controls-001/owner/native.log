@@ -1,0 +1,15 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml:13020: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml:13032: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml:16448: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.IHEAgb0n/hhLearnDelta.sml:16451: warning: (before) has infix status but was not preceded by op.
+<<HOL message: Created theory "task18_logical_controls">>
+logical controls: empty, zero, duplicates and exact collisions ...           [32m[1mOK[0m
+logical controls: original custom traces and validation hook flips ...       [32m[1mOK[0m
+logical controls: scratch, work, wire and validation failure order ...       [32m[1mOK[0m
+logical controls: exact IRQ cuts preserve retry and old transcript ...       [32m[1mOK[0m
+logical controls: public packed restore matches original search ...          [32m[1mOK[0m
