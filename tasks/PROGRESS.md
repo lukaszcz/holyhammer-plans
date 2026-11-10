@@ -18,10 +18,10 @@
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
 - TASK_18 — unblocked (in progress): epoch006 valid failure,484/512 latency
-  and66/66 reference. Four further ranking/restore repairs are reviewed.
-  Normal016 fails observed-import refresh; import-only diagnostic did not
-  reproduce it. Stable DB binding IDs are being implemented and reviewed to
-  repair a confirmed identity-contract flaw; its causal role is unproved.
+  and66/66 reference. Ranking/restore repairs and DB binding IDs are reviewed.
+  Candidate `12ca9fd0b9` awaits runtime validation: normal017 stopped before
+  DB compilation on three packed-owner overlong lines; formatting fix is
+  underway. Normal016 import failure remains retained and unexplained.
   Core/workflow validation and every full57 gate remain required.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.

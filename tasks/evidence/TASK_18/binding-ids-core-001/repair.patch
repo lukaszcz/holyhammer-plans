@@ -1,0 +1,654 @@
+diff --git a/src/postkernel/DB.sig b/src/postkernel/DB.sig
+index 3439f76bd9..241ec727f3 100644
+--- a/src/postkernel/DB.sig
++++ b/src/postkernel/DB.sig
+@@ -29,6 +29,14 @@ sig
+   val lookup      : KernelSig.kernelname -> DB_dtype.data_value option
+   val lookup_in   : Context.t -> KernelSig.kernelname ->
+                     DB_dtype.data_value option
++  (* Process-local identity of an exact DB binding, independent of immutable
++     theorem representation. Every replacement mints a new ID, including a
++     put of the same value. Exact Context.restore restores the old IDs.
++     IDs are opaque ordinary references; they are not portable authority. *)
++  type binding_id
++  val binding_id_in : Context.t -> KernelSig.kernelname -> binding_id option
++  val local_binding_id_in : Context.t -> string -> binding_id option
++  val same_binding_id : binding_id * binding_id -> bool
+   val thms        : string -> (string * thm) list
+ 
+   val theorem     : string -> thm
+@@ -70,6 +78,10 @@ sig
+   val cancel_empty_local_journal : local_journal -> bool
+   val local_journal_snapshot : local_journal ->
+     (IntInf.int * (local_event * IntInf.int) list) option
++  (* The same journal and weak-payload failure rules, with committed IDs for
++     put events. Retaining an ID cannot retain its weak theorem anchor. *)
++  val local_journal_snapshot_with_ids : local_journal ->
++    (IntInf.int * ((local_event * binding_id option) * IntInf.int) list) option
+   (* Regression only: throw after an update, before journal append. *)
+   val test_journal_fail_next : bool -> unit
+   (* Regression only: model a weak referent being collected. *)
+@@ -80,6 +92,10 @@ sig
+   (* Reserved for the trusted theory reader. Imported slots are checked
+      against its one-read ledger before any portable authority is issued. *)
+   val bindl_import : string -> (string * thm * thminfo) list -> unit
++  (* Trusted reader receipt: IDs come from the same committed slot update,
++     never a later readback that could observe another writer's bindings. *)
++  val bindl_import_with_ids : string -> (string * thm * thminfo) list ->
++                             (string * binding_id) list
+ 
+   (* Derived search functions *)
+   val find_consts_thy : string list -> hol_type -> term list
+diff --git a/src/postkernel/DB.sml b/src/postkernel/DB.sml
+index ae092ed5e3..cc8ed71522 100644
+--- a/src/postkernel/DB.sml
++++ b/src/postkernel/DB.sml
+@@ -28,12 +28,16 @@ datatype local_event = NamedPut of string * string * thm * thminfo
+   | NamedDelete of string * string
+   | LocalPut of string * thm * thminfo
+   | Unsupported of string
++(* Mutable identity cells never retain a theorem or its weak journal anchor. *)
++type binding_id = unit ref
++fun same_binding_id (left:binding_id,right:binding_id) = left=right
+ type local_journal = unit ref
+ val journal_owner : local_journal option ref = ref NONE
+ datatype held_event =
+-    HeldNamedPut of string * string * thm ref option ref * thminfo
++    HeldNamedPut of string * string * thm ref option ref * thminfo *
++                    binding_id
+   | HeldNamedDelete of string * string
+-  | HeldLocalPut of string * thm ref option ref * thminfo
++  | HeldLocalPut of string * thm ref option ref * thminfo * binding_id
+   | HeldUnsupported of string
+ val journal_events : (held_event * IntInf.int) list ref = ref []
+ val journal_count = ref 0
+@@ -55,21 +59,22 @@ fun event_anchor event = case event of
+     NamedPut (_,_,th,_) => SOME (ref th)
+   | LocalPut (_,th,_) => SOME (ref th)
+   | _ => NONE
+-fun hold event anchor = case (event,anchor) of
+-    (NamedPut (thy,name,_,inf),SOME a) =>
+-      HeldNamedPut (thy,name,Weak.weak (SOME a),inf)
+-  | (NamedDelete (thy,name),NONE) => HeldNamedDelete (thy,name)
+-  | (LocalPut (name,_,inf),SOME a) =>
+-      HeldLocalPut (name,Weak.weak (SOME a),inf)
+-  | (Unsupported name,NONE) => HeldUnsupported name
+-  | _ => raise Fail "journal anchor mismatch"
++fun hold event anchor identity = case (event,anchor,identity) of
++    (NamedPut (thy,name,_,inf),SOME a,SOME id) =>
++      HeldNamedPut (thy,name,Weak.weak (SOME a),inf,id)
++  | (NamedDelete (thy,name),NONE,NONE) => HeldNamedDelete (thy,name)
++  | (LocalPut (name,_,inf),SOME a,SOME id) =>
++      HeldLocalPut (name,Weak.weak (SOME a),inf,id)
++  | (Unsupported name,NONE,NONE) => HeldUnsupported name
++  | _ => raise Fail "journal anchor or binding identity mismatch"
+ fun expose held = case held of
+-    HeldNamedPut (thy,name,weak,inf) =>
+-      Option.map (fn anchor => NamedPut (thy,name,!anchor,inf)) (!weak)
+-  | HeldNamedDelete (thy,name) => SOME (NamedDelete (thy,name))
+-  | HeldLocalPut (name,weak,inf) =>
+-      Option.map (fn anchor => LocalPut (name,!anchor,inf)) (!weak)
+-  | HeldUnsupported name => SOME (Unsupported name)
++    HeldNamedPut (thy,name,weak,inf,id) =>
++      Option.map (fn anchor => (NamedPut (thy,name,!anchor,inf),SOME id))
++        (!weak)
++  | HeldNamedDelete (thy,name) => SOME (NamedDelete (thy,name),NONE)
++  | HeldLocalPut (name,weak,inf,id) =>
++      Option.map (fn anchor => (LocalPut (name,!anchor,inf),SOME id)) (!weak)
++  | HeldUnsupported name => SOME (Unsupported name,NONE)
+ fun can_record event =
+   if not (!journal_clean) then false else
+     ((let val bytes=event_bytes event
+@@ -79,18 +84,19 @@ fun can_record event =
+          else true end)
+      handle Interrupt => (journal_clean:=false; raise Interrupt)
+           | _ => (journal_clean:=false; false))
+-fun record_event event anchor delta =
++fun record_event event anchor identity delta =
+   ((journal_revision := !journal_revision+1;
+     if delta<>1 then journal_clean:=false
+     else let val bytes=event_bytes event
+-         in journal_events := (hold event anchor,delta):: !journal_events;
++         in journal_events :=
++              (hold event anchor identity,delta):: !journal_events;
+             journal_count:= !journal_count+1;
+             journal_bytes:= !journal_bytes+bytes;
+             Option.app Weak.touch anchor end)
+    handle Interrupt => (journal_clean:=false; raise Interrupt)
+         | _ => journal_clean:=false)
+ 
+-fun local_journal_snapshot token =
++fun local_journal_snapshot_with_ids token =
+   let fun gather [] acc = SOME (rev acc)
+         | gather ((held,delta)::xs) acc =
+             (case expose held of NONE => NONE
+@@ -101,11 +107,15 @@ fun local_journal_snapshot token =
+           (gather (rev (!journal_events)) [])
+       else NONE
+     | NONE => NONE end
++fun local_journal_snapshot token =
++  Option.map (fn (revision,events) =>
++    (revision,map (fn ((event,_),delta) => (event,delta)) events))
++    (local_journal_snapshot_with_ids token)
+ fun test_journal_forget_first () = let
+   fun forget [] = false
+     | forget ((held,_)::rest) = case held of
+-        HeldNamedPut (_,_,weak,_) => (weak:=NONE; true)
+-      | HeldLocalPut (_,weak,_) => (weak:=NONE; true)
++        HeldNamedPut (_,_,weak,_,_) => (weak:=NONE; true)
++      | HeldLocalPut (_,weak,_,_) => (weak:=NONE; true)
+       | _ => forget rest
+ in forget (!journal_events) end
+ 
+@@ -154,28 +164,36 @@ val empty_sdata_map : submap = Symtab.empty
+ datatype dbmap = DB of { namemap : submap Symtab.table,
+                          revmap : location list Termtab.table,
+                          localmap : (thm * thminfo) Symtab.table,
+-                         anchors : thm ref Symtab.table
++                         anchors : thm ref Symtab.table,
++                         binding_ids : binding_id Symtab.table
+                        }
+ 
+ fun namemap (DB{namemap,...}) = namemap
+ fun revmap (DB{revmap,...}) = revmap
+ fun localmap (DB{localmap,...}) = localmap
+-fun updnamemap f (DB{namemap,revmap,localmap,anchors}) =
++fun updnamemap f (DB{namemap,revmap,localmap,anchors,binding_ids}) =
+     DB {namemap = f namemap, revmap = revmap, localmap = localmap,
+-        anchors=anchors}
+-fun updrevmap f (DB{namemap,revmap,localmap,anchors}) =
++        anchors=anchors,binding_ids=binding_ids}
++fun updrevmap f (DB{namemap,revmap,localmap,anchors,binding_ids}) =
+     DB {namemap = namemap, revmap = f revmap, localmap=localmap,
+-        anchors=anchors}
+-fun updlocalmap f (DB{namemap,revmap,localmap,anchors}) =
++        anchors=anchors,binding_ids=binding_ids}
++fun updlocalmap f (DB{namemap,revmap,localmap,anchors,binding_ids}) =
+     DB {namemap = namemap, revmap = revmap, localmap = f localmap,
+-        anchors=anchors}
+-fun updanchors f (DB{namemap,revmap,localmap,anchors}) =
+-    DB {namemap=namemap,revmap=revmap,localmap=localmap,anchors=f anchors}
++        anchors=anchors,binding_ids=binding_ids}
++fun updanchors f (DB{namemap,revmap,localmap,anchors,binding_ids}) =
++    DB {namemap=namemap,revmap=revmap,localmap=localmap,
++        anchors=f anchors,binding_ids=binding_ids}
++fun binding_ids (DB{binding_ids,...}) = binding_ids
++fun updbinding_ids f (DB{namemap,revmap,localmap,anchors,binding_ids}) =
++    DB {namemap=namemap,revmap=revmap,localmap=localmap,anchors=anchors,
++        binding_ids=f binding_ids}
+ fun anchor_frame s = Int.toString (size s) ^ ":" ^ s
++fun named_binding_key thy name = "N" ^ anchor_frame thy ^ anchor_frame name
++fun local_binding_key name = "L" ^ anchor_frame name
+ fun event_anchor_key event = case event of
+-    NamedPut (thy,name,_,_) => SOME ("N" ^ anchor_frame thy ^ anchor_frame name)
+-  | NamedDelete (thy,name) => SOME ("N" ^ anchor_frame thy ^ anchor_frame name)
+-  | LocalPut (name,_,_) => SOME ("L" ^ anchor_frame name)
++    NamedPut (thy,name,_,_) => SOME (named_binding_key thy name)
++  | NamedDelete (thy,name) => SOME (named_binding_key thy name)
++  | LocalPut (name,_,_) => SOME (local_binding_key name)
+   | Unsupported _ => NONE
+ fun attach_anchor event anchor db =
+   case (event,event_anchor_key event,anchor) of
+@@ -210,7 +228,7 @@ fun allnamemap cthy d =
+ 
+ val empty_dbmap = DB {namemap = Symtab.empty,
+                       localmap = Symtab.empty, revmap = Termtab.empty,
+-                      anchors = Symtab.empty}
++                      anchors = Symtab.empty,binding_ids = Symtab.empty}
+ 
+ local val db_slot : dbmap Context.Data.slot =
+           Context.Data.new {name = "postkernel.DB",
+@@ -226,16 +244,28 @@ local val db_slot : dbmap Context.Data.slot =
+             val allowed=can_record event
+             val anchor=if allowed then event_anchor event else NONE
+             val before_serial = Context.mutation_serial ()
++            val identity = ref (NONE:binding_id option)
+             val result = Exn.capture (restore_attributes
+-              (fn () => Context.Data.modify db_slot
+-                (fn db => if allowed then attach_anchor event anchor (f db)
+-                          else f db))) ()
++              (fn () => Context.Data.modify db_slot (fn db => let
++                val updated=f db
++                val _=if allowed then identity:=
++                  (case event of NamedPut (thy,name,_,_) =>
++                     Symtab.lookup (binding_ids updated)
++                       (named_binding_key thy name)
++                   | LocalPut (name,_,_) =>
++                     Symtab.lookup (binding_ids updated)
++                       (local_binding_key name)
++                   | _ => NONE)
++                  else ()
++              in if allowed then attach_anchor event anchor updated
++                 else updated end))) ()
+             val after_serial = Context.mutation_serial ()
+             val _ = case result of
+                 Exn.Res () =>
+                   (case !journal_test_failure of
+                      NONE => if allowed then
+-                       record_event event anchor (after_serial-before_serial)
++                       record_event event anchor (!identity)
++                         (after_serial-before_serial)
+                        else ()
+                    | SOME interrupt => (journal_test_failure:=NONE;
+                        journal_clean:=false;
+@@ -264,28 +294,33 @@ local val db_slot : dbmap Context.Data.slot =
+       fun functional_bindl db thy blist =
+           db |> updnamemap (functional_bindl_names thy blist)
+              |> updrevmap (functional_bindl_revmap thy blist)
++             |> updbinding_ids (fn ids => List.foldl
++                  (fn ((name,_,_),table) =>
++                    Symtab.update (named_binding_key thy name,ref ()) table)
++                  ids blist)
+ 
+       fun purge_stale_bindings thyname =
+           let
+-            fun foldthis (n, datas : data list) m =
+-                let
+-                  val data' = List.filter(fn (_, (th, _)) => uptodate_thm th)
+-                                         datas
+-                in
+-                  Symtab.update (n, data') m
+-                end
+             fun purge_stale ttab =
+                 Termtab.fold
+                   (fn (t,d) => fn A =>
+                       if uptodate_term t then Termtab.update (t,d) A else A)
+                   ttab Termtab.empty
+-          in
+-            upd_db (Unsupported ("purge:" ^ thyname)) (fn db =>
+-              db |> updnamemap
+-                      (updexisting thyname
+-                         (fn sm => Symtab.fold foldthis sm empty_sdata_map))
+-                 |> updrevmap purge_stale)
+-          end
++            fun purge db = let
++              val ids=ref (binding_ids db)
++              fun foldthis (n,datas:data list) m = let
++                fun keep ((thy,name),(th,_)) =
++                  if uptodate_thm th then true else
++                    (ids:=Symtab.delete_safe (named_binding_key thy name)
++                      (!ids); false)
++                val kept=List.filter keep datas
++              in Symtab.update(n,kept) m end
++              val updated=db |> updnamemap
++                (updexisting thyname
++                  (fn sm => Symtab.fold foldthis sm empty_sdata_map))
++                |> updrevmap purge_stale
++            in updbinding_ids (fn _ => !ids) updated end
++          in upd_db (Unsupported ("purge:" ^ thyname)) purge end
+ 
+       fun delete_binding bnm =
+           let
+@@ -298,8 +333,10 @@ local val db_slot : dbmap Context.Data.slot =
+                       (toLower bnm,
+                        List.filter(not o dataNameEq bnm) datas) sm
+           in
+-            upd_db (NamedDelete (ct,bnm))
+-              (updnamemap (updexisting ct (smdelbinding bnm)))
++            upd_db (NamedDelete (ct,bnm)) (fn db =>
++              db |> updnamemap (updexisting ct (smdelbinding bnm))
++                 |> updbinding_ids
++                      (Symtab.delete_safe (named_binding_key ct bnm)))
+           end
+ 
+       fun hook thydelta =
+@@ -333,8 +370,19 @@ fun bindl thy blist = upd_db (Unsupported ("bindl:" ^ thy))
+ (* A reader import is checked against the reader's immutable binding ledger.
+    Arbitrary calls cannot certify changes: the whole live imported mapping is
+    compared to that ledger before any portable witness is issued. *)
+-fun bindl_import thy blist =
+-  Context.Data.modify db_slot (fn db => functional_bindl db thy blist)
++fun bindl_import_with_ids thy blist = let
++  val committed=ref []
++  val _=Context.Data.modify db_slot (fn db => let
++    val updated=functional_bindl db thy blist
++    fun identity (name,_,_) =
++      case Symtab.lookup (binding_ids updated) (named_binding_key thy name) of
++          SOME id => (name,id)
++        | NONE => raise Fail "DB import missing binding identity"
++    val result=map identity blist
++    val _=committed:=result
++  in updated end)
++in !committed end
++fun bindl_import thy blist = ignore (bindl_import_with_ids thy blist)
+ fun revlookup th = Termtab.lookup_list (revmap (lemmas())) (concl th)
+ (*---------------------------------------------------------------------------
+     To the database representing all ancestor theories, add the
+@@ -346,7 +394,9 @@ fun CT_in context = lemmas_in context
+ fun store_local private s th =
+     upd_db (LocalPut (s,th,private)) (fn db =>
+               db |> updlocalmap (Symtab.update(s,(th,private)))
+-                 |> updrevmap (Termtab.cons_list(concl th, Local s)))
++                 |> updrevmap (Termtab.cons_list(concl th, Local s))
++                 |> updbinding_ids
++                      (Symtab.update(local_binding_key s,ref ())))
+ fun local_bindings_in context = Symtab.dest (localmap (lemmas_in context))
+ fun start_local_journal () =
+   let val db=lemmas ()
+@@ -724,6 +774,15 @@ fun lookup_in context {Thy,Name} =
+     (thm_class_from "lookup_in" (norm_thyname_in context)
+       (namemap (CT_in context)) Thy) Name
+ 
++fun binding_id_in context {Thy,Name} =
++  case lookup_in context {Thy=Thy,Name=Name} of NONE => NONE
++    | SOME _ => Symtab.lookup (binding_ids (CT_in context))
++        (named_binding_key (norm_thyname_in context Thy) Name)
++fun local_binding_id_in context name =
++  case Symtab.lookup (localmap (CT_in context)) name of NONE => NONE
++    | SOME _ => Symtab.lookup (binding_ids (CT_in context))
++        (local_binding_key name)
++
+ (* Register bool constants in the kernel on theory load.
+    During the initial build, boolScript.sml calls Thm.register_* directly.
+    This hook ensures the constants are also registered when boolTheory is
+diff --git a/src/postkernel/Holmakefile b/src/postkernel/Holmakefile
+index 6d3f1c340b..d0d0b63978 100644
+--- a/src/postkernel/Holmakefile
++++ b/src/postkernel/Holmakefile
+@@ -31,9 +31,9 @@ TheoryGraph.uo: TheoryGraph.sml TheoryGraph.ui $(TABLE_UID) Theory.uo \
+                 $(dprot $(SIGOBJ)/Portable.ui)
+ 	$(HOLMOSMLC) Overlay.ui Table.ui -c $<
+ 
+-# Portable SHA-256 known-answer and resource-bound checks.
+-selftest.exe: TheorySHA256.uo selftest.uo
+-	$(HOLMOSMLC) -o $@ TheorySHA256.uo selftest.uo
++# Portable SHA-256 checks and intrinsic DB binding-identity regressions.
++selftest.exe: TheorySHA256.uo DB.uo selftest.uo
++	$(HOLMOSMLC) -o $@ TheorySHA256.uo DB.uo selftest.uo
+ 
+ EXTRA_CLEANS += selftest.exe postkernel-selftest.log
+ 
+diff --git a/src/postkernel/TheoryReader.sml b/src/postkernel/TheoryReader.sml
+index 819941b3bc..637dae5526 100644
+--- a/src/postkernel/TheoryReader.sml
++++ b/src/postkernel/TheoryReader.sml
+@@ -15,6 +15,10 @@ type hol_type = Type.hol_type
+ 
+ open HolKernel SharingTables RawTheory_dtype RawTheoryReader
+ 
++(* Snapshot identity is its ordinary-ref key, not immutable representation. *)
++fun same_context (left:Context.t,right:Context.t) =
++  Context.snapshot_key left=Context.snapshot_key right
++
+ fun temp_encoded_update sdata thyname {data,ty} =
+     Theory.LoadableThyData.temp_encoded_update {
+       thy = thyname,
+@@ -28,7 +32,7 @@ fun temp_encoded_update sdata thyname {data,ty} =
+    seal the ledger; this is not an authorization API for arbitrary ML code. *)
+ type import_event = {name:string, hash:string, parents:(string * string) list,
+                      digest:string,
+-                     bindings:(Thm.thm * DB_dtype.thminfo) Symtab.table}
++                     bindings:(DB.binding_id * DB_dtype.thminfo) Symtab.table}
+ val import_events : import_event list ref = ref []
+ val import_clean = ref true
+ val max_import_bytes = 4 * 1024 * 1024
+@@ -112,12 +116,13 @@ fun imports_current context events =
+         events
+     fun valid_binding (e:import_event) =
+       let
+-        fun same ((owner,name),(th,info)) =
++        fun same ((owner,name),(_,info)) =
+           owner = #name e andalso
+           (case Symtab.lookup (#bindings e) name of
+              NONE => false
+-           | SOME (old,oldinfo) =>
+-               PolyML.pointerEq (th,old) andalso info = oldinfo)
++           | SOME (old,oldinfo) => info = oldinfo andalso
++               (case DB.binding_id_in context {Thy=owner,Name=name} of
++                  NONE => false | SOME id => DB.same_binding_id(id,old)))
+       in case DB.bounded_thy_in context (#name e) of
+            NONE => false
+          | SOME actual => length actual = Symtab.size (#bindings e) andalso
+@@ -179,9 +184,16 @@ fun load_thydata_from_dat (r as {thyname,path,hash}) =
+     val _ = if binding_count > 65536 orelse
+                    binding_count > 262144 - !import_binding_count
+             then import_clean := false else ()
++    (* The receipt identifies this exact DB transaction, not a later lookup
++       that could observe an intervening replacement by another writer. *)
++    val installed = DB.bindl_import_with_ids thyname named_thms
++    val ids = List.foldl (fn ((name,id),table) =>
++      Symtab.update(name,id) table) Symtab.empty installed
++    val binding_ids = Symtab.map (fn name => fn (_,info) =>
++      case Symtab.lookup ids name of SOME id => (id,info)
++        | NONE => raise TheoryReader "import missing binding identity") thmdict
+     val event = {name=thyname,hash=hash,digest=digest,
+-                 parents=map mungename parents,bindings=thmdict}
+-    val _ = DB.bindl_import thyname named_thms
++                 parents=map mungename parents,bindings=binding_ids}
+     val _ =
+         app (temp_encoded_update share_data thyname) (
+           force "thydata" (
+@@ -239,7 +251,7 @@ fun record_heap_checkpoint () =
+       PolyML.pointerEq (!load_thydata_fn, load_thydata_from_dat) andalso
+       not (Option.isSome (!sealed_receipt)) andalso
+       imports_current context events andalso
+-      PolyML.pointerEq (context, Context.snapshot ()) andalso
++      same_context (context, Context.snapshot ()) andalso
+       serial = Context.mutation_serial ()
+   in heap_checkpoint :=
+        if ok then Option.map (fn entries =>
+@@ -264,7 +276,7 @@ fun record_repl_namespace () =
+            from NONE to scratch. All signatures and session slots must stay
+            pointer-identical, and no restore may occur. *)
+         val prelude =
+-          (PolyML.pointerEq (heap,current) andalso serial = stamp) orelse
++          (same_context (heap,current) andalso serial = stamp) orelse
+           (Context.current_thy heap = NONE andalso
+            Context.current_thy current = SOME "scratch" andalso
+            Context.differences heap current = ["current theory"])
+@@ -272,7 +284,7 @@ fun record_repl_namespace () =
+            PolyML.pointerEq (events,!import_events) andalso
+            Theory.bounded_graph_in current = SOME graph andalso
+            imports_current current events andalso
+-           PolyML.pointerEq (current,Context.snapshot ()) andalso
++           same_context (current,Context.snapshot ()) andalso
+            stamp = Context.mutation_serial ()
+         then repl_checkpoint := SOME {context=current,serial=stamp,
+                                       theorems=theorem_values ()} else () end
+@@ -281,7 +293,7 @@ fun bootstrap_fresh (BR {context,serial,events,...}) =
+   !import_clean andalso PolyML.pointerEq (!import_events,events) andalso
+   PolyML.pointerEq (!load_thydata_fn,load_thydata_from_dat) andalso
+   serial=Context.mutation_serial () andalso
+-  PolyML.pointerEq (context, Context.snapshot ())
++  same_context (context, Context.snapshot ())
+ 
+ (* A trusted builder seals before arbitrary code or unobserved mutation.
+    Repeating an interrupted handoff returns only the same fresh receipt. *)
+@@ -306,7 +318,7 @@ fun bootstrap_seal expected =
+       PolyML.pointerEq (!load_thydata_fn,load_thydata_from_dat) andalso
+       map #name ordered = expected andalso List.all valid ordered andalso
+       imports_current context ordered andalso
+-      PolyML.pointerEq (context, Context.snapshot ()) andalso
++      same_context (context, Context.snapshot ()) andalso
+       serial = Context.mutation_serial ()
+   in if ok then
+        let val digest = sha (String.concat (map (frame o event_text) ordered))
+@@ -333,7 +345,7 @@ fun bootstrap_heap_status () =
+           | _ => SOME {context=heap,serial=stamp,theorems=theorems}
+       in case expected of NONE => "trusted REPL namespace unavailable"
+        | SOME {context,serial,theorems} =>
+-         if not (PolyML.pointerEq (context,Context.snapshot ())) then
++         if not (same_context (context,Context.snapshot ())) then
+            "context changed since startup: " ^
+              String.concatWith "," (Context.differences context
+                (Context.snapshot ()))
+@@ -371,7 +383,7 @@ fun bootstrap_lineage (BR {events,...}) =
+   in if !import_clean andalso extends_checkpoint events current andalso
+         PolyML.pointerEq (!load_thydata_fn,load_thydata_from_dat) andalso
+         imports_current context current andalso
+-        PolyML.pointerEq (context,Context.snapshot ()) andalso
++        same_context (context,Context.snapshot ()) andalso
+         serial = Context.mutation_serial ()
+      then SOME (sha (String.concat
+        (map (frame o event_text) (rev current)))) else NONE end
+diff --git a/src/postkernel/selftest.sml b/src/postkernel/selftest.sml
+index 3aec8cf250..4b535f24f7 100644
+--- a/src/postkernel/selftest.sml
++++ b/src/postkernel/selftest.sml
+@@ -39,3 +39,166 @@ val _ = if OS.Process.getEnv "HOL_SHA256_LONG_SELFTEST" = SOME "1" then
+ val _ = tprint "SHA-256 rejects 16 MiB plus one"
+ val _ = if TheorySHA256.digest (repeated (16 * 1024 * 1024 + 1))
+     = NONE then print "OK\n" else die "FAILED"
++
++
++(* The DB owns binding identity; immutable theorem representation does not.
++   These run in the existing --poly_not_hol postkernel selftest, before any
++   boolTheory dependency. ASSUME needs only a boolean variable, not constants.
++   Keep all context mutations local to this terminating regression process. *)
++structure BindingIdsCoreSelftest = struct
++open HolKernel
++fun expect label okay =
++  (tprint ("DB binding IDs: " ^ label);
++   if okay then print "OK\n" else die "FAILED")
++val original=Context.snapshot()
++val _=Theory.new_theory "BindingIdsCore"
++val empty=Context.snapshot()
++val info={private=false,loc=DB.Unknown,class=DB.Thm}:DB.thminfo
++val theorem=Thm.ASSUME(Term.mk_var("binding_ids_p",Type.bool))
++val thy=Theory.current_theory()
++fun named context owner name =
++  valOf(DB.binding_id_in context {Thy=owner,Name=name})
++fun local_id context name=valOf(DB.local_binding_id_in context name)
++fun same a b=DB.same_binding_id(a,b)
++fun absent value=not(Option.isSome value)
++val receipt=DB.bindl_import_with_ids "BindingIdsImported"
++  [("Case",theorem,info),("case",theorem,info)]
++val imported=Context.snapshot()
++val upper=named imported "BindingIdsImported" "Case"
++val lower=named imported "BindingIdsImported" "case"
++val _=expect "atomic import receipt preserves case-sensitive bindings"
++  (length receipt=2 andalso
++   same (#2(hd receipt)) upper andalso same (#2(hd(tl receipt))) lower
++   andalso not(same upper lower) andalso
++   absent(DB.binding_id_in imported {Thy="BindingIdsImported",Name="CASE"}))
++val _=DB.bindl "BindingIdsOther" [("other",theorem,info)]
++val _=expect "unrelated named writes preserve imported IDs"
++  (same upper (named (Context.snapshot()) "BindingIdsImported" "Case"))
++val _=DB.bindl_import "BindingIdsImported" [("Case",theorem,info)]
++val _=expect "same-value import replacement mints only the replaced ID"
++  (not(same upper (named (Context.snapshot()) "BindingIdsImported" "Case"))
++   andalso same lower
++     (named (Context.snapshot()) "BindingIdsImported" "case")
++   andalso same (#2(hd receipt)) upper)
++val _=DB.bindl thy [("named",theorem,info)]
++val prior=Context.snapshot()
++val prior_id=named prior thy "named"
++val _=DB.bindl thy [("named",theorem,info)]
++val _=expect "ordinary same-value puts replace IDs and restore rolls back"
++  (not(same prior_id (named (Context.snapshot()) thy "named")) andalso
++   (Context.restore prior;
++    same prior_id (named (Context.snapshot()) thy "named")))
++val _=DB.store_local info "local-only" theorem
++val local_before=local_id (Context.snapshot()) "local-only"
++val _=DB.listDB()
++val _=expect "search projections do not create named IDs or replace locals"
++  (absent(DB.binding_id_in (Context.snapshot()) {Thy=thy,Name="local-only"})
++   andalso same local_before (local_id (Context.snapshot()) "local-only"))
++val _=DB.bindl thy [("local-only",theorem,info)]
++val _=expect "local and actual named promotion have separate identities"
++  (not(same local_before (named (Context.snapshot()) thy "local-only"))
++   andalso same local_before (local_id (Context.snapshot()) "local-only"))
++val _=DB.store_local info "local-only" theorem
++val _=expect "same-value local replacement mints a fresh ID"
++  (not(same local_before (local_id (Context.snapshot()) "local-only")))
++val captured=Context.snapshot()
++val _=Context.update(Context.map_current_thy(fn _=>SOME "OtherCurrent"))
++val _=expect "relative lookup uses the supplied historical context"
++  (same prior_id (named captured "-" "named") andalso
++   absent(DB.binding_id_in (Context.snapshot()) {Thy="-",Name="named"}))
++val _=Context.restore captured
++val _=Theory.save_thm("hooked",theorem)
++val before_update=named (Context.snapshot()) thy "hooked"
++val _=Theory.upd_binding "hooked" (fn metadata=>metadata)
++val after_update=named (Context.snapshot()) thy "hooked"
++val before_delete=Context.snapshot()
++val _=Theory.delete_binding "hooked"
++val _=expect "metadata update and deletion preserve exact binding identity"
++  (not(same before_update after_update) andalso
++   absent(DB.binding_id_in (Context.snapshot()) {Thy=thy,Name="hooked"}))
++val _=Theory.save_thm("hooked",theorem)
++val _=expect "delete/reinsert differs; exact restore recovers the old ID"
++  (not(same after_update (named (Context.snapshot()) thy "hooked")) andalso
++   (Context.restore before_delete;
++    same after_update (named (Context.snapshot()) thy "hooked")))
++
++(* Exercise the real ExportTheory purge hook, without introducing a test
++   mutation API. Export into one owned temporary directory and remove it. *)
++val _=Theory.new_constant("obsolete_binding_constant",Type.bool)
++val stale=Thm.ASSUME(Term.mk_thy_const{Thy=thy,
++  Name="obsolete_binding_constant",Ty=Type.bool})
++val _=DB.bindl thy [("stale",stale,info),("kept",theorem,info)]
++val before_purge=Context.snapshot()
++val stale_id=named before_purge thy "stale"
++val kept_id=named before_purge thy "kept"
++val _=Theory.delete_const "obsolete_binding_constant"
++val export_dir=OS.FileSys.tmpName()
++val _=if OS.FileSys.access(export_dir,[]) then
++  OS.FileSys.remove export_dir else ()
++val _=OS.FileSys.mkDir export_dir
++val cwd=OS.FileSys.getDir()
++val interactive= !Globals.interactive
++fun remove_directory directory = let
++  val stream=OS.FileSys.openDir directory
++  fun entries acc=case OS.FileSys.readDir stream of
++      NONE=>acc | SOME name=>entries(name::acc)
++  val names=entries [] before OS.FileSys.closeDir stream
++  fun remove name=let val path=OS.Path.concat(directory,name)
++    in if OS.FileSys.isDir path then remove_directory path
++       else OS.FileSys.remove path end
++  val _=List.app remove names
++in OS.FileSys.rmDir directory end
++val exported=Exn.capture(fn()=>
++  (OS.FileSys.chDir export_dir; Globals.interactive:=false;
++   Theory.export_theory()))()
++val _=OS.FileSys.chDir cwd
++val _=Globals.interactive:=interactive
++val _=remove_directory export_dir
++val _=Exn.release exported
++val _=expect "purge removes stale IDs and preserves surviving bindings"
++  (absent(DB.binding_id_in (Context.snapshot()) {Thy=thy,Name="stale"}) andalso
++   same kept_id (named (Context.snapshot()) thy "kept") andalso
++   (Context.restore before_purge;
++    same stale_id (named (Context.snapshot()) thy "stale")))
++
++val _=Context.restore empty
++val journal=valOf(DB.start_local_journal())
++val saved=Theory.save_thm("journal",theorem)
++val _=DB.store_local info "journal-local" theorem
++val named_id=named (Context.snapshot()) thy "journal"
++val local_saved_id=local_id (Context.snapshot()) "journal-local"
++val with_ids=valOf(DB.local_journal_snapshot_with_ids journal)
++val plain=valOf(DB.local_journal_snapshot journal)
++fun correct ((DB.NamedPut(owner,name,_,_),SOME id),delta)=
++      owner=thy andalso name="journal" andalso same id named_id andalso delta=1
++  | correct ((DB.LocalPut(name,_,_),SOME id),delta)=
++      name="journal-local" andalso same id local_saved_id andalso delta=1
++  | correct _=false
++val _=expect "journal snapshots expose committed IDs with legacy compatibility"
++  (#1 with_ids= #1 plain andalso length(#2 plain)=2 andalso
++   length(#2 with_ids)=2 andalso List.all correct (#2 with_ids))
++val _=PolyML.shareCommonData PolyML.rootFunction
++val _=expect "sharing preserves ordinary binding IDs"
++  (same named_id (named (Context.snapshot()) thy "journal") andalso
++   same local_saved_id (local_id (Context.snapshot()) "journal-local"))
++val _=expect "retained IDs cannot revive lost weak journal payloads"
++  (DB.test_journal_forget_first() andalso
++   absent(DB.local_journal_snapshot journal) andalso
++   absent(DB.local_journal_snapshot_with_ids journal) andalso
++   same local_saved_id (local_id (Context.snapshot()) "journal-local"))
++val _=DB.test_journal_fail_next false
++val failed=Exn.capture(fn()=>DB.store_local info "journal-local" theorem)()
++val after_failure=local_id (Context.snapshot()) "journal-local"
++val _=expect "post-commit journal failure keeps new ID and revokes authority"
++  ((case failed of Exn.Exn(Fail "injected")=>true | _=>false) andalso
++   not(same after_failure local_saved_id) andalso
++   absent(DB.local_journal_snapshot_with_ids journal))
++val _=DB.test_journal_fail_next true
++val interrupted=Exn.capture(fn()=>
++  DB.store_local info "journal-local" theorem)()
++val _=expect "post-commit interrupt keeps new ID and dirty journal"
++  ((case interrupted of Exn.Exn Interrupt=>true | _=>false) andalso
++   not(same after_failure (local_id (Context.snapshot()) "journal-local"))
++   andalso absent(DB.local_journal_snapshot journal))
++val _=Context.restore original
++end

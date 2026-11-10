@@ -1,0 +1,27 @@
+{
+  "source_revision": "531e1448ac0c893d2f1afc2b53b1a31c0bfb5e76",
+  "files": {
+    "bin/hol.state0": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/binding-ids-integration-001/predecessor-heaps/bin/hol.state0",
+      "bytes": 19989024,
+      "sha256": "616adea72dff261e0dbab02ddf307f38ba6d07eec76cbed404b3e2622624313a"
+    },
+    "bin/hol.state.min": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/binding-ids-integration-001/predecessor-heaps/bin/hol.state.min",
+      "bytes": 7738280,
+      "sha256": "b28150cd27d6e0b4ba16362fdd09f226613a8945a7e92f2986d8e5b949504a11"
+    },
+    "src/num/termination/numheap": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/binding-ids-integration-001/predecessor-heaps/src/num/termination/numheap",
+      "bytes": 18269921,
+      "sha256": "f9403b760ea7f3fc1166896dc5ed248bf88445bac28254617dcb0774edaf1e32"
+    },
+    "bin/hol.state": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/binding-ids-integration-001/predecessor-heaps/bin/hol.state",
+      "bytes": 14374286,
+      "sha256": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c"
+    }
+  },
+  "replay": "Historical images retain absolute parent paths. Restore these bytes to original paths in an isolated historical checkout/runtime before replay; moving parent files alone does not rebind images. Old normal016 heap and prefix002 remain in place.",
+  "scope": "Only four declared heap parents retained once; no build tree copy."
+}

@@ -1,0 +1,15 @@
+{
+  "branch": "codex/task18-binding-ids-core",
+  "files": {
+    "src/postkernel/DB.sig": "c0d6092923c961c93f5984f68a0dff717a44ca0f3d7ad9678b20e701eab61218",
+    "src/postkernel/DB.sml": "cabf9df55b39549a2aff5e10200856ede1c9ce1dcfed51dc04103415598f66a9",
+    "src/postkernel/Holmakefile": "3031651cf0c6e2daed76fbbf24311c1b579d8067ae4c9171ea33352c692c6db2",
+    "src/postkernel/TheoryReader.sml": "0ea98ea671de431cd415a2b535785022516b64cef5a1798f9271abe6d38d9c89",
+    "src/postkernel/selftest.sml": "1ed1fbf81a118a4bdf41284ae345c61e32ebb34d0de32cef3210edd408264e32"
+  },
+  "scope": "IntrinsicDBbindingIDs, atomicimportreceipts, compatiblejournalIDviews, TheoryReaderDB/contextidentityguards, existingpostkernelselftest/Holmakefile. Namespaceauthorityoutside scope; no016causeclaim.",
+  "selective_seam": "16d35c79b2eb202cc2c45ac047481b3ec8e3e274",
+  "source_base_revision": "531e1448ac0c893d2f1afc2b53b1a31c0bfb5e76",
+  "verification": "h4pedant/staticwhitespace only. NOcorecompile/selftest/native/heaps/runtimecopied ormodified; rootwillintegrate thenrunonecoremilestonebuild.",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-binding-ids-core"
+}

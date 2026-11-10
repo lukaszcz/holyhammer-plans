@@ -1,0 +1,684 @@
+diff --git a/src/holyhammer/authority-replay-selftest.sml b/src/holyhammer/authority-replay-selftest.sml
+index 8040eb8458..344bfd28a2 100644
+--- a/src/holyhammer/authority-replay-selftest.sml
++++ b/src/holyhammer/authority-replay-selftest.sml
+@@ -89,6 +89,26 @@ val _ = check "observer same-command ABA revokes the old value token"
+ val _ = check "observer replacement preserves other indexed bindings"
+   (hhGlobalObserver.observed_fresh batch_b andalso
+    hhGlobalObserver.lineage batch_b = batch_b_identity)
++val _ = let
++  val prior=Context.snapshot()
++  val thy=Theory.current_theory_in prior
++  val old_id=valOf(DB.binding_id_in prior {Thy=thy,Name="test_saved"})
++  val before_capture=hhAuthority.capture recorder
++    {compatibility="binding-ids",schema="test-v1"}
++  (* This trusted-reader primitive deliberately bypasses the local journal.
++     The exact same theorem/info still replace the named binding's ID. *)
++  val _=hhAuthority.run
++    ("val _ = let val ((thy,name),(th,inf)) = valOf (List.find " ^
++     "(fn ((_,name),_) => name=\"test_saved\") (DB.thy \"-\")) " ^
++     "in DB.bindl_import thy [(name,th,inf)] end;")
++  val new_id=valOf(DB.binding_id_in (Context.snapshot())
++    {Thy=thy,Name="test_saved"})
++  val after_capture=hhAuthority.capture recorder
++    {compatibility="binding-ids",schema="test-v1"}
++in check "local witness: unjournaled same-value replacement fails closed"
++  (Option.isSome before_capture andalso
++   not(DB.same_binding_id(old_id,new_id)) andalso
++   not(Option.isSome after_capture)) end
+ val _ = hhGlobalObserver.note_unobserved ()
+ val _ = check "unobserved mutation makes namespace generation unavailable"
+   (not (Option.isSome (hhAuthority.namespace_generation ())))
+diff --git a/src/holyhammer/hhDirectKnn.sml b/src/holyhammer/hhDirectKnn.sml
+index db36e7ce50..b719f17ba8 100644
+--- a/src/holyhammer/hhDirectKnn.sml
++++ b/src/holyhammer/hhDirectKnn.sml
+@@ -8,13 +8,19 @@ type counts = (int, int) Redblackmap.dict
+ type seen = (goal, unit) Redblackmap.dict
+ type accumulated = rows * counts * seen
+ 
++type db_bindings = (string * thm * DB.binding_id) list
+ type ancestors =
+-  Context.t * string * (string * (string * thm) list) list * accumulated
++  Context.t * string * (string * db_bindings) list * accumulated
+ val cached_ancestors : ancestors option ref = ref NONE
+ 
+ (* DB and theory state live in the immutable context snapshot.  The Poly/ML
+    namespace is separate, so retain its ordered theorem identities as well. *)
+-type binding_index = (string, (string, thm) Redblackmap.dict) Redblackmap.dict
++datatype binding = DbBinding of thm * DB.binding_id
++                 | NamespaceBinding of thm
++datatype source = DbSource of string * db_bindings
++                | NamespaceSource of (string * thm) list
++type binding_index =
++  (string, (string, binding) Redblackmap.dict) Redblackmap.dict
+ type cached_view =
+   Context.t * (string * thm) list * mlThmData.thmdata * binding_index
+ val cached_view : cached_view option ref = ref NONE
+@@ -56,15 +62,39 @@ fun collect context sources initial =
+   foldl (fn ((thy, bindings), acc) => foldl (add context thy) acc bindings)
+     initial sources
+ 
++(* DB payloads and authority IDs come from the SAME immutable snapshot. *)
++fun db_bindings context thy =
++  map (fn ((_, name), (theorem, _)) =>
++    case DB.binding_id_in context {Thy=thy,Name=name} of
++        SOME id => (name,theorem,id)
++      | NONE => raise Fail "HolyHammer: missing DB binding identity")
++    (DB.thy_in context thy)
++fun same_db_bindings (left,right) = ListPair.allEq
++  (fn ((a,_,x),(b,_,y)) => a=b andalso DB.same_binding_id(x,y))
++  (left,right)
++fun collect_db context sources initial =
++  foldl (fn ((thy,bindings),acc) => foldl
++    (fn ((name,theorem,_),state) => add context thy ((name,theorem),state))
++    acc bindings) initial sources
++
+ (* Preserve List.find's first-theory/first-binding behavior, including
+    aliases. *)
+ fun index_bindings captured =
+   let
+-    fun add_binding ((name, theorem), index) =
+-      if dmem name index then index else dadd name theorem index
+-    fun add_theory ((thy, bindings), index) =
+-      if dmem thy index then index
+-      else dadd thy (foldl add_binding (dempty String.compare) bindings) index
++    fun add_binding ((name, value), index) =
++      if dmem name index then index else dadd name value index
++    fun add_theory (DbSource (thy, bindings), index) =
++          if dmem thy index then index else
++          let val entries=foldl (fn ((name,theorem,id),saved) =>
++                add_binding ((name,DbBinding(theorem,id)),saved))
++                (dempty String.compare) bindings
++          in dadd thy entries index end
++      | add_theory (NamespaceSource bindings, index) =
++          if dmem mlThmData.namespace_tag index then index else
++          let val entries=foldl (fn ((name,theorem),saved) =>
++                add_binding ((name,NamespaceBinding theorem),saved))
++                (dempty String.compare) bindings
++          in dadd mlThmData.namespace_tag entries index end
+   in
+     foldl add_theory (dempty String.compare) captured : binding_index
+   end
+@@ -78,15 +108,28 @@ fun resolve captured names =
+     fun one name =
+       let
+         val previous = case expected name of
+-            SOME theorem => theorem
++            SOME binding => binding
+           | NONE => raise Fail ("HolyHammer: uncaptured premise '" ^ name ^ "'")
+-        val current = (mlThmData.thm_of_name name
++        val current = ((case previous of
++            NamespaceBinding _ => Option.map (fn pair => (pair,NONE))
++              (mlThmData.thm_of_name name)
++          | DbBinding _ =>
++              let
++                val snapshot=Context.snapshot()
++                val (thy,short)=split_string "Theory." name
++                val theorem=DB.fetch_in snapshot thy short
++                val id=DB.binding_id_in snapshot {Thy=thy,Name=short}
++              in SOME((name,theorem),id) end)
+           handle HOL_ERR _ => NONE | Fail _ => NONE)
+       in
+         case current of
+-            SOME (pair as (_, theorem)) =>
+-              if PolyML.pointerEq (previous, theorem) andalso
+-                 uptodate_thm theorem then pair
++            SOME ((pair as (_, theorem)), id) =>
++              if (case (previous,id) of
++                      (NamespaceBinding old,_) =>
++                        PolyML.pointerEq(old,theorem)
++                    | (DbBinding (_,old),SOME now) =>
++                        DB.same_binding_id(old,now)
++                    | _ => false) andalso uptodate_thm theorem then pair
+               else raise Fail ("HolyHammer: stale or rebound premise '" ^
+                                name ^ "'")
+           | NONE => raise Fail ("HolyHammer: missing premise '" ^ name ^ "'")
+@@ -105,9 +148,7 @@ fun capture_parts () =
+     val context = Context.snapshot ()
+     val _ = current_theory ()
+     val current = Theory.current_theory_in context
+-    fun thms_in thy =
+-      map (fn ((_, name), (theorem, _)) => (name, theorem))
+-        (DB.thy_in context thy)
++    fun thms_in thy = db_bindings context thy
+     (* Real theories and DB-only bindings with this synthetic prefix cannot
+        be distinguished from Poly/ML namespace premises during resolution. *)
+     val reserved = mlThmData.namespace_tag
+@@ -129,7 +170,7 @@ fun capture_parts () =
+         val _ = if current = mlThmData.namespace_tag orelse
+           List.exists (fn (thy, _) => thy = mlThmData.namespace_tag) source
+           then raise Fail "HolyHammer: reserved namespace theory name" else ()
+-        val data = collect context source
++        val data = collect_db context source
+           ([], dempty Int.compare, dempty goal_compare)
+         val _ = cached_ancestors := SOME (context, current, source, data)
+       in (source, data) end
+@@ -139,16 +180,17 @@ fun capture_parts () =
+           if thy = current andalso same_context (old, context) andalso
+              map #1 source = Theory.ancestry_in context current andalso
+              List.all (fn (name, bindings) =>
+-               same_bindings (bindings, thms_in name)) source
++               same_db_bindings (bindings, thms_in name)) source
+           then (source, data) else rebuild ()
+       | NONE => rebuild ()
+     val locals = thms_in current
+     val namespace = case previous_namespace of
+         SOME names => names | NONE => mlThmData.unsafe_namespace_thms ()
++    val local_data = collect_db context [(current,locals)] inherited
+     val (rows, counts, _) = collect context
+-      [(current, locals), (mlThmData.namespace_tag, namespace)] inherited
+-    val raw =
+-      (current, locals) :: (mlThmData.namespace_tag, namespace) :: source
++      [(mlThmData.namespace_tag, namespace)] local_data
++    val raw = DbSource(current,locals) :: NamespaceSource namespace ::
++      map DbSource source
+     (* Dependency expansion may refer to a loaded nonancestor theory.  Freeze
+        its full ordered DB inventory too, including aliases and missing deps. *)
+     fun dependency_theories (id, _) =
+@@ -161,7 +203,8 @@ fun capture_parts () =
+     val depnames = mk_sameorder_set String.compare
+       (List.concat (map dependency_theories rows))
+     val deps = map (fn thy => (thy, thms_in thy)) depnames
+-    fun check (thy, bindings) = same_bindings (bindings, DB.thms thy)
++    fun check (thy, bindings) =
++      same_db_bindings (bindings, db_bindings (Context.snapshot()) thy)
+     fun check_built () =
+       (require_fresh "snapshot"
+          (same_context (context, Context.snapshot ()));
+@@ -175,7 +218,7 @@ fun capture_parts () =
+     val _ = check_built ()
+     val weights = learn_tfidf_symfreq_nofilter (length rows) counts
+     val _ = check_built ()
+-    val index = index_bindings (raw @ deps)
++    val index = index_bindings (raw @ map DbSource deps)
+     val _ = check_built ()
+     val data = (weights, rows)
+     val _ = cached_view := SOME (context, namespace, data, index)
+@@ -220,9 +263,7 @@ fun capture_names_checked () =
+     val context = Context.snapshot ()
+     val _ = current_theory ()
+     val current = Theory.current_theory_in context
+-    fun thms_in thy =
+-      map (fn ((_, name), (theorem, _)) => (name, theorem))
+-        (DB.thy_in context thy)
++    fun thms_in thy = db_bindings context thy
+     val reserved = mlThmData.namespace_tag
+     val reserved_loaded =
+       ((Theory.parents_in context reserved; true) handle HOL_ERR _ => false)
+@@ -240,12 +281,14 @@ fun capture_names_checked () =
+       in (if accepted then (thy ^ "Theory." ^ name) :: names else names,
+           seen) end
+     fun collect_names sources initial =
+-      foldl (fn ((thy, bindings), state) =>
+-        foldl (add_name thy) state bindings) initial sources
++      foldl (fn ((thy, bindings), state) => foldl
++        (fn ((name,theorem,_),acc) => add_name thy ((name,theorem),acc))
++        state bindings) initial sources
+     val inherited = collect_names source ([], dempty goal_compare)
+-    val (names, _) = collect_names
+-      [(current, locals), (reserved, namespace)] inherited
+-    val raw = (current, locals) :: (reserved, namespace) :: source
++    val local_names = collect_names [(current,locals)] inherited
++    val (names, _) = foldl (add_name reserved) local_names namespace
++    val raw = DbSource(current,locals) :: NamespaceSource namespace ::
++      map DbSource source
+     fun dependency_theories id =
+       let val (thy, name) = split_string "Theory." id in
+         if thy = reserved then [] else
+@@ -255,7 +298,8 @@ fun capture_names_checked () =
+     val depnames = mk_sameorder_set String.compare
+       (List.concat (map dependency_theories names))
+     val deps = map (fn thy => (thy, thms_in thy)) depnames
+-    fun check (thy, bindings) = same_bindings (bindings, DB.thms thy)
++    fun check (thy, bindings) =
++      same_db_bindings (bindings, db_bindings (Context.snapshot()) thy)
+     fun fresh () =
+       (require_fresh "snapshot before namespace"
+          (same_context (context, Context.snapshot ()));
+@@ -269,7 +313,7 @@ fun capture_names_checked () =
+     val _ = require_fresh "ancestor theorem bindings" (List.all check source)
+     val _ = require_fresh "local theorem bindings" (check (current, locals))
+     val _ = require_fresh "dependency theorem bindings" (List.all check deps)
+-    val index = index_bindings (raw @ deps)
++    val index = index_bindings (raw @ map DbSource deps)
+     fun resolve_current selected =
+       let val _ = fresh ()
+           val result = resolve index selected
+diff --git a/src/holyhammer/hhLocalWitness.sml b/src/holyhammer/hhLocalWitness.sml
+index 7ca3d48210..557c14f8e6 100644
+--- a/src/holyhammer/hhLocalWitness.sml
++++ b/src/holyhammer/hhLocalWitness.sml
+@@ -15,7 +15,8 @@ end =
+ struct
+   open HolKernel
+   exception Unavailable
+-  type item = thm * DB.thminfo
++  (* IDs certify DB authority; theorem/info still drive exact lineage bytes. *)
++  type item = thm * DB.thminfo * DB.binding_id
+   datatype recorder = R of {boot:TheoryReader.bootstrap_receipt,
+     journal:DB.local_journal}
+   datatype witness = W of {recorder:recorder, context:Context.t,
+@@ -28,6 +29,8 @@ struct
+   val interrupt_after_start = ref false
+   fun test_fail_start value = fail_start := value
+   fun test_interrupt_after_start () = interrupt_after_start := true
++  fun same_context (left:Context.t,right:Context.t) =
++    Context.snapshot_key left=Context.snapshot_key right
+   fun frame s = Int.toString (size s) ^ ":" ^ s
+   fun seq xs = String.concat (map frame xs)
+   fun sha text = case TheorySHA256.digest text of
+@@ -46,17 +49,17 @@ struct
+     val serial=Context.mutation_serial ()
+     val _ = if TheoryReader.bootstrap_current boot andalso
+                   hhGlobalObserver.root_matches root andalso
+-                  PolyML.pointerEq(current,Context.snapshot ()) andalso
++                  same_context(current,Context.snapshot ()) andalso
+                   serial=Context.mutation_serial () then ()
+             else raise Unavailable
+     fun same_start () = hhGlobalObserver.root_matches root andalso
+-      PolyML.pointerEq(current,Context.snapshot ()) andalso
++      same_context(current,Context.snapshot ()) andalso
+       serial=Context.mutation_serial ()
+     val restores=Context.restore_serial ()
+   in Thread_Attributes.uninterruptible (fn _ => fn () =>
+     case !started of
+       SOME (recorder,old,stamp,oldroot) =>
+-        if oldroot=root andalso PolyML.pointerEq (old,current) andalso
++        if oldroot=root andalso same_context (old,current) andalso
+            stamp=serial andalso same_start () then SOME recorder else NONE
+     | NONE =>
+         (case DB.start_local_journal () of
+@@ -87,27 +90,27 @@ struct
+              end)) () end
+   handle Interrupt => raise Interrupt | _ => NONE
+   fun current (R {boot,journal}) context serial restores command revision =
+-    PolyML.pointerEq(context,Context.snapshot ()) andalso
++    same_context(context,Context.snapshot ()) andalso
+     serial=Context.mutation_serial () andalso
+     restores=Context.restore_serial () andalso
+     TheoryReader.bootstrap_current boot andalso
+     hhGlobalObserver.root_matches (TheoryReader.bootstrap_digest boot) andalso
+     hhGlobalObserver.context_lineage ()=SOME command andalso
+-    (case DB.local_journal_snapshot journal of
++    (case DB.local_journal_snapshot_with_ids journal of
+        SOME (r,_) => r=revision | NONE => false) andalso
+-    PolyML.pointerEq(context,Context.snapshot ()) andalso
++    same_context(context,Context.snapshot ()) andalso
+     serial=Context.mutation_serial ()
+   fun same_entries (left,right) =
+     length left=length right andalso ListPair.all
+-      (fn ((n,(th,inf)),(m,(th',inf'))) => n=m andalso inf=inf' andalso
+-        PolyML.pointerEq(th,th')) (left,right)
++      (fn ((n,(_,inf,id)),(m,(_,inf',id'))) => n=m andalso inf=inf' andalso
++        DB.same_binding_id(id,id')) (left,right)
+   fun capture (recorder as R {boot,journal}) = let
+     val context=Context.snapshot ()
+     val serial=Context.mutation_serial ()
+     val restores=Context.restore_serial ()
+     val command=case hhGlobalObserver.context_lineage () of
+         SOME x => x | NONE => raise Unavailable
+-    val (revision,events)=case DB.local_journal_snapshot journal of
++    val (revision,events)=case DB.local_journal_snapshot_with_ids journal of
+         SOME x => x | NONE => raise Unavailable
+     val _ = if current recorder context serial restores command revision then ()
+             else raise Unavailable
+@@ -120,35 +123,43 @@ struct
+       val _ = if size text <= !budget then budget:= !budget-size text
+               else raise Unavailable
+     in text end
+-    fun item name (th,inf) =
++    fun item name (th,inf,_) =
+       bounded [name,hhGlobalObserver.theorem_identity th,info inf]
+     fun remove dict name = case Redblackmap.peek (!dict,name) of
+         NONE => () | SOME _ => dict:= #1 (Redblackmap.remove(!dict,name))
+-    fun event (kind,delta) = let
++    fun event ((kind,binding_id),delta) = let
+       val _ = if delta=1 then () else raise Unavailable
++      fun id () = case binding_id of SOME id=>id | NONE=>raise Unavailable
+     in case kind of
+       DB.NamedPut (owner,name,th,inf) =>
+         if owner<>thy then raise Unavailable else
+-        (expected_named:=Redblackmap.insert(!expected_named,name,(th,inf));
+-         bounded ["named-put",owner,item name (th,inf),IntInf.toString delta])
++        (expected_named:=Redblackmap.insert(!expected_named,name,(th,inf,id()));
++         bounded ["named-put",owner,item name (th,inf,id()),
++           IntInf.toString delta])
+     | DB.NamedDelete (owner,name) =>
+-        if owner<>thy then raise Unavailable else
++        if owner<>thy orelse Option.isSome binding_id then raise Unavailable
++        else
+         (remove expected_named name;
+          bounded ["named-delete",owner,name,IntInf.toString delta])
+     | DB.LocalPut (name,th,inf) =>
+-        (expected_local:=Redblackmap.insert(!expected_local,name,(th,inf));
+-         bounded ["local-put",item name (th,inf),IntInf.toString delta])
++        (expected_local:=Redblackmap.insert(!expected_local,name,(th,inf,id()));
++         bounded ["local-put",item name (th,inf,id()),IntInf.toString delta])
+     | DB.Unsupported _ => raise Unavailable end
+     val event_text=map event events
+-    fun named_add (((owner,name),value),dict) =
++    fun named_add (((owner,name),(th,inf)),dict) =
+       if owner<>thy orelse Option.isSome (Redblackmap.peek(dict,name)) then
+-        raise Unavailable else Redblackmap.insert(dict,name,value)
++        raise Unavailable else
++      case DB.binding_id_in context {Thy=owner,Name=name} of
++          SOME id => Redblackmap.insert(dict,name,(th,inf,id))
++        | NONE => raise Unavailable
+     val names=Redblackmap.listItems
+       (foldl named_add (Redblackmap.mkDict String.compare)
+              (DB.thy_in context "-"))
+-    fun local_add ((name,value),dict) =
++    fun local_add ((name,(th,inf)),dict) =
+       if Option.isSome (Redblackmap.peek(dict,name)) then raise Unavailable
+-      else Redblackmap.insert(dict,name,value)
++      else case DB.local_binding_id_in context name of
++          SOME id => Redblackmap.insert(dict,name,(th,inf,id))
++        | NONE => raise Unavailable
+     val locals=Redblackmap.listItems
+       (foldl local_add (Redblackmap.mkDict String.compare)
+              (DB.local_bindings_in context))
+@@ -156,8 +167,8 @@ struct
+                andalso
+                same_entries (locals,Redblackmap.listItems (!expected_local))
+             then () else raise Unavailable
+-    fun render (name,(th,inf)) =
+-      if Theory.uptodate_thm_in context th then item name (th,inf)
++    fun render (name,(th,inf,id)) =
++      if Theory.uptodate_thm_in context th then item name (th,inf,id)
+       else raise Unavailable
+     val imports = case TheoryReader.bootstrap_lineage boot of
+         SOME digest => digest | NONE => raise Unavailable
+@@ -175,7 +186,7 @@ struct
+     current recorder context serial restores command revision
+     handle Interrupt => raise Interrupt | _ => false
+   fun lineage (w as W {digest,...}) = if fresh w then SOME digest else NONE
+-  fun lookup entries name = Option.map (#1 o #2)
++  fun lookup entries name = Option.map (fn (_,(th,_,_))=>th)
+     (List.find (fn (n,_) => n=name) entries)
+   fun named (w as W {named,...}) name =
+     if fresh w then lookup named name else NONE
+diff --git a/src/holyhammer/hhNBData.sml b/src/holyhammer/hhNBData.sml
+index 5f6f99acad..04eb24e72c 100644
+--- a/src/holyhammer/hhNBData.sml
++++ b/src/holyhammer/hhNBData.sml
+@@ -2,6 +2,8 @@ structure hhNBData :> hhNBData =
+ struct
+ open HolKernel aiLib
+ val ERR = mk_HOL_ERR "hhNBData"
++fun same_context (left:Context.t,right:Context.t) =
++  Context.snapshot_key left=Context.snapshot_key right
+ 
+ (* These immutable getters share preparation's existing winning-binding,
+    document-ID and raw feature inputs; they never force canonical emitters. *)
+@@ -82,9 +84,9 @@ fun attachment_indexed library view = let
+     if PolyML.pointerEq(library,owner) andalso
+        PolyML.pointerEq(ctx,captured) andalso
+        facts= #facts resolver andalso documents= #documents resolver andalso
+-       PolyML.pointerEq(environment,Context.snapshot ()) andalso
++       same_context(environment,Context.snapshot ()) andalso
+        generation=Context.mutation_serial () andalso
+-       PolyML.pointerEq(environment,Context.snapshot ()) then
++       same_context(environment,Context.snapshot ()) then
+       hhLearnDelta.view_current view
+     else raise ERR "attach" "indexed attachment scope changed"
+   val _ = current receipt
+@@ -151,9 +153,9 @@ fun preparation {context, inputs, facts, definitions} =
+     val entry_environment = Context.snapshot ()
+     val entry_generation = Context.mutation_serial ()
+     fun check_context () =
+-      if PolyML.pointerEq (entry_environment,Context.snapshot ()) andalso
++      if same_context (entry_environment,Context.snapshot ()) andalso
+          entry_generation = Context.mutation_serial () andalso
+-         PolyML.pointerEq (entry_environment,Context.snapshot ()) then ()
++         same_context (entry_environment,Context.snapshot ()) then ()
+       else raise ERR "make" "capture environment changed during preparation"
+     val named = dnew String.compare facts
+     val defs = dnew String.compare (map (fn n => (n, ())) definitions)
+@@ -439,9 +441,9 @@ fun make_full_acquiring args acquire =
+     val (baseline, acquired) = smlParallel.fork_join
+       (fn () => hhNB.compile_indexed_bounded 6 training)
+       (fn () => acquire (#context prepared))
+-    val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) andalso
++    val _ = if same_context (snapshot,Context.snapshot ()) andalso
+       generation = Context.mutation_serial () andalso
+-      PolyML.pointerEq (snapshot,Context.snapshot ()) then () else
++      same_context (snapshot,Context.snapshot ()) then () else
+         raise ERR "make_full_acquiring" "capture environment changed"
+   in ((finish prepared baseline, #rows prepared), acquired) end
+ 
+@@ -491,9 +493,9 @@ fun make_full_restoring (args as {context,facts,definitions})
+     val environment = Context.snapshot ()
+     val generation = Context.mutation_serial ()
+     fun check () =
+-      if PolyML.pointerEq (environment,Context.snapshot ()) andalso
++      if same_context (environment,Context.snapshot ()) andalso
+          generation=Context.mutation_serial () andalso
+-         PolyML.pointerEq (environment,Context.snapshot ()) then () else
++         same_context (environment,Context.snapshot ()) then () else
+         raise ERR "make_full_restoring" "capture environment changed"
+     (* Do NOT ask captured_input to compare a mismatched theorem: that
+        compatibility fallback can force a shared fact Susp. *)
+@@ -595,16 +597,18 @@ fun capture_fresh {compatibility, schema, existing_context} =
+   in (library, checked) end
+ 
+ (* Only a requested NB call captures this one library. Exact saved snapshots
+-   and local/namespace theorem pointers govern revision identity. History has
+-   weak snapshot keys and bounded strong binding witnesses; dead entries are
+-   pruned on the next lookup/publication. It never retains a Context or model.
++   and local DB IDs/namespace theorem values govern revision identity.
++   History has weak snapshot keys and bounded strong binding witnesses;
++   dead entries are pruned on the next lookup/publication. It never retains
++   a Context or model.
+    Exact restoration requires retaining the snapshot and namespace bindings. *)
+ val previous = ref NONE
+ val reservation = ref NONE
+ val reservation_version = ref (0 : IntInf.int)
+ val generation = ref (0 : IntInf.int)
+ type revision = {key : unit ref option ref,
+-                 locals : (string * thm) list, namespace : (string * thm) list,
++                 locals : (string * DB.binding_id) list,
++                 namespace : (string * thm) list,
+                  compatibility : string, schema : string, serial : IntInf.int,
+                  bindings : int, name_bytes : int}
+ val revisions : revision list ref = ref []
+@@ -620,9 +624,24 @@ fun same_bindings ([], []) = true
+       PolyML.pointerEq (t,u) andalso same_bindings (xs,ys)
+   | same_bindings _ = false
+ 
++(* Local DB IDs are captured from the same snapshot as the session key;
++   namespace theorem values retain their independent exact fence. *)
++fun local_bindings_in snapshot =
++  let val thy=Theory.current_theory_in snapshot in
++    map (fn ((_,name),_) =>
++      case DB.binding_id_in snapshot {Thy=thy,Name=name} of
++          SOME id => (name,id)
++        | NONE => raise ERR "local_bindings_in" "missing DB binding identity")
++      (DB.thy_in snapshot thy)
++  end
++fun same_local_bindings (left,right) = ListPair.allEq
++  (fn ((name,id),(other,old)) => name=other andalso DB.same_binding_id(id,old))
++  (left,right)
++
+ fun matches snapshot locals namespace compatibility schema
+     (old, ls, ns, c, s) =
+-  PolyML.pointerEq (snapshot, old) andalso same_bindings (locals, ls) andalso
++  same_context (snapshot, old) andalso
++  same_local_bindings (locals, ls) andalso
+   same_bindings (namespace, ns) andalso c = compatibility andalso s = schema
+ 
+ fun live_revision ({key, ...} : revision) = Option.isSome (!key)
+@@ -638,8 +657,8 @@ fun same_revision snapshot locals namespace compatibility schema
+     ({key = weak, locals = ls, namespace = ns,
+       compatibility = c, schema = s, ...} : revision) =
+   (case !weak of SOME old =>
+-      PolyML.pointerEq (Context.snapshot_key snapshot, old) | NONE => false)
+-  andalso same_bindings (locals, ls)
++      Context.snapshot_key snapshot = old | NONE => false)
++  andalso same_local_bindings (locals, ls)
+   andalso same_bindings (namespace, ns)
+   andalso c = compatibility andalso s = schema
+ fun find_revision snapshot locals namespace compatibility schema =
+@@ -679,7 +698,7 @@ fun remember_revision snapshot locals namespace compatibility schema serial =
+ fun reserve_context {compatibility, schema, facts} =
+   let
+     val snapshot = Context.snapshot ()
+-    val locals = DB.thms (current_theory ())
++    val locals = local_bindings_in snapshot
+     val namespace = mlThmData.unsafe_namespace_thms ()
+     val start = !generation
+     val version = !reservation_version
+@@ -709,8 +728,9 @@ fun reserve_context {compatibility, schema, facts} =
+     fun commit () = Thread_Attributes.uninterruptible (fn _ => fn () =>
+       if !used then raise ERR "reserve_context" "reservation already committed"
+       else if !generation <> start orelse !reservation_version <> version orelse
+-              not (PolyML.pointerEq (snapshot, Context.snapshot ())) orelse
+-              not (same_bindings (locals, DB.thms (current_theory ()))) orelse
++              not (same_context (snapshot, Context.snapshot ())) orelse
++              not (same_local_bindings
++                (locals, local_bindings_in (Context.snapshot ()))) orelse
+               not (same_bindings
+                 (namespace, mlThmData.unsafe_namespace_thms ()))
+       then raise ERR "reserve_context" "captured theorem inventory changed"
+@@ -733,10 +753,11 @@ fun rebase_reserved {before = prior_context, after, equivalent} =
+     case !reservation of
+         NONE => false
+       | SOME (old, locals, namespace, compatibility, schema, ctx) =>
+-          if not (PolyML.pointerEq (old, prior_context)) orelse
+-             not (PolyML.pointerEq (after, Context.snapshot ())) orelse
++          if not (same_context (old, prior_context)) orelse
++             not (same_context (after, Context.snapshot ())) orelse
+              not (equivalent prior_context after) orelse
+-             not (same_bindings (locals, DB.thms (current_theory ()))) orelse
++             not (same_local_bindings
++                (locals, local_bindings_in (Context.snapshot ()))) orelse
+              not (same_bindings (namespace, mlThmData.unsafe_namespace_thms ()))
+           then false
+           else case find_revision old locals namespace compatibility schema of
+@@ -757,7 +778,7 @@ and rebase_matched after locals namespace compatibility schema ctx
+   let
+     val rebound = hhLearnDelta.rebase_context ctx
+       {environment = after, equivalent = equivalent}
+-    val _ = if PolyML.pointerEq (after, Context.snapshot ()) then ()
++    val _ = if same_context (after, Context.snapshot ()) then ()
+       else raise ERR "rebase_reserved" "capture changed"
+     val history = remember_revision after locals namespace
+       compatibility schema serial
+@@ -773,7 +794,7 @@ fun rebase_current equivalent =
+       NONE => false
+     | SOME (prior_context, _, _, _, _, _) =>
+         let val current = Context.snapshot ()
+-        in if PolyML.pointerEq (prior_context, current) then false
++        in if same_context (prior_context, current) then false
+            else rebase_reserved {before = prior_context, after = current,
+                                  equivalent = equivalent}
+         end
+@@ -798,7 +819,7 @@ fun capture {compatibility, schema} =
+   Thread_Attributes.uninterruptible (fn _ => fn () =>
+   let
+     val snapshot = Context.snapshot ()
+-    val locals = DB.thms (current_theory ())
++    val locals = local_bindings_in snapshot
+     val namespace = mlThmData.unsafe_namespace_thms ()
+     fun matches_key key =
+       matches snapshot locals namespace compatibility schema key
+@@ -845,11 +866,12 @@ fun initialize {compatibility, schema} acquire complete =
+   Thread_Attributes.uninterruptible (fn _ => fn () =>
+     let
+       val snapshot = Context.snapshot ()
+-      val locals = DB.thms (current_theory ())
++      val locals = local_bindings_in snapshot
+       val namespace = mlThmData.unsafe_namespace_thms ()
+       fun unchanged () =
+-        PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+-        same_bindings (locals, DB.thms (current_theory ())) andalso
++        same_context (snapshot, Context.snapshot ()) andalso
++        same_local_bindings
++          (locals, local_bindings_in (Context.snapshot ())) andalso
+         same_bindings (namespace, mlThmData.unsafe_namespace_thms ())
+       fun check () = if unchanged () then () else
+         raise ERR "initialize" "captured theorem inventory changed"
+@@ -911,8 +933,8 @@ fun initialize {compatibility, schema} acquire complete =
+         in (pair, state, result) end
+     in case !previous of
+         SOME (old, ls, ns, c, s, pair) =>
+-          if PolyML.pointerEq (snapshot, old) andalso
+-             same_bindings (locals, ls) andalso
++          if same_context (snapshot, old) andalso
++             same_local_bindings (locals, ls) andalso
+              same_bindings (namespace, ns) andalso c = compatibility andalso
+              s = schema then use pair else rebuild ()
+       | NONE => rebuild ()
+diff --git a/src/holyhammer/task07_direct_test/selftest.sml b/src/holyhammer/task07_direct_test/selftest.sml
+index 585b6a51b7..f3ed249a62 100644
+--- a/src/holyhammer/task07_direct_test/selftest.sml
++++ b/src/holyhammer/task07_direct_test/selftest.sml
+@@ -1,4 +1,5 @@
+-open HolKernel boolLib;
++open HolKernel boolLib testutils;
++fun check name truth = (tprint name; if truth then OK () else die name);
+ val _ = new_theory "task07_dep_consumer";
+ val original = Context.snapshot ();
+ val _ = new_theory "task07_dep_foreign";
+@@ -35,4 +36,61 @@ val stale = Exn.capture fresh ();
+ val _ = case stale of
+     Exn.Exn _ => print "nonancestor inventory mutation rejected OK\n"
+   | _ => raise Fail "accepted changed nonancestor inventory";
++val _ = let
++  fun failed f = case Exn.capture f () of
++      Exn.Exn Interrupt => raise Interrupt
++    | Exn.Exn _ => true | _ => false
++  fun id context thy name = valOf
++    (DB.binding_id_in context {Thy=thy,Name=name})
++  val thy="task07_dep_consumer"
++  val short="task07_uses_foreign"
++  val theorem=DB.fetch thy short
++  val captured_context=Context.snapshot()
++  val old_id=id captured_context thy short
++  val (data,resolve,fresh)=hhDirectKnn.capture()
++  val (_,checked,names_fresh)=hhDirectKnn.capture_names_checked()
++  val _=DB.bindl thy [(short,theorem,info)]
++  val changed_id=id (Context.snapshot()) thy short
++  val (changed,_,_)=hhDirectKnn.capture()
++  val _=check "binding IDs: same-value local put invalidates both captures"
++    (not(DB.same_binding_id(old_id,changed_id)) andalso failed fresh andalso
++     failed names_fresh andalso failed(fn()=>ignore(resolve [main])) andalso
++     failed(fn()=>ignore(hhDirectKnn.checked_resolve checked [main])))
++  val _=check "binding IDs: same-value recapture preserves rows and scores"
++    (#2 data= #2 changed andalso ListPair.allEq
++      (fn ((f,w),(g,v))=>f=g andalso Real.==(w,v))
++      (Redblackmap.listItems(#1 data),Redblackmap.listItems(#1 changed)))
++  val _=Context.restore captured_context
++  val _=fresh()
++  val _=names_fresh()
++  val _=check "binding IDs: exact restore revives original selected aliases"
++    (DB.same_binding_id(old_id,id (Context.snapshot()) thy short) andalso
++     map #1(resolve [main,dep,dep])=[main,dep,dep])
++  val dependency_id=id captured_context "task07_dep_foreign" "dep"
++  val _=DB.bindl "task07_dep_foreign" [("dep",foreign,info)]
++  val _=check "binding IDs: same-value nonancestor put revokes resolution"
++    (not(DB.same_binding_id(dependency_id,
++       id (Context.snapshot()) "task07_dep_foreign" "dep")) andalso
++     failed fresh andalso failed(fn()=>ignore(resolve [dep])))
++  val _=Context.restore captured_context
++  fun reserve ()=hhNBData.reserve_context
++    {compatibility="binding-ids/reservation",schema="fixture",
++     facts=[(main,theorem)]}
++  val (reserved,commit)=reserve()
++  val _=commit()
++  val (_,stale_commit)=reserve()
++  val _=DB.bindl thy [(short,theorem,info)]
++  val _=check "binding IDs: same-value put rejects pending NB reservation"
++    (failed stale_commit)
++  val (replacement,commit_replacement)=reserve()
++  val _=commit_replacement()
++  val _=Context.restore captured_context
++  val (restored,commit_restored)=reserve()
++  val _=commit_restored()
++  val original_identity=hhLearnDelta.fact_identity reserved main
++  val _=check "binding IDs: NB session changes on put and restores exactly"
++    (Option.isSome original_identity andalso
++     hhLearnDelta.fact_identity replacement main<>original_identity andalso
++     hhLearnDelta.fact_identity restored main=original_identity)
++in () end;
+ val _ = Context.restore original;

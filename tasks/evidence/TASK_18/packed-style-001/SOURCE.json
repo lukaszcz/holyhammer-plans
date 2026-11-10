@@ -1,0 +1,17 @@
+{
+  "after_sha256": "e82a6cda753cffa953a70571de25687e48e93dba6e254ce3ef3b5245b1e72352",
+  "before_sha256": "74748fc4316e87f88d1303454c9bbbaba952f3d3126e964fc72fc942adc21fd5",
+  "changes": "Exactlythree reported overlongline wraps3489/4765/4781; SMLtokenbytes unchanged.",
+  "commit": "bdd2e0847b2accb488234d84888b610ec4bb2b75",
+  "scope": "No runtime/nativeHOL/heap build, productbehavior change or integrationretry.",
+  "selective_base": "008764e4c1ed21fe6e2e007249f4375ba10ee30e",
+  "source": "src/holyhammer/hhLearnDelta.sml",
+  "source_revision": "12ca9fd0b9dc21c009b69bf3d8d05c8abdef6128",
+  "strict_style_command": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/h4pedant/h4pedant",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-style/src/holyhammer"
+  ],
+  "strict_style_exit": 0,
+  "whitespace_equivalence": "Allnonwhitespace bytes unchanged; independent lexical equivalence review pending.",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-packed-style"
+}

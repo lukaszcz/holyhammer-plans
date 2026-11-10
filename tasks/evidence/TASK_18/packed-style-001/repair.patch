@@ -1,0 +1,34 @@
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 28d7674ab5..ae02eef5b1 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -3486,7 +3486,8 @@ fun native_crc32_try meter (span as {len,...}) =
+             val _=List.app word
+               [#length header,#nodes_size header,#hyp_size header,
+                #hypotheses header,#conclusion header,#node_count header]
+-          in SOME {word=word,complete=complete,abort=abort}:program_writer option
++          in SOME {word=word,complete=complete,abort=abort}
++              :program_writer option
+           end
+       fun lookup i=case !storage of NONE=>
+           raise CodecFailure (Internal "closed packed directory")
+@@ -4762,7 +4763,8 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _=Thread_Attributes.with_attributes
+                 Thread_Attributes.no_interrupts (fn _=>
+                   (release meter index_charge;
+-                   case compact of NONE=>() | SOME(CheckedTextMode{charge,...})=>
++                   case compact of NONE=>()
++                   | SOME(CheckedTextMode{charge,...})=>
+                      charge:= !charge-index_charge))
+             in immutable end) keys
+           val _=Option.app (fn CheckedTextMode {charge,ranks,...}=>let
+@@ -4778,7 +4780,8 @@ fun native_crc32_try meter (span as {len,...}) =
+         in Prepared {arena=arena,view=view,legacy_size=size,
+           payload=payload,meter=meter,compact=compact,packed=packed,
+           packed_transient=if Option.isSome packed then transient else 0,
+-          packed_fact_copy=if Option.isSome packed then fact_charge else 0} end)) ()
++          packed_fact_copy=if Option.isSome packed then fact_charge else 0}
++        end)) ()
+       in case outcome of Exn.Res value=>value
+         | Exn.Exn error=>
+             (#close builder ();

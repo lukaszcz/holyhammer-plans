@@ -1,0 +1,18 @@
+{
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-binding-ids-consumers",
+  "removed_branch": "task18-binding-ids-consumers",
+  "verified_head": "0b3f5127f4e1764454e16fa66b38cf0047c2e922",
+  "integrated_head": "12ca9fd0b9",
+  "source_verification": "all five A files and durable source equal SOURCE.json SHA256; patch hash verified",
+  "clean_before_removal": true,
+  "absent_after_removal": true,
+  "native_stages_created": [],
+  "preserved": [
+    "source/",
+    "repair.patch",
+    "SOURCE.json",
+    "HANDOFF.md",
+    "RESULT.json",
+    "REVIEW.md"
+  ]
+}

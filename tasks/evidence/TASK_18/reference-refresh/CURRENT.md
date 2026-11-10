@@ -1,5 +1,18 @@
 # TASK18 current status: IN PROGRESS
 
+Current source `12ca9fd0b9` privately integrates reviewed DB binding IDs and
+consumer migration ([core review](../binding-ids-core-001/REVIEW.md),
+[consumer review](../binding-ids-consumers-001/REVIEW.md)); both owned worktrees
+are removed. New runtime assertions remain unrun. Normal017 stops before DB
+compilation on three overlong packed-owner lines; formatting repair and review
+are in progress. Normal016 remains an observed-import refresh failure; the
+single import-only diagnostic did not reproduce it and proves no cause.
+Epoch006 remains the latest valid engineering result:484/512 latency,66/66
+reference. Every required gate remains open; historical entries below retain
+their original source/runtime scope. Four predecessor heap parents (60.4MB)
+are retained once in binding-ids-integration-001 before the affected rebuild.
+
+
 The repaired full57 cohort `task18-engineering-final-003` closed on
 `de95f9e463` as valid FAILURE:483/512 latency and66/66 reference checks pass.
 All57 processes/semantic validators passed; controller and completed
