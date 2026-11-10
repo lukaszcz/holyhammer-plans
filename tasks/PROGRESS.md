@@ -17,12 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): epoch006 valid failure,484/512 latency
-  and66/66 reference. Candidate `0d49ec88fa` includes reviewed ranking/restore,
-  DB identities and fixture fixes. All16 new DB assertions pass. Normal021
-  resumes HH validation with3600s functional allowance after020 timed out at
-  a root-chosen900s without an assertion failure. Earlier failures retained.
-  Public workflows and every full57 gate remain required; owned WTs removed.
+- TASK_18 — unblocked (in progress): candidate `9fe827a7bb` passes reviewed
+  normal023 functional closure: full core/HH, DB16, direct bindings, REPL28
+  and restart33. All owned worktrees and closed test stages are removed.
+  Shared timing prefix003 is building. Latest valid epoch006 remains a
+  failure:484/512 latency,66/66 reference. Every new full57 gate must pass.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -35,8 +34,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: finish reviewed restore/ranking repairs, integrate and validate affected
-workflows, then pass every full57 gate. No current completion is claimed.
+TASK18: finish the current shared runtime, bind the reviewed functional result,
+then pass every full57 gate. No current task completion is claimed.
 
 ## 3. Completion log
 

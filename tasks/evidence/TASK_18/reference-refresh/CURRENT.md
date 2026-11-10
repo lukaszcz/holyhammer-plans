@@ -1,18 +1,15 @@
 # TASK18 current status: IN PROGRESS
 
-Current source `0d49ec88fa` privately integrates reviewed ranking/restore,
-DB identities and consumers ([core](../binding-ids-core-001/REVIEW.md),
-[consumers](../binding-ids-consumers-001/REVIEW.md)), and narrow fixture fixes.
-All16 DB identity assertions pass. Normal021 is running HH validation after
-normal020 hit the root-chosen900s functional timeout without an assertion
-failure. The unchanged suite now has the existing3600s functional allowance;
-performance limits remain unchanged. Earlier normal016 import failure and
-normal017/018/019 fixture failures remain retained. All owned implementation
-worktrees are removed. Prefix003 source/control review passes; native output
-binding and required public workflows remain pending. Epoch006 remains the
-latest valid engineering result:484/512 latency,66/66 reference. Four old heap
-parents are retained once (60.4MB); historical entries below keep their original
-source/runtime scope. No current task completion is claimed.
+Current source `9fe827a7bb` passes independently reviewed normal023
+functional closure ([review](../normal-workflow-023/REVIEW.md)): full core/HH,
+DB16, direct binding checks, originalREPL28 and publicrestart33. The original
+observed-import case now passes; no runtime cause for016 is claimed. All prior
+failures and fixture corrections remain retained. All owned implementation
+worktrees and closed test stages are removed; sole heap and raw logs remain.
+Prefix003 is executing the reviewed three build commands and unchanged zero
+restart. Epoch006 remains the latest valid engineering result:484/512 latency,
+66/66 reference. All new full57 gates remain required, unchanged. No current
+task completion is claimed; historical entries below keep their source scope.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on

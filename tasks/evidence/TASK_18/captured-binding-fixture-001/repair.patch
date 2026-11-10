@@ -1,0 +1,16 @@
+diff --git a/src/holyhammer/captured-setup-test/selftest.sml b/src/holyhammer/captured-setup-test/selftest.sml
+index 1842320144..129f4fee76 100644
+--- a/src/holyhammer/captured-setup-test/selftest.sml
++++ b/src/holyhammer/captured-setup-test/selftest.sml
+@@ -664,7 +664,10 @@ val _ = check "indexed metadata: winners aliases and raw feature identity"
+    parity (im_library,im_reference))
+ 
+ val im_snapshot = Context.snapshot ()
+-val im_locals = DB.thms (current_theory ())
++val im_thy = Theory.current_theory_in im_snapshot
++val im_locals = map (fn ((_,name),_) =>
++  (name,valOf (DB.binding_id_in im_snapshot {Thy=im_thy,Name=name})))
++  (DB.thy_in im_snapshot im_thy)
+ val im_namespace = mlThmData.unsafe_namespace_thms ()
+ val im_extended = D.extend_context im_context [(prefix ^ "extra",TRUTH)]
+ val im_saved_reservation = !B.reservation

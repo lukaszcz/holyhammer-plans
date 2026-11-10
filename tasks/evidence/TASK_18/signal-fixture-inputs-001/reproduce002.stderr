@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<stdin>", line 1259, in <module>
+  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/delta-codec-test/checked-identity-inject.py", line 124, in inject
+    assert body.count(old)==1
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -14,15 +14,14 @@ workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
 Epoch006 is an independently audited valid failure:484/512 latency and66/66
 reference checks ([review](evidence/TASK_18/engineering-57-001/RESULT-REVIEW006.md)).
 A further source repair is required; these results do not satisfy the full gate.
-Current candidate `0d49ec88fa` includes reviewed ranking/restore and stable
-DB identity repairs, plus reviewed fixture corrections. All16 new DB identity
-assertions pass. Normal016 import-refresh failure remains unexplained; the
-single import-only diagnostic passes and proves no cause. Normal017/018/019
-preserve style/test-compile failures, now corrected. Normal020 times out at a
-root-chosen900s while still passing checks; normal021 uses the existing3600s
-functional allowance with unchanged source and passed dependency reuse.
-No performance limit changes. Remaining public workflows and all full57 gates
-are required before acceptance. All owned implementation worktrees are removed.
+Current candidate `9fe827a7bb` passes independently reviewed normal023
+functional closure ([review](evidence/TASK_18/normal-workflow-023/REVIEW.md)):
+full core/HH, DB16, direct bindings, originalREPL28 and publicrestart33.
+The original observed-import case passes; normal016's machine cause remains
+unproved. Earlier failures and all fixture corrections remain retained.
+All owned implementation worktrees and closed test stages are removed.
+Shared timing prefix003 is building. Every new full57 latency/reference gate
+remains required; no performance limit changed and TASK18 remains open.
 
 Milestone: M4. Depends on: TASK_17.
 
