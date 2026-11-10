@@ -29,12 +29,11 @@
         ".agent-files/tasks/evidence/TASK_18/nb-negative-prefix-001/REVIEW.md",
         ".agent-files/tasks/REFERENCE_REFRESH.md",
         ".agent-files/tasks/evidence/TASK_18/nb-rounding-guard-001/REVIEW.md",
-        ".agent-files/tasks/evidence/TASK_18/normal-workflow-025/REVIEW.md"
+        ".agent-files/tasks/evidence/TASK_18/normal-workflow-025/REVIEW.md",
+        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md"
       ],
-      "coverage": "Unchanged MePo retains seed25/focused61/exact transfer128 and valid010 semantic coverage. Reviewed NB1553 baseline plus five focused rounding-mode groups preserve exact original scoring and method/load skipping. Current normal025 public learning-independence checks pass. Screen policy still charges actual public load/first result/import charge; engineering011 must satisfy its full gates.",
-      "pending": [
-        "engineering011"
-      ]
+      "coverage": "Current source a1a2 normal025 public learning-independence checks and all57 valid011 semantic validators pass. Actual public load/first-result/import costs remain charged under the unchanged policy. Unchanged MePo seed25/focused61/exact transfer128 evidence remains applicable; performance acceptance is separately unsatisfied.",
+      "pending": []
     },
     {
       "criterion": "3. Caller-serialized single writer; shared-path concurrency explicitly unsupported",
@@ -70,11 +69,12 @@
         ".agent-files/tasks/REFERENCE_REFRESH.md",
         ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RESULT-REVIEW010.md",
         ".agent-files/tasks/evidence/TASK_18/current-M-001/ACTUAL-REVIEW.md",
-        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/CONTROL-REVIEW011.md"
+        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/CONTROL-REVIEW011.md",
+        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md"
       ],
-      "coverage": "UNSATISFIED:010 remains valid479/512 latency FAIL with66/66 reference and all57 semantics PASS. Diagnostic M evidence has no performance credit. Final repairs and normal025 are reviewed functional prerequisites; engineering011 must still complete every57/512/66 semantic/reference/latency requirement. Preparation/readiness and samples do not accept performance.",
+      "coverage": "UNSATISFIED: latest011 is validFAIL470/512 latency,66/66 reference with all57 semantic validators PASS and errors[].42 latency failures:32postload,6MeSh/Mparent,4MeShE/Mwarmp95. All33epoch010 failures remain,9additional decisions fail,0repaired. Sourcea1a2 and normal025 functional PASS are reviewed; a bounded source repair and a new source epoch satisfying every gate are required.",
       "pending": [
-        "engineering011"
+        "engineering-after011"
       ]
     },
     {
@@ -91,18 +91,18 @@
         ".agent-files/tasks/evidence/TASK_18/packed-streaming-001/CLEANUP.json",
         ".agent-files/tasks/evidence/TASK_18/normal-workflow-025/REVIEW.md",
         ".agent-files/tasks/evidence/TASK_18/normal-workflow-025/CLOSURE-REVIEW.md",
-        ".agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-025/CLEANUP.json"
+        ".agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-025/CLEANUP.json",
+        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md",
+        ".agent-files/tasks/evidence/TASK_18/engineering-57-001/RUNTIME-REVIEW011.md"
       ],
-      "coverage": "Reviewed stream source/patch/raw and all001\u2013004 pins are retained with historical/final path maps before exact worktree/stage cleanup. Normal025 retains45 source/case logs, original filtered failure and its child variants, sole learning heap, controls/receipts and reviewed composite closure; all three owned stages are removed after matching retention. Existing R1\u2013R6 and M sole-image retention remain applicable. Engineering011 final raw/runtime/binding/readback retention remains pending.",
-      "pending": [
-        "engineering011"
-      ]
+      "coverage": "Reviewed stream source/patch/raw and all001\u2013004 pins are retained with historical/final path maps before exact worktree/stage cleanup. Normal025 retains45 source/case logs, original filtered failure and its child variants, sole learning heap, controls/receipts and reviewed composite closure; all three owned stages are removed after matching retention. Existing R1\u2013R6 and M sole-image retention remain applicable. Epoch011 raw57 rows, frozen runtime/input/control bindings, independent arithmetic and exactly one completed zero-HOL verification are retained under .agent-files. The analysis hash matches its original completion seal; the failed preverify-receipt writer created no receipt and is explicitly not claimed. No new tmp-only acceptance dependency is introduced.",
+      "pending": []
     }
   ],
   "genuinely_missing_acceptance": [
     {
-      "id": "engineering011",
-      "remaining": "Complete reviewed final runtime/config readiness and root-granted fresh57 with all512 latency+66 reference gates and semantic validators; independent arithmetic, completed verification and final retention. Final source/stream/mode reviews and normal025 functional closure are complete; no partial/sample acceptance."
+      "id": "engineering-after011",
+      "remaining": "Repair actual011 latency failures without weakening gates; then a new source epoch must pass every512latency+66reference check with exact57semantic validators, independent arithmetic, completed verification and retention. Current011 is a valid failure, not acceptance; unchanged cohort retries and TASK19 work are not authorized."
     }
   ],
   "not_required": "No old whole-main claim for changed paths, redundant MePo/kernel rerun, missing historical receipt reconstruction, optional profiler/audit framework, final certification, TASK19+ work or unchanged cohort retry. User scope ends after TASK18 completion/commit/progress."

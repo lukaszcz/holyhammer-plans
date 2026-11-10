@@ -15,14 +15,21 @@ All45 source/case-log pairs and11 initial filtered-attempt pins are retained;
 only its three owned stages were removed. The learning heap remains one copy.
 The reviewed streaming worktree/stages are also removed after full retention.
 
-Only engineering011 acceptance remains. Its actual runtime binding has41
-reused and3 changed files across44 module files; untimed candidate preparation
-is underway. No011 outcome or current performance acceptance is claimed.
-Unchanged core/prefix003 and MePo evidence are reused within their scopes.
-Latest full57 epoch010 remains valid479/512 latency FAIL with66/66 reference
-and all57 semantics PASS ([audit](../engineering-57-001/RESULT-REVIEW010.md)).
-The reviewed one-M diagnostic retains165events/160rankings/fullM parity and
-identified restore/NB scoring costs; it supplies no performance credit.
+Latest full57 epoch011 is a valid performance FAILURE on `a1a2cfe939`:
+470/512 latency and66/66 reference checks pass; all57 semantic validators pass,
+errors are empty and the deadline is met. Its 42 latency failures are 32
+postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95; all 33 epoch010 failures remain
+and 9 additional decisions fail. [Independent audit](../engineering-57-001/RESULT-REVIEW011.md)
+reconstructs all578 decisions. Root run and exactly one completed zero-HOL
+verification both exit1; the verified report matches sealed analysis. The
+failed preverify-receipt writer produced no receipt and is not claimed as one.
+
+Actual runtime binding has41 reused and3 changed files across44; normal025
+functional PASS remains applicable. Unchanged core/prefix003 and MePo evidence
+are reused within their scopes. Epoch010 stays valid479/512 FAIL historically;
+a bounded source repair is required before another cohort. No current
+performance acceptance or unchanged retry is authorized. The one-M diagnostic
+supplies semantic evidence and measured costs, not performance credit.
 Historical failures and source-removal mappings remain preserved below.
 User scope: finish18, commit/update progress, STOP before TASK19.
 

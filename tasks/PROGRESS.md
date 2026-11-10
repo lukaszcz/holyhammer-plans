@@ -17,10 +17,9 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed repairs `a1a2cfe939` and
-  normal025 functional closure pass (original REPL28/restart33). Only
-  engineering011 full57 acceptance remains; epoch010 stays479/512 FAIL.
-  Finish18, commit main, STOP before TASK19.
+- TASK_18 — unblocked (in progress): source `a1a2cfe939`, normal025 functional
+  PASS; latest epoch011 valid FAIL:470/512 latency,66/66 reference. All57
+  semantics pass;42 latency failures need a source repair. STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,8 +32,9 @@
 
 ## 2. Next unblocked task
 
-TASK18: complete and independently audit engineering011 full57 under all
-512 latency/66 reference/semantic gates. Then commit/update and STOP before19.
+TASK18: repair the audited epoch011 latency failures, then satisfy all512
+latency/66 reference/semantic gates in a new source epoch. No unchanged retry.
+Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log
 
@@ -60,7 +60,7 @@ the current checkout.
 - TASK_15 — main `03ff7e6fd1`; [handoff](handoffs/TASK_15.md), [MaSh](evidence/TASK_15/focused-mash-001/), [MePo](evidence/TASK_15/focused-mepo-001/).
 - TASK_16 — main `a867e3d81c`; [handoff](handoffs/TASK_16.md).
 - TASK_17 — main `d64f90b20c`; [handoff](handoffs/TASK_17.md), [startup](evidence/TASK_17/startup-integrated-001/REPORT.md).
-- TASK_18 — lifecycle `0c7afc6ef` / `c5566dcd1`, repairs `aa88cdfe8` / `003065a55` reaccepted by benchmark006; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [current ledger](evidence/TASK_18/reference-refresh/CURRENT.md).
+- TASK_18 — historical runtime only; lifecycle `0c7afc6ef` / `c5566dcd1`, repairs `aa88cdfe8` / `003065a55` reaccepted by benchmark006; [acceptance](evidence/TASK_18/reference-refresh-004/ACCEPTANCE.md), [current ledger](evidence/TASK_18/reference-refresh/CURRENT.md).
 - TASK_19 — `f3e3c6992` / `14b57c60f`; retirement and regressions pass; [verification](evidence/TASK_19/VERIFICATION.md).
 - TASK_20 — correction `8a9787689`, evidence `ad749c0cd`; evaluation/build criteria pass; [review](evidence/TASK_20/REVIEW.md).
 - TASK_21 — `task21-independent-review`; six findings, no source fixes; [report](evidence/TASK_21/review.md), [verification](evidence/TASK_21/VERIFICATION.md).

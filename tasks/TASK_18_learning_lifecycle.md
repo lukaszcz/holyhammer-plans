@@ -5,10 +5,12 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 is open. The latest full57 epoch010 is a valid
-performance failure:479/512 latency and66/66 reference checks pass; all57
-semantic validators pass. No unchanged cohort retry is authorized.
-[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW010.md).
+Current execution: TASK18 is open. Latest full57 epoch011 is an independently
+audited valid performance failure on `a1a2cfe939`:470/512 latency and66/66
+reference checks pass; all57 semantic validators pass, with no validity errors.
+Its 42 latency failures are 32 postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95.
+All 33 epoch010 failures remain and 9 more fail; no unchanged retry is authorized.
+[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md).
 
 Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
 combined codec461+4 checks. Their one M diagnostic passes165 semantic events,
@@ -24,10 +26,11 @@ objects and fresh learning heap, corrected original REPL28 including real E,
 and restart33. The initial empty-filter4-of28 coverage failure stays retained;
 [closure review](evidence/TASK_18/normal-workflow-025/CLOSURE-REVIEW.md)
 confirms recovery without a rebuild. Its three owned temporary stages are
-removed after source/case-log retention. Only engineering011 full57 acceptance
-remains; binding identifies41 reused and3 changed module files, not a latency
-result. Earlier failures remain retained; unavailable historical material is
-not required for current acceptance.
+removed after source/case-log retention. Engineering011 binds41 reused and3
+changed module files and completes all57 rows. Root run and exactly one
+completed zero-HOL verification both exit1; independent arithmetic matches.
+A bounded source repair and new full gate remain required. Earlier failures
+remain retained; unavailable historical material is not required for acceptance.
 User scope: finish TASK18, commit/update progress, STOP before TASK19.
 
 Milestone: M4. Depends on: TASK_17.
