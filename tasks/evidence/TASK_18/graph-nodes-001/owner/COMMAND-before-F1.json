@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "timeout",
+    "120",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-graph-nodes/.agent-files/graph-nodes-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-graph-nodes",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "source_head": "d51a737dee547c6a373518d4f4ef25a216742d74",
+  "stage": "/tmp/hh-delta-codec-test.rsnhr1kN",
+  "inputs": {
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhLearnDelta.sml": "2b7dbcbe7ca0f0d172e0e4493e68c945cbc9e5ac9ae695557ca4ac402f9498d1",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhLearnDelta.sig": "ff08b4bed1ebb0ebbfafb9332baaa42e41d47dffd674f30cf55adb203784c8f5",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhNB.sml": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhNB.sig": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhNBData.sml": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhNBData.sig": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhAuthority.sml": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/hhAuthority.sig": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/selftest.sml": "b4021b974e88e2a3136d5328cd1845a35ef84223635b3bda2cc69b7e9970eced",
+    "/tmp/hh-delta-codec-test.rsnhr1kN/Holmakefile": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+  },
+  "runner_sha256": "e0f69b42ae79461fdb70c5fce489ff906c8ff9da84e46494101d6e888f8f908d",
+  "scope": "ONE compile+three new graph groups only; GC1/4096MiB/120s. No legacy494 or children rerun."
+}

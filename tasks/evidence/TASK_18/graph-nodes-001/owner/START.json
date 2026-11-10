@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-graph-nodes/.agent-files/graph-nodes-001/native.resources",
+    "timeout",
+    "120",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-graph-nodes/.agent-files/graph-nodes-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-graph-nodes",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "started_ns": 6813840186136255,
+  "source_head": "4a6d2ddfcda982455a8cb72738dce88ae241c7e2",
+  "reason": "Correct symmetric stage-only epoch observation; original failure retained."
+}

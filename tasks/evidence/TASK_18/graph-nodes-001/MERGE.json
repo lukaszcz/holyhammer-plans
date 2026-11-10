@@ -1,0 +1,14 @@
+{
+  "status": "PASS_EXACT_COMPONENT_COMPOSITION",
+  "integrated_revision": "e3670b550a13e6be992ca876e69f444da4c817bd",
+  "parent": "065291481cfa0fb3405a41914539adfd3edc727f",
+  "isolated_head": "4a6d2ddfcda982455a8cb72738dce88ae241c7e2",
+  "isolated_base": "31303913287341a7b65650d0daa4fe74ac54634e",
+  "graph_D_hunks_sha256": "10c2f3e1c8bcd39075185e5ad83c6b31f5242e996f21fc680bed2f2f7f17de1c",
+  "integrated_D_sha256": "aa4f6ea5fc65d48e516ee1a0b5e5ad8dfb43fb9ea297ff73b37559299f139204",
+  "isolated_D_sha256": "d5f69c470bc34781aace9d032990ff7f679f7df60b4c3b74f67c58238f4b9401",
+  "whole_D_equal_to_isolated": false,
+  "reason": "Integrated whole D also contains independently reviewed/tested no-hint change. Exact graph component hunk including context equals isolated tested hunk; whole-file Git index headers differ as expected. Three new fixtures byte-equal; runner adds graph hook once after no-hint.",
+  "review_sha256": "3534492f030fb8c9170b6e66154093ceedbd8b90a9bf4a79c9eea956e12a8ca8",
+  "scope": "Finite composition check only; no native or runtime qualification."
+}

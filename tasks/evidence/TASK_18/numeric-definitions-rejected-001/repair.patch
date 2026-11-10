@@ -1,0 +1,540 @@
+diff --git a/src/holyhammer/delta-codec-test/numeric-definition-fixture.sml b/src/holyhammer/delta-codec-test/numeric-definition-fixture.sml
+new file mode 100644
+index 0000000000..57a92df8d5
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/numeric-definition-fixture.sml
+@@ -0,0 +1,165 @@
++structure NumericDefinitionFixture = struct
++open Codec
++fun result (Exn.Res ())="ok"
++  | result (Exn.Exn Interrupt)="interrupt"
++  | result (Exn.Exn(Fail text))="fail:"^text
++  | result (Exn.Exn(CodecFailure(Resource text)))="resource:"^text
++  | result (Exn.Exn(CodecFailure(Internal text)))="internal:"^text
++  | result (Exn.Exn error)="other:"^General.exnMessage error
++fun run numeric mode observer stop = codec_guard 1000000 (fn()=>let
++  val old_bytes= !codec_compare_bytes
++  val old_steps= !codec_compare_steps
++  val old_cache= !codec_compare_cache
++  val trace=ref([]:int list)
++  val calls=ref 0
++  fun step ()=(calls:= !calls+1;trace:=0:: !trace;
++    if stop=SOME(!calls) then raise Interrupt else old_steps())
++  val _=codec_compare_cache:=NONE
++  val _=if observer then
++    (codec_compare_steps:=step;
++     codec_compare_bytes:=(fn n=>(trace:=n:: !trace;old_bytes n))) else ()
++  val fuel as Work{index,expansion,...}=new_work 1000000
++  val owner=ref()
++  val scope=if mode=6 then ref() else owner
++  val layout=if mode=7 then RetainCanonical(SOME owner)
++    else PrecheckedLayout owner
++  val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++    fuel ["foreign"] false false 32 (fn _=>()) layout
++  fun define i fields direct=ignore(#verified graph
++    (if numeric then direct else CheckedDefinition(owner,i,fields)))
++  fun action ()=let
++    val _=define 0 [Text "v",Text "'a"] (CheckedVar(scope,0,"'a"))
++    val _=define 1 [Text "t",Text "min",Text "bool"]
++      (CheckedOper(scope,1,"min","bool",Vector.fromList[]))
++    val _=define 2
++      [Text "t",Text "min",Text "fun",Index 1,Index 1]
++      (CheckedOper(scope,2,"min","fun",Vector.fromList[1,1]))
++    val _=define 3 [Text "F",Text "x",Index 1]
++      (CheckedFree(scope,3,"x",1))
++    val _=define 4 [Text "B",Index 0,Index 1]
++      (CheckedBound(scope,4,0,1))
++    val _=define 5 [Text "C",Text "fixture",Text "P",Index 2]
++      (CheckedConst(scope,5,"fixture","P",2))
++    val _=define 6 [Text "A",Index 5,Index 3]
++      (CheckedApply(scope,6,5,3))
++    val _=define 7 [Text "L",Index 1,Index 4]
++      (CheckedAbs(scope,7,1,4))
++    val _=define 8 [Text "A",Index 7,Index 3]
++      (CheckedApply(scope,8,7,3))
++    val _=define 9
++      [Text "t",Text "min",Text "fun",Index 2,Index 1]
++      (CheckedOper(scope,9,"min","fun",Vector.fromList[2,1]))
++    val _=define 10 [Text "C",Text "fixture",Text "Q",Index 9]
++      (CheckedConst(scope,10,"fixture","Q",9))
++    val _=define 11 [Text "A",Index 10,Index 7]
++      (CheckedApply(scope,11,10,7))
++  in case mode of
++      0=> #scope graph([],Index 11)
++    | 1=>define 12 [Text "F",Text "z",Index 31]
++        (CheckedFree(scope,12,"z",31))
++    | 2=>define 12 [Text "A",Index 3,Index 3]
++        (CheckedApply(scope,12,3,3))
++    | 3=>define 12 [Text "A",Index 10,Index 3]
++        (CheckedApply(scope,12,10,3))
++    | 4=> #scope graph([],Index 4)
++    | 5=>define 12 [Text "t",Text "min",Text "bool",Index 0]
++        (CheckedOper(scope,12,"min","bool",Vector.fromList[0]))
++    | 8=>define 12 [Text "F",Text "z",Index ~1]
++        (CheckedFree(scope,12,"z",~1))
++    | 9=>define 12 [Text "B",Index ~1,Index 31]
++        (CheckedBound(scope,12,~1,31))
++    | 10=>define 12 [Text "F",Text "z",Index 3]
++        (CheckedFree(scope,12,"z",3))
++    | 11=>define 12 [Text "A",Index 0,Index 3]
++        (CheckedApply(scope,12,0,3))
++    | _=>()
++  end
++  val direct_before= !test_numeric_direct
++  val outcome=Exn.capture action ()
++  val used=(!index,!expansion)
++  val seen=rev(!trace)
++  val directs= !test_numeric_direct-direct_before
++  val _=codec_compare_bytes:=old_bytes
++  val _=codec_compare_steps:=old_steps
++  val _=codec_compare_cache:=old_cache
++in (result outcome,used,seen,directs) end)()
++fun semantics ()=let
++  val (old,work,_,_)=run false 0 false NONE
++  val (fast,actual,_,direct)=run true 0 false NONE
++in old="ok" andalso fast=old andalso work=actual andalso direct=12 end
++fun malformed ()=List.all(fn mode=>let
++  val (old,work,_,_)=run false mode false NONE
++  val (fast,actual,_,_)=run true mode false NONE
++  val expected=case mode of 1=>"fail:forward"
++    | 2=>"fail:application function" | 3=>"fail:application domain"
++    | 4=>"fail:unbound or mistyped" | 5=>"fail:foreign arity"
++    | 8=>"fail:integer" | 9=>"fail:integer"
++    | 10=>"fail:type sort" | _=>"fail:term sort"
++in old=expected andalso fast=old andalso actual=work end)
++  [1,2,3,4,5,8,9,10,11]
++  andalso (case run true 6 false NONE of
++    ("internal:recipe certificate scope",_,_,0)=>true | _=>false)
++  andalso (case run true 7 false NONE of
++    ("internal:numeric recipe certificate layout",_,_,0)=>true | _=>false)
++fun hooks ()=let
++  val (old,work,trace,_)=run false 0 true NONE
++  val (fast,actual,seen,direct)=run true 0 true NONE
++  fun interrupted cut=let
++    val (a,x,t,_)=run false 0 true (SOME cut)
++    val (b,y,u,n)=run true 0 true (SOME cut)
++  in a="interrupt" andalso a=b andalso x=y andalso t=u andalso n=0 end
++in old="ok" andalso old=fast andalso work=actual andalso trace=seen
++  andalso not(null trace) andalso direct=0
++  andalso List.all interrupted [1,2,3,4]
++  andalso semantics() end
++fun depth numeric depth=codec_guard 1000000 (fn()=>let
++  val owner=ref()
++  val fuel=new_work 1000000
++  val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++    fuel [] false false (depth+1) (fn _=>()) (PrecheckedLayout owner)
++  fun action ()=let
++    val _=ignore(#verified graph(if numeric then CheckedVar(owner,0,"'a")
++      else CheckedDefinition(owner,0,[Text "v",Text "'a"])))
++    fun loop i=if i>depth then () else
++      (ignore(#verified graph(if numeric then
++          CheckedOper(owner,i,"fixture","unary",Vector.fromList[i-1])
++        else CheckedDefinition(owner,i,
++          [Text "t",Text "fixture",Text "unary",Index(i-1)])));
++       loop(i+1))
++  in loop 1 end
++in result(Exn.capture action()) end)()
++fun generic canonical=codec_guard 1000000 (fn()=>let
++  val owner=ref()
++  val fuel as Work{index,expansion,...}=new_work 1000000
++  val layout=if canonical then RetainCanonical(SOME owner)
++    else PrecheckedLayout owner
++  val graph=new_recipe_graph NONE (ref(dempty codec_string_compare))
++    fuel [] false false 2 (fn _=>()) layout
++  val first=Exn.capture(fn()=>ignore(#define graph(["v","'a"],0,0)))()
++  val duplicate=Exn.capture(fn()=>ignore(#define graph(["v","'a"],0,1)))()
++ in (result first,result duplicate,!index,!expansion) end)()
++fun limits ()=generic false=generic true andalso
++  (case generic false of ("ok","fail:duplicate recipe",_,_)=>true
++    | _=>false) andalso
++  depth false 4095="ok" andalso depth true 4095="ok"
++  andalso depth false 4096="resource:type depth"
++  andalso depth true 4096="resource:type depth"
++end
++fun test_numeric_definition_semantics()=NumericDefinitionFixture.semantics()
++fun test_numeric_definition_malformed()=NumericDefinitionFixture.malformed()
++fun test_numeric_definition_hooks()=NumericDefinitionFixture.hooks()
++fun test_numeric_definition_limits()=NumericDefinitionFixture.limits()
++fun test_numeric_definition_directs()= !Codec.test_numeric_direct
++fun test_numeric_definition_flip action=let
++  val old= !Codec.codec_compare_steps
++  val direct_before= !Codec.test_numeric_direct
++  val fired=ref false
++  val calls=ref 0
++  val _=Codec.test_numeric_fence_probe:=(fn()=>if !fired then () else
++    (fired:=true;let val prior= !Codec.codec_compare_steps in
++      Codec.codec_compare_steps:=(fn()=>(calls:= !calls+1;prior())) end))
++  val result=Exn.capture action()
++  val _=Codec.test_numeric_fence_probe:=(fn()=>())
++  val _=Codec.codec_compare_steps:=old
++in Exn.release result andalso !fired andalso !calls>0 andalso
++  !Codec.test_numeric_direct=direct_before end
+diff --git a/src/holyhammer/delta-codec-test/numeric-definition-inject.py b/src/holyhammer/delta-codec-test/numeric-definition-inject.py
+new file mode 100644
+index 0000000000..4ebb411350
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/numeric-definition-inject.py
+@@ -0,0 +1,52 @@
++"""Private typed-definition parity and positive-path observations."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++a = '  fun new_recipe_graph live arities fuel descriptors'
++assert s.count(a) == 1
++s = s.replace(a, '  val test_numeric_direct = ref 0\n' +
++              '  val test_numeric_fence_probe = ref (fn () => ())\n' + a)
++a = '          val recipe = case definition of\n'
++assert s.count(a) == 1
++s = s.replace(a, '          val _=test_numeric_direct:= !test_numeric_direct+1\n' + a)
++a = '(check_current ();ignore (#verified graph definition);'
++assert s.count(a) == 1
++s = s.replace(a, '(check_current ();(!test_numeric_fence_probe) ();\n'
++                 '         ignore (#verified graph definition);')
++p.write_text(before_end(s, (here / 'numeric-definition-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++names = ['semantics', 'malformed', 'hooks', 'limits']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_numeric_definition_' + n + ' : unit -> bool\n' for n in names) +
++    '  val test_numeric_definition_directs : unit -> int\n' +
++    '  val test_numeric_definition_flip : (unit -> bool) -> bool\n'))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "numeric definitions: all constructors and synthetic types match"
++  (D.test_numeric_definition_semantics())
++val _=check "numeric definitions: malformed references, scope and arity match"
++  (D.test_numeric_definition_malformed())
++val _=check "numeric definitions: custom traces and IRQ retain old path"
++  (D.test_numeric_definition_hooks())
++val _=check "numeric definitions: exact type-depth boundary is unchanged"
++  (D.test_numeric_definition_limits())
++val numeric_before=D.test_numeric_definition_directs()
++val numeric_restored=PublicD.snapshot_projection(PublicD.decode_snapshot
++  {context=cf_ctx,authority=v2c_second}cf_wire)
++val _=check "numeric definitions: public decode uses receipts and keeps parity"
++  (D.test_numeric_definition_directs()>numeric_before andalso
++   v2c_same_state numeric_restored cf_tree andalso
++   D.test_numeric_definition_flip(fn()=>v2c_same_state cf_tree
++     (PublicD.snapshot_projection(PublicD.decode_snapshot
++       {context=cf_ctx,authority=v2c_second}cf_wire))))
++'''))
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index f5cac2c171..42c2871e42 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -360,11 +360,11 @@ replace_once('val _ = Array.update (native_types,id,SOME result)',
+   'val _ = (!test_native_probe) "type-store"\n'
+   '      val _ = Array.update (native_types,id,SOME result)\n'
+   '      val _ = test_type_stores := !test_type_stores+1')
+-replace_once('    in () end\n    fun node (wire, i)',
++replace_once('    in () end\n    (* Both wire fields',
+   '      val _ = (!test_native_probe) "constant-check"\n'
+   '      val _ = test_const_stores := !test_const_stores+1\n'
+   '      val _ = test_const_hits := !test_const_hits+1\n'
+-  '    in () end\n    fun node (wire, i)')
++  '    in () end\n    (* Both wire fields')
+ # Private constructor allowance controls exist only in the fixture.
+ replace_once('  fun new_live_validation current private_limit',
+   '  val test_live_limit = ref (NONE : IntInf.int option)\n'
+@@ -5418,6 +5418,7 @@ python3 "$here/type-id-inject.py" "$stage"
+ python3 "$here/arity-proof-inject.py" "$stage"
+ python3 "$here/scope-proof-inject.py" "$stage"
+ python3 "$here/count-frequency-inject.py" "$stage"
++python3 "$here/numeric-definition-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 1368ceadfe..e2547744e3 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2121,6 +2121,13 @@ struct
+   datatype graph_field = Text of string | Index of int
+   datatype checked_definition = CheckedDefinition of
+     unit ref * int * graph_field list
++    | CheckedVar of unit ref * int * string
++    | CheckedOper of unit ref * int * string * string * int vector
++    | CheckedFree of unit ref * int * string * int
++    | CheckedBound of unit ref * int * int * int
++    | CheckedConst of unit ref * int * string * string * int
++    | CheckedApply of unit ref * int * int * int
++    | CheckedAbs of unit ref * int * int * int
+   type closed_scope_data =
+     {slots:(int * int * int) option array,loose:int ref,nodes:int ref,
+      height:int ref,charge:int}
+@@ -2193,10 +2200,25 @@ struct
+       | PrecheckedLayout _ => NONE | ScopedPrecheckedLayout _ => NONE
+     (* Frame decoding is canonical and injective, so a sequence of exact
+        atom IDs is an exact identity for its framed recipe. *)
+-    val (atom,_) = new_atom_index index_charge atom_hash 200000000 limit
+-    fun atom_key fields = map atom fields
+-    val (recipe_key,_) = new_key_index index_charge
+-      (numeric_key_hash index_charge) count 200000000
++    fun make_indexes () = let
++      val (atom,_) = new_atom_index index_charge atom_hash 200000000 limit
++      val (key,_) = new_key_index index_charge
++        (numeric_key_hash index_charge) count 200000000
++    in (atom,key) end
++    (* Verified definitions never intern wire fields. Keep the original
++       eager indexes for canonical wire replay, but do not allocate their
++       two256-slot arrays in the private prechecked graph. A first generic
++       demand publishes a complete pair only; partial construction cannot
++       become authority or survive an interrupted factory as a half-pair. *)
++    val indexes = ref (if canonical_types then NONE else SOME(make_indexes()))
++    fun demand_indexes () = case !indexes of SOME value => value
++      | NONE => Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn original =>
++        case !indexes of SOME value => value | NONE => let
++          val value = Thread_Attributes.with_attributes original
++            (fn _ => make_indexes ())
++          val _ = indexes := SOME value
++        in value end)
+     (* Live types are built in recipe order from validated child types.
+        Constant instances are checked once; no native goal is assembled. *)
+     val native_types = Array.array
+@@ -2206,9 +2228,17 @@ struct
+        NONE : int option)
+     fun field_index (Text value) = nat value
+       | field_index (Index n) = if n >= 0 then n else raise Fail "integer"
+-    fun get i = let val n = field_index i in
++    fun get_index n =
++      if n < 0 then raise Fail "integer" else
+       if n < count then case Array.sub(recipes,n) of SOME v => v
+-        | NONE => raise Fail "forward" else raise Fail "node index" end
++        | NONE => raise Fail "forward" else raise Fail "node index"
++    fun get i = get_index (field_index i)
++    fun ty_index i = case get_index i of Ty (t,_) => t
++      | _ => raise Fail "type sort"
++    fun depth_index i = case get_index i of Ty (_,d) => d
++      | _ => raise Fail "type sort"
++    fun tm_index i = case get_index i of Tm t => t
++      | _ => raise Fail "term sort"
+     fun ty i = case get i of Ty (t,_) => t | _ => raise Fail "type sort"
+     fun tydepth i = case get i of Ty (_,d) => d | _ => raise Fail "type sort"
+     fun tm i = case get i of Tm t => t | _ => raise Fail "term sort"
+@@ -2316,50 +2346,61 @@ struct
+     fun validate_constant thy name typ = let
+       val _ = validate_constant_hint NONE thy name typ
+     in () end
++    (* Both wire fields and scoped numeric receipts enter these exact
++       semantic constructors. Numeric receipts remove only staging objects. *)
++    fun variable i name = let val t = V (i,name)
++      val _ = if eager then validate_type i t else ()
++    in Ty (t,1) end
++    fun operator i thy name ts depth = let
++      val _ = if depth <= 4096 then ()
++              else raise CodecFailure (Resource "type depth")
++      fun register descriptor = let
++        val key = sequence "qualified-type" [descriptor,thy,name]
++      in case Redblackmap.peek (!arities,key) of
++          NONE => arities := dadd key (length ts) (!arities)
++        | SOME n => if n=length ts then ()
++                    else raise Fail "foreign arity" end
++      val _ = app register descriptors
++      val _ = if eager then
++        (case Type.op_arity {Thy=thy,Tyop=name} of
++           SOME n => if n=length ts then () else raise Fail "type arity"
++         | NONE => raise Fail "missing type") else ()
++      val t = type_recipe i thy name ts
++      val _ = if eager then validate_type i t else ()
++    in Ty (t,depth) end
++    fun constant i thy name t = let
++      val _ = if eager then validate_constant thy name t else ()
++    in Tm (Const (i,thy,name,t)) end
++    fun application i f x = let
++      val result = case typ f of T (_,"min","fun",[d,r],_) =>
++           if tysame (d,typ x) then r
++           else raise Fail "application domain"
++        | _ => raise Fail "application function"
++    in Tm (Apply (i,f,x,result)) end
++    fun abstraction i arg body =
++      Tm (Abs (i,arg,body,type_recipe ~1 "min" "fun" [arg,typ body]))
+     fun node (wire, i) =
+       define (map span_text (span_frames wire),#len wire,i)
+     and define (parts,wire_bytes,i) = let
+-      val key = atom_key parts
++      val (atom,recipe_key) = demand_indexes ()
++      val key = map atom parts
+       val (_,added) = recipe_key key (fn () => ())
+       val _ = if added then () else raise Fail "duplicate recipe"
+     in define_body (map Text parts,wire_bytes,i) end
+     and define_body (parts,wire_bytes,i) = let
+       val recipe = case parts of
+-          [Text "v",Text name] => let val typ = V (i,name)
+-            val _ = if eager then validate_type i typ else ()
+-          in Ty (typ,1) end
++          [Text "v",Text name] => variable i name
+         | Text "t"::Text thy::Text name::args => let
+             val ts = map ty args
+             val depth = 1 + foldl Int.max 0 (map tydepth args)
+-            val _ = if depth <= 4096 then ()
+-                    else raise CodecFailure (Resource "type depth")
+-            fun register descriptor = let
+-              val arity_key = sequence "qualified-type" [descriptor,thy,name]
+-              in case Redblackmap.peek (!arities,arity_key) of
+-                  NONE => arities := dadd arity_key (length ts) (!arities)
+-                | SOME n => if n=length ts then ()
+-                            else raise Fail "foreign arity" end
+-            val _ = app register descriptors
+-            val _ = if eager then
+-              (case Type.op_arity {Thy=thy,Tyop=name} of
+-                 SOME n => if n=length ts then () else raise Fail "type arity"
+-               | NONE => raise Fail "missing type") else ()
+-            val typ = type_recipe i thy name ts
+-            val _ = if eager then validate_type i typ else ()
+-          in Ty (typ,depth) end
++          in operator i thy name ts depth end
+         | [Text "F",Text name,t] => Tm (Free (i,name,ty t))
+         | [Text "B",n,t] => Tm (Bound (i,field_index n,ty t))
+-        | [Text "C",Text thy,Text name,t] => let val typ = ty t
+-            val _ = if eager then validate_constant thy name typ else ()
+-          in Tm (Const (i,thy,name,typ)) end
++        | [Text "C",Text thy,Text name,t] => constant i thy name (ty t)
+         | [Text "A",f,x] => let val f' = tm f and x' = tm x
+-            val result = case typ f' of T (_,"min","fun",[d,r],_) =>
+-                 if tysame (d,typ x') then r
+-                 else raise Fail "application domain"
+-              | _ => raise Fail "application function"
+-          in Tm (Apply (i,f',x',result)) end
++          in application i f' x' end
+         | [Text "L",t,b] => let val arg = ty t and body = tm b
+-          in Tm (Abs (i,arg,body,type_recipe ~1 "min" "fun" [arg,typ body])) end
++          in abstraction i arg body end
+         | _ => raise Fail "node shape"
+       val _ = Array.update(recipes,i,SOME recipe)
+       (* Keep the validated references for the canonical-order walk.  The
+@@ -2373,13 +2414,82 @@ struct
+       val _ = Array.update(references,i,SOME (wire_bytes,refs))
+       in () end
+     in i+1 end
+-    fun verified (CheckedDefinition (scope,i,parts)) =
+-      case expected_scope of NONE =>
++    fun definition_scope (CheckedDefinition (scope,_,_)) = scope
++      | definition_scope (CheckedVar (scope,_,_)) = scope
++      | definition_scope (CheckedOper (scope,_,_,_,_)) = scope
++      | definition_scope (CheckedFree (scope,_,_,_)) = scope
++      | definition_scope (CheckedBound (scope,_,_,_)) = scope
++      | definition_scope (CheckedConst (scope,_,_,_,_)) = scope
++      | definition_scope (CheckedApply (scope,_,_,_)) = scope
++      | definition_scope (CheckedAbs (scope,_,_,_)) = scope
++    fun definition_id (CheckedDefinition (_,i,_)) = i
++      | definition_id (CheckedVar (_,i,_)) = i
++      | definition_id (CheckedOper (_,i,_,_,_)) = i
++      | definition_id (CheckedFree (_,i,_,_)) = i
++      | definition_id (CheckedBound (_,i,_,_)) = i
++      | definition_id (CheckedConst (_,i,_,_,_)) = i
++      | definition_id (CheckedApply (_,i,_,_)) = i
++      | definition_id (CheckedAbs (_,i,_,_)) = i
++    (* A callback at the initial current fence may replace an observer.
++       Recheck at consumption and retain the literal field adapter then. *)
++    fun definition_fields (CheckedDefinition (_,_,parts)) = parts
++      | definition_fields (CheckedVar (_,_,n)) = [Text "v",Text n]
++      | definition_fields (CheckedOper (_,_,thy,n,args)) =
++          Text "t"::Text thy::Text n::
++            Vector.foldr (fn (j,xs) => Index j::xs) [] args
++      | definition_fields (CheckedFree (_,_,n,t)) =
++          [Text "F",Text n,Index t]
++      | definition_fields (CheckedBound (_,_,n,t)) =
++          [Text "B",Index n,Index t]
++      | definition_fields (CheckedConst (_,_,thy,n,t)) =
++          [Text "C",Text thy,Text n,Index t]
++      | definition_fields (CheckedApply (_,_,f,x)) =
++          [Text "A",Index f,Index x]
++      | definition_fields (CheckedAbs (_,_,t,b)) =
++          [Text "L",Index t,Index b]
++    fun verified definition = let
++      val scope = definition_scope definition
++      val i = definition_id definition
++      val _ = case expected_scope of NONE =>
+           raise CodecFailure (Internal "unexpected recipe certificate")
+         | SOME expected =>
+             if PolyML.pointerEq(scope,expected) andalso i >= 0 andalso i<count
+-            then define_body (parts,0,i)
+-            else raise CodecFailure (Internal "recipe certificate scope")
++            then () else raise CodecFailure
++              (Internal "recipe certificate scope")
++    in case definition of CheckedDefinition (_,_,parts) =>
++        define_body (parts,0,i)
++      | _ => if not canonical_types then raise CodecFailure
++          (Internal "numeric recipe certificate layout")
++        else if not (standard_type_hooks ()) then
++          define_body (definition_fields definition,0,i)
++        else let
++          val recipe = case definition of
++              CheckedVar (_,_,n) => variable i n
++            | CheckedOper (_,_,thy,n,args) => let
++                fun arguments j = if j=Vector.length args then [] else let
++                  val head = ty_index (Vector.sub(args,j))
++                  val tail = arguments (j+1)
++                in head::tail end
++                val ts = arguments 0
++                val depth = 1 + Vector.foldl
++                  (fn (j,d) => Int.max(d,depth_index j)) 0 args
++              in operator i thy n ts depth end
++            | CheckedFree (_,_,n,t) => Tm (Free (i,n,ty_index t))
++            | CheckedBound (_,_,n,t) => let
++                val index = if n >= 0 then n else raise Fail "integer"
++              in Tm (Bound (i,index,ty_index t)) end
++            | CheckedConst (_,_,thy,n,t) => constant i thy n (ty_index t)
++            | CheckedApply (_,_,f,x) => let
++                val f' = tm_index f and x' = tm_index x
++              in application i f' x' end
++            | CheckedAbs (_,_,t,b) => let
++                val arg = ty_index t and body = tm_index b
++              in abstraction i arg body end
++            | CheckedDefinition _ => raise CodecFailure
++                (Internal "numeric recipe dispatch")
++          val _ = Array.update(recipes,i,SOME recipe)
++        in i+1 end
++    end
+     fun integer_recipe i =
+       if i >= 0 andalso i < count then case Array.sub(recipes,i) of
+           SOME value => value | NONE => raise Fail "forward"
+@@ -5545,14 +5655,36 @@ fun native_crc32_try meter (span as {len,...}) =
+          ignore (#verified graph
+            (CheckedDefinition(definition_scope,i,parts)));
+          check_current ())
+-      val _ = Vector.appi (fn (i,value) => define i
++      fun define_numeric definition =
++        (check_current ();ignore (#verified graph definition);
++         check_current ())
++      val _ = Vector.appi (fn (i,value) =>
++        if standard_arity_hooks () then define_numeric
++          (case value of V2Syntax.Var n =>
++               CheckedVar(definition_scope,i,atom n)
++           | V2Syntax.Oper(thy,name,args) =>
++               CheckedOper(definition_scope,i,atom thy,atom name,args))
++        else define i
+         (case value of V2Syntax.Var n => [Text "v",Text (atom n)]
+          | V2Syntax.Oper (thy,name,args) =>
+              Text "t"::Text (atom thy)::Text (atom name)::
+                values number args)) types
+       val offset = Vector.length types
+       fun term_id i = number (offset+i)
+-      val _ = V2Syntax.table_appi (fn (i,value) => define (offset+i)
++      val _ = V2Syntax.table_appi (fn (i,value) =>
++        if standard_arity_hooks () then define_numeric
++          (case value of
++              V2Syntax.Free(n,t) =>
++                CheckedFree(definition_scope,offset+i,atom n,t)
++            | V2Syntax.Bound(n,t) =>
++                CheckedBound(definition_scope,offset+i,n,t)
++            | V2Syntax.Const(thy,n,t) =>
++                CheckedConst(definition_scope,offset+i,atom thy,atom n,t)
++            | V2Syntax.Apply(f,x) =>
++                CheckedApply(definition_scope,offset+i,offset+f,offset+x)
++            | V2Syntax.Abs(t,b) =>
++                CheckedAbs(definition_scope,offset+i,t,offset+b))
++        else define (offset+i)
+         (case value of
+             V2Syntax.Free (n,t) => [Text "F",Text (atom n),number t]
+           | V2Syntax.Bound (n,t) => [Text "B",number n,number t]
