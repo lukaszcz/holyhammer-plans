@@ -1,0 +1,25 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/tmp/hh-mepo-projection.fRTGzMOJ/hhMePo.sml:1295: error: Clauses in fn expression have different types.
+   Clause 1: (_ : cached_fact) => false : cached_fact -> bool
+   Clause 2:
+      SOME current =>
+      fn (fact : cached_fact) => List.exists (fn ...) (#indices fact) :
+      Word8Array.elem option -> cached_fact -> bool
+   Reason:
+      Can't unify Word8Array.elem option to
+         {concl: term,
+           indices: (int * int list) list,
+           pconsts: pconst list,
+           score_id: int,
+           stature: hhStature.stature, theory: string, thmid: string}
+         (Incompatible types)
+Found near
+  fn
+     (_ : cached_fact) => false |
+     SOME current => fn (... : cached_fact) => ... ...
+error in quse /tmp/hh-mepo-projection.fRTGzMOJ/hhMePo.sml : Fail "Static Errors"
+error in load hhMePo : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
+Retained MePo stage: /tmp/hh-mepo-projection.fRTGzMOJ

@@ -1,0 +1,218 @@
+diff --git a/src/holyhammer/hhMePo.sml b/src/holyhammer/hhMePo.sml
+index 76b79f6e8a..f3d67e1e43 100644
+--- a/src/holyhammer/hhMePo.sml
++++ b/src/holyhammer/hhMePo.sml
+@@ -1144,6 +1144,15 @@ fun advance_generation (generation : Word8.word ref)
+     val _ = generation := stamp
+   in stamp end
+ 
++(* Relevance tables only acquire entries, so both matching predicates are
++   monotone. Forward relevance is final; a reverse match stays neutral
++   until a forward match appears. *)
++fun next_pconst_status rel p (old : Word8.word) =
++  if old = 0w1 then old
++  else if pconst_hyper_mem match_ptype rel p then 0w1
++  else if old = 0w2 orelse pconst_hyper_mem swapped_match rel p then 0w2
++  else 0w0
++
+ fun mepo_rank
+     (context as {facts, weights, weights_by_name, score_count, ...} : context)
+       goal max_facts =
+@@ -1178,10 +1187,13 @@ fun mepo_rank
+     val score_values = RealArray.array (score_count, 0.0)
+     val generation = ref (0w1 : Word8.word)
+     fun update_status rel i =
+-      let val (p, _, _) = Vector.sub (weights, i) in
+-        Word8Array.update (status, i,
+-          if pconst_hyper_mem match_ptype rel p then 0w1
+-          else if pconst_hyper_mem swapped_match rel p then 0w2 else 0w0)
++      let
++        val (p, _, _) = Vector.sub (weights, i)
++        val old = Word8Array.sub (status, i)
++        val next = next_pconst_status rel p old
++      in
++        if old = next then false
++        else (Word8Array.update (status, i, next); true)
+       end
+     fun score (fact : cached_fact) =
+       let
+@@ -1235,25 +1247,42 @@ fun mepo_rank
+          (dfoldl (fn (name, _, ()) =>
+             case Redblackmap.peek (weights_by_name, name) of
+                 NONE => ()
+-              | SOME indices => List.app (update_status rel) indices) () rel;
++              | SOME indices => List.app
++                  (fn i => ignore (update_status rel i)) indices) () rel;
+           initialized := true);
+        memo_score)
+     fun prepare_dirty old new =
+       let
+-        val stamp = advance_generation generation dirty_stamps score_stamps
+-        (* Relevance tables only grow. Preserve the name-change criterion,
+-           even when a changed name leaves all its membership states equal.
+-           No full feature scan is needed, including threshold restarts. *)
+-        val _ = dfoldl (fn (name, _, ()) =>
+-          if table_name_changed old new name then
++        val stamp = ref NONE
++        fun mark i = if update_status new i then
++          let
++            (* Advance before the first mark: wrap clearing must not erase
++               marks from this update. No status change keeps score epochs. *)
++            val current = case !stamp of
++                SOME current => current
++              | NONE => let
++                  val current = advance_generation generation
++                    dirty_stamps score_stamps
++                  val _ = stamp := SOME current
++                in current end
++          in Word8Array.update (dirty_stamps, i, current) end
++          else ()
++        (* add_fact_pconsts only prepends genuinely new entries. Thus equal
++           bucket lengths mean unchanged membership in this production path;
++           the generic table comparison and legacy scorer stay unchanged. *)
++        val _ = dfoldl (fn (name, ptypes, ()) =>
++          if (case Redblackmap.peek (old, name) of
++                  NONE => true
++                | SOME previous => length previous <> length ptypes) then
+             (case Redblackmap.peek (weights_by_name, name) of
+                  NONE => ()
+-               | SOME indices => List.app (fn i =>
+-                   (update_status new i;
+-                    Word8Array.update (dirty_stamps, i, stamp))) indices)
++               | SOME indices => List.app mark indices)
+           else ()) () new
+-      in fn (fact : cached_fact) => List.exists
+-        (fn (i, _) => Word8Array.sub (dirty_stamps, i) = stamp) (#indices fact)
++      in case !stamp of
++          NONE => (fn (_ : cached_fact) => false)
++        | SOME current => fn (fact : cached_fact) => List.exists
++            (fn (i, _) => Word8Array.sub (dirty_stamps, i) = current)
++            (#indices fact)
+       end
+   in
+     rank_with default_fudge prepare prepare_dirty context goal max_facts
+diff --git a/src/holyhammer/mepo-projection-test/run.sh b/src/holyhammer/mepo-projection-test/run.sh
+index 0a8f2ee8cd..ac6e8f50d0 100644
+--- a/src/holyhammer/mepo-projection-test/run.sh
++++ b/src/holyhammer/mepo-projection-test/run.sh
+@@ -45,6 +45,23 @@ assert s.count(anchor) == 1
+ s = s.replace(anchor,
+     '    val _ = test_generation_steps :=\n'
+     '      !test_generation_steps + 1\n' + anchor)
++anchor = 'fun mepo_rank\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor,
++    'val test_dirty_updates = ref ([] : (int * bool) list)\n\n' + anchor)
++anchor = '        val stamp = ref NONE\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, anchor + '        val test_changes = ref 0\n')
++anchor = '        fun mark i = if update_status new i then\n          let\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, anchor +
++    '            val _ = test_changes := !test_changes + 1\n')
++anchor = '      in case !stamp of\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor,
++    '        val _ = test_dirty_updates :=\n'
++    '          (!test_changes, Option.isSome (!stamp)) :: !test_dirty_updates\n'
++    + anchor)
+ p.write_text(s)
+ source = Path(sys.argv[2]).read_text()
+ start = source.index('fun mepo_has_pconst')
+diff --git a/src/holyhammer/mepo-projection-test/selftest.sml b/src/holyhammer/mepo-projection-test/selftest.sml
+index c1577d5370..53015fa2a0 100644
+--- a/src/holyhammer/mepo-projection-test/selftest.sml
++++ b/src/holyhammer/mepo-projection-test/selftest.sml
+@@ -88,6 +88,31 @@ fun context facts = M.make_context {current_theory="Fixture",facts=facts}
+ fun parity context goals counts = List.all (fn goal => List.all (fn n =>
+   M.mepo_rank context goal n =
+     M.mepo_rank_with_fudge M.default_fudge context goal n) counts) goals
++val _ = let
++  val symbol = ("Fixture$typed",(0,[bool]))
++  fun add ty table = M.add_pconst_to_table
++    ("Fixture$typed",(0,[ty])) table
++  val empty = M.empty_pconst_table ()
++  val generic = add (mk_vartype "'fixture") empty
++  val unrelated = add ``:num`` generic
++  val forward = add bool unrelated
++  val larger = add (mk_type ("list",[bool])) forward
++  val tables = [empty,generic,unrelated,forward,larger]
++  fun original rel : Word8.word =
++    if M.pconst_hyper_mem M.match_ptype rel symbol then 0w1
++    else if M.pconst_hyper_mem M.swapped_match rel symbol then 0w2
++    else 0w0
++  fun walk [] _ states verified = (rev states,verified)
++    | walk (table::rest) old states verified =
++        let val next = M.next_pconst_status table symbol old
++        in walk rest next (next::states)
++          (verified andalso next=original table) end
++  val (states,verified) = walk tables 0w0 [] true
++  in expect "monotone typed states retain reverse and absorbing matches"
++    (verified andalso states=[0w0,0w2,0w2,0w1,0w1] andalso
++     M.table_name_changed generic unrelated "Fixture$typed" andalso
++     not (M.table_name_changed forward (add bool forward) "Fixture$typed"))
++  end
+ val aliases = List.tabulate (24,fn i =>
+   fact ("FixtureTheory.alias" ^ Int.toString (i mod 13))
+     (mk_conj (p,q)) (case i mod 3 of 0 => plain | 1 => local_ | _ => simp))
+@@ -98,6 +123,17 @@ val _ = expect "profiles share indices but retain all fact/alias payloads"
+      (#facts alias_context))
+ val _ = expect "alias recipes retain all bonus classes and exact tied ranking"
+   (parity alias_context [([],p),([q],p),([],T)] [~1,0,1,5,29])
++val _ = let
++  val _ = M.test_generation_steps := 0
++  val _ = M.test_dirty_updates := []
++  val actual = M.mepo_rank alias_context ([],mk_conj (p,q)) 2000
++  val original = M.mepo_rank_with_fudge M.default_fudge alias_context
++    ([],mk_conj (p,q)) 2000
++  in expect "unchanged relevance keeps score epochs and all aliases"
++    (actual=original andalso length actual=24 andalso
++     !M.test_generation_steps=0 andalso
++     !M.test_dirty_updates=[(0,false)])
++  end
+ val _ = let
+   val _ = M.test_score_misses := 0
+   val _ = M.mepo_rank alias_context ([],p) 5
+@@ -117,6 +153,19 @@ val chain_context = context (List.tabulate (7,fn i =>
+     (mk_conj (List.nth (chain,i),List.nth (chain,i+1))) plain))
+ val _ = expect "dirty relevance epochs preserve the original iterative kernel"
+   (parity chain_context [([],hd chain),([q],hd chain)] [1,3,7,20])
++val _ = let
++  val generic = ``(MAP : ('a -> 'b) -> 'a list -> 'b list) = MAP``
++  val specific = ``(MAP : (num -> num) -> num list -> num list) = MAP``
++  val captured = context
++    [fact "FixtureTheory.shadow" (mk_conj (generic,specific)) plain,
++     fact "FixtureTheory.generic" generic plain,
++     fact "FixtureTheory.specific" specific local_]
++  val shadows = List.exists (fn f => List.exists
++    (fn (_,js) => not (null js)) (#indices f)) (#facts captured)
++  in expect "actual typed shadow dependencies retain exact old ranking"
++    (shadows andalso parity captured
++      [([],generic),([],specific),([],mk_conj (generic,specific))] [1,3,20])
++  end
+ val typed_context = context (Portable.mapi (fn i => fn tm =>
+   fact ("FixtureTheory.rich" ^ Int.toString (i mod 31)) tm
+     (case i mod 3 of 0 => plain | 1 => local_ | _ => simp)) terms)
+@@ -180,8 +229,10 @@ val _ = let
+     {current_theory="Fixture",facts=chain_facts @ [delayed]}
+   val goal = ([],hd symbols)
+   val _ = M.test_generation_steps := 0
++  val _ = M.test_dirty_updates := []
+   val actual = M.mepo_rank context goal 2000
+   val steps = !M.test_generation_steps
++  val updates = !M.test_dirty_updates
+   val original = M.mepo_rank_with_fudge M.default_fudge context goal 2000
+   val _ = print ("MePo byte wrap trace: steps=" ^ Int.toString steps ^
+     " parity=" ^ Bool.toString (actual=original) ^
+@@ -189,7 +240,10 @@ val _ = let
+     " expected=" ^ Int.toString (length chain_facts+1) ^ "\n")
+   in expect "real ranking crosses byte wrap with old relevance intact"
+     (steps>255 andalso actual=original andalso
+-     actual=map #thmid chain_facts @ [#thmid delayed])
++     actual=map #thmid chain_facts @ [#thmid delayed]);
++    expect "only actual status changes advance real ranking epochs"
++      (length (List.filter #2 updates)=steps andalso
++       List.all (fn (n,advanced) => (n>0)=advanced) updates)
+   end
+ val _ = print "MePo paired projection and score recipe fixtures complete\n"
+ end

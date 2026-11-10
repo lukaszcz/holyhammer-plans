@@ -1,0 +1,43 @@
+{
+  "source_baseline": "aa4ba062290c9e6f80ebefc92d070f9d6ee6552f",
+  "repair_base": "0b771fb337fa19e74766a223d1dc246d01c8e4d5",
+  "borrowed_A_head": "aa4ba062290c9e6f80ebefc92d070f9d6ee6552f",
+  "utc": "2026-11-10T03:52:13.361968+00:00",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/hhMePo.sml": {
+      "bytes": 50058,
+      "sha256": "990c5582d2cbf95904918c5b8ebdc3d699a61281a0d223bbaeaf33f1b6c1f17c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/hhMePo.sig": {
+      "bytes": 4134,
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/selftest.sml": {
+      "bytes": 1498019,
+      "sha256": "7130012f5c77f048ab9b19eafe6ebe5b53db36ed615eb0942fb98d55ebd8fd15"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/mepo-projection-test/selftest.sml": {
+      "bytes": 11680,
+      "sha256": "ba860144d5cb2bc5b8d1a306c28ed2258bfe1d865d69681e92a76198a00f5a26"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/mepo-projection-test/run.sh": {
+      "bytes": 3444,
+      "sha256": "700f8768935c2132fddbbd7e1def3644d72210b670427e040bf8459b184fefbd"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": {
+      "bytes": 41352264,
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": {
+      "bytes": 14374286,
+      "sha256": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": {
+      "bytes": 3343104,
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959"
+    }
+  },
+  "command": "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle HH_MEPO_KEEP=1 timeout 300 sh /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-mepo-monotone/src/holyhammer/mepo-projection-test/run.sh",
+  "scope": "existing two-process MePo workflow; no performance measurement",
+  "correction": "Parenthesize NONE anonymous fn to delimit case alternatives; firstattempt static error EXIT1."
+}

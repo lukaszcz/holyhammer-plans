@@ -1,0 +1,27 @@
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 3 directories
+/tmp/hh-mepo-projection.GEMumsXk/ProjectionChecks.sml:114: error: Type error in function application.
+   Function: not : bool -> bool
+   Argument: (M.table_name_changed forward (add bool forward)) :
+      string -> bool
+   Reason: Can't unify bool to string -> bool (Incompatible types)
+Found near
+  M.table_name_changed generic unrelated
+     andalso
+     not (M.table_name_changed forward (add bool forward))
+/tmp/hh-mepo-projection.GEMumsXk/ProjectionChecks.sml:113: error: Arguments of andalso must have type bool*bool.
+   Arguments:
+      (
+         M.table_name_changed generic unrelated,
+         not (M.table_name_changed forward (... ... forward))
+         ) : (string -> bool) * bool
+   Reason: Can't unify bool to string -> bool (Incompatible types)
+Found near
+  M.table_name_changed generic unrelated
+     andalso
+     not (M.table_name_changed forward (add bool forward))
+error in quse /tmp/hh-mepo-projection.GEMumsXk/ProjectionChecks.sml : Fail "Static Errors"
+error in load ProjectionChecks : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
+Retained MePo stage: /tmp/hh-mepo-projection.GEMumsXk
