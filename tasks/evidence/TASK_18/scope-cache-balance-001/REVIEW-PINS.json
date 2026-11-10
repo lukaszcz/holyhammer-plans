@@ -1,0 +1,25 @@
+{
+  "actual_checks": 26,
+  "base": "0c28fe5520ba9a92ea2a030cc7872b3dea74d7ac",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/EXIT.json": "b9673e4a9cc373d9413ac015759547f034dbba88c21abc42e362e6efd7e38ee1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/FIXTURE-CORRECTION-REVIEW.md": "f9a2bb1f77f8405e1db6d4a368080c234957374b0b70a022341f5cb16c8762c2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/HANDOFF.md": "6849e96bc4111d9cb469fef91be9886556ffa99cfb3dbd926d3a765203dbe81f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/PATHMAP.json": "084dc59055da51b3a430a644dee2ec9c61ba9f0b23d2c56cda3453baaee577d3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/PROOF.md": "23dd614587750eb482067edb3b1cb3e24584d30b2e2c9afd9f15727df44d051e",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/RESULT.json": "7d6273c954275c47b5a1004a5b8e67f99587dba017b29d5657d590f60a9d46cb",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/RUN-FOCUSED.sh": "9b935dbdab178414319ea116893b0c2b7b2ca3919c2c4806f750f4c7fa034ba0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/SOURCE-PRETEST.json": "1fb51a6e275da77b85337997ba2a76186fa3dc54522925ac894d0285127597e5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/SOURCE-REVIEW.md": "eca2258632ac874f6ead66c641aaae4fec0aadc62bf8afb9177c0001fed98511",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/focused-selftest.sml": "50ed1c1d284fcf973b1e9457a8df5d52b6a58622c1af1d52ba5b0f336129c3a2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/repair.patch": "f1395087df2251bd885c284a0a8b59ff834321c044f38f76bbaf9aa97f1bc649",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/scope-cache-balance-001/run.log": "d3e4ac38738476e0b76151e9de8a87210938f4bac5f6fee4236398f4d1dfe5ea"
+  },
+  "final_inputs_verified": 20,
+  "frozen_versions_retained": 40,
+  "head": "b487d637014c32a73ceb3ccf09a27ea4faf4e36f",
+  "primitive_exit": 0,
+  "retained_mappings_verified": 50,
+  "reviewer_native": false,
+  "verdict": "PASS_FOCUSED_ONLY"
+}

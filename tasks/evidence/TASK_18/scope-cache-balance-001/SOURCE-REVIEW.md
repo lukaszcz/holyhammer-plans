@@ -1,0 +1,9 @@
+PASS_SOURCE_CONTROL_ONLY — no findings; actual26 pending.
+
+Exactf206c54038cc3a66a06836faf84e6484764bc6b6 versus0c28fe5520ba9a92ea2a030cc7872b3dea74d7ac (A6faf) matches eight-file patchcb4df20f…. All20 frozen source/control/stage pins match.
+
+Dense guard short-circuits both width*N and96*capacity native products behind32MiB bounds before comparing them. Its admitted payload cannot exceed the existing Sparse envelope; no quota increases or resource callbacks are skipped by those pure arithmetic guards. Wide known-native path selects two-array PackedSparse with at most6*baseCapacity slots under the same96*baseCapacity fee. Narrow/unknown retains original three-array/four-slot layout. Array maxima and multiplication bounds are enforced before allocation; existing fixed2080 frontier is conservative with fewer array headers. No new owner/ref/registration.
+
+Successful-published n/h bounds and radix4097 proof remain as independently reviewed. Lookup copies scalar code/key and unwinds before recursive miss. Larger-proof publication reacquires owner, compares decoded old count and masks invalidation0→key→positive code; no partial entry is usable. Ties retain old proof. Exact logical cap/current/type/custom guards, required-pressure eviction and detach/refund remain; same fee does not promise no eviction or performance.
+
+Old Sparse8/Dense4/PackedDense5/Compact4 explicitly retain intended representations/defaultflags and assertions. Five new groups cover exact old envelope boundaries49152/49153 and98304/98305, six-slot dimensions/fee denial, semantic/work/replacement parity, custom/cap/allocation/IRQ paths, all publication cuts/queued interrupts/retry and real reserve eviction/refund-once. Existing independent scope algorithm is reused, not mirrored. Frozen180s compile+26groups command uses matching A HOLDIR/heap/no_prereqs/GC1/max4096/correctCLI. No fullcodec/children/actual latency or M-fit credit. Reviewer ran no native/qualification.

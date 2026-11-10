@@ -1,0 +1,42 @@
+{
+  "status": "PASS_FOCUSED_ONLY",
+  "head": "b487d637014c32a73ceb3ccf09a27ea4faf4e36f",
+  "base": "0c28fe5520ba9a92ea2a030cc7872b3dea74d7ac",
+  "A_runtime_revision": "6faf2626b39653dfce4b803a3bc41ba1f02f5a63",
+  "owned_files": [
+    "src/holyhammer/delta-codec-test/balanced-scope-fixture.sml",
+    "src/holyhammer/delta-codec-test/balanced-scope-inject.py",
+    "src/holyhammer/delta-codec-test/compact-scope-fixture.sml",
+    "src/holyhammer/delta-codec-test/dense-scope-fixture.sml",
+    "src/holyhammer/delta-codec-test/run.sh",
+    "src/holyhammer/delta-codec-test/scope-proof-fixture.sml",
+    "src/holyhammer/delta-codec-test/scope-proof-inject.py",
+    "src/holyhammer/hhLearnDelta.sml"
+  ],
+  "patch_sha256": "f1395087df2251bd885c284a0a8b59ff834321c044f38f76bbaf9aa97f1bc649",
+  "product_sha256": "dccf4aaa55608a3cd89a4ccbe40e4a668a66029734aca7b92f681138b5bd2a4d",
+  "actual002": {
+    "returncode": 0,
+    "wall_seconds": 10.328305959701538,
+    "user_seconds": 9.958441,
+    "system_seconds": 1.098448,
+    "max_rss_kib": 760904,
+    "all_frozen_inputs_unchanged": true,
+    "checks": 26,
+    "log_sha256": "d3e4ac38738476e0b76151e9de8a87210938f4bac5f6fee4236398f4d1dfe5ea",
+    "coverage": "ExistingSparse8/Dense4/PackedDense5/Compact4+newBalance5"
+  },
+  "actual001": {
+    "returncode": 1,
+    "wall_seconds": 4.077827215194702,
+    "user_seconds": 4.032114,
+    "system_seconds": 0.543302,
+    "max_rss_kib": 276660,
+    "all_frozen_inputs_unchanged": true,
+    "checks": 0,
+    "cause": "Newfixture assignment precedence compile-only; parentheses correction only, product unchanged."
+  },
+  "versioned_frozen_inputs": 40,
+  "retained_mappings": 50,
+  "scope": "ONE initial compile-onlyfailure +one justified corrected focused attempt; no fullcodec/children/M/performance claim. Generaloldfeeupperbound, not a guarantee of no future eviction."
+}

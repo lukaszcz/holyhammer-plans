@@ -1,0 +1,36 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-delta-codec-test.sP1pqPfJ/hhLearnDelta.sml:13308: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.sP1pqPfJ/hhLearnDelta.sml:13320: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.sP1pqPfJ/hhLearnDelta.sml:16738: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.sP1pqPfJ/hhLearnDelta.sml:16741: warning: (before) has infix status but was not preceded by op.
+old Sparse semantics ...                                                     [32m[1mOK[0m
+old Sparse collision ...                                                     [32m[1mOK[0m
+old Sparse work ...                                                          [32m[1mOK[0m
+old Sparse hooks ...                                                         [32m[1mOK[0m
+old Sparse limits ...                                                        [32m[1mOK[0m
+old Sparse allocation ...                                                    [32m[1mOK[0m
+old Sparse replacement ...                                                   [32m[1mOK[0m
+old Sparse publication ...                                                   [32m[1mOK[0m
+old Dense semantics ...                                                      [32m[1mOK[0m
+old Dense admission ...                                                      [32m[1mOK[0m
+old Dense guards ...                                                         [32m[1mOK[0m
+old Dense publication ...                                                    [32m[1mOK[0m
+packed Dense semantics ...                                                   [32m[1mOK[0m
+packed Dense admission ...                                                   [32m[1mOK[0m
+packed Dense guards ...                                                      [32m[1mOK[0m
+packed Dense publication ...                                                 [32m[1mOK[0m
+packed Dense lifecycle ...                                                   [32m[1mOK[0m
+old Compact capacity ...                                                     [32m[1mOK[0m
+old Compact work ...                                                         [32m[1mOK[0m
+old Compact publication ...                                                  [32m[1mOK[0m
+old Compact lifecycle ...                                                    [32m[1mOK[0m
+balanced scopes capacity ...                                                 [32m[1mOK[0m
+balanced scopes semantics ...                                                [32m[1mOK[0m
+balanced scopes guards ...                                                   [32m[1mOK[0m
+balanced scopes publication ...                                              [32m[1mOK[0m
+balanced scopes lifecycle ...                                                [32m[1mOK[0m
+BALANCED_SCOPE_CHECKS 26

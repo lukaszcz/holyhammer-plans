@@ -1,0 +1,330 @@
+diff --git a/src/holyhammer/delta-codec-test/balanced-scope-fixture.sml b/src/holyhammer/delta-codec-test/balanced-scope-fixture.sml
+new file mode 100644
+index 0000000000..874e813f29
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/balanced-scope-fixture.sml
+@@ -0,0 +1,98 @@
++structure BalancedScopeFixture = struct
++open Codec
++structure V=V2Syntax
++fun with_mode packed dense action=let
++  val old=(!V.test_scope_packed,!V.test_scope_dense,
++    !V.test_scope_fixture_dense)
++  val _=V.test_scope_packed:=(packed andalso PackedDenseFixture.supported())
++  val _=V.test_scope_dense:=dense
++  val _=V.test_scope_fixture_dense:=dense
++  val result=Exn.capture action()
++  val _=V.test_scope_packed:= #1 old
++  val _=V.test_scope_dense:= #2 old
++  val _=V.test_scope_fixture_dense:= #3 old
++in Exn.release result end
++fun capacity()=let
++  fun one packed dense count room=with_mode packed dense(fn()=>let
++    val meter as V.Meter{scratch,...}=V.new_meter()
++    val slot=ref(NONE:closed_scope_data option)
++    val initial=V.scratch_limit-room
++    val _=V.reserve meter initial
++    val _=V.allocate_closed_scopes meter count slot
++    val wide=packed andalso PackedDenseFixture.supported()
++    val width=if wide then 8 else 16
++    val cap=Int.min(count,8192)
++    val fee=2080+96*cap
++    val dense_fee=2080+width*count
++    val want_dense=dense andalso dense_fee<=fee andalso dense_fee<=room
++    val want_some=want_dense orelse fee<=room
++    val exact=case !slot of NONE=>not want_some
++      | SOME{storage,charge,...}=>want_some andalso charge<=fee andalso
++        (case storage of
++          PackedDenseScopes values=>wide andalso want_dense andalso
++            Array.length values=count andalso charge=dense_fee
++        | DenseScopes(a,b)=>not wide andalso want_dense andalso
++            Array.length a=count andalso Array.length b=count andalso
++            charge=dense_fee
++        | PackedSparseScopes(keys,values)=>wide andalso not want_dense
++            andalso charge=fee andalso
++            Array.length keys=Int.min(count,6*cap) andalso
++            Array.length values=Array.length keys andalso
++            Array.foldl(fn(n,ok)=>ok andalso n=0)true keys andalso
++            Array.foldl(fn(n,ok)=>ok andalso n=0)true values
++        | SparseScopes(keys,counts,heights)=>not wide andalso
++            not want_dense andalso charge=fee andalso
++            Array.length keys=Int.min(count,4*cap) andalso
++            Array.length counts=Array.length keys andalso
++            Array.length heights=Array.length keys)
++    val held=case !slot of NONE=>0 | SOME{charge,...}=>charge
++    val charged= !scratch=initial+held
++    val _=V.clear_closed_scopes meter slot
++  in exact andalso charged andalso !scratch=initial end)
++  val fee=2080+96*8192
++  val cases=[(false,true,49152,fee),(false,true,49153,fee),
++    (true,true,98304,fee),(true,true,98305,fee),
++    (true,true,120000,V.scratch_limit),
++    (true,false,120000,fee),(true,false,120000,fee-1),
++    (false,false,120000,fee),(true,false,7,2080+96*7)]
++in List.all(fn(p,d,n,room)=>one p d n room)cases end
++fun semantics()=let
++  fun run packed=with_mode packed false(fn()=>
++    ScopeProofFixture.run true(SOME 1)false NONE)
++  val old=run false
++  val actual=run true
++in old=actual andalso with_mode true false(fn()=>
++  ScopeProofFixture.semantics() andalso ScopeProofFixture.collision()
++  andalso ScopeProofFixture.work() andalso ScopeProofFixture.replacement())
++end
++fun guards()=with_mode true false(fn()=>ScopeProofFixture.hooks()
++  andalso ScopeProofFixture.limits() andalso ScopeProofFixture.allocation())
++fun publication()=with_mode true false CompactScopeFixture.publication
++fun lifecycle()=with_mode true false(fn()=>
++  CompactScopeFixture.with_graph NONE true
++    (fn(meter,slot,scope,roots,_)=>let
++      val first=map scope roots
++      val initial=ScopeProofFixture.scratch meter
++      val fee=case !slot of NONE=>0 | SOME{charge,...}=>charge
++      val V.Meter{evictions,...}=meter
++      val old= !evictions
++      val calls=ref 0
++      val cell=ref(SOME(fn()=>(calls:= !calls+1;
++        V.clear_closed_scopes meter slot)))
++      val _=evictions:=cell::old
++      val amount=V.scratch_limit-initial+1
++      val _=V.reserve meter amount
++      val _=V.release meter amount
++      val _=cell:=NONE
++      val _=evictions:=old
++      val again=map scope roots
++      val _=V.clear_closed_scopes meter slot
++    in fee>0 andalso first=again andalso List.all(fn x=>x="ok")again
++      andalso !calls=1 andalso not(Option.isSome(!slot))
++      andalso ScopeProofFixture.scratch meter=initial-fee end))
++end
++fun test_balanced_scope_capacity()=BalancedScopeFixture.capacity()
++fun test_balanced_scope_semantics()=BalancedScopeFixture.semantics()
++fun test_balanced_scope_guards()=BalancedScopeFixture.guards()
++fun test_balanced_scope_publication()=BalancedScopeFixture.publication()
++fun test_balanced_scope_lifecycle()=BalancedScopeFixture.lifecycle()
+diff --git a/src/holyhammer/delta-codec-test/balanced-scope-inject.py b/src/holyhammer/delta-codec-test/balanced-scope-inject.py
+new file mode 100644
+index 0000000000..6508c4be2b
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/balanced-scope-inject.py
+@@ -0,0 +1,32 @@
++"""Fixed-envelope and packed Sparse coverage using the existing scope oracle."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++p.write_text(before_end(p.read_text(),
++    (here / 'balanced-scope-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++names = ['capacity', 'semantics', 'guards', 'publication', 'lifecycle']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_balanced_scope_' + n + ' : unit -> bool\n' for n in names)))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "balanced scopes: structural envelope boundary and exact fees"
++  (D.test_balanced_scope_capacity())
++val _=check "balanced scopes: packed Sparse exact old results and replacement"
++  (D.test_balanced_scope_semantics())
++val _=check "balanced scopes: literal hooks caps denial and allocation IRQ"
++  (D.test_balanced_scope_guards())
++val _=check "balanced scopes: packed Sparse atomic faults IRQ and retry"
++  (D.test_balanced_scope_publication())
++val _=check "balanced scopes: packed Sparse eviction and one exact refund"
++  (D.test_balanced_scope_lifecycle())
++'''))
+diff --git a/src/holyhammer/delta-codec-test/compact-scope-fixture.sml b/src/holyhammer/delta-codec-test/compact-scope-fixture.sml
+index 44766e8821..7576764735 100644
+--- a/src/holyhammer/delta-codec-test/compact-scope-fixture.sml
++++ b/src/holyhammer/delta-codec-test/compact-scope-fixture.sml
+@@ -12,6 +12,11 @@ fun entry(slot:closed_scope_data option ref)id=case !slot of
+       val n=Array.sub(counts,at)
+     in if n=0 then NONE else
+       SOME(Array.sub(keys,at),n,Array.sub(heights,at)) end
++  | SOME{storage=PackedSparseScopes(keys,values),...}=>let
++      val at=id mod Array.length values
++      val code=Array.sub(values,at)
++    in if code=0 then NONE else SOME(Array.sub(keys,at),
++      code div packed_scope_radix,code mod packed_scope_radix) end
+   | _=>NONE
+ fun capacity()=sparse(fn()=>let
+   fun one count=ScopeProofFixture.with_cache count NONE true(fn(_,slot)=>let
+diff --git a/src/holyhammer/delta-codec-test/dense-scope-fixture.sml b/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
+index b240b3d990..a78673f0cc 100644
+--- a/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
++++ b/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
+@@ -62,6 +62,12 @@ fun admission()=with_mode true(fn()=>let
+           andalso Array.length counts=Array.length keys
+           andalso Array.length heights=Array.length keys
+           andalso fee=2080+96*Int.min(count,8192)
++      | SOME{storage=PackedSparseScopes(keys,values),...}=>
++          Array.length keys=Int.min(count,6*Int.min(count,8192)) andalso
++          Array.length values=Array.length keys andalso
++          Array.foldl(fn(n,ok)=>ok andalso n=0)true keys andalso
++          Array.foldl(fn(n,ok)=>ok andalso n=0)true values andalso
++          fee=2080+96*Int.min(count,8192)
+       | NONE=>true)
+     val _=V.clear_closed_scopes meter slot
+   in good andalso !scratch=initial end
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 1f414993f1..5e55c6fe5b 100644
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5428,6 +5428,7 @@ python3 "$here/scope-proof-inject.py" "$stage"
+ python3 "$here/dense-scope-inject.py" "$stage"
+ python3 "$here/packed-dense-inject.py" "$stage"
+ python3 "$here/compact-scope-inject.py" "$stage"
++python3 "$here/balanced-scope-inject.py" "$stage"
+ python3 "$here/count-frequency-inject.py" "$stage"
+ python3 "$here/nohint-inject.py" "$stage"
+ python3 "$here/count-batch-inject.py" "$stage"
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+index 1fe6008a44..9ed354f103 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
++++ b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+@@ -172,6 +172,10 @@ fun saved (slot:closed_scope_data option ref)=case !slot of NONE=>NONE
+       val n=Array.sub(counts,0)
+     in if n=0 then NONE else
+       SOME(Array.sub(keys,0),n,Array.sub(heights,0)) end
++  | SOME{storage=PackedSparseScopes(keys,values),...}=>let
++      val code=Array.sub(values,0)
++    in if code=0 then NONE else SOME(Array.sub(keys,0),
++      code div packed_scope_radix,code mod packed_scope_radix) end
+   | SOME _=>raise Fail "expected sparse proof fixture"
+ fun replacement ()=let
+   val (old,a,_,_)=run_with false NONE false NONE
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-inject.py b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+index bc9cb3d6ed..5c9855dff7 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-inject.py
++++ b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+@@ -53,6 +53,17 @@ replace('                Array.update(values,id,'
+                  (!test_scope_publish_probe)("dense-height",id);
+                  Array.update(values,id,!nodes*packed_scope_radix+ !height);
+                  (!test_scope_publish_probe)("dense-after",id))''')
++replace('''                (Array.update(values,at,0);
++                 Array.update(keys,at,id);
++                 Array.update(values,at,!nodes*packed_scope_radix+ !height))''',
++        '''                ((!test_scope_publish_probe)("before",id);
++                 Array.update(values,at,0);
++                 (!test_scope_publish_probe)("invalidated",id);
++                 Array.update(keys,at,id);
++                 (!test_scope_publish_probe)("key",id);
++                 (!test_scope_publish_probe)("height",id);
++                 Array.update(values,at,!nodes*packed_scope_radix+ !height);
++                 (!test_scope_publish_probe)("after",id))''')
+ replace('    fun allocate_closed_scopes meter count slot =',
+         '    val test_scope_enabled = ref true\n'
+         '    val test_scope_dense = ref true\n'
+@@ -67,9 +78,9 @@ replace('val capacity=Int.min(count,#observations limits)',
+         'val capacity=case !test_scope_capacity of SOME n=>n\n'
+         '          | NONE=>Int.min(count,#observations limits)')
+ # A forced one-slot oracle remains one ACTUAL slot, not four slots.
+-replace('''          Int.min(count,Int.min(4*capacity,Array.maxLen-1))''',
++replace('''          Int.min(count,Int.min(fanout*capacity,Array.maxLen-1))''',
+         '''          (case !test_scope_capacity of SOME n=>n
+-           | NONE=>Int.min(count,Int.min(4*capacity,Array.maxLen-1)))''')
++           | NONE=>Int.min(count,Int.min(fanout*capacity,Array.maxLen-1)))''')
+ replace('if Option.isSome(!slot) then () else let\n'
+         '        fun allocate amount make',
+         'if not(!test_scope_enabled) orelse Option.isSome(!slot) then ()\n'
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 013ed22f80..b57ae3a765 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2125,6 +2125,7 @@ struct
+       SparseScopes of int array * int array * int array
+     | DenseScopes of int array * int array
+     | PackedDenseScopes of int array
++    | PackedSparseScopes of int array * int array
+   val packed_scope_radix=4097
+   (* A successful walk has at most4194304 nodes and height4096. Failed
+      saturated results never publish. The maximum packed proof is
+@@ -2478,6 +2479,12 @@ struct
+                   val code=Array.sub(values,id)
+                 in if code=0 then 0 else
+                   (nodes:=code div packed_scope_radix;
++                   height:=code mod packed_scope_radix;1) end
++            | PackedSparseScopes(keys,values) => let
++                val at=id mod Array.length values
++                val code=Array.sub(values,at)
++              in if code=0 then 0 else if Array.sub(keys,at)<>id then 2
++                 else (nodes:=code div packed_scope_radix;
+                    height:=code mod packed_scope_radix;1) end)
+         (* Reacquire the current owner after child publications. Both
+            representations publish only scalar array cells; no old slot
+@@ -2512,6 +2519,16 @@ struct
+                  Array.update(keys,at,id);
+                  Array.update(heights,at,!height);
+                  Array.update(counts,at,!nodes)) end
++          | SOME {storage=PackedSparseScopes(keys,values),...}=>let
++              val at=id mod Array.length values
++              val old=Array.sub(values,at) div packed_scope_radix
++            in if !nodes<=old then () else
++                (* Zero invalidates; the last native store commits both
++                   proof fields for the exact key, under the same mask. *)
++                (Array.update(values,at,0);
++                 Array.update(keys,at,id);
++                 Array.update(values,at,!nodes*packed_scope_radix+ !height))
++            end
+           | _=>())
+         fun publish id = if !loose<>0 orelse !nodes<=1 then ()
+           else if dense_storage () then publish_dense id
+@@ -2959,8 +2976,8 @@ struct
+        otherwise two arrays. The fixed2080 covers
+        headers, holder/result refs and all allocation/publication frontiers;
+        no record or SOME is allocated per dense node. Sparse denial fallback
+-       retains its original total96-byte-per-old-slot allowance, now with
+-       four native24-byte slots per old slot, never alongside dense. *)
++       retains its original total96-byte-per-old-slot allowance, with six
++       packed16-byte or four native24-byte slots, never alongside dense. *)
+     fun allocate_closed_scopes meter count slot =
+       if Option.isSome(!slot) then () else let
+         fun allocate amount make = let
+@@ -2985,24 +3002,33 @@ struct
+         val packed_dense=case Int.maxInt of NONE=>false
+           | SOME maximum=>IntInf.fromInt maximum>=17184067584
+         val dense_width=if packed_dense then 8 else 16
++        val dense_capacity=Int.min(count,#observations limits)
++        (* Never displace other optional owners with more payload than the
++           established Sparse envelope. All products are preflight-bounded. *)
+         val dense_fits=dense_hooks andalso count>0 andalso
+           count<Array.maxLen andalso
+-          count<=(scratch_limit-2080) div dense_width
++          count<=(scratch_limit-2080) div dense_width andalso
++          dense_capacity>0 andalso
++          dense_capacity<=(scratch_limit-2080) div 96 andalso
++          dense_width*count<=96*dense_capacity
+         val dense=if not dense_fits then false else
+           allocate (2080+dense_width*count) (fn()=>
+             if packed_dense then PackedDenseScopes(Array.array(count,0))
+             else DenseScopes(Array.array(count,0),Array.array(count,0)))
+         val capacity=Int.min(count,#observations limits)
+-        (* The SAME old96-byte budget now buys four native24-byte slots.
+-           Cap at the actual global ID universe and the runtime array bound.
+-           No power-of-two rounding is needed for exact modulo lookup. *)
++        (* The SAME old96-byte budget buys six packed16-byte slots or
++           four native24-byte slots. Cap at the actual global ID universe
++           and runtime array bound; exact modulo needs no rounding. *)
+         val sparse_fits=capacity>0 andalso
+           capacity<=(scratch_limit-2080) div 96
++        val fanout=if packed_dense then 6 else 4
+         val slots=if not sparse_fits then 0 else
+-          Int.min(count,Int.min(4*capacity,Array.maxLen-1))
++          Int.min(count,Int.min(fanout*capacity,Array.maxLen-1))
+       in if dense orelse slots<=0 then () else
+-          ignore(allocate (2080+96*capacity)
+-            (fn()=>SparseScopes(Array.array(slots,0),Array.array(slots,0),
++          ignore(allocate (2080+96*capacity) (fn()=>
++            if packed_dense then
++              PackedSparseScopes(Array.array(slots,0),Array.array(slots,0))
++            else SparseScopes(Array.array(slots,0),Array.array(slots,0),
+               Array.array(slots,0)))) end
+     fun cells meter count bytes = let
+       val n = IntInf.fromInt count * IntInf.fromInt bytes + 32
