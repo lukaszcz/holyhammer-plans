@@ -21,7 +21,7 @@
   M012 passes165events/160rankings/fullM. Byte marks10543 and Sparse49152
   slots retain caches without eviction; restore8.988s/driver14.346s still
   insufficient. Warm transfer/HolSmt p9534.518/57.756ms is diagnostic only.
-  Codec001 fails after271+6 on missing byte-hit test observer; fix pending.
+  Corrected codec main546+reused child6 pass; original271+6 failure retained.
   Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
@@ -35,8 +35,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: resolve the codec observer coverage and measured remaining restore
-costs through bounded reviewed repairs, then final affected workflow and all
+TASK18: resolve measured remaining restore costs through bounded reviewed
+repairs, then final affected workflow and all
 512latency/66reference/semantic gates. No unchanged cohort retry/GC cause claim.
 Commit/update progress and STOP before TASK19.
 

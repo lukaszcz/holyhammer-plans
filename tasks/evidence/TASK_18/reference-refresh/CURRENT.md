@@ -13,9 +13,14 @@ Inclusive spans and bundled changes do not establish a causal saving.
 Warm transfer/HolSmt p9534.518/57.756ms are instrumented M diagnostics,
 not performance acceptance. Integral round0 has544.071ms maximum; no GC cause
 claimed. Formal011 stays validFAIL470/512latency+66/66reference/all57semantics.
-Codec integration001 failed after271main+save3/restart3 on a missing byte-hit
-stage observer; product freshness fence remains and corrected coverage is
-pending. Required final workflow/full gate stay open, STOP beforeTASK19.
+Codec integration001's missing byte-hit stage observer is corrected. The
+unchanged546 main assertions pass at test revision820c; originalsave3/restart3
+are reused with exact child sources and unchanged product body. Original001
+271main+6child failure remains retained, with no later credit or relabeling.
+[Actual codec audit](../codec-integration-001/ACTUAL-REVIEW.md) records21 frozen
+bindings and71 versioned source/meta/control/child mappings; both owned codec
+stages were removed after retained readbacks. No routine child heap copies.
+Required final workflow/full gate stay open, STOP beforeTASK19.
 Thirty-four source/metadata paths and12 exact preimages were retained before
 only M012's owned/tmp stage was removed; sole raw/state/exe remain once.
 Earlier failures and component evidence retain their original scopes.
