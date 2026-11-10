@@ -1,0 +1,20 @@
+{
+  "status": "COMPLETE",
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-workspace-reader",
+  "removed_branch": "task18-captured-workspace-reader",
+  "removed_stage": "/tmp/hh-captured-setup.zeEk2Kso",
+  "stage_existed_before_removal": true,
+  "repair_commit": "e9bba29301afdda9ab67ac725f58c389b1066f88",
+  "merge_commit": "531e1448ac0c893d2f1afc2b53b1a31c0bfb5e76",
+  "merge_proof": {
+    "path": "src/holyhammer/captured-setup-test/run.sh",
+    "repair_blob": "46d262f4f9d8f3b95779d38d0c8f92f3dab96963",
+    "merged_blob": "46d262f4f9d8f3b95779d38d0c8f92f3dab96963",
+    "equal": true
+  },
+  "preservation_map": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/captured-workspace-reader-001/cleanup-preserved/PRESERVATION.json",
+  "declared_durable_pathmap_inputs_present": 23,
+  "local_modified_and_untracked_guidance_preserved": true,
+  "large_heaps_copied": false,
+  "scope": "Only declared WT/branch/stage removed. A,normal016,FFI,shared runtime and all old artifacts untouched; no tests,native runs or product edits."
+}

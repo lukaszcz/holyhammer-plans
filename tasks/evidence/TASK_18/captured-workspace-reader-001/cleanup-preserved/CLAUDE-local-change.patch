@@ -1,0 +1,44 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 96caa7043f..4f76107c8c 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -13,12 +13,15 @@ tags.  PRs target `develop`.
+ 
+ Fresh checkout: `poly < tools/smart-configure.sml`.
+ 
+-Routine sanity check after edits to compiled sources:
++Kernel/library sanity check after a batch of compiled-source edits:
+ 
+     bin/build -t --seq=tools/sequences/upto-parallel
+ 
+ builds up to `src/parallel_builds/` — the practical "kernel +
+-libraries still healthy?" pass.  `bin/build -F` does the full build;
++libraries still healthy?" pass. Run it at the affected integration or
++dependency milestone when no applicable passing result exists. Reuse
++valid results for unchanged components instead of rebuilding after
++every edit or task transition. `bin/build -F` does the full build;
+ `-t` enables selftests.  Use `-F` explicitly: bare `bin/build` reuses
+ the previous invocation's `--seq=…` (whatever partial sequence you
+ ran last), which can silently skip whole swaths of the tree.
+@@ -36,6 +39,21 @@ using the helpers in `testutils` (`tprint` + `OK`/`die`, `test`,
+ `convtest`).  Don't validate changes by piping `.sml` into `bin/hol`;
+ the regression harness goes through `selftest.sml`.
+ 
++Validation follows changes and dependency milestones. Batch related
++edits, then run narrow checks for changed behavior and affected
++dependencies. Keep source, test files, and runtime outputs frozen while
++a harness consumes them; use its declared working directory and heap.
++Retain commands, results, relevant source/dependency/runtime identities,
++and coverage so passing evidence can be reused.
++
++Before expensive experiments, audit applicable earlier evidence, check
++changed integration paths, and prepare fixed, outcome-independent inputs
++with working restart behavior. At closure, audit acceptance evidence,
++exercise the final documented user workflow, and check documentation.
++Repeat broad or expensive checks only when a relevant change or failure
++invalidates their evidence, or required coverage is missing. Record the
++reason for a rerun. Documentation-only edits do not require builds.
++
+ ## Style
+ 
+   - No TAB characters in source files.

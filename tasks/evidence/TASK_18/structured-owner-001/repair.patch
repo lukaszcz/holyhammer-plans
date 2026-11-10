@@ -1,0 +1,1426 @@
+diff --git a/src/holyhammer/delta-codec-test/checked-identity-inject.py b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+index fb487f9eb7..3e52cac5bb 100644
+--- a/src/holyhammer/delta-codec-test/checked-identity-inject.py
++++ b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+@@ -20,8 +20,33 @@ val test_identity_cleanups = ref ([] : (int * int * int) list)
+ val test_identity_report = ref
+   {chosen=0,cleanups=[] : (int * int * int) list}
+ '''
++    globals += 'val test_packed_enabled = ref true\n'
+     replace('val test_compact_enabled = ref false\n',
+             'val test_compact_enabled = ref false\n' + globals)
++    replace('''    fun packed_text (keys:packed_keys) i =
++      packed_render (packed_length keys i) (packed_cursor keys i)''',
++            '''    fun packed_text (keys:packed_keys) i =
++      ((!test_identity_probe) "packed-text";
++       packed_render (packed_length keys i) (packed_cursor keys i))''')
++    replace('(owned:=false;release meter 1024)',
++            '(owned:=false;release meter 1024;'
++            '(!test_identity_probe) "controller-refunded")')
++    replace('val use_packed=compact_allowed andalso',
++            'val use_packed=compact_allowed andalso !test_packed_enabled andalso')
++    replace('              (#enable builder ();',
++            '              (#enable builder ();\n               (!test_identity_probe) "packed-enabled";')
++    replace('            fun word n = let',
++            '            fun word n = let\n              val _=(!test_identity_probe) "packed-word"')
++    replace('              val value=copy ()',
++            '              val _=(!test_identity_probe) "packed-copy-before"\n              val value=copy ()\n              val _=(!test_identity_probe) "packed-copy-after"')
++    replace('        val values=copied ()',
++            '        val _=(!test_identity_probe) "packed-directory-before"\n        val values=copied ()\n        val _=(!test_identity_probe) "packed-directory-after"')
++    replace('      val values=copy ()',
++            '      val _=(!test_identity_probe) "packed-facts-before"\n      val values=copy ()\n      val _=(!test_identity_probe) "packed-facts-after"')
++    replace('            val _=Option.app (fn {quota,...}=>quota(!scratch,!peak))',
++            '            val _=(!test_identity_probe) "packed-quota-before"\n            val _=Option.app (fn {quota,...}=>quota(!scratch,!peak))')
++    replace('          in owner_seal:=NONE end)',
++            '          in owner_seal:=NONE;\n             (!test_identity_probe) "packed-quota-after" end)')
+     replace('''      in factory+future<=IntInf.fromInt(scratch_limit- !scratch) end''',
+             '''        val available=case !test_identity_room of NONE=>
+               scratch_limit- !scratch
+@@ -38,6 +63,20 @@ val test_identity_report = ref
+         val _=ignore(value key)
+         val _=(!test_identity_probe) "emitted"
+       in () end) end''')
++    replace('''        fun validate (true,i)= #validate_document view i
++          | validate(false,i)= #validate_binding view i''',
++            '''        fun checked action=let
++          val _=(!test_identity_probe) "emit"
++          val _=if !test_identity_fill_output then
++            (case meter of Meter {output,...}=>output:=2147483647) else ()
++          val _=action()
++          val _=(!test_identity_probe) "emitted"
++        in () end
++        fun validate (true,i)=checked(fn()=> #validate_document view i)
++          | validate(false,i)=checked(fn()=> #validate_binding view i)''')
++    replace('''(fn(key,text)=>packed_compare_text_from lookup keys(index key,text))''',
++            '''(fn(key,text)=>((!test_identity_probe) "compare";
++          packed_compare_text_from lookup keys(index key,text)))''')
+     replace('''            (storage:=NONE;release meter (128+16*node_count+16*cache_count)))''',
+             '''            (storage:=NONE;
+              (!test_identity_probe) "materializer-cleared";
+@@ -59,8 +98,10 @@ val test_identity_report = ref
+     replace('(release meter (!charge);charge:=0;owned:=false))',
+             '(release meter (!charge);charge:=0;owned:=false;'
+             '(!test_identity_probe) "factory-refunded"))')
+-    replace('            val values=canonical_ranks meter arena view',
+-            '            val _=(!test_identity_probe) "ranks-before"\n            val values=canonical_ranks meter arena view\n            val _=(!test_identity_probe) "ranks-derived"')
++    replace('            val values=case packed of NONE=>canonical_ranks meter arena view',
++            '            val _=(!test_identity_probe) "ranks-before"\n            val values=case packed of NONE=>canonical_ranks meter arena view')
++    replace('          in Thread_Attributes.with_attributes\n            Thread_Attributes.no_interrupts (fn _=>\n              (ranks:=SOME values;',
++            '            val _=(!test_identity_probe) "ranks-derived"\n          in Thread_Attributes.with_attributes\n            Thread_Attributes.no_interrupts (fn _=>\n              (ranks:=SOME values;')
+     replace('               charge:= !charge-sorting_charge)) end) compact',
+             '               charge:= !charge-sorting_charge;\n               (!test_identity_probe) "ranks-refunded")) end) compact')
+     replace('      fun tick ()=step meter ()',
+@@ -79,16 +120,18 @@ val test_identity_report = ref
+              (test_identity_chosen:= !test_identity_chosen+1;
+               (!test_identity_probe) "installed"));
+            Thread_Attributes.with_attributes original''',1)
+-    old='''payload=payload,meter=meter,compact=compact} end)) ()'''
++    old='''packed_fact_copy=if Option.isSome packed then fact_charge else 0} end)) ()'''
+     assert body.count(old)==1
+     body=body.replace(old,
+-        'payload=payload,meter=meter,compact=compact} end))) ()',1)
+-    old='''            (Option.app (fn mode=>
++        'packed_fact_copy=if Option.isSome packed then fact_charge else 0} end))) ()',1)
++    old='''            (#close builder ();
++             Option.app (fn mode=>
+                ignore(Exn.capture (close_checked meter) mode)) compact;
+              ignore(Exn.capture (#close view) ());
+              Exn.reraise error)'''
+     assert body.count(old)==1
+-    body=body.replace(old,'''            ((case compact of NONE=>ignore(Exn.capture (#close view) ())
++    body=body.replace(old,'''            (#close builder ();
++             (case compact of NONE=>ignore(Exn.capture (#close view) ())
+               | SOME mode=>let
+                   val Meter {scratch,...}=meter
+                   val held_before= !scratch
+@@ -101,18 +144,18 @@ val test_identity_report = ref
+              Exn.reraise error)''',1)
+     source=prefix+body+suffix
+     replace('''      val compact_owner=Option.map
+-        (fn mode=>checked_identity_owner meter ctx (#current proofs)
+-          (V2Syntax.checked_ranks mode) arena view)
++        (fn mode=>checked_identity_owner ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) packed arena view)
+         compact''',
+             '''      val compact_owner=Option.map
+-        (fn mode=>checked_identity_owner meter ctx (#current proofs)
+-          (V2Syntax.checked_ranks mode) arena view)
++        (fn mode=>checked_identity_owner ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) packed arena view)
+         compact
+       val _=if is_compact andalso !test_identity_owner_cut then
+         V2Syntax.test_identity_seal meter else ()
+       val _=if is_compact then (!test_identity_probe) "owner" else ()''')
+-    replace('''    in Array.update(facts,i,SOME fact) end''',
+-            '''    in Array.update(facts,i,SOME fact);
++    replace('''    in Array.update(values,i,SOME fact) end''',
++            '''    in Array.update(values,i,SOME fact);
+        (!test_identity_probe) "matched" end''')
+     replace('''      val (table,proofs) = checked_rows ()''',
+             '''      val (table,proofs) = checked_rows ()
+@@ -132,10 +175,9 @@ val test_identity_report = ref
+               val _=ignore(Exn.capture (V2Syntax.close_checked meter) mode)''',
+             '''              val V2Syntax.Meter {scratch,...}=meter
+               val held_before= !scratch
++              val V2Syntax.CheckedTextMode {charge,...}=mode
+               val owned=(if !test_identity_view_refunded then 0 else
+-                #storage_fee view)+8192+
+-                V2Syntax.checked_text_charge arena+
+-                V2Syntax.checked_rank_charge arena+ !row_owned
++                #storage_fee view)+ !charge+ !row_owned
+               val _=ignore(Exn.capture (#close view) ())
+               val _=ignore(Exn.capture (V2Syntax.close_checked meter) mode)''')
+     replace('''              val _=row_owned:=0
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 3da22754f5..30771eb54a 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -16,6 +16,10 @@ trap 'on_signal 129' HUP
+ trap 'on_signal 130' INT
+ trap 'on_signal 143' TERM
+ cp "$source_dir/hhLearnDelta.sig" "$source_dir/hhLearnDelta.sml" "$stage/"
++# Public numeric attachment uses the declared fixed HOLDIR implementation.
++cp "$HOLDIR/src/holyhammer/hhNB.sig" "$HOLDIR/src/holyhammer/hhNB.sml" \
++  "$HOLDIR/src/holyhammer/hhNBData.sig" \
++  "$HOLDIR/src/holyhammer/hhNBData.sml" "$stage/"
+ cp "$here/hhAuthority.sig" "$here/hhAuthority.sml" \
+   "$here/selftest.sml" "$here/legacy-goal.sml" "$stage/"
+ # Inject a fixture-only callback precisely before an active count-cell charge.
+@@ -1130,26 +1134,31 @@ structure Compact = struct
+ structure D = hhLearnDelta
+ fun context () = D.context {environment=Context.snapshot(),
+   compatibility="compact-restart",schema="compact-restart-features",
+-  facts=[("p",boolTheory.TRUTH)]}
++  facts=map(fn name=>(name,arithmeticTheory.ADD1)) ["p","alias","other"]}
+ val source=context()
+ val observation=case D.human source {subject=D.Saved "p",
+-  theorem=boolTheory.TRUTH,features=["restart","\000"],
+-  dependencies=SOME["p"],original_count=1,definition=false,
++  theorem=arithmeticTheory.ADD1,features=["restart","\000"],
++  dependencies=SOME["p","alias","other"],original_count=3,definition=false,
+   provenance="compact-restart"} of D.Verified value=>value
+   | _=>raise Fail "compact restart observation"
+ val initial=D.empty source
+ val state= #state(D.add {epoch=D.epoch initial,observation=observation} initial)
+ val wire=D.encode_snapshot (SOME(hhAuthority.fixture "first")) state
+ val target=context()
++val packed=ref false
++val _=D.test_checked_identity_probe(fn event=>
++  if event="packed-enabled" then packed:=true else ())
+ val (stored,stats)=D.test_checked_identity_mode true NONE (fn()=>
+   D.decode_snapshot {context=target,
+     authority=SOME(hhAuthority.fixture "second")} wire)
++val _=D.test_checked_identity_probe(fn _=>())
+ val active=D.snapshot_projection stored
+ val view=valOf(D.projection_view target active)
+ val key= #identity(hd(D.view_documents view))
+ val text=D.identity_text key
+ val retained=D.encode_retained stored
+-fun prepare () = #chosen stats=1 andalso D.identity_literal key=NONE andalso
++fun prepare () = !packed andalso #chosen stats=1 andalso
++  D.identity_literal key=NONE andalso
+   D.test_match_state target "p"="available" andalso #active(D.usage active)=1
+ fun resumed () = let
+   fun same () = D.identity_text key=text andalso
+@@ -1409,6 +1418,10 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_atom_hash_mode : bool -> (unit -> 'a) -> 'a * int
+   val test_atom_hash_abort : (unit -> 'a) -> bool * 'a
+   val test_compact_terms : string -> string -> bool
++  val test_packed_mode : bool -> (unit -> 'a) -> 'a
++  val test_packed_controller : unit -> bool
++  val test_packed_workspace : unit -> bool
++  val test_packed_programs : string -> bool
+   val test_compact_materializer : string -> bool
+   val test_neutral_type_nodes : string -> bool
+   val test_checked_factory_refund : unit -> bool
+@@ -2018,7 +2031,8 @@ fun test_compare_recovery interrupt pair =
+       val sentinel_calls = ref 0
+       fun sentinel_bytes _ = sentinel_calls := !sentinel_calls+1
+       fun sentinel_steps () = sentinel_calls := !sentinel_calls+1
+-      val sentinel_rows = [("sentinel-a","sentinel-b",LESS)]
++      val sentinel_rows =
++        [(CodecTextKey "sentinel-a",CodecTextKey "sentinel-b",LESS)]
+       val sentinel_cache = ref sentinel_rows
+       val _ = codec_compare_bytes := sentinel_bytes
+       val _ = codec_compare_steps := sentinel_steps
+@@ -2673,6 +2687,57 @@ fun test_checked_factory_refund () = let
+   in admitted andalso held andalso !queued andalso stopped andalso
+     not(!owned) andalso !scratch=0 end
+ in List.all one [0,1,37] end
++fun test_packed_programs wire = let
++  val meter as V.Meter {scratch,...}=V.new_meter()
++  val arena as {goals,bindings,documents,atoms,descriptors,...}=
++    V.parse meter {owner=wire,start=0,len=size wire}
++  val builder=V.new_program_builder meter (Vector.length goals)
++  val view=V.materializer_with_capture (#capture builder) meter arena
++  val _=V.payload_preflight meter arena view
++  val _=V.source_preflight meter arena view
++  val initial= !scratch
++  val _= #enable builder ()
++  val _=Vector.appi(fn(i,_)=> #validate_goal view i) goals
++  val programs= #freeze builder ()
++  val nd=Vector.length documents
++  val lengths=Vector.tabulate(nd+Vector.length bindings,fn i=>
++    if i<nd then #document_size view i else #binding_size view (i-nd))
++  val keys={programs=programs,atoms=atoms,descriptors=descriptors,
++    bindings=bindings,documents=documents,lengths=lengths,token=ref ()}
++    :V.packed_keys
++  val old=V.materializer meter arena
++  fun equal values get expected=Vector.foldri
++    (fn(i,_,ok)=>ok andalso get i=expected i) true values
++  val bytes=equal goals (V.packed_goal_text keys) (#goal old) andalso
++    equal bindings (fn i=>V.packed_text keys(nd+i)) (#binding old) andalso
++    equal documents (V.packed_text keys) (#document old)
++  fun text i=if i<nd then #document old i else #binding old(i-nd)
++  val ranks=V.canonical_ranks_by meter (Vector.length lengths)
++    (V.packed_compare keys)
++  val oracle=V.canonical_text_ranks meter (Vector.length lengths) text
++  val ordering=ranks=oracle andalso Vector.foldri(fn(i,_,ok)=>ok andalso
++    List.all(fn suffix=>V.packed_compare_text keys(i,text i^suffix)=
++      String.compare(text i,text i^suffix)) ["","x","\000\255"] andalso
++    Vector.foldri(fn(j,_,good)=>good andalso
++      V.packed_compare keys(i,j)=String.compare(text i,text j)) true lengths)
++    true lengths
++  fun index(true,i)=i | index(false,i)=nd+i
++  fun validate(true,i)= #validate_document view i
++    | validate(false,i)= #validate_binding view i
++  val logical=V.logical_size_by meter arena
++    (V.packed_length keys o index)
++    (fn(k,s)=>V.packed_compare_text keys(index k,s)) validate
++  val expected=V.logical_size meter arena old
++  val old_scratch= !scratch
++  val _= #close view ()
++  val _= #close old ()
++  (* Published bytes work after both original materializers close. *)
++  val pure=Vector.foldri(fn(i,_,ok)=>ok andalso
++    size(V.packed_text keys i)=Vector.sub(lengths,i)) true lengths
++  val accounting=initial>=0 andalso old_scratch>= !scratch
++  val _= #close builder ()
++in bytes andalso ordering andalso logical=expected andalso pure andalso
++  accounting end
+ fun test_compact_materializer wire = let
+   val meter = V.new_meter ()
+   val arena as {goals,bindings,documents,...} = V.parse meter
+@@ -4819,6 +4884,65 @@ fun test_source_index_mode enabled room action =
+ 
+ type checked_identity_stats =
+   {chosen:int,cleanups:(int * int * int) list}
++fun test_packed_mode enabled action = let
++  val old= !test_packed_enabled
++  val _=test_packed_enabled:=enabled
++  val result=Exn.capture action ()
++  val _=test_packed_enabled:=old
++in Exn.release result end
++fun test_packed_controller () = let
++  fun one room kind = let
++    val meter as Codec.V2Syntax.Meter {scratch,...}=Codec.V2Syntax.new_meter()
++    val initial=Codec.V2Syntax.scratch_limit-room
++    val _=Codec.V2Syntax.reserve meter initial
++    val entered=ref false
++    val live=ref false
++    val saved_probe= !test_identity_probe
++    val _=if kind=4 then test_identity_probe:=(fn event=>
++      if event="controller-refunded" then Thread.interrupt(Thread.self())
++      else ()) else ()
++    val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++      Thread_Attributes.private_interrupts (fn _=>
++        Codec.V2Syntax.with_program_controller meter (fn()=>
++          (entered:=true;live:=true;
++           let val outcome=Exn.capture(fn()=>
++             if kind=0 then () else if kind=1 orelse kind=4 then
++               raise Fail "controller"
++             else if kind=2 then raise Interrupt
++             else Thread.interrupt(Thread.self()))()
++               val _=live:=false
++           in Exn.release outcome end))))()
++    val _=test_identity_probe:=saved_probe
++    val expected=if room<1024 then
++        (case result of Exn.Exn(CodecFailure(Resource "v2 scratch"))=>true
++          | _=>false) andalso not(!entered) andalso !scratch=initial
++      else if kind=0 then
++        (case result of Exn.Res _=>true | _=>false) andalso
++          !scratch=initial+1024
++      else (case result of Exn.Exn(Fail "controller")=>kind=1 orelse kind=4
++          | Exn.Exn Interrupt=>kind>1 | _=>false) andalso !scratch=initial
++  in print("controller diag room="^Int.toString room^
++       " kind="^Int.toString kind^" entered="^Bool.toString(!entered)^
++       " live="^Bool.toString(!live)^" initial="^Int.toString initial^
++       " final="^Int.toString(!scratch)^" expected="^
++       Bool.toString expected^" result="^
++       (case result of Exn.Res _=>"returned"
++         | Exn.Exn error=>General.exnMessage error)^"\n");
++     expected andalso not(!live) end
++in one 1023 0 andalso List.all(one 1024) [0,1,2,3,4] end
++fun test_packed_workspace () = let
++  val workspace=Codec.new_identity_workspace()
++  val unsealed=case Exn.capture (#reserve workspace) 1 of
++      Exn.Exn(CodecFailure(Internal "unsealed checked workspace"))=>true
++    | _=>false
++  val cap=Codec.V2Syntax.scratch_limit
++  val _= #seal workspace (137,200)
++  val exact= #reserve workspace (cap-137)
++  val denied=not(#reserve workspace 1)
++  val _= #release workspace (cap-137)
++  val retry= #reserve workspace (cap-137)
++  val _= #release workspace (cap-137)
++in unsealed andalso exact andalso denied andalso retry end
+ fun test_checked_identity_last () = !test_identity_report
+ fun test_checked_identity_probe probe = test_identity_probe:=probe
+ val test_checked_identity_key = identity_from_text
+@@ -4955,7 +5079,8 @@ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+-selftest.uo: hhLearnDelta.uo hhAuthority.uo
++hhNBData.uo: hhLearnDelta.uo hhNB.uo
++selftest.uo: hhLearnDelta.uo hhAuthority.uo hhNB.uo hhNBData.uo
+ CRCProviderRestart.uo: hhLearnDelta.uo hhAuthority.uo
+ crc-save-selftest.uo: CRCProviderRestart.uo
+ crc-restart-selftest.uo: CRCProviderRestart.uo
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index c0ce170ff0..ad5249da4d 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5509,4 +5509,131 @@ val _=check "goal allocation: exact ecb output/work/scratch/eviction failures"
+ val _=check "goal allocation: exact ecb IRQ cleanup and retry in both modes"
+   (D.test_ecb_planner_interrupts (#wire v2_collision_result))
+ 
++
++(* Three aliases amortize the required fixed owner metadata. The two-alias
++   fixture legitimately fails retained-size dominance and remains eager. *)
++fun pi_saved () : cmf_case = let
++  val facts=map(fn name=>(name,arithmeticTheory.ADD1)) ["p","alias","other"]
++  fun context ()=D.context {environment=Context.snapshot(),
++    compatibility="compact-identity",schema="compact-features",facts=facts}
++  val source=context()
++  fun observation origin=v2c_obs source (D.Saved "p") arithmeticTheory.ADD1
++    ["",v2c_collision,"a\000","long-feature"] ["p","alias","other"] origin
++  val state=v2c_fold source [observation "z",observation "a"]
++  val wire=PublicD.encode_snapshot v2c_first state
++  val expected=map(fn(name,_)=>
++    (name,valOf(D.fact_identity source name))) facts
++in {source=source,target=context(),wire=wire,expected=expected} end
++val _=check "packed programs: every constructor, exact bytes/ranks/logical size"
++  (D.test_packed_programs (#wire v2_constructor_result))
++val _=check "packed programs: framed controls and duplicate raw features"
++  (D.test_packed_programs (#wire v2_collision_result))
++
++val _=check "packed owner: admission, eager denial and closed pure keys agree"
++  (let
++    val data=pi_saved()
++    val events=ref ([]:string list)
++    val _=D.test_checked_identity_probe(fn event=>events:=event:: !events)
++    val actual= #1(ci_load true NONE data v2c_second)
++    val _=D.test_checked_identity_probe(fn _=>())
++    val packed=List.exists(fn event=>event="packed-enabled") (!events)
++    val eager= #1(D.test_packed_mode false
++      (fn()=>ci_load true NONE (pi_saved()) v2c_second))
++    val tiny_events=ref ([]:string list)
++    val _=D.test_checked_identity_probe
++      (fn event=>tiny_events:=event:: !tiny_events)
++    val tiny=ci_load true NONE (cmf_simple()) v2c_second
++    val _=D.test_checked_identity_probe(fn _=>())
++    val denied=not(List.exists(fn event=>event="packed-enabled")
++      (!tiny_events))
++    val same=cmf_same_bytes actual eager
++    val cold=ci_cold data
++    val good=packed andalso denied andalso #chosen(#2 tiny)=1 andalso
++      same andalso cold
++  in if good then true else
++    (print("packed admission: selected="^Bool.toString packed^
++      " tiny-denied="^Bool.toString denied^" tiny-chosen="^
++      Int.toString(#chosen(#2 tiny))^" parity="^Bool.toString same^
++      " cold="^Bool.toString cold^"\n");false) end)
++fun pi_fault event kind = let
++  val data=pi_saved()
++  val baseline= #1(D.test_packed_mode false
++    (fn()=>ci_load true NONE (pi_saved()) v2c_second))
++  val fired=ref false
++  val _=D.test_checked_identity_probe(fn at=>
++    if at=event andalso not(!fired) then (fired:=true;
++      if kind=0 then raise Fail "packed fault"
++      else if kind=1 then raise Interrupt
++      else Thread.interrupt(Thread.self())) else ())
++  val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++    Thread_Attributes.private_interrupts
++    (fn _=>ci_load true NONE data v2c_second))()
++  val stats=D.test_checked_identity_last()
++  val _=D.test_checked_identity_probe(fn _=>())
++  val cause=case result of
++      Exn.Exn(D.CodecFailure(D.Malformed "packed fault"))=>kind=0
++    | Exn.Exn Interrupt=>kind<>0 | _=>false
++  val cold=ci_cold data
++  val retry= #1(ci_load true NONE data v2c_second)
++  val good= !fired andalso cause andalso cold andalso
++    #chosen stats=1 andalso ci_clean stats andalso
++    cmf_same_bytes retry baseline
++in if good then true else
++  (print("packed fault: "^event^" kind="^Int.toString kind^
++    " fired="^Bool.toString(!fired)^" cause="^Bool.toString cause^
++    " clean="^Bool.toString(ci_clean stats)^"\n");false) end
++val _=check "packed owner: compiler/seal faults and IRQs refund and retry"
++  (List.all(fn event=>List.all(pi_fault event) [0,1,2])
++    ["packed-word","packed-copy-before","packed-copy-after",
++     "packed-directory-before","packed-directory-after",
++     "packed-facts-before","packed-facts-after",
++     "packed-quota-before","packed-quota-after"])
++val _=check "packed owner: independent sealed workspace keeps exact capacity"
++  (D.test_packed_workspace())
++
++val _=check "packed attachment: public indexed counts/ranks avoid text rendering"
++  (let
++    val data=pi_saved()
++    val packed=ref false
++    val _=D.test_checked_identity_probe(fn event=>
++      if event="packed-enabled" then packed:=true else ())
++    val actual=D.snapshot_projection(#1(ci_load true NONE data v2c_second))
++    val _=D.test_checked_identity_probe(fn _=>())
++    val facts=map(fn name=>(name,arithmeticTheory.ADD1))
++      ["p","alias","other"]
++    val fs=Lib.mk_set(map aiLib.hash_string
++      (mlFeature.sfea_of_goal true (dest_thm arithmeticTheory.ADD1)))
++    val rows=[("p",Listsort.sort Int.compare fs)]
++    val library=hhNBData.make {context= #target data,rows=rows,
++      facts=facts,definitions=map #1 facts}
++    fun observation origin=v2c_obs (#target data) (D.Saved "p")
++      arithmeticTheory.ADD1 ["",v2c_collision,"a\000","long-feature"]
++      ["p","alias","other"] origin
++    val ordinary=v2c_fold (#target data) [observation "z",observation "a"]
++    val oracle=hhNBData.attach library ordinary
++    val replay=hhNB.attach (hhNBData.baseline library)
++      {documents=D.document_entries ordinary,
++       observations=D.observation_entries ordinary}
++    val forced=ref 0
++    val _=D.test_checked_identity_probe(fn event=>
++      if event="packed-text" then
++        (forced:= !forced+1;raise Fail "indexed attachment rendered") else ())
++    val result=Exn.capture (hhNBData.attach library) actual
++    val _=D.test_checked_identity_probe(fn _=>())
++    val model=Exn.release result
++    val names=hhNB.names(hhNBData.baseline library)
++    val all=Lib.mk_set(fs @ map aiLib.hash_string
++      ["",v2c_collision,"a\000","long-feature"])
++    fun counts other=hhNB.population model=hhNB.population other andalso
++      List.all(fn name=>hhNB.counts model name=hhNB.counts other name) names andalso
++      List.all(fn f=>hhNB.document_frequency model f=
++        hhNB.document_frequency other f) all
++    val queries=[[],map(fn f=>(f,1.0)) all,[(987654,1.0)]]
++    fun rank other q=hhNB.rank other
++      {pool=names,goal_features=q,n=length names}
++  in !packed andalso !forced=0 andalso counts oracle andalso counts replay
++    andalso List.all(fn q=>rank model q=rank oracle q andalso
++      rank model q=rank replay q) queries end)
++val _=check "packed controller: exact early bound and fault/IRQ unwind"
++  (D.test_packed_controller())
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 4628fc9879..ecb52b5267 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -11,8 +11,15 @@ val codec_compare_bytes_noop = (fn (_ : int) => ())
+ val codec_compare_steps_noop = (fn () => ())
+ val codec_compare_bytes = ref codec_compare_bytes_noop
+ val codec_compare_steps = ref codec_compare_steps_noop
++datatype codec_comparison_key = CodecTextKey of string
++  | CodecPackedKey of unit ref * int
++fun codec_same_key (CodecTextKey a,CodecTextKey b) = PolyML.pointerEq(a,b)
++  | codec_same_key (CodecPackedKey(a,i),CodecPackedKey(b,j)) =
++      i=j andalso PolyML.pointerEq(a,b)
++  | codec_same_key _ = false
+ val codec_compare_cache = ref
+-  (NONE : (string * string * order) list ref option)
++  (NONE : (codec_comparison_key * codec_comparison_key * order)
++    list ref option)
+ val codec_compare_stats = ref (0,0)
+ (* The same prefix debit schedule for owned strings and checked views.
+    Callers establish bounds and account for comparison steps/cache policy. *)
+@@ -34,17 +41,17 @@ fun codec_compare_ranges (a,astart,alen,b,bstart,blen) = let
+        ((!codec_compare_bytes) amount; scan (i+amount))
+      else mismatch i i end
+ in scan 0 end
+-fun codec_string_compare (a,b) = let
++fun codec_key_compare (a,alen,b,blen) compare = let
+   val unmetered =
+     PolyML.pointerEq (!codec_compare_bytes,codec_compare_bytes_noop) andalso
+     PolyML.pointerEq (!codec_compare_steps,codec_compare_steps_noop)
+-in if unmetered then String.compare (a,b) else let
++in if unmetered then compare () else let
+   val _ = (!codec_compare_steps) ()
+   fun reverse LESS = GREATER | reverse GREATER = LESS | reverse EQUAL = EQUAL
+   fun find [] = NONE
+     | find ((x,y,r)::rest) =
+-        if PolyML.pointerEq (a,x) andalso PolyML.pointerEq (b,y) then SOME r
+-        else if PolyML.pointerEq (a,y) andalso PolyML.pointerEq (b,x) then
++        if codec_same_key (a,x) andalso codec_same_key (b,y) then SOME r
++        else if codec_same_key (a,y) andalso codec_same_key (b,x) then
+           SOME (reverse r) else find rest
+   fun trim 0 _ = [] | trim _ [] = []
+     | trim n (x::xs) = x :: trim (n-1) xs
+@@ -58,9 +65,8 @@ in if unmetered then String.compare (a,b) else let
+      chunk, preserving the exact prefix charge. Including that second scan,
+      at most 4096 bytes are inspected before the corresponding charge.
+      Substring views do not copy a chunk that may differ at its first byte. *)
+-  fun compare () = codec_compare_ranges (a,0,size a,b,0,size b)
+-in if PolyML.pointerEq (a,b) then EQUAL else
+-  if Int.min (size a,size b) < 4096 then (miss (); compare ()) else
++in if codec_same_key (a,b) then EQUAL else
++  if Int.min (alen,blen) < 4096 then (miss (); compare ()) else
+   case !codec_compare_cache of
+     SOME cache => (case find (!cache) of SOME r => (hit (); r) | NONE => let
+       val r = compare ()
+@@ -69,6 +75,13 @@ in if PolyML.pointerEq (a,b) then EQUAL else
+     in r end)
+   | NONE => (miss (); compare ())
+ end end
++fun codec_string_compare (a,b) =
++  codec_key_compare (CodecTextKey a,size a,CodecTextKey b,size b)
++    (fn()=>if PolyML.pointerEq (!codec_compare_bytes,codec_compare_bytes_noop)
++        andalso PolyML.pointerEq (!codec_compare_steps,codec_compare_steps_noop)
++      then String.compare(a,b)
++      else codec_compare_ranges(a,0,size a,b,0,size b))
++
+ (* Count Int.toString's digits without constructing discarded text.
+    Quotient moves negative values toward zero, including Int.minInt. *)
+ fun decimal_width n = let
+@@ -3381,7 +3394,348 @@ fun native_crc32_try meter (span as {len,...}) =
+        validate_goal:int -> unit,validate_binding:int -> unit,
+        validate_document:int -> unit,close:unit -> unit,
+        storage_fee:int,planning_peak:unit -> int,node_peak:unit -> int}
+-    fun materializer meter
++    type goal_summary =
++      {metadata:int,node_count:int,hypotheses:int}
++    type program_header =
++      {length:int,nodes_size:int,hyp_size:int,hypotheses:int,
++       conclusion:int,node_count:int,metadata:int}
++    type program_writer =
++      {word:int -> unit,complete:unit -> unit,abort:unit -> unit}
++    type program_capture =
++      {summary:goal_summary -> unit,
++       begin_program:int -> program_header -> program_writer option}
++    val no_program_capture : program_capture =
++      {summary=fn _=>(),begin_program=fn _=>fn _=>NONE}
++    fun packed_words ({metadata,node_count,hypotheses}:goal_summary) =
++      let val fields=(metadata-192*node_count-32-96*hypotheses) div 96
++      in 6+hypotheses+3*node_count+fields end
++    fun packed_bytes summary = let
++      val bytes=4*IntInf.fromInt(packed_words summary)
++    in 32+8*((bytes+7) div 8) end
++    (* Only complete, validated programs become required identity values.
++       Candidate array and immutable-copy peaks stay charged until adoption.
++       The directory is separately prepaid by the compact factory. *)
++    fun new_program_builder meter count = let
++      val total=ref (0:IntInf.int)
++      val maximum=ref (0:IntInf.int)
++      val summaries=ref 0
++      val adopted=ref (0:IntInf.int)
++      val storage=ref (NONE : Word8Vector.vector array option)
++      val active=ref (NONE : (unit -> unit) option)
++      fun summary info = let val amount=packed_bytes info in
++        total:= !total+amount;
++        maximum:=IntInf.max(!maximum,amount);
++        summaries:= !summaries+1
++      end
++      fun enable () =
++        if Option.isSome(!storage) orelse !summaries<>count then
++          raise CodecFailure (Internal "packed program admission")
++        else storage:=SOME(Array.array(count,Word8Vector.fromList []))
++      fun begin_program i (header:program_header) = case !storage of
++          NONE=>NONE
++        | SOME values=>if Word8Vector.length(Array.sub(values,i))>0 then NONE
++          else let
++            val info={metadata= #metadata header,node_count= #node_count header,
++              hypotheses= #hypotheses header}:goal_summary
++            val words=packed_words info
++            val charge=IntInf.toInt(packed_bytes info)
++            val amount=2*charge
++            val buffer=ref (NONE : Word8Array.array option)
++            val position=ref 0
++            val held=ref false
++            fun abort ()=Thread_Attributes.with_attributes
++              Thread_Attributes.no_interrupts (fn _=>if not(!held) then ()
++                else (buffer:=NONE;held:=false;active:=NONE;
++                      release meter amount))
++            val _=Thread_Attributes.with_attributes
++              Thread_Attributes.no_interrupts (fn original=>let
++                val _=reserve meter amount
++                val _=held:=true
++                val _=active:=SOME abort
++                val result=Exn.capture(fn()=>
++                  Thread_Attributes.with_attributes original (fn _=>
++                    Word8Array.array(4*words,0w0))) ()
++              in case result of Exn.Res array=>buffer:=SOME array
++                | Exn.Exn error=>(abort();Exn.reraise error) end)
++            fun word n = let
++              val _=if n>=0 andalso IntInf.fromInt n<=4294967295 then () else
++                raise CodecFailure (Internal "packed word range")
++              val at= !position
++              val array=case !buffer of SOME array=>array | NONE=>
++                raise CodecFailure (Internal "closed packed writer")
++              val _=if at<=Word8Array.length array-4 then () else
++                raise CodecFailure (Internal "packed word bounds")
++              fun put delta divisor=Word8Array.update(array,at+delta,
++                Word8.fromInt((n div divisor) mod 256))
++              val _=put 0 16777216
++              val _=put 1 65536
++              val _=put 2 256
++              val _=put 3 1
++            in position:=at+4 end
++            fun copy ()=case !buffer of SOME array=>Word8Array.vector array
++              | NONE=>raise CodecFailure (Internal "closed packed writer")
++            fun complete ()=let
++              val _=if !position=4*words then () else
++                raise CodecFailure (Internal "packed program size")
++              val value=copy ()
++            in Thread_Attributes.with_attributes
++              Thread_Attributes.no_interrupts (fn _=>
++                (buffer:=NONE;Array.update(values,i,value);
++                 adopted:= !adopted+IntInf.fromInt charge;
++                 held:=false;active:=NONE;release meter amount)) end
++            val _=List.app word
++              [#length header,#nodes_size header,#hyp_size header,
++               #hypotheses header,#conclusion header,#node_count header]
++          in SOME {word=word,complete=complete,abort=abort}:program_writer option
++          end
++      fun lookup i=case !storage of NONE=>
++          raise CodecFailure (Internal "closed packed directory")
++        | SOME values=>let val value=Array.sub(values,i)
++          in if Word8Vector.length value>0 then value else
++            raise CodecFailure (Internal "unvalidated packed goal") end
++      fun freeze () = let
++        val _=if Option.isSome(!active) orelse !adopted<> !total then
++            raise CodecFailure (Internal "incomplete packed owner") else ()
++        fun copied ()=case !storage of NONE=>
++              raise CodecFailure (Internal "unpublished packed programs")
++          | SOME values=>Vector.tabulate(count,fn i=>let
++              val value=Array.sub(values,i)
++            in if Word8Vector.length value>0 then value else
++              raise CodecFailure (Internal "missing packed goal") end)
++        val values=copied ()
++        val _=storage:=NONE
++      in values end
++      fun close ()=Thread_Attributes.with_attributes
++        Thread_Attributes.no_interrupts (fn _=>
++          (Option.app (fn abort=>abort()) (!active);storage:=NONE))
++    in {capture={summary=summary,begin_program=begin_program}:program_capture,
++        total=fn()=> !total,maximum=fn()=> !maximum,
++        enable=enable,lookup=lookup,freeze=freeze,close=close} end
++    (* Packed programs and recipes are immutable, already checked values.
++       Only these borrowed tables and an opaque identity token escape. *)
++    type packed_keys =
++      {programs:Word8Vector.vector vector,atoms:string vector,
++       descriptors:descriptor vector,bindings:binding vector,
++       documents:document vector,lengths:int vector,token:unit ref}
++
++    fun packed_length ({lengths,...}:packed_keys) i = Vector.sub(lengths,i)
++    fun packed_word (program,at) = let
++      val offset = 4*at
++      fun byte n = Word8.toInt(Word8Vector.sub(program,offset+n))
++    in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++    fun packed_frame_length n = decimal_width n+1+n
++    fun packed_unframe_length total = let
++      fun find width = if width>10 then
++          raise CodecFailure (Internal "v2 packed feature length")
++        else let val n=total-width-1
++        in if n>=0 andalso decimal_width n=width then n
++           else find (width+1) end
++    in find 1 end
++
++    (* Iterator tasks retain one next index, never a list of node fields,
++       hypotheses or features. Recipe nesting is fixed, independent of DAG
++       depth and table sizes; atom strings are yielded as borrowed spans. *)
++    datatype packed_cursor_task =
++        PackedLiteral of string
++      | PackedFramed of string
++      | PackedPrefix of int
++      | PackedDecimal of int
++      | PackedGoal of int
++      | PackedBinding of int
++      | PackedDocument of int
++      | PackedNodes of Word8Vector.vector * int * int
++      | PackedFields of Word8Vector.vector * int * int * int * int
++      | PackedHypotheses of Word8Vector.vector * int * int
++      | PackedRaw of refs * int * int
++
++    fun packed_cursor_start lookup (keys:packed_keys) initial = let
++      val {atoms,descriptors,bindings,documents,...}=keys
++      val document_count=Vector.length documents
++      val pending=ref [initial]
++      fun atom n = Vector.sub(atoms,n)
++      fun program g = lookup g
++      fun goal_length g = packed_word(program g,0)
++      fun binding_length b = packed_length keys (document_count+b)
++      fun raw_length (OwnedRefs values) = Vector.length values
++        | raw_length (WireRefs {count,...}) = count
++      fun raw_atom (OwnedRefs values,j) = Vector.sub(values,j)
++        | raw_atom (WireRefs {owner,start,...},j) = let
++            val at=start+4*j
++            fun byte n = Char.ord(String.sub(owner,at+n))
++          in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++      fun tag 0 = "v" | tag 1 = "t" | tag 2 = "F"
++        | tag 3 = "B" | tag 4 = "C" | tag 5 = "A" | tag 6 = "L"
++        | tag _ = raise CodecFailure (Internal "v2 packed opcode")
++      fun atom_field (opcode,j) = case opcode of
++          0 => true | 1 => j<2 | 2 => j=0 | 4 => j<2 | _ => false
++      fun next () = case !pending of [] => NONE | task::rest => let
++        val _=pending:=rest
++        fun tasks values = (pending:=values; next ())
++      in case task of
++          PackedLiteral text => if size text=0 then next ()
++            else SOME(text,0,size text)
++        | PackedFramed text =>
++            tasks(PackedPrefix(size text)::PackedLiteral text::rest)
++        | PackedPrefix n => let val text=Int.toString n ^ ":"
++            in SOME(text,0,size text) end
++        | PackedDecimal n => let val text=Int.toString n
++            in tasks(PackedFramed text::rest) end
++        | PackedGoal g => let
++            val p=program g
++            val nodes_size=packed_word(p,1)
++            val hyp_size=packed_word(p,2)
++            val h=packed_word(p,3)
++            val conclusion=packed_word(p,4)
++            val nodes=packed_word(p,5)
++          in tasks(PackedFramed "goal-dag"::PackedPrefix nodes_size::
++            PackedFramed "nodes"::PackedNodes(p,6+h,nodes)::
++            PackedPrefix hyp_size::PackedFramed "hyp"::
++            PackedHypotheses(p,6,h)::PackedDecimal conclusion::rest) end
++        | PackedBinding b => let
++            val {descriptor=d,name,goal}=Vector.sub(bindings,b)
++            val {compatibility,...}=Vector.sub(descriptors,d)
++          in tasks(PackedFramed "saved-premise"::
++            PackedFramed(atom compatibility)::PackedFramed(atom name)::
++            PackedPrefix(goal_length goal)::PackedGoal goal::rest) end
++        | PackedDocument d => let
++            val {descriptor,subject,raw,...}=Vector.sub(documents,d)
++            val {compatibility,schema,...}=
++              Vector.sub(descriptors,descriptor)
++            val (subject_tag,body_length,body)=case subject of
++                Anonymous g => ("anonymous",goal_length g,PackedGoal g)
++              | Saved b => ("saved",binding_length b,PackedBinding b)
++            val subject_length=packed_frame_length(size subject_tag)+
++              packed_frame_length body_length
++            val feature_frame_length=packed_length keys d-
++              packed_frame_length(size "document")-
++              packed_frame_length(size(atom compatibility))-
++              packed_frame_length(size(atom schema))-
++              packed_frame_length subject_length
++            val feature_length=packed_unframe_length feature_frame_length
++          in tasks(PackedFramed "document"::
++            PackedFramed(atom compatibility)::PackedFramed(atom schema)::
++            PackedPrefix subject_length::PackedFramed subject_tag::
++            PackedPrefix body_length::body::PackedPrefix feature_length::
++            PackedFramed "features"::PackedRaw(raw,0,raw_length raw)::rest)
++          end
++        | PackedNodes(p,at,count) => if count=0 then next () else let
++            val opcode=packed_word(p,at)
++            val length=packed_word(p,at+1)
++            val fields=packed_word(p,at+2)
++          in tasks(PackedPrefix length::PackedFramed(tag opcode)::
++            PackedFields(p,opcode,at+3,0,fields)::
++            PackedNodes(p,at+3+fields,count-1)::rest) end
++        | PackedFields(p,opcode,at,j,count) =>
++            if j=count then next () else let
++              val value=packed_word(p,at+j)
++              val field=if atom_field(opcode,j) then
++                  PackedFramed(atom value) else PackedDecimal value
++            in tasks(field::PackedFields(p,opcode,at,j+1,count)::rest) end
++        | PackedHypotheses(p,at,count) => if count=0 then next () else
++            tasks(PackedDecimal(packed_word(p,at))::
++              PackedHypotheses(p,at+1,count-1)::rest)
++        | PackedRaw(raw,j,count) => if j=count then next () else
++            tasks(PackedFramed(atom(raw_atom(raw,j)))::
++              PackedRaw(raw,j+1,count)::rest)
++      end
++    in next end
++
++    fun packed_cursor_from lookup (keys:packed_keys) i = let
++      val document_count=Vector.length(#documents keys)
++      val initial=if i<document_count then PackedDocument i
++        else PackedBinding(i-document_count)
++    in packed_cursor_start lookup keys initial end
++
++    fun packed_cursor (keys:packed_keys) i =
++      packed_cursor_from (fn g=>Vector.sub(#programs keys,g)) keys i
++
++    fun packed_render length next = let
++      val buffer=CharArray.array(length,#"\000")
++      fun fill position = case next () of NONE =>
++          if position=length then CharArray.vector buffer else
++            raise CodecFailure (Internal "v2 packed write size")
++        | SOME(text,start,count) => let
++            val _=if start=0 andalso count=size text andalso
++              count<=length-position then () else
++                raise CodecFailure (Internal "v2 packed write bounds")
++            val _=CharArray.copyVec {src=text,dst=buffer,di=position}
++          in fill(position+count) end
++    in fill 0 end
++
++    fun packed_text (keys:packed_keys) i =
++      packed_render (packed_length keys i) (packed_cursor keys i)
++
++    fun packed_goal_text (keys:packed_keys) g = let
++      fun lookup goal = Vector.sub(#programs keys,goal)
++      val length=packed_word(lookup g,0)
++    in packed_render length
++      (packed_cursor_start lookup keys (PackedGoal g)) end
++
++    (* Compare spans in 2048-byte logical chunks, independent of span
++       boundaries. Equal chunks incur one debit; a mismatch incurs exactly
++       its inclusive prefix within that chunk, matching range comparison. *)
++    fun packed_compare_streams (left,left_length,right,right_length) = let
++      val left_span=ref("",0,0)
++      val right_span=ref("",0,0)
++      val limit=Int.min(left_length,right_length)
++      fun peek current next = let val (_,_,count)= !current
++        in if count>0 then !current else case next () of
++            NONE => raise CodecFailure (Internal "v2 packed compare size")
++          | SOME span => (current:=span; peek current next)
++        end
++      fun advance current amount = let val (text,start,count)= !current
++        in current:=(text,start+amount,count-amount) end
++      fun chunk amount consumed = if consumed=amount then
++          ((!codec_compare_bytes) amount; NONE)
++        else let
++          val (a,astart,acount)=peek left_span left
++          val (b,bstart,bcount)=peek right_span right
++          val count=Int.min(amount-consumed,Int.min(acount,bcount))
++          val order=Substring.compare
++            (Substring.substring(a,astart,count),
++             Substring.substring(b,bstart,count))
++          fun mismatch j = let
++            val x=String.sub(a,astart+j)
++            val y=String.sub(b,bstart+j)
++          in if x=y then mismatch(j+1) else
++            ((!codec_compare_bytes) (consumed+j+1);
++             SOME(Char.compare(x,y))) end
++        in if order=EQUAL then
++            (advance left_span count; advance right_span count;
++             chunk amount (consumed+count))
++           else mismatch 0 end
++      fun scan position = if position=limit then
++          Int.compare(left_length,right_length)
++        else let val amount=Int.min(2048,limit-position)
++        in case chunk amount 0 of SOME result => result
++          | NONE => scan(position+amount) end
++    in scan 0 end
++
++    fun packed_compare (keys:packed_keys) (i,j) = let
++      val left_length=packed_length keys i
++      val right_length=packed_length keys j
++      val token= #token keys
++    in codec_key_compare
++      (CodecPackedKey(token,i),left_length,
++       CodecPackedKey(token,j),right_length)
++      (fn()=>packed_compare_streams
++        (packed_cursor keys i,left_length,
++         packed_cursor keys j,right_length)) end
++
++    fun packed_compare_text_from lookup (keys:packed_keys) (i,text) = let
++      val left_length=packed_length keys i
++    in codec_key_compare
++      (CodecPackedKey(#token keys,i),left_length,CodecTextKey text,size text)
++      (fn()=>let val pending=ref true
++        fun right () = if !pending then
++            (pending:=false; SOME(text,0,size text)) else NONE
++      in packed_compare_streams
++        (packed_cursor_from lookup keys i,left_length,right,size text)
++      end) end
++
++    fun packed_compare_text (keys:packed_keys) pair =
++      packed_compare_text_from (fn g=>Vector.sub(#programs keys,g)) keys pair
++    fun materializer_with_capture (capture:program_capture) meter
+         ({atoms,types,terms,goals,bindings,documents,descriptors,...}:arena) =
+     let
+       val output_limit = #output captured_identity_limits
+@@ -3626,12 +3980,20 @@ fun native_crc32_try meter (span as {len,...}) =
+          release meter metadata)
+       fun goal_length i = let
+         val {length,metadata,node_count,...} = goal_walk false i
++        val _ = #summary capture
++          {metadata=metadata,node_count=node_count,
++           hypotheses=Vector.length(#hypotheses(Vector.sub(goals,i)))}
+         val _ = finish_goal metadata node_count
+       in length end
+       fun goal_plan render i = let
+         val {length=goal_length,ordered,nodes_size,hyp_size,
+              hypothesis_texts,conclusion_text=conclusion,generation,
+              metadata,node_count} = goal_walk true i
++        val writer = #begin_program capture i
++          {length=goal_length,nodes_size=nodes_size,hyp_size=hyp_size,
++           hypotheses=Vector.length(#hypotheses(Vector.sub(goals,i))),
++           conclusion=valOf(Int.fromString conclusion),
++           node_count=node_count,metadata=metadata}
+         fun assigned offset bound j =
+           Array.sub(local_ids(),offset+reference bound j)
+         fun type_id j = assigned 0 type_count j
+@@ -3639,6 +4001,28 @@ fun native_crc32_try meter (span as {len,...}) =
+         fun number_size n = frame_size (decimal_width n)
+         fun atom_size n = frame_size (size(atom n))
+         fun planned tag fields = IntInf.toInt(frame_size(size tag)+fields)
++        val _ = Option.app (fn {word,...}:program_writer=>
++          Vector.app (fn j=>word(term_id j))
++            (#hypotheses(Vector.sub(goals,i)))) writer
++        fun record expected payload = Option.app
++          (fn {word,...}:program_writer=>let
++            fun header code fields=(word code;word expected;word fields)
++          in case payload of
++              PlannedType(Var n)=>(header 0 1;word n)
++            | PlannedType(Oper(thy,name,args))=>
++                (header 1 (Vector.length args+2);word thy;word name;
++                 Vector.app (word o type_id) args)
++            | PlannedTerm(Free(name,t))=>
++                (header 2 2;word name;word(type_id t))
++            | PlannedTerm(Bound(n,t))=>
++                (header 3 2;word n;word(type_id t))
++            | PlannedTerm(Const(thy,name,t))=>
++                (header 4 3;word thy;word name;word(type_id t))
++            | PlannedTerm(Apply(f,x))=>
++                (header 5 2;word(term_id f);word(term_id x))
++            | PlannedTerm(Abs(t,b))=>
++                (header 6 2;word(type_id t);word(term_id b))
++          end) writer
+         val node_bytes = ref(frame_size(size "nodes"))
+         val emitted = ref 0
+         (* Scalar payloads are private to this one walk. The local-ID map
+@@ -3648,9 +4032,13 @@ fun native_crc32_try meter (span as {len,...}) =
+             Array.sub(local_ids(),at)= !emitted then () else
+               raise CodecFailure (Internal "v2 goal plan epoch")
+           val _ = emitted := !emitted+1
++          fun emit tag expected values =
++            let val result=use tag expected values
++                val _=record expected payload
++            in result end
+         in case payload of
+             PlannedType (Var n) =>
+-              use "v" (planned "v" (atom_size n)) [atom n]
++              emit "v" (planned "v" (atom_size n)) [atom n]
+           | PlannedType (Oper(thy,name,args)) => let
+               val expected = Vector.foldl (fn(child,total)=>
+                 total+number_size(type_id child))
+@@ -3658,20 +4046,20 @@ fun native_crc32_try meter (span as {len,...}) =
+               val thy_text = atom thy
+               val name_text = atom name
+               val values = vector_map (decimal o type_id) args
+-            in use "t" (planned "t" expected)
++            in emit "t" (planned "t" expected)
+               (thy_text::name_text::values) end
+           | PlannedTerm (Free(name,t)) => let
+               val t = type_id t
+               val expected = planned "F" (atom_size name+number_size t)
+               val name_text = atom name
+               val type_text = decimal t
+-            in use "F" expected [name_text,type_text] end
++            in emit "F" expected [name_text,type_text] end
+           | PlannedTerm (Bound(n,t)) => let
+               val t = type_id t
+               val expected = planned "B" (number_size n+number_size t)
+               val index_text = decimal n
+               val type_text = decimal t
+-            in use "B" expected [index_text,type_text] end
++            in emit "B" expected [index_text,type_text] end
+           | PlannedTerm (Const(thy,name,t)) => let
+               val t = type_id t
+               val expected = planned "C"
+@@ -3679,21 +4067,21 @@ fun native_crc32_try meter (span as {len,...}) =
+               val thy_text = atom thy
+               val name_text = atom name
+               val type_text = decimal t
+-            in use "C" expected [thy_text,name_text,type_text] end
++            in emit "C" expected [thy_text,name_text,type_text] end
+           | PlannedTerm (Apply(f,x)) => let
+               val f = term_id f
+               val x = term_id x
+               val expected = planned "A" (number_size f+number_size x)
+               val fun_text = decimal f
+               val arg_text = decimal x
+-            in use "A" expected [fun_text,arg_text] end
++            in emit "A" expected [fun_text,arg_text] end
+           | PlannedTerm (Abs(t,b)) => let
+               val t = type_id t
+               val b = term_id b
+               val expected = planned "L" (number_size t+number_size b)
+               val type_text = decimal t
+               val body_text = decimal b
+-            in use "L" expected [type_text,body_text] end
++            in emit "L" expected [type_text,body_text] end
+         end
+         fun checked_node tag values expected = let
+           val actual = sequence_size tag (map size values)
+@@ -3768,6 +4156,7 @@ fun native_crc32_try meter (span as {len,...}) =
+           val _ = framed conclusion
+           val _ = at goal_length
+         in CharArray.vector buffer end)
++        val _ = Option.app (fn {complete,...}:program_writer=>complete()) writer
+         val _ = finish_goal metadata node_count
+       in {length=goal_length,text=value} end
+       fun goal_size i = memo_length 0 goal_count i
+@@ -3892,6 +4281,8 @@ fun native_crc32_try meter (span as {len,...}) =
+         close=close,storage_fee=128+16*node_count+16*cache_count,
+         planning_peak=fn()=> !planning_peak,
+         node_peak=fn()=> !node_peak}:materialized end
++    fun materializer meter arena =
++      materializer_with_capture no_program_capture meter arena
+     fun vector_list values = Vector.foldr op:: [] values
+     fun check_layout meter
+         ({atoms,types,terms,goals,bindings,documents,descriptors,rows}:arena) =
+@@ -4107,7 +4498,9 @@ fun native_crc32_try meter (span as {len,...}) =
+       fun add n = amount := !amount+4+IntInf.fromInt n
+       val _ = Vector.appi (fn (i,_) => add(binding_size i)) bindings
+       val _ = Vector.appi (fn (i,_) => add(document_size i)) documents
+-    in claim_source meter (!amount) end
++      val characters= !amount-4*IntInf.fromInt
++        (Vector.length bindings+Vector.length documents)
++    in claim_source meter (!amount); characters end
+     (* Control identities have their own legacy count/byte bounds. Compute
+        exact framing lengths before allocating any concatenated control key. *)
+     fun control_preflight meter ({atoms,descriptors,...}:arena) = let
+@@ -4160,9 +4553,9 @@ fun native_crc32_try meter (span as {len,...}) =
+        Bottom-up merge sort retains two integer arrays, then reuses the
+        spare as rank workspace. No strings, hash values or owner IDs serve
+        as evidence of equality. All derivation comparisons remain metered. *)
+-    fun canonical_text_ranks meter count text = let
++    fun canonical_ranks_by meter count order = let
+       fun tick ()=step meter ()
+-      fun compare (i,j)=(tick();codec_string_compare(text i,text j))
++      fun compare (i,j)=(tick();order(i,j))
+       val first=Array.tabulate(count,fn i=>(tick();i))
+       val second=Array.tabulate(count,fn _=>(tick();0))
+       fun copy source target lo hi at=if lo=hi then () else
+@@ -4199,15 +4592,33 @@ fun native_crc32_try meter (span as {len,...}) =
+       in assign (position+1) (SOME i) next end
+       val _=assign 0 NONE 0
+     in Vector.tabulate(count,fn i=>(tick();Array.sub(workspace,i))) end
++    fun canonical_text_ranks meter count text =
++      canonical_ranks_by meter count
++        (fn(i,j)=>codec_string_compare(text i,text j))
+     fun canonical_ranks meter (arena:arena) (view:materialized) = let
+       val {bindings,documents,...}=arena
+       val nd=Vector.length documents
+       fun text i=if i<nd then #document view i else #binding view (i-nd)
+     in canonical_text_ranks meter (nd+Vector.length bindings) text end
++    (* All complete values are already virtually output-charged. Fallback
++       getters render from immutable programs, never refill old text caches.
++       Only validation/nodes/close remain transient materializer operations. *)
++    fun packed_materialized (keys:packed_keys) (view:materialized)
++        : materialized = let val nd=Vector.length(#documents keys)
++    in {goal=packed_goal_text keys,
++        binding=fn i=>packed_text keys (nd+i),document=packed_text keys,
++        goal_size= #goal_size view,binding_size= #binding_size view,
++        document_size= #document_size view,nodes= #nodes view,
++        release_nodes= #release_nodes view,validate_goal= #validate_goal view,
++        validate_binding= #validate_binding view,
++        validate_document= #validate_document view,close= #close view,
++        storage_fee= #storage_fee view,planning_peak= #planning_peak view,
++        node_peak= #node_peak view} end
+     local
+       datatype prepared = Prepared of
+         {arena:arena,view:materialized,legacy_size:int,payload:int,meter:meter,
+-         compact:checked_mode option}
++         compact:checked_mode option,packed:packed_keys option,
++         packed_transient:int,packed_fact_copy:int}
+       (* All size traversals have already happened. These summaries are
+          exact maxima from that pass, not a guessed workload cutoff. *)
+       fun compact_room meter arena (view:materialized) = let
+@@ -4232,22 +4643,99 @@ fun native_crc32_try meter (span as {len,...}) =
+         val future=IntInf.max(validating+sorting,rows+validating)
+         val Meter {scratch,...}=meter
+       in factory+future<=IntInf.fromInt(scratch_limit- !scratch) end
++      val packed_cursor_charge=16384
++      val packed_fixed_charge=1024
++      fun packed_index_charge ({goals,...}:arena) =
++        32+8*Vector.length goals
++      fun packed_fact_charge ({bindings,...}:arena) =
++        32+8*Vector.length bindings
++      (* Completed byte programs replace the required canonical key values.
++         All directories, writer copies, cursors and seal copies keep their
++         ordinary metadata/scratch charges. Denial changes no row effects. *)
++      fun packed_room meter (arena:arena) (view:materialized)
++          total maximum characters = let
++        val {types,terms,goals,bindings,documents,atoms,descriptors,...}=arena
++        val count=Vector.length bindings+Vector.length documents
++        val index=IntInf.fromInt(packed_index_charge arena)
++        val facts=IntInf.fromInt(packed_fact_charge arena)
++        val fixed=IntInf.fromInt packed_fixed_charge
++        val lengths=IntInf.fromInt(checked_text_charge arena)
++        val retained=total+index+lengths+fixed
++        val operators=Vector.foldl(fn(Var _,n)=>n | (Oper _,n)=>n+1) 0 types
++        val factory=8192+lengths+
++          IntInf.fromInt(checked_rank_charge arena)
++        val sorting=IntInf.fromInt(checked_sort_charge arena)
++        val controls=32+8*IntInf.fromInt(Vector.length atoms)
++        val validating=controls+IntInf.fromInt(#planning_peak view ())
++        val rows=32+256*IntInf.fromInt count+controls+
++          32+8*IntInf.fromInt(Vector.length descriptors)+4096+
++          224*IntInf.fromInt operators+224+
++          64*IntInf.fromInt(#node_peak view ())+
++          32+128*IntInf.fromInt(#observations limits)
++        val extra=2*index+facts+fixed+IntInf.fromInt packed_cursor_charge
++        val future=IntInf.max(validating+sorting+2*maximum,
++          rows+validating)
++        val Meter {scratch,...}=meter
++      in retained<=characters andalso
++        factory+extra+future<=IntInf.fromInt(scratch_limit- !scratch) end
++      fun packed_key_lengths ({bindings,documents,...}:arena)
++          (view:materialized) = let val nd=Vector.length documents
++        in Vector.tabulate(nd+Vector.length bindings,fn i=>
++          if i<nd then #document_size view i else #binding_size view (i-nd)) end
++      fun packed_recipes programs lengths token
++          ({atoms,descriptors,bindings,documents,...}:arena) : packed_keys =
++        {programs=programs,atoms=atoms,descriptors=descriptors,
++         bindings=bindings,documents=documents,lengths=lengths,token=token}
++      fun logical_size_packed meter (arena:arena) (view:materialized)
++          keys lookup = let
++        val nd=Vector.length(#documents arena)
++        fun index (true,i)=i | index(false,i)=nd+i
++        fun validate (true,i)= #validate_document view i
++          | validate(false,i)= #validate_binding view i
++      in logical_size_by meter arena (packed_length keys o index)
++        (fn(key,text)=>packed_compare_text_from lookup keys(index key,text))
++        validate end
+     in
++      (* This controller exists during the first length preflight, before
++         packed admission. Its fee is separate from the published owner's
++         fixed allowance and stays in the successful final decoder baseline.
++         A failed callee unwinds every capture before its one refund. *)
++      fun with_program_controller meter action = let
++        val owned=ref false
++        val result=Exn.capture (fn()=>Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn original=>
++            (reserve meter 1024;owned:=true;
++             Thread_Attributes.with_attributes original
++               (fn _=>action())))) ()
++        fun close ()=Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>if not(!owned) then () else
++            (owned:=false;release meter 1024))
++      in case result of Exn.Res value=>value
++        | Exn.Exn error=>
++            (ignore(Exn.capture close ());Exn.reraise error) end
+       fun prepare_with compact_allowed meter arena = let
+         val _ = check_layout meter arena
+         val _ = control_preflight meter arena
+-        val view = materializer meter arena
++      in with_program_controller meter (fn()=>let
++        val builder=new_program_builder meter (Vector.length(#goals arena))
++        val view = materializer_with_capture (#capture builder) meter arena
+         val payload = payload_preflight meter arena view
+         val _ = claim_payload meter payload
+-        val _ = source_preflight meter arena view
++        val characters = source_preflight meter arena view
+       in Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+         (fn original=>let
+-        (* The successful constructor handle is installed in this masked
+-           scope before validation restores caller attributes. All failure
+-           paths unwind the validation callee before returning its fees. *)
++        val use_packed=compact_allowed andalso
++          compact_room meter arena view andalso
++          packed_room meter arena view (#total builder ())
++            (#maximum builder ()) characters
++        val index_charge=if use_packed then packed_index_charge arena else 0
++        val fact_charge=if use_packed then packed_fact_charge arena else 0
++        val transient=if use_packed then packed_cursor_charge else 0
++        val extra=2*index_charge+fact_charge+transient+
++          (if use_packed then packed_fixed_charge else 0)
+         val sorting_charge=checked_sort_charge arena
+         val factory_charge=8192+checked_text_charge arena+
+-          checked_rank_charge arena+sorting_charge
++          checked_rank_charge arena+sorting_charge+extra
+         val compact = if not compact_allowed orelse
+             not(compact_room meter arena view) then NONE
+           else if not(optional_cells meter (factory_charge-32) 1) then NONE
+@@ -4259,25 +4747,46 @@ fun native_crc32_try meter (span as {len,...}) =
+                 (release meter factory_charge;Exn.reraise error) end
+         val outcome=Exn.capture (fn()=>
+           Thread_Attributes.with_attributes original (fn _=>let
+-          val size = logical_size meter arena view
++          val token=ref ()
++          val keys=if use_packed andalso Option.isSome compact then
++              (#enable builder ();
++               SOME(packed_recipes (Vector.fromList [])
++                 (packed_key_lengths arena view) token arena))
++            else NONE
++          val size = case keys of NONE=>logical_size meter arena view
++            | SOME keys=>logical_size_packed meter arena view
++                keys (#lookup builder)
++          val packed=Option.map(fn keys=>let
++              val programs= #freeze builder ()
++              val immutable=packed_recipes programs (#lengths keys) token arena
++              val _=Thread_Attributes.with_attributes
++                Thread_Attributes.no_interrupts (fn _=>
++                  (release meter index_charge;
++                   case compact of NONE=>() | SOME(CheckedTextMode{charge,...})=>
++                     charge:= !charge-index_charge))
++            in immutable end) keys
+           val _=Option.app (fn CheckedTextMode {charge,ranks,...}=>let
+-            val values=canonical_ranks meter arena view
++            val values=case packed of NONE=>canonical_ranks meter arena view
++              | SOME keys=>canonical_ranks_by meter
++                  (Vector.length(#lengths keys)) (packed_compare keys)
+           in Thread_Attributes.with_attributes
+             Thread_Attributes.no_interrupts (fn _=>
+               (ranks:=SOME values;release meter sorting_charge;
+                charge:= !charge-sorting_charge)) end) compact
+-          (* Every comparison used the actual canonical string. Keep the
+-             materializer through checked rows; its cache supplies the
+-             owner's final immutable identities without another debit. *)
++          val view=case packed of NONE=>view
++            | SOME keys=>packed_materialized keys view
+         in Prepared {arena=arena,view=view,legacy_size=size,
+-          payload=payload,meter=meter,compact=compact} end)) ()
++          payload=payload,meter=meter,compact=compact,packed=packed,
++          packed_transient=if Option.isSome packed then transient else 0,
++          packed_fact_copy=if Option.isSome packed then fact_charge else 0} end)) ()
+       in case outcome of Exn.Res value=>value
+         | Exn.Exn error=>
+-            (Option.app (fn mode=>
++            (#close builder ();
++             Option.app (fn mode=>
+                ignore(Exn.capture (close_checked meter) mode)) compact;
+              ignore(Exn.capture (#close view) ());
+              Exn.reraise error)
+-      end) end
++      end) end) end
+       fun prepare meter arena=prepare_with false meter arena
+       fun with_prepared (Prepared value) f = f value
+     end
+@@ -4762,11 +5271,36 @@ fun native_crc32_try meter (span as {len,...}) =
+     new_v2_certificates_source
+       (Standalone {current=current,context=ctx}) prepared
+ 
+-  (* Canonical strings are the immutable semantic keys. The owner keeps
+-     receipt metadata alongside those values, without retaining the renderer
+-     or its type/term arena after checked-row validation. *)
+-  fun checked_identity_owner meter ctx current ranks
+-      (arena:V2Syntax.arena) (view:V2Syntax.materialized) = let
++  (* The published workspace owns scalar accounting only. It is seeded
++     after all decoder callees unwind; no meter, eviction callback or scratch
++     array escapes through its reserve/release methods. *)
++  fun new_identity_workspace () = let
++    val lock=Lock.new "hhLearnDelta.checked-workspace"
++    val occupancy=ref (NONE : (int * int) option)
++    fun seal (used,peak)=Lock.synchronized lock (fn()=>
++      if used<0 orelse used>V2Syntax.scratch_limit orelse peak<used orelse
++         Option.isSome(!occupancy) then
++        raise CodecFailure (Internal "checked workspace seal")
++      else occupancy:=SOME(used,peak))
++    fun reserve amount=Lock.synchronized lock (fn()=>
++      case !occupancy of NONE=>
++          raise CodecFailure (Internal "unsealed checked workspace")
++        | SOME(used,peak)=>if amount<0 orelse
++            amount>V2Syntax.scratch_limit-used then false
++          else (occupancy:=SOME(used+amount,Int.max(peak,used+amount));true))
++    fun release amount=Lock.synchronized lock (fn()=>
++      case !occupancy of NONE=>
++          raise CodecFailure (Internal "unsealed checked workspace")
++        | SOME(used,peak)=>if amount<0 orelse amount>used then
++            raise CodecFailure (Internal "checked workspace release")
++          else occupancy:=SOME(used-amount,peak))
++  in {seal=seal,reserve=reserve,release=release} end
++
++  (* Packed identity data is immutable and complete before publication.
++     Text denial keeps the original eager key values. Neither branch stores
++     the materializer, metered arena getter or decoder workspace. *)
++  fun checked_identity_owner ctx current ranks
++      packed (arena:V2Syntax.arena) (view:V2Syntax.materialized) = let
+     val {atoms,bindings,documents,descriptors,...}=arena
+     val nd=Vector.length documents
+     val nb=Vector.length bindings
+@@ -4780,19 +5314,35 @@ fun native_crc32_try meter (span as {len,...}) =
+       raise CodecFailure (Internal "checked identity descriptor")
+     val scope=ref ()
+     val keys=ref(NONE : identity vector option)
+-    val facts=Array.array(nb,NONE : fact option)
+-    val workspace_lock=Lock.new "hhLearnDelta.checked-workspace"
++    val facts=ref(SOME(Array.array(nb,NONE : fact option)))
++    val sealed_facts=ref(NONE : fact option vector option)
++    val workspace=new_identity_workspace ()
+     fun key i=case !keys of SOME values=>Vector.sub(values,i)
+       | NONE=>raise CodecFailure (Internal "unpublished checked keys")
+     (* The compact factory prepays this pointer vector separately from the
+        row peak. Adopt complete cache hits already rendered and admitted
+        under the existing cumulative output/expanded-byte policy. Only the
+        immutable final strings, not the renderer or its caches, escape. *)
+-    val texts=Vector.tabulate(nd+nb,fn i=>if i<nd then #document view i
+-      else #binding view (i-nd))
+-    fun text i=Vector.sub(texts,i)
++    val (length,text,compare_text)=case packed of
++        SOME keys=>(V2Syntax.packed_length keys,V2Syntax.packed_text keys,
++          V2Syntax.packed_compare_text keys)
++      | NONE=>let
++          val texts=Vector.tabulate(nd+nb,fn i=>if i<nd then #document view i
++            else #binding view (i-nd))
++          fun text i=Vector.sub(texts,i)
++        in (size o text,text,fn(i,s)=>codec_string_compare(text i,s)) end
++    fun fact_at i=case !sealed_facts of SOME values=>Vector.sub(values,i)
++      | NONE=>(case !facts of SOME values=>Array.sub(values,i)
++          | NONE=>raise CodecFailure (Internal "closed checked facts"))
++    fun seal_bindings ()=case packed of NONE=>() | SOME _=>let
++      fun copy ()=case !facts of SOME values=>
++          Vector.tabulate(nb,fn i=>Array.sub(values,i))
++        | NONE=>raise CodecFailure (Internal "sealed checked facts")
++      val values=copy ()
++    in Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn _=>(sealed_facts:=SOME values;facts:=NONE)) end
+     fun binding i=if i<nd orelse i>=nd+nb then NONE else
+-      case Array.sub(facts,i-nd) of NONE=>NONE | SOME fact=>let
++      case fact_at(i-nd) of NONE=>NONE | SOME fact=>let
+         val {name,...}=Vector.sub(bindings,i-nd)
+       in SOME {name=Vector.sub(atoms,name),theorem= #theorem fact,
+                pure= #pure fact} end
+@@ -4810,22 +5360,16 @@ fun native_crc32_try meter (span as {len,...}) =
+     fun saved i=if i<0 orelse i>=nd then NONE else let
+       val {subject,raw,...}=Vector.sub(documents,i)
+     in case subject of V2Syntax.Anonymous _=>NONE
+-      | V2Syntax.Saved b=>if Option.isSome(Array.sub(facts,b)) then
++      | V2Syntax.Saved b=>if Option.isSome(fact_at b) then
+           SOME {subject=key(nd+b),raw_features=raw_list raw}
+         else NONE end
+-    fun reserve amount=Lock.synchronized workspace_lock (fn()=>let
+-      val V2Syntax.Meter {scratch,peak,...}=meter
+-    in if amount<0 orelse amount>V2Syntax.scratch_limit- !scratch then false
+-      else (scratch:= !scratch+amount;peak:=Int.max(!peak,!scratch);true) end)
+-    fun release amount=Lock.synchronized workspace_lock
+-      (fn()=>V2Syntax.release meter amount)
+     val owner=IdentityOwner {context=ctx,token=scope,
+-      length=size o text,text=text,
++      length=length,text=text,
+       compare=fn(i,j)=>((!codec_compare_steps) ();
+         Int.compare(Vector.sub(ranks,i),Vector.sub(ranks,j))),
+-      compare_text=fn(i,s)=>codec_string_compare(text i,s),
++      compare_text=compare_text,
+       binding=binding,saved=saved,current=current,
+-      reserve=reserve,release=release}
++      reserve= #reserve workspace,release= #release workspace}
+     val _=keys:=SOME(Vector.tabulate(nd+nb,fn i=>CheckedIdentity(owner,i)))
+     fun remember (CheckedBindingReceipt {owner=issued,descriptor,binding=i,
+         goal,name,fact,context,...})=let
+@@ -4834,8 +5378,11 @@ fun native_crc32_try meter (span as {len,...}) =
+           PolyML.pointerEq(context,ctx) andalso descriptor=d andalso
+           goal=g andalso codec_string_compare(name,Vector.sub(atoms,n))=EQUAL
+         then () else raise CodecFailure (Internal "checked receipt owner")
+-    in Array.update(facts,i,SOME fact) end
+-  in {key=key,remember=remember,scope=scope,owner=owner} end
++      val values=case !facts of SOME values=>values | NONE=>
++        raise CodecFailure (Internal "sealed checked receipt")
++    in Array.update(values,i,SOME fact) end
++  in {key=key,remember=remember,scope=scope,owner=owner,
++      seal_bindings=seal_bindings,seal_quota= #seal workspace} end
+ 
+   type 'a encoding_table = {length:int,sub:int -> 'a}
+   type encoding_atom = {text:string,original:int}
+@@ -6201,8 +6748,11 @@ fun native_crc32_try meter (span as {len,...}) =
+     val ctx = validation_context source
+     val current = validation_current source
+   in V2Syntax.with_prepared prepared
+-      (fn {arena,view,meter,legacy_size,compact,...} => let
++      (fn {arena,view,meter,legacy_size,compact,packed,
++           packed_transient,packed_fact_copy,...} => let
+       val row_owned=ref 0
++      val owner_seal=ref(NONE :
++        {bindings:unit -> unit,quota:int * int -> unit} option)
+       fun row_cells count bytes=case compact of NONE=>
+           V2Syntax.cells meter count bytes
+         | SOME _=>Thread_Attributes.with_attributes
+@@ -6248,9 +6798,11 @@ fun native_crc32_try meter (span as {len,...}) =
+       val proofs = new_v2_certificates_source source prepared
+       val feature_hash = new_atom_hash_memo meter atoms
+       val compact_owner=Option.map
+-        (fn mode=>checked_identity_owner meter ctx (#current proofs)
+-          (V2Syntax.checked_ranks mode) arena view)
++        (fn mode=>checked_identity_owner ctx (#current proofs)
++          (V2Syntax.checked_ranks mode) packed arena view)
+         compact
++      val _=Option.app (fn owner=>owner_seal:=SOME
++        {bindings= #seal_bindings owner,quota= #seal_quota owner}) compact_owner
+       fun binding_key i=case compact_owner of NONE=>
+           identity_from_text(#binding view i)
+         | SOME owner=> #key owner (nd+i)
+@@ -6541,7 +7093,28 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _=ignore(Exn.capture (V2Syntax.release meter) (!row_owned))
+               val _=row_owned:=0
+             in () end)
+-    in case outcome of Exn.Res loaded=>loaded
++      (* No view workspace operation is public until this returns. Seed
++         its independent quota from the exact final successful occupancy,
++         after validation/replay helpers unwind and only dead fees refund. *)
++      fun seal_owner loaded = let
++        val _=Option.app (fn {bindings,...}=>bindings()) (!owner_seal)
++        val _=Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>let
++            val refund=packed_transient+packed_fact_copy
++            val _=if refund=0 then () else
++              (V2Syntax.release meter refund;
++               case compact of NONE=>raise CodecFailure
++                   (Internal "packed owner receipt")
++                 | SOME(V2Syntax.CheckedTextMode{charge,...})=>
++                     charge:= !charge-refund)
++            val V2Syntax.Meter{scratch,peak,...}=meter
++            val _=Option.app (fn {quota,...}=>quota(!scratch,!peak))
++              (!owner_seal)
++          in owner_seal:=NONE end)
++      in loaded end
++      val final=case outcome of Exn.Res loaded=>Exn.capture seal_owner loaded
++        | Exn.Exn error=>Exn.Exn error
++    in case final of Exn.Res loaded=>loaded
+       | Exn.Exn error=>(discard();Exn.reraise error) end) end
+ 
+   fun decode_v2_owner certify current ctx prepared =

@@ -24,8 +24,10 @@
   source repair is required before another epoch. Monotone MePo repair
   `e92ad20fda` (58 checks) and NB sharing `d24786f53c` (1105 checks) are
   reviewed; their worktrees removed. Cell hints `dc27990621` reviewed
-  (438+4 checks), worktree removed. Packed identities are testing and under
-  independent semantic/accounting review, with unchanged limits/fallback.
+  (438+4 checks) and packed owner `6521b32b96` (440+4) are reviewed;
+  worktrees removed. Combined codec445/direct10/namespace26/setup51 pass.
+  Normal016 import-refresh fails at a stale ancestor inventory guard; a
+  bounded diagnostic is preparing. All limits and checks remain unchanged.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

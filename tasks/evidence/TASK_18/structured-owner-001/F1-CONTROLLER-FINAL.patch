@@ -1,0 +1,125 @@
+diff --git a/src/holyhammer/delta-codec-test/checked-identity-inject.py b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+index c8a49d31d0..3e52cac5bb 100644
+--- a/src/holyhammer/delta-codec-test/checked-identity-inject.py
++++ b/src/holyhammer/delta-codec-test/checked-identity-inject.py
+@@ -28,6 +28,9 @@ val test_identity_report = ref
+             '''    fun packed_text (keys:packed_keys) i =
+       ((!test_identity_probe) "packed-text";
+        packed_render (packed_length keys i) (packed_cursor keys i))''')
++    replace('(owned:=false;release meter 1024)',
++            '(owned:=false;release meter 1024;'
++            '(!test_identity_probe) "controller-refunded")')
+     replace('val use_packed=compact_allowed andalso',
+             'val use_packed=compact_allowed andalso !test_packed_enabled andalso')
+     replace('              (#enable builder ();',
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index e58ff7e390..30771eb54a 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -1419,6 +1419,7 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_atom_hash_abort : (unit -> 'a) -> bool * 'a
+   val test_compact_terms : string -> string -> bool
+   val test_packed_mode : bool -> (unit -> 'a) -> 'a
++  val test_packed_controller : unit -> bool
+   val test_packed_workspace : unit -> bool
+   val test_packed_programs : string -> bool
+   val test_compact_materializer : string -> bool
+@@ -4889,6 +4890,46 @@ fun test_packed_mode enabled action = let
+   val result=Exn.capture action ()
+   val _=test_packed_enabled:=old
+ in Exn.release result end
++fun test_packed_controller () = let
++  fun one room kind = let
++    val meter as Codec.V2Syntax.Meter {scratch,...}=Codec.V2Syntax.new_meter()
++    val initial=Codec.V2Syntax.scratch_limit-room
++    val _=Codec.V2Syntax.reserve meter initial
++    val entered=ref false
++    val live=ref false
++    val saved_probe= !test_identity_probe
++    val _=if kind=4 then test_identity_probe:=(fn event=>
++      if event="controller-refunded" then Thread.interrupt(Thread.self())
++      else ()) else ()
++    val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++      Thread_Attributes.private_interrupts (fn _=>
++        Codec.V2Syntax.with_program_controller meter (fn()=>
++          (entered:=true;live:=true;
++           let val outcome=Exn.capture(fn()=>
++             if kind=0 then () else if kind=1 orelse kind=4 then
++               raise Fail "controller"
++             else if kind=2 then raise Interrupt
++             else Thread.interrupt(Thread.self()))()
++               val _=live:=false
++           in Exn.release outcome end))))()
++    val _=test_identity_probe:=saved_probe
++    val expected=if room<1024 then
++        (case result of Exn.Exn(CodecFailure(Resource "v2 scratch"))=>true
++          | _=>false) andalso not(!entered) andalso !scratch=initial
++      else if kind=0 then
++        (case result of Exn.Res _=>true | _=>false) andalso
++          !scratch=initial+1024
++      else (case result of Exn.Exn(Fail "controller")=>kind=1 orelse kind=4
++          | Exn.Exn Interrupt=>kind>1 | _=>false) andalso !scratch=initial
++  in print("controller diag room="^Int.toString room^
++       " kind="^Int.toString kind^" entered="^Bool.toString(!entered)^
++       " live="^Bool.toString(!live)^" initial="^Int.toString initial^
++       " final="^Int.toString(!scratch)^" expected="^
++       Bool.toString expected^" result="^
++       (case result of Exn.Res _=>"returned"
++         | Exn.Exn error=>General.exnMessage error)^"\n");
++     expected andalso not(!live) end
++in one 1023 0 andalso List.all(one 1024) [0,1,2,3,4] end
+ fun test_packed_workspace () = let
+   val workspace=Codec.new_identity_workspace()
+   val unsealed=case Exn.capture (#reserve workspace) 1 of
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 7462818048..ad5249da4d 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5634,4 +5634,6 @@ val _=check "packed attachment: public indexed counts/ranks avoid text rendering
+   in !packed andalso !forced=0 andalso counts oracle andalso counts replay
+     andalso List.all(fn q=>rank model q=rank oracle q andalso
+       rank model q=rank replay q) queries end)
++val _=check "packed controller: exact early bound and fault/IRQ unwind"
++  (D.test_packed_controller())
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index bc589a4725..ecb52b5267 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -4696,9 +4696,27 @@ fun native_crc32_try meter (span as {len,...}) =
+         (fn(key,text)=>packed_compare_text_from lookup keys(index key,text))
+         validate end
+     in
++      (* This controller exists during the first length preflight, before
++         packed admission. Its fee is separate from the published owner's
++         fixed allowance and stays in the successful final decoder baseline.
++         A failed callee unwinds every capture before its one refund. *)
++      fun with_program_controller meter action = let
++        val owned=ref false
++        val result=Exn.capture (fn()=>Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn original=>
++            (reserve meter 1024;owned:=true;
++             Thread_Attributes.with_attributes original
++               (fn _=>action())))) ()
++        fun close ()=Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>if not(!owned) then () else
++            (owned:=false;release meter 1024))
++      in case result of Exn.Res value=>value
++        | Exn.Exn error=>
++            (ignore(Exn.capture close ());Exn.reraise error) end
+       fun prepare_with compact_allowed meter arena = let
+         val _ = check_layout meter arena
+         val _ = control_preflight meter arena
++      in with_program_controller meter (fn()=>let
+         val builder=new_program_builder meter (Vector.length(#goals arena))
+         val view = materializer_with_capture (#capture builder) meter arena
+         val payload = payload_preflight meter arena view
+@@ -4768,7 +4786,7 @@ fun native_crc32_try meter (span as {len,...}) =
+                ignore(Exn.capture (close_checked meter) mode)) compact;
+              ignore(Exn.capture (#close view) ());
+              Exn.reraise error)
+-      end) end
++      end) end) end
+       fun prepare meter arena=prepare_with false meter arena
+       fun with_prepared (Prepared value) f = f value
+     end

@@ -1,0 +1,28 @@
+{
+  "A_revision": "6521b32b962f1c0b4a967b7e1ebcb50115ad4a23",
+  "base": "e7d7ccd2d32dde1fe8c527b648f00f6fe1584f8c",
+  "stage": "/tmp/hh-captured-setup.zeEk2Kso",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-workspace-reader/src/holyhammer/captured-setup-test/run.sh": "5274c687c91c26f822d71ead4c87be56923a2334be149e94fbe5af0422fe7477",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-workspace-reader/src/holyhammer/captured-setup-test/selftest.sml": "d2f3f99e1c50954bd090fbde7182d59ba02d518ff5bcc5f4cec687f339c7b668",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-workspace-reader/src/holyhammer/hhLearnDelta.sml": "74748fc4316e87f88d1303454c9bbbaba952f3d3126e964fc72fc942adc21fd5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-captured-workspace-reader/.agent-files/captured-workspace-reader-001/execute.sh": "b3a9fbc1344b781738a49f5b9e426be1851719e579532e2205bb843eed37c927",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhMonotonic.so": "3c0ae773ddd72c7da0936cfd4eb959e9e1e3516649e314ee511c7c53dfb39326",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhNBData.sig": "e328d45ed764ae161eebc7b5cf44835e87617a3d35d5964209bccac28dc1fdd1",
+    "/tmp/hh-captured-setup.zeEk2Kso/CapturedSetupFeature.sml": "1aba6d467b91fe6dba29b6e219d6c31ebc846b02696d25532eacbb6a616bf802",
+    "/tmp/hh-captured-setup.zeEk2Kso/CapturedSetupAuthority.sig": "30e323a843d050808397696481d5650839c2bb6668b23bff8608a83a2e0adae2",
+    "/tmp/hh-captured-setup.zeEk2Kso/selftest.sml": "40e530e50aa3c439b89e945db35613fc038e1908e8e0c738907343bf0db94fcc",
+    "/tmp/hh-captured-setup.zeEk2Kso/CapturedSetupFeature.sig": "a12e0b5f9d1f0c9acb3ccb44d0438935f2ddcca5ec5f15a373c01c47c255bb18",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhLearnDelta.sml": "71ed2d6626505910f74267fef65f810dc0216e996bfb99a854f3cb0fb534fe23",
+    "/tmp/hh-captured-setup.zeEk2Kso/Holmakefile": "fa3b5535f8db9cb80839ecdec998a1ce2d9529fb6c251852876f915fe4fb0fd8",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhLearnDelta.sig": "f2cc79e063054f8a7c90cc7e73559813b9caa4683ec6ad7944c8278039e006ed",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhNBData.sml": "4c1173b789d0d9b54ef7798de9eb9c51edef9606a543b99cfed211077eac1aa5",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhNB.sig": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9",
+    "/tmp/hh-captured-setup.zeEk2Kso/CapturedSetupAuthority.sml": "645b7f8ef48a9ad4d2ffee17e09af0ade383d1451eac76aaa9476e86dcfdd31f",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhNBDataReference.sml": "251643a7cae03baeefa07b260199f66deb254a87b9d59f0e7d51b03bd7c4f492",
+    "/tmp/hh-captured-setup.zeEk2Kso/hhNB.sml": "65bfefe1e2600b46bc3c13de4504881065be6f68913599289a351f4ea7f02704"
+  },
+  "expected_assertions": 51,
+  "scope": "Only captured setup; unchanged product/assertions, staged-only sealed quota reader. No codec/direct/namespace/object rerun."
+}

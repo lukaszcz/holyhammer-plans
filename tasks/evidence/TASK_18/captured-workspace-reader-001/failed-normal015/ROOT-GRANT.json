@@ -1,0 +1,21 @@
+{
+  "authority": "Root merge SOURCE-CLEAR/no findings; all five serial phases granted now, stop first real failure, no further gate.",
+  "instruction_sender": "/root",
+  "merge_review": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/structured-owner-001/MERGE-REVIEW.md",
+    "bytes": 3664,
+    "sha256": "e86c49711fe62b52b1c08bb8d1d4216db3587c8e431a9997f2978ad991e35aee"
+  },
+  "performance_grant": false,
+  "phase_order": [
+    "affected-objects",
+    "affected-checks",
+    "learning-heap",
+    "documented-repl",
+    "public-restart"
+  ],
+  "recorded_by": "/root/next_diagnostic",
+  "source_revision": "6521b32b962f1c0b4a967b7e1ebcb50115ad4a23",
+  "source_sha256": "6ed4dbf98450d2e3b30bd2ce2b7e632c672d6929c7568ed637f74b33d01d8e84",
+  "status": "GRANTED"
+}

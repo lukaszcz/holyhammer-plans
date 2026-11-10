@@ -1,0 +1,9 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 4 directories
+/tmp/hh-captured-setup.MRE6A1lS/hhLearnDelta.sml:5384: error: Value or constructor (meter) has not been declared Found near meter
+error in quse /tmp/hh-captured-setup.MRE6A1lS/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-captured-setup.MRE6A1lS/hhLearnDelta : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

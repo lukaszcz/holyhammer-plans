@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "commit": "97d27c0a3d07cd06ca28446727829f9035851719",
+  "parent": "4ba39dd4a247372806477be263527bfb84756360",
+  "branch": "codex/task18-structured-owner",
+  "runtime_commit": "dc27990621cefe9bedd7808bb11ffbf44b4dd6cf",
+  "command": "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle timeout 300 sh /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-owner/.agent-files/structured-owner-001/run-004.sh",
+  "working_directory": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-structured-owner",
+  "retained_stage": "/tmp/hh-delta-codec-test.DeR20o0n",
+  "primitive_exit": 0,
+  "main_assertions": 439,
+  "existing_assertions": 433,
+  "new_assertions": 6,
+  "child_primitive_exits": {
+    "crc-save.exit": 0,
+    "crc-restart.exit": 0
+  },
+  "child_assertions": 4,
+  "source_dependency_readback": "all8exact; A unchanged",
+  "new_coverage": [
+    "all seven goal opcodes and exact goal/binding/document bytes against unchanged default materializer",
+    "exact canonical rank order, prefix/binary comparisons and logical-size oracle",
+    "packed admission on three ADD1 aliases; retained dominance denial on tiny input; eager result parity",
+    "nine compiler/directory/fact/quota positions times Fault/synchronous IRQ/queued IRQ:27 cuts, exact refund and clean retry",
+    "independent unsealed/sealed quota exact capacity and repeat reserve/release",
+    "single-context public hhNBData indexed attachment counts/ranks against independent ordinary/replay models; fail on any packed text rendering",
+    "existing saved/restart child now requires packed admission and exact pure key/retained bytes after child reload and context invalidation"
+  ],
+  "history": {
+    "001": "staged private sentinel cache type failed before runtime; CRC childexit1 retained; outer exit recording used read-only zsh status variable",
+    "002": "complete product compiled;433 existing main+four child assertions PASS; two new checks outside local scope compilefailed",
+    "003": "433 existing+two new exact oracles PASS and packedchildren PASS, then incorrect two-alias packed expectation failed",
+    "003_diagnostic": "retained child heap: names2 chosen1 packedfalse coldtrue; names3 chosen1 packedtrue coldtrue; fixture corrected without product/admission change",
+    "004": "complete corrected439main+4child PASS"
+  },
+  "performance_claim": "none; no engineering/profile/native qualification run",
+  "files": {
+    "repair.patch": {
+      "bytes": 73403,
+      "sha256": "3258dde8b204fefecfc5b62b4e6a4b413de0122062856c5691c05a9979cf8a5d"
+    },
+    "DESIGN.md": {
+      "bytes": 5815,
+      "sha256": "80146f1736edf96874a900fc5e13604c0bbe1bca2b9521b64a6f267f962ca6c3"
+    },
+    "frozen-004.json": {
+      "bytes": 1335,
+      "sha256": "bb64ff0a620dc9e043f66a0ab551954f759f82de37bc970e93122728a7a1110a"
+    },
+    "run-004.log": {
+      "bytes": 42013,
+      "sha256": "ec713a77ce903c4311f2608d950481dbad9135b0096b51bdcaa521a6e4bbc9e2"
+    },
+    "run-004.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "run-004.sh": {
+      "bytes": 244815,
+      "sha256": "849d7732ae1cf1cbc109667e281487dce855431906d12686bc07ce77aaa4af51"
+    },
+    "crc-save.log": {
+      "bytes": 845,
+      "sha256": "fd479b227a13e2404d2acddb09fa6377bc26c8fc2d1423848def6ae2165ba68e"
+    },
+    "crc-restart.log": {
+      "bytes": 703,
+      "sha256": "28f7cd9ac9b6486070c7267dd433de4451925340a44913ea64ff96249b9c4f5d"
+    },
+    "crc-save.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "crc-restart.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "style-dir.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "style-dir.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  }
+}

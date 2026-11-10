@@ -1,0 +1,39 @@
+{
+  "status": "INCOMPLETE",
+  "source_revision": "6521b32b962f1c0b4a967b7e1ebcb50115ad4a23",
+  "actual_primitive_exits": {
+    "affected-objects": 0,
+    "affected-checks": 1
+  },
+  "focused_current_counts": {
+    "codec": {
+      "exit": 0,
+      "checks": 445
+    },
+    "delta-integration": {
+      "exit": 0,
+      "checks": 10
+    },
+    "namespace": {
+      "exit": 0,
+      "checks": 26
+    },
+    "captured-setup": {
+      "exit": 1,
+      "checks": 0
+    }
+  },
+  "unstarted": [
+    "learning-heap",
+    "documented-repl",
+    "public-restart"
+  ],
+  "result": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-015/RESULT.json",
+    "sha256": "431f23f5c04d1e5e212011efa1d19b96e6031bdca2fe451f82d7508e5f43af3f",
+    "bytes": 20211
+  },
+  "native_lane": "RELEASED",
+  "no_whole_workflow_or_setup_pass_claim": true,
+  "failure": "captured-setup compilation: staged checked_identity_owner meter undeclared; private injector stale after scalar-workspace refactor. No captured-setup runtime assertion reached."
+}
