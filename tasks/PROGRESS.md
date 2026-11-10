@@ -17,10 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed source `e3670b550a`; M007 passes
-  165 events/160 rankings/fullM, restore11.033s remains insufficient. Latest
-  full epoch011 stays valid FAIL470/512 latency,66/66 reference,all57 semantics
-  pass. TASK18 stays open; STOP before TASK19.
+- TASK_18 — unblocked (in progress): reviewed source `6932516ad9`; M008 passes
+  165 events/160 rankings/fullM. Dense allocation is denied; sparse fallback
+  retains8192 slots. Restore10.927s remains insufficient. Latest full epoch011
+  stays valid FAIL470/512 latency,66/66 reference,all57 semantics pass.
+  TASK18 stays open; STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,7 +34,7 @@
 
 ## 2. Next unblocked task
 
-TASK18: address remaining restore cost using reviewed `e3670b550a` M007 evidence,
+TASK18: address remaining restore cost using reviewed `6932516ad9` M008 evidence,
 then validate the final workflow and every512 latency/66 reference/semantic gate
 in a new source epoch. No causal gain or unchanged retry is claimed. Commit,
 update progress and STOP before TASK19.

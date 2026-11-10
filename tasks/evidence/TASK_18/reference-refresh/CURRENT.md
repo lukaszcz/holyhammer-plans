@@ -1,14 +1,17 @@
 # TASK18 current status: IN PROGRESS
 
-Current integrated source is `e3670b550a`: reviewed CountFreq, MeSh cold
-overlap, no-hint dispatch and graph fixes follow earlier repairs. M007 original
-semantics pass165events/160rankings/fullM,8192active; restore11.033s/rank.685s/
-driver16.728s remain insufficient. Its9,072,232 direct uncached updates prove
-the new route is used; bundled timing/GC shifts are not causal evidence.
-[Actual audit](../restore-cache-use-007/ACTUAL-REVIEW.md) and
-[initialization rule](../restore-cache-use-007/INITIALIZATION-ORDER.md) retain
-source, dependency-owned MePo order and bounded warm summary. M004interruption
-and005/006inactive failures stay history. Formal011 remains latest; no current
+Current integrated source is `6932516ad9`: reviewed Dense closed-proof storage
+follows CountFreq, MeSh cold overlap, no-hint dispatch and graph fixes. M008
+passes165events/160rankings/fullM,8192active. Dense allocation was attempted
+but denied under the existing32MiB scratch budget; sparse fallback admitted
+8192 slots. Scope queries/hits/collisions and reused descendants match M007.
+Restore10.927s/rank.682s/driver16.633s remain insufficient; bundled timing/GC
+shifts do not establish source causality. The [actual audit](../restore-cache-use-008/ACTUAL-REVIEW.md)
+retains40 counters, seven inclusive spans and bounded160-call warm data.
+Raw/images remain once in the diagnostic directory;30 inputs/descriptors are
+retained before only its owned temporary stage was removed. Dependency-owned
+MePo initialization order is unchanged. M004interruption and005/006inactive
+failures stay history. Formal011 remains latest; no current full-gate or
 performance acceptance. Normal025 below is scoped to its recorded source;
 final changed-source workflow follows the remaining repair milestone.
 

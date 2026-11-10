@@ -1,0 +1,32 @@
+{
+  "checks": {
+    "changed_baseline_preimages": [
+      "hhLearnDelta.sml"
+    ],
+    "commands": "exact007 after path/row transport",
+    "counter_fields": 40,
+    "current_baseline_preimages": 10,
+    "declared_text_pins": 22,
+    "new_fields": [
+      "scope_dense_admitted",
+      "scope_sparse_admitted",
+      "scope_dense_denied"
+    ],
+    "unchanged_non_D_assets_after_path_transport": 13,
+    "verifier": "byte-identical007"
+  },
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/ACTIVATION.json": "cbed53b7ed4c0614b590f3098bb2f7917d35da6f3d1177d3e0766365bacada51",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/BASELINE.json": "24319713038e872ce4833469f04cb60b1705196a40699cfe409542b709a6001c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/CONTROL-DELTA.patch": "5f737b058778db7c720443f7b84dd70d291c76b91252e27e34e5c8787e8d9529",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/SOURCE.json": "47f94e6bc47d72243b85a02a903762986387e90e088b7f3c70d586a4699f2cc3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/cache_counters.py": "2205a3c874e098fd361fe05eb0cc494663a6f8f6442c0a97a9b9dd4c3de5d6c5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/commands.json": "6b634503a2853c33d08a85783f2ea75bbd26b18b3ff9dacc341acba49b8c99a2",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/observer.patch": "f971a347caf0d03ce4d94894f0930fa7577b9633e2a8e194b3d96baab6a8432d",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/prepare.py": "1c1d7a4b44b495124b39e3c6d14ea18cc2df7742f6ca541d262a73976c413d6a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-008/verify.py": "18227a9ec179cbf54a0e670ba63ba224ade8b8d993f9035ba9d094109cc1e8c0"
+  },
+  "native_executed_by_reviewer": false,
+  "revision": "6932516ad9c603877faa8c793fc97397b5f2b8bc",
+  "verdict": "PASS_SOURCE_CONTROL_ONLY"
+}
