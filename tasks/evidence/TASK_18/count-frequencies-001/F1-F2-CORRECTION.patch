@@ -1,0 +1,26 @@
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 97edf6e802..1368ceadfe 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -1236,8 +1236,10 @@ fun fold_count_frequencies visit initial frequencies = case frequencies of
+           val _=position:=i+1
+         in rest(emit i acc) end
+     in rest merged end
+-fun list_count_frequencies frequencies =
+-  rev(fold_count_frequencies (fn(key,value,xs)=>(key,value)::xs) [] frequencies)
++fun list_count_frequencies (CountTree table)=dlist table
++  | list_count_frequencies frequencies =
++      rev(fold_count_frequencies
++        (fn(key,value,xs)=>(key,value)::xs) [] frequencies)
+ fun base_count keys values key = let
+   fun seek first last=if first=last then 0 else let
+     val middle=first+(last-first) div 2
+@@ -7006,7 +7008,7 @@ fun native_crc32_try meter (span as {len,...}) =
+      Cursor closures borrow existing pairs and retain no counter cells. *)
+   fun freeze_count_frequencies entries = let
+     val size=length entries
+-  in if size<32 orelse size>Vector.maxLen then
++  in if size<32 orelse size>=Vector.maxLen then
+       CountTree(Redblackmap.fromOrderedList Int.compare entries)
+     else let
+       val cursor=ref entries

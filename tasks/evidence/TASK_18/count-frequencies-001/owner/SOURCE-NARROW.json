@@ -1,0 +1,26 @@
+{
+  "status": "FROZEN_NARROW_PRETEST",
+  "commit": "d846ac37a701639ca8a09fd00983f3e32200de79",
+  "reuse": "run001494main+save3/restart3; narrow six count groups after only Tree dlist/maxLen guard delta",
+  "scope": "Same literal six target assertions and exact existing public fixture helper blocks; no generic filter/executor or assertion changes",
+  "command": [
+    "timeout",
+    "120",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/RUN-NARROW.sh"
+  ],
+  "cwd": "/tmp/hh-delta-codec-test.X6nD5yX8",
+  "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "borrowed_A": "9722c3f7b334f19a9df956732fd9f157b0e39f24",
+  "expected_main": 6,
+  "sources": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/hhLearnDelta.sml": "43e1e802dfbc283c78b0a81acee4b14b7a77fbb9d089f7c7b9b5d4ad7f9cea91",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-fixture.sml": "6884e2a8ffbafd77d86d65258946f23a1c0aaab6516a8ef818c93da586f8b9d8",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-inject.py": "227415863f9608eabaf3a0055a3697d74f31aef055628065c603f0a902135375",
+    "/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml": "a06837deeb3024acb794d0f61ed8d4c481b0c9e25e32c1e4125d6a567c03c253",
+    "/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sig": "518b7156044d9c8542109940573474ac86d6b4522e389559e0953de997a556f8",
+    "/tmp/hh-delta-codec-test.X6nD5yX8/selftest.sml": "92b16961fba741b2fc18bcee3103936f3c442ae44267b6754f29bdaa6fa9d1bd",
+    "/tmp/hh-delta-codec-test.X6nD5yX8/hhNB.sml": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+    "/tmp/hh-delta-codec-test.X6nD5yX8/hhNBData.sml": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822"
+  }
+}

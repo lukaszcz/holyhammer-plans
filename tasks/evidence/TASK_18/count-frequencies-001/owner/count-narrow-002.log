@@ -1,0 +1,16 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml:12814: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml:12826: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml:16239: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml:16242: warning: (before) has infix status but was not preceded by op.
+<<HOL message: Created theory "task17_codec_fixture">>
+count rows: structural freeze guard and exact values ...                     OK
+count rows: sparse updates, zero tombstones and negatives ...                OK
+count rows: ordered reentrant folds retry after interruption ...             OK
+count rows: every update debit IRQ preserves old snapshots ...               OK
+count rows: exact update work boundary matches ordinary trees ...            OK
+count rows: public update, recontext, snapshot and NB parity ...             OK

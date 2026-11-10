@@ -1,0 +1,36 @@
+{
+  "status": "FUNCTIONAL_PASS_INDEPENDENT_FINAL_REVIEW_PENDING",
+  "commit": "d846ac37a701639ca8a09fd00983f3e32200de79",
+  "base": "8606ab28aa65a26834f96777c55a7bacf44ee97a",
+  "tested_initial_commit": "b2b10e2311730565ada88e2b3a439d1064567f9a",
+  "borrowed_A": "9722c3f7b334f19a9df956732fd9f157b0e39f24",
+  "source": {
+    "src/holyhammer/hhLearnDelta.sml": "43e1e802dfbc283c78b0a81acee4b14b7a77fbb9d089f7c7b9b5d4ad7f9cea91",
+    "src/holyhammer/delta-codec-test/run.sh": "4e76a78fafa4634049f27a81ccfca3ab810ecda42a9fa0278527ac04821449e4",
+    "src/holyhammer/delta-codec-test/count-frequency-fixture.sml": "6884e2a8ffbafd77d86d65258946f23a1c0aaab6516a8ef818c93da586f8b9d8",
+    "src/holyhammer/delta-codec-test/count-frequency-inject.py": "227415863f9608eabaf3a0055a3697d74f31aef055628065c603f0a902135375"
+  },
+  "patch_sha256": "405ccbf2be3b888c4cb2809ad1c90d5c4613bf8f84af5259c2de0c4542680d2b",
+  "initial_full": {
+    "primitive_exit": 0,
+    "main": 494,
+    "save": 3,
+    "restart": 3,
+    "input_readbacks": 12
+  },
+  "final_narrow": {
+    "primitive_exit": 0,
+    "main": 6,
+    "children_rerun": 0,
+    "input_readbacks": 8
+  },
+  "distinct_coverage": {
+    "main": 494,
+    "child": 6
+  },
+  "F1": "Tree literal dlist restored, Flat algorithm unchanged",
+  "F2": "Actual installed PolyML5.9.2 and exact official basis implementation support4F+64 model; >=maxLen Tree fallback matches allocator",
+  "writer_component": "9192ec8291 reviewed SOURCEPASS, composed in both actual epochs",
+  "performance_acceptance": false,
+  "native_lane": "RELEASED"
+}

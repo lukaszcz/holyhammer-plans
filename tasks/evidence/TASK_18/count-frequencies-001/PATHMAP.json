@@ -1,0 +1,486 @@
+{
+  "versioned_paths": [
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/CRCProviderRestart.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/CRCProviderRestart.sml",
+      "sha256": "fd8db75ffc715b8d6d33ce15482d75823ac6e59f8e6f7da91a46b4e798915c5e"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/selftest.sml",
+      "sha256": "08e9ac61978d9485c5d1ab253e8f6129f8316fffd056aece50a37e3b26788c6a"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/crc-restart-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/crc-restart-selftest.sml",
+      "sha256": "8d2713142d58b95b5914dbee5b385f33b5a5d04f01efb7a1ada96d1530a8e6c2"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhLearnDelta.sml",
+      "sha256": "2638648214619256671f6ae78a66e3659eff4baf90673986f5d7b9918fcfa556"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/crc-save-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/crc-save-selftest.sml",
+      "sha256": "a1061cd72823beed94fd1fdeae42fd3746b69a4080361da3c1bce6722b1eac18"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhLearnDelta.sig",
+      "sha256": "518b7156044d9c8542109940573474ac86d6b4522e389559e0953de997a556f8"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhNBData.sml",
+      "sha256": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/crc-restart-selftest.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/crc-restart-selftest.uo",
+      "sha256": "d401700b57bac4fb1989cc59e14d3031a67dba017ad6b44b80a3a817d8dca377"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhNB.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhNB.uo",
+      "sha256": "dc2f9b18cf509b17d89b52f66ae03a36c19b4580037887ed272211a12224aeec"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhNBData.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhNBData.ui",
+      "sha256": "b4b66a4042700bf3883426f1695abfe6e1412f6bbfc32f1ad02e7c208c9eb858"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/crc-restart-selftest.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/crc-restart-selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/crc-save-selftest.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/crc-save-selftest.uo",
+      "sha256": "afd0fc9335f3199ba4415ba89b3404e267a6387a0a33803e0b6e265b329a3d89"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhAuthority.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhAuthority.ui",
+      "sha256": "c85331d2d6411b3ad6e59effd1a814491597b43f71d47d9338f00381abeb3cd5"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/crc-save-selftest.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/crc-save-selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhNB.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhNB.ui",
+      "sha256": "3323bba311b44c54ed024a4c2632edc9cd628e7b1c4bab763594811022fe7e0f"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/CRCProviderRestart.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/CRCProviderRestart.uo",
+      "sha256": "2e6aa8b97584e15534e686654ab9c61e9acce6957d114cf6f2d96fd70a5bf8e6"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/selftest.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/selftest.uo",
+      "sha256": "97cacd38b89f0d8f929ca7bf9b0212daffee4dfba514d02950a8731574f0e3fd"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhNBData.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhNBData.uo",
+      "sha256": "ffc4f93b59c943903f0c7159bf556c5c5c30ce987ab5fe194a2c7fa85d9d96a1"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/selftest.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/CRCProviderRestart.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/CRCProviderRestart.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhLearnDelta.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhLearnDelta.ui",
+      "sha256": "4e64ef0eb24bb0d179920ffa580c6c8db1713cd6042010e9b351b4c3b9f340f5"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhAuthority.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhAuthority.uo",
+      "sha256": "8979ae17e9f23cfd17d12952b8eddb8b1c3d8197863e54d3ab7910528cce2626"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/tmp/hh-delta-codec-test.0hcFWCgi/.hol/objs/hhLearnDelta.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/run-001/.hol/objs/hhLearnDelta.uo",
+      "sha256": "3bd3d4273e485b3fe3db116ba54766f6c96d5dfc9ab83c6812733b87d041e534"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source-tested-001/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "96056df49c4ec76a74cfc20950c95467cc51ee79041794acbb8385102641004a"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "4e76a78fafa4634049f27a81ccfca3ab810ecda42a9fa0278527ac04821449e4"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/delta-codec-test/count-frequency-fixture.sml",
+      "sha256": "6884e2a8ffbafd77d86d65258946f23a1c0aaab6516a8ef818c93da586f8b9d8"
+    },
+    {
+      "epoch": "run-001",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/delta-codec-test/count-frequency-inject.py",
+      "sha256": "227415863f9608eabaf3a0055a3697d74f31aef055628065c603f0a902135375"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/CRCProviderRestart.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/CRCProviderRestart.sml",
+      "sha256": "fd8db75ffc715b8d6d33ce15482d75823ac6e59f8e6f7da91a46b4e798915c5e"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/selftest.sml",
+      "sha256": "92b16961fba741b2fc18bcee3103936f3c442ae44267b6754f29bdaa6fa9d1bd"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/crc-restart-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/crc-restart-selftest.sml",
+      "sha256": "8d2713142d58b95b5914dbee5b385f33b5a5d04f01efb7a1ada96d1530a8e6c2"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhLearnDelta.sml",
+      "sha256": "a06837deeb3024acb794d0f61ed8d4c481b0c9e25e32c1e4125d6a567c03c253"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/crc-save-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/crc-save-selftest.sml",
+      "sha256": "a1061cd72823beed94fd1fdeae42fd3746b69a4080361da3c1bce6722b1eac18"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhLearnDelta.sig",
+      "sha256": "518b7156044d9c8542109940573474ac86d6b4522e389559e0953de997a556f8"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhNBData.sml",
+      "sha256": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhNB.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhNB.uo",
+      "sha256": "48f16be07bb54bce94bbdc026fbbc72a1b971a69346d5effa0a40288cbcc4c4e"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhNBData.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhNBData.ui",
+      "sha256": "ef3b61b98fb37678cc716206a0bce8e959fe59a6e8ce70b9ba5b8faf40036ae3"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhAuthority.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhAuthority.ui",
+      "sha256": "50524a524075515e53b3e38749ca7957a186c732c7914ec572510350b016068f"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhNB.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhNB.ui",
+      "sha256": "1d7bb8bccb2e48fe28af114462b48ffff413e94bc9dce06234ced02b50b54b7a"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/selftest.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/selftest.uo",
+      "sha256": "20e0a76727093fda67d000911555683e6f7543baa3347984b88014f768be8c03"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhNBData.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhNBData.uo",
+      "sha256": "cc8073f051e46d2f58ec05148545b67cacdebe00712ef2a6ee366eb4ddc4ae4c"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/selftest.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/selftest.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhLearnDelta.ui",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhLearnDelta.ui",
+      "sha256": "8c2aedc27d1444fe0365d309ae9e95fa35f83b02e8f49e1eb04716cd8a293f9d"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhAuthority.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhAuthority.uo",
+      "sha256": "c2bb0b104bc1ce854d438ac59e92be26f158c3797ea4c9f5f49dc10700582025"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/tmp/hh-delta-codec-test.X6nD5yX8/.hol/objs/hhLearnDelta.uo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/stage/narrow-002/.hol/objs/hhLearnDelta.uo",
+      "sha256": "1da85a528b97c0d2f4d3c5ffb6401eaa1f5a2fcf993c6bdf08f4f3233f6eff2d"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "43e1e802dfbc283c78b0a81acee4b14b7a77fbb9d089f7c7b9b5d4ad7f9cea91"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/delta-codec-test/count-frequency-fixture.sml",
+      "sha256": "6884e2a8ffbafd77d86d65258946f23a1c0aaab6516a8ef818c93da586f8b9d8"
+    },
+    {
+      "epoch": "narrow-002",
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/src/holyhammer/delta-codec-test/count-frequency-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/source/src/holyhammer/delta-codec-test/count-frequency-inject.py",
+      "sha256": "227415863f9608eabaf3a0055a3697d74f31aef055628065c603f0a902135375"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/resources-001.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/resources-001.txt",
+      "sha256": "3ff167bf033bf0e7c0e5915849abbb62c4756c64d16c9ca81173959a8c1fd709"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/EXIT-001.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/EXIT-001.json",
+      "sha256": "2ffbf4654a3aad4c7d32c580632c09365c96af3afbdd4b81a58dd0a5fcb0c64a"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/codec-001.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/codec-001.log",
+      "sha256": "082cd1f8df4162abb1e429d4cd65fcbdd33496a2876d56ccb317b9c283c543e1"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/style-002.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/style-002.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/SOURCE-PRETEST.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/SOURCE-PRETEST.json",
+      "sha256": "9f034b922e26290d01510a16198126ba6dbf2de93425eba8c9100971bba98543"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/style-003.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/style-003.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/prepare-001.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/prepare-001.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/style-001.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/style-001.log",
+      "sha256": "5cbc8247ffb30e7e8b65fdd32715f6e98f68464083a67184bfb99fda383aec71"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/prepare-002.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/prepare-002.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/RUN-FROZEN.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/RUN-FROZEN.sh",
+      "sha256": "3998591cc716de05e14ca9bb043df7278c08702e1c65b55717cd7d59a72ac3a8"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/START.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/validation/run-001/START.json",
+      "sha256": "717a977f0845fbbd60b0a8515516c12570cf2057ed93ad9acaec592393c43bb8"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/style-F1.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/style-F1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/prepare-003.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/prepare-003.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/PROOF.md",
+      "sha256": "b2e338c710899b3deda7ecd5418caad10b17dad460f38c54af5e20b5de425e95"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/EXIT-NARROW-002.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/EXIT-NARROW-002.json",
+      "sha256": "a1529cfd3efd62f7828906283cd1a0255cc089060d8d13a257aa82201d3bc62c"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/SOURCE-NARROW.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/SOURCE-NARROW.json",
+      "sha256": "503c9f9d4c1eb07ba857b1598a5c203879a5635ce6397b77b050e668f22db38b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/resources-narrow-002.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/resources-narrow-002.txt",
+      "sha256": "fb915ba917d847f7e6197587b72ba28be6cb9b91aba3d0b80b302f8b432d0e86"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/STAGES.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/STAGES.txt",
+      "sha256": "3cd26095a8522da2dab3127c6fee05b9659d8a9b3b11aa6b6ddd20f58b02d5da"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/RUN-NARROW.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/RUN-NARROW.sh",
+      "sha256": "756c9d88d0c8fda513cfe527980ffc01004f08bcc58d5750d0c73d812fee5b83"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/PREPARE-ONLY.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/PREPARE-ONLY.sh",
+      "sha256": "3f9ada5f85753acb87d2396ffc281da7ce4e831c428173d830385fe4f9c745da"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/count-narrow-002.log",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/count-narrow-002.log",
+      "sha256": "3759e34772664b2e74e52f714728901a678ee6722f1a22cc46d406c9dcadca50"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/selftest-pre-narrow.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/selftest-pre-narrow.sml",
+      "sha256": "08e9ac61978d9485c5d1ab253e8f6129f8316fffd056aece50a37e3b26788c6a"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-frequencies/.agent-files/count-frequencies-001/START-NARROW.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/count-frequencies-001/owner/START-NARROW.json",
+      "sha256": "6b469c84b103b77759d9de3f29a9bc9d7d78ccc62ecdeb4e72665c35f21057b8"
+    }
+  ],
+  "rule": "run001 product D uses source-tested-001; final/narrow product uses source. Raw/controls preserved once; no heaps/images copied."
+}

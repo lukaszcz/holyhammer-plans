@@ -1,0 +1,15 @@
+{
+  "source_url": "https://raw.githubusercontent.com/polyml/polyml/v5.9.2/basis/Vector.sml",
+  "retained": "validation/library/Vector-5.9.2.sml",
+  "sha256": "6fe5f35d441708ecc65bad89d1f9fa05f50adc6adab1c11d8b083c45258a65ee",
+  "model": "Vector.tabulate one allocated payload, in-place initialization/freeze; no list or payload copy. Supports conservative4F frontier bound.",
+  "scope": "One root-authorized installed version read; exact matching official source allocation clarification. No HOL experiment/requalification.",
+  "installed_version_command": [
+    "poly",
+    "--version"
+  ],
+  "installed_version_stdout": "Poly/ML 5.9.2 Release\n",
+  "installed_version_exit": 0,
+  "installed_poly_path": "/usr/local/bin/poly",
+  "source_tag": "v5.9.2"
+}
