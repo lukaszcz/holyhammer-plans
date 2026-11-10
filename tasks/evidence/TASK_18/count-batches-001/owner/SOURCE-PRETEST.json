@@ -1,0 +1,31 @@
+{
+  "revision": "23f4fcedaec400f661bbd0d0696387cdd56d0d0e",
+  "component_base": "0ffa430e8a99f6a7be77af39689898f7dcf0f083",
+  "original_seam": "77129de3b95a3461748a2528aaf4924c0487df01",
+  "compact_component": "012ee reviewed7files alreadyAmerged fe1ffd72515218bd0a08227b1dcac7484c17f9a2; separatelycomposed0ffa",
+  "borrowed_holdir_revision": "fe1ffd72515218bd0a08227b1dcac7484c17f9a2",
+  "borrowed_runtime_identity": "Reuse unchanged core/hol.state from established Count/nohint receipts; no new runtime inventory",
+  "command": [
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/RUN-FROZEN.sh"
+  ],
+  "expected_only_if_actual_confirms": {
+    "main": 515,
+    "children": 6
+  },
+  "source_preparation": "source-only003passed; final004passed; staticglobalguard token correctedproducer+unconsumedstage beforefreeze; no native yet",
+  "pins": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/src/holyhammer/hhLearnDelta.sml": "93ee198ca45f04b31bd86e174864043b6ebc9e0357a1681109d69ac819b20d26",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/src/holyhammer/delta-codec-test/run.sh": "606617df3cb98da916a5be39e3d9482d254e43511e3296111b4ecaa11ace606a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/src/holyhammer/delta-codec-test/count-batch-fixture.sml": "b75fe74e17c9b5a884b1428fced173d21dc375462f94101de0727905a5ccf307",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/src/holyhammer/delta-codec-test/count-batch-selftest.sml": "ea4cdf16151db164ccc53698dec3370f809a98a269aff6faf27fdc1e243e7b1b",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/src/holyhammer/delta-codec-test/count-batch-inject.py": "1d2246c9178c87372440fcbd9aa8e7766c7e9667a9c3e21a05cfa1e2738693d5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/PROOF.md": "631e9e496d3cfc79774962d2a6d2233cdc26d1451fa00ed8462679efd03d18fc",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/RUN-FROZEN.sh": "844365bdfb0f6479030c1a2285a1cd010848b65ca50bfe374afbab9c30b6471e",
+    "/tmp/hh-delta-codec-test.lFwGKlAX/hhLearnDelta.sml": "441ed00453414122dfbd95e60ead771d13b31db5019d0166e5c90b8390810784",
+    "/tmp/hh-delta-codec-test.lFwGKlAX/hhLearnDelta.sig": "f4dbcee9c09eb599ebead5e0fcaffb603c3bdd1013f77ce5264708857768d6b4",
+    "/tmp/hh-delta-codec-test.lFwGKlAX/selftest.sml": "1bd576bce29c5c983959a75f1351729b16ff6a0a8c3d3a3592b8c0e16adb2b73",
+    "/tmp/hh-delta-codec-test.lFwGKlAX/Holmakefile": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+  },
+  "pre_native_input_correction": "inactivefixture verified no-premiseinput; productunchanged"
+}

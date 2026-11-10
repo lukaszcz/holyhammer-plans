@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-10T21:37:19.035581+00:00",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "600",
+    "/usr/bin/time",
+    "-f",
+    "wall=%e\nmaxrss_kib=%M\nexit=%x",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/resources-003.txt",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/RUN-FULL-003.sh"
+  ],
+  "revision": "a1f2e3fb208c86d0c8a036997161838c8f293f4a",
+  "scope": "ONEcorrectedoriginalfull515main+6child ifactualconfirms",
+  "reason": "001391main+6childPASS thenroute-specificUniformfixturefailed;002originalUniformandmatchingBatchsemantics2PASS. Remainingtail/new5unexecuted; originalsharedsetuphasnoexistingselector, sofulloriginalharnessrequired ratherthan inventresumeframework. Not unchangedretry."
+}

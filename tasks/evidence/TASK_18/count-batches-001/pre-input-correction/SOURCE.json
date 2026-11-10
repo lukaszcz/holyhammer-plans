@@ -1,0 +1,13 @@
+{
+  "revision": "5ab65589f8233ffd699e8d878283c4f3cc786e9f",
+  "base": "0ffa430e8a99f6a7be77af39689898f7dcf0f083",
+  "patch_sha256": "2860f7ae448d91ab3b23f31f80aa2463fc0a6e85ba5bc96bed6028db5c0c4b22",
+  "source": {
+    "src/holyhammer/hhLearnDelta.sml": "93ee198ca45f04b31bd86e174864043b6ebc9e0357a1681109d69ac819b20d26",
+    "src/holyhammer/delta-codec-test/run.sh": "606617df3cb98da916a5be39e3d9482d254e43511e3296111b4ecaa11ace606a",
+    "src/holyhammer/delta-codec-test/count-batch-fixture.sml": "b75fe74e17c9b5a884b1428fced173d21dc375462f94101de0727905a5ccf307",
+    "src/holyhammer/delta-codec-test/count-batch-selftest.sml": "871ebad28f8e99296f1d1b5a3de5437124aa6fb4271eb8d9e59f641c52a97d8a",
+    "src/holyhammer/delta-codec-test/count-batch-inject.py": "1d2246c9178c87372440fcbd9aa8e7766c7e9667a9c3e21a05cfa1e2738693d5"
+  },
+  "scope": "FROZEN_SOURCE_ONLY; independentfinalsourceandnativepending"
+}

@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-10T21:22:57.052445+00:00",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "600",
+    "/usr/bin/time",
+    "-f",
+    "wall=%e\nmaxrss_kib=%M\nexit=%x",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/resources-001.txt",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/RUN-FROZEN.sh"
+  ],
+  "source_revision": "23f4fcedaec400f661bbd0d0696387cdd56d0d0e",
+  "borrowed_holdir_revision": "fe1ffd72515218bd0a08227b1dcac7484c17f9a2",
+  "scope": "ONEfullcombined Compact+Batch515main+6child ifactualconfirms"
+}

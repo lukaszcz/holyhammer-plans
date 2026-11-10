@@ -1,0 +1,698 @@
+diff --git a/src/holyhammer/delta-codec-test/count-batch-fixture.sml b/src/holyhammer/delta-codec-test/count-batch-fixture.sml
+new file mode 100644
+index 0000000000..410723d465
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/count-batch-fixture.sml
+@@ -0,0 +1,123 @@
++structure CountBatchFixture = struct
++open Codec
++structure V=V2Syntax
++fun scratch(V.Meter{scratch,...})= !scratch
++fun rows obs : checked_row list = [([],SOME
++  (List.tabulate(8,fn _=>obs),
++   List.tabulate(4,fn i=>(i,TextIdentity(Int.toString i))),[]))]
++fun protected action=CellHintFixture.protected action
++fun with_plan obs action=protected(fn()=>let
++  val meter=V.new_meter()
++  val _=V.reserve meter 256
++  val owner=new_numeric_counter()
++  val _=prepare_numeric_batches meter owner 8 (rows obs)
++  val outcome=Exn.capture(fn()=>action meter owner) ()
++  val _=Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn _=>(close_numeric_counter(SOME meter)owner;V.release meter 256))
++  val ok=Exn.release outcome
++in scratch meter=0 andalso ok end)
++fun oracle fs=foldl(fn(xs,t)=>foldl(fn(f,t)=>dadd f
++  (1+(case Redblackmap.peek(t,f)of NONE=>0 | SOME n=>n))t)t xs)
++  (dempty Int.compare)fs
++fun merge obs=with_plan obs(fn _=>fn owner=>let
++  val inputs=[[~9,0,4],[],[~9,2,4],[0,4],[],[2,7]]
++  val _=List.app(append_numeric_batch owner 0)inputs
++  val expected=dlist(oracle inputs)
++  val borrowed=case !owner of NumericBatchOwner{features,used,...}=>
++      !used=4 andalso PolyML.pointerEq(Array.sub(features,0),hd inputs)
++    | _=>false
++in borrowed andalso ordered_numeric_batch owner 0=expected andalso
++  ordered_numeric_batch owner 0=expected andalso
++  ordered_numeric_batch owner 1=[] end)
++fun admission ctx obs=protected(fn()=>let
++  val meter=V.new_meter() val owner=new_numeric_counter()
++  val fee=8192+8*9+16*40+16*8
++  val fill=V.scratch_limit-fee+1
++  val _=V.reserve meter fill
++  val _=prepare_numeric_batches meter owner 8 (rows obs)
++  val denied=numeric_batch_df owner<0 andalso scratch meter=fill
++  val _=V.release meter 1
++  val _=prepare_numeric_batches meter owner 8 (rows obs)
++  val exact=numeric_batch_df owner=8 andalso scratch meter=V.scratch_limit
++  val _=append_numeric_batch owner 0 []
++  val empty=case !owner of NumericBatchOwner{used,...}=> !used=0 | _=>false
++  val _=close_numeric_counter(SOME meter)owner
++  val _=close_numeric_counter(SOME meter)owner
++  val _=V.release meter(fill-1)
++  val Context{compatibility,schema,...}=ctx
++  val table=CheckedTable{rows=[([obs],NONE)],
++    descriptors=Vector.fromList[(compatibility,schema,NONE)],
++    source_id_count=0,rebound_id_count=0,direct_ids=true,
++    rebound_intern=dempty identity_compare}
++  val prior= !test_active_enabled
++  val _=test_active_enabled:=true
++  val stored=Exn.capture(fn()=>restore_checked_with
++    (SOME{binding_count=0,rows=Vector.fromList[]}) (SOME meter)
++    (fn()=>()) ctx table) ()
++  val _=test_active_enabled:=prior
++  val inactive=case Exn.release stored of Loaded{projection,inactive,...}=>
++    inactive=1 andalso #active(usage projection)=0 andalso
++    null(count_rows projection)
++in denied andalso exact andalso empty andalso inactive andalso
++  scratch meter=0 end)
++fun faults obs=protected(fn()=>let
++  fun direct ()=let
++    val meter=V.new_meter() val owner=new_numeric_counter()
++    val _=V.reserve meter 256
++    val saved= !test_batch_make_probe
++    val _=test_batch_make_probe:=(fn()=>raise Interrupt)
++    val stopped=Exn.capture(fn()=>
++      prepare_numeric_batches meter owner 8 (rows obs)) ()
++    val _=test_batch_make_probe:=saved
++    val clean=scratch meter=256 andalso numeric_batch_df owner<0
++    val _=prepare_numeric_batches meter owner 8 (rows obs)
++    val _=append_numeric_batch owner 0 [~2,0,3]
++    val retry=ordered_numeric_batch owner 0=[(~2,1),(0,1),(3,1)]
++    val _=close_numeric_counter(SOME meter)owner
++    val _=V.release meter 256
++  in clean andalso retry andalso scratch meter=0 andalso
++    (case stopped of Exn.Exn Interrupt=>true | _=>false) end
++  val retired=ref false
++  val queued=Exn.capture(fn()=>Thread_Attributes.with_attributes
++    Thread_Attributes.no_interrupts(fn _=>let
++      val saved= !test_batch_make_probe
++      val _=test_batch_make_probe:=(fn()=>Thread.interrupt(Thread.self()))
++      val done=Exn.capture(fn()=>with_plan obs(fn _=>fn owner=>
++        (append_numeric_batch owner 0 [1,3];
++         ordered_numeric_batch owner 0=[(1,1),(3,1)]))) ()
++      val _=test_batch_make_probe:=saved
++      val _=retired:=Exn.release done
++    in Thread_Attributes.expose_interrupt() end)) ()
++in direct() andalso !retired andalso
++  (case queued of Exn.Exn Interrupt=>true | _=>false) end)
++end
++fun test_count_batches_merge obs=CountBatchFixture.merge obs
++fun test_count_batches_admission ctx obs=CountBatchFixture.admission ctx obs
++fun test_count_batches_faults obs=CountBatchFixture.faults obs
++fun test_count_batches_mode enabled stop action =
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original=>let
++      val prior=(!Codec.test_disable_count_batches,!Codec.test_active_enabled,
++        !Codec.test_batch_trace,!Codec.test_batch_step_probe,
++        !Codec.test_active_balanced)
++      val live= !Codec.test_active_numeric_live
++      val ticks=ref 0 val events=ref []
++      val _=Codec.test_disable_count_batches:=not enabled
++      val _=Codec.test_active_enabled:=true
++      val _=Codec.test_batch_trace:=SOME events
++      val _=Codec.test_batch_admitted:=0
++      val _=Codec.test_active_balanced:=true
++      val _=Codec.test_batch_step_probe:=(fn()=>
++        (ticks:= !ticks+1;if !ticks=stop then raise Interrupt else ()))
++      val result=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++        (fn _=>action())) ()
++      val admitted= !Codec.test_batch_admitted
++      val clean= !Codec.test_active_numeric_live=live andalso
++        !Codec.test_active_balanced
++      val(disabled,active,trace,probe,balanced)=prior
++      val _=Codec.test_disable_count_batches:=disabled
++      val _=Codec.test_active_enabled:=active
++      val _=Codec.test_batch_trace:=trace
++      val _=Codec.test_batch_step_probe:=probe
++      val _=Codec.test_active_balanced:=balanced
++    in(result,rev(!events),admitted,clean)end)
+diff --git a/src/holyhammer/delta-codec-test/count-batch-inject.py b/src/holyhammer/delta-codec-test/count-batch-inject.py
+new file mode 100644
+index 0000000000..f22ef35ee8
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/count-batch-inject.py
+@@ -0,0 +1,82 @@
++"""Existing-harness admission, cleanup and exact IRQ-cut probes."""
++from pathlib import Path
++import sys
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++
++
++def append(path, extra):
++    text = path.read_text()
++    assert text.endswith('end\n')
++    path.write_text(text[:-4] + extra + '\nend\n')
++
++
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++anchor = '  type numeric_batches ='
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''  val test_batch_make_probe=ref(fn()=>())
++  val test_batch_step_probe=ref(fn()=>())
++  val test_batch_trace=ref(NONE:int list ref option)
++  val test_batch_admitted=ref 0
++  val test_disable_count_batches=ref false
++''' + anchor)
++anchor = '            val batch_eligible = direct_ids andalso'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''            val batch_eligible =
++              not(!test_disable_count_batches) andalso
++              not(!test_ordinary_counts) andalso not(!test_persistent_df)
++              andalso !test_uniform_enabled andalso not(!test_counter_tree)
++              andalso direct_ids andalso''')
++anchor = '          (fn _=>NumericBatchOwner\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''          (fn _=>((!test_batch_make_probe)();
++            NumericBatchOwner
++''')
++# Parenthesize the complete maker sequence; production shape stays unchanged.
++anchor = 'heap=Array.array(width,0),charge=IntInf.toInt amount})) ()'
++assert s.count(anchor) == 1
++s = s.replace(anchor,
++    'heap=Array.array(width,0),charge=IntInf.toInt amount}))) ()')
++anchor = '      in case built of Exn.Res value=>counter:=value\n'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''      in case built of Exn.Res value=>(counter:=value;
++          test_batch_admitted:= !test_batch_admitted+1;
++          test_active_numeric_live:= !test_active_numeric_live+
++            IntInf.toInt amount)
++''')
++anchor = 'fun restore_charge n = let val _ = test_record_df ("debit",n)'
++assert s.count(anchor) == 1
++s = s.replace(anchor, '''fun restore_charge n = let
++      val _=(case !test_batch_trace of NONE=>()
++        | SOME events=>events:=n:: !events)
++      val _=(!test_batch_step_probe)()
++      val _=test_record_df ("debit",n)''')
++# This existing helper promises to exercise the Uniform implementation.
++# Preserve every original assertion; Batch has separate positive parity tests.
++a = s.index('fun test_uniform_mode enabled action =')
++b = s.index('fun test_counter_collisions', a)
++fragment = s[a:b]
++old = '!Codec.test_uniform_promoted)'
++assert fragment.count(old) == 1
++fragment = fragment.replace(old,
++    '!Codec.test_uniform_promoted,!Codec.test_disable_count_batches)')
++old = '      val _=Codec.test_uniform_enabled:=enabled'
++assert fragment.count(old) == 2
++fragment = fragment.replace(old,
++    '      val _=Codec.test_disable_count_batches:=true\n' + old, 1)
++fragment = fragment.replace('val (enabled,created,promoted)=old',
++    'val (enabled,created,promoted,disabled)=old\n' +
++    '      val _=Codec.test_disable_count_batches:=disabled')
++s = s[:a] + fragment + s[b:]
++p.write_text(s)
++append(p, (here / 'count-batch-fixture.sml').read_text())
++append(stage / 'hhLearnDelta.sig', '''
++  val test_count_batches_merge : observation -> bool
++  val test_count_batches_admission : context -> observation -> bool
++  val test_count_batches_faults : observation -> bool
++  val test_count_batches_mode : bool -> int -> (unit -> 'a) ->
++    'a Exn.result * int list * int * bool
++''')
++append(stage / 'selftest.sml', (here / 'count-batch-selftest.sml').read_text())
+diff --git a/src/holyhammer/delta-codec-test/count-batch-selftest.sml b/src/holyhammer/delta-codec-test/count-batch-selftest.sml
+new file mode 100644
+index 0000000000..c9e2ecb610
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/count-batch-selftest.sml
+@@ -0,0 +1,112 @@
++(* The legacy Uniform helper intentionally selects that implementation;
++   explicitly select Batch inside it for the identical checked inputs. *)
++fun cb_uniform_parity mixed = let
++  val data=ci_uniform mixed
++  fun load ()= #1(ci_load true NONE data v2c_second)
++  val(expected,oldstats)=D.test_uniform_mode true load
++  val((answer,_,admitted,clean),stats)=D.test_uniform_mode true
++    (fn()=>D.test_count_batches_mode true ~1 load)
++  val actual=Exn.release answer
++  fun update stored=let
++    val state=D.snapshot_projection stored
++    val observation=v2c_obs (#target data) D.Anonymous v2c_truth
++      ["after-return"] ["a","alias"] "after-return"
++  in D.add {epoch=D.epoch state,observation=observation}state end
++  val next=update actual val prior=update expected
++  val repeated=v2c_obs (#target data) D.Anonymous v2c_truth
++    ["x","y"] ["a"] "first"
++  val duplicate=D.add {epoch=D.epoch(#state next),observation=repeated}
++    (#state next)
++  val same=cmf_same_bytes actual expected
++  val updates=v2c_same_state (#state next)(#state prior)
++  val duplicates=case #outcome duplicate of D.Duplicate=>
++      v2c_same_state (#state duplicate)(#state next) | _=>false
++  val oldroute= #created oldstats>0 andalso
++    (if mixed then #promoted oldstats>0 else #promoted oldstats=0)
++  val newroute=admitted>0 andalso #created stats=0 andalso #promoted stats=0
++  val _=print("BATCH_UNIFORM mixed="^Bool.toString mixed^
++    " admitted="^Int.toString admitted^" created="^
++    Int.toString(#created stats)^" promoted="^Int.toString(#promoted stats)^
++    " old_created="^Int.toString(#created oldstats)^" old_promoted="^
++    Int.toString(#promoted oldstats)^" state="^Bool.toString same^
++    " updates="^Bool.toString updates^" duplicate="^Bool.toString duplicates^
++    " clean="^Bool.toString clean^"\n")
++in oldroute andalso newroute andalso clean andalso same andalso
++  updates andalso duplicates end
++val cb_ctx=v2c_context "count-batch-current"
++val cb_fs=List.tabulate(48,fn i=>"count-batch-"^Int.toString i)
++val cb_first=v2c_obs cb_ctx D.Anonymous v2c_truth cb_fs ["a"] "first"
++val cb_origin=v2c_obs cb_ctx D.Anonymous v2c_truth cb_fs ["a"] "origin"
++val cb_more=v2c_obs cb_ctx D.Anonymous v2c_truth cb_fs ["a","b"] "more"
++val cb_alias=v2c_obs cb_ctx D.Anonymous v2c_truth cb_fs ["alias","b"] "alias"
++val cb_empty=v2c_obs cb_ctx D.Anonymous v2c_truth [] ["a"] "empty"
++val cb_state=foldl(fn(o1,s)=>v2c_add o1 s)(D.empty cb_ctx)
++  [cb_first,cb_origin,cb_more,cb_alias,cb_empty]
++val cb_pure=v2c_obs cb_ctx D.Anonymous v2c_truth [] [] "pure"
++val cb_wire=PublicD.encode_snapshot v2c_first cb_state
++fun cb_load ()= #1(D.test_checked_identity_mode true NONE (fn()=>
++  PublicD.decode_snapshot {context=cb_ctx,authority=v2c_second}cb_wire))
++val _=check "count batches: signed k-way merge, borrowed lists and repeat"
++  (D.test_count_batches_merge cb_first)
++val _=check "count batches: exact fee/denial, empty/no-DF and close/refund"
++  (D.test_count_batches_admission cb_ctx cb_pure)
++val _=check "count batches: allocation IRQ and queued cleanup retry"
++  (D.test_count_batches_faults cb_first)
++val(cb_new,cb_trace,cb_admitted,cb_clean)=
++  D.test_count_batches_mode true ~1 cb_load
++val(cb_old,cb_old_trace,_,cb_old_clean)=
++  D.test_count_batches_mode false ~1 cb_load
++val cb_new=Exn.release cb_new
++val cb_old=Exn.release cb_old
++val cb_new_state=PublicD.snapshot_projection cb_new
++val cb_old_state=PublicD.snapshot_projection cb_old
++val(cb_generic,cb_generic_trace,cb_generic_admit,cb_generic_clean)=
++  D.test_count_batches_mode true ~1
++    (fn()=> #1(D.test_active_mode false cb_load))
++val cb_generic=Exn.release cb_generic
++fun cb_rank state=let
++  val model=hhNB.attach_count_rows v2c_baseline
++    {documents=D.document_entries state,
++     observations=D.observation_entries state,counts=D.count_rows state}
++in hhNB.rank model {pool=["a","alias","b"],
++  goal_features=[(hash_string "count-batch-1",1.0)],n=3}end
++val _=check "count batches: old public state/origins/empty/DF/generic/NB"
++  (cb_uniform_parity false andalso cb_uniform_parity true andalso
++   cb_admitted>0 andalso cb_clean andalso cb_old_clean andalso
++   cb_generic_admit=0 andalso cb_generic_clean andalso
++   cb_trace=cb_old_trace andalso cb_trace=cb_generic_trace andalso
++   v2c_same_state cb_new_state cb_state andalso
++   v2c_same_state cb_new_state cb_old_state andalso
++   v2c_same_state cb_new_state(PublicD.snapshot_projection cb_generic) andalso
++   D.encode_retained cb_new=D.encode_retained cb_old andalso
++   cb_rank cb_new_state=cb_rank cb_old_state)
++val cb_work=foldl op+ 0 cb_trace
++fun cb_attempt enabled stop budget=let
++  val _=D.test_set_restore_limit budget
++  val answer=D.test_count_batches_mode enabled stop cb_load
++  val _=D.test_set_restore_limit 1000000000
++in answer end
++fun cb_cut stop budget accepted = let
++  val(left,trace,_,clean)=cb_attempt true stop budget
++  val(right,old_trace,_,old_clean)=cb_attempt false stop budget
++  val parity=case(left,right)of
++      (Exn.Res a,Exn.Res b)=>accepted andalso
++        v2c_same_state(PublicD.snapshot_projection a)
++          (PublicD.snapshot_projection b)
++    | (Exn.Exn Interrupt,Exn.Exn Interrupt)=>not accepted
++    | (Exn.Exn(D.CodecFailure(D.Resource "restore work")),
++       Exn.Exn(D.CodecFailure(D.Resource "restore work")))=>not accepted
++    | _=>false
++  val tag=" stop="^Int.toString stop^" budget="^Int.toString budget^"\n"
++  val _=if parity then () else print("count batches: result mismatch"^tag)
++  val _=if trace=old_trace then ()
++    else print("count batches: debit trace mismatch"^tag)
++  val _=if clean andalso old_clean then ()
++    else print("count batches: cleanup mismatch"^tag)
++in parity andalso trace=old_trace andalso clean andalso old_clean end
++val _=check "count batches: exact work boundary and every debit IRQ/retry"
++  (cb_work>0 andalso cb_cut ~1 cb_work true andalso
++   cb_cut ~1 (cb_work-1) false andalso
++   List.all(fn i=>cb_cut i 1000000000 false)
++     (List.tabulate(length cb_trace,fn i=>i+1)) andalso
++   cb_cut ~1 1000000000 true)
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 53d89bbbd7..64abb83fc7 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -322,10 +322,10 @@ replace_once('val counts = Redblackmap.fromOrderedList identity_compare\n'
+   '              Redblackmap.fromOrderedList identity_compare\n'
+   '                (map freeze (dlist (!staged_counts)))')
+ replace_once('val df = Redblackmap.fromOrderedList Int.compare\n'
+-  '              (ordered_numeric_counter staged_df)',
++  '              (ordered staged_df)',
+   'val df = if !test_persistent_df then ordinary_df else\n'
+   '              Redblackmap.fromOrderedList Int.compare\n'
+-  '                (ordered_numeric_counter staged_df)')
++  '                (ordered staged_df)')
+ replace_once('fun document_feature f = let\n'
+   '                val _ = (!codec_restore_step) 50',
+   'fun document_feature f = let\n'
+@@ -611,8 +611,8 @@ replace_once('      else let\n'
+   '      else let\n'
+   '        val _ = test_uniform_promoted := !test_uniform_promoted+1\n'
+   '        val table = foldl (fn (f,t) => dadd f (ref prior_total) t)')
+-replace_once('val cells = if uniform then',
+-  'val cells = if uniform andalso !test_uniform_enabled then')
++replace_once('else if uniform then',
++  'else if uniform andalso !test_uniform_enabled then')
+ replace_once('  datatype numeric_counter =',
+   '  val test_counter_tree = ref false\n'
+   '  val test_counter_promotions = ref 0\n'
+@@ -5421,6 +5421,7 @@ python3 "$here/dense-scope-inject.py" "$stage"
+ python3 "$here/compact-scope-inject.py" "$stage"
+ python3 "$here/count-frequency-inject.py" "$stage"
+ python3 "$here/nohint-inject.py" "$stage"
++python3 "$here/count-batch-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 829387661a..94988dc6f1 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -6748,6 +6748,12 @@ fun native_crc32_try meter (span as {len,...}) =
+      Optional bucket/merge metadata shares the owner's existing scratch meter.
+      It cannot be evicted: buckets are the sole authority after promotion.
+      No mandatory reserve occurs between the first increment and close. *)
++  (* One borrowed sorted feature list per admitted observation/premise (plus
++     first-activated DF document). The existing DF counter ref owns this
++     optional, non-evictable plan. Row counters retain only a native ID. *)
++  type numeric_batches =
++    {heads:int array,features:int list array,next:int array,used:int ref,
++     cursors:int list array,heap:int array,charge:int}
+   datatype numeric_counter = NumericTree of (int,int ref) Redblackmap.dict
+     | NumericUniform of {features:int list,total:int ref}
+     | NumericFixed of (int,int ref) Redblackmap.dict
+@@ -6755,6 +6761,9 @@ fun native_crc32_try meter (span as {len,...}) =
+         {buckets:(int,int ref) Redblackmap.dict array,
+          heads:(int * int ref) list array,heap:int array,
+          used:int ref,grow:bool ref,charge:int}
++    | NumericDeferred of int
++    | NumericBatchPending of int
++    | NumericBatchOwner of numeric_batches
+     | NumericClosed
+     | NumericCellHints of {core:numeric_counter,keys:int array,
+         cells:int ref option array,charge:int,live:int ref}
+@@ -6822,6 +6831,12 @@ fun native_crc32_try meter (span as {len,...}) =
+           raise CodecFailure (Internal "uniform counter growth")
+       | NumericFixed _ => raise CodecFailure (Internal "fixed counter growth")
+       | NumericClosed => raise CodecFailure (Internal "closed counter")
++      | NumericBatchPending _ =>
++          raise CodecFailure (Internal "pending numeric batch")
++      | NumericDeferred _ =>
++          raise CodecFailure (Internal "deferred numeric counter")
++      | NumericBatchOwner _ =>
++          raise CodecFailure (Internal "numeric batch owner")
+       | NumericCellHints _ =>
+           raise CodecFailure (Internal "nested cell hints")
+     val next = 2*width
+@@ -6855,6 +6870,12 @@ fun native_crc32_try meter (span as {len,...}) =
+           | NumericFixed _ =>
+               raise CodecFailure (Internal "fixed counter growth")
+           | NumericClosed => raise CodecFailure (Internal "closed counter")
++          | NumericBatchPending _ =>
++          raise CodecFailure (Internal "pending numeric batch")
++      | NumericDeferred _ =>
++              raise CodecFailure (Internal "deferred numeric counter")
++          | NumericBatchOwner _ =>
++              raise CodecFailure (Internal "numeric batch owner")
+           | NumericCellHints _ =>
+               raise CodecFailure (Internal "nested cell hints")
+         val charge = IntInf.toInt permanent
+@@ -6906,6 +6927,12 @@ fun native_crc32_try meter (span as {len,...}) =
+       | NumericUniform _ =>
+           raise CodecFailure (Internal "uniform scalar increment")
+       | NumericClosed => raise CodecFailure (Internal "closed counter")
++      | NumericBatchPending _ =>
++          raise CodecFailure (Internal "pending numeric batch")
++      | NumericDeferred _ =>
++          raise CodecFailure (Internal "deferred numeric counter")
++      | NumericBatchOwner _ =>
++          raise CodecFailure (Internal "numeric batch owner")
+       | NumericCellHints _ =>
+           raise CodecFailure (Internal "nested cell hints")
+     val _ = if added then grow_numeric_counter reclaim meter counter else ()
+@@ -7029,6 +7056,12 @@ fun native_crc32_try meter (span as {len,...}) =
+     | NumericTree table => map (fn (f,n) => (f,!n)) (dlist table)
+     | NumericFixed table => map (fn (f,n) => (f,!n)) (dlist table)
+     | NumericClosed => raise CodecFailure (Internal "closed counter")
++    | NumericBatchPending _ =>
++          raise CodecFailure (Internal "pending numeric batch")
++      | NumericDeferred _ =>
++        raise CodecFailure (Internal "deferred numeric counter")
++    | NumericBatchOwner _ =>
++        raise CodecFailure (Internal "numeric batch owner")
+     | NumericBuckets {buckets,heads,heap,...} => let
+         val active = ref 0
+         fun key i = case Array.sub(heads,i) of (f,_)::_ => f
+@@ -7093,11 +7126,87 @@ fun native_crc32_try meter (span as {len,...}) =
+       val values=Vector.tabulate(size,value)
+     in CountFlat{keys=keys,values=values,patch=dempty Int.compare} end
+   end
++  fun numeric_batch_df counter = case !counter of
++      NumericBatchOwner {heads,...}=>Array.length heads-1 | _=> ~1
++  (* No callback or payload alias crosses this short protected append. *)
++  fun append_numeric_batch counter id fs = if null fs then () else
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn _=>case !counter of NumericBatchOwner
++          {heads,features,next,used,...}=>let
++        val at= !used
++        val _=if id>=0 andalso id<Array.length heads andalso
++          at<Array.length features then () else
++          raise CodecFailure(Internal "numeric batch capacity")
++        val prior=Array.sub(heads,id)
++        val _=Array.update(features,at,fs)
++        val _=Array.update(next,at,prior)
++        val _=Array.update(heads,id,at)
++      in used:=at+1 end
++    | _=>raise CodecFailure(Internal "closed numeric batch"))
++  (* Heap construction is bottom-up O(C); C<=8192, so removal uses at most
++     26 native comparisons per feature plus its equality aggregation. The
++     original50 debit is still paid at its original update point. Empty
++     contributions add no heap entry. Only the old ordered pair-list/reversal
++     output frontier is allocated here; cursor tails/indices are prepaid. *)
++  fun ordered_numeric_batch counter id = case !counter of
++      NumericBatchOwner {heads,features,next,cursors,heap,...}=>let
++        val active=ref 0
++        fun gather at = if at<0 then () else let
++          val fs=Array.sub(features,at)
++          val _=if null fs then () else let val i= !active
++            val _=if i<Array.length cursors then () else
++              raise CodecFailure(Internal "numeric batch width")
++            val _=Array.update(cursors,i,fs)
++            val _=Array.update(heap,i,i)
++          in active:=i+1 end
++        in gather(Array.sub(next,at)) end
++        val _=gather(Array.sub(heads,id))
++        fun key i=case Array.sub(cursors,i) of f::_=>f
++          | []=>raise CodecFailure(Internal "empty numeric batch cursor")
++        fun less(i,j)=Int.compare(key i,key j)=LESS
++        fun down position value = let val left=2*position+1 in
++          if left>= !active then Array.update(heap,position,value)
++          else let
++            val right=left+1
++            val child=if right< !active andalso
++              less(Array.sub(heap,right),Array.sub(heap,left))
++              then right else left
++            val old=Array.sub(heap,child)
++          in if less(old,value) then
++              (Array.update(heap,position,old);down child value)
++             else Array.update(heap,position,value) end
++        end
++        fun build i=if i<0 then ()
++          else (down i (Array.sub(heap,i));build(i-1))
++        val _=build(!active div 2-1)
++        fun pop ()=let
++          val i=Array.sub(heap,0)
++        in case Array.sub(cursors,i) of
++            []=>raise CodecFailure(Internal "numeric batch cursor")
++          | f::rest=>let
++              val _=Array.update(cursors,i,rest)
++              val _=if null rest then
++                  (active:= !active-1;
++                   if !active=0 then ()
++                   else down 0 (Array.sub(heap,!active)))
++                else down 0 i
++            in f end end
++        fun merge prior n result = if !active=0 then
++            rev((prior,n)::result)
++          else let val f=pop() in
++            if prior=f then merge prior (n+1) result
++            else merge f 1 ((prior,n)::result) end
++      in if !active=0 then [] else merge (pop()) 1 [] end
++    | _=>raise CodecFailure(Internal "closed numeric batch")
++  (* The take callee retires the sole payload before any fee is reusable. *)
++  fun take_numeric_storage counter = let
++    val charge=case !counter of NumericBuckets {charge,...}=>charge
++      | NumericBatchOwner {charge,...}=>charge | _=>0
++    val _=counter:=NumericClosed
++  in charge end
+   fun close_numeric_counter meter counter = let
+     val _ = clear_numeric_hints meter counter
+-    val charge = case !counter of NumericBuckets {charge,...} => charge
+-      | _ => 0
+-    val _ = counter := NumericClosed
++    val charge = take_numeric_storage counter
+   in case meter of NONE => ()
+     | SOME meter => V2Syntax.release meter charge end
+ 
+@@ -7153,6 +7262,48 @@ fun native_crc32_try meter (span as {len,...}) =
+      descriptors:(string * string * string option) vector,
+      source_id_count:int,rebound_id_count:int,direct_ids:bool,
+      rebound_intern:(identity,int) Redblackmap.dict}
++  (* Planning reads only already checked projected native fields. Capped
++     arithmetic bounds all allocations without overflowing31-bit int. No
++     identity materializer, authority callback or admission mark is forced. *)
++  fun prepare_numeric_batches meter counter bindings
++      (rows:checked_row list) = let
++    val maxobs= #observations limits
++    val maxpairs=maxobs * #premises limits
++    fun add cap a b=if b>=cap-a then cap else a+b
++    fun multiply cap a b=if b=0 then 0
++      else if a>cap div b then cap else a*b
++    val pairs=ref 0 and selected=ref 0
++    fun scan []=()
++      | scan((_,NONE)::rest)=scan rest
++      | scan((_,SOME(os,ps,_))::rest)=let
++          val n=length os
++          val _=pairs:=add maxpairs (!pairs)
++            (multiply maxpairs n (length ps))
++          val _=selected:=add maxobs (!selected) n
++        in scan rest end
++    val _=scan rows
++    val width= !selected
++    val capacity= !pairs+Int.min(width,#documents limits)
++    val amount=8192+8*(IntInf.fromInt bindings+1)+
++      16*IntInf.fromInt capacity+16*IntInf.fromInt width
++    val fits=bindings>=0 andalso width>0 andalso capacity>0 andalso
++      bindings<Array.maxLen-1 andalso capacity<Array.maxLen andalso
++      amount<=IntInf.fromInt V2Syntax.scratch_limit
++  in if not fits then () else
++    Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++      (fn original=>if not(V2Syntax.optional_cells meter
++          (IntInf.toInt amount-32) 1) then () else let
++        val built=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++          (fn _=>NumericBatchOwner
++            {heads=Array.array(bindings+1,~1),
++             features=Array.array(capacity,[]),next=Array.array(capacity,~1),
++             used=ref 0,cursors=Array.array(width,[]),
++             heap=Array.array(width,0),charge=IntInf.toInt amount})) ()
++      in case built of Exn.Res value=>counter:=value
++        | Exn.Exn error=>(V2Syntax.release meter(IntInf.toInt amount);
++            Exn.reraise error) end)
++  end
++
+   (* Optional storage for sorted retained entries. Final map nodes/entries
+      remain required semantic data; list pairs/reversal, a conservative full
+      extra node set and construction frontiers stay in shared scratch. *)
+@@ -7470,7 +7621,20 @@ fun native_crc32_try meter (span as {len,...}) =
+                and mutable during decoding, then publish ordered immutable
+                maps once. All quota and duplicate decisions stay in add. *)
+             val staged_counts = ref (dempty identity_compare)
+-            val staged_df = new_numeric_counter ()
++            (* A pending scalar replaces the existing empty DF builder;
++               it adds no holder/argument before optional admission. The
++               first activation calls DF before any premise count. *)
++            val batch_eligible = direct_ids andalso
++              Option.isSome source_rows andalso Option.isSome meter andalso
++              Vector.length descriptors=1 andalso
++              (case Vector.sub(descriptors,0) of (c,s,_)=>
++                c=compatibility andalso s=schema) andalso
++              standard_arity_hooks() andalso
++              PolyML.pointerEq(!codec_restore_probe,codec_probe_noop) andalso
++              PolyML.pointerEq(!codec_restore_step,restore_charge)
++            val staged_df = if batch_eligible then
++                ref(NumericBatchPending rebound_id_count)
++              else new_numeric_counter ()
+             fun visit_counters f = Redblackmap.app
+               (fn (_,(_,cells))=>f cells) (!staged_counts)
+             fun finish_hints pool =
+@@ -7501,13 +7665,25 @@ fun native_crc32_try meter (span as {len,...}) =
+                 | SOME pool=>reclaim_hints pool
+               val _ = if amount = 1 then () else
+                 raise CodecFailure (Internal "restore document increment")
++              (* Every attempt leaves the literal empty tree on denial.
++                 Generic replay never adopts a bulk plan; empty first
++                 documents still initialize once before premise totals. *)
++              val _=case !staged_df of NumericBatchPending bindings=>
++                  (staged_df:=NumericTree(dempty Int.compare);
++                   case (pool,meter) of (SOME _,SOME meter)=>
++                     prepare_numeric_batches meter staged_df bindings rows
++                   | _=>())
++                | _=>()
+               fun document_feature f = let
+                 val _ = (!codec_restore_step) 50
+               in case pool of NONE=>
+                     increment_numeric_counter meter staged_df f
+                   | SOME pool=>ignore(increment_numeric_cell
+                       reclaim meter staged_df f) end
+-              val _ = List.app document_feature fs
++              val batch=numeric_batch_df staged_df
++              val _ = if batch<0 then List.app document_feature fs else
++                (List.app (fn _=>(!codec_restore_step) 50) fs;
++                 append_numeric_batch staged_df batch fs)
+             in unchanged end
+             (* A wire ID has one checked target binding throughout this
+                decode. Cache its count row only after add admits an active
+@@ -7533,7 +7709,12 @@ fun native_crc32_try meter (span as {len,...}) =
+                           SOME row => row
+                         | NONE => let
+                             val total = ref 0
+-                            val cells = if uniform then
++                            val cells = if numeric_batch_df staged_df>=0
++                              then (case p of CheckedIdentity(_,id)=>
++                                  ref(NumericDeferred id)
++                                | _=>raise CodecFailure
++                                    (Internal "numeric batch identity"))
++                              else if uniform then
+                                 new_uniform_counter fs total
+                               else new_numeric_counter ()
+                             val row = (total,cells)
+@@ -7544,10 +7725,13 @@ fun native_crc32_try meter (span as {len,...}) =
+                       in row end
+                 val prior_total = !total
+                 val _ = total := prior_total + 1
+-                val _ = case (pool,meter) of
+-                    (SOME pool,SOME meter)=>increment_cached_features
+-                      reclaim pool meter prior_total cells fs
+-                  | _=>increment_count_features meter prior_total cells fs
++                val _ = case !cells of NumericDeferred id =>
++                    (List.app (fn _=>(!codec_restore_step) 50) fs;
++                     append_numeric_batch staged_df id fs)
++                  | _ => (case (pool,meter) of
++                      (SOME pool,SOME meter)=>increment_cached_features
++                        reclaim pool meter prior_total cells fs
++                    | _=>increment_count_features meter prior_total cells fs)
+               in () end
+               val _ = List.app premise indexed_ps
+             in unchanged end
+@@ -7605,13 +7789,24 @@ fun native_crc32_try meter (span as {len,...}) =
+             val State {context,lineage,epoch,observations,documents,
+                        premise_ids,ndocs,active,bytes,incidences,...} =
+               provisional
++            fun ordered cells = case !cells of NumericDeferred id=>
++                  ordered_numeric_batch staged_df id
++              | NumericBatchOwner _=>
++                  if PolyML.pointerEq(cells,staged_df) then
++                    ordered_numeric_batch staged_df
++                      (numeric_batch_df staged_df)
++                  else raise CodecFailure(Internal "foreign numeric owner")
++              | NumericBatchPending _=>
++                  if PolyML.pointerEq(cells,staged_df) then [] else
++                    raise CodecFailure(Internal "pending numeric row")
++              | _=>ordered_numeric_counter cells
+             fun freeze (p,(total,cells)) = (p,
+               {total = !total, frequencies = freeze_count_frequencies
+-                (ordered_numeric_counter cells)})
++                (ordered cells)})
+             val counts = Redblackmap.fromOrderedList identity_compare
+               (map freeze (dlist (!staged_counts)))
+             val df = Redblackmap.fromOrderedList Int.compare
+-              (ordered_numeric_counter staged_df)
++              (ordered staged_df)
+             (* Exact interning already provides lexicographic order. Filter
+                its document/premise union rather than sorting or interning
+                accepted premise text again. Partial marks cannot escape: any

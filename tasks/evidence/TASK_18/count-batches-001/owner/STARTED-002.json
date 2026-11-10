@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-10T21:34:15.899000+00:00",
+  "command": [
+    "timeout",
+    "--signal=TERM",
+    "--kill-after=10s",
+    "120",
+    "/usr/bin/time",
+    "-f",
+    "wall=%e\nmaxrss_kib=%M\nexit=%x",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/resources-002.txt",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-batches/.agent-files/count-batches-001/RUN-UNIFORM-002.sh"
+  ],
+  "revision": "a1f2e3fb208c86d0c8a036997161838c8f293f4a",
+  "scope": "ONLY originalfailedUniformgroup unchangedassertions +matchingBatchsamecaseparity2labels; existingfixturedefinitions cloned, no filters/framework"
+}
