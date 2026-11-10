@@ -1,0 +1,20 @@
+{
+  "command": {
+    "argv": [
+      "/usr/bin/env",
+      "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "--no_prereqs",
+      "--rebuild_deps",
+      "hhScreenRoles.uo"
+    ],
+    "cwd": "/tmp/task18-coarse-ecb-kgbz258a"
+  },
+  "started_ns": 1794272593455855070,
+  "finished_ns": 1794272594020891115,
+  "pid": 3,
+  "returncode": 0,
+  "log_sha256": "d2393031285bd7a1f56db035133f1772434fb521512c5358f18721b539ea10d8"
+}

@@ -1,0 +1,812 @@
+--- current-ecb/hhDeltaIO.sml
++++ profile/hhDeltaIO.sml
+@@ -80,7 +80,7 @@
+       in bytes end
+   in work () handle error => (close_quiet owned; raise error) end
+ 
+-fun load {path, max_bytes} = with_mask (fn original =>
++fun coarse_load {path, max_bytes} = with_mask (fn original =>
+   let
+     val stage = ref "input"
+     fun step s = (stage := "read." ^ s; Hooks.checkpoint (!stage))
+@@ -96,6 +96,9 @@
+       else LoadError {stage = !stage, cause = cause error,
+                       owned_temporary = NONE, cleanup_error = NONE}
+   end)
++
++fun load args = hhRestoreCoarse.run "outer-io"
++  (fn () => coarse_load args)
+ 
+ val temporary_lock = Lock.new "hhDeltaIO.temporary"
+ val temporary_counter = ref (0 : IntInf.int)
+--- current-ecb/hhLearnDelta.sml
++++ profile/hhLearnDelta.sml
+@@ -3161,7 +3161,7 @@
+ 
+     (* Keep the old table reservation first even on the optional path.
+        Optional absence/room denial runs the original checked-slice loop. *)
+-    fun checksum_view meter (span as {owner,start,len}) = let
++    fun coarse_checksum_view meter (span as {owner,start,len}) = let
+       val _ = reserve meter 4096
+       fun sml_value () = let
+       val table = Vector.tabulate (256,fn n => let
+@@ -3176,10 +3176,15 @@
+       in loop (i+1) (Word32.xorb(Word32.>> (w,0w8),Vector.sub(table,k))) end
+       in loop 0 0wxffffffff end
+       val value = case native_crc32_try meter span of
+-          SOME crc => crc | NONE => sml_value ()
++          SOME crc => (hhRestoreCoarse.crc_native :=
++            !hhRestoreCoarse.crc_native+1; crc)
++        | NONE => (hhRestoreCoarse.crc_sml :=
++            !hhRestoreCoarse.crc_sml+1; sml_value ())
+       val _ = release meter 4096
+     in StringCvt.padLeft #"0" 8
+       (String.map Char.toLower (Word32.toString value)) end
++    fun checksum_view meter span = hhRestoreCoarse.run "crc"
++      (fn () => coarse_checksum_view meter span)
+     fun parse meter {owner,start,len} : arena = let
+       val _ = if start >= 0 andalso start <= size owner andalso len >= 16
+         andalso len <= size owner-start andalso len <= limit then ()
+@@ -3463,7 +3468,8 @@
+          wrapper, ID pair and both list spines, below the fixed192-byte fee.
+          Argument vectors stay owned by the arena. Header decimal strings
+          retain their original hypothesis fee and callback positions. *)
+-      fun goal_walk collect i = let
++      fun goal_walk collect i = hhRestoreCoarse.detail
++        (if collect then "goal-walk-plan" else "goal-walk-length") (fn () => let
+         val _ = epoch := !epoch+1
+         val generation = !epoch
+         val next = ref 0
+@@ -3595,18 +3601,21 @@
+         val goal_length = output_size (length_frame (size "goal-dag")+
+           length_frame nodes_size+length_frame hyp_size+
+           length_frame conclusion_size)
++      val _ = hhRestoreCoarse.add
++        (if collect then "goal-plan-nodes" else "goal-length-nodes")
++        (IntInf.fromInt(!next))
+       in {length=goal_length,ordered=ordered,nodes_size=nodes_size,
+           hyp_size=hyp_size,hypothesis_texts=hypothesis_texts,
+           conclusion_text=conclusion_text,generation=generation,
+-          metadata= !metadata+32+96*hyp_count,node_count= !next} end
++          metadata= !metadata+32+96*hyp_count,node_count= !next} end)
+       fun finish_goal metadata count =
+         (planning_peak := Int.max(!planning_peak,metadata);
+          node_peak := Int.max(!node_peak,count);
+          release meter metadata)
+-      fun goal_length i = let
++      fun goal_length i = hhRestoreCoarse.detail "goal-length-only" (fn () => let
+         val {length,metadata,node_count,...} = goal_walk false i
+         val _ = finish_goal metadata node_count
+-      in length end
++      in length end)
+       fun goal_plan render i = let
+         val {length=goal_length,ordered,nodes_size,hyp_size,
+              hypothesis_texts,conclusion_text=conclusion,generation,
+@@ -3698,7 +3707,9 @@
+           val _ = output meter actual_goal
+         in if actual_goal=goal_length then () else
+           raise CodecFailure (Internal "v2 goal total size") end
+-        val value = if not render then (validate();NONE) else SOME (let
++        val value = hhRestoreCoarse.detail
++          (if render then "flat-emission" else "flat-validation")
++        (fn () => if not render then (validate();NONE) else SOME (let
+           val buffer = CharArray.array(goal_length,#"\000")
+           val position = ref 0
+           fun literal text = let
+@@ -3746,7 +3757,7 @@
+             raise CodecFailure (Internal "v2 goal total size")
+           val _ = framed conclusion
+           val _ = at goal_length
+-        in CharArray.vector buffer end)
++        in CharArray.vector buffer end))
+         val _ = finish_goal metadata node_count
+       in {length=goal_length,text=value} end
+       fun goal_size i = memo_length 0 goal_count i
+@@ -4213,12 +4224,18 @@
+       in factory+future<=IntInf.fromInt(scratch_limit- !scratch) end
+     in
+       fun prepare_with compact_allowed meter arena = let
+-        val _ = check_layout meter arena
+-        val _ = control_preflight meter arena
++        val _ = hhRestoreCoarse.run "v2-layout"
++          (fn () => check_layout meter arena)
++        val _ = hhRestoreCoarse.run "v2-control-preflight"
++          (fn () => control_preflight meter arena)
+         val view = materializer meter arena
+-        val payload = payload_preflight meter arena view
++        val payload = hhRestoreCoarse.run "v2-length-preflight"
++          (fn () => hhRestoreCoarse.detail "preflight-payload"
++            (fn () => payload_preflight meter arena view))
+         val _ = claim_payload meter payload
+-        val _ = source_preflight meter arena view
++        val _ = hhRestoreCoarse.run "v2-length-preflight"
++          (fn () => hhRestoreCoarse.detail "preflight-source"
++            (fn () => source_preflight meter arena view))
+       in Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+         (fn original=>let
+         (* The successful constructor handle is installed in this masked
+@@ -4238,9 +4255,11 @@
+                 (release meter factory_charge;Exn.reraise error) end
+         val outcome=Exn.capture (fn()=>
+           Thread_Attributes.with_attributes original (fn _=>let
+-          val size = logical_size meter arena view
++          val size = hhRestoreCoarse.run "canonical-keys"
++            (fn () => logical_size meter arena view)
+           val _=Option.app (fn CheckedTextMode {charge,ranks,...}=>let
+-            val values=canonical_ranks meter arena view
++            val values=hhRestoreCoarse.detail "canonical-ranks"
++              (fn () => canonical_ranks meter arena view)
+           in Thread_Attributes.with_attributes
+             Thread_Attributes.no_interrupts (fn _=>
+               (ranks:=SOME values;release meter sorting_charge;
+@@ -4389,6 +4408,10 @@
+          ignore (#verified graph
+            (CheckedDefinition(definition_scope,i,parts)));
+          check_current ())
++      val _ = hhRestoreCoarse.add "static-definition-count"
++        (IntInf.fromInt count)
++      val (offset,term_id) = hhRestoreCoarse.detail "static-recipe-graph"
++        (fn () => let
+       val _ = Vector.appi (fn (i,value) => define i
+         (case value of V2Syntax.Var n => [Text "v",Text (atom n)]
+          | V2Syntax.Oper (thy,name,args) =>
+@@ -4404,6 +4427,7 @@
+               [Text "C",Text (atom thy),Text (atom n),number t]
+           | V2Syntax.Apply (f,x) => [Text "A",term_id f,term_id x]
+           | V2Syntax.Abs (t,b) => [Text "L",number t,term_id b])) terms
++        in (offset,term_id) end)
+       (* Register each source/current descriptor's exact symbolic arities
+          using atom IDs. This avoids retaining concatenated per-root keys;
+          the optional registry's allocation stays in charged scratch. *)
+@@ -4525,7 +4549,7 @@
+            PolyML.pointerEq(prior,environment) andalso serial=generation
+          then (goal,property)
+          else raise CodecFailure (Internal "v2 goal certificate scope"))
+-      fun neutral descriptor goal = let
++      fun neutral descriptor goal = hhRestoreCoarse.detail "row-neutral" (fn () => let
+         val _ = check_current ()
+         val _ = V2Syntax.reference (Vector.length goals) goal
+         val ids = #nodes view false goal
+@@ -4537,8 +4561,8 @@
+         val _ = (#ordered graph) hs
+         val _ = #release_nodes view ids
+         val _ = check_current ()
+-      in issue goal (V2Neutral descriptor) end
+-      fun live proof = let
++      in issue goal (V2Neutral descriptor) end)
++      fun live proof = hhRestoreCoarse.detail "row-live" (fn () => let
+         val (goal,_) = inspect proof
+         val _ = if live_context ctx then () else
+           raise CodecFailure (Unauthorized "v2 stale live context")
+@@ -4547,7 +4571,7 @@
+         val _ = List.app activate ids
+         val _ = #release_nodes view ids
+         val _ = check_current ()
+-      in issue goal V2Live end
++      in issue goal V2Live end)
+       fun use_neutral descriptor expected proof = let
+         val (goal,property) = inspect proof
+         val actual = case property of V2Neutral value => value | V2Live => now
+@@ -4660,7 +4684,7 @@
+             in Exn.release outcome end)
+       end
+       fun captured_binding_exact owner authorized binding (fact:fact)
+-          compare_canonical = let
++          compare_canonical = hhRestoreCoarse.detail "captured-binding-exact" (fn () => let
+         val _=check_current()
+         val _=V2Syntax.reference (Vector.length bindings) binding
+         val {descriptor=d,name=n,goal}=Vector.sub(bindings,binding)
+@@ -4727,7 +4751,7 @@
+                 in receipt answer end)) ()
+               val _=V2Syntax.release meter 1024
+             in Exn.release outcome end)
+-      end
++      end)
+       val _ = check_current ()
+     in {neutral=neutral,live=live,use_neutral=use_neutral,use_live=use_live,
+         captured_binding=captured_binding,
+@@ -4766,8 +4790,10 @@
+        row peak. Adopt complete cache hits already rendered and admitted
+        under the existing cumulative output/expanded-byte policy. Only the
+        immutable final strings, not the renderer or its caches, escape. *)
+-    val texts=Vector.tabulate(nd+nb,fn i=>if i<nd then #document view i
+-      else #binding view (i-nd))
++    val texts=hhRestoreCoarse.run "checked-identity-texts"
++      (fn () => Vector.tabulate(nd+nb,fn i=>if i<nd then #document view i
++        else #binding view (i-nd)))
++    val _=hhRestoreCoarse.checked_text_count := nd+nb
+     fun text i=Vector.sub(texts,i)
+     fun binding i=if i<nd orelse i>=nd+nb then NONE else
+       case Array.sub(facts,i-nd) of NONE=>NONE | SOME fact=>let
+@@ -5906,16 +5932,19 @@
+                 foldl (insert_with register_premises)
+                   (empty inert_context) (List.concat (map #1 rows))
+               | SOME meter => (case retained_bulk meter inert_context rows
+-                  registration of SOME state => state
++                  registration of SOME state =>
++                    (hhRestoreCoarse.add "retained-bulk" 1; state)
+                 | NONE => replay registration)
+-            val retained = case (source_rows,meter) of
++            val retained = hhRestoreCoarse.run "inert-retained-fold"
++              (fn () => case (source_rows,meter) of
+                 (SOME source,SOME meter) =>
+                   with_retained_registration meter (#binding_count source)
+                     (fn i => #premises (Vector.sub(#rows source,i))) build
+-              | _ => build plain_registration
+-            val selected = List.concat (List.mapPartial
++              | _ => build plain_registration)
++            val selected = hhRestoreCoarse.detail "publication-selected"
++        (fn () => List.concat (List.mapPartial
+               (fn (_,projected) => Option.map (fn (os,ps,all_ps) =>
+-                map (fn obs => (obs,ps,all_ps)) os) projected) rows)
++                map (fn obs => (obs,ps,all_ps)) os) projected) rows))
+             (* The unpublished projection only grows. Keep count cells local
+                and mutable during decoding, then publish ordered immutable
+                maps once. All quota and duplicate decisions stay in add. *)
+@@ -5926,7 +5955,7 @@
+                count-row metadata intentionally excludes them. No admission
+                reads the provisional premise map except this registry. *)
+             val seen_premises = Array.array (rebound_id_count,false)
+-            fun batch_premises indexed_ps expected_ps ps unchanged = let
++            fun batch_premises indexed_ps expected_ps ps unchanged = hhRestoreCoarse.detail "publication-premises" (fn () => let
+               val _ = if PolyML.pointerEq (ps,expected_ps) orelse
+                 list_compare identity_compare (ps,expected_ps)=EQUAL
+                 then () else
+@@ -5936,24 +5965,24 @@
+                   (Array.update (seen_premises,i,true);
+                    bytes + identity_framed_length p)
+               val bytes = foldl register 0 indexed_ps
+-            in (unchanged,bytes) end
++            in (unchanged,bytes) end)
+             (* Admission still owns document activity and first activation.
+                Only the unpublished numeric DF cells are deferred; no quota
+                or duplicate decision reads provisional DF. *)
+-            fun batch_df amount fs unchanged = let
++            fun batch_df amount fs unchanged = hhRestoreCoarse.detail "publication-df" (fn () => let
+               val _ = if amount = 1 then () else
+                 raise CodecFailure (Internal "restore document increment")
+               fun document_feature f = let
+                 val _ = (!codec_restore_step) 50
+               in increment_numeric_counter meter staged_df f end
+               val _ = List.app document_feature fs
+-            in unchanged end
++            in unchanged end)
+             (* A wire ID has one checked target binding throughout this
+                decode. Cache its count row only after add admits an active
+                observation. Different source IDs still meet in the exact
+                canonical identity map, including cross-descriptor aliases. *)
+             val staged_by_source = Array.array (source_id_count,NONE)
+-            fun batch_counts indexed_ps expected_ps amount ps fs unchanged = let
++            fun batch_counts indexed_ps expected_ps amount ps fs unchanged = hhRestoreCoarse.detail "publication-counts" (fn () => let
+               val _ = if amount = 1 then () else
+                 raise CodecFailure (Internal "restore count increment")
+               val _ = if PolyML.pointerEq (ps,expected_ps) orelse
+@@ -5981,7 +6010,7 @@
+                 val _ = List.app feature fs
+               in () end
+               val _ = List.app premise indexed_ps
+-            in unchanged end
++            in unchanged end)
+             fun insert_active
+                 ((o1 as Observation {premises,...},indexed_ps,all_ps),s) = let
+               val ps = map #2 indexed_ps
+@@ -6011,36 +6040,42 @@
+             val outcome = Exn.capture (fn () =>
+               Thread_Attributes.with_attributes original (fn _ => let
+             fun generic_active () =
+-              foldl insert_active (empty ctx) selected
++              (hhRestoreCoarse.add "active-fallback" 1;
++               foldl insert_active (empty ctx) selected)
+             (* A singleton checked descriptor owns every V2 document and
+                binding reference. Both exact current strings are required;
+                this is not a hash/ID/authority approximation. V1 and all
+                arbitrary recontext/alias paths keep ordinary insertion. *)
+-            val provisional = case (source_rows,meter) of
++            val provisional = hhRestoreCoarse.run "active-projection-fold"
++              (fn () => case (source_rows,meter) of
+                 (SOME _,SOME meter) =>
+                   if Vector.length descriptors=1 andalso
+                     (case Vector.sub(descriptors,0) of (c,s,_) =>
+                       c=compatibility andalso s=schema) then
+                     (case active_bulk meter ctx rows
+                         batch_premises batch_counts batch_df of
+-                       SOME state => state | NONE => generic_active ())
++                       SOME state => (hhRestoreCoarse.add "active-bulk" 1; state)
++                     | NONE => generic_active ())
+                   else generic_active ()
+-              | _ => generic_active ()
++              | _ => generic_active ())
+             val State {context,lineage,epoch,observations,documents,
+                        premise_ids,ndocs,active,bytes,incidences,...} =
+               provisional
+             fun freeze (p,(total,cells)) = (p,
+               {total = !total, frequencies = Redblackmap.fromOrderedList
+                 Int.compare (ordered_numeric_counter cells)})
+-            val counts = Redblackmap.fromOrderedList identity_compare
+-              (map freeze (dlist (!staged_counts)))
+-            val df = Redblackmap.fromOrderedList Int.compare
+-              (ordered_numeric_counter staged_df)
++            val counts = hhRestoreCoarse.run "count-freeze"
++              (fn () => Redblackmap.fromOrderedList identity_compare
++                (map freeze (dlist (!staged_counts))))
++            val df = hhRestoreCoarse.detail "df-freeze"
++        (fn () => Redblackmap.fromOrderedList Int.compare
++              (ordered_numeric_counter staged_df))
+             (* Exact interning already provides lexicographic order. Filter
+                its document/premise union rather than sorting or interning
+                accepted premise text again. Partial marks cannot escape: any
+                rejected admission aborts this entire unpublished decode. *)
+-            val premise_ids = Redblackmap.fromOrderedList identity_compare
++            val premise_ids = hhRestoreCoarse.detail "premise-ids-freeze"
++        (fn () => Redblackmap.fromOrderedList identity_compare
+               (if direct_ids then let
+                 val State {premise_ids,...}=retained
+                 fun accepted (p,())=case p of CheckedIdentity(_,i)=>
+@@ -6050,7 +6085,7 @@
+               in List.mapPartial accepted (dlist premise_ids) end
+               else List.mapPartial (fn (p,i) =>
+                 if Array.sub (seen_premises,i) then SOME (p,()) else NONE)
+-                (dlist (rebound_intern)))
++                (dlist (rebound_intern))))
+             val projection = State {context=context,lineage=lineage,
+               epoch=epoch,observations=observations,documents=documents,
+               premise_ids=premise_ids,counts=counts,df=df,ndocs=ndocs,
+@@ -6069,11 +6104,12 @@
+               | _ => table
+             fun ordinary_sources () = foldl source_row
+               (dempty observation_compare) rows
+-            val source_keys = case (direct_ids,meter) of
++            val source_keys = hhRestoreCoarse.run "source-keys"
++              (fn () => case (direct_ids,meter) of
+                 (true,SOME meter) =>
+                   (case source_keys_bulk meter rows of
+                      SOME table => table | NONE => ordinary_sources ())
+-              | _ => ordinary_sources ()
++              | _ => ordinary_sources ())
+             val witnesses = Vector.foldl (fn ((c,s,w), table) =>
+               dadd (sequence "descriptor-v1" [c,s]) w table)
+               (dempty codec_string_compare) descriptors
+@@ -6185,7 +6221,8 @@
+       val rebound_next = ref 0
+       val source_rebound = Array.array(if is_compact then 0 else nd+nb,
+         NONE : (identity*int) option)
+-      val proofs = new_v2_certificates_source source prepared
++      val proofs = hhRestoreCoarse.run "certificates-init"
++        (fn () => new_v2_certificates_source source prepared)
+       val feature_hash = new_atom_hash_memo meter atoms
+       val compact_owner=Option.map
+         (fn mode=>checked_identity_owner meter ctx (#current proofs)
+@@ -6223,7 +6260,7 @@
+       fun target i = case Array.sub(mapped,i) of
+           SOME (SOME value) => value
+         | SOME NONE => raise UnavailableBinding
+-        | NONE => let
++        | NONE => hhRestoreCoarse.detail "target-miss" (fn () => let
+             val {descriptor=d,name,goal} = Vector.sub(bindings,i)
+             val (compatibility,_,_) = descriptor d
+             val name = atom name
+@@ -6255,7 +6292,7 @@
+             val _ = #current proofs ()
+             val _ = Array.update(mapped,i,SOME answer)
+           in case answer of SOME value => value
+-            | NONE => raise UnavailableBinding end
++            | NONE => raise UnavailableBinding end)
+       fun rebind i = let
+         val value = target i
+         val _ = if Array.sub(active_saved,i) then #current proofs () else
+@@ -6301,10 +6338,11 @@
+                 in Array.update(doc_neutral,d,SOME proof) end)
+           | V2Syntax.Saved i => source_binding compatibility i
+       in if Array.sub(checked_docs,d) then checked_goal () else let
+-        val hashes = unique Int.compare
+-          (map (#hash feature_hash) (V2Syntax.refs_list meter raw))
+-        val _ = if hashes=V2Syntax.vector_list features then () else
+-          raise Fail "feature hashes"
++        val _ = hhRestoreCoarse.detail "feature-validation" (fn () => let
++          val hashes = unique Int.compare
++            (map (#hash feature_hash) (V2Syntax.refs_list meter raw))
++        in if hashes=V2Syntax.vector_list features then () else
++          raise Fail "feature hashes" end)
+         val _ = checked_goal ()
+         val _ = Array.update(checked_docs,d,true)
+       in () end end
+@@ -6371,7 +6409,7 @@
+             val _ = Array.update(mapped_docs,d,SOME result)
+           in result end
+       fun row ({document=d,premises,origins,representative,bytes,
+-                incidences}:V2Syntax.row) = let
++                incidences}:V2Syntax.row) = hhRestoreCoarse.detail "row-total" (fn () => let
+         val _ = #current proofs ()
+         val {descriptor=di,subject,features,...} = Vector.sub(documents,d)
+         val (compatibility,schema,_) = descriptor di
+@@ -6401,7 +6439,8 @@
+            bytes=bytes+size(frame p),incidences=incidences}
+         val original = map (make(key,compatibility,subject_fact,ps) o atom)
+           ordered_origins
+-        val projected = if authorized di andalso available ids then
++        val projected = hhRestoreCoarse.detail "row-projection"
++        (fn () => if authorized di andalso available ids then
+           ((let
+             val (key',subject') = target_document d
+             val targets = map rebind ids
+@@ -6418,10 +6457,11 @@
+               else track_collision rebound final_key (d,ids)
+           in SOME(map (make(key',now,subject',ps') o atom) ordered_origins,
+             effective,ListPair.zip(all_ids,ps')) end)
+-          handle UnavailableBinding => NONE) else NONE
++          handle UnavailableBinding => NONE) else NONE)
+         val _ = #current proofs ()
+-      in (original,projected) end
+-      val restored_rows = map row (V2Syntax.vector_list rows)
++      in (original,projected) end)
++      val restored_rows = hhRestoreCoarse.run "rows-validate/rebind"
++        (fn () => map row (V2Syntax.vector_list rows))
+       val total = Vector.foldl
+         (fn ({incidences,...}:V2Syntax.row,n) => n+incidences) 0 rows
+       val _ = grant_incidence total
+@@ -6462,10 +6502,16 @@
+         else 8*(4*nb+5*nd))+
+         8*Vector.length atoms+32+8*Vector.length descriptors+32
+       val _ = release_rows array_bytes
+-      val loaded = restore_checked_with
+-        (SOME {binding_count=nb,rows=rows})
+-        (SOME meter) (#current proofs) ctx table
++      val loaded = hhRestoreCoarse.run "checked-restore-total"
++        (fn () => restore_checked_with
++          (SOME {binding_count=nb,rows=rows})
++          (SOME meter) (#current proofs) ctx table)
+       val _ = #current proofs ()
++      val V2Syntax.Meter {work,peak,...}=meter
++      val Work {index,expansion,...}= !work
++      val _ = hhRestoreCoarse.add "owner-index-work" (!index)
++      val _ = hhRestoreCoarse.add "owner-expansion-work" (!expansion)
++      val _ = hhRestoreCoarse.add "owner-scratch-peak" (IntInf.fromInt(!peak))
+     in loaded end) ()
+       (* The entire row/replay callee has unwound. A failed compact owner
+          never publishes its keys. Clear optional validation aliases first,
+@@ -7319,7 +7365,7 @@
+ 
+ (* V2 obtains all exact owner lengths before replay. Legacy dispatch below
+    enters the original guard and parser without passing this preflight. *)
+-fun decode_snapshot_v2 {context=ctx,authority} wire =
++fun coarse_decode_snapshot_v2 {context=ctx,authority} wire =
+   codec_guard Codec.limit (fn () => let
+     val generation = Context.mutation_serial ()
+     val environment = Context.snapshot ()
+@@ -7335,6 +7381,8 @@
+     val world = V2World.capture {context=ctx,environment=environment,
+       generation=generation,namespace=namespace,
+       live=Option.isSome authority}
++    val _ = hhRestoreCoarse.add "outer-shared-world"
++      (if Option.isSome world then 1 else 0)
+     val _ = if size wire>=24 andalso size wire<=Codec.limit then () else
+       raise CodecFailure (Resource "wire length")
+     val meter = Codec.V2Syntax.new_meter ()
+@@ -7366,8 +7414,9 @@
+       val magic = String.substring(wire,start,8)
+     in if magic="HHDLTA02" then let
+         val owner_meter = Codec.V2Syntax.owner_meter meter
+-        val arena = Codec.V2Syntax.parse owner_meter
+-          {owner=wire,start=start,len=n}
++        val arena = hhRestoreCoarse.run "v2-parse"
++          (fn () => Codec.V2Syntax.parse owner_meter
++            {owner=wire,start=start,len=n})
+         val Context {compatibility,schema,...}=ctx
+         val compact_allowed=owner_count=1 andalso
+           Vector.length(#descriptors arena)=1 andalso
+@@ -7458,11 +7507,15 @@
+       (dempty stamp_key_compare) stamp_list
+     val _ = control owners stamps
+     val max_time = foldl (fn (s:stamp,n) => Int.max(#time s,n)) 0 stamp_list
+-    val projection = stamp_projection owners stamp_list (project owners ctx)
++    val projection = hhRestoreCoarse.run "outer-projection"
++      (fn () => stamp_projection owners stamp_list (project owners ctx))
+     val _ = current ()
+     val result=Stored {context=ctx,owners=owners,projection=projection,
+       stamps=stamps,next_time=max_time+1,format=2}
+   in result end) ()
++fun decode_snapshot_v2 request wire =
++  hhRestoreCoarse.run "v2-total"
++    (fn () => coarse_decode_snapshot_v2 request wire)
+ fun decode_snapshot request wire =
+   if size wire>=8 andalso String.substring(wire,0,8)="HHDLTA02" then
+     decode_snapshot_v2 request wire else decode_snapshot_v1 request wire
+--- current-ecb/hhMash.sml
++++ profile/hhMash.sml
+@@ -34,13 +34,14 @@
+ 
+ (* Only immutable numeric inputs enter these workers. kNN's elapsed-time
+    profiling counters are nontransactional if the enclosing request fails. *)
+-fun numeric_with ranker ({data, pool, parallel, ...} : context) model
++fun coarse_numeric_with ranker ({data, pool, parallel, ...} : context) model
+     {features, n} =
+   let
+     val depth = 2 * hhMesh.over_request n + 25
+-    fun naive_bayes () = ranker model
+-      {pool = pool, n = depth, goal_features = map (fn f => (f, 1.0)) features}
+-    fun nearest () = mlNearestNeighbor.thmknn_buffered data depth features
++    fun naive_bayes () = hhRestoreCoarse.leg "nb" (fn () => ranker model
++      {pool = pool, n = depth, goal_features = map (fn f => (f, 1.0)) features})
++    fun nearest () = hhRestoreCoarse.leg "knn"
++      (fn () => mlNearestNeighbor.thmknn_buffered data depth features)
+     val processors = case Thread.numPhysicalProcessors () of
+         SOME n => n | NONE => Thread.numProcessors ()
+     val (nb, knn) = if parallel andalso processors >= 4 then
+@@ -48,13 +49,17 @@
+       else (naive_bayes (), nearest ())
+   in {n = n, nb = nb, knn = knn} end
+ 
++fun numeric_with ranker context model args =
++  hhRestoreCoarse.leg "numeric"
++    (fn () => coarse_numeric_with ranker context model args)
++
+ fun numeric context model args = numeric_with hhNB.rank context model args
+ fun numeric_paired context model args =
+   numeric_with hhNB.rank_two_shards context model args
+ 
+ (* Conclusion lookups, dependency resolution and the completed MaSh leg
+    stay on the caller. *)
+-fun finish_with weight
++fun coarse_finish_with weight
+     ({pool, unknown, admitted, keys, statures, dependencies, ...} : context)
+     ({n, nb, knn} : partial) =
+   let
+@@ -78,6 +83,9 @@
+       unknown = remaining}
+   end
+ 
++fun finish_with weight context partial = hhRestoreCoarse.leg "finish"
++  (fn () => coarse_finish_with weight context partial)
++
+ fun finish context partial = finish_with hhMesh.steep_weight context partial
+ 
+ fun details_with weight context model {features, n} =
+@@ -90,7 +98,7 @@
+ fun rank context model {goal, n} = if n <= 0 then [] else #ranking
+   (details context model {features = mlFeature.fea_of_goal true goal, n = n})
+ 
+-fun mesh_with weight ({keys, ...} : context) {n, mepo, mash, unknown} =
++fun coarse_mesh_with weight ({keys, ...} : context) {n, mepo, mash, unknown} =
+   let
+     fun key name = case Redblackmap.peek (keys, name) of
+         SOME conclusion => hhMesh.Conclusion conclusion
+@@ -101,5 +109,8 @@
+        (0.5, (hhMesh.weight_facts weight mash, unknown))]
+   end
+ 
++fun mesh_with weight context args = hhRestoreCoarse.leg "pure-mesh"
++  (fn () => coarse_mesh_with weight context args)
++
+ fun mesh context args = mesh_with hhMesh.steep_weight context args
+ end
+--- current-ecb/hhMePo.sml
++++ profile/hhMePo.sml
+@@ -747,6 +747,10 @@
+       (fn (_, indices) => !indices) name_indices
+   in
+     let val facts = map with_indices cached
++        val _ = hhRestoreCoarse.add "mepo-feature-profiles"
++          (IntInf.fromInt(!profile_count))
++        val _ = hhRestoreCoarse.add "mepo-score-profiles"
++          (IntInf.fromInt(!score_count))
+     in {current_theory = current, facts = facts,
+      hopeful = List.mapPartial (fn fact =>
+        if null (#pconsts fact) then NONE else SOME (fact, NONE)) facts,
+@@ -1150,6 +1154,7 @@
+       goal max_facts =
+   if max_facts <= 0 orelse null facts then [] else
+   let
++    val coarse_score_misses = ref 0
+     (* Immutable context weights are shared; membership and dirty stamps
+        belong to this request. Chaining fixes irrelevant weights once. *)
+     val count = Vector.length weights
+@@ -1225,6 +1230,7 @@
+         if Array.sub (score_stamps, i) = !generation then
+           RealArray.sub (score_values, i)
+         else let
++          val _ = coarse_score_misses := !coarse_score_misses+1
+           val value = eligible_score fact
+           val _ = RealArray.update (score_values, i, value)
+           val _ = Array.update (score_stamps, i, !generation)
+@@ -1256,7 +1262,11 @@
+         (fn (i, _) => Array.sub (dirty_stamps, i) = stamp) (#indices fact)
+       end
+   in
+-    rank_with default_fudge prepare prepare_dirty context goal max_facts
++    let val result =
++          rank_with default_fudge prepare prepare_dirty context goal max_facts
++        val _ = hhRestoreCoarse.add "mepo-score-miss"
++          (IntInf.fromInt(!coarse_score_misses))
++    in result end
+   end
+ 
+ 
+--- current-ecb/hhNBData.sml
++++ profile/hhNBData.sml
+@@ -112,7 +112,7 @@
+   val _ = current receipt
+ in model end
+ 
+-fun attach library state = let
++fun coarse_attach library state = let
+   (* Keep the ordinary recontext policy and its exact-pointer fast path.
+      A stale/unsupported initial view returns NONE before any new callback. *)
+   val state= #state (hhLearnDelta.recontext (context library) state)
+@@ -126,6 +126,9 @@
+             NONE => attachment_ordinary library state
+           | SOME model => model)
+ end
++
++fun attach library state = hhRestoreCoarse.run "model-attach"
++  (fn () => coarse_attach library state)
+ 
+ fun pure tm =
+   if is_const tm then
+@@ -420,9 +423,11 @@
+ 
+ (* The caller supplies the complete ordered, current binding capture. Its
+    features are extracted once here and shared with the public kNN leg. *)
+-fun prepare_full {context, facts, definitions} = prepare_inputs
++fun coarse_prepare_full {context, facts, definitions} = prepare_inputs
+   {context = context, inputs = Captured, facts = facts,
+    definitions = definitions}
++fun prepare_full args = hhRestoreCoarse.run "serial-full-prepare"
++  (fn () => coarse_prepare_full args)
+ fun make_full args =
+   let val prepared = prepare_full args
+       val baseline = hhNB.compile_indexed_bounded 7 (#training prepared)
+@@ -437,7 +442,8 @@
+        consumes the frozen numeric inputs and never invokes those closures. *)
+     val training = #training prepared
+     val (baseline, acquired) = smlParallel.fork_join
+-      (fn () => hhNB.compile_indexed_bounded 6 training)
++      (fn () => hhRestoreCoarse.run "numeric-compile-worker"
++        (fn () => hhNB.compile_indexed_bounded 6 training))
+       (fn () => acquire (#context prepared))
+     val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) andalso
+       generation = Context.mutation_serial () andalso
+@@ -475,10 +481,11 @@
+     val numeric = case (failure,metadata) of
+         (NONE,SOME ({fact_bound,candidates,observations,aliases}
+                     : frozen_numeric)) =>
+-          SOME (Exn.capture (fn () => hhNB.compile_indexed_core_bounded 6
++          SOME (Exn.capture (fn () => hhRestoreCoarse.run "numeric-compile-worker"
++            (fn () => hhNB.compile_indexed_core_bounded 6
+             {fact_bound=fact_bound,document_bound=length prefix,
+              documents=documents 0 prefix,candidates=candidates,
+-             observations=observations,aliases=aliases}) ())
++             observations=observations,aliases=aliases})) ())
+       | _ => NONE
+   in FeatureResult {prefix=prefix,failure=failure,numeric=numeric} end
+ 
+@@ -508,6 +515,8 @@
+   in if not eligible then
+       make_full_acquiring args (fn _ => decode ())
+     else let
++      val (plan,sources,candidates,metadata,worker) =
++        hhRestoreCoarse.run "serial-full-prepare" (fn () => let
+       val _ = check ()
+       val plan = preparation {context=context,inputs=Captured,
+         facts=facts,definitions=definitions}
+@@ -526,6 +535,7 @@
+         | _ => NONE
+       val worker = (environment,map (fn (_,th,_,_) => dest_thm th) sources,
+         numeric_metadata)
++        in (plan,sources,candidates,metadata,worker) end)
+       (* Both outcomes are DATA until the complete join. A decoder failure
+          must not outrun document/purity/proof/numeric failure precedence.
+          Known metadata failure retains the old decoder nondemand. *)
+--- current-ecb/holyHammer.sml
++++ profile/holyHammer.sml
+@@ -351,7 +351,7 @@
+    database : (string * string * thm * DB.thminfo) list,
+    statures : hhStature.statures}
+ 
+-fun mepo_view_with seed =
++fun coarse_mepo_view_with seed =
+   let
+     val snapshot = Context.snapshot ()
+     val generation = Context.mutation_serial ()
+@@ -420,8 +420,8 @@
+               end) names
+             val _ = freshness ()
+           in result end
+-        val value = {context = hhMePo.make_context
+-              {current_theory = current, facts = facts},
++        val value = {context = hhRestoreCoarse.leg "mepo-context" (fn () =>
++          hhMePo.make_context {current_theory = current, facts = facts}),
+             statures = statures, pool = map #1 bindings, resolve = resolve}
+         val _ = freshness ()
+         val _ = previous_mepo := SOME (snapshot, namespace, value)
+@@ -435,6 +435,9 @@
+     val _ = freshness ()
+   in (value, freshness, freshness_against) end
+ 
++fun mepo_view_with seed = hhRestoreCoarse.leg "mepo-view"
++  (fn () => coarse_mepo_view_with seed)
++
+ fun mepo_view () = mepo_view_with NONE
+ 
+ fun selection_rankings ({rankings, ...} : selection) = rankings ()
+@@ -442,7 +445,8 @@
+ fun selection_check ({freshness, ...} : selection) = freshness ()
+ 
+ fun selection_resolve ({resolver, ...} : selection) names =
+-  hhSchedule.resolve_selected resolver names
++  hhRestoreCoarse.leg "resolve"
++    (fn () => hhSchedule.resolve_selected resolver names)
+ 
+ (* Publish state and model together only after successful projection. *)
+ val nb_publication = ref NONE
+@@ -805,7 +809,7 @@
+    public pool retains aliases when a learned method is part of the request. *)
+ (* Capture only requested libraries. Each evaluation owns its completed-leg
+    memo table; the captured selection itself keeps no ranking cache. *)
+-fun prepare_current full_none goal counts =
++fun coarse_prepare_current full_none goal counts =
+   let
+     val _ = if has_boolty_goal goal then () else
+       raise ERR "select_current" "a term is not of type bool"
+@@ -841,7 +845,7 @@
+         val _ = if PolyML.pointerEq (snapshot,Context.snapshot ()) then ()
+           else raise ERR "select_current" "captured context is stale"
+       in () end
+-    fun freshness () =
++    fun coarse_freshness () =
+       (case (view,mepo,direct) of
+          (SOME value,SOME (_,_,mepo_against),NONE) =>
+            shared_freshness value mepo_against
+@@ -853,6 +857,7 @@
+          if PolyML.pointerEq (snapshot, Context.snapshot ()) andalso
+             same_mash_bindings (namespace, current_namespace_thms ())
+          then () else raise ERR "select_current" "captured context is stale")
++    fun freshness () = hhRestoreCoarse.leg "freshness" coarse_freshness
+     fun pool () = case view of
+         SOME value => #pool value
+       | NONE => (case mepo of SOME (value, _, _) => #pool value
+@@ -867,13 +872,13 @@
+     fun knn features n =
+       let val (data, _, _) = valOf direct
+       in if n = 0 then [] else mlNearestNeighbor.thmknn_wdep data n features end
+-    fun mepo_rank n =
++    fun mepo_rank n = hhRestoreCoarse.leg "mepo" (fn () =>
+       let val (value, _, _) = valOf mepo in
+         hhLearn.exclude_and_take
+           (fn name => #induction
+             (hhStature.stature_of (#statures value) name)) n
+           (hhMePo.mepo_rank (#context value) goal (hhLearn.over_request n))
+-      end
++      end)
+     fun mash_rank weight features n =
+       let val value = valOf view in
+         hhMash.details_with weight (#context value) (#model value)
+@@ -956,6 +961,10 @@
+                      freshness = freshness, resolver = resolver}
+   in (selection, evaluate) end
+ 
++fun prepare_current full_none goal counts =
++  hhRestoreCoarse.leg "prepare"
++    (fn () => coarse_prepare_current full_none goal counts)
++
+ fun select_current goal counts = #1 (prepare_current false goal counts)
+ fun select_current_with_work goal counts =
+   #2 (prepare_current false goal counts) ()
+@@ -1270,7 +1279,7 @@
+ fun methods_need_learning methods =
+   List.exists (fn method => method = "nb" orelse method = "mash" orelse
+                             method = "mesh") methods
+-fun hh_learning_load {path, recorder, methods} =
++fun coarse_hh_learning_load {path, recorder, methods} =
+   case List.find (fn method => not (List.exists (fn known => known = method)
+     ["", "none", "knn", "mepo", "nb", "mash", "mesh"])) methods of
+       SOME method =>
+@@ -1307,6 +1316,9 @@
+                inactive = hhLearnDelta.snapshot_inactive_count stored} end
+         in install () handle Interrupt => raise Interrupt
+           | error => LearningLoadError (persistence_error error) end) ()
++
++fun hh_learning_load args = hhRestoreCoarse.run "public-restore-total"
++  (fn () => coarse_hh_learning_load args)
+ 
+ fun hh_learning_save {path, recorder} =
+   let

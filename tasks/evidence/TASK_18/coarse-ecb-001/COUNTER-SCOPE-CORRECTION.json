@@ -1,0 +1,34 @@
+{
+  "actual_mepo_source": {
+    "equals_frozen_current_baseline": true,
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhMePo.sml",
+    "sha256": "ff2c83517a4485c42b2b1d3d60ced25394fa72587261748818af8626dd8ca106"
+  },
+  "bounded_edges": [
+    {
+      "ordered_relevant_lines": [
+        "$(HOLDIR)/src/holyhammer/hhLearn",
+        "/tmp/task18-coarse-ecb-kgbz258a/hhMePo"
+      ],
+      "path": "/tmp/task18-coarse-ecb-kgbz258a/.hol/objs/holyHammer.uo",
+      "sha256": "3700d9768c3c85136b2a70f79888030e905c121b5aa55f93d90b2bd89b3502eb"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/.hol/objs/hhLearn.uo",
+      "relevant_lines": [
+        "$(HOLDIR)/src/holyhammer/hhMePo"
+      ],
+      "sha256": "0a101356116f743ee463ae8cd35ccb3252a05c824eef52912c1f74454f1f2850"
+    }
+  ],
+  "extra_native_runs": 0,
+  "frozen_receipts_unchanged": true,
+  "issue": "Optional MePo counter instrumentation was not first loaded; shared current hhLearn descriptor preempts local hhMePo by basename.",
+  "scope": "MODULE-ROUTES is a local28-descriptor projection. It correctly validates local descriptor bytes/source targets but its local source order is not a complete shared-loader first-use proof. Current ordinary ecb MePo implementation runs; optional profile/miss zeros represent unobserved instrumentation, not zero work.",
+  "unavailable_counter_meaning": [
+    "mepo-feature-profiles",
+    "mepo-score-profiles",
+    "mepo-score-miss"
+  ],
+  "valid_measurements": "Current private D/public H/IO/NBData/Mash wrappers and existing warm outer MePo provider/make_context spans execute. D path counters positively observed; semantic oracle unchanged."
+}

@@ -1,0 +1,27 @@
+{
+  "status": "PASS_WITH_DECLARED_OBSERVATION_SCOPE",
+  "source_sha256": "ac33277e0c831020e362cdbbf6740f3389793709cf92fe995028c1c095e1f1fe",
+  "result_sha256": "921e5ba3ca019c19f00b135b82fac9861ee33d476ec5fdfc1f140a99c28867f5",
+  "summary_sha256": "4045823ca7b7eeb7a801993b240215e71513be3ad128964d403d62821c7a9c9b",
+  "raw_sha256": "d39d23ea4176722adae49d405b06c6dea429a2c5047f8cd91bcfcc13797f4067",
+  "profile_recomputation_matches": true,
+  "events": 165,
+  "warm_calls": 160,
+  "full_M_projection": true,
+  "exclusive_sum_ns": 10905858000,
+  "public_child_union_ns": 10066895000,
+  "public_outside_child_union_ns": 838963000,
+  "warm_per_goal_means_match": true,
+  "all_four_phase_exits": 0,
+  "completed_verify_HOL_processes": 0,
+  "retained_paths_exist": 165,
+  "unobserved_counters": [
+    "mepo-feature-profiles",
+    "mepo-score-profiles",
+    "mepo-score-miss"
+  ],
+  "performance_acceptance": false,
+  "raw_clock_recomputation_matches": true,
+  "parent_seconds": "42.048400044",
+  "post_seconds": "16.871727895"
+}
