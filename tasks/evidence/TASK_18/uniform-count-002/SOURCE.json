@@ -1,0 +1,18 @@
+{
+  "candidate_base": "e80a47234a34ad1aa6a399f59d6f383152d450d6",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-uniform",
+  "holdir": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "command": "HOLDIR=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-count-uniform/src/holyhammer/delta-codec-test/run.sh",
+  "files": {
+    "src/holyhammer/hhLearnDelta.sml": "bb004dd4427309fdead4c9cb1f81569a9ccad653d75c84ed7a6603c5611b72b2",
+    "src/holyhammer/delta-codec-test/run.sh": "b2cead1703759c73472b3b9d512c01bbf890fbf6adde1ddf0a77f16730a70094",
+    "src/holyhammer/delta-codec-test/selftest.sml": "c7f29b8bca8304c2b3f7102ab007cd869fd21d81ecc21002eb1037015f43462b"
+  },
+  "runtime_files": {
+    "bin/hol": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770",
+    "bin/Holmake": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959",
+    "bin/hol.state": "b0678918be141a37bd751906a5904e10150fd1c76de0b66487e170c33d32898c"
+  },
+  "expected_main_checks": 430,
+  "scope": "F1 fixed SOME-meter uniform seed, growth, denial, work/rebuild Resource and sync/queued Interrupt; exact independent dictionary oracle, cleanup and retry. Previous 427PASS retained unchanged; new full narrow harness includes child-chain execution; no timing claim."
+}

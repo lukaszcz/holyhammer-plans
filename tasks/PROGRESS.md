@@ -22,10 +22,10 @@
   Full57 epoch004 is an audited valid failure:485/512 latency,66/66 reference.
   Normal013 affected compile/fixtures/heap/REPL28/restart33 independently pass;
   epoch005 completed INVALID:61/66 reference checks, all57 semantic validators.
-  One current M diagnostic completed and independently reviewed; its worktree
-  was removed. Length-allocation repair passed426 checks; review is running.
-  Uniform-count repair passed427; the metered-promotion review gap is being
-  fixed. Request-local NB/MePo allocation repair is in an independent worktree.
+  Current M diagnostic is reviewed; its worktree was removed. Cold repairs
+  are reviewed and integrated as `33a99e5ee7`: length426 checks, counter430;
+  metered-promotion finding closed. Their worktrees are being cleaned.
+  Request-local NB/MePo allocation repair remains in an independent worktree.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

@@ -1,0 +1,24 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.0pfQD4VW/hhLearnDelta.sml:10724: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.0pfQD4VW/hhLearnDelta.sml:10736: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml:3111: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml:3123: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml:4679: error: Value or constructor (test_uniform_metered) has not been declared in structure D
+Found near
+  check "uniform counts: metered seed, growth and exact refund"
+  (D.test_uniform_metered false)
+/tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml:4681: error: Value or constructor (test_uniform_metered) has not been declared in structure D
+Found near
+  check "uniform counts: denied seeded growth keeps exact authority"
+  (D.test_uniform_metered true)
+/tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml:4683: error: Value or constructor (test_uniform_metered_faults) has not been declared in structure D
+Found near
+  check "uniform counts: seeded work and rebuild faults refund and retry"
+  (D.test_uniform_metered_faults ())
+error in quse /tmp/hh-delta-codec-test.0pfQD4VW/selftest.sml : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

@@ -1,0 +1,15 @@
+{
+  "exit": 0,
+  "elapsed_seconds": 104.60220527648926,
+  "main_checks": 430,
+  "children": "Provider save/restart children actually rerun in strict set-eu run.sh chain; no standalone successful child raw logs retained. Any child failure exits before430main assertions.",
+  "readback": "All3 product/harness and3 runtime hashes unchanged after run.",
+  "source_sha256": "b6da890dadc5cf60508abbb50a9572e9e19d399be83defd1cfcd51a302e76fe6",
+  "codec_log_sha256": "57e8f335790aa76fbed2276598d106c92e323388ffe04408d4e9cb7fe1b6bb73",
+  "scope": "Functional validation only; no performance/engineering acceptance claim.",
+  "prior_failure": "uniform-count-002 EXIT1 before runtime checks due missing fixture-only signature exports; source/patch/log/exit retained.",
+  "candidate_commit": "b46d53b20b9290613f2895682136983b1f8f55ad",
+  "full_implementation_base": "a4db80ca3e",
+  "full_implementation_patch_sha256": "2a89e1255d8ed4af977627cd43715098cdb26419fde750a30cd5da6dc391878d",
+  "focused_fix_patch_sha256": "cf4bd8656b92f6c5333d73acb36739e0b9afc987f4417d197c0a67adc3ec5e1f"
+}
