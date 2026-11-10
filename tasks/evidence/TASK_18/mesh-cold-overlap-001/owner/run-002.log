@@ -1,0 +1,69 @@
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 3 directories
+/tmp/hh-mepo-seed.4pmCA1bw/selftest.sml:385: warning: The type of (selftest.failed) contains a free type variable. Setting it to a
+   unique monotype.
+/tmp/hh-mepo-seed.4pmCA1bw/selftest.sml:385: warning: The type of (selftest.failed) contains a free type variable. Setting it to a
+   unique monotype.
+/tmp/hh-mepo-seed.4pmCA1bw/selftest.sml:385: warning: The type of (selftest.failed_candidate) contains a free type variable.
+   Setting it to a unique monotype.
+<<HOL message: Created theory "task18_mepo_seed">>
+Saved theorem _______ "seed_alias_a"
+Saved theorem _______ "seed_alias_b"
+Saved theorem _______ "seed_induct"
+standalone MePo builds only its own original capture ...                     [32m[1mOK[0m
+plain MePo requests never initialize learning or direct kNN ...              [32m[1mOK[0m
+seed belongs to the existing exact captured MaSh owner ...                   [32m[1mOK[0m
+seed reuses inventory and statures but builds typed MePo ...                 [32m[1mOK[0m
+existing MePo cache avoids all repeated setup ...                            [32m[1mOK[0m
+unseeded oracle retains complete original construction ...                   [32m[1mOK[0m
+seeded pool, statures, ranks and resolution exactly match ...                [32m[1mOK[0m
+captured aliases remain separate ordered pool entries ...                    [32m[1mOK[0m
+definition and induction classifications are retained ...                    [32m[1mOK[0m
+MaSh alone never demands the optional MePo setup ...                         [32m[1mOK[0m
+public mesh actually uses seed without direct kNN capture ...                [32m[1mOK[0m
+public mesh preserves exact unseeded ranks and bindings ...                  [32m[1mOK[0m
+mixed methods preserve exact request order and bindings ...                  [32m[1mOK[0m
+captured MePo freshness rejects a raw namespace rebind ...                   [32m[1mOK[0m
+changed namespace uses the complete original fallback ...                    [32m[1mOK[0m
+namespace fallback preserves original ranks and resolution ...               [32m[1mOK[0m
+exact restored namespace qualifies the same seed again ...                   [32m[1mOK[0m
+namespace theorem order is required for seed qualification ...               [32m[1mOK[0m
+different current theory selects original capture fallback ...               [32m[1mOK[0m
+typed construction Interrupt propagates without publication ...              [32m[1mOK[0m
+restored snapshot with a new serial cannot reuse the seed ...                [32m[1mOK[0m
+generation fallback preserves exact original results ...                     [32m[1mOK[0m
+Exporting theory "task18_mepo_seed" ... done.
+Theory "task18_mepo_seed" took 0.02208s to build
+<<HOL message: Created theory "task18_mepo_seed_changed">>
+Saved theorem _______ "new_context_alias"
+old captured freshness rejects a different context ...                       [32m[1mOK[0m
+different context captures its current ordered binding pool ...              [32m[1mOK[0m
+different-context fallback preserves original MePo results ...               [32m[1mOK[0m
+prepared context adopts once at the original build point ...                 [32m[1mOK[0m
+prepared real MePo ranks and resolver match original ...                     [32m[1mOK[0m
+usable MePo and non-MeSh requests suppress speculation ...                   [32m[1mOK[0m
+optional caller metrics scope disables launch without replay ...             [32m[1mOK[0m
+active adoption scope runs the original typed constructor ...                [32m[1mOK[0m
+prepared mode matches caller or preserves original fallback ...              [32m[1mOK[0m
+prepared mode matches caller or preserves original fallback ...              [32m[1mOK[0m
+prepared mode matches caller or preserves original fallback ...              [32m[1mOK[0m
+prepared mode matches caller or preserves original fallback ...              [32m[1mOK[0m
+one worker overlaps caller and is joined before returning ...                [32m[1mOK[0m
+joined restore failure precedes speculative worker failure ...               [32m[1mOK[0m
+worker failure leaves restore success and demand fallback ...                [32m[1mOK[0m
+disabled overlap never invokes the speculative constructor ...               [32m[1mOK[0m
+fork denial invokes the original restore exactly once ...                    [32m[1mOK[0m
+explicit public snapshot is saved for load integration ...                   [32m[1mOK[0m
+mesh load joins private construction without early publication ...           [32m[1mOK[0m
+public first MeSh selection adopts the load-owned context ...                [32m[1mOK[0m
+public loaded MeSh ranks and resolutions equal original setup ...            [32m[1mOK[0m
+other explicit methods do not create speculative MePo contexts ...           [32m[1mOK[0m
+public load under caller metrics retains sequential MePo demand ...          [32m[1mOK[0m
+public successful restore discards a failed speculative build ...            [32m[1mOK[0m
+failed speculative work is rebuilt only at public demand ...                 [32m[1mOK[0m
+public decoder failure keeps old model and no speculative error ...          [32m[1mOK[0m
+prepared contexts never bypass a changed namespace inventory ...             [32m[1mOK[0m
+worker snapshot restore invalidates speculation by serial ...                [32m[1mOK[0m
+mutating cancellation callbacks keep original order and failure ...          [32m[1mOK[0m
+MEPO_SEED_CHECKS 51

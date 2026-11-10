@@ -1,0 +1,10 @@
+{
+  "failed_run": "run-001.log",
+  "failed_primitive_exit": 1,
+  "source_commit": "a8d08cb5d5b2afba3888d03277bb68a0e8942587",
+  "reason": "HolKernel.open shadows Thread to nested worker module; Mutex/ConditionVar are available as plain structures, as used by existing smlParallel",
+  "changed": "Only eight Thread. qualifiers in new join fixture; no assertions or product code changed",
+  "old_fixture_sha256": "86e7f4f323e6bd4c93c3d8d6a216aa3ba59f73db5a580d41309ea60105ec8f91",
+  "new_fixture_sha256": "2a9b859e23f66e68dd73f19ee40c537742d392f9ca36255748f68275414a1d53",
+  "original_fixture": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/mesh-cold-overlap-001/epoch-001/selftest.sml"
+}

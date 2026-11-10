@@ -1,0 +1,59 @@
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 3 directories
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:243: error: Structure (Mutex) has not been declared in structure Thread
+Found near Thread.Mutex.mutex ()
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:244: error: Structure (ConditionVar) has not been declared in structure Thread
+Found near Thread.ConditionVar.conditionVar ()
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:249: error: Structure (ConditionVar) has not been declared in structure Thread
+Found near
+  if ! caller_seen then () else
+  (Thread.ConditionVar.wait (ready_signal, lock); wait_caller ())
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:251: error: Structure (Mutex) has not been declared in structure Thread
+Found near
+  (
+     Thread.Mutex.lock lock;
+     wait_caller ();
+     worker_done := true;
+     Thread.Mutex.unlock lock;
+     ... ...
+     )
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:252: error: Structure (Mutex) has not been declared in structure Thread
+Found near
+  (
+     Thread.Mutex.lock lock;
+     wait_caller ();
+     worker_done := true;
+     Thread.Mutex.unlock lock;
+     ... ...
+     )
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:253: error: Structure (Mutex) has not been declared in structure Thread
+Found near
+  (
+     Thread.Mutex.lock lock;
+     caller_seen := true;
+     Thread.ConditionVar.signal ready_signal;
+     Thread.Mutex.unlock lock;
+     17
+     )
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:254: error: Structure (ConditionVar) has not been declared in structure Thread
+Found near
+  (
+     Thread.Mutex.lock lock;
+     caller_seen := true;
+     Thread.ConditionVar.signal ready_signal;
+     Thread.Mutex.unlock lock;
+     17
+     )
+/tmp/hh-mepo-seed.lLJdPJwc/selftest.sml:254: error: Structure (Mutex) has not been declared in structure Thread
+Found near
+  (
+     Thread.Mutex.lock lock;
+     caller_seen := true;
+     Thread.ConditionVar.signal ready_signal;
+     Thread.Mutex.unlock lock;
+     17
+     )
+error in quse /tmp/hh-mepo-seed.lLJdPJwc/selftest.sml : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
