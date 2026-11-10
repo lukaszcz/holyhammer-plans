@@ -1,0 +1,22 @@
+{
+  "commit": "98ee66acaf222e7d3528c98ed23eebc8c65ef12f",
+  "seam": "8cad28dd321d8033dd10ac90e725dd24cb6c597e",
+  "patch_sha256": "6d3b71c92631a19b114b18cb2b83a74d9c332f2f86f9d90744f5e9613ad564a3",
+  "files": [
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "sha256": "42397461ae49869911d8f4fed8b0e9e1934f56938b07a3eeb7f667e9a9e91ca3",
+      "bytes": 436323
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "a6f01f123a706c43079c4556c7d47375644ce207e9bc8614326ba1a9530d7246",
+      "bytes": 262332
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "d0e4cb125c44fd8530991e280de9a942880b790d1bb17ee7e04bc3c880713190",
+      "bytes": 298684
+    }
+  ]
+}

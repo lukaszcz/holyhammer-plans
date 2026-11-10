@@ -10,6 +10,11 @@ completed verification exits1, starts zero HOL children and preserves report
 hashes. No unchanged retry or task acceptance follows. A bounded measured-cost
 source repair is in progress. Prefix003 and unchanged functional evidence are
 reused. User scope: finish18, commit/update progress, STOP before TASK19.
+Reviewed D repairs are integrated privately as `6da74741ce`: scalar validation
+avoids discarded decimal fields; exact neutral goals share completed proofs.
+Their focused450/456 checks pass; metering review F1 is fixed and retested.
+Combined codec and one M diagnostic precede a new frozen full gate. No current
+performance acceptance is claimed.
 
 
 The repaired full57 cohort `task18-engineering-final-003` closed on

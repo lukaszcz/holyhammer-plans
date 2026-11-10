@@ -1,0 +1,63 @@
+{
+  "source_seam": "8cad28dd321d8033dd10ac90e725dd24cb6c597e",
+  "borrowed_revision": "6161f91da0cc23b5fbd7567e6837a7423198d45e",
+  "files": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-neutral-proof-sharing/src/holyhammer/hhLearnDelta.sml",
+      "sha256": "42397461ae49869911d8f4fed8b0e9e1934f56938b07a3eeb7f667e9a9e91ca3",
+      "bytes": 436323
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-neutral-proof-sharing/src/holyhammer/delta-codec-test/run.sh",
+      "sha256": "a6f01f123a706c43079c4556c7d47375644ce207e9bc8614326ba1a9530d7246",
+      "bytes": 262332
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-neutral-proof-sharing/src/holyhammer/delta-codec-test/selftest.sml",
+      "sha256": "d0e4cb125c44fd8530991e280de9a942880b790d1bb17ee7e04bc3c880713190",
+      "bytes": 298684
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-neutral-proof-sharing/.agent-files/neutral-proof-sharing-001/run-retained-004.sh",
+      "sha256": "df7673dad9d3a2d4592055e4cb2d32b137cd46dfaf221315c6b085c7500df8c0",
+      "bytes": 262583
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "sha256": "e759d0d881151e3fedb90f66a208f76ac9328ea4eb369efe53e4c439ff5a1b5b",
+      "bytes": 14757766
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770",
+      "bytes": 41352264
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959",
+      "bytes": 3343104
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNB.sml",
+      "sha256": "286c23dc672bd8f9b77860b3a63f28aa94be43fc67932c4541d24528c77991e3",
+      "bytes": 62792
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNB.sig",
+      "sha256": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9",
+      "bytes": 9274
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNBData.sml",
+      "sha256": "50ee8c1f0d2f162e57ad490ff86bf0ce4420b7f4da9070b4fa9dc833f620d822",
+      "bytes": 45873
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+      "bytes": 5428
+    }
+  ],
+  "scope": "FinalF1corrected ONEexistingcodec445+11expected/fourchild; no timing",
+  "commit": "98ee66acaf222e7d3528c98ed23eebc8c65ef12f"
+}

@@ -1,0 +1,12 @@
+{
+  "integration_commit": "6da74741ce6411664deeba8b88a124ecab274703",
+  "parent": "43b251f52c",
+  "patch_applied_without_conflicts": true,
+  "patch_sha256": "6d3b71c92631a19b114b18cb2b83a74d9c332f2f86f9d90744f5e9613ad564a3",
+  "combined_scalar_and_neutral_hooks_retained": true,
+  "integrated_files": {
+    "src/holyhammer/hhLearnDelta.sml": "517514f55f42e8bafab6f7697d8e29adb5626c5edb252b7d414c88c9ca30f187",
+    "src/holyhammer/delta-codec-test/run.sh": "c595ef294d18d682288407e43951fd63258faaf36d531d9c68fedd054bd26a30",
+    "src/holyhammer/delta-codec-test/selftest.sml": "d0e4cb125c44fd8530991e280de9a942880b790d1bb17ee7e04bc3c880713190"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "SOURCE_TEST_FROZEN_NATIVE_NOT_STARTED",
+  "parent_fixture_commit": "6161f91da0cc23b5fbd7567e6837a7423198d45e",
+  "files": {
+    "src/holyhammer/hhLearnDelta.sml": "14b1b9555f76c78445e8210569eac3c562592311c8a4965d9ebcb52381f66a1d",
+    "src/holyhammer/delta-codec-test/run.sh": "6e1958c19e63032bb6866cf0f7f4e5b712874be445e09fbacd2e44f07730c935",
+    "src/holyhammer/delta-codec-test/scalar-goal-inject.py": "250d4b0f79dd2de728d9e454a305934a09a2987a240c895f3d5672950e72a4c5",
+    "src/holyhammer/delta-codec-test/scalar-goal-fixture.sml": "c06f59ce5fa8408c8ac70227dfa1c338dff1baed89e9551ae2955681fc027d91",
+    "src/holyhammer/delta-codec-test/scalar-goal-selftest.sml": "50e5bd932584e167e6d34d0afae45f0de25ef6cc301f8c63528b5f4431f86c59"
+  },
+  "source_stage": "/tmp/task18-goal-scalars-source-001",
+  "runtime_holdir": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+  "runtime_heap": "bin/hol.state",
+  "native_command": "HOLDIR=A sh /tmp/task18-goal-scalars-source-001/src/holyhammer/delta-codec-test/run.sh",
+  "static_checks": "Whole-directory strict h4pedant0, gitdiffcheck0, shsyntax0, Pythoninjectorcompile0"
+}

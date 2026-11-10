@@ -1,0 +1,401 @@
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 33a8214b29..4b8be2c4be 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -65,6 +65,11 @@ s = s.replace(anchor,
+   'val test_v2_probe = ref (fn (_ : string) => ())\n' +
+   'val test_symbol_probe = ref (fn (_ : string) => ())\n' +
+   'val test_symbol_no_fill = ref false\n' +
++  'val test_neutral_disabled = ref false\n' +
++  'val test_neutral_force_deny = ref false\n' +
++  'val test_neutral_hits = ref 0\n' +
++  'val test_neutral_misses = ref 0\n' +
++  'val test_neutral_probe = ref (fn (_ : string) => ())\n' +
+   'val test_symbol_activations = ref 0\n' +
+   'val test_disable_atom_hash = ref false\n' +
+   'val test_v2_evict_symbols = ref false\n' +
+@@ -445,13 +450,35 @@ replace_once('fun neutral descriptor goal = let\n'
+   'fun neutral descriptor goal = let\n'
+   '        val _ = (!test_v2_probe) "neutral-before"\n'
+   '        val _ = check_current ()')
+-replace_once('val _ = (#ordered graph) hs\n'
+-  '        val _ = #release_nodes view ids\n'
+-  '        val _ = check_current ()',
+-  'val _ = (#ordered graph) hs\n'
+-  '        val _ = #release_nodes view ids\n'
++replace_once('      in proof end\n      fun live proof',
+   '        val _ = (!test_v2_probe) "neutral-after"\n'
+-  '        val _ = check_current ()')
++  '        val _ = check_current ()\n'
++  '      in proof end\n      fun live proof')
++replace_once('if count>(V2Syntax.scratch_limit-96) div 64 orelse',
++  'if !test_neutral_disabled orelse\n'
++  '                 count>(V2Syntax.scratch_limit-96) div 64 orelse')
++replace_once('not(V2Syntax.optional_cells meter (count+1) 64)',
++  'not(let val V2Syntax.Meter {scratch,...}=meter\n'
++  '                   val held=if !test_neutral_force_deny then\n'
++  '                     V2Syntax.scratch_limit- !scratch else 0\n'
++  '                   val _=V2Syntax.reserve meter held\n'
++  '                   val answer=V2Syntax.optional_cells meter (count+1) 64\n'
++  '                   val _=V2Syntax.release meter held\n'
++  '                 in answer end)')
++replace_once('val outcome = Exn.capture (fn () => Array.array(count,NONE :',
++  'val outcome = Exn.capture (fn () =>\n'
++  '                  ((!test_neutral_probe) "admit"; Array.array(count,NONE :')
++replace_once('(string * v2_goal_certificate) option)) ()',
++  '(string * v2_goal_certificate) option))) ()')
++replace_once('val proof = case cached of SOME proof => let',
++  'val proof = case cached of SOME proof => let\n'
++  '            val _ = test_neutral_hits := !test_neutral_hits+1')
++replace_once('          | NONE => let\n'
++  '            val ids = #nodes view false goal',
++  '          | NONE => let\n'
++  '            val _ = test_neutral_misses := !test_neutral_misses+1\n'
++  '            val _ = (!test_neutral_probe) "miss"\n'
++  '            val ids = #nodes view false goal')
+ replace_once('fun live proof = let\n'
+   '        val (goal,_) = inspect proof',
+   'fun live proof = let\n'
+@@ -512,12 +539,12 @@ def inject_exact_index_steps(source):
+ replace_once('val _ = #activate graph i\n'
+   '              val _ = check_current ()',
+   'val _ = if !test_v2_evict_symbols andalso\n'
+-  '                Option.isSome (!symbols) then let\n'
++  '                symbols_available () then let\n'
+   '                  val _ = test_v2_evict_symbols := false\n'
+   '                  val V2Syntax.Meter {scratch,...} = meter\n'
+   '                  val amount = V2Syntax.scratch_limit- !scratch+1\n'
+   '                  val _ = V2Syntax.reserve meter amount\n'
+-  '                  val _ = if not (Option.isSome (!symbols)) andalso\n'
++  '                  val _ = if not (symbols_available ()) andalso\n'
+   '                    !symbol_charge=0 then () else\n'
+   '                    raise Fail "forced symbol eviction did not clear"\n'
+   '                  val _ = test_v2_evictions := !test_v2_evictions+1\n'
+@@ -1377,6 +1404,8 @@ cat >> "$stage/scan.sig" <<'SML'
+   val test_refs_interrupts : unit -> bool
+   val test_width_boundaries : unit -> bool
+   val test_refs_mode : bool -> (unit -> 'a) -> 'a * int
++  val test_neutral_sharing : context -> string -> int -> bool
++  val test_neutral_mode : bool -> (unit -> 'a) -> 'a * int * int
+   val test_world_guard : context -> context -> int -> bool
+   val test_world_certificates : context -> string -> bool
+   val test_symbol_capacity : context -> string -> bool
+@@ -5255,6 +5284,131 @@ fun test_cell_hint_guards () = CellHintFixture.guards()
+ fun test_cell_hint_faults () = CellHintFixture.faults()
+ fun test_cell_hint_atomic () = CellHintFixture.atomic()
+ 
++fun test_neutral_mode enabled action = let
++  val prior = !test_neutral_disabled
++  val _ = test_neutral_disabled := not enabled
++  val _ = test_neutral_hits := 0
++  val _ = test_neutral_misses := 0
++  val result = Exn.capture action ()
++  val _ = test_neutral_disabled := prior
++in (Exn.release result,!test_neutral_hits,!test_neutral_misses) end
++
++fun test_neutral_sharing ctx wire mode = codec_guard Codec.limit (fn()=>let
++  val meter = Codec.V2Syntax.new_meter ()
++  val arena = Codec.V2Syntax.parse meter {owner=wire,start=0,len=size wire}
++  val prepared = Codec.V2Syntax.prepare meter arena
++  val Context {compatibility=descriptor,...} = ctx
++  val other = valOf(List.find (fn text=>text<>descriptor)
++    (Vector.foldr (op ::) [] (#atoms arena)))
++  val _=if mode=8 then hhAuthority.fixture_available false else ()
++  val proof = Codec.new_v2_certificates (fn()=>()) ctx prepared
++  val _=hhAuthority.fixture_available true
++  val Codec.V2Syntax.Meter {scratch,...} = meter
++  val base = #test_charge proof ()
++  val initial = !scratch
++  val _ = test_neutral_hits := 0
++  val _ = test_neutral_misses := 0
++  fun get name = #neutral proof name 0
++  fun use name value = #use_neutral proof name 0 value
++  fun rejected result = case result of
++      Exn.Exn (CodecFailure (Internal _))=>true | _=>false
++  fun evict () = let
++    val amount = Codec.V2Syntax.scratch_limit- !scratch+1
++    val _ = Codec.V2Syntax.reserve meter amount
++  in Codec.V2Syntax.release meter amount end
++  val result = Exn.capture (fn()=>case mode of
++      0=>let val first=get descriptor val second=get descriptor
++        in use descriptor first; use descriptor second;
++          !test_neutral_hits=1 andalso !test_neutral_misses=1 end
++    | 1=>let
++        val first=get descriptor
++        val foreign=get other
++        val again=get descriptor
++        val cached=get descriptor
++      in use descriptor first; use other foreign; use descriptor again;
++        use descriptor cached;
++        rejected(Exn.capture (use other) cached) andalso
++        !test_neutral_hits=1 andalso !test_neutral_misses=3 end
++    | 2=>let
++        val _=test_neutral_force_deny:=true
++        val first=get descriptor
++        val _=test_neutral_force_deny:=false
++        val _=use descriptor first
++      in #test_charge proof()=base andalso
++        !test_neutral_hits=0 andalso !test_neutral_misses=1 end
++    | 3=>let
++        val first=get descriptor
++        val _=evict()
++        val second=get descriptor
++      in use descriptor first; use descriptor second;
++        #test_charge proof()=0 andalso !test_neutral_hits=0 andalso
++        !test_neutral_misses=2 end
++    | 4=>let
++        val fired=ref false
++        val _=test_neutral_probe:=(fn at=>if at="admit" then
++          (fired:=true;evict()) else ())
++        val first=get descriptor
++        val _=test_neutral_probe:=(fn _=>())
++      in use descriptor first; !fired andalso #test_charge proof()=0 end
++    | 5=>let
++        val first=get descriptor
++        val _=Context.restore(Context.snapshot())
++        val result=Exn.capture get descriptor
++      in case result of Exn.Exn(CodecFailure(Unauthorized _))=>true
++        | _=>false end
++    | 9=>let
++        val first=get descriptor
++        val copy=String.implode(List.tabulate(size descriptor,
++          fn i=>String.sub(descriptor,i)))
++        fun limited maximum = let
++          val previous= !codec_compare_steps
++          val steps=ref 0
++          val _=codec_compare_steps:=(fn()=>
++            (steps:= !steps+1;if !steps>maximum then
++              raise CodecFailure(Resource "comparison work") else ()))
++          val outcome=Exn.capture get copy
++          val _=codec_compare_steps:=previous
++        in case outcome of
++            Exn.Exn(CodecFailure(Resource "comparison work"))=>true
++          | _=>false end
++        val lookup=limited 0
++        val property=limited 1
++        val previous= !codec_compare_bytes
++        val prior_cache= !codec_compare_cache
++        val _=codec_compare_cache:=NONE
++        val _=codec_compare_bytes:=(fn _=>raise Interrupt)
++        val stopped=Exn.capture get copy
++        val _=codec_compare_bytes:=previous
++        val _=codec_compare_cache:=prior_cache
++        val _=use descriptor first
++        val fresh=get copy
++      in use copy fresh;
++        lookup andalso property andalso
++        (case stopped of Exn.Exn Interrupt=>true | _=>false) andalso
++        !test_neutral_misses=1 end
++    | kind=>if kind=6 orelse kind=7 then let
++        val _=test_neutral_probe:=(fn at=>if at="admit" then
++          (if kind=6 then raise Interrupt else raise Fail "neutral allocation")
++          else ())
++        val stopped=Exn.capture get descriptor
++        val balanced= #test_charge proof()=base andalso !scratch=initial
++        val _=test_neutral_probe:=(fn _=>())
++        val fresh=get descriptor
++      in use descriptor fresh; balanced andalso
++        (case stopped of Exn.Exn Interrupt=>kind=6
++          | Exn.Exn(Fail "neutral allocation")=>kind=7 | _=>false) end
++      else if kind=8 then let val first=get descriptor
++        val second=get descriptor
++      in use descriptor first; use descriptor second;
++        #test_charge proof()=0 andalso
++        !test_neutral_hits=0 andalso !test_neutral_misses=2 end
++      else false) ()
++  val _=test_neutral_probe:=(fn _=>())
++  val _=test_neutral_disabled:=false
++  val _=test_neutral_force_deny:=false
++  val _= #close proof ()
++in Exn.release result end) ()
++
+ end
+ SML
+ mv "$stage/scan.sml" "$stage/hhLearnDelta.sml"
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 95ad06b1ab..64ee6028ec 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5647,4 +5647,34 @@ val _=check "packed attachment: public indexed counts/ranks avoid text rendering
+       rank model q=rank replay q) queries end)
+ val _=check "packed controller: exact early bound and fault/IRQ unwind"
+   (D.test_packed_controller())
++
++fun np_case mode = D.test_neutral_sharing
++  (v2c_context ("neutral sharing "^Int.toString mode)) symbol_inner mode
++val _=check "neutral proofs: repeated exact goal shares completed certificate"
++  (np_case 0)
++val _=check "neutral proofs: descriptor replacement and property stay exact"
++  (np_case 1)
++val _=check "neutral proofs: real optional denial keeps old kernel admissible"
++  (np_case 2)
++val _=check "neutral proofs: required pressure clears/refunds both arrays"
++  (np_case 3)
++val _=check "neutral proofs: admission eviction never revives released storage"
++  (np_case 4)
++val _=check "neutral proofs: cached goal retains mutation/restore fence"
++  (np_case 5)
++val _=check "neutral proofs: allocation IRQ refunds and retries"
++  (np_case 6)
++val _=check "neutral proofs: allocation exception refunds and retries"
++  (np_case 7)
++val _=check "neutral proofs: absent parent cache retains ordinary kernel"
++  (np_case 8)
++val _=check "neutral proofs: hit equality retains scan/step budgets and IRQ"
++  (np_case 9)
++val _=check "neutral proofs: public alias restore matches unshared counts/bytes"
++  (let
++    fun load ()= #1(ci_load true NONE (pi_saved()) v2c_second)
++    val (shared,hits,_)=D.test_neutral_mode true load
++    val (ordinary,_,_)=D.test_neutral_mode false load
++  in hits>0 andalso cmf_same_bytes shared ordinary andalso
++    PublicD.encode_retained shared=PublicD.encode_retained ordinary end)
+ end
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index ae02eef5b1..76ab98aeb4 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -4973,8 +4973,11 @@ fun native_crc32_try meter (span as {len,...}) =
+       (* One successful live property per exact global node, not a second
+          collection of kernel values or per-root copies of semantic graphs. *)
+       val proposed = if Option.isSome namespace then count else 0
+-      val symbols = ref
+-        (NONE : symbol_certificate option array option)
++      datatype symbol_storage = NoSymbols
++        | Symbols of symbol_certificate option array
++        | SharedSymbols of symbol_certificate option array *
++            (string * v2_goal_certificate) option array
++      val symbols = ref NoSymbols
+       val symbol_charge = ref 0
+       (* Storage is allocated once. Clearing permanently ends generation 0;
+          a fixed terminal generation avoids allocation or overflow in clear. *)
+@@ -4982,7 +4985,7 @@ fun native_crc32_try meter (span as {len,...}) =
+       val symbol_registration = ref
+         (NONE : (unit -> unit) option ref option)
+       fun clear_symbols () =
+-        (symbols := NONE; symbol_generation := 1;
++        (symbols := NoSymbols; symbol_generation := 1;
+          V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
+       val _ = if proposed=0 orelse
+         not (V2Syntax.optional_cells meter (proposed+4) 8) then () else let
+@@ -4990,7 +4993,7 @@ fun native_crc32_try meter (span as {len,...}) =
+         in if V2Syntax.optional_cells meter 1 64 then let
+             val cell = ref (SOME clear_symbols)
+             val V2Syntax.Meter {evictions,...} = meter
+-            val _ = symbols := SOME
++            val _ = symbols := Symbols
+               (Array.array(proposed,NONE : symbol_certificate option))
+             val _ = symbol_registration := SOME cell
+           in evictions := cell:: !evictions end
+@@ -4999,8 +5002,9 @@ fun native_crc32_try meter (span as {len,...}) =
+         (clear_symbols ();
+          Option.app (fn cell => cell := NONE) (!symbol_registration);
+          symbol_registration := NONE)
+-      fun cached_symbol i = case !symbols of NONE => NONE
+-        | SOME values => Array.sub(values,i)
++      fun cached_symbol i = case !symbols of NoSymbols => NONE
++        | Symbols values => Array.sub(values,i)
++        | SharedSymbols (values,_) => Array.sub(values,i)
+       fun is_symbol i = i<offset orelse
+         (case V2Syntax.table_sub(terms,i-offset) of V2Syntax.Const _ => true
+          | _ => false)
+@@ -5008,7 +5012,8 @@ fun native_crc32_try meter (span as {len,...}) =
+         if PolyML.pointerEq(saved,scope) andalso i=expected then
+           check_current ()
+         else raise CodecFailure (Internal "v2 symbol certificate scope")
+-      fun symbols_available () = Option.isSome (!symbols)
++      fun symbols_available () = case !symbols of NoSymbols => false
++        | _ => true
+       fun remember_symbol i = Thread_Attributes.with_attributes
+           Thread_Attributes.no_interrupts (fn _ =>
+         if not (symbols_available ()) orelse
+@@ -5033,8 +5038,10 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _ = check_current ()
+               (* Reacquire only after construction and the current fence.
+                  No array borrowed before a callback can survive eviction. *)
+-            in case !symbols of NONE => () | SOME values =>
+-              Array.update(values,i,SOME proof) end)
++            in case !symbols of NoSymbols => ()
++              | Symbols values => Array.update(values,i,SOME proof)
++              | SharedSymbols (values,_) =>
++                  Array.update(values,i,SOME proof) end)
+             handle error => (rollback (); Exn.reraise error)
+           end
+         end)
+@@ -5060,17 +5067,66 @@ fun native_crc32_try meter (span as {len,...}) =
+          else raise CodecFailure (Internal "v2 goal certificate scope"))
+       fun neutral descriptor goal = let
+         val _ = check_current ()
+-        val _ = V2Syntax.reference (Vector.length goals) goal
+-        val ids = #nodes view false goal
+-        val _ = register_arities descriptor ids
+-        val {hypotheses,conclusion} = Vector.sub(goals,goal)
+-        val hs = values term_id hypotheses
+-        val result = term_id conclusion
+-        val _ = (#scope graph) (hs,result)
+-        val _ = (#ordered graph) hs
+-        val _ = #release_nodes view ids
++        val count = Vector.length goals
++        val _ = V2Syntax.reference count goal
++        (* Reuse the symbol cache's charged owner and eviction callback.
++           No extra controller survives denial. The optional array prepays
++           its header, shared-storage wrapper and every possible slot pair;
++           pressure clears/refunds both arrays before required work retries.
++           Existing binding/document memos still retain their own proofs. *)
++        val _ = Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _ => case !symbols of
++            Symbols _ => let
++              val saved_generation = !symbol_generation
++            in if count>(V2Syntax.scratch_limit-96) div 64 orelse
++                 not(V2Syntax.optional_cells meter (count+1) 64)
++              then () else let
++                val charge = 96+64*count
++                val outcome = Exn.capture (fn () => Array.array(count,NONE :
++                  (string * v2_goal_certificate) option)) ()
++                fun refund () = V2Syntax.release meter charge
++              in case outcome of Exn.Exn error =>
++                  (refund (); Exn.reraise error)
++                | Exn.Res shared => case !symbols of Symbols values =>
++                    if saved_generation<> !symbol_generation then refund ()
++                    else (symbol_charge := !symbol_charge+charge;
++                          symbols := SharedSymbols(values,shared))
++                  | _ => refund ()
++              end
++            end
++          | _ => ())
++        val cached = case !symbols of SharedSymbols(_,shared) =>
++            (case Array.sub(shared,goal) of SOME (prior,proof) =>
++              if same(prior,descriptor) then SOME proof else NONE
++            | NONE => NONE)
++          | _ => NONE
++        val proof = case cached of SOME proof => let
++            val (saved,property) = inspect proof
++            val _ = case property of V2Neutral prior =>
++                if saved=goal andalso same(prior,descriptor) then () else
++                  raise CodecFailure (Internal "v2 shared neutral property")
++              | _ => raise CodecFailure
++                  (Internal "v2 shared neutral certificate")
++          in proof end
++          | NONE => let
++            val ids = #nodes view false goal
++            val _ = register_arities descriptor ids
++            val {hypotheses,conclusion} = Vector.sub(goals,goal)
++            val hs = values term_id hypotheses
++            val result = term_id conclusion
++            val _ = (#scope graph) (hs,result)
++            val _ = (#ordered graph) hs
++            val _ = #release_nodes view ids
++            val _ = check_current ()
++            val proof = issue goal (V2Neutral descriptor)
++            (* Reacquire after traversal and its final fence: required work
++               or an interrupted caller may have cleared the shared owner. *)
++            val _ = case !symbols of SharedSymbols(_,shared) =>
++                Array.update(shared,goal,SOME(descriptor,proof))
++              | _ => ()
++          in proof end
+         val _ = check_current ()
+-      in issue goal (V2Neutral descriptor) end
++      in proof end
+       fun live proof = let
+         val (goal,_) = inspect proof
+         val _ = if live_context ctx then () else
