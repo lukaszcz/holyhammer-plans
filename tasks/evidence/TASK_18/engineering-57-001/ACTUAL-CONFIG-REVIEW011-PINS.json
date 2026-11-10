@@ -1,0 +1,14 @@
+{
+  "verdict": "PASS_PREPARED_CONFIG_ONLY",
+  "files": {
+    ".agent-files/artifacts/task31/reference-refresh/materials/task18-engineering-final-011/config.json": "909c0d4d53f44a1eed1a03e67cc6bba1664654afeb630e0deca1056e21574145",
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json": "707b47c0150c6e5b7a593affc3f47aded1e8069879c23d909a47a38cbbea282e",
+    ".agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/frozen.json": "57f82d021b335ab6bc3f1ecd87534426bf64471b0dc848f11758381a58b05463"
+  },
+  "slots": 57,
+  "latency_gate_count": 512,
+  "reference_gate_count": 66,
+  "observed_disk_free_bytes": 47813775360,
+  "disk_floor_bytes": 8589934592,
+  "native": "NOT_STARTED_AT_REVIEW"
+}
