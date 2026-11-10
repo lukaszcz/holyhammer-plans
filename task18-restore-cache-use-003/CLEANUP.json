@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "removed_temporary_stage": "/tmp/task18-restore-cache-use-003",
+  "retained_temporary_inputs": 22,
+  "retained_unwrapped_preimages": 6,
+  "source_pin": "7e1c1aaf9054624c79318d0849950c0aadde9447e14ab5e23a0925bc4f3851ff",
+  "pathmap_pin": "21f3d7003bc98ba79a6542d9b117253c25eae6daae88c0509dc94677538214e0",
+  "sole_images": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.state": {
+      "sha256": "3ce2062df0819d449f8294ef655e6ae2f1721c2079af791d9fd2723d929feeae",
+      "bytes": 36829127
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.exe": {
+      "sha256": "f4441222ecdca928bc92e013395f98dd37993b7883def02f64ff6e6d8a2b2f61",
+      "bytes": 139411416
+    }
+  },
+  "scope": "Root-authorized exact owned stage only. All22 retained source/metadata hashes verified against old bytes before removal; six835 preimages retained. Sole raw/state/exe stay in E. No native/runtime/source mutation."
+}

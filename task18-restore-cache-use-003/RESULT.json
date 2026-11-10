@@ -1,0 +1,153 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "source_revision": "835e9701400f8d45c724cb0bd56c4586d2c1006b",
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/SOURCE.json",
+    "bytes": 3170,
+    "sha256": "7e1c1aaf9054624c79318d0849950c0aadde9447e14ab5e23a0925bc4f3851ff"
+  },
+  "commands": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/commands.json",
+    "bytes": 4370,
+    "sha256": "01ff2c33a568b3831e1a0071286c5630e1151013a06d6eb4d3cc31f39d077f4e"
+  },
+  "phases": {
+    "M-diagnostic": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/M-diagnostic.exit.json",
+        "bytes": 11816,
+        "sha256": "1a05396980b638041b6d449cc14cfa9ec24d74cfd3b8c5871f151df16ced0b5c"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/M-diagnostic.started.json",
+        "bytes": 1537,
+        "sha256": "4e86f3719b75e4fc01bdc72a2e6ade2d1d52e4decb6b693617345ed4e28556c0"
+      },
+      "returncode": 0,
+      "wall_seconds": 96.187745667,
+      "max_rss_kib": 4779508
+    },
+    "build-state": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/build-state.exit.json",
+        "bytes": 1340,
+        "sha256": "dbeda6f3be45c9a3555886efef247ffc831cf092f35d97cc3442355eeb9d1da7"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/build-state.started.json",
+        "bytes": 1248,
+        "sha256": "ce7509757fa7022180329de613e7dcabd8c3d1c61db252add2d90d2e2e8bbe78"
+      },
+      "returncode": 0,
+      "wall_seconds": 21.023738917,
+      "max_rss_kib": 4372408
+    },
+    "export-image": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/export-image.exit.json",
+        "bytes": 255,
+        "sha256": "e11a6bf614d6ed529d289fe558be467e61a4f5e390056925cd8f04e8f68c2db8"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/export-image.started.json",
+        "bytes": 952,
+        "sha256": "00b62399dd494ec633943729475b57ce94a97138f4e9a7180dbc8a3ae85c3f49"
+      },
+      "returncode": 0,
+      "wall_seconds": 2.796930988,
+      "max_rss_kib": 393116
+    },
+    "metadata": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/metadata.exit.json",
+        "bytes": 553,
+        "sha256": "d2f9c11386df6d038e00d5ed1cbde825b557b8267815cc17667c59a3e194025a"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/metadata.started.json",
+        "bytes": 654,
+        "sha256": "ef6435ad52b338459b2dda166269a9bd69c30ae8c0cda3b81592c94818320afd"
+      },
+      "returncode": 0,
+      "wall_seconds": 1.91042748,
+      "max_rss_kib": 393100
+    },
+    "verify": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/verify.exit.json",
+        "bytes": 317,
+        "sha256": "18876eb40d2525185f4eac29e68ae8241b3f6a5b81a4ba7fcca6c655b0b10643"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/verify.started.json",
+        "bytes": 402,
+        "sha256": "143174e0e34c5a0483ddfb018c4a046628c19e9d5357a9a3f2c27c103ec7a3dc"
+      },
+      "returncode": 0,
+      "wall_seconds": 2.691018042,
+      "max_rss_kib": 1357144
+    }
+  },
+  "semantics": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/SEMANTICS.json",
+    "bytes": 364,
+    "sha256": "3440c6728d53f33a83f166ae24f7880e9d335e3cc4a80a350c1521f6a02680a1"
+  },
+  "raw": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/M.log",
+    "bytes": 273231600,
+    "sha256": "10cd64d564e9b5b8bdb50ff562a05710c054334e5470de3d8824b989175c9dd1"
+  },
+  "events": {
+    "candidate-entered": 1,
+    "public-first": 1,
+    "cold-clock": 1,
+    "warm": 160,
+    "learned-state": 1,
+    "complete": 1
+  },
+  "first": {
+    "event": "public-first",
+    "epoch": "task18-restore-cache-use-003",
+    "row": "M-cache-use-003",
+    "method": "mesh",
+    "state": "M",
+    "rotation": 0,
+    "n": 128,
+    "goal": "integral/gauge'",
+    "active_expected": 8192,
+    "load_result": "loaded",
+    "setup_seconds": 0.010857,
+    "imports_seconds": 31.568576,
+    "preloaded_seconds": 0.042291,
+    "preloaded_calls": 14,
+    "import_charge_seconds": 4.971512,
+    "import_calls": 286,
+    "preimport_captures": 0,
+    "restore_seconds": 11.444748,
+    "rank_seconds": 1.504542,
+    "post_seconds": 12.950578,
+    "driver_charged_seconds": 17.975238
+  },
+  "samples": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/SAMPLES.json",
+    "bytes": 1441,
+    "sha256": "bc5e8cb4a02e50bcfeed72a552b731ceed728cbaa96d3be7150e1725a396d9c8"
+  },
+  "counters": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/COUNTERS.json",
+    "bytes": 1029,
+    "sha256": "d63cf1fb04673b5da377b37586c3af5fae884f9620b5bc3ab69a1394203223f9"
+  },
+  "images": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.state": {
+      "sha256": "3ce2062df0819d449f8294ef655e6ae2f1721c2079af791d9fd2723d929feeae",
+      "bytes": 36829127
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.exe": {
+      "sha256": "f4441222ecdca928bc92e013395f98dd37993b7883def02f64ff6e6d8a2b2f61",
+      "bytes": 139411416
+    }
+  },
+  "performance_acceptance": false
+}

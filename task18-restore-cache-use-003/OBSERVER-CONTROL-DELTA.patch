@@ -1,0 +1,200 @@
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/cache_counters.py b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/cache_counters.py
+index df0b9f44b9..1b39f3761b 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/cache_counters.py
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/cache_counters.py
+@@ -7,7 +7,11 @@ NAMES = ['symbols_proposed', 'symbols_namespace', 'symbols_admitted',
+          'scope_published', 'scope_cap_fallback', 'scope_standard_eligible',
+          'scope_evicted', 'symbols_storage_denied',
+          'symbols_registration_denied', 'arity_denied', 'scope_denied',
+-         'scope_logical_nodes_reused']
++         'scope_logical_nodes_reused', 'count_logical_numeric_updates',
++         'count_hinted_hits', 'count_hinted_misses', 'count_core_tree',
++         'count_core_buckets', 'count_core_fixed', 'count_core_uniform',
++         'freq_freeze_flat_rows', 'freq_freeze_flat_cells',
++         'freq_freeze_tree_rows', 'freq_freeze_tree_cells']
+ 
+ 
+ def instrument_cache_usage(text):
+@@ -128,6 +132,62 @@ def instrument_cache_usage(text):
+             '''            if capacity<=0 then () else
+               if not(optional_cells meter (amount-32) 1) then
+                 (''' + bump('scope_denied') + ''')''')
++    start = text.index('  fun increment_count_features meter prior_total cells fs = let')
++    stop = text.index('  (* Two arrays plus live SOME cells:', start)
++    body = text[start:stop]
++    old = '      val _ = (!codec_restore_step) 50'
++    assert body.count(old) == 1
++    body = body.replace(old, old + '\n      val _=' +
++                        bump('count_logical_numeric_updates'))
++    old = 'List.app (fn _ => (!codec_restore_step) 50) fs'
++    assert body.count(old) == 1
++    body = body.replace(old, 'List.app (fn _ => ((!codec_restore_step) 50; ' +
++                        bump('count_logical_numeric_updates') + ')) fs')
++    text = text[:start] + body + text[stop:]
++    start = text.index('  fun increment_cached_features reclaim (pool:count_hint_pool)')
++    stop = text.index('  fun ordered_numeric_counter counter =', start)
++    body = text[start:stop]
++    old = '        val _ = (!codec_restore_step) 50'
++    assert body.count(old) == 1
++    body = body.replace(old, old + '\n        val _=' +
++                        bump('count_logical_numeric_updates'))
++    old = 'List.app (fn _=>(!codec_restore_step) 50) fs'
++    assert body.count(old) == 1
++    body = body.replace(old, 'List.app (fn _=>((!codec_restore_step) 50; ' +
++                        bump('count_logical_numeric_updates') + ')) fs')
++    old = 'val _ = if increment_hint counter i f then () else let'
++    assert body.count(old) == 1
++    body = body.replace(old, 'val _ = if increment_hint counter i f then (' +
++                        bump('count_hinted_hits') + ') else let\n' +
++                        '          val _=' + bump('count_hinted_misses'))
++    text = text[:start] + body + text[stop:]
++    start = text.index('  fun ordered_numeric_counter counter =')
++    stop = text.index('  (* The existing ordered pair list', start)
++    body = text[start:stop]
++    for kind, label in [('Uniform', 'uniform'), ('Tree', 'tree'),
++                        ('Fixed', 'fixed')]:
++        if kind == 'Uniform':
++            old = 'NumericUniform {features,total} => map (fn f => (f,!total)) features'
++            new = 'NumericUniform {features,total} => (' + bump('count_core_uniform') +                   '; map (fn f => (f,!total)) features)'
++        else:
++            old = 'Numeric' + kind + ' table => map (fn (f,n) => (f,!n)) (dlist table)'
++            new = 'Numeric' + kind + ' table => (' + bump('count_core_' + label) +                   '; map (fn (f,n) => (f,!n)) (dlist table))'
++        assert body.count(old) == 1
++        body = body.replace(old, new)
++    old = 'NumericBuckets {buckets,heads,heap,...} => let'
++    assert body.count(old) == 1
++    body = body.replace(old, old + '\n        val _=' + bump('count_core_buckets'))
++    text = text[:start] + body + text[stop:]
++    replace('''      CountTree(Redblackmap.fromOrderedList Int.compare entries)
++    else let''',
++            '''      (''' + bump('freq_freeze_tree_rows') + ''';
++       cache_use_freq_freeze_tree_cells:= !cache_use_freq_freeze_tree_cells+size;
++       CountTree(Redblackmap.fromOrderedList Int.compare entries))
++    else let''')
++    replace('''    in CountFlat{keys=keys,values=values,patch=dempty Int.compare} end''',
++            '''    in (''' + bump('freq_freeze_flat_rows') + ''';
++      cache_use_freq_freeze_flat_cells:= !cache_use_freq_freeze_flat_cells+size;
++      CountFlat{keys=keys,values=values,patch=dempty Int.compare}) end''')
+     assert text.endswith('end\n')
+     text = text[:-4] + '''fun diagnostic_reset_cache_counts () =
+   Codec.diagnostic_reset_cache_counts ()
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/prepare.py b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/prepare.py
+index 176628aa44..2db59ca5c5 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/prepare.py
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/prepare.py
+@@ -2,13 +2,13 @@ from pathlib import Path
+ import json,hashlib,difflib,subprocess
+ from cache_counters import instrument_cache_usage, instrument_public_load
+ # INERT: root sets this only after independent review and the final A merge.
+-FINAL_REVISION = '9722c3f7b334f19a9df956732fd9f157b0e39f24'
++FINAL_REVISION = '835e9701400f8d45c724cb0bd56c4586d2c1006b'
+ if FINAL_REVISION is None:
+  raise SystemExit("INERT: final reviewed source revision is not bound")
+ assert subprocess.check_output(['git','-C',
+  '/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle',
+  'rev-parse','HEAD'],text=True).strip()==FINAL_REVISION
+-M=Path('/home/lukasz/work/HOL/worktrees/holyhammer');A=M/'.agent-files/task18-lifecycle';E=M/'.agent-files/task18-restore-cache-use-002';E.mkdir(parents=True,exist_ok=True);S=Path('/tmp/task18-restore-cache-use-002');S.mkdir(exist_ok=True);P=A/'.agent-files/task18-coalesced-reader-runtime-003/boundary';C=A/'.agent-files/task18-final-candidate-008';src=E/'source';src.mkdir(parents=True,exist_ok=True);patch=[];baseline={}
++M=Path('/home/lukasz/work/HOL/worktrees/holyhammer');A=M/'.agent-files/task18-lifecycle';E=M/'.agent-files/task18-restore-cache-use-003';E.mkdir(parents=True,exist_ok=True);S=Path('/tmp/task18-restore-cache-use-003');S.mkdir(exist_ok=True);P=A/'.agent-files/task18-coalesced-reader-runtime-003/boundary';C=A/'.agent-files/task18-final-candidate-008';src=E/'source';src.mkdir(parents=True,exist_ok=True);patch=[];baseline={}
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(name,text):
+  old=(A/'src/holyhammer'/name).read_text();baseline[str(A/'src/holyhammer'/name)]=sha(A/'src/holyhammer'/name);(src/name).write_text(text);(S/name).write_text(text);diff=subprocess.run(['git','diff','--no-index','--',str(A/'src/holyhammer'/name),str(src/name)],stdout=subprocess.PIPE,check=False);assert diff.returncode==1;patch.append(diff.stdout.decode())
+@@ -60,7 +60,7 @@ end
+ end
+ ''';(S/'hhRestoreCoarse.sml').write_text(helper)
+ (S/'Holmakefile').write_text('INCLUDES = '+str(A/'src/holyhammer')+' '+str(A/'src/AI/machine_learning/reference')+'\nhhLearnDelta.uo: hhRestoreCoarse.uo\nhhNB.uo: hhRestoreCoarse.uo hhLearnDelta.uo\nholyHammer.uo: hhRestoreCoarse.uo hhLearnDelta.uo hhNB.uo\nhhStartupBenchBridge.uo: holyHammer.uo\nhhScreenRoles.uo: hhRestoreCoarse.uo holyHammer.uo hhStartupBenchBridge.uo\n')
+-base=[str(P/'new-hol'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];env={'HOLDIR':str(A),'HOL_LEARNING_HEAP_BUILD':'1','HOME':'/home/lukasz','LANG':'C.UTF-8','PATH':'/usr/bin:/bin'};old=json.loads((M/'.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json').read_text());slot=next(x for x in old['manifest']['slots'] if (x['role'],x['method'],x['state'],x['rotation'])==('candidate','MeSh','M',0));command=old['launch'][slot['slot_id']]['command'];command['argv']=[str(E/'hh-role.exe'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];command['cwd']=str(E);command['env']['HHREF_EPOCH']='task18-restore-cache-use-002';command['env']['HHREF_ROW']='M-cache-use-002';command['timeout_seconds']=600
++base=[str(P/'new-hol'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];env={'HOLDIR':str(A),'HOL_LEARNING_HEAP_BUILD':'1','HOME':'/home/lukasz','LANG':'C.UTF-8','PATH':'/usr/bin:/bin'};old=json.loads((M/'.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json').read_text());slot=next(x for x in old['manifest']['slots'] if (x['role'],x['method'],x['state'],x['rotation'])==('candidate','MeSh','M',0));command=old['launch'][slot['slot_id']]['command'];command['argv']=[str(E/'hh-role.exe'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];command['cwd']=str(E);command['env']['HHREF_EPOCH']='task18-restore-cache-use-003';command['env']['HHREF_ROW']='M-cache-use-003';command['timeout_seconds']=600
+ command.pop('executable_sha256',None)
+ commands={'metadata':{'argv':[str(A/'bin/Holmake'),'--holdir='+str(A),'--holstate='+str(A/'bin/hol.state'),'--no_prereqs','hhScreenRoles.uo'],'cwd':str(S),'env':{'HOLDIR':str(A)},'timeout_seconds':300},'build-state':{'argv':base+['buildheap','-b',str(P/'zero.state'),'-o',str(E/'hh-role.state')]+[str(S/(n+'.uo')) for n in ['hhRestoreCoarse','hhLearnDelta','hhNB','holyHammer','hhScreenRoles']],'cwd':str(S),'env':env,'timeout_seconds':300},'export-image':{'argv':base+['buildheap','-b',str(E/'hh-role.state'),'--exe=Task18ScreenEntry.main','-o',str(E/'hh-role.exe')],'cwd':str(S),'env':env,'timeout_seconds':180},'M-diagnostic':command,'verify':{'argv':['python3','-B',str(E/'verify.py')],'cwd':str(E),'env':{},'timeout_seconds':120}}
+-(E/'commands.json').write_text(json.dumps(commands,indent=2,sort_keys=True)+'\n');verify=(M/'.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py').read_text().replace('task18-engineering-final-010','task18-engineering-final-011');(E/'verify.py').write_text(verify);(E/'observer.patch').write_text(''.join(patch));(E/'BASELINE.json').write_text(json.dumps(baseline,indent=2,sort_keys=True)+'\n');files=[S/n for n in ['hhLearnDelta.sml','hhLearnDelta.sig','hhNB.sml','hhNB.sig','holyHammer.sml','holyHammer.sig','hhScreenRoles.sml','hhStartupBenchBridge.sml','hhRestoreCoarse.sml','Holmakefile']]+[E/n for n in ['commands.json','verify.py','observer.patch','BASELINE.json','cache_counters.py']];source={'revision':subprocess.check_output(['git','-C',str(A),'rev-parse','HEAD'],text=True).strip(),'files':{str(p):sha(p) for p in files},'scope':'ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven unchanged coarse labels plus one25-scalar cache-use aggregate. Plain native refs only; no per-node logs/locks. Counts observe actual branches; no causal latency or acceptance claim. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation.'};(E/'SOURCE.json').write_text(json.dumps(source,indent=2,sort_keys=True)+'\n');print('E',E);print('SOURCE',sha(E/'SOURCE.json'));print('COMMANDS',sha(E/'commands.json'));print('PATCH',sha(E/'observer.patch'));print('REV',source['revision'])
++(E/'commands.json').write_text(json.dumps(commands,indent=2,sort_keys=True)+'\n');verify=(M/'.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py').read_text().replace('task18-engineering-final-010','task18-engineering-final-011');(E/'verify.py').write_text(verify);(E/'observer.patch').write_text(''.join(patch));(E/'BASELINE.json').write_text(json.dumps(baseline,indent=2,sort_keys=True)+'\n');files=[S/n for n in ['hhLearnDelta.sml','hhLearnDelta.sig','hhNB.sml','hhNB.sig','holyHammer.sml','holyHammer.sig','hhScreenRoles.sml','hhStartupBenchBridge.sml','hhRestoreCoarse.sml','Holmakefile']]+[E/n for n in ['commands.json','verify.py','observer.patch','BASELINE.json','cache_counters.py']];source={'revision':subprocess.check_output(['git','-C',str(A),'rev-parse','HEAD'],text=True).strip(),'files':{str(p):sha(p) for p in files},'scope':'ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven unchanged coarse labels plus one36-scalar cache-use aggregate. Plain native refs only; no per-node logs/locks. Counts observe actual branches; no causal latency or acceptance claim. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation.'};(E/'SOURCE.json').write_text(json.dumps(source,indent=2,sort_keys=True)+'\n');print('E',E);print('SOURCE',sha(E/'SOURCE.json'));print('COMMANDS',sha(E/'commands.json'));print('PATCH',sha(E/'observer.patch'));print('REV',source['revision'])
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/commands.json b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/commands.json
+index e0d686aaa5..16ecbbb578 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/commands.json
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/commands.json
+@@ -1,22 +1,22 @@
+ {
+   "M-diagnostic": {
+     "argv": [
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/hh-role.exe",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.exe",
+       "--minheap=4096",
+       "--maxheap=4096",
+       "--gcthreads=1"
+     ],
+-    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002",
++    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003",
+     "env": {
+       "HH18_SCREEN_ROLE": "candidate",
+       "HHREF_CHECKPOINT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-m-resume-001/materials/states/M.delta",
+-      "HHREF_EPOCH": "task18-restore-cache-use-002",
++      "HHREF_EPOCH": "task18-restore-cache-use-003",
+       "HHREF_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/goals.tsv",
+       "HHREF_METHOD": "mesh",
+       "HHREF_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-005/paths.txt",
+       "HHREF_PRELOADED_CALLS": "14",
+       "HHREF_ROTATION": "0",
+-      "HHREF_ROW": "M-cache-use-002",
++      "HHREF_ROW": "M-cache-use-003",
+       "HHREF_STATE": "M",
+       "HHREF_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/theories.txt",
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+@@ -36,14 +36,14 @@
+       "-b",
+       "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
+       "-o",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/hh-role.state",
+-      "/tmp/task18-restore-cache-use-002/hhRestoreCoarse.uo",
+-      "/tmp/task18-restore-cache-use-002/hhLearnDelta.uo",
+-      "/tmp/task18-restore-cache-use-002/hhNB.uo",
+-      "/tmp/task18-restore-cache-use-002/holyHammer.uo",
+-      "/tmp/task18-restore-cache-use-002/hhScreenRoles.uo"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.state",
++      "/tmp/task18-restore-cache-use-003/hhRestoreCoarse.uo",
++      "/tmp/task18-restore-cache-use-003/hhLearnDelta.uo",
++      "/tmp/task18-restore-cache-use-003/hhNB.uo",
++      "/tmp/task18-restore-cache-use-003/holyHammer.uo",
++      "/tmp/task18-restore-cache-use-003/hhScreenRoles.uo"
+     ],
+-    "cwd": "/tmp/task18-restore-cache-use-002",
++    "cwd": "/tmp/task18-restore-cache-use-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+       "HOL_LEARNING_HEAP_BUILD": "1",
+@@ -61,12 +61,12 @@
+       "--gcthreads=1",
+       "buildheap",
+       "-b",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/hh-role.state",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.state",
+       "--exe=Task18ScreenEntry.main",
+       "-o",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/hh-role.exe"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.exe"
+     ],
+-    "cwd": "/tmp/task18-restore-cache-use-002",
++    "cwd": "/tmp/task18-restore-cache-use-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+       "HOL_LEARNING_HEAP_BUILD": "1",
+@@ -84,7 +84,7 @@
+       "--no_prereqs",
+       "hhScreenRoles.uo"
+     ],
+-    "cwd": "/tmp/task18-restore-cache-use-002",
++    "cwd": "/tmp/task18-restore-cache-use-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+     },
+@@ -94,9 +94,9 @@
+     "argv": [
+       "python3",
+       "-B",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002/verify.py"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/verify.py"
+     ],
+-    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-002",
++    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003",
+     "env": {},
+     "timeout_seconds": 120
+   }

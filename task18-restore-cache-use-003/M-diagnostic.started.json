@@ -1,0 +1,30 @@
+{
+  "command": {
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/hh-role.exe",
+      "--minheap=4096",
+      "--maxheap=4096",
+      "--gcthreads=1"
+    ],
+    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003",
+    "env": {
+      "HH18_SCREEN_ROLE": "candidate",
+      "HHREF_CHECKPOINT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-m-resume-001/materials/states/M.delta",
+      "HHREF_EPOCH": "task18-restore-cache-use-003",
+      "HHREF_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/goals.tsv",
+      "HHREF_METHOD": "mesh",
+      "HHREF_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-005/paths.txt",
+      "HHREF_PRELOADED_CALLS": "14",
+      "HHREF_ROTATION": "0",
+      "HHREF_ROW": "M-cache-use-003",
+      "HHREF_STATE": "M",
+      "HHREF_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/theories.txt",
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "HOME": "/home/lukasz",
+      "LANG": "C.UTF-8",
+      "PATH": "/usr/bin:/bin"
+    },
+    "timeout_seconds": 600
+  },
+  "grant_sha256": "bdf59dfa31db43a6524a8933c417ce90cc6996f3021b9093250b3a45e6e3f7d9"
+}

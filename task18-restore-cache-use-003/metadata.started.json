@@ -1,0 +1,17 @@
+{
+  "command": {
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+      "--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+      "--no_prereqs",
+      "hhScreenRoles.uo"
+    ],
+    "cwd": "/tmp/task18-restore-cache-use-003",
+    "env": {
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+    },
+    "timeout_seconds": 300
+  },
+  "grant_sha256": "bdf59dfa31db43a6524a8933c417ce90cc6996f3021b9093250b3a45e6e3f7d9"
+}

@@ -1,0 +1,460 @@
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/hhLearnDelta.sml
+index 1368ceadfe..14df15c9bf 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/hhLearnDelta.sml
+@@ -2121,6 +2121,116 @@ struct
+   datatype graph_field = Text of string | Index of int
+   datatype checked_definition = CheckedDefinition of
+     unit ref * int * graph_field list
++  val cache_use_symbols_proposed = ref 0
++  val cache_use_symbols_namespace = ref 0
++  val cache_use_symbols_admitted = ref 0
++  val cache_use_symbols_cleared = ref 0
++  val cache_use_symbols_evicted = ref 0
++  val cache_use_arity_admitted = ref 0
++  val cache_use_arity_hits = ref 0
++  val cache_use_arity_misses = ref 0
++  val cache_use_arity_standard_eligible = ref 0
++  val cache_use_arity_evicted = ref 0
++  val cache_use_scope_admitted = ref 0
++  val cache_use_scope_capacity = ref 0
++  val cache_use_scope_queries = ref 0
++  val cache_use_scope_hits = ref 0
++  val cache_use_scope_misses = ref 0
++  val cache_use_scope_collisions = ref 0
++  val cache_use_scope_published = ref 0
++  val cache_use_scope_cap_fallback = ref 0
++  val cache_use_scope_standard_eligible = ref 0
++  val cache_use_scope_evicted = ref 0
++  val cache_use_symbols_storage_denied = ref 0
++  val cache_use_symbols_registration_denied = ref 0
++  val cache_use_arity_denied = ref 0
++  val cache_use_scope_denied = ref 0
++  val cache_use_scope_logical_nodes_reused = ref 0
++  val cache_use_count_logical_numeric_updates = ref 0
++  val cache_use_count_hinted_hits = ref 0
++  val cache_use_count_hinted_misses = ref 0
++  val cache_use_count_core_tree = ref 0
++  val cache_use_count_core_buckets = ref 0
++  val cache_use_count_core_fixed = ref 0
++  val cache_use_count_core_uniform = ref 0
++  val cache_use_freq_freeze_flat_rows = ref 0
++  val cache_use_freq_freeze_flat_cells = ref 0
++  val cache_use_freq_freeze_tree_rows = ref 0
++  val cache_use_freq_freeze_tree_cells = ref 0
++  fun diagnostic_reset_cache_counts () = (
++    cache_use_symbols_proposed:=0;
++    cache_use_symbols_namespace:=0;
++    cache_use_symbols_admitted:=0;
++    cache_use_symbols_cleared:=0;
++    cache_use_symbols_evicted:=0;
++    cache_use_arity_admitted:=0;
++    cache_use_arity_hits:=0;
++    cache_use_arity_misses:=0;
++    cache_use_arity_standard_eligible:=0;
++    cache_use_arity_evicted:=0;
++    cache_use_scope_admitted:=0;
++    cache_use_scope_capacity:=0;
++    cache_use_scope_queries:=0;
++    cache_use_scope_hits:=0;
++    cache_use_scope_misses:=0;
++    cache_use_scope_collisions:=0;
++    cache_use_scope_published:=0;
++    cache_use_scope_cap_fallback:=0;
++    cache_use_scope_standard_eligible:=0;
++    cache_use_scope_evicted:=0;
++    cache_use_symbols_storage_denied:=0;
++    cache_use_symbols_registration_denied:=0;
++    cache_use_arity_denied:=0;
++    cache_use_scope_denied:=0;
++    cache_use_scope_logical_nodes_reused:=0;
++    cache_use_count_logical_numeric_updates:=0;
++    cache_use_count_hinted_hits:=0;
++    cache_use_count_hinted_misses:=0;
++    cache_use_count_core_tree:=0;
++    cache_use_count_core_buckets:=0;
++    cache_use_count_core_fixed:=0;
++    cache_use_count_core_uniform:=0;
++    cache_use_freq_freeze_flat_rows:=0;
++    cache_use_freq_freeze_flat_cells:=0;
++    cache_use_freq_freeze_tree_rows:=0;
++    cache_use_freq_freeze_tree_cells:=0)
++  fun diagnostic_cache_counts () = [
++    ("symbols_proposed",!cache_use_symbols_proposed),
++    ("symbols_namespace",!cache_use_symbols_namespace),
++    ("symbols_admitted",!cache_use_symbols_admitted),
++    ("symbols_cleared",!cache_use_symbols_cleared),
++    ("symbols_evicted",!cache_use_symbols_evicted),
++    ("arity_admitted",!cache_use_arity_admitted),
++    ("arity_hits",!cache_use_arity_hits),
++    ("arity_misses",!cache_use_arity_misses),
++    ("arity_standard_eligible",!cache_use_arity_standard_eligible),
++    ("arity_evicted",!cache_use_arity_evicted),
++    ("scope_admitted",!cache_use_scope_admitted),
++    ("scope_capacity",!cache_use_scope_capacity),
++    ("scope_queries",!cache_use_scope_queries),
++    ("scope_hits",!cache_use_scope_hits),
++    ("scope_misses",!cache_use_scope_misses),
++    ("scope_collisions",!cache_use_scope_collisions),
++    ("scope_published",!cache_use_scope_published),
++    ("scope_cap_fallback",!cache_use_scope_cap_fallback),
++    ("scope_standard_eligible",!cache_use_scope_standard_eligible),
++    ("scope_evicted",!cache_use_scope_evicted),
++    ("symbols_storage_denied",!cache_use_symbols_storage_denied),
++    ("symbols_registration_denied",!cache_use_symbols_registration_denied),
++    ("arity_denied",!cache_use_arity_denied),
++    ("scope_denied",!cache_use_scope_denied),
++    ("scope_logical_nodes_reused",!cache_use_scope_logical_nodes_reused),
++    ("count_logical_numeric_updates",!cache_use_count_logical_numeric_updates),
++    ("count_hinted_hits",!cache_use_count_hinted_hits),
++    ("count_hinted_misses",!cache_use_count_hinted_misses),
++    ("count_core_tree",!cache_use_count_core_tree),
++    ("count_core_buckets",!cache_use_count_core_buckets),
++    ("count_core_fixed",!cache_use_count_core_fixed),
++    ("count_core_uniform",!cache_use_count_core_uniform),
++    ("freq_freeze_flat_rows",!cache_use_freq_freeze_flat_rows),
++    ("freq_freeze_flat_cells",!cache_use_freq_freeze_flat_cells),
++    ("freq_freeze_tree_rows",!cache_use_freq_freeze_tree_rows),
++    ("freq_freeze_tree_cells",!cache_use_freq_freeze_tree_cells)]
+   type closed_scope_data =
+     {slots:(int * int * int) option array,loose:int ref,nodes:int ref,
+      height:int ref,charge:int}
+@@ -2422,7 +2532,10 @@ struct
+        calls only local fuel and standard comparator primitives: no reserve
+        or arbitrary callback can evict a borrowed data block mid-walk. *)
+     val summarized = case layout of ScopedPrecheckedLayout (_,slot) =>
+-        if standard_type_hooks () then !slot else NONE
++        let val hooks=standard_type_hooks()
++            val _=if hooks then cache_use_scope_standard_eligible:= !cache_use_scope_standard_eligible+1
++              else ()
++        in if hooks then !slot else NONE end
+       | _ => NONE
+     fun root id = let val t = tm id
+       val _ = if tysame (typ t,type_recipe ~1 "min" "bool" []) then ()
+@@ -2460,7 +2573,8 @@ struct
+           val replace=case Array.sub(slots,at) of NONE=>true
+             | SOME(_,old,_)=> !nodes>old
+         in if replace then
+-            Array.update(slots,at,SOME(id,!nodes,!height)) else () end
++            (cache_use_scope_published:= !cache_use_scope_published+1;
++             Array.update(slots,at,SOME(id,!nodes,!height))) else () end
+         fun walk depth env t = let
+           val _=work:= !work+1
+           val _=charge()
+@@ -2470,13 +2584,20 @@ struct
+             else raise CodecFailure(Resource "scope depth/work")
+           val id=node_id t
+           val status=lookup id
++          val _=cache_use_scope_queries:= !cache_use_scope_queries+1
++          val _=if status=1 then () else cache_use_scope_misses:= !cache_use_scope_misses+1
++          val _=if status=2 then cache_use_scope_collisions:= !cache_use_scope_collisions+1 else ()
+         in if status=1 then let val n= !nodes and h= !height
+           in if n<=4194304-(!work-1) andalso h<=4096-depth then
+-              (work:= !work+n-1;loose:=0)
++              (cache_use_scope_hits:= !cache_use_scope_hits+1;
++               cache_use_scope_logical_nodes_reused:=
++                 !cache_use_scope_logical_nodes_reused+n-1;
++               work:= !work+n-1;loose:=0)
+             (* This cannot return: a proved positive closed subtree which
+                does not fit must hit its literal node/depth/fuel frontier.
+                No stale result refs are consumed after that failure. *)
+-            else frontier depth env t
++            else (cache_use_scope_cap_fallback:= !cache_use_scope_cap_fallback+1;
++              frontier depth env t)
+           end
+           else miss depth env t
+         end
+@@ -2907,11 +3028,15 @@ struct
+         val paid=ref false
+         val outcome=Exn.capture(fn()=>Thread_Attributes.with_attributes
+           Thread_Attributes.no_interrupts (fn _=>
+-            if capacity<=0 orelse
+-              not(optional_cells meter (amount-32) 1) then ()
++            if capacity<=0 then () else
++              if not(optional_cells meter (amount-32) 1) then
++                (cache_use_scope_denied:= !cache_use_scope_denied+1)
+             else (paid:=true;slot:=SOME
+               {slots=Array.array(capacity,NONE),loose=ref 0,nodes=ref 0,
+-               height=ref 0,charge=amount})))()
++               height=ref 0,charge=amount};
++              cache_use_scope_admitted:= !cache_use_scope_admitted+1;
++              cache_use_scope_capacity:=
++                Int.max(!cache_use_scope_capacity,capacity))))()
+         fun close ()=Thread_Attributes.with_attributes
+           Thread_Attributes.no_interrupts (fn _=>if not(!paid) then () else
+             (paid:=false;slot:=NONE;release meter amount))
+@@ -5470,8 +5595,9 @@ fun native_crc32_try meter (span as {len,...}) =
+     val fixed=1056
+     val fits=count>0 andalso count<=(V2Syntax.scratch_limit-fixed) div 8
+     val amount=if fits then fixed+8*count else 0
+-  in if not fits orelse
+-      not(V2Syntax.optional_cells meter (amount-32) 1) then NONE
++  in if not fits then NONE else
++      if not(V2Syntax.optional_cells meter (amount-32) 1) then
++        (cache_use_arity_denied:= !cache_use_arity_denied+1;NONE)
+     else ((let
+       val values=ref(SOME(Array.array(count,~1)))
+       fun peek i=case !values of NONE=> ~1
+@@ -5479,8 +5605,9 @@ fun native_crc32_try meter (span as {len,...}) =
+       fun remember i descriptor=case !values of NONE=>()
+         | SOME array=>Array.update(array,i,descriptor)
+       fun retire ()=values:=NONE
+-    in SOME {peek=peek,remember=remember,retire=retire,charge=amount}
+-      :arity_proof_owner option
++    in (cache_use_arity_admitted:= !cache_use_arity_admitted+1;
++      SOME {peek=peek,remember=remember,retire=retire,charge=amount}
++      :arity_proof_owner option)
+     end) handle error=>(V2Syntax.release meter amount;Exn.reraise error))
+   end
+   fun cached_arity_proof (slot:arity_proof_owner option ref) i=
+@@ -5587,8 +5714,13 @@ fun native_crc32_try meter (span as {len,...}) =
+           case Vector.sub(types,i) of V2Syntax.Var _ => ()
+           | V2Syntax.Oper (thy,name,args) => let
+               val _ = V2Syntax.step meter ()
+-              val cached=standard_arity_hooks () andalso
++              val hooks=standard_arity_hooks()
++              val _=if hooks then cache_use_arity_standard_eligible:= !cache_use_arity_standard_eligible+1
++                else ()
++              val cached=hooks andalso
+                 cached_arity_proof arity_proofs i=descriptor_id
++              val _=if cached then cache_use_arity_hits:= !cache_use_arity_hits+1
++                else cache_use_arity_misses:= !cache_use_arity_misses+1
+             in if cached then () else let
+               (* A peek has returned only an integer before this reserve,
+                  which may evict the owner. Reacquire only after success. *)
+@@ -5609,6 +5741,9 @@ fun native_crc32_try meter (span as {len,...}) =
+       (* One successful live property per exact global node, not a second
+          collection of kernel values or per-root copies of semantic graphs. *)
+       val proposed = if Option.isSome namespace then count else 0
++      val _=cache_use_symbols_proposed:=
++        !cache_use_symbols_proposed+proposed
++      val _=if Option.isSome namespace then cache_use_symbols_namespace:= !cache_use_symbols_namespace+1 else ()
+       datatype symbol_storage = NoSymbols
+         | Symbols of symbol_certificate option array
+         | SharedSymbols of symbol_certificate option array *
+@@ -5623,20 +5758,29 @@ fun native_crc32_try meter (span as {len,...}) =
+       fun clear_closed_scopes () =
+         V2Syntax.clear_closed_scopes meter closed_scopes
+       fun clear_symbols () =
+-        (clear_closed_scopes();close_arities();
++        ((case !symbols of NoSymbols=>() | _=>cache_use_symbols_cleared:= !cache_use_symbols_cleared+1);
++         clear_closed_scopes();close_arities();
+          symbols := NoSymbols;symbol_generation := 1;
+          V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
+-      val _ = if proposed=0 orelse
+-        not (V2Syntax.optional_cells meter (proposed+4) 8) then () else let
++      val _ = if proposed=0 then () else
++        if not (V2Syntax.optional_cells meter (proposed+4) 8) then
++          (cache_use_symbols_storage_denied:= !cache_use_symbols_storage_denied+1) else let
+           val _ = symbol_charge := 64+8*proposed
+         in if V2Syntax.optional_cells meter 1 64 then let
+-            val cell = ref (SOME clear_symbols)
++            val cell = ref (SOME (fn()=>
++              ((case !symbols of NoSymbols=>() | _=>
++                (cache_use_symbols_evicted:= !cache_use_symbols_evicted+1;
++               (case !arity_proofs of NONE=>() | SOME _=>cache_use_arity_evicted:= !cache_use_arity_evicted+1);
++               (case !closed_scopes of NONE=>() | SOME _=>cache_use_scope_evicted:= !cache_use_scope_evicted+1);
++               ()));clear_symbols())))
+             val V2Syntax.Meter {evictions,...} = meter
+             val _ = symbols := Symbols
+               (Array.array(proposed,NONE : symbol_certificate option))
++            val _ = cache_use_symbols_admitted:= !cache_use_symbols_admitted+1
+             val _ = symbol_registration := SOME cell
+           in evictions := cell:: !evictions end
+-          else clear_symbols () end
++          else (cache_use_symbols_registration_denied:= !cache_use_symbols_registration_denied+1;
++            clear_symbols ()) end
+       (* Reuse the existing optional owner's registration and lifetime. *)
+       fun allocate_scopes () =
+         if proposed=0 orelse !symbol_generation<>0 orelse
+@@ -6867,9 +7011,10 @@ fun native_crc32_try meter (span as {len,...}) =
+   fun increment_count_features meter prior_total cells fs = let
+     fun feature f = let
+       val _ = (!codec_restore_step) 50
++      val _=cache_use_count_logical_numeric_updates:= !cache_use_count_logical_numeric_updates+1
+     in increment_numeric_counter meter cells f end
+   in if prepare_count_features prior_total cells fs then
+-      List.app (fn _ => (!codec_restore_step) 50) fs
++      List.app (fn _ => ((!codec_restore_step) 50; cache_use_count_logical_numeric_updates:= !cache_use_count_logical_numeric_updates+1)) fs
+     else List.app feature fs end
+   (* Two arrays plus live SOME cells: at most32C bytes. The48C fee
+      includes replacement/assignment frontiers;1024 covers both wrapper
+@@ -6934,30 +7079,33 @@ fun native_crc32_try meter (span as {len,...}) =
+     val _ = if invalid then
+       ignore(clear_numeric_hints (SOME meter) counter) else ()
+   in if prepare_count_features prior_total counter fs then
+-      List.app (fn _=>(!codec_restore_step) 50) fs
++      List.app (fn _=>((!codec_restore_step) 50; cache_use_count_logical_numeric_updates:= !cache_use_count_logical_numeric_updates+1)) fs
+     else let
+       val _ = ensure_numeric_hints reclaim pool meter counter (length fs)
+       fun feature [] _ = () | feature(f::rest) i = let
+         val _ = (!codec_restore_step) 50
++        val _=cache_use_count_logical_numeric_updates:= !cache_use_count_logical_numeric_updates+1
+         (* A callback can clear a hint or close a counter. Check the CURRENT
+            authority kind; a hint never bypasses its ordinary error. *)
+         val invalid=case numeric_core counter of NumericUniform _=>true
+           | NumericClosed=>true | _=>false
+         val _ = if invalid then
+           ignore(clear_numeric_hints (SOME meter) counter) else ()
+-        val _ = if increment_hint counter i f then () else let
++        val _ = if increment_hint counter i f then (cache_use_count_hinted_hits:= !cache_use_count_hinted_hits+1) else let
++          val _=cache_use_count_hinted_misses:= !cache_use_count_hinted_misses+1
+           val cell=increment_numeric_cell reclaim (SOME meter) counter f
+         in remember_hint counter i f cell end
+       in feature rest (i+1) end
+     in feature fs 0 end end
+   fun ordered_numeric_counter counter = case !counter of
+-      NumericUniform {features,total} => map (fn f => (f,!total)) features
++      NumericUniform {features,total} => (cache_use_count_core_uniform:= !cache_use_count_core_uniform+1; map (fn f => (f,!total)) features)
+     | NumericCellHints _ =>
+         raise CodecFailure (Internal "unstripped cell hints")
+-    | NumericTree table => map (fn (f,n) => (f,!n)) (dlist table)
+-    | NumericFixed table => map (fn (f,n) => (f,!n)) (dlist table)
++    | NumericTree table => (cache_use_count_core_tree:= !cache_use_count_core_tree+1; map (fn (f,n) => (f,!n)) (dlist table))
++    | NumericFixed table => (cache_use_count_core_fixed:= !cache_use_count_core_fixed+1; map (fn (f,n) => (f,!n)) (dlist table))
+     | NumericClosed => raise CodecFailure (Internal "closed counter")
+     | NumericBuckets {buckets,heads,heap,...} => let
++        val _=cache_use_count_core_buckets:= !cache_use_count_core_buckets+1
+         val active = ref 0
+         fun key i = case Array.sub(heads,i) of (f,_)::_ => f
+           | [] => raise CodecFailure (Internal "empty counter head")
+@@ -7009,7 +7157,9 @@ fun native_crc32_try meter (span as {len,...}) =
+   fun freeze_count_frequencies entries = let
+     val size=length entries
+   in if size<32 orelse size>=Vector.maxLen then
+-      CountTree(Redblackmap.fromOrderedList Int.compare entries)
++      (cache_use_freq_freeze_tree_rows:= !cache_use_freq_freeze_tree_rows+1;
++       cache_use_freq_freeze_tree_cells:= !cache_use_freq_freeze_tree_cells+size;
++       CountTree(Redblackmap.fromOrderedList Int.compare entries))
+     else let
+       val cursor=ref entries
+       fun key _=case !cursor of []=>raise Fail "count freeze keys"
+@@ -7019,7 +7169,9 @@ fun native_crc32_try meter (span as {len,...}) =
+       fun value _=case !cursor of []=>raise Fail "count freeze values"
+         | (_,value)::rest=>(cursor:=rest;value)
+       val values=Vector.tabulate(size,value)
+-    in CountFlat{keys=keys,values=values,patch=dempty Int.compare} end
++    in (cache_use_freq_freeze_flat_rows:= !cache_use_freq_freeze_flat_rows+1;
++      cache_use_freq_freeze_flat_cells:= !cache_use_freq_freeze_flat_cells+size;
++      CountFlat{keys=keys,values=values,patch=dempty Int.compare}) end
+   end
+   fun close_numeric_counter meter counter = let
+     val _ = clear_numeric_hints meter counter
+@@ -7930,7 +8082,8 @@ fun native_crc32_try meter (span as {len,...}) =
+           handle UnavailableBinding => NONE) else NONE
+         val _ = #current proofs ()
+       in (original,projected) end
+-      val restored_rows = map row (V2Syntax.vector_list rows)
++      val restored_rows = hhRestoreCoarse.run "checked-rows" (fn()=>
++        map row (V2Syntax.vector_list rows))
+       val total = Vector.foldl
+         (fn ({incidences,...}:V2Syntax.row,n) => n+incidences) 0 rows
+       val _ = grant_incidence total
+@@ -7971,9 +8124,9 @@ fun native_crc32_try meter (span as {len,...}) =
+         else 8*(4*nb+5*nd))+
+         8*Vector.length atoms+32+8*Vector.length descriptors+32
+       val _ = release_rows array_bytes
+-      val loaded = restore_checked_with
+-        (SOME {binding_count=nb,rows=rows})
+-        (SOME meter) (#current proofs) ctx table
++      val loaded = hhRestoreCoarse.run "replay-publication" (fn()=>
++        restore_checked_with (SOME {binding_count=nb,rows=rows})
++          (SOME meter) (#current proofs) ctx table)
+       val _ = #current proofs ()
+     in loaded end) ()
+       (* The entire row/replay callee has unwound. A failed compact owner
+@@ -8849,7 +9002,7 @@ fun decode_snapshot_v1 {context = ctx,authority} wire =
+ 
+ (* V2 obtains all exact owner lengths before replay. Legacy dispatch below
+    enters the original guard and parser without passing this preflight. *)
+-fun decode_snapshot_v2 {context=ctx,authority} wire =
++fun coarse_decode_snapshot_v2 {context=ctx,authority} wire =
+   codec_guard Codec.limit (fn () => let
+     val generation = Context.mutation_serial ()
+     val environment = Context.snapshot ()
+@@ -8896,8 +9049,8 @@ fun decode_snapshot_v2 {context=ctx,authority} wire =
+       val magic = String.substring(wire,start,8)
+     in if magic="HHDLTA02" then let
+         val owner_meter = Codec.V2Syntax.owner_meter meter
+-        val arena = Codec.V2Syntax.parse owner_meter
+-          {owner=wire,start=start,len=n}
++        val arena = hhRestoreCoarse.run "parse" (fn()=>
++          Codec.V2Syntax.parse owner_meter {owner=wire,start=start,len=n})
+         val Context {compatibility,schema,...}=ctx
+         val compact_allowed=owner_count=1 andalso
+           Vector.length(#descriptors arena)=1 andalso
+@@ -8905,8 +9058,8 @@ fun decode_snapshot_v2 {context=ctx,authority} wire =
+              Vector.sub(#descriptors arena,0)
+            in Vector.sub(#atoms arena,c)=compatibility andalso
+               Vector.sub(#atoms arena,s)=schema end)
+-        val prepared = Codec.V2Syntax.prepare_with compact_allowed
+-          owner_meter arena
++        val prepared = hhRestoreCoarse.run "prepare" (fn()=>
++          Codec.V2Syntax.prepare_with compact_allowed owner_meter arena)
+         val logical = Codec.V2Syntax.with_prepared prepared
+           (fn {legacy_size,...} => legacy_size)
+       in (logical,fn () =>
+@@ -8993,6 +9146,9 @@ fun decode_snapshot_v2 {context=ctx,authority} wire =
+     val result=Stored {context=ctx,owners=owners,projection=projection,
+       stamps=stamps,next_time=max_time+1,format=2}
+   in result end) ()
++fun decode_snapshot_v2 request wire =
++  hhRestoreCoarse.run "outer-decode" (fn()=>
++    coarse_decode_snapshot_v2 request wire)
+ fun decode_snapshot request wire =
+   if size wire>=8 andalso String.substring(wire,0,8)="HHDLTA02" then
+     decode_snapshot_v2 request wire else decode_snapshot_v1 request wire
+@@ -9157,4 +9313,7 @@ fun stored_reset (Stored {context,projection,format,...}) =
+   Stored {context=context,owners=[],projection= #state(reset projection),
+           stamps=dempty stamp_key_compare,next_time=1,format=format}
+ 
++fun diagnostic_reset_cache_counts () =
++  Codec.diagnostic_reset_cache_counts ()
++fun diagnostic_cache_counts () = Codec.diagnostic_cache_counts ()
+ end
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNB.sml b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/hhNB.sml
+index ffd4359007..3b6e105eb1 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhNB.sml
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/hhNB.sml
+@@ -367,7 +367,7 @@ fun compile_recipes_bounded limit seed rows =
+ fun observed_rounding_mode () = SOME (IEEEReal.getRoundingMode ())
+   handle Interrupt => raise Interrupt | _ => NONE
+ 
+-fun project_rows {keys, weights, slot, frozen_index}
++fun coarse_project_rows {keys, weights, slot, frozen_index}
+       (rows : compiled vector) =
+   let
+     fun shard (first, count) = let
+@@ -393,6 +393,9 @@ fun project_rows {keys, weights, slot, frozen_index}
+       negative_prefix=Vector.map #2 projected,
+       prefix_modes=Vector.map #3 projected} end
+ 
++fun project_rows projection rows =
++  hhRestoreCoarse.run "nb-model-projection" (fn()=>
++    coarse_project_rows projection rows)
+ fun projection_builder
+       ({keys = base_keys, frozen_index = base_index} : feature_index)
+       base_counts base_log_df df population =
+diff --git a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/holyHammer.sml b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/holyHammer.sml
+index c21f5df17f..8d003a1fe7 100644
+--- a/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/holyHammer.sml
++++ b/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-003/source/holyHammer.sml
+@@ -1270,7 +1270,7 @@ fun codec_cause error = case error of
+ fun methods_need_learning methods =
+   List.exists (fn method => method = "nb" orelse method = "mash" orelse
+                             method = "mesh") methods
+-fun hh_learning_load {path, recorder, methods} =
++fun coarse_hh_learning_load {path, recorder, methods} =
+   case List.find (fn method => not (List.exists (fn known => known = method)
+     ["", "none", "knn", "mepo", "nb", "mash", "mesh"])) methods of
+       SOME method =>
+@@ -1308,6 +1308,9 @@ fun hh_learning_load {path, recorder, methods} =
+         in install () handle Interrupt => raise Interrupt
+           | error => LearningLoadError (persistence_error error) end) ()
+ 
++fun hh_learning_load request =
++  (hhLearnDelta.diagnostic_reset_cache_counts();
++   hhRestoreCoarse.run "public-restore" (fn()=>coarse_hh_learning_load request))
+ fun hh_learning_save {path, recorder} =
+   let
+     fun prepare () = let

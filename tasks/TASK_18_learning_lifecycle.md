@@ -10,7 +10,13 @@ audited valid performance failure on `a1a2cfe939`:470/512 latency and66/66
 reference checks pass; all57 semantic validators pass, with no validity errors.
 Its 42 latency failures are 32 postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95.
 All 33 epoch010 failures remain and 9 more fail; no unchanged retry is authorized.
-[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md).
+Subsequent reviewed repairs are now integrated at `835e970140`, including
+scope/arity reuse, CountFreq Flat storage and the packed writer. Their M003
+probe passes165 events/160 rankings/fullM, with99.9956% frequency cells Flat;
+restore remains11.445s (rows3.818s,publication2.862s), so gain is insufficient.
+This diagnostic does not supersede formal011 or establish causal speedup.
+[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
+[M003 audit](evidence/TASK_18/restore-cache-use-003/ACTUAL-REVIEW.md).
 
 Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
 combined codec461+4 checks. Their one M diagnostic passes165 semantic events,

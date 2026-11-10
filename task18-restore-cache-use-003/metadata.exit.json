@@ -1,0 +1,33 @@
+{
+  "returncode": 0,
+  "timed_out": false,
+  "interrupted": false,
+  "oom": false,
+  "events": [
+    {
+      "end": 43,
+      "ns": 6811464098776929
+    },
+    {
+      "end": 96,
+      "ns": 6811464109392929
+    },
+    {
+      "end": 148,
+      "ns": 6811464115122996
+    },
+    {
+      "end": 182,
+      "ns": 6811464115122996
+    },
+    {
+      "end": 204,
+      "ns": 6811464380765267
+    }
+  ],
+  "started_ns": 6811464081889740,
+  "max_rss_kib": 393100,
+  "user_seconds": "0.66479",
+  "system_seconds": "0.25783",
+  "finished_ns": 6811465992317220
+}
