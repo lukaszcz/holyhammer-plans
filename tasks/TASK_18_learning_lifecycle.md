@@ -5,6 +5,12 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
+Current execution: TASK18 remains open. Full57 epoch004 is a valid latency
+failure (485/512, reference66/66); epoch005 is invalid (reference61/66).
+The current M diagnostic is reviewed in
+[evidence](evidence/TASK_18/coarse-ecb-001/ACTUAL-REVIEW.md). Restore and ranking
+repairs are in progress; passing focused tests does not satisfy the full gate.
+
 Milestone: M4. Depends on: TASK_17.
 
 Historical result: **COMPLETE — refreshed-reference engineering accepted**.
