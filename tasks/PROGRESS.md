@@ -17,17 +17,12 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed candidate `aa4ba06229` passes
-  normal014 functional workflow. Audited full57 epoch006 is a VALID failure:
-  484/512 latency,66/66 reference; all57 processes/validators and9120warm pass.
-  Remaining costs: MeShG/M and NBM postload, MeShtransfer warm p95. Bounded
-  source repair is required before another epoch. Monotone MePo repair
-  `e92ad20fda` (58 checks) and NB sharing `d24786f53c` (1105 checks) are
-  reviewed; their worktrees removed. Cell hints `dc27990621` reviewed
-  (438+4 checks) and packed owner `6521b32b96` (440+4) are reviewed;
-  worktrees removed. Combined codec445/direct10/namespace26/setup51 pass.
-  Normal016 import-refresh fails at a stale ancestor inventory guard; a
-  bounded diagnostic is preparing. All limits and checks remain unchanged.
+- TASK_18 — unblocked (in progress): epoch006 valid failure,484/512 latency
+  and66/66 reference. Four further ranking/restore repairs are reviewed.
+  Normal016 fails observed-import refresh; import-only diagnostic did not
+  reproduce it. Stable DB binding IDs are being implemented and reviewed to
+  repair a confirmed identity-contract flaw; its causal role is unproved.
+  Core/workflow validation and every full57 gate remain required.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

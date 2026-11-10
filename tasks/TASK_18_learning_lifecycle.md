@@ -14,6 +14,13 @@ workflow passes ([review](evidence/TASK_18/normal-workflow-014/REVIEW.md)).
 Epoch006 is an independently audited valid failure:484/512 latency and66/66
 reference checks ([review](evidence/TASK_18/engineering-57-001/RESULT-REVIEW006.md)).
 A further source repair is required; these results do not satisfy the full gate.
+Current candidate `531e1448ac` includes four reviewed ranking/restore repairs.
+Normal016 fails observed-import refresh before numerical compilation; the
+single import-only diagnostic passes and does not establish a cause. A
+confirmed immutable-pointer identity-contract flaw is being repaired with
+context-owned DB binding IDs. Changed core/workflow evidence and all full57
+gates are required before acceptance; no failed run is relabelled passed.
+
 
 Milestone: M4. Depends on: TASK_17.
 
