@@ -1,0 +1,48 @@
+--- reviewed-cursor
++++ builder-lookup-cursor
+@@ -35,13 +35,13 @@
+       | PackedHypotheses of Word8Vector.vector * int * int
+       | PackedRaw of refs * int * int
+ 
+-    fun packed_cursor (keys:packed_keys) i = let
+-      val {programs,atoms,descriptors,bindings,documents,...}=keys
++    fun packed_cursor_from lookup (keys:packed_keys) i = let
++      val {atoms,descriptors,bindings,documents,...}=keys
+       val document_count=Vector.length documents
+       val pending=ref [if i<document_count then PackedDocument i
+                        else PackedBinding(i-document_count)]
+       fun atom n = Vector.sub(atoms,n)
+-      fun program g = Vector.sub(programs,g)
++      fun program g = lookup g
+       fun goal_length g = packed_word(program g,0)
+       fun binding_length b = packed_length keys (document_count+b)
+       fun raw_length (OwnedRefs values) = Vector.length values
+@@ -128,6 +128,9 @@
+       end
+     in next end
+ 
++    fun packed_cursor (keys:packed_keys) i =
++      packed_cursor_from (fn g=>Vector.sub(#programs keys,g)) keys i
++
+     fun packed_text (keys:packed_keys) i = let
+       val length=packed_length keys i
+       val buffer=CharArray.array(length,#"\000")
+@@ -194,7 +197,7 @@
+         (packed_cursor keys i,left_length,
+          packed_cursor keys j,right_length)) end
+ 
+-    fun packed_compare_text (keys:packed_keys) (i,text) = let
++    fun packed_compare_text_from lookup (keys:packed_keys) (i,text) = let
+       val left_length=packed_length keys i
+     in codec_key_compare
+       (CodecPackedKey(#token keys,i),left_length,CodecTextKey text,size text)
+@@ -202,4 +205,8 @@
+         fun right () = if !pending then
+             (pending:=false; SOME(text,0,size text)) else NONE
+       in packed_compare_streams
+-        (packed_cursor keys i,left_length,right,size text) end) end
++        (packed_cursor_from lookup keys i,left_length,right,size text)
++      end) end
++
++    fun packed_compare_text (keys:packed_keys) pair =
++      packed_compare_text_from (fn g=>Vector.sub(#programs keys,g)) keys pair
