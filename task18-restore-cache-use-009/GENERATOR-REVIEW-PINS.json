@@ -1,0 +1,14 @@
+{
+  "preparation_sha256": "ba7144352636f024116896fb2718d3d7293e2aacbf6f1d1609e6d71d1106a208",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/COMPACT-COUNTER-DELTA.patch": "44e51b0122d7d84cdc919db2a8d122cec3dde78f32226ea8acec4c34edc29b28",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/GENERATOR-INERT.patch": "31b667fe8b6c79fb642b6bbcb203660a1a75bc360f0eecdd77a43e1780691430",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/PREPARE-SPANS.patch": "1b1470681e31d55bc46e7ae2c0127ba8add0756ebf4189343d44997a5466af30",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/cache_counters.py": "eee5a299f14e24a5a7b5f921b05ae70ec8fd296b62cf788d95b19aa3a28a3b65",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/prepare.py.pending": "a4d30aa29983c6041362db86fcaad98f05e2a4bca78db72ae5a6e04d31a4cff5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/prepare_spans.py": "9fc3247308a900b82f869016d33648abec52a8c244ff647d0edf7b0e22180081"
+  },
+  "review_sha256": "a1ae0f176065edd30cd6cb40f00d3e9c1477aa29f197829f509c0e9cda2525ee",
+  "prior_four_span_review_sha256": "8dcebcaf76b067320ba8c61284189ec55704f31e4385b0a1ecddbd8ce0e09eb8",
+  "scope": "INERT pending generator/counter delta only"
+}

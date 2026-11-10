@@ -1,0 +1,356 @@
+diff --git a/src/holyhammer/delta-codec-test/compact-scope-fixture.sml b/src/holyhammer/delta-codec-test/compact-scope-fixture.sml
+new file mode 100644
+index 0000000000..44766e8821
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/compact-scope-fixture.sml
+@@ -0,0 +1,130 @@
++structure CompactScopeFixture = struct
++open Codec
++structure V=V2Syntax
++fun sparse action=DenseScopeFixture.with_mode false action
++fun dimensions(slot:closed_scope_data option ref)=case !slot of
++    SOME{storage=SparseScopes(keys,counts,heights),charge,...}=>
++      SOME(Array.length keys,Array.length counts,Array.length heights,charge)
++  | _=>NONE
++fun entry(slot:closed_scope_data option ref)id=case !slot of
++    SOME{storage=SparseScopes(keys,counts,heights),...}=>let
++      val at=id mod Array.length counts
++      val n=Array.sub(counts,at)
++    in if n=0 then NONE else
++      SOME(Array.sub(keys,at),n,Array.sub(heights,at)) end
++  | _=>NONE
++fun capacity()=sparse(fn()=>let
++  fun one count=ScopeProofFixture.with_cache count NONE true(fn(_,slot)=>let
++    val old=Int.min(count,#observations limits)
++    val slots=Int.min(count,4*old)
++    val exact=dimensions slot=SOME(slots,slots,slots,2080+96*old)
++    val empty=case !slot of
++        SOME{storage=SparseScopes(keys,counts,heights),...}=>
++          Array.foldl(fn(n,ok)=>ok andalso n=0)true keys andalso
++          Array.foldl(fn(n,ok)=>ok andalso n=0)true counts andalso
++          Array.foldl(fn(n,ok)=>ok andalso n=0)true heights
++      | _=>false
++  in exact andalso empty end)
++  val forced=ScopeProofFixture.with_cache 40(SOME 1)true(fn(_,slot)=>
++    dimensions slot=SOME(1,1,1,2080+96))
++in List.all one[1,7,8191,8192,8193,32767,32768,32769,100000]
++  andalso forced andalso ScopeProofFixture.allocation() end)
++fun with_graph capacity enabled action=sparse(fn()=>codec_guard 1000000(fn()=>
++  let val span= #observations limits
++      val count=4*span+4
++  in ScopeProofFixture.with_cache count capacity enabled(fn(meter,slot)=>let
++    val owner=ref()
++    val fuel as Work{expansion,...}=new_work 1000000
++    val graph=new_recipe_graph NONE(ref(dempty codec_string_compare))
++      fuel [] false false count(fn _=>())(ScopedPrecheckedLayout(owner,slot))
++    fun define i fields=ignore(#verified graph
++      (CheckedDefinition(owner,i,fields)))
++    val _=define 0[Text "t",Text "min",Text "bool"]
++    val _=define 1[Text "t",Text "min",Text "fun",Index 0,Index 0]
++    val _=define 2[Text "C",Text "fixture",Text "P",Index 1]
++    val roots=List.tabulate(4,fn i=>4+i*span)
++    val _=List.app(fn(i,root)=>
++      (define(root-1)[Text "F",Text("x"^Int.toString i),Index 0];
++       define root[Text "A",Index 2,Index(root-1)]))
++      (ListPair.zip(List.tabulate(4,I),roots))
++    fun scope id=ScopeProofFixture.result
++      (Exn.capture(fn()=> #scope graph([],Index id))())
++  in action(meter,slot,scope,roots,expansion) end) end)())
++fun work()=let
++  fun run capacity enabled=with_graph capacity enabled
++    (fn(_,slot,scope,roots,expansion)=>let
++      val start= !expansion
++      val results=map scope(roots@roots@roots)
++      val exact=if not enabled then true else
++        case capacity of SOME _=>true | NONE=>List.all(fn id=>
++          entry slot id=SOME(id,3,1))roots
++    in (results,!expansion-start,exact) end)
++  val (literal,old_work,_)=run NONE false
++  val (colliding,collision_work,_)=run(SOME(#observations limits))true
++  val (actual,actual_work,exact)=run NONE true
++in literal=colliding andalso actual=literal andalso exact
++  andalso List.all(fn text=>text="ok")actual
++  andalso actual_work<collision_work andalso collision_work<=old_work end
++fun publication()=sparse(fn()=>let
++  fun one phase fault=let
++    val ((stopped,retry,valid,seen),_,_,_)=
++      ScopeProofFixture.run_with true(SOME 1)false NONE(fn(scope,slot)=>let
++        val _=scope 16
++        val prior= !test_scope_publish_probe
++        val initial=ref NONE
++        val fired=ref false
++        val _=test_scope_publish_probe:=(fn(event,id)=>if id<>21 then () else
++          (if event="before" then initial:=entry slot id else ();
++           if event=phase then
++             (fired:=true;if fault then raise Fail "compact publish"
++               else raise Interrupt) else ()))
++        val stopped=scope 21
++        val _=test_scope_publish_probe:=prior
++        val valid=if phase="before" then entry slot 21= !initial
++          else if phase="after" then entry slot 21=SOME(21,8,4)
++          else entry slot 21=NONE
++        val retry=scope 21
++      in (stopped,retry,valid andalso entry slot 21=SOME(21,8,4),!fired) end)
++  in stopped=(if fault then "fail:compact publish" else "interrupt")
++    andalso retry="ok" andalso valid andalso seen end
++  fun queued phase=let
++    val ((done,interrupted,valid),_,_,_)=
++      ScopeProofFixture.run_with true(SOME 1)false NONE(fn(scope,slot)=>let
++        val _=scope 16
++        val prior= !test_scope_publish_probe
++        val fired=ref false
++        val _=test_scope_publish_probe:=(fn(event,id)=>
++          if event=phase andalso id=21 then
++            (fired:=true;Thread.interrupt(Thread.self())) else ())
++        val completed=ref NONE
++        val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts(fn _=>
++            (completed:=SOME(scope 21);
++             Thread_Attributes.expose_interrupt())))()
++        val _=test_scope_publish_probe:=prior
++        val valid= !fired andalso entry slot 21=SOME(21,8,4)
++        val retry=scope 21
++      in (!completed,ScopeProofFixture.result result,
++          valid andalso retry="ok") end)
++  in done=SOME "ok" andalso interrupted="interrupt" andalso valid end
++in List.all(fn phase=>one phase false andalso one phase true)
++  ["before","invalidated","key","height","after"] andalso
++  List.all queued["invalidated","key","height"] andalso
++  ScopeProofFixture.replacement() andalso ScopeProofFixture.publication()
++end)
++fun lifecycle()=with_graph NONE true(fn(meter,slot,scope,roots,_)=>let
++  val first=map scope roots
++  val initial=ScopeProofFixture.scratch meter
++  val fee=case !slot of SOME{charge,...}=>charge | _=>0
++  val _=V.clear_closed_scopes meter slot
++  val released=ScopeProofFixture.scratch meter=initial-fee
++  val again=map scope roots
++  val _=V.clear_closed_scopes meter slot
++in fee>0 andalso first=again andalso List.all(fn text=>text="ok")again
++  andalso released andalso not(Option.isSome(!slot))
++  andalso ScopeProofFixture.scratch meter=initial-fee end)
++end
++fun test_compact_scope_capacity()=CompactScopeFixture.capacity()
++fun test_compact_scope_work()=CompactScopeFixture.work()
++fun test_compact_scope_publication()=CompactScopeFixture.publication()
++fun test_compact_scope_lifecycle()=CompactScopeFixture.lifecycle()
+diff --git a/src/holyhammer/delta-codec-test/compact-scope-inject.py b/src/holyhammer/delta-codec-test/compact-scope-inject.py
+new file mode 100644
+index 0000000000..8a8c85b32c
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/compact-scope-inject.py
+@@ -0,0 +1,30 @@
++"""Compact sparse capacity, equivalence and atomicity regressions."""
++from pathlib import Path
++import sys
++
++
++def before_end(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++p.write_text(before_end(p.read_text(),
++    (here / 'compact-scope-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++names = ['capacity', 'work', 'publication', 'lifecycle']
++p.write_text(before_end(p.read_text(), ''.join(
++    '  val test_compact_scope_' + n + ' : unit -> bool\n' for n in names)))
++p = stage / 'selftest.sml'
++p.write_text(before_end(p.read_text(), '''
++val _=check "compact scopes: unchanged fee buys native fourfold capacity"
++  (D.test_compact_scope_capacity())
++val _=check "compact scopes: exact colliding IDs preserve proofs and work"
++  (D.test_compact_scope_work())
++val _=check "compact scopes: partial and queued commits stay atomic"
++  (D.test_compact_scope_publication())
++val _=check "compact scopes: detached storage refunds and literal retry"
++  (D.test_compact_scope_lifecycle())
++'''))
+diff --git a/src/holyhammer/delta-codec-test/dense-scope-fixture.sml b/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
+index 10e22921dc..4f2f6e5be3 100644
+--- a/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
++++ b/src/holyhammer/delta-codec-test/dense-scope-fixture.sml
+@@ -49,7 +49,10 @@ fun admission()=with_mode true(fn()=>let
+         Array.foldl(fn(n,ok)=>ok andalso n=0)true a andalso
+         Array.foldl(fn(n,ok)=>ok andalso n=0)true b
+         andalso fee=2080+16*count
+-      | SOME{storage=SparseScopes a,...}=>Array.length a=Int.min(count,8192)
++      | SOME{storage=SparseScopes(keys,counts,heights),...}=>
++          Array.length keys=Int.min(count,4*Int.min(count,8192))
++          andalso Array.length counts=Array.length keys
++          andalso Array.length heights=Array.length keys
+           andalso fee=2080+96*Int.min(count,8192)
+       | NONE=>true)
+     val _=V.clear_closed_scopes meter slot
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index b599dc6839..53d89bbbd7 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5418,6 +5418,7 @@ python3 "$here/type-id-inject.py" "$stage"
+ python3 "$here/arity-proof-inject.py" "$stage"
+ python3 "$here/scope-proof-inject.py" "$stage"
+ python3 "$here/dense-scope-inject.py" "$stage"
++python3 "$here/compact-scope-inject.py" "$stage"
+ python3 "$here/count-frequency-inject.py" "$stage"
+ python3 "$here/nohint-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+index 216c927c2a..1fe6008a44 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
++++ b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+@@ -168,7 +168,10 @@ fun owner ctx wire=SymbolAdmissionFixture.with_scope ctx wire
+   in scope_fee>0 andalso evicted andalso #test_scope_fee proof()=0 end)
+ 
+ fun saved (slot:closed_scope_data option ref)=case !slot of NONE=>NONE
+-  | SOME{storage=SparseScopes slots,...}=>Array.sub(slots,0)
++  | SOME{storage=SparseScopes(keys,counts,heights),...}=>let
++      val n=Array.sub(counts,0)
++    in if n=0 then NONE else
++      SOME(Array.sub(keys,0),n,Array.sub(heights,0)) end
+   | SOME _=>raise Fail "expected sparse proof fixture"
+ fun replacement ()=let
+   val (old,a,_,_)=run_with false NONE false NONE
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-inject.py b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+index f84d733334..2490037a8d 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-inject.py
++++ b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+@@ -27,12 +27,19 @@ replace('  type closed_scope_data =',
+ replace('(work:= !work+n-1;loose:=0)',
+         '(test_scope_hits:= !test_scope_hits+1;\n'
+         '                 work:= !work+n-1;loose:=0)')
+-replace('''            in if replace then
+-                Array.update(slots,at,SOME(id,!nodes,!height)) else () end''',
+-        '''            in if replace then
+-                ((!test_scope_publish_probe)("before",id);
+-                 Array.update(slots,at,SOME(id,!nodes,!height));
+-                 (!test_scope_publish_probe)("after",id)) else () end''')
++replace('''                (Array.update(counts,at,0);
++                 Array.update(keys,at,id);
++                 Array.update(heights,at,!height);
++                 Array.update(counts,at,!nodes))''',
++        '''                ((!test_scope_publish_probe)("before",id);
++                 Array.update(counts,at,0);
++                 (!test_scope_publish_probe)("invalidated",id);
++                 Array.update(keys,at,id);
++                 (!test_scope_publish_probe)("key",id);
++                 Array.update(heights,at,!height);
++                 (!test_scope_publish_probe)("height",id);
++                 Array.update(counts,at,!nodes);
++                 (!test_scope_publish_probe)("after",id))''')
+ replace('''                (Array.update(heights,id,!height);
+                  Array.update(counts,id,!nodes))''',
+         '''                ((!test_scope_publish_probe)("dense-before",id);
+@@ -52,6 +59,10 @@ replace('    fun allocate_closed_scopes meter count slot =',
+ replace('val capacity=Int.min(count,#observations limits)',
+         'val capacity=case !test_scope_capacity of SOME n=>n\n'
+         '          | NONE=>Int.min(count,#observations limits)')
++# A forced one-slot oracle remains one ACTUAL slot, not four slots.
++replace('''          Int.min(count,Int.min(4*capacity,Array.maxLen-1))''',
++        '''          (case !test_scope_capacity of SOME n=>n
++           | NONE=>Int.min(count,Int.min(4*capacity,Array.maxLen-1)))''')
+ replace('if Option.isSome(!slot) then () else let\n'
+         '        fun allocate amount make',
+         'if not(!test_scope_enabled) orelse Option.isSome(!slot) then ()\n'
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 9ceb9f6417..829387661a 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2122,7 +2122,7 @@ struct
+   datatype checked_definition = CheckedDefinition of
+     unit ref * int * graph_field list
+   datatype closed_scope_storage =
+-      SparseScopes of (int * int * int) option array
++      SparseScopes of int array * int array * int array
+     | DenseScopes of int array * int array
+   type closed_scope_data =
+     {storage:closed_scope_storage,loose:int ref,nodes:int ref,
+@@ -2458,19 +2458,19 @@ struct
+            callee into a recursive miss or literal failure frontier. *)
+         fun lookup id = case !slot of NONE=>0
+           | SOME {storage,...} => (case storage of
+-              SparseScopes slots =>
+-                (case Array.sub(slots,id mod Array.length slots) of
+-                    NONE=>0
+-                  | SOME(saved,n,h)=>if saved<>id then 2 else
+-                      (nodes:=n;height:=h;1))
++              SparseScopes(keys,counts,heights) => let
++                val at=id mod Array.length counts
++                val n=Array.sub(counts,at)
++              in if n=0 then 0 else if Array.sub(keys,at)<>id then 2
++                 else (nodes:=n;height:=Array.sub(heights,at);1) end
+             | DenseScopes(counts,heights) =>
+                 if id<0 orelse id>=Array.length counts then 0 else let
+                   val n=Array.sub(counts,id)
+                 in if n=0 then 0 else
+                     (nodes:=n;height:=Array.sub(heights,id);1) end)
+-        (* Child publications may have replaced the current slot. Only one
+-           pending48-byte SOME/triple overlaps steady storage, within the
+-           existing2048 frontier. This callee makes no recursive calls. *)
++        (* Reacquire the current owner after child publications. Both
++           representations publish only scalar array cells; no old slot
++           record, array borrower or per-entry object crosses recursion. *)
+         fun dense_storage () = case !slot of
+             SOME {storage=DenseScopes _,...}=>true | _=>false
+         fun publish_dense id = Thread_Attributes.with_attributes
+@@ -2484,14 +2484,19 @@ struct
+                 (Array.update(heights,id,!height);
+                  Array.update(counts,id,!nodes))
+           | _=>())
+-        fun publish_sparse id = case !slot of
+-            SOME {storage=SparseScopes slots,...}=>let
+-              val at=id mod Array.length slots
+-              val replace=case Array.sub(slots,at) of NONE=>true
+-                | SOME(_,old,_)=> !nodes>old
+-            in if replace then
+-                Array.update(slots,at,SOME(id,!nodes,!height)) else () end
+-          | _=>()
++        fun publish_sparse id = Thread_Attributes.with_attributes
++          Thread_Attributes.no_interrupts (fn _=>case !slot of
++            SOME {storage=SparseScopes(keys,counts,heights),...}=>let
++              val at=id mod Array.length counts
++              val old=Array.sub(counts,at)
++            in if !nodes<=old then () else
++                (* Invalidate before changing either proof field. The final
++                   positive count commits this exact key/height together. *)
++                (Array.update(counts,at,0);
++                 Array.update(keys,at,id);
++                 Array.update(heights,at,!height);
++                 Array.update(counts,at,!nodes)) end
++          | _=>())
+         fun publish id = if !loose<>0 orelse !nodes<=1 then ()
+           else if dense_storage () then publish_dense id
+           else publish_sparse id
+@@ -2933,7 +2938,8 @@ struct
+        Dense payload is exactly two native-int arrays. The fixed2080 covers
+        headers, holder/result refs and all allocation/publication frontiers;
+        no record or SOME is allocated per dense node. Sparse denial fallback
+-       retains its original bounded96-byte slots, never alongside dense. *)
++       retains its original total96-byte-per-old-slot allowance, now with
++       four native24-byte slots per old slot, never alongside dense. *)
+     fun allocate_closed_scopes meter count slot =
+       if Option.isSome(!slot) then () else let
+         fun allocate amount make = let
+@@ -2961,9 +2967,17 @@ struct
+           allocate (2080+16*count)
+             (fn()=>DenseScopes(Array.array(count,0),Array.array(count,0)))
+         val capacity=Int.min(count,#observations limits)
+-      in if dense orelse capacity<=0 then () else
++        (* The SAME old96-byte budget now buys four native24-byte slots.
++           Cap at the actual global ID universe and the runtime array bound.
++           No power-of-two rounding is needed for exact modulo lookup. *)
++        val sparse_fits=capacity>0 andalso
++          capacity<=(scratch_limit-2080) div 96
++        val slots=if not sparse_fits then 0 else
++          Int.min(count,Int.min(4*capacity,Array.maxLen-1))
++      in if dense orelse slots<=0 then () else
+           ignore(allocate (2080+96*capacity)
+-            (fn()=>SparseScopes(Array.array(capacity,NONE)))) end
++            (fn()=>SparseScopes(Array.array(slots,0),Array.array(slots,0),
++              Array.array(slots,0)))) end
+     fun cells meter count bytes = let
+       val n = IntInf.fromInt count * IntInf.fromInt bytes + 32
+     in if count < 0 orelse n > IntInf.fromInt scratch_limit then

@@ -1,0 +1,12 @@
+{
+  "status": "COMPLETE",
+  "integration_revision": "fe1ffd72515218bd0a08227b1dcac7484c17f9a2",
+  "owned_head": "012ee120f3805d301b498cf1b6404cecafba3a28",
+  "removed_stages": [
+    "/tmp/hh-delta-codec-test.blEyOQ6H"
+  ],
+  "retention": "All27 source/metadata paths matched before deletion; actual16group0/raw/source retained. No provider/runtime heap was created by this focused route.",
+  "scope": "Only exact owned Compact stage; A/prefix/otherWts/M009stage unaffected.",
+  "removed_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-scope",
+  "removed_branch": "task18-compact-scope"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS_FOCUSED_ONLY",
+  "head": "012ee120f3805d301b498cf1b6404cecafba3a28",
+  "base": "fcc09e5df89bb025f7ec3b247866452d8f12e2f3",
+  "source_revision": "6932516ad9c603877faa8c793fc97397b5f2b8bc",
+  "patch_sha256": "8f0c11c5275b872e42a2b68d9159f96b092cb30c4d612e4aec4d7ab5d3a05caf",
+  "product_sha256": "3def462650d0db161f7ad963144bad601a4c627c2435af84472fd122dde32dbf",
+  "source_sha256": "7a56de00708d13f11b827cff897620b8f46011a5f0b7d0e44e8606f1f5387e2d",
+  "command_sha256": "d6d9cdeb0c97968a01a6c96bab822427a64b42fd9b2b4b4f2e7137213c2a192d",
+  "actual": {
+    "returncode": 0,
+    "groups": 16,
+    "old_sparse": 8,
+    "dense": 4,
+    "new_compact": 4,
+    "labels": [
+      "sparse semantics ...                                                         OK",
+      "sparse collision ...                                                         OK",
+      "sparse work ...                                                              OK",
+      "sparse hooks ...                                                             OK",
+      "sparse limits ...                                                            OK",
+      "sparse allocation ...                                                        OK",
+      "sparse replacement ...                                                       OK",
+      "sparse publication ...                                                       OK",
+      "dense semantics ...                                                          OK",
+      "dense admission ...                                                          OK",
+      "dense guards ...                                                             OK",
+      "dense publication ...                                                        OK",
+      "compact capacity ...                                                         OK",
+      "compact work ...                                                             OK",
+      "compact publication ...                                                      OK",
+      "compact lifecycle ...                                                        OK"
+    ],
+    "wall_seconds": 9.632650433,
+    "max_rss_kib": 723184,
+    "log_sha256": "8e88dafb44230584c5d646e97960e18c9b24b1682398f306f097ed716cfc748e",
+    "exit_sha256": "3ad94b24fe205d3b0c3f534227852700f6137a3a389139d866163180d43ebc0a"
+  },
+  "readbacks": {
+    "component_sources": 7,
+    "stage_sources": 10,
+    "all_equal": true
+  },
+  "scope": "Focused component validation only. Full codec/children not rerun; ONE combined milestone with numeric Batch remains required. No M admission/latency or TASK18 acceptance claim.",
+  "performance_acceptance": false
+}

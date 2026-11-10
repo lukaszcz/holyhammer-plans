@@ -1,0 +1,9 @@
+PASS_SOURCE_ONLY; no change-required findings. Actual result remains pending.
+
+Reviewed compact Sparse commit012ee120f3805d301b498cf1b6404cecafba3a28 versus fcc09e5df89bb025f7ec3b247866452d8f12e2f3 (exact693 seam). All7 source and10 declared focused-stage pins match, plus proof/runner/command pins.
+
+The unchanged2080+96*baseCapacity fee funds three native arrays at24 bytes per actual slot, with actual capacity bounded by4*baseCapacity, graph size and Array.maxLen-1. Pre-multiply guards prevent portable-int overflow. Fixed1720<=2080 explicitly covers the third header, three-array wrapper, scalar results, and masked publication frames. Dense-first, quota, owner registration, eviction and refund paths remain unchanged; no simultaneous Dense/Sparse storage.
+
+Count0 is unset; key0 remains valid. Lookup copies only matching scalar nodes/height and unwinds before recursion. Publication reacquires the owner, preserves strictlarger/tie policy, then masks invalidate0→key→height→positivecount. No production callback/allocation intervenes; partial optional state cannot certify a proof. All loose/nonleaf/type/current/logical4m/depth4096 gates and literal frontiers remain. Standard actual work can decrease with hits.
+
+Existing forced1 fixtures force one ACTUAL slot and its old fee; old before/after/error assertions remain. Four new groups exercise structural capacities, four roots colliding modulo8192 but distinct in32768 slots and work saving, every partial-publication Fault/IRQ plus masked queued delivery/retry, and detach/refund/literal fallback. Existing Sparse8 and Dense4 focused groups are retained. The bounded180s command uses explicit matching A HOLDIR/heap/no_prereqs and run→--holstate,16 focused groups only; combined full milestone remains separate. No native or runtime qualification was executed by this reviewer.

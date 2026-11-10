@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-v",
+    "-o",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-scope/.agent-files/compact-scope-001/native.resources",
+    "timeout",
+    "180",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-scope/.agent-files/compact-scope-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-scope",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "started_ns": 6818939765104604,
+  "source_head": "012ee120f3805d301b498cf1b6404cecafba3a28"
+}
