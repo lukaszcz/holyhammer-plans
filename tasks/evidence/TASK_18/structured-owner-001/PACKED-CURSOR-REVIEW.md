@@ -128,3 +128,32 @@ to validation, with complete validated immutable program bytes stable for
 each lookup, and discard it before publication. It must not install a partial
 application of an `_from` function in the published owner. This is the stated
 integration boundary, not a new parser, qualification or source correction.
+
+
+## Narrow raw-goal renderer factoring review
+
+**SOURCE-CLEAR for the goal delta; no source finding.** Reviewed only the
+53-line retained diff, verified exact between pre-goal34eec9ca and current
+fragment SHA256
+`1981656b935d0f7387c4f52469cc67b5e118b775d23f9bc03558f8d18c095fcb`.
+
+packed_cursor_start changes only the supplied initial task. The existing
+packed_cursor_from still computes the identical document/binding initial
+task and delegates to it. packed_render contains the unchanged span-copy,
+per-span bounds and exact final-length checks previously in packed_text.
+The existing packed_text passes its same directory length and cursor.
+
+packed_goal_text reads header word0 from the immutable program vector and
+starts directly with PackedGoal. That task emits the raw canonical goal-dag
+sequence, including its own internal tag/nodes/hypothesis/conclusion frames;
+it adds NO outer frame around the whole goal. Thus its supplied length is
+the same complete raw-goal byte length as the validated program header,
+without duplicating the outer frame used only by a saved/document recipe.
+Its lookup captures only immutable packed_keys. It neither invokes nor
+repopulates a materializer string cache.
+
+Comparison functions and their byte/step callbacks are untouched. No grammar,
+stack-growth, retained lookup or decoder-work callback change is introduced
+by the factoring. This remains a source-only approval; parent integrated
+fallback/byte/save/budget/IRQ tests are the runtime milestone. No repeated
+full review, native execution or qualification was performed.

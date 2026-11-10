@@ -35,11 +35,10 @@
       | PackedHypotheses of Word8Vector.vector * int * int
       | PackedRaw of refs * int * int
 
-    fun packed_cursor_from lookup (keys:packed_keys) i = let
+    fun packed_cursor_start lookup (keys:packed_keys) initial = let
       val {atoms,descriptors,bindings,documents,...}=keys
       val document_count=Vector.length documents
-      val pending=ref [if i<document_count then PackedDocument i
-                       else PackedBinding(i-document_count)]
+      val pending=ref [initial]
       fun atom n = Vector.sub(atoms,n)
       fun program g = lookup g
       fun goal_length g = packed_word(program g,0)
@@ -128,13 +127,17 @@
       end
     in next end
 
+    fun packed_cursor_from lookup (keys:packed_keys) i = let
+      val document_count=Vector.length(#documents keys)
+      val initial=if i<document_count then PackedDocument i
+        else PackedBinding(i-document_count)
+    in packed_cursor_start lookup keys initial end
+
     fun packed_cursor (keys:packed_keys) i =
       packed_cursor_from (fn g=>Vector.sub(#programs keys,g)) keys i
 
-    fun packed_text (keys:packed_keys) i = let
-      val length=packed_length keys i
+    fun packed_render length next = let
       val buffer=CharArray.array(length,#"\000")
-      val next=packed_cursor keys i
       fun fill position = case next () of NONE =>
           if position=length then CharArray.vector buffer else
             raise CodecFailure (Internal "v2 packed write size")
@@ -145,6 +148,15 @@
             val _=CharArray.copyVec {src=text,dst=buffer,di=position}
           in fill(position+count) end
     in fill 0 end
+
+    fun packed_text (keys:packed_keys) i =
+      packed_render (packed_length keys i) (packed_cursor keys i)
+
+    fun packed_goal_text (keys:packed_keys) g = let
+      fun lookup goal = Vector.sub(#programs keys,goal)
+      val length=packed_word(lookup g,0)
+    in packed_render length
+      (packed_cursor_start lookup keys (PackedGoal g)) end
 
     (* Compare spans in 2048-byte logical chunks, independent of span
        boundaries. Equal chunks incur one debit; a mismatch incurs exactly
