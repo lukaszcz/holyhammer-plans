@@ -1,19 +1,27 @@
 # TASK18 current status: IN PROGRESS
 
-Current integrated source is `6932516ad9`: reviewed Dense closed-proof storage
-follows CountFreq, MeSh cold overlap, no-hint dispatch and graph fixes. M008
-passes165events/160rankings/fullM,8192active. Dense allocation was attempted
-but denied under the existing32MiB scratch budget; sparse fallback admitted
-8192 slots. Scope queries/hits/collisions and reused descendants match M007.
-Restore10.927s/rank.682s/driver16.633s remain insufficient; bundled timing/GC
-shifts do not establish source causality. The [actual audit](../restore-cache-use-008/ACTUAL-REVIEW.md)
-retains40 counters, seven inclusive spans and bounded160-call warm data.
-Raw/images remain once in the diagnostic directory;30 inputs/descriptors are
-retained before only its owned temporary stage was removed. Dependency-owned
-MePo initialization order is unchanged. M004interruption and005/006inactive
-failures stay history. Formal011 remains latest; no current full-gate or
-performance acceptance. Normal025 below is scoped to its recorded source;
-final changed-source workflow follows the remaining repair milestone.
+Current integrated source is `200fa7a98c`: private same-call fact-map reuse
+passes unchanged captured-setup51 with [review](../fact-map-reuse-001/REVIEW.md).
+Latest M010 measured its predecessor `4df9876c1d`, combining exact Batch515main+
+6children and separate Logical5focused functional evidence. Original M checker
+passes165events/160rankings/fullM; Batch admitted1/core8551 and original numeric
+updates9886402 confirm the new route. Compact Sparse32768 is admitted, Dense
+allocation denied, and scope logical visits unchanged. [Actual audit](../restore-cache-use-010/ACTUAL-REVIEW.md)
+retains43 counters,11 inclusive spans and exact bounded warm rounds. Source
+and temporary-input mappings are retained; only the owned M010 /tmp stage is
+removed. Sole raw/state/exe remain in place; no runtime/image copies.
+
+Measured restore9.519838s/rank.260902s/post9.782133s/driver14.403113s remain
+insufficient. Replay.820892s/GC0; checkedrows2.228478s/GC.218397 and prepare
+3.755278s/GC1.156531 remain. Prepare children are layout1.678136s, length
+preflight.504901s, logical-size1.130503s, canonical-ranks.439947s; they nest
+inside parent and must not be added again. Single bundled timings/GC do not
+isolate source causality. Warm transfer/HolSmt p9542.839/64.196ms are descriptive;
+first HolSmt round took522.100ms with no per-call GC attribution. Fact-map reuse
+is not part of measured4df. Formal011470/512+66/66/all57semantics remains the
+latest full gate, TASK18 stays open and STOP before19 is unchanged. Normal025
+below certifies only its recorded source; final affected workflow and new full
+gate remain required. Earlier invalid/failing diagnostics stay preserved.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.

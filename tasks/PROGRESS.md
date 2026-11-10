@@ -17,10 +17,12 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): reviewed source `fe1ffd7251`;
-  latest full epoch011 remains valid FAIL:470/512 latency,66/66 reference,
-  all57 semantics pass. M009 semantic PASS confirms32768-slot Sparse use;
-  restore10.794s/driver15.542s still insufficient. TASK18 open; STOP before19.
+- TASK_18 — unblocked (in progress): integrated source `200fa7a98c`;
+  M010 measured `4df9876c1d` passes165events/160rankings/fullM with Batch
+  admitted1 and8551 finalizations. Restore9.520s/driver14.403s remain
+  insufficient; warm transfer/HolSmt p9542.839/64.196ms is diagnostic only.
+  Formal011 stays valid FAIL470/512latency,66/66reference/all57semantics.
+  TASK18 stays open; STOP before TASK19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -33,10 +35,10 @@
 
 ## 2. Next unblocked task
 
-TASK18: use the measured M009 prepare breakdown and reviewed repairs to
-address remaining cost, then satisfy all512 latency/66 reference/semantic
-gates in a new source epoch. No unchanged cohort retry or causal GC claim.
-Commit/update progress and STOP before TASK19.
+TASK18: address measured remaining prepare/checked-row cost, then exercise
+final affected workflow and all512latency/66reference/semantic gates on the
+reviewed source. M010 is diagnostic evidence, not performance acceptance.
+No unchanged cohort retry. Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log
 

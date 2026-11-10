@@ -1,0 +1,88 @@
+{
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/M-diagnostic.exit.json": "5a4608409c0179276b630e9f451bd1ce1a3953f6dcc8cb0bf82f34923766c651",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/M-diagnostic.resources": "d45e4dbb6d1b7bf75e6bad2f10a8e54ec38c50576a3bf096043d3cdbd8743467",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/M-diagnostic.started.json": "4e5de87b1215ecfdde4a012b71620ccaf93f41400217e60688e02f4b0ff074dd",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/PATHMAP.json": "d8c49aa8cfe94e80e1cf99a8a2249f71daed5223112dc5683a1a5cc8648cde5a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/PRODUCED-IMAGES.json": "9994becdd5238f60fd1bd421c62efb9841cbd8003850d850f7a10b7ee0170167",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/SEMANTICS.json": "0e3e28b7d1344088785e247d04c0fee346851c246ede359f14ca3fcb5530a9e1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/SOURCE.json": "26075fc863ee20ab2f142a6ea9f6510291578c21f0b3b1e0cdea06e2ee1f9cba",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/build-state.exit.json": "73ef07b80b40c2fd42a9f38fdad8c0383865cf7096c13be5fd94404abbd72fca",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/build-state.resources": "dcd48756cf7d005b499b12192f3049a23e33d32d66c336e7f9c347530477f572",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/build-state.started.json": "c8ae9e48d12f28dd40bcc4b91d519615ffc725e7ce946ed63e4128007d0fb213",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/commands.json": "a4bf087c95a595786c303df0cee1d9ec9d1ce66ae34cac7427665c426041529f",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/export-image.exit.json": "5d3e3306e0e800d543a6fab44cab134e6cdf8e57e72d3c8be0c27142790cf708",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/export-image.resources": "d678f79c204ad0d436b3e4f01e2148fe5ebddd31b4ad74ccc5258e635a129ba6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/export-image.started.json": "9cba4e9d86e9b5cc05cb54d5e9f4e75df395647220589e9ad7faf195848d8cf3",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/metadata.exit.json": "cef23e2d2d8981258dda93d8df3c719e8246402e04cefd6fda5fea287e36a687",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/metadata.resources": "2e053beb251920ffa60a4d25d450ad3633fb3d8398f24d3eb0f90ab6501b6bd1",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/metadata.started.json": "f448c3e9dbb2a6d9d225e6e345e965f124d1c790497133b132cdf8fc7ff5f0c5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/verify.exit.json": "ed5e386ea9cdafb5b0a5cfe9a6680e30cd63012a4d87120db8ff2d24ce81228c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/verify.log": "7b52ca9530593bdcb516d3c666d0b7873af2305e6e2468f780107d0fc18fafd6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/verify.resources": "3bfc14d9bb2ae33ce4365806ef4f92da1dd4b66d9d59ca2b784f3a56142f08ab",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-010/verify.started.json": "a5224e92ee40fef5b75dcbf5b9873c4fdcc7fab2b25a322a7e48c09eff0985eb"
+  },
+  "full_raw_sha256_from_original_semantic_validator": "a563d599f82ce9f04d9016deea76c9bf638cb2fe62c1a5ef6e843e6cda3e2df0",
+  "phases": {
+    "M-diagnostic": {
+      "finished_ns": 6822158006858152,
+      "interrupted": false,
+      "max_rss_kib": 4639144,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6822064784076627,
+      "system_seconds": "5.364787",
+      "timed_out": false,
+      "user_seconds": "74.367812"
+    },
+    "build-state": {
+      "finished_ns": 6822058169626647,
+      "interrupted": false,
+      "max_rss_kib": 4372688,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6822037289776147,
+      "system_seconds": "2.72213",
+      "timed_out": false,
+      "user_seconds": "16.62067"
+    },
+    "export-image": {
+      "finished_ns": 6822062859669810,
+      "interrupted": false,
+      "max_rss_kib": 393116,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6822059949084607,
+      "system_seconds": "0.423957",
+      "timed_out": false,
+      "user_seconds": "1.102439"
+    },
+    "metadata": {
+      "finished_ns": 6822034183332082,
+      "interrupted": false,
+      "max_rss_kib": 726780,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6822032348274744,
+      "system_seconds": "0.190607",
+      "timed_out": false,
+      "user_seconds": "0.696664"
+    },
+    "verify": {
+      "finished_ns": 6822197468910731,
+      "interrupted": false,
+      "max_rss_kib": 1357160,
+      "oom": false,
+      "returncode": 0,
+      "started_ns": 6822196226889241,
+      "system_seconds": "0.6167659999999999",
+      "timed_out": false,
+      "user_seconds": "0.601771"
+    }
+  },
+  "post_source_pins_verified": 23,
+  "raw_read_scope": "first4MiB+last64KiB; no fullstate parse/rehash",
+  "source_sha256": "26075fc863ee20ab2f142a6ea9f6510291578c21f0b3b1e0cdea06e2ee1f9cba",
+  "stage_retention_mappings": 30,
+  "unwrapped_source_preimages": 10
+}
