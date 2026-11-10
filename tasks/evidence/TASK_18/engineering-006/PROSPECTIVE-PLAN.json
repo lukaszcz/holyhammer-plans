@@ -1,0 +1,27 @@
+{
+  "binding_started": false,
+  "candidate": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005",
+  "candidate_images": null,
+  "epoch": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-006",
+  "finalize_bindings_prepared": false,
+  "finalize_reason": "Prior005 finalize-bindings.py hardcodes oldecb revision and normal013 acceptance hashes; deliberately not copied into006 as usable controls.",
+  "historical": "005 INVALID unstable reference61/66 (484/512 diagnostic only), 004 last VALID FAIL485/512+66/66. Historical records unchanged; no acceptance credit.",
+  "materials": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/materials/task18-engineering-final-006",
+  "module_binding_files": 44,
+  "native_started": false,
+  "normal014_closure": null,
+  "prerequisites": [
+    "Warm NB/MePo implementation integrated and independently reviewed; final combined product commit selected.",
+    "Normal014 actual affected-path compile/harness/publicheap/REPL/restart PASS and independent review for that final source.",
+    "Root independent review of these prospective controls.",
+    "Finish existing finite candidate/reference controls, prepare actual binding metadata/finalize-bindings.py with final revision+normal014 receipt pins; never reuse old REV/normal013 assertions.",
+    "Bind44 routes using unchanged declaration/routing only after source/workflow review and root grant; reuse identical preimages from candidate004.",
+    "Exactly2 untimed candidate phases, shared zero-child readback, reference metadata-only transport, and readiness/config review before one full57 launch."
+  ],
+  "protocol": "UNCHANGED57/512latency/66reference/160warm/4096MiB/GC1/600s/7200s/8GiBmemory+diskfloors; samecontroller17tools/corpus/oracles/schedule/gates",
+  "reference": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005",
+  "renderer_executed": false,
+  "scope": "Eight small copied controls only: renderer/FIXED, schedule/routes, launch script, candidate binder/runner/declaration. No candidate/reference SOURCE readiness, bodies, commands, input manifest, bound44modulepreimages, runtime, phase receipts, epoch/materials directory, or timing result is prepared or claimed.",
+  "source_revision": null,
+  "status": "PROSPECTIVE_CONTROLS_ONLY_COMBINED_SOURCE_AND_NORMAL014_PENDING"
+}

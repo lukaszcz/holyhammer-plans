@@ -1,0 +1,173 @@
+{
+  "acceptance": "PENDING ONE independent actualbinding/readinessreview and rootfull57grant; prior005INVALID61/66 and004VALIDFAIL485/512 preserved unchanged.",
+  "actual_control_seal": {
+    "sha256": "ab9b26d78924a818d006cc0775c91dd2d9f930eb4166393e2650aad5b7bbeebb",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/ACTUAL-CONTROL-SEAL.json"
+  },
+  "actual_finalizer": {
+    "sha256": "0fced8ae8673caa36ccb0335b441275ee36c9c9c63bf4c9945c047bb9ba77cce",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/finalize-bindings.py"
+  },
+  "all_preparation_primitive_exits": {
+    "sha256": "3032d4ff05fc236e072f5aa67649318dfa815e661ef2e2b9959dee86d2d0a278",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/PREPARATION-PRIMITIVE-EXITS.json"
+  },
+  "candidate_completed_two_phases": true,
+  "candidate_frozen": {
+    "sha256": "5c7d0f72afb9ea52ff91d88fbd321e8f93ec13ad6c56ee6c56b44a1ec2aa6f03",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/frozen-inputs.json"
+  },
+  "candidate_phase_receipts": {
+    "build-state": {
+      "sha256": "52022a86746223cb8eac0385ccbc943c5381c7096fd6b2a053cea2f1c9c31d33",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/rows/build-state.json"
+    },
+    "export-image": {
+      "sha256": "6293a85aa5bca8bb2365c86fb71058dde70ba9f7141aad103d46a613c607d3b4",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/rows/export-image.json"
+    }
+  },
+  "candidate_postrun": {
+    "sha256": "e6872ebd7ef241e8c2b918f1b1e0014e2ee674379569f49f1819f44d58af5e78",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/POSTRUN.json"
+  },
+  "candidate_primitive_exits": {
+    "sha256": "b6cfb591dfe7da4689c7d39cb7bdded66e9e89ed0d18ea6a64d2b400518f88b9",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/PRIMITIVE-EXITS.json"
+  },
+  "candidate_processes": 48,
+  "candidate_readiness": {
+    "sha256": "9972048e9e29506ee8a0acce041da1f0cc145534fe46b8979edd93cca2879fab",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/runtime-readiness.json"
+  },
+  "candidate_zeroHOL_verify": {
+    "sha256": "cec3487b31bcc5677f5a3dcac95551bccebe431480cf8f771643ab113398d7ef",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/COMPLETED-RESTART-VERIFY.json"
+  },
+  "changed_preimages": [
+    {
+      "module": "hhLearnDelta",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/consumed-modules/hhLearnDelta.sml",
+      "sha256": "793faa402974c96ddae6a9ee7c1ecd532d8a1951285fbfe068d682d66383224c",
+      "suffix": "sml"
+    },
+    {
+      "module": "hhNB",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/consumed-modules/hhNB.sml",
+      "sha256": "75596c9bb4aac503223bfc531070004ef975e5e0444c294987e19d07ede3a6b6",
+      "suffix": "sml"
+    },
+    {
+      "module": "hhMePo",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/consumed-modules/hhMePo.sml",
+      "sha256": "511dcf69957988019b248b6a83d7a8822aa784c49e9a3405d2177b38cb9a5f78",
+      "suffix": "sml"
+    }
+  ],
+  "checker_manifest": {
+    "sha256": "63f59283d4cc16ebb4b763eb05ea8832f7f6a55b57a5e94e558cb3802f484b99",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-006/checker-manifest.json"
+  },
+  "completion_review": {
+    "sha256": "e7175edea6d6a6c5151a913cf3a4f96ef38df46460f5e4693c06879f2a4521fb",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/COMPLETION-REVIEW.md"
+  },
+  "config": {
+    "sha256": "0bafa809d8b2cf43164dae760a82810c44fb3301696e1012f28d555db12067e1",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/materials/task18-engineering-final-006/config.json"
+  },
+  "control_review": {
+    "sha256": "d255c9ebf1c5ea3541deeb4f5d402d29a67709d1706a81b02502bf6773a9cb90",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROL-REVIEW.md"
+  },
+  "controller": {
+    "sha256": "cc625b23d661a0ccdb031c033f5278d95e45d361d8db8e7ed946eb3bb82fb5db",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-accounting-002/controller.py"
+  },
+  "fixed": {
+    "sha256": "4652452b5520dd68bfaa99b3d9fd180884efb592895b247c380491801dc2e1ff",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/FIXED.json"
+  },
+  "frozen": {
+    "sha256": "65b9da2f9453139b7278dffb2952f842bc3133432c5ee2cfe8469b33ed554f1a",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-006/frozen.json"
+  },
+  "latency_decisions": 512,
+  "manifest": {
+    "sha256": "0ce580eb690f4209a30b19dcff847d23c7ad1ed093ac2a419050c2e149d9eacf",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-006/manifest.json"
+  },
+  "module_binding_files": 44,
+  "module_declaration": {
+    "sha256": "6fdaf7bc09474de560e5d973577dc3d1953c3ce07e2eece962ab6c6b02aa3b9b",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/module-declaration.json"
+  },
+  "module_map": {
+    "sha256": "31080258796e97c4c2055c3990e15aa18177ac05d0cf907c3d4250b0ac12ec9c",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/module-preimages.json"
+  },
+  "native_lane_free": true,
+  "native_start_session": 61477,
+  "native_timing_started": false,
+  "natural_reference_processes": 9,
+  "normal_closure": {
+    "sha256": "e704b5199dd137c193dba6f36bac7066a666076b55874612d542568b1394c9af",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-014/NORMAL-CLOSURE.json"
+  },
+  "normal_review": {
+    "sha256": "474ea6b438a759df751571dbbb502b238b8d65ea512f8b53b578b7898c0a93a7",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/normal-workflow-014/REVIEW.md"
+  },
+  "normal_runtime": {
+    "sha256": "d48895858b39331c63fed1f5d3a8f81f58a931e6860908fdbcd02e16f480a130",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-014/runtime-final.json"
+  },
+  "ordinary_preload_calls": 14,
+  "ordinary_preload_nanoseconds": 50198000,
+  "phase_summary": {
+    "build-state": {
+      "elapsed_seconds": 19.094019314,
+      "exit": 0,
+      "images": {
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/materials/hh-role.state": "c362e712cadede2a13b7eee6d6bac9ac7fe8a029da856187c3ab4183e72ac421"
+      }
+    },
+    "export-image": {
+      "elapsed_seconds": 1.443768726,
+      "exit": 0,
+      "images": {
+        "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/materials/hh-role.exe": "ec99ed59f14d2005401503b6bd88818f2f52b6503efff2626d204604029c45e0"
+      }
+    }
+  },
+  "physical_processes": 57,
+  "prepare_primitive_exit": 0,
+  "protocol": "UNCHANGED fixed inputs/oracles/flags/57schedule/4096MiB/GC1/600s/7200s/8GiBfloor; no Mdiagnostic/extraprewarm/newqualification or full57 launch",
+  "reference_body": {
+    "sha256": "8d24d0e0f3c0a6e949990863761779dce0552112490c6f64becd4edf1f8503c2",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005/reference.sml"
+  },
+  "reference_frozen": {
+    "sha256": "86d895acbbd4f09f12e684925df50aa92d43da45bde025e10935aa55a4461f7a",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005/frozen-inputs.json"
+  },
+  "reference_metadata_postrun": {
+    "sha256": "2ac27a1e4c700ce39058ebc0a08c30ab3316c620da78a112544dabba476ee6ec",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005/POSTRUN.json"
+  },
+  "reference_validity_decisions": 66,
+  "render_primitive_exit": 0,
+  "renderer": {
+    "sha256": "12412f8565c5a0b0efb6d8e0c1e71e716d01032af2db18e41892a0b6377893a8",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/generate-config.py"
+  },
+  "renderer_source": {
+    "sha256": "d166807177500d37a00ba6ce2181dc67811b86e9dd155fe84b511e408353d5e7",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/SOURCE.json"
+  },
+  "renderer_source_scope": "Preserved prospective transport controls; actual source/runtime readiness is separately sealed in candidate binding/readiness.",
+  "reused_preimages": 41,
+  "review_issues": [],
+  "source_revision": "aa4ba062290c9e6f80ebefc92d070f9d6ee6552f",
+  "status": "ACTUAL006_FROZEN_BINDING_READY_REVIEW_PENDING"
+}

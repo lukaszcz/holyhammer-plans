@@ -1,0 +1,16 @@
+--- /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/PLAN.txt before F1
++++ /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-005/PLAN.txt after F1
+@@ -1,4 +1,4 @@
+-PROSPECTIVE candidate004 controls only. Wait for normal014 PASS/review and
++PROSPECTIVE candidate005 controls only. Wait for normal014 PASS/review and
+ root grant before binding44 current source/object routes and exactly two
+ untimed phases: build-state then export-image. No M diagnostic or additional
+ qualification. Reuse prefix002/controller002, body/preload14 and fixed inputs.
+--- /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005/PLAN.txt before F1
++++ /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-005/PLAN.txt after F1
+@@ -1,4 +1,4 @@
+-PROSPECTIVE reference004 metadata transport only. Natural reference body
++PROSPECTIVE reference005 metadata transport only. Natural reference body
+ and bare prefix002 are unchanged. No candidate image/preload or reference
+ image build. Current compatibility metadata waits for normal014 PASS/review,
+ root grant and the current candidate44 readback. No native trial authorized.

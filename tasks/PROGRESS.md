@@ -21,7 +21,8 @@
   compile/fixtures/heap/REPL28/restart33 pass. All new worktrees/stages removed.
   Last valid full57 epoch004 failed485/512 latency with66/66 reference;
   epoch005 was INVALID (reference61/66). Reviewed cold/ranking repairs are
-  preparing epoch006; no current engineering acceptance claimed.
+  frozen for reviewed epoch006; its full57 launch is authorized.
+  No current engineering acceptance claimed.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

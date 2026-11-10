@@ -1,0 +1,506 @@
+{
+  "calls_per_process": {
+    "cold": 1,
+    "warm": 160
+  },
+  "goals": [
+    "integral/gauge'",
+    "gcd/IS_GCD_MINUS_R",
+    "seq/SEQ",
+    "bool/BOOL_CASES_AX",
+    "sigma_algebra/IN_PROD_SETS",
+    "transfer/right_unique_EQ",
+    "HolSmt/real_div_smt_rdiv",
+    "divides/ALL_DIVIDES_0"
+  ],
+  "policy": {
+    "hard_budget_seconds": 7200,
+    "max_rss_kib": 8388608,
+    "min_available_memory_bytes": 8589934592,
+    "min_free_disk_bytes": 8589934592
+  },
+  "required_latency_decisions": 512,
+  "required_reference_validity_decisions": 66,
+  "resources": {
+    "gcthreads": 1,
+    "maxheap_mib": 4096,
+    "minheap_mib": 4096,
+    "trial_timeout_seconds": 600
+  },
+  "slots": [
+    {
+      "block": 0,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 0,
+      "slot_id": "slot-00",
+      "state": "E"
+    },
+    {
+      "block": 0,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 1,
+      "slot_id": "slot-01",
+      "state": "E"
+    },
+    {
+      "block": 0,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 2,
+      "slot_id": "slot-02",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-03",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-04",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-05",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-06",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-07",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-08",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-09",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-10",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-11",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-12",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-13",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-14",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-15",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-16",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-17",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 0,
+      "slot_id": "slot-18",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-19",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-20",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-21",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-22",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-23",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-24",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-25",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-26",
+      "state": "G"
+    },
+    {
+      "block": 1,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 0,
+      "slot_id": "slot-27",
+      "state": "E"
+    },
+    {
+      "block": 1,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 1,
+      "slot_id": "slot-28",
+      "state": "E"
+    },
+    {
+      "block": 1,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 2,
+      "slot_id": "slot-29",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-30",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-31",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-32",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-33",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-34",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-35",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-36",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 1,
+      "slot_id": "slot-37",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-38",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-39",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-40",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-41",
+      "state": "E"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-42",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-43",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-44",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-45",
+      "state": "R"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-46",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-47",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-48",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-49",
+      "state": "G"
+    },
+    {
+      "block": null,
+      "method": "kNN",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-50",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MePo",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-51",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "NB",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-52",
+      "state": "M"
+    },
+    {
+      "block": null,
+      "method": "MeSh",
+      "role": "candidate",
+      "rotation": 2,
+      "slot_id": "slot-53",
+      "state": "M"
+    },
+    {
+      "block": 2,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 0,
+      "slot_id": "slot-54",
+      "state": "E"
+    },
+    {
+      "block": 2,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 1,
+      "slot_id": "slot-55",
+      "state": "E"
+    },
+    {
+      "block": 2,
+      "method": "kNN",
+      "role": "reference",
+      "rotation": 2,
+      "slot_id": "slot-56",
+      "state": "E"
+    }
+  ],
+  "source": {
+    "sha256": "66be8398d96413761e439b228b385e69c30081ff2eca0f95207d4253e7298ebb",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-003/manifest.json"
+  },
+  "warm_rounds": 20,
+  "workload": {
+    "admitted_rows": 27672,
+    "n": 128,
+    "raw_bindings": 29173,
+    "reference_context": [],
+    "state_prefixes": {
+      "E": 0,
+      "G": 4096,
+      "M": 8192,
+      "R": 1024
+    },
+    "theories": 279
+  }
+}

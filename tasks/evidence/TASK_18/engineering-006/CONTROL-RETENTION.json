@@ -1,0 +1,230 @@
+{
+  "scope": "small preparation controls only; runtime/state/receipts retained in declared .agent-files paths",
+  "files": [
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/render-config.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/render-config.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/build-state.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/build-state.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROLS-COMPLETION.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROLS-COMPLETION.json",
+      "sha256": "93eaecd41c994fbd35cd1e5ea75f82c297de7145080bf83053910382509dc5a5"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/export-image.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/export-image.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/binder.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/binder.stdout",
+      "sha256": "5e1451d0f5512adfe018d78c37484021f51f75d4be728a07b7df8e16128d7987"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROL-TRANSPORT-005.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROL-TRANSPORT-005.patch",
+      "sha256": "9c085634948d9577aa987065f44debad6ef61467cb01a2841eec9e3f082becaf"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROL-DIFF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROL-DIFF.md",
+      "sha256": "38f939305d9b27d1830d40bfe7cfc79fff517c48a60e11e2bc380180a8f2e4db"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/prospective-module-routes.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/prospective-module-routes.json",
+      "sha256": "09a06d0ac50fed827237f4c41a135e28bddad89ad65ea32b0a4891d0aa1fb7da"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/build-state.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/build-state.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/fixed-schedule.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/fixed-schedule.json",
+      "sha256": "50ff2a22ec63a34c4836ce6dd82060e201b55140f9c96906d01344277fffb97f"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/finalize-bindings.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/finalize-bindings.py",
+      "sha256": "0fced8ae8673caa36ccb0335b441275ee36c9c9c63bf4c9945c047bb9ba77cce"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/export-image.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/export-image.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROL-TRANSPORT-005-RESULT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROL-TRANSPORT-005-RESULT.json",
+      "sha256": "7862f6f8eca507324c2e6c55a4ff14079fd5eb70584ace519af4d71b6fd7bddf"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROL-REVIEW.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROL-REVIEW.md",
+      "sha256": "d255c9ebf1c5ea3541deeb4f5d402d29a67709d1706a81b02502bf6773a9cb90"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/render-config.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/render-config.stdout",
+      "sha256": "1eca4c13ee9c042961d5e303a268e71b6f241736105db826f4e15a3d123003e8"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/launch-full57.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/launch-full57.py",
+      "sha256": "001556633be092f96757ff3feaa11ed3613427677f35610732555c9b7c5ef40d"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completed-verify.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completed-verify.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/binder.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/binder.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/COMPLETION-F1-CORRECTION.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/COMPLETION-F1-CORRECTION.patch",
+      "sha256": "a11c88c89de1a9665e61a0eacdeb1445f807be99bd4b582c07a6e9af7905854b"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/prepare-epoch.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/prepare-epoch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/TWO-PHASE-ROOT-GRANT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/TWO-PHASE-ROOT-GRANT.json",
+      "sha256": "aa2c7760e3ce26049799ae3a34be6865d90b195913dcdc2d45d839c6d60dbdc2"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/finalize-bindings.stderr",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/finalize-bindings.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/finalize-bindings.py.pending",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/finalize-bindings.py.pending",
+      "sha256": "823a56ccb9739a45b5d9024795e154cdcccadbe69b8f644df50ac4a36f256495"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/finalize-bindings.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/finalize-bindings.stdout",
+      "sha256": "62f17bac45626b6f9addc1c9066f40241fafcb0f0a8b41e0e06617e908bc54fe"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completed-verify.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completed-verify.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/ACTUAL-PREPARATION-RESULT.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/ACTUAL-PREPARATION-RESULT.json",
+      "sha256": "d9c87d9a0c6b7561d68860ec277f2290df07990059f7c3afec2f200e7523ff72"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROLS-COMPLETION.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROLS-COMPLETION.patch",
+      "sha256": "ac502d9cf459e47403f3a68be956b26206da767eb2ab984f70c22208dc789c43"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/COMPLETION-F1-CORRECTION.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/COMPLETION-F1-CORRECTION.json",
+      "sha256": "0766029ae317e50c71c1dc08fb012e512329611e218918fa23aff7f5a3bff8ce"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/PREPARATION-PRIMITIVE-EXITS.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/PREPARATION-PRIMITIVE-EXITS.json",
+      "sha256": "3032d4ff05fc236e072f5aa67649318dfa815e661ef2e2b9959dee86d2d0a278"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/ACTUAL-CONTROL-SEAL.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/ACTUAL-CONTROL-SEAL.json",
+      "sha256": "ab9b26d78924a818d006cc0775c91dd2d9f930eb4166393e2650aad5b7bbeebb"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/CONTROLS-COMPLETION-SEAL.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/CONTROLS-COMPLETION-SEAL.json",
+      "sha256": "f223ee73040b6b5cd8722415414b319b22c605fd89e4384a274a3da2a2ce566a"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/prepare-epoch.stdout",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/prepare-epoch.stdout",
+      "sha256": "0364359e3bf0152aae3e90accda73a022b6f0648c370af907efe96560d948cf7"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/PROSPECTIVE-PLAN.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/PROSPECTIVE-PLAN.json",
+      "sha256": "73967e8524a8a2e7eb23496482a09ebf05118eb4ef2468b5b51a551b9bd283e7"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/COMPLETION-REVIEW.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/COMPLETION-REVIEW.md",
+      "sha256": "e7175edea6d6a6c5151a913cf3a4f96ef38df46460f5e4693c06879f2a4521fb"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/PROSPECTIVE-SEAL.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/PROSPECTIVE-SEAL.json",
+      "sha256": "77f73134e946a55f5fe8071ff277f0451ba2a1488d30e76be03ec8c02f5267a1"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/FIXED.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/source-001/FIXED.json",
+      "sha256": "4652452b5520dd68bfaa99b3d9fd180884efb592895b247c380491801dc2e1ff"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/SOURCE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/source-001/SOURCE.json",
+      "sha256": "d166807177500d37a00ba6ce2181dc67811b86e9dd155fe84b511e408353d5e7"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/source-001/generate-config.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/source-001/generate-config.py",
+      "sha256": "12412f8565c5a0b0efb6d8e0c1e71e716d01032af2db18e41892a0b6377893a8"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION.json",
+      "sha256": "686cb783708ba05e6c59066328d0ee83af0ab705582dead68785a6ab02ce9144"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/candidate-PLAN.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/candidate-PLAN.txt",
+      "sha256": "b7db30e5346dfc8904c45e2c6382785748ccc24d17364b0c60e5e80b1f379a1a"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/reference-SOURCE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/reference-SOURCE.json",
+      "sha256": "f6e7a4e4c125666623999838ff3e2e594f1905231b3596e41aae63712c3d43a8"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/candidate-SOURCE.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/candidate-SOURCE.json",
+      "sha256": "0acb8964f0f8506b45f0e195dff95ef775e759a79496669877c0a31dc0cbb98c"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION.patch",
+      "sha256": "a696567e38f20de94ffd7e9f9f3052eb9c2c8b027a1bcc19b88e4dc81f3df073"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION-SEAL.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/CONTROLS-COMPLETION-SEAL.json",
+      "sha256": "62a36840ebf517fcb0d7f02385253a15f7d72239e07edcbff85d7857fab8b546"
+    },
+    {
+      "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-006/completion-pre-F1-001/reference-PLAN.txt",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/engineering-006/completion-pre-F1-001/reference-PLAN.txt",
+      "sha256": "696146c63ac821e5414108cd3098df12b18d76c4048cf0cdf3783da8169ccc92"
+    }
+  ]
+}
