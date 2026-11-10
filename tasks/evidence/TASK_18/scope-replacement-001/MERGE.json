@@ -1,0 +1,13 @@
+{
+  "integration_revision": "9722c3f7b334f19a9df956732fd9f157b0e39f24",
+  "implementation_revision": "848f95b757b9dfe6991d58078661b36a67b38264",
+  "files": {
+    "src/holyhammer/hhLearnDelta.sml": "801ac67da1e2b9b5a1dc3991761d7c398c93c0b62c9c0638770321a773ad03e4",
+    "src/holyhammer/delta-codec-test/scope-proof-fixture.sml": "c134eb38287364606a20b34920a0a4bfdb4cf6d12a43a238f12e5cebde5ed345",
+    "src/holyhammer/delta-codec-test/scope-proof-inject.py": "fcfbc44f9651fa2bd8152754735e5ccae52437194cea4cb43dc6eb30a56be28e"
+  },
+  "review_sha256": "a81930e8cf54c61943a13a9d06f4d606d676aab70697568549d578b4fe769085",
+  "byte_equivalent": true,
+  "tests": "488 main+4child actualPASS",
+  "performance_acceptance": false
+}

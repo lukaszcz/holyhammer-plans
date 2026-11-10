@@ -1,0 +1,211 @@
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+index 4d27a7003f..15570f7f1c 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
++++ b/src/holyhammer/delta-codec-test/scope-proof-fixture.sml
+@@ -16,7 +16,7 @@ fun with_cache count capacity enabled action=let
+   val _=V.test_scope_enabled:= #2 previous
+   val _=if scratch meter=0 then () else raise Fail "scope fee leak"
+ in Exn.release outcome end
+-fun run enabled capacity custom stop=codec_guard 1000000 (fn()=>
++fun run_with enabled capacity custom stop action=codec_guard 1000000 (fn()=>
+   with_cache 40 capacity enabled (fn (_,slot)=>let
+     val owner=ref()
+     val Work{index,expansion,...}=new_work 1000000
+@@ -71,13 +71,15 @@ fun run enabled capacity custom stop=codec_guard 1000000 (fn()=>
+     val _=test_scope_hits:=0
+     val before= !expansion
+     fun scope id=result(Exn.capture(fn()=> #scope graph([],Index id))())
+-    val outcomes=map scope [21,22,26,29,32,21]
++    val outcomes=action(scope,slot)
+     val spent= !expansion-before
+     val hits= !test_scope_hits
+     val _=test_refs_event:=old_event
+     val _=codec_compare_bytes:=old_bytes
+     val _=codec_compare_steps:=old_steps
+   in (outcomes,spent,hits,rev(!trace)) end))()
++fun run enabled capacity custom stop=run_with enabled capacity custom stop
++  (fn(scope,_)=>map scope [21,22,26,29,32,21])
+ val expected=["ok","ok","ok","fail:unbound or mistyped",
+   "fail:unbound or mistyped","ok"]
+ fun semantics ()=let
+@@ -157,6 +159,46 @@ fun owner ctx wire=SymbolAdmissionFixture.with_scope ctx wire
+     val p= #neutral proof compatibility 0
+     val _= #use_neutral proof compatibility 0 p
+   in scope_fee>0 andalso evicted andalso #test_scope_fee proof()=0 end)
++
++fun saved slot=case !slot of NONE=>NONE
++  | SOME{slots,...}=>Array.sub(slots,0)
++fun replacement ()=let
++  val (old,a,_,_)=run_with false NONE false NONE
++    (fn(scope,_)=>map scope [16,21,21,16,22,21])
++  val ((actual,states),b,hits,_)=run_with true (SOME 1) false NONE
++    (fn(scope,slot)=>let
++      val small=scope 16
++      val first=saved slot=SOME(16,5,2)
++      val large=scope 21
++      val larger=saved slot=SOME(21,8,4)
++      val repeated=scope 21
++      val small_again=scope 16
++      val retained=saved slot=SOME(21,8,4)
++      val tied=scope 22
++      val equal_retained=saved slot=SOME(21,8,4)
++      val final=scope 21
++    in ([small,large,repeated,small_again,tied,final],
++      first andalso larger andalso retained andalso equal_retained)end)
++in actual=old andalso List.all(fn x=>x="ok")actual andalso states
++  andalso hits>=3 andalso b<a end
++fun publication ()=let
++  fun one phase=let
++    val ((interrupted,retry,atomic),_,_,_)=
++      run_with true (SOME 1) false NONE (fn(scope,slot)=>let
++        val _=scope 16
++        val prior= !test_scope_publish_probe
++        val entry_before=ref NONE
++        val seen=ref false
++        val _=test_scope_publish_probe:=(fn(event,id)=>
++          if event=phase andalso id=21 then
++            (seen:=true;entry_before:=saved slot;raise Interrupt) else ())
++        val interrupted=scope 21
++        val _=test_scope_publish_probe:=prior
++        val intact= !seen andalso saved slot= !entry_before
++        val retry=scope 21
++      in (interrupted,retry,intact andalso saved slot=SOME(21,8,4))end)
++  in interrupted="interrupt" andalso retry="ok" andalso atomic end
++in one "before" andalso one "after" end
+ end
+ fun test_scope_proofs_semantics ()=ScopeProofFixture.semantics()
+ fun test_scope_proofs_collision ()=ScopeProofFixture.collision()
+@@ -165,3 +207,5 @@ fun test_scope_proofs_hooks ()=ScopeProofFixture.hooks()
+ fun test_scope_proofs_limits ()=ScopeProofFixture.limits()
+ fun test_scope_proofs_allocation ()=ScopeProofFixture.allocation()
+ fun test_scope_proofs_owner ctx wire=ScopeProofFixture.owner ctx wire
++fun test_scope_proofs_replacement ()=ScopeProofFixture.replacement()
++fun test_scope_proofs_publication ()=ScopeProofFixture.publication()
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-inject.py b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+index 782440b3e7..62586b52ad 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-inject.py
++++ b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+@@ -21,10 +21,18 @@ def replace(old, new):
+ 
+ 
+ replace('  type closed_scope_data =',
+-        '  val test_scope_hits = ref 0\n  type closed_scope_data =')
+-replace('(work:= !work+n-1;loose:=0;nodes:=n;height:=h)',
++        '  val test_scope_hits = ref 0\n'
++        '  val test_scope_publish_probe = ref\n'
++        '    (fn (_ : string * int) => ())\n  type closed_scope_data =')
++replace('(work:= !work+n-1;loose:=0)',
+         '(test_scope_hits:= !test_scope_hits+1;\n'
+-        '                 work:= !work+n-1;loose:=0;nodes:=n;height:=h)')
++        '                 work:= !work+n-1;loose:=0)')
++replace('''        in if replace then
++            Array.update(slots,at,SOME(id,!nodes,!height)) else () end''',
++        '''        in if replace then
++            ((!test_scope_publish_probe)("before",id);
++             Array.update(slots,at,SOME(id,!nodes,!height));
++             (!test_scope_publish_probe)("after",id)) else () end''')
+ replace('    fun allocate_closed_scopes meter count slot =',
+         '    val test_scope_enabled = ref true\n'
+         '    val test_scope_capacity = ref (NONE : int option)\n'
+@@ -69,7 +77,8 @@ replace('(PrecheckedLayout owner)\n  fun define i parts=',
+         '  fun define i parts=')
+ p.write_text(before_end(s, (here / 'scope-proof-fixture.sml').read_text()))
+ p = stage / 'hhLearnDelta.sig'
+-names = ['semantics', 'collision', 'work', 'hooks', 'limits', 'allocation']
++names = ['semantics', 'collision', 'work', 'hooks', 'limits', 'allocation',
++         'replacement', 'publication']
+ p.write_text(before_end(p.read_text(), ''.join(
+     '  val test_scope_proofs_' + n + ' : unit -> bool\n' for n in names) +
+     '  val test_scope_proofs_owner : context -> string -> bool\n'))
+@@ -89,4 +98,8 @@ val _=check "scope proofs: exact admission, faults and queued IRQ refund"
+   (D.test_scope_proofs_allocation())
+ val _=check "scope proofs: existing owner evicts, disables and closes hints"
+   (D.test_scope_proofs_owner (v2c_context "scope owner") symbol_inner)
++val _=check "scope proofs: larger collisions replace, ties retain and reuse"
++  (D.test_scope_proofs_replacement())
++val _=check "scope proofs: interrupted publication is atomic and retryable"
++  (D.test_scope_proofs_publication())
+ '''))
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 52d97858ee..b44105e943 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2380,7 +2380,7 @@ struct
+         fun add a b=if a>=4194305-b then 4194305 else a+b
+         fun above n=Int.min(4097,n+1)
+         (* Three prepaid result refs avoid a tuple allocation at every
+-           unfolded visit. Certificates allocate only into empty paid slots. *)
++           unfolded visit. Certificates occupy prepaid slots. *)
+         fun leaf n=(loose:=n;nodes:=1;height:=0)
+         (* Unusable proofs retain the literal failure frontier. Entry
+            debits have already happened exactly once at this node. *)
+@@ -2391,6 +2391,21 @@ struct
+           | Apply(_,f,x,_)=>(scope(depth+1)env f;scope(depth+1)env x)
+           | Abs(_,typ,b,_)=>scope(depth+1)(typ::env)b
+           | _=>()
++        (* Return only a scalar status. No prior slot record survives this
++           callee into a recursive miss or literal failure frontier. *)
++        fun lookup id = case Array.sub(slots,id mod Array.length slots) of
++            NONE=>0
++          | SOME(saved,n,h)=>if saved<>id then 2 else
++              (nodes:=n;height:=h;1)
++        (* Child publications may have replaced the current slot. Only one
++           pending48-byte SOME/triple overlaps steady storage, within the
++           existing2048 frontier. This callee makes no recursive calls. *)
++        fun publish id = if !loose<>0 orelse !nodes<=1 then () else let
++          val at=id mod Array.length slots
++          val replace=case Array.sub(slots,at) of NONE=>true
++            | SOME(_,old,_)=> !nodes>old
++        in if replace then
++            Array.update(slots,at,SOME(id,!nodes,!height)) else () end
+         fun walk depth env t = let
+           val _=work:= !work+1
+           val _=charge()
+@@ -2399,23 +2414,20 @@ struct
+           val _=if !work<=4194304 then ()
+             else raise CodecFailure(Resource "scope depth/work")
+           val id=node_id t
+-        in case Array.sub(slots,id mod Array.length slots) of
+-            SOME(saved,n,h)=>if saved<>id then miss depth env t
+-              else if n<=4194304-(!work-1) andalso h<=4096-depth then
+-                (work:= !work+n-1;loose:=0;nodes:=n;height:=h)
+-              (* This cannot return: a proved positive closed subtree which
+-                 does not fit must hit its literal node/depth/fuel frontier.
+-                 No stale result refs are consumed after that failure. *)
+-              else frontier depth env t
+-          | NONE=>miss depth env t
++          val status=lookup id
++        in if status=1 then let val n= !nodes and h= !height
++          in if n<=4194304-(!work-1) andalso h<=4096-depth then
++              (work:= !work+n-1;loose:=0)
++            (* This cannot return: a proved positive closed subtree which
++               does not fit must hit its literal node/depth/fuel frontier.
++               No stale result refs are consumed after that failure. *)
++            else frontier depth env t
++          end
++          else miss depth env t
+         end
+         and miss depth env t=let
+           val _=body depth env t
+-          val id=node_id t
+-          val at=id mod Array.length slots
+-        in if !loose<>0 orelse !nodes<=1 then ()
+-          else case Array.sub(slots,at) of SOME _=>()
+-          | NONE=>Array.update(slots,at,SOME(id,!nodes,!height)) end
++        in publish(node_id t) end
+         and body depth env t=case t of
+             Bound(_,i,typ)=>
+               (if i<length env andalso tysame(List.nth(env,i),typ)
+@@ -2830,9 +2842,9 @@ struct
+          in release meter amount end)
+     (* No helper survives optional denial. The caller's existing graph
+        controller owns the thin holder and this allocation's paid flag.
+-       Each96-byte slot prepays pointer, SOME, triple and construction peak;
+-       2048 covers array/record headers, three refs and root dispatchers.
+-       Empty slots fill once; collisions never replace or allocate. *)
++       Each96-byte slot covers steady56-byte pointer/SOME/triple storage.
++       2048 covers headers, three refs, root dispatchers and one pending
++       48-byte replacement candidate. No slot record crosses recursion. *)
+     fun allocate_closed_scopes meter count slot =
+       if Option.isSome(!slot) then () else let
+         val capacity=Int.min(count,#observations limits)
