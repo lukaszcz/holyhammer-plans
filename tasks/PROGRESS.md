@@ -20,7 +20,8 @@
 - TASK_18 — unblocked (in progress): epoch010 valid failure479/512 latency,
   reference66/66; all57 semantic validators pass. Reviewed scalar/neutral
   repairs integrated `6da74741ce`; focused450/456 and combined461+4 checks
-  pass. One M diagnostic precedes the next full gate. STOP before TASK19.
+  pass. Reviewed M diagnostic165/160 passes semantics; NB scoring/cold
+  preparation repairs are in progress before a new full gate. STOP before19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.

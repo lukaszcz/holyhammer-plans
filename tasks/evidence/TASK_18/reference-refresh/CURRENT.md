@@ -13,8 +13,10 @@ reused. User scope: finish18, commit/update progress, STOP before TASK19.
 Reviewed D repairs are integrated privately as `6da74741ce`: scalar validation
 avoids discarded decimal fields; exact neutral goals share completed proofs.
 Their focused450/456 checks pass; metering review F1 is fixed and retested.
-Combined codec461+4 passes. One M diagnostic precedes a new frozen full gate.
-No current
+Combined codec461+4 passes. One M diagnostic passes165 events/160 rankings and
+fullM semantics ([review](../current-M-001/ACTUAL-REVIEW.md)). Its restore is
+11.557s; NB score dominates transfer/HolSmt p95 with GC0 in both p95 calls.
+Further bounded source repairs precede a new frozen full gate; no current
 performance acceptance is claimed.
 
 

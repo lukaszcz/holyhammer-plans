@@ -1,0 +1,209 @@
+{
+  "method": "sole packet rename; cross-device move of small source/descriptor stage; original source aliases map to matching retained stage bytes",
+  "paths": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-010/manifest.json": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-010/manifest.json",
+      "sha256": "a1d5a007c274bf40b32f75a3bc1d8ca49e07c171eba5c2b4f4597950a69da5c4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-010/tools/validator.py": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-010/tools/validator.py",
+      "sha256": "2e96557077b0ce84378c7d76577bd0f8928db7bada80cdee27647331176c42b4"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/SOURCE.json": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/SOURCE.json",
+      "sha256": "7863e71828ea52b287704b3fc292a02bcf737f13d8f9bcfec169f235dd121104"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/commands.json": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/commands.json",
+      "sha256": "19b894703349d0e144a299f1dc33264fe828b8d2a1937b27076cd82075dfe511"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/image-control-002/commands.json": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/image-control-002/commands.json",
+      "sha256": "7fb7a06f8b9d2e114ee0f7335faa86d9f082314d809ad15aa3d2f85f2bf1a9f0"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/image-control-002/verify.py": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/image-control-002/verify.py",
+      "sha256": "b776542e9843a67426458fd3d97e2e18a176d69e5da79060aecc3d8c8c8b2cb6"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/observer.patch": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/observer.patch",
+      "sha256": "2406543df39bbdd5baae97a9e7da1c9833c5ff66294792c3dcb55a99b8c25fd3"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/verify.py": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/verify.py",
+      "sha256": "b776542e9843a67426458fd3d97e2e18a176d69e5da79060aecc3d8c8c8b2cb6"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhLearnDelta.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhLearnDelta.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhLearnDelta.sml",
+      "sha256": "d8e0bc2821b6d72004637214f2fd32e62acdfe200dfc90218608b92e7aa36846"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhMash.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMash.sig",
+      "sha256": "145a3f0726ee5ab8d5b82504befd02c4b0c9a257f8eb283008d5e959845dad7a"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhMash.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMash.sml",
+      "sha256": "bc6662247f739f022d6435f20299c9a3de31e3eae82af19addf06f52a01bb047"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhMePo.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhMePo.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMePo.sml",
+      "sha256": "0ef3ae94bbb5feeba9caeea1d01c5a6dbb7d10a7d2fcc67a00b506e5230a2cca"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhNB.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhNB.sig",
+      "sha256": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/hhNB.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhNB.sml",
+      "sha256": "1f7aa8b9076ba17e2883ff9572ac906f626b8b24913f700b2c0d31c75b3700d1"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/holyHammer.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/holyHammer.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/holyHammer.sml",
+      "sha256": "90884afc934558a8270f0a4ba317da9d8ff9e07bb9492cdcbf50eb3f28127556"
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/src/holyhammer/warm-profile-test/hhScreenRoles.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhScreenRoles.sml",
+      "sha256": "69706dedc921408d8ed6d63c40c801625963f440161bac7e8ee29e105e800beb"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhLearnDelta.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhLearnDelta.ui",
+      "sha256": "8faad00568efee2f705291c1429db35889b7b3bc54354d030ebcbd83566ad9e2"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhLearnDelta.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhLearnDelta.uo",
+      "sha256": "808e43a7a182bd6a89fdaefe3effaee3a0ee5969a7dc37c045fbc3c7368d3f88"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMash.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhMash.ui",
+      "sha256": "df9f6058e2b09a068847cf9af738152e970fe5d97c83d418498f755694d0c092"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMash.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhMash.uo",
+      "sha256": "480ac9debcd04835b58c1df4387da61e054c2bbacc0aa14d0afee4cc9b72c5ec"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMePo.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhMePo.ui",
+      "sha256": "819e930409b82d0b29748c9584a9283ea03afef86275e393ba32397289ebdc4e"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMePo.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhMePo.uo",
+      "sha256": "b9245cc9315ac0efc16a21a52c468e6e7db6833b17c92a5ee6e1ef9eafd5bed7"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhNB.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhNB.ui",
+      "sha256": "da71521e9042b66710b20b4e23f67d226233b3bead9b4e38fd085231e595b5d2"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhNB.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhNB.uo",
+      "sha256": "ecaa63e2fb9a073879934bc9dc85b52ecf909e24a7414bb53d449a3788abeef4"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhRestoreCoarse.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhRestoreCoarse.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhRestoreCoarse.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhRestoreCoarse.uo",
+      "sha256": "63b697333d89f2cc65b59216fb5a6d737ee0eaeea76713bdb4b62930276ef04b"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhScreenRoles.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhScreenRoles.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhScreenRoles.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhScreenRoles.uo",
+      "sha256": "cd776114ff50362ddcaa5d21f7b14b9b212b21f246e8c055571bfb4479fabd02"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhStartupBenchBridge.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhStartupBenchBridge.ui",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhStartupBenchBridge.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/hhStartupBenchBridge.uo",
+      "sha256": "dc246412baf558c963e9cd0febe168e3cbd3734bd5cab37d05b6b6c21a69fdcb"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/holyHammer.ui": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/holyHammer.ui",
+      "sha256": "c7eca61de30d2ac0ffb77cde7cefd860f545576783d8484dac095aebe1d3210b"
+    },
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/holyHammer.uo": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/.hol/objs/holyHammer.uo",
+      "sha256": "4232e17385a1910f3f10e6cdaa968c6fda80bdfe6aab1bf45788a283bfbf9de1"
+    },
+    "/tmp/task18-current-M-diagnostic-001/Holmakefile": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/Holmakefile",
+      "sha256": "305b0d872dabac7b00c70221d62e0e0e7e4164531d8159da145af4a9fb0bf4d4"
+    },
+    "/tmp/task18-current-M-diagnostic-001/WarmEntry.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/WarmEntry.sml",
+      "sha256": "7486fb51112f34347ee25d4ae92e87a3bc5225686358bb6e38a3f2f864756358"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhLearnDelta.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhLearnDelta.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhLearnDelta.sml",
+      "sha256": "d8e0bc2821b6d72004637214f2fd32e62acdfe200dfc90218608b92e7aa36846"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhMash.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMash.sig",
+      "sha256": "145a3f0726ee5ab8d5b82504befd02c4b0c9a257f8eb283008d5e959845dad7a"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhMash.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMash.sml",
+      "sha256": "bc6662247f739f022d6435f20299c9a3de31e3eae82af19addf06f52a01bb047"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhMePo.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMePo.sig",
+      "sha256": "9534c5031b6b5e61efa96f013efaa57589141f852ee118ffb02d6f83a34a4a88"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhMePo.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhMePo.sml",
+      "sha256": "0ef3ae94bbb5feeba9caeea1d01c5a6dbb7d10a7d2fcc67a00b506e5230a2cca"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhNB.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhNB.sig",
+      "sha256": "9ab3e76d750e9328addd6d33a547c439487f1a1abfd9b23e24c2303dab8f43c9"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhNB.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhNB.sml",
+      "sha256": "1f7aa8b9076ba17e2883ff9572ac906f626b8b24913f700b2c0d31c75b3700d1"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhRestoreCoarse.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhRestoreCoarse.sml",
+      "sha256": "fa7519b00ffc38f70e33bfb94f10d3c562c4a60e44df4a0079d6ffa2612dbdbe"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhScreenRoles.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhScreenRoles.sml",
+      "sha256": "69706dedc921408d8ed6d63c40c801625963f440161bac7e8ee29e105e800beb"
+    },
+    "/tmp/task18-current-M-diagnostic-001/hhStartupBenchBridge.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/hhStartupBenchBridge.sml",
+      "sha256": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f"
+    },
+    "/tmp/task18-current-M-diagnostic-001/holyHammer.sig": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/holyHammer.sig",
+      "sha256": "154bb893711e857bba945d8d45c59234f269d246d49ada97e67fec983b3e817e"
+    },
+    "/tmp/task18-current-M-diagnostic-001/holyHammer.sml": {
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/stage/holyHammer.sml",
+      "sha256": "90884afc934558a8270f0a4ba317da9d8ff9e07bb9492cdcbf50eb3f28127556"
+    }
+  },
+  "sole_generated_outputs": {
+    "executable": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/image-control-002/hh-role.exe",
+    "state": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/current-M-001/owner/image-control-002/hh-role.state"
+  }
+}

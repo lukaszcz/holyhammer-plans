@@ -32,7 +32,8 @@ User scope is finish TASK18, commit, update progress and STOP before TASK19.
 Reviewed scalar validation and exact neutral-proof sharing are integrated in
 `6da74741ce`; their focused450/456 checks pass, including preserved resource
 and freshness contracts. Combined codec461+4 also passes; one M diagnostic
-remains pending.
+passes semantics165/160/fullM. NB scoring dominates warm p95; restore remains
+11.557s in this diagnostic. Further scoring/preparation repairs are in progress.
 No performance acceptance is claimed for these repairs.
 
 Milestone: M4. Depends on: TASK_17.

@@ -1,0 +1,27 @@
+{
+  "delta": "Runtime-only correction to original direct CLI bootstrap failure. Same frozen source and metadata; existing C007 two-phase observed heap build/export; no WarmEntry during build. Original first attempt remains uncredited with native1/pre-measurement bootstrap failure.",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/SOURCE.json": "7863e71828ea52b287704b3fc292a02bcf737f13d8f9bcfec169f235dd121104",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/image-control-002/commands.json": "7fb7a06f8b9d2e114ee0f7335faa86d9f082314d809ad15aa3d2f85f2bf1a9f0",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/image-control-002/verify.py": "b776542e9843a67426458fd3d97e2e18a176d69e5da79060aecc3d8c8c8b2cb6",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-warm-E-diagnostic/.agent-files/current-M-001/observer.patch": "2406543df39bbdd5baae97a9e7da1c9833c5ff66294792c3dcb55a99b8c25fd3",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhLearnDelta.ui": "8faad00568efee2f705291c1429db35889b7b3bc54354d030ebcbd83566ad9e2",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhLearnDelta.uo": "808e43a7a182bd6a89fdaefe3effaee3a0ee5969a7dc37c045fbc3c7368d3f88",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMash.ui": "df9f6058e2b09a068847cf9af738152e970fe5d97c83d418498f755694d0c092",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMash.uo": "480ac9debcd04835b58c1df4387da61e054c2bbacc0aa14d0afee4cc9b72c5ec",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMePo.ui": "819e930409b82d0b29748c9584a9283ea03afef86275e393ba32397289ebdc4e",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhMePo.uo": "b9245cc9315ac0efc16a21a52c468e6e7db6833b17c92a5ee6e1ef9eafd5bed7",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhNB.ui": "da71521e9042b66710b20b4e23f67d226233b3bead9b4e38fd085231e595b5d2",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhNB.uo": "ecaa63e2fb9a073879934bc9dc85b52ecf909e24a7414bb53d449a3788abeef4",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhRestoreCoarse.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhRestoreCoarse.uo": "63b697333d89f2cc65b59216fb5a6d737ee0eaeea76713bdb4b62930276ef04b",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhScreenRoles.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhScreenRoles.uo": "cd776114ff50362ddcaa5d21f7b14b9b212b21f246e8c055571bfb4479fabd02",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhStartupBenchBridge.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/hhStartupBenchBridge.uo": "dc246412baf558c963e9cd0febe168e3cbd3734bd5cab37d05b6b6c21a69fdcb",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/holyHammer.ui": "c7eca61de30d2ac0ffb77cde7cefd860f545576783d8484dac095aebe1d3210b",
+    "/tmp/task18-current-M-diagnostic-001/.hol/objs/holyHammer.uo": "4232e17385a1910f3f10e6cdaa968c6fda80bdfe6aab1bf45788a283bfbf9de1"
+  },
+  "protocol": "ONE M after two necessary untimed image phases, original165events/160warm/fullM validation; no perf acceptance",
+  "source_revision": "6da74741ce6411664deeba8b88a124ecab274703"
+}
