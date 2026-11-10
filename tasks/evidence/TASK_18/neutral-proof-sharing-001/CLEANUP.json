@@ -1,0 +1,21 @@
+{
+  "status": "REMOVED",
+  "source_commit": "98ee66acaf222e7d3528c98ed23eebc8c65ef12f",
+  "integration_commit": "6da74741ce6411664deeba8b88a124ecab274703",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-neutral-proof-sharing",
+  "worktree_absent": true,
+  "branch": "task18-neutral-proof-sharing",
+  "branch_absent": true,
+  "removed_exact_stages": [
+    "/tmp/hh-delta-codec-test.bPmpKUQS",
+    "/tmp/hh-delta-codec-test.SUTxGTv5",
+    "/tmp/hh-delta-codec-test.i4dqgMz6",
+    "/tmp/hh-delta-codec-test.6TmmbIMy",
+    "/tmp/hh-delta-codec-test.yvlcQg3D"
+  ],
+  "retained_source_patch_review": "R/source3 + repair.patch + REVIEW.md bytes checked",
+  "retained_history": "R/validation prior001\u2013004, PATHMAP49 retained files verified before cleanup",
+  "retained_combined": "R/combined-001;461main+4child;18 retained stage inputs/childlogs verified",
+  "combined_result_sha256": "70d6343f2a6ef6a51b11c22d579a66527fb5831e66a2e031959a6f0585d7b3d0",
+  "protected": "A/prefix003/C007/R007/all010 inputs and shared runtimes untouched"
+}

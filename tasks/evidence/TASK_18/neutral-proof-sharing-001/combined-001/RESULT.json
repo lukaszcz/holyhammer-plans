@@ -1,0 +1,50 @@
+{
+  "status": "PASS_INTERACTION",
+  "revision": "6da74741ce6411664deeba8b88a124ecab274703",
+  "primitive_exit": 0,
+  "main_checks": 461,
+  "baseline": 445,
+  "neutral": 11,
+  "scalar": 5,
+  "children": {
+    "crc-save": {
+      "exit": 0,
+      "checks": 2
+    },
+    "crc-restart": {
+      "exit": 0,
+      "checks": 2
+    }
+  },
+  "frozen_readback": "all10 declared input/control pins unchanged",
+  "native_lane": "RELEASED",
+  "scope": "ONEexistingcodec run after disjoint scalar+neutral integration; no latency/timing/qualification credit",
+  "raw": {
+    "run.sh": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/neutral-proof-sharing-001/combined-001/run.sh",
+      "bytes": 262618,
+      "sha256": "3f82f791f07c6c76c5b862f4b3281fd6313fa3f7da60de6306bcdb0c42f11c24"
+    },
+    "run.log": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/neutral-proof-sharing-001/combined-001/run.log",
+      "bytes": 50560,
+      "sha256": "6873da36fdb89736e50d92011cdd6910a3f694ae37524841f4307d8725fe7802"
+    },
+    "run.resources": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/neutral-proof-sharing-001/combined-001/run.resources",
+      "bytes": 944,
+      "sha256": "3967ab01f25563f078018a94f7b165a6ac8631c14de51d8be2720bc3a689ceb9"
+    },
+    "exit.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/neutral-proof-sharing-001/combined-001/exit.json",
+      "bytes": 22,
+      "sha256": "1b433bc3eb2363b8f660ce80e4f16a398f30c288f56259ec08c6e00f8bf17087"
+    },
+    "frozen.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/neutral-proof-sharing-001/combined-001/frozen.json",
+      "bytes": 2620,
+      "sha256": "e3d0afd06fa4e786e47d35a3615dd612aa56f7e2aeaba265bf1362e9aaafb32f"
+    }
+  },
+  "owned_stage": "/tmp/hh-delta-codec-test.yvlcQg3D"
+}

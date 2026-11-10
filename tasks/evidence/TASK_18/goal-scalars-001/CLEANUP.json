@@ -1,0 +1,24 @@
+{
+  "status": "CLEANED",
+  "integration_commit": "43b251f52c4c187b1a0460d20248e05a5f6fc99a",
+  "repair_commit": "4f497f6f08a16f336573dab137e6b7fcb0149167",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-goal-scalars",
+  "branch": "codex/task18-goal-scalars",
+  "source_stage": "/tmp/task18-goal-scalars-source-001",
+  "before": "WT clean, no untracked/local guidance changes; exact5retainedsourcecopies+mergepins agree; patch/result/review/raw retained.",
+  "preserved": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/source",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/REPAIR.patch",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/RESULT.json",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/REVIEW.md",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/test-001",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/goal-scalars-001/MERGE.json"
+  ],
+  "proof": {
+    "worktree_absent": true,
+    "worktree_unregistered": true,
+    "branch_absent": true,
+    "owned_source_stage_absent": true
+  },
+  "scope": "Only ownedscalarWT/branch/outertmp removed; A andallotherWT/runtime/artifacts untouched. InnerexistingharnessstagehadalreadyautodeletedonPASS."
+}

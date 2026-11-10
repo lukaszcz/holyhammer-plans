@@ -13,7 +13,8 @@ reused. User scope: finish18, commit/update progress, STOP before TASK19.
 Reviewed D repairs are integrated privately as `6da74741ce`: scalar validation
 avoids discarded decimal fields; exact neutral goals share completed proofs.
 Their focused450/456 checks pass; metering review F1 is fixed and retested.
-Combined codec and one M diagnostic precede a new frozen full gate. No current
+Combined codec461+4 passes. One M diagnostic precedes a new frozen full gate.
+No current
 performance acceptance is claimed.
 
 
