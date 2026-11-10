@@ -1,0 +1,65 @@
+[
+  {
+    "phase": "parse",
+    "start_ns": 6804781680959000,
+    "finish_ns": 6804782020199000,
+    "wall_ns": 339240000,
+    "usr_ns": 678332000,
+    "sys_ns": 981000,
+    "gc_ns": 0
+  },
+  {
+    "phase": "prepare",
+    "start_ns": 6804782020211000,
+    "finish_ns": 6804784365174000,
+    "wall_ns": 2344963000,
+    "usr_ns": 3554323000,
+    "sys_ns": 36384000,
+    "gc_ns": 140296000
+  },
+  {
+    "phase": "checked-rows",
+    "start_ns": 6804784404383000,
+    "finish_ns": 6804788204536000,
+    "wall_ns": 3800153000,
+    "usr_ns": 2923338000,
+    "sys_ns": 876712000,
+    "gc_ns": 1106862000
+  },
+  {
+    "phase": "replay-publication",
+    "start_ns": 6804788204592000,
+    "finish_ns": 6804791029917000,
+    "wall_ns": 2825325000,
+    "usr_ns": 2341621000,
+    "sys_ns": 483950000,
+    "gc_ns": 451256000
+  },
+  {
+    "phase": "outer-decode",
+    "start_ns": 6804781631313000,
+    "finish_ns": 6804791030068000,
+    "wall_ns": 9398755000,
+    "usr_ns": 9633324000,
+    "sys_ns": 1400086000,
+    "gc_ns": 1698414000
+  },
+  {
+    "phase": "nb-model-projection",
+    "start_ns": 6804791349974000,
+    "finish_ns": 6804791375666000,
+    "wall_ns": 25692000,
+    "usr_ns": 136593000,
+    "sys_ns": 1171000,
+    "gc_ns": 0
+  },
+  {
+    "phase": "public-restore",
+    "start_ns": 6804779742644000,
+    "finish_ns": 6804791401478000,
+    "wall_ns": 11658834000,
+    "usr_ns": 11974637000,
+    "sys_ns": 1443380000,
+    "gc_ns": 1891955000
+  }
+]

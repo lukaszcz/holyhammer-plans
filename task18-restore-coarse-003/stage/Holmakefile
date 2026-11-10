@@ -1,0 +1,6 @@
+INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/AI/machine_learning/reference
+hhLearnDelta.uo: hhRestoreCoarse.uo
+hhNB.uo: hhRestoreCoarse.uo hhLearnDelta.uo
+holyHammer.uo: hhRestoreCoarse.uo hhLearnDelta.uo hhNB.uo
+hhStartupBenchBridge.uo: holyHammer.uo
+hhScreenRoles.uo: hhRestoreCoarse.uo holyHammer.uo hhStartupBenchBridge.uo

@@ -1,0 +1,30 @@
+{
+  "command": {
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
+      "--minheap=4096",
+      "--maxheap=4096",
+      "--gcthreads=1",
+      "buildheap",
+      "-b",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
+      "-o",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.state",
+      "/tmp/task18-restore-coarse-003/hhRestoreCoarse.uo",
+      "/tmp/task18-restore-coarse-003/hhLearnDelta.uo",
+      "/tmp/task18-restore-coarse-003/hhNB.uo",
+      "/tmp/task18-restore-coarse-003/holyHammer.uo",
+      "/tmp/task18-restore-coarse-003/hhScreenRoles.uo"
+    ],
+    "cwd": "/tmp/task18-restore-coarse-003",
+    "env": {
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "HOL_LEARNING_HEAP_BUILD": "1",
+      "HOME": "/home/lukasz",
+      "LANG": "C.UTF-8",
+      "PATH": "/usr/bin:/bin"
+    },
+    "timeout_seconds": 300
+  },
+  "grant_sha256": "f87f687db4ccbc0dea2ea43657db1d5f68abbd38a99fc29898775b1b4e6ef23e"
+}

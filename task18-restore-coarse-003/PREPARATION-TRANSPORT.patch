@@ -1,0 +1,107 @@
+--- /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/prepare.py
++++ /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/prepare.py.pending
+@@ -1,6 +1,6 @@
+ from pathlib import Path
+ import json,hashlib,difflib,subprocess
+-M=Path('/home/lukasz/work/HOL/worktrees/holyhammer');A=M/'.agent-files/task18-lifecycle';E=M/'.agent-files/task18-restore-coarse-002';E.mkdir(parents=True,exist_ok=True);S=Path('/tmp/task18-restore-coarse-002');S.mkdir(exist_ok=True);P=A/'.agent-files/task18-coalesced-reader-runtime-003/boundary';C=A/'.agent-files/task18-final-candidate-008';src=E/'source';src.mkdir(parents=True,exist_ok=True);patch=[];baseline={}
++M=Path('/home/lukasz/work/HOL/worktrees/holyhammer');A=M/'.agent-files/task18-lifecycle';E=M/'.agent-files/task18-restore-coarse-003';E.mkdir(parents=True,exist_ok=True);S=Path('/tmp/task18-restore-coarse-003');S.mkdir(exist_ok=True);P=A/'.agent-files/task18-coalesced-reader-runtime-003/boundary';C=A/'.agent-files/task18-final-candidate-008';src=E/'source';src.mkdir(parents=True,exist_ok=True);patch=[];baseline={}
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ def save(name,text):
+  old=(A/'src/holyhammer'/name).read_text();baseline[str(A/'src/holyhammer'/name)]=sha(A/'src/holyhammer'/name);(src/name).write_text(text);(S/name).write_text(text);diff=subprocess.run(['git','diff','--no-index','--',str(A/'src/holyhammer'/name),str(src/name)],stdout=subprocess.PIPE,check=False);assert diff.returncode==1;patch.append(diff.stdout.decode())
+@@ -40,7 +40,7 @@
+ end
+ ''';(S/'hhRestoreCoarse.sml').write_text(helper)
+ (S/'Holmakefile').write_text('INCLUDES = '+str(A/'src/holyhammer')+' '+str(A/'src/AI/machine_learning/reference')+'\nhhLearnDelta.uo: hhRestoreCoarse.uo\nhhNB.uo: hhRestoreCoarse.uo hhLearnDelta.uo\nholyHammer.uo: hhRestoreCoarse.uo hhLearnDelta.uo hhNB.uo\nhhStartupBenchBridge.uo: holyHammer.uo\nhhScreenRoles.uo: hhRestoreCoarse.uo holyHammer.uo hhStartupBenchBridge.uo\n')
+-base=[str(P/'new-hol'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];env={'HOLDIR':str(A),'HOL_LEARNING_HEAP_BUILD':'1','HOME':'/home/lukasz','LANG':'C.UTF-8','PATH':'/usr/bin:/bin'};old=json.loads((M/'.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json').read_text());slot=next(x for x in old['manifest']['slots'] if (x['role'],x['method'],x['state'],x['rotation'])==('candidate','MeSh','M',0));command=old['launch'][slot['slot_id']]['command'];command['argv']=[str(E/'hh-role.exe'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];command['cwd']=str(E);command['env']['HHREF_EPOCH']='task18-restore-coarse-002';command['env']['HHREF_ROW']='M-002';command['timeout_seconds']=600
++base=[str(P/'new-hol'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];env={'HOLDIR':str(A),'HOL_LEARNING_HEAP_BUILD':'1','HOME':'/home/lukasz','LANG':'C.UTF-8','PATH':'/usr/bin:/bin'};old=json.loads((M/'.agent-files/artifacts/task31/reference-refresh/epochs/task18-engineering-final-011/manifest.json').read_text());slot=next(x for x in old['manifest']['slots'] if (x['role'],x['method'],x['state'],x['rotation'])==('candidate','MeSh','M',0));command=old['launch'][slot['slot_id']]['command'];command['argv']=[str(E/'hh-role.exe'),'--minheap=4096','--maxheap=4096','--gcthreads=1'];command['cwd']=str(E);command['env']['HHREF_EPOCH']='task18-restore-coarse-003';command['env']['HHREF_ROW']='M-003';command['timeout_seconds']=600
+ command.pop('executable_sha256',None)
+ commands={'metadata':{'argv':[str(A/'bin/Holmake'),'--holdir='+str(A),'--holstate='+str(A/'bin/hol.state'),'--no_prereqs','hhScreenRoles.uo'],'cwd':str(S),'env':{'HOLDIR':str(A)},'timeout_seconds':300},'build-state':{'argv':base+['buildheap','-b',str(P/'zero.state'),'-o',str(E/'hh-role.state')]+[str(S/(n+'.uo')) for n in ['hhRestoreCoarse','hhLearnDelta','hhNB','holyHammer','hhScreenRoles']],'cwd':str(S),'env':env,'timeout_seconds':300},'export-image':{'argv':base+['buildheap','-b',str(E/'hh-role.state'),'--exe=Task18ScreenEntry.main','-o',str(E/'hh-role.exe')],'cwd':str(S),'env':env,'timeout_seconds':180},'M-diagnostic':command,'verify':{'argv':['python3','-B',str(E/'verify.py')],'cwd':str(E),'env':{},'timeout_seconds':120}}
+ (E/'commands.json').write_text(json.dumps(commands,indent=2,sort_keys=True)+'\n');verify=(M/'.agent-files/tasks/evidence/TASK_18/restore-coarse-001/owner/verify.py').read_text().replace('task18-engineering-final-010','task18-engineering-final-011');(E/'verify.py').write_text(verify);(E/'observer.patch').write_text(''.join(patch));(E/'BASELINE.json').write_text(json.dumps(baseline,indent=2,sort_keys=True)+'\n');files=[S/n for n in ['hhLearnDelta.sml','hhLearnDelta.sig','hhNB.sml','hhNB.sig','holyHammer.sml','holyHammer.sig','hhScreenRoles.sml','hhStartupBenchBridge.sml','hhRestoreCoarse.sml','Holmakefile']]+[E/n for n in ['commands.json','verify.py','observer.patch','BASELINE.json']];source={'revision':subprocess.check_output(['git','-C',str(A),'rev-parse','HEAD'],text=True).strip(),'files':{str(p):sha(p) for p in files},'scope':'ONE currentM only; proven BUILDHEAP checkpoint+export, privatehelper/D/NB/H first, original165/160/fullM semanticvalidator. Seven coarse labels only, CPU/GC inclusive, no warm spans/counters. Original273MB semanticraw retained once; no performance acceptance. No sourceA/runtime edits or native at preparation.'};(E/'SOURCE.json').write_text(json.dumps(source,indent=2,sort_keys=True)+'\n');print('E',E);print('SOURCE',sha(E/'SOURCE.json'));print('COMMANDS',sha(E/'commands.json'));print('PATCH',sha(E/'observer.patch'));print('REV',source['revision'])
+--- /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/commands.json
++++ /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/commands.json.pending
+@@ -1,22 +1,22 @@
+ {
+   "M-diagnostic": {
+     "argv": [
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/hh-role.exe",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.exe",
+       "--minheap=4096",
+       "--maxheap=4096",
+       "--gcthreads=1"
+     ],
+-    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002",
++    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003",
+     "env": {
+       "HH18_SCREEN_ROLE": "candidate",
+       "HHREF_CHECKPOINT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-m-resume-001/materials/states/M.delta",
+-      "HHREF_EPOCH": "task18-restore-coarse-002",
++      "HHREF_EPOCH": "task18-restore-coarse-003",
+       "HHREF_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/goals.tsv",
+       "HHREF_METHOD": "mesh",
+       "HHREF_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-005/paths.txt",
+       "HHREF_PRELOADED_CALLS": "14",
+       "HHREF_ROTATION": "0",
+-      "HHREF_ROW": "M-002",
++      "HHREF_ROW": "M-003",
+       "HHREF_STATE": "M",
+       "HHREF_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/theories.txt",
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+@@ -36,14 +36,14 @@
+       "-b",
+       "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
+       "-o",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/hh-role.state",
+-      "/tmp/task18-restore-coarse-002/hhRestoreCoarse.uo",
+-      "/tmp/task18-restore-coarse-002/hhLearnDelta.uo",
+-      "/tmp/task18-restore-coarse-002/hhNB.uo",
+-      "/tmp/task18-restore-coarse-002/holyHammer.uo",
+-      "/tmp/task18-restore-coarse-002/hhScreenRoles.uo"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.state",
++      "/tmp/task18-restore-coarse-003/hhRestoreCoarse.uo",
++      "/tmp/task18-restore-coarse-003/hhLearnDelta.uo",
++      "/tmp/task18-restore-coarse-003/hhNB.uo",
++      "/tmp/task18-restore-coarse-003/holyHammer.uo",
++      "/tmp/task18-restore-coarse-003/hhScreenRoles.uo"
+     ],
+-    "cwd": "/tmp/task18-restore-coarse-002",
++    "cwd": "/tmp/task18-restore-coarse-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+       "HOL_LEARNING_HEAP_BUILD": "1",
+@@ -61,12 +61,12 @@
+       "--gcthreads=1",
+       "buildheap",
+       "-b",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/hh-role.state",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.state",
+       "--exe=Task18ScreenEntry.main",
+       "-o",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/hh-role.exe"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.exe"
+     ],
+-    "cwd": "/tmp/task18-restore-coarse-002",
++    "cwd": "/tmp/task18-restore-coarse-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+       "HOL_LEARNING_HEAP_BUILD": "1",
+@@ -84,7 +84,7 @@
+       "--no_prereqs",
+       "hhScreenRoles.uo"
+     ],
+-    "cwd": "/tmp/task18-restore-coarse-002",
++    "cwd": "/tmp/task18-restore-coarse-003",
+     "env": {
+       "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+     },
+@@ -94,9 +94,9 @@
+     "argv": [
+       "python3",
+       "-B",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002/verify.py"
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/verify.py"
+     ],
+-    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-002",
++    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003",
+     "env": {},
+     "timeout_seconds": 120
+   }

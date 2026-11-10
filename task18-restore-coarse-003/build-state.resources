@@ -1,0 +1,16 @@
+{"argv":["/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol","--minheap=4096","--maxheap=4096","--gcthreads=1","buildheap","-b","/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state","-o","/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-coarse-003/hh-role.state","/tmp/task18-restore-coarse-003/hhRestoreCoarse.uo","/tmp/task18-restore-coarse-003/hhLearnDelta.uo","/tmp/task18-restore-coarse-003/hhNB.uo","/tmp/task18-restore-coarse-003/holyHammer.uo","/tmp/task18-restore-coarse-003/hhScreenRoles.uo"],"cwd":"/tmp/task18-restore-coarse-003","env":{"HOLDIR":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle","HOL_LEARNING_HEAP_BUILD":"1","HOME":"/home/lukasz","LANG":"C.UTF-8","PATH":"/usr/bin:/bin"},"event":"before-launch"}
+{"event":"launch","ns":6804550267485587}
+{"event":"pid","pid":3}
+{"event":"bytes","length":58,"ns":6804550693741235,"offset":0}
+{"event":"bytes","length":55,"ns":6804550738910991,"offset":58}
+{"event":"bytes","length":175,"ns":6804554224509939,"offset":113}
+{"event":"bytes","length":129,"ns":6804554231974850,"offset":288}
+{"event":"bytes","length":194,"ns":6804556384106932,"offset":417}
+{"event":"bytes","length":47,"ns":6804563012955206,"offset":611}
+{"event":"bytes","length":53,"ns":6804563304470127,"offset":658}
+{"event":"bytes","length":56,"ns":6804567701835567,"offset":711}
+{"event":"bytes","length":32,"ns":6804567833376016,"offset":767}
+{"event":"bytes","length":20,"ns":6804567846288310,"offset":799}
+{"event":"bytes","length":110,"ns":6804569120998817,"offset":819}
+{"event":"bytes","length":106,"ns":6804569288594852,"offset":929}
+{"event":"exit","events":[{"end":58,"ns":6804550693741235},{"end":113,"ns":6804550738910991},{"end":244,"ns":6804554224509939},{"end":255,"ns":6804554224509939},{"end":284,"ns":6804554224509939},{"end":340,"ns":6804554231974850},{"end":393,"ns":6804554231974850},{"end":417,"ns":6804554231974850},{"end":551,"ns":6804556384106932},{"end":611,"ns":6804556384106932},{"end":658,"ns":6804563012955206},{"end":711,"ns":6804563304470127},{"end":767,"ns":6804567701835567},{"end":799,"ns":6804567833376016},{"end":819,"ns":6804567846288310},{"end":929,"ns":6804569120998817},{"end":1034,"ns":6804569288594852},{"end":1035,"ns":6804569288594852}],"finished_ns":6804570679707169,"interrupted":false,"max_rss_kib":4350580,"oom":false,"returncode":0,"started_ns":6804550267485587,"system_seconds":"1.977128","timed_out":false,"user_seconds":"15.593244"}
