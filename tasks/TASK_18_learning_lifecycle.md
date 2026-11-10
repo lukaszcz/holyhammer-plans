@@ -10,14 +10,16 @@ audited valid performance failure on `a1a2cfe939`:470/512 latency and66/66
 reference checks pass; all57 semantic validators pass, with no validity errors.
 Its 42 latency failures are 32 postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95.
 All 33 epoch010 failures remain and 9 more fail; no unchanged retry is authorized.
-Current reviewed repairs are integrated at `e3670b550a`, including CountFreq,
-MeSh cold overlap, no-hint dispatch and graph fixes. M007 passes165 events/
-160 rankings/fullM with8192 active; dependency-owned MePo loading preserves
-bootstrap import chronology. Restore11.033s/rank.685s/driver16.728s remain
-insufficient;9,072,232 direct uncached updates are observed. GC shifts and warm
-samples are descriptive, with no causal speedup or formal acceptance claim.
-M004–006 failures remain retained. [Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
-[M007 audit](evidence/TASK_18/restore-cache-use-007/ACTUAL-REVIEW.md).
+Current reviewed repairs are integrated at `fe1ffd7251`, including bounded
+native Sparse proof storage. M009 passes165 events/160 rankings/fullM and
+confirms32768 Sparse slots admitted; queries+reused descendants remain3400515.
+Restore10.794s/rank.263s/driver15.542s remain insufficient. Prepare3.810s
+includes layout1.615s, length-preflight.493s, logical-size1.211s and canonical
+ranks.489s; nested spans and GC are descriptive, with no causal speedup or
+formal acceptance claim. M004–006 failures remain retained. The latest full
+gate remains epoch011; TASK18 is open and work stops before TASK19.
+[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
+[M009 audit](evidence/TASK_18/restore-cache-use-009/ACTUAL-REVIEW.md).
 
 Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
 combined codec461+4 checks. Their one M diagnostic passes165 semantic events,

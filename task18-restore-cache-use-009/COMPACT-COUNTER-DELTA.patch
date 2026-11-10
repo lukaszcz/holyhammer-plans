@@ -1,0 +1,40 @@
+--- valid008/cache_counters.py
++++ INERT009/cache_counters.py
+@@ -102,8 +102,9 @@
+               frontier depth env t)
+           end
+           else miss depth env t''')
+-    replace('            in if replace then\n                Array.update(slots,at,SOME(id,!nodes,!height)) else () end',
+-            '            in if replace then\n                (' + bump('scope_published') + ';\n                 Array.update(slots,at,SOME(id,!nodes,!height))) else () end')
++    replace('                 Array.update(counts,at,!nodes)) end',
++            '                 Array.update(counts,at,!nodes);\n'
++            '                 ' + bump('scope_published') + ') end')
+     replace('                 Array.update(counts,id,!nodes))',
+             '                 Array.update(counts,id,!nodes);\n                 ' + bump('scope_published') + ')')
+     replace('''      val _ = if proposed=0 orelse
+@@ -126,9 +127,22 @@
+     replace('        val dense=if not dense_fits then false else\n          allocate (2080+16*count)\n            (fn()=>DenseScopes(Array.array(count,0),Array.array(count,0)))',
+             '        val dense=if not dense_fits then false else let\n          val admitted=allocate (2080+16*count)\n            (fn()=>DenseScopes(Array.array(count,0),Array.array(count,0)))\n          val _=if admitted then (' + bump('scope_admitted') + ';' +
+             bump('scope_dense_admitted') + ';\n            cache_use_scope_capacity:=\n              Int.max(!cache_use_scope_capacity,count))\n            else ' + bump('scope_dense_denied') + '\n        in admitted end')
+-    replace('      in if dense orelse capacity<=0 then () else\n          ignore(allocate (2080+96*capacity)\n            (fn()=>SparseScopes(Array.array(capacity,NONE)))) end',
+-            '      in if dense orelse capacity<=0 then () else let\n          val admitted=allocate (2080+96*capacity)\n            (fn()=>SparseScopes(Array.array(capacity,NONE)))\n          val _=if admitted then (' + bump('scope_admitted') + ';' +
+-            bump('scope_sparse_admitted') + ';\n            cache_use_scope_capacity:=\n              Int.max(!cache_use_scope_capacity,capacity))\n            else ' + bump('scope_denied') + '\n        in () end end')
++    replace('      in if dense orelse slots<=0 then () else\n'
++            '          ignore(allocate (2080+96*capacity)\n'
++            '            (fn()=>SparseScopes(Array.array(slots,0),'
++            'Array.array(slots,0),\n'
++            '              Array.array(slots,0)))) end',
++            '      in if dense orelse slots<=0 then () else let\n'
++            '          val admitted=allocate (2080+96*capacity)\n'
++            '            (fn()=>SparseScopes(Array.array(slots,0),'
++            'Array.array(slots,0),\n'
++            '              Array.array(slots,0)))\n'
++            '          val _=if admitted then (' + bump('scope_admitted') +
++            ';' + bump('scope_sparse_admitted') + ';\n'
++            '            cache_use_scope_capacity:=\n'
++            '              Int.max(!cache_use_scope_capacity,slots))\n'
++            '            else ' + bump('scope_denied') + '\n'
++            '        in () end end')
+     start = text.index('  fun increment_count_features meter prior_total cells fs = let')
+     stop = text.index('  (* Two arrays plus live SOME cells:', start)
+     body = text[start:stop]

@@ -1,0 +1,19 @@
+Loading /tmp/task18-restore-cache-use-009/hhRestoreCoarse.uo
+Loading /tmp/task18-restore-cache-use-009/hhReadinessMetrics.uo
+Loading /tmp/task18-restore-cache-use-009/hhLearnDelta.uo
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/parse/Parse.sml:473: warning: Pattern 3 is redundant.
+Found near
+  case Lib.front_last qtm of
+     ([], sole) => open_ sole (QUOTE "):" :: tyclose) |
+     (hd :: rst, last) => open_ hd (rst @ ... ...) |
+     _ => raise ... ...
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/1/Prim_rec.sml:2078: warning: Pattern is not exhaustive.
+Found near val ([x], cases) = strip_forall (concl nchotomy)
+Loading /tmp/task18-restore-cache-use-009/hhNB.uo
+Loading /tmp/task18-restore-cache-use-009/holyHammer.uo
+Loading /tmp/task18-restore-cache-use-009/hhScreenRoles.uo
+HH18_SCREEN_PRELOAD 14 41729000
+Sharing common data
+Writing heap: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/hh-role.state
+Exported /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/hh-role.state
+

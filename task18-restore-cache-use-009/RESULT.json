@@ -1,0 +1,139 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "revision": "fe1ffd72515218bd0a08227b1dcac7484c17f9a2",
+  "source": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/SOURCE.json",
+    "bytes": 3934,
+    "sha256": "dadb30fdad9d0f0d167b8877c62969a2356fd3712eaf20cd7ca87a3e96f61c12"
+  },
+  "commands": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/commands.json",
+    "bytes": 4435,
+    "sha256": "6068884384e084006fbf8cbdb1619df77ef9b9e694a2a300e7da23d9f5aad092"
+  },
+  "phases": {
+    "M-diagnostic": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/M-diagnostic.exit.json",
+        "bytes": 12082,
+        "sha256": "f89e34430268cc679c83727de7f2b02e081aafcb2bf3a974b8be7b4b84d7e12a"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/M-diagnostic.started.json",
+        "bytes": 1537,
+        "sha256": "7e88ccf7584e1205a31ac1133914526f59b591b0d5bef2bb4f737e13dcb314b9"
+      },
+      "returncode": 0,
+      "wall_seconds": 96.240015861,
+      "max_rss_kib": 4625176
+    },
+    "build-state": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/build-state.exit.json",
+        "bytes": 1401,
+        "sha256": "df011f232b5f12f9e34bc03aefb112016428cd6d607a4dba435391bdc2e9ec14"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/build-state.started.json",
+        "bytes": 1313,
+        "sha256": "4e7193b1b5187b17dbb48261dc2f54e0cc849e38cf4ed07f53e64a3cb3ccc67a"
+      },
+      "returncode": 0,
+      "wall_seconds": 20.740754377,
+      "max_rss_kib": 4377852
+    },
+    "export-image": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/export-image.exit.json",
+        "bytes": 255,
+        "sha256": "d93275380608b8011f827b0cd7a971e1c2935eb6eb54a37ce247cca35620395b"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/export-image.started.json",
+        "bytes": 952,
+        "sha256": "a6018107fb0d52b0df7274ea159974b085a47e215ace3e29d2c085717989056e"
+      },
+      "returncode": 0,
+      "wall_seconds": 2.867928868,
+      "max_rss_kib": 393060
+    },
+    "metadata": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/metadata.exit.json",
+        "bytes": 565,
+        "sha256": "0911aa2ad0cb60111698b83377352304d051c7c3d31e76361b6030f2acbe0def"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/metadata.started.json",
+        "bytes": 654,
+        "sha256": "b6c929c2602d4611b0f1610629daca4617cfafb45400c718f274578ba88eaf81"
+      },
+      "returncode": 0,
+      "wall_seconds": 1.855950868,
+      "max_rss_kib": 393120
+    },
+    "verify": {
+      "exit": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/verify.exit.json",
+        "bytes": 317,
+        "sha256": "c43d18735a58ebfd3118f3a9aa80b3e4a4c711d3ef8a777ce61084786bbd30a2"
+      },
+      "start": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/verify.started.json",
+        "bytes": 402,
+        "sha256": "331e9e70b1e53826e7c4873e67071b648fd068d57d0c76f825fa0ac9c6fe6f5b"
+      },
+      "returncode": 0,
+      "wall_seconds": 2.627478056,
+      "max_rss_kib": 1357144
+    }
+  },
+  "semantics": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/SEMANTICS.json",
+    "bytes": 364,
+    "sha256": "f979ef832409cb9107f7572ece864b3c893ffa62c7e4eb165cdf6b2e438956cf"
+  },
+  "full_raw_identity_reused_from_verifier": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/M.log",
+    "bytes": 273232389,
+    "sha256": "e1f12a9b7c2f8b726a53a34e95f55f1e0b02c2b163a878ce7141b5a980b70e86"
+  },
+  "prefix_audit": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/PREFIX-AUDIT.json",
+    "bytes": 357,
+    "sha256": "c5dd09375f930203b5ef9cdd5b5ecce0bf86d6096154c2598e9aaed43c15bb66"
+  },
+  "warm_summary": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/WARM-SUMMARY.json",
+    "bytes": 671,
+    "sha256": "f88669469c2836aefcfcc18667368611c629ee8f4be9b75c78da5f4bad2578c8"
+  },
+  "samples": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/SAMPLES.json",
+    "bytes": 2251,
+    "sha256": "b8f617b1075c017d674c783d712bd0e5a844bcf72a92ca67fb6f8ade98ff1a47"
+  },
+  "counters": {
+    "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/COUNTERS.json",
+    "bytes": 1151,
+    "sha256": "b6919bd9293ef897a4e1953e2d3649334b2cb2b104c63b343bb3de7419444db9"
+  },
+  "first": {
+    "restore_seconds": 10.794281,
+    "rank_seconds": 0.263184,
+    "driver_charged_seconds": 15.542349,
+    "scope": "Values observed in the already-read first4MiB; original verifier remains ranking/round/order authority."
+  },
+  "images": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/hh-role.state": {
+      "sha256": "1e9d1e49a9b7cf6f0b2886eaa0cd539d39f2253d7ad025c341ca954eb81d1b6a",
+      "bytes": 36852655
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/hh-role.exe": {
+      "sha256": "36e98d14dd63ee1876b693592ec78b5108964586abb2473ce15647dd008a634b",
+      "bytes": 139477768
+    }
+  },
+  "performance_acceptance": false,
+  "read_scope": "Original verifier full log identity/result reused; audit reads first4MiB and final64KiB scalars only."
+}

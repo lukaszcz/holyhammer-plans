@@ -1,0 +1,101 @@
+[
+  {
+    "phase": "parse",
+    "start_ns": 6819500393343000,
+    "finish_ns": 6819500732915000,
+    "wall_ns": 339572000,
+    "usr_ns": 677497000,
+    "sys_ns": 1022000,
+    "gc_ns": 0
+  },
+  {
+    "phase": "layout",
+    "start_ns": 6819500732932000,
+    "finish_ns": 6819502348030000,
+    "wall_ns": 1615098000,
+    "usr_ns": 1462967000,
+    "sys_ns": 372924000,
+    "gc_ns": 1095984000
+  },
+  {
+    "phase": "length-preflight",
+    "start_ns": 6819502349231000,
+    "finish_ns": 6819502842718000,
+    "wall_ns": 493487000,
+    "usr_ns": 728084000,
+    "sys_ns": 256071000,
+    "gc_ns": 0
+  },
+  {
+    "phase": "logical-size",
+    "start_ns": 6819502843059000,
+    "finish_ns": 6819504053937000,
+    "wall_ns": 1210878000,
+    "usr_ns": 1966732000,
+    "sys_ns": 212110000,
+    "gc_ns": 60173000
+  },
+  {
+    "phase": "canonical-ranks",
+    "start_ns": 6819504054366000,
+    "finish_ns": 6819504542998000,
+    "wall_ns": 488632000,
+    "usr_ns": 295736000,
+    "sys_ns": 192961000,
+    "gc_ns": 0
+  },
+  {
+    "phase": "prepare",
+    "start_ns": 6819500732929000,
+    "finish_ns": 6819504543022000,
+    "wall_ns": 3810093000,
+    "usr_ns": 4455348000,
+    "sys_ns": 1037030000,
+    "gc_ns": 1156157000
+  },
+  {
+    "phase": "checked-rows",
+    "start_ns": 6819504600554000,
+    "finish_ns": 6819506729075000,
+    "wall_ns": 2128521000,
+    "usr_ns": 1858751000,
+    "sys_ns": 269994000,
+    "gc_ns": 206631000
+  },
+  {
+    "phase": "replay-publication",
+    "start_ns": 6819506729133000,
+    "finish_ns": 6819508917126000,
+    "wall_ns": 2187993000,
+    "usr_ns": 2162380000,
+    "sys_ns": 26017000,
+    "gc_ns": 456436000
+  },
+  {
+    "phase": "outer-decode",
+    "start_ns": 6819500343642000,
+    "finish_ns": 6819508917284000,
+    "wall_ns": 8573642000,
+    "usr_ns": 9296768000,
+    "sys_ns": 1348110000,
+    "gc_ns": 1819224000
+  },
+  {
+    "phase": "nb-model-projection",
+    "start_ns": 6819509240473000,
+    "finish_ns": 6819509267847000,
+    "wall_ns": 27374000,
+    "usr_ns": 144783000,
+    "sys_ns": 0,
+    "gc_ns": 0
+  },
+  {
+    "phase": "public-restore",
+    "start_ns": 6819498500090000,
+    "finish_ns": 6819509293982000,
+    "wall_ns": 10793892000,
+    "usr_ns": 12599482000,
+    "sys_ns": 1392497000,
+    "gc_ns": 2094816000
+  }
+]

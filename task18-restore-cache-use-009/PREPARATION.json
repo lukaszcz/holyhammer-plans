@@ -1,0 +1,24 @@
+{
+  "activation": false,
+  "baseline_valid_route": "M008/007 dependency-owned MePo",
+  "counter_fields": 40,
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/COMPACT-COUNTER-DELTA.patch": "44e51b0122d7d84cdc919db2a8d122cec3dde78f32226ea8acec4c34edc29b28",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/GENERATOR-INERT.patch": "31b667fe8b6c79fb642b6bbcb203660a1a75bc360f0eecdd77a43e1780691430",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/PREPARE-SPANS.patch": "1b1470681e31d55bc46e7ae2c0127ba8add0756ebf4189343d44997a5466af30",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/cache_counters.py": "eee5a299f14e24a5a7b5f921b05ae70ec8fd296b62cf788d95b19aa3a28a3b65",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/prepare.py.pending": "a4d30aa29983c6041362db86fcaad98f05e2a4bca78db72ae5a6e04d31a4cff5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-009/prepare_spans.py": "9fc3247308a900b82f869016d33648abec52a8c244ff647d0edf7b0e22180081"
+  },
+  "final_revision": null,
+  "images_copied": false,
+  "native_executed": false,
+  "preflight": {
+    "passed": true,
+    "scope": "pure exact-match transformation only against concrete unmerged compact source; not final binding",
+    "sha256": "3def462650d0db161f7ad963144bad601a4c627c2435af84472fd122dde32dbf",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-compact-scope/src/holyhammer/hhLearnDelta.sml"
+  },
+  "status": "INERT_GENERATOR_PREPARED_NOT_EXECUTED",
+  "timing_labels": 11
+}

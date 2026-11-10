@@ -1,0 +1,13 @@
+PASS_DIAGNOSTIC_ONLY — no latency/TASK18 acceptance.
+
+All five reviewed phase commands closed primitive0 without timeout, interruption or OOM; started specifications equal frozen commands. Original verify0 confirms165 events/160 rankings/fullM. SEMANTICS binds SOURCEdadb30fd… and fullloge1f12a9b…; this audit reuses that full identity and reads only first4MiB plus last64KiB, not the full273MB projection. PrefixSHA5e93c81e… records160 warm events; exact rounds/goals/rankings reuse the original verifier, not an unsupported assumption that requested n equals result length. WARM-SUMMARY preserves bounded prefix metadata only; no new warm statistics were computed. No new query, HOL or verifier invocation.
+
+Actual Sparse capacity32768 admitted1; Dense denied1/admitted0; no cache pressure eviction. Scope queries1367710=hits42611+misses1325099; collisions1105858, publications71810, logical descendants reused2032805, capfallback0. M008 had2522111queries/11100hits/2448727collisions/878404reused. Both queries+reused sum3400515: increased proof reuse accounts exactly for fewer measured visits without changing logical scope work. Publications are updates, not unique simultaneous entries. Symbols/arity remain admitted1, ordinarysymbolclear1/eviction0; arity710656hits/5873misses. Explicit otherdenials0.
+
+Count updates9886402; hints861hits/74897misses,9072232directuncached. Finalization callsTree36/Buckets541/Fixed7968/Uniform6 includingDF; Flat8546rows/1889054cells versusTree4rows/84cells. No numeric Batch is included in this source.
+
+Eleven inclusive wall/GC samples (seconds): parse.339572/0; layout1.615098/1.095984; length-preflight.493487/0; logical-size1.210878/.060173; canonical-ranks.488632/0; prepare3.810093/1.156157; checked-rows2.128521/.206631; replay-publication2.187993/.456436; outer-decode8.573642/1.819224; scopedNBprojection.027374/0; public-restore10.793892/2.094816. The four preparechildren occupy3.808095s inside parent3.810093, leaving.001998s: do not add children to parent. GC/CPU are inclusive process measures, not subtractable exclusive wall costs or causal attribution.
+
+HHREF firstrestore10.794281/rank.263184/driver15.542349 remains insufficient for the gate. Single instrumented samples establish use and scope, not causal speedup; formal011 remains the latest full gate470/512+66/66/all57semantics. Actual M96.240016s/maxRSS4625176KiB. No full gate or unchanged retry was run.
+
+In-place retention maps30 temporary text/metadata paths plus10 exactfe1 unwrapped source preimages. Sole raw/state/exe stay in E; root-authorized exacttmp009 cleanup follows pin verification.
