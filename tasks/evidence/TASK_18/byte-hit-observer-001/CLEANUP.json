@@ -1,0 +1,38 @@
+{
+  "aliases": [
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-byte-hit-observer/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/byte-hit-observer-001/source/run.sh",
+      "sha256": "89058268efcf00762f720e7f252c7dc69e6d56212f0608df42e46b28038060bc"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhLearnDelta.sml",
+      "retained": "git:0c5adcf182d158659a5592bd934a36ad86ea812e:src/holyhammer/hhLearnDelta.sml",
+      "sha256": "f392de239b4cfbce8049a01669a4f6e9f0895a8aa26d1fd552afb36cb20117ad"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/byte-hit-observer-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/byte-hit-observer-001/PROOF.md",
+      "sha256": "ef7e2329157bdd6ef0acf56e7a2168e39220c73d5c989ddd2426d4a8309442a2"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/byte-hit-observer-001/repair.patch",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/byte-hit-observer-001/repair.patch",
+      "sha256": "6456ed8e1beb78755f69423265c6b40d8dd725d844cda8103c32bf9af04d311d"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/codec-integration-001/FAILED-001.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/codec-integration-001/FAILED-001.json",
+      "sha256": "c49e30402ca5d6405f2a20c93f0b87fa7e027946c6029fb271e29c39f338c17c"
+    }
+  ],
+  "branch": "task18-byte-hit-observer",
+  "branch_removed": true,
+  "integration_commit": "820c0fbe907f0e68f17ac25ec12672bed22d75f5",
+  "removed_tmp_paths": [],
+  "scope": "Fix created no private tmp stage; codec001/recovery stages and all raw/images remain under Mesh ownership. A/prefix/runtime untouched.",
+  "source_status": "clean",
+  "status": "CLEANED_EXACT_OWNED_WORKTREE_BRANCH",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-byte-hit-observer",
+  "worktree_removed": true
+}

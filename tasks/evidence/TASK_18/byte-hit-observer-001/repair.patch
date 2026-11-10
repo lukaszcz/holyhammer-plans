@@ -1,0 +1,17 @@
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 6ef0a58b02..7f47a94ce4 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -496,6 +496,12 @@ replace_once('PolyML.pointerEq(saved,scope) andalso i=expected then\n'
+   '          check_current ()',
+   'PolyML.pointerEq(saved,scope) andalso i=expected then\n'
+   '          ((!test_v2_probe) "certificate-hit"; check_current ())')
++# Byte marks prove the same hit without constructing a certificate object.
++# Observe it immediately before the same current fence, as on the old path.
++replace_once('if cached_byte i then check_current() else case cached_symbol i of',
++  'if cached_byte i then\n'
++  '          ((!test_v2_probe) "certificate-hit"; check_current())\n'
++  '        else case cached_symbol i of')
+ restore_call = ('val loaded = restore_checked_with\n'
+   '        (SOME {binding_count=nb,rows=rows})\n'
+   '        (SOME meter) (#current proofs) ctx table')
