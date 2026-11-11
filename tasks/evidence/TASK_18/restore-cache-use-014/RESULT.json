@@ -1,0 +1,24 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "revision": "529b914593c02ec0f6d022e53e85a1820d8ca7f1",
+  "epoch": "task18-restore-cache-use-014",
+  "actual_row_label": "M-cache-use-013",
+  "row_label_matches_frozen_command": true,
+  "phase_exits": {
+    "metadata": 0,
+    "build-state": 0,
+    "export-image": 0,
+    "M-diagnostic": 0,
+    "verify": 0
+  },
+  "semantic_events": 165,
+  "semantic_rankings": 160,
+  "full_M": true,
+  "source_pins_match": 24,
+  "counter_fields": 49,
+  "coarse_spans": 17,
+  "warm_calls": 160,
+  "performance_acceptance": false,
+  "TASK18_complete": false,
+  "original_verifier_raw_sha256": "e6231bac1ff4a472200ca102d8f134accbc3d173b9cfa37627bcade8aee97cab"
+}

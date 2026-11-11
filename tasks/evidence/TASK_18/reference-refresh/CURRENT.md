@@ -1,26 +1,27 @@
 # TASK18 current status: IN PROGRESS
 
-Current measured source is `a1c94deab0`. M013 passes original165events/
-160rankings/fullM, with actual compiled privateNBData/MePo dependency edges.
-PackedDense admitted178123 slots/Byte marks peak10543 with no shared eviction;
-scope queries425582/hits67964/collisions0/reused2974933; arity710656/5873.
-Batch1/core8551/updates9886402. [Actual audit](../restore-cache-use-013/ACTUAL-REVIEW.md)
-retains47 counters,14 spans and bounded160warm calls. Restore9.159186s/
-rank.272178s/post9.432694s/driver13.917478s remain insufficient. Prepare3.605739s,
-checkedrows2.046630s/replay.814956s/outer6.914034s leave2.244777s outsideD.
-Load.021766s/freshcapture.537602s identify1.296670s inside acquisition beforeD;
-afterD acquisition.019200s, then H tail.369492s. Inclusive/GC-shifting spans
-do not establish individual causal savings.
+Current measured source is `529b914593`. M014 passes original165events/
+160rankings/fullM with actual privateNBData/helper/D/NB and H/MePo routing.
+Selected LIVE executed8192 times, retaining old charge1952725 nodes; Dense
+178123 slots, Byte marks10543 and arity710656/5873 retain caches without
+shared eviction. Batch1/core8551/updates9886402 unchanged.
+[Actual audit](../restore-cache-use-014/ACTUAL-REVIEW.md) retains49 counters,
+17 spans and bounded160warm calls. Restore8.888805s/rank.261862s/post9.152002s/
+driver13.629107s remain insufficient. NB eligibility.168812s/preparation.363032s
+(.187528GC)/metadata.490262s split pre-D acquisition1.267051s; prior authority/
+header/fork portion.243401s. Prepare3.517497s/checkedrows1.931148s/replay.808532s
+leave important costs. Inclusive spans/GC shifts do not establish cause.
 
-Warm transfer/HolSmt p9543.194/64.302ms are instrumented M diagnostics,
-not gate credit. HolSmt max505.584ms has no established GC cause. Formal011
-stays validFAIL470/512latency+66/66reference/all57semantics. Corrected codec546
-main+reusedsave3/restart3 is source-scoped prior coverage; current Joint29
-focused and M013 real semantics supplement it, not a new549 full-main result.
-Original codec001271+6 failure remains preserved. Final affected public
-workflow/full gate stay open; STOP beforeTASK19. Thirty-four source/metadata
-paths and12 exact preimages were retained before only M013's owned/tmp stage
-was removed; sole raw/state/exe remain once. Earlier evidence keeps its scope.
+Warm transfer/HolSmt p9541.548/40.882ms are M diagnostics, not gate credit;
+divides max499.323ms has no established GC cause. Actual epoch014 retains
+row aliasM-cache-use-013 exactly as frozen command, legal within epoch and
+not relabeled/rerun. Formal011 stays validFAIL470/512latency+66/66reference/
+all57semantics. Prior corrected codec546+reused6 stays source-scoped coverage;
+current single-fetch53 and collector7 focused cases plus M014 semantics
+supplement it. No new fullMAIN claimed. Original failures stay preserved.
+Final affected workflow/full gate stay open; STOP beforeTASK19. Thirty-four
+source/metadata paths and12 exact preimages were retained before only M014's
+owned/tmp stage was removed; sole raw/state/exe remain once.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.
