@@ -1,0 +1,55 @@
+{
+  "status": "COMPOSED_FUNCTIONAL_COVERAGE_PENDING_FINAL_REVIEW",
+  "scope": "Original kernel/library milestone plus every original HolyHammer main function/assertion; performance/formal/public-workflow gates remain separate.",
+  "original_exits_preserved": {
+    "core": "1: installed E3.0 debug failure; upstream components passed",
+    "full_HH_recovery": "1: OOS in whole-process training fixture",
+    "default_main_after_split": 1
+  },
+  "coverage": [
+    {
+      "part": "All upstream kernel/library/AI/tactictoe before final HH directory",
+      "evidence": "Original normal026 integration raw/results, owned by root",
+      "status": "PASS_REUSED"
+    },
+    {
+      "part": "Complete185012-byte training-views function,62 assertion labels",
+      "result": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/RESULT.json",
+        "sha256": "dce01a8b6568dba49ee10d580408c7d43971463c2fe03b5e941ec6b860e01ce5",
+        "bytes": 1708
+      },
+      "review": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/REVIEW.md",
+        "sha256": "e4a2cccd780f70003c7d4b0714e096e0c9d995fc65305fe525fb81826600233e",
+        "bytes": 2894
+      },
+      "exit": 0
+    },
+    {
+      "part": "Every ordinary function before readiness-contracts, including all five returned routine calls",
+      "result": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/RESULT.json",
+        "sha256": "c67f035a53cc69935a0cb801328362728fc53a68d16102249d7d8219969a5ff4",
+        "bytes": 1491
+      },
+      "process_exit": 1,
+      "coverage": "Only completed prefix reused; partial owning readiness function not credited"
+    },
+    {
+      "part": "Whole readiness-contracts including all48 Python tests and every later Task09/08 call, cleanup and original5/0 guards",
+      "result": {
+        "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/readiness-suffix-001/RESULT.json",
+        "sha256": "4ae948bce8915624750637e8092cfa23bf3be1ce73c9d3ec4c25a42297021087",
+        "bytes": 1110
+      },
+      "exit": 0
+    }
+  ],
+  "mandatory_graph": {
+    "result_path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/mandatory-graph-001/RESULT.json",
+    "sha256": "1985af8081d2ffda523ccd2df9d8be0dad41164dc80f8048f4048c56bae792b6",
+    "status": "PASS"
+  },
+  "runtime": "Same rebuilt core/4096MiB/GC1; canonical pinned E; corrected PATH appends /usr/local/bin and leaves previous executable choices unchanged."
+}

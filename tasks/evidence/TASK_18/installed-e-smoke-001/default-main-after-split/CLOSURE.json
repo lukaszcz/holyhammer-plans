@@ -1,0 +1,18 @@
+{
+  "status": "PASS_COMPOSED_FUNCTIONAL_ONLY",
+  "review": {
+    "composed": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/COMPOSED-REVIEW.md",
+      "sha256": "8b802b4bfd12432a3bd1bcd81abcaf5b04e0fb6008473159aff85b29ee444ed4"
+    },
+    "suffix": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/readiness-suffix-001/REVIEW.md",
+      "sha256": "ea94f06a7f2cd7f8bbf203b97212329e6c26cfbea109c38746414eba2d85b4b1"
+    }
+  },
+  "source_revision": "c424adaa3ade058985f76a3e50aef476c37f3757",
+  "evidence": "COMPOSITION.json is preserved exactly as reviewed; its pending-final-review field is superseded by this closure and independent review.",
+  "original_failures_preserved": true,
+  "remaining": "Final public workflows and formal57/performance acceptance remain mandatory and owned by root.",
+  "cleanup": "readiness-suffix-001/CLEANUP.json"
+}

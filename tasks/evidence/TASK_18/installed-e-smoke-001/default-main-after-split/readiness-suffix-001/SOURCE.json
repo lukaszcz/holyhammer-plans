@@ -1,0 +1,93 @@
+{
+  "source_revision": "c424adaa3ade058985f76a3e50aef476c37f3757",
+  "files": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/selftest.sml": {
+      "sha256": "0f478bade404bed82d6b161099108d2a4af6228ed03eb265d81297d1e45d07f5",
+      "bytes": 1498200
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/Holmakefile": {
+      "sha256": "ed0e7691e2d2bd0d7c6d325a736c89bd320280550e33767ef9c23bd1b3106e0e",
+      "bytes": 20508
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/README": {
+      "sha256": "ba1802bb145e9a499810b3f002dc410e3f970eb9b37bbe1e06f1c6983cfbfb3e",
+      "bytes": 13445
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/CLAUDE.md": {
+      "sha256": "7fad452a1d7fa121504911c8c18d60748ff4e17408d77614095aba0e0dd8e65f",
+      "bytes": 4914
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake": {
+      "sha256": "12d6f0d0e668aac0e6201e1c3bc91331888af0fd0f150552d1ec3d8eac15f959",
+      "bytes": 3343104
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol": {
+      "sha256": "83c1eeda4300ffc7223c0fd08fb86ebb650d4c08019b919bf28eaf282db08770",
+      "bytes": 41352264
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state0": {
+      "sha256": "eea547fac00911127684c4ae0324ff386835895226c9e5dcb0cdd008a60e97b0",
+      "bytes": 20096872
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state.min": {
+      "sha256": "b28150cd27d6e0b4ba16362fdd09f226613a8945a7e92f2986d8e5b949504a11",
+      "bytes": 7738280
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state": {
+      "sha256": "cf5e290dae3f3454c099e0f65c02c73cbd4806cd6066c6925ebdc5eb8834b374",
+      "bytes": 14757766
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/num/termination/numheap": {
+      "sha256": "d85c2171990f754b355f722fc9fdf9b60746a38861c87ea442e2d55085c8be41",
+      "bytes": 18482593
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/provers/e-3.2/arm64-linux/eprover": {
+      "sha256": "3a471eff44535f9ac18f3f80e48fbce7589922d79e493c1baa8545ae449b3ebc",
+      "bytes": 3998416
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/default-main-after-split/RUN-DEFAULT.sh": {
+      "sha256": "226e58ea122c70818381ffd6d713c2faa720246034cf0ced1cc006eb65b17537",
+      "bytes": 625
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/RESULT.json": {
+      "sha256": "dce01a8b6568dba49ee10d580408c7d43971463c2fe03b5e941ec6b860e01ce5",
+      "bytes": 1708
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/REVIEW.md": {
+      "sha256": "e4a2cccd780f70003c7d4b0714e096e0c9d995fc65305fe525fb81826600233e",
+      "bytes": 2894
+    },
+    "/tmp/hh18-readiness-suffix.p1uus0tp/selftest.sml": {
+      "sha256": "faa528dc08d41e0596c5688af005918dfcd3a023671db4b5173326eabc8bbadd",
+      "bytes": 1498448
+    },
+    "/tmp/hh18-readiness-suffix.p1uus0tp/.hol/objs/selftest.uo": {
+      "sha256": "009b38085b8fc03326fea1a1d329b6958a07750c79b5ad2451ff1a39761e5583",
+      "bytes": 3648
+    },
+    "/tmp/hh18-readiness-suffix.p1uus0tp/.hol/objs/selftest.ui": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/test-data/readiness-driver-test.py": {
+      "sha256": "a3d398fc12b7df779c6144571cc0795fa236bdd8ee892f3036d61fe71cd67008",
+      "bytes": 168673
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/test-data/readiness_fixture_owner.py": {
+      "sha256": "cdaed3907078ed4e5d64483dc8df68e0e7da89a28e5adb786709ee9424a56226",
+      "bytes": 14627
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/hammer-readiness": {
+      "sha256": "d35f49c8459d1425812b90e41f18a5ef9f8b733e03f6708b153423ea89813b41",
+      "bytes": 53810
+    },
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/tools/hammer-phase4": {
+      "sha256": "c21ecbfeab74e79e183ecd0651aa5486ea1e763b09a108acce6c337c515d9cf3",
+      "bytes": 26236
+    },
+    "/usr/bin/python3": {
+      "sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960",
+      "bytes": 7845048
+    }
+  }
+}

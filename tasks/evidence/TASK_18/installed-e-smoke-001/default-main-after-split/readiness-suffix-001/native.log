@@ -1,0 +1,261 @@
+hhLamTrans does not pollute the term grammar ...                             OK
+legacy structural empty-goal digest remains pinned ...                       OK
+legacy structural assumed-goal digest remains pinned ...                     OK
+assumption identity is a duplicate-free ordered set ...                      OK
+hypothesis changes alter local goal identity ...                             OK
+term types alter local goal identity ...                                     OK
+alpha-equivalent goals share structural scoped identity ...                  OK
+binder-preserving feature inputs retain distinct documents ...               OK
+qualified owner revisions distinguish equal saved base names ...             OK
+same-base constants from different owners remain distinct ...                OK
+parent-only revision changes alter canonical revision identity ...           OK
+mixed hashes for one theory are rejected ...                                 OK
+shared revision ancestry is represented once ...                             OK
+saved and local namespaces are disjoint ...                                  OK
+same saved identity rejects inconsistent statement metadata ...              OK
+feature result is canonicalized and remains in document identity ...         OK
+matching digest buckets still require exact canonical equality ...           OK
+identity indexes validate against canonical data ...                         OK
+inconsistent extraction witnesses are rejected ...                           OK
+local scope excludes unrelated ambient revisions ...                         OK
+unused binder types contribute their owner revision ...                      OK
+memory first preparation preserves causes ...                                OK
+prepared saved owner retains captured context and bytes ...                  OK
+prepared saved owner checkpoints belong to each caller ...                   OK
+incomplete source proofs never project partial observations ...              OK
+later resolution atomically retains distinct eligibility witnesses ...       OK
+broken, genuinely empty, and over-limit evidence remain distinct ...         OK
+fact aliases retain resolver source order and independent def flag ...       OK
+artifact decoder reuse preserves canonical rows and interruption ...         OK
+warmed artifact decoder rejects changed component fields ...                 OK
+versioned evidence codec round-trips all exact escaped metadata ...          OK
+versioned codec round-trips empty evidence ...                               OK
+per-variant delta precedence ignores container packaging ...                 OK
+codec and evidence constructors reject malformed shape/version ...           OK
+dependency source remains in exact witness identity ...                      OK
+source and direct observations share revision activation ...                 OK
+incomplete source remains replaceable across inactive completion ...         OK
+cross-boundary saved metadata conflicts are rejected ...                     OK
+source proofs reject missing document references ...                         OK
+direct observations reject missing document references ...                   OK
+inventory ordinal recovers captured first-seen representative ...            OK
+saved statements reject noncanonical internal structures ...                 OK
+proc stat identifies zombies conservatively ...                              OK
+hhEval: adding 82 theories absent from sigobj/SRCFILES
+stdlib corpus contains list and arithmetic ...                               OK
+stdlib coverage discrepancies are recorded ...                               OK
+hhEval smoke retains twelve legacy prover goals and one schedule goal ...    OK
+hhEval smoke covers every pinned prover four times ...                       OK
+hhEval smoke adds one goal for every ensemble filter ...                     OK
+HH18_READINESS_SUFFIX_ENTRY carried_routine=5 extended=0
+readiness nested spans preserve total/exclusive boundaries ...               OK
+readiness nearest-rank p95 uses observation 19 of 20 ...                     OK
+readiness cancellation preserves partial counts and timing ...               OK
+readiness clock failure restores scoped frame ownership ...                  OK
+readiness exception restores the enclosing measurement scope ...             OK
+readiness counts actual canonical base feature extraction ...                OK
+readiness rejects a reset-only nonempty-generation delta ...                 OK
+readiness counts actual canonical string conversion ...                      OK
+readiness mid-read cancellation cannot become a cache miss ...               OK
+readiness mid-conversion cancellation propagates unchanged ...               OK
+readiness cancellation reaches actual fallback extraction ...                OK
+readiness valid base has zero feature re-extraction ...                      OK
+readiness missing-base fallback preserves exact canonical data ...           OK
+readiness probes real canonical source preparation ...                       OK
+readiness synchronous preparation observes actual mid-work cancellation ...  OK
+readiness preparation observes an actual mid-work deadline ...               OK
+readiness preparation preserves callback errors/Interrupt ...                OK
+readiness prepared core retains active scope cancellation ...                OK
+readiness cancellation reaches sparse cache restoration ...                  OK
+................................................
+----------------------------------------------------------------------
+Ran 48 tests in 31.629s
+
+OK
+50580a39e9d24b79f86203773324c3228ac7d88590cbaf4da2e36e794c827ec7
+e256a5fbdebd12263893e59a43a91be6765213e4f793bd84668fa740ca43e0bd
+f937495c10253054274a2f4d8299e09ea8814df14c29a56f5a78824d3a4ca57f
+79ca0bca300454e8ce1dea386abbdc798f95c4564e9defee31658f1c1da382e8
+b8e75f07ea8b6d3ef232de27c530e19bef7140ea1f6f3f10e79de05ad31498d8
+paired/resume and four readiness setups prepared; no queries run
+/tmp/tmp7hvlmi5z/native-receipt/seal.json
+paired/resume and four readiness setups prepared; no queries run
+d073036433d220d23b6dec0d76fbf151ba8c06cc690808035aad5e9c9fdbe26d
+paired/resume and four readiness setups prepared; no queries run
+/tmp/tmp0jh75ujj/native-receipt/seal.json
+/tmp/tmp0jh75ujj/native-receipt/seal.json
+cd1020ca0d96adce9f181711cf666f17be5bb9f3a70f1927b13d3392ee9fa731
+paired/resume and four readiness setups prepared; no queries run
+/tmp/tmpjs50jqxc/native-receipt/seal.json
+/tmp/tmpjs50jqxc/native-receipt/seal.json
+12ca8c88c24550b36c2a464da3a4b88363d521da77b30bd548b71a5170c9607f
+paired/resume and four readiness setups prepared; no queries run
+/tmp/tmptmekwzys/native-receipt/seal.json
+/tmp/tmptmekwzys/native-receipt/seal.json
+7c1a799bd0b3f9ff4cf676437ed3823afbfa81ac65484a5f7553d1fde54613b1
+52e7ae0f7c5f77b2ce141ac23e5f65a27e966fa4deec1e7ed5e718194ce7beef
+7a832ae6eff4ccfd93d1c1627ad351a18d5b75ff8b2e59470fc62d3dccb5823f
+984e06ed7874a71593cac5ae2635c367f36fae1fb30640df92c854f577fa47fa
+451aeff5707a67bd1bc97e0f6d6c717efa1b5b6fe467d27e83dfc883e9ba8ef4
+042299537901e59d99d66c404ed4f8acc05b19a5bd17f8a462fdf3f2c7de4b0d
+f62939cd7be5ca6f3f50b4b54d3136c23fed6e7a5bbf68795b2fa57b5eacb1a6
+19237ae6539f2dc2b5b751f96dd46cccd0717fae26a2fbaf035b91bcfcd8537d
+e23640fc97eb769b36c41204a7129cb92810eaf0f22b77337c02464682a5c313
+eb15685e9c9cab6e99d5e962dfb8bceeed623558918371f9fb2d15ba7c83b40f
+eb5f15c0dcba3fe3688ccadff5b15d8ce907f062bb4402e9c8d54548c59e8a61
+f2a39c07d1ed2351952784bd2e07f73d4e57ac9fd8977e58809763220f169b26
+1f5e0ec25f8db284c468ba4336cad54fb272049713733bd84f3a77fc3260180b
+acd4b55098861f90201426b3350f0f1a8735d125b2773aa85c904634cfa9b65f
+cb45c1f15bfbe06ce85f754e0dedc776b0a719624937cd0fc578c4570e669b73
+1ba1cdee140dd809ab516631da5a4b82ddaa17a00a32062eba5e0755cb1cb55c
+a42d983d56b682e143ac3b8181e00fdf1e4be37e34442b08f1d6df0a138d5f4f
+8aa3e90ca60c5c5b7b038c75a0c62290177009585f5e32430de04e37a60e2db5
+595acdd78633e8a157c45c0da5e5d1765532836d3542ed4c1f91209f34d33259
+47f0e9b4c048c86ae2c5e2c30efacf598d434b7d104f1e43f2f65ee7fec45c84
+8c1f5763c8658c1aec64017d03e1b561673307b40232d6d57466d92ea17276eb
+/tmp/tmpz_s1vxna/phase4-seal/evaluation/restarted/resume.json
+ec641e6d60c8c72e4e5c17925f1df13a80053a5966af359778e1edc0d40cf511
+a3dc469c2214dd9db6f685f66509543a5c0f495251d937d0d16ff54428ede63b
+098138d4b78b24ddae1d396713b24f1cd27968dd2a1886b7fe5eaf85d259ce17
+fad310dd3609721d7a9c172c3ed452f783ef9dbc5a060cef4e5442103cbd1fa1
+9cc51320d37465e3ce0e3448a2307e6070f0f04e66fe86f93d8c225933fcd5fa
+27751628e716aea1ac14594f138cac37bd6b97813a92cbe95a2e7ecbd63cf6f7
+aa4e29d836a5af22c5b2615e36aeb842e1371d564f9b0b65ef96fb7f40952ccc
+6ef9b05406335973d49797b736548a832981edea991a685770df5d81524f153b
+1f94225cb78045d7710be1ece4ef6f48f11c87835881ddd21672a3b5578d8628
+dd49e8a45445977582cf3d23eae1d056913c006e1b1e1c6dae3b44beff8d9699
+6adc7a1dcc4783bf5487cfdc7d18287a89a2848f91958e25d21fcd9de48fa8c1
+2372d90a2c69628ba5310aaeb6340e1c11d0e0e217079c89a71ab85aa26f92e9
+fd08313cf09cb542259658b6fae2f3c3fe45fce1ee2114cc215eef5748f62663
+0862632e617108dc5a77947caa51f31fb05c500cf0fc03179b9a835be5de2d8f
+0639b044b07655466047b1f87ef64d4ca049fcf55dceda521d47cdcab75202cb
+43340ea8bc4c08387d53a056baa8af9e3e3a9e2b1149e52fce88442b102bd620
+8fc36e9dabf38b91e40b46128765819ba8b695a437f7ac53bcda98afd56b7488
+83ea20364a679bed5001e0bc1a84fd210fff9326fcd5c431b5f68076114df6d1
+readiness driver fixtures preserve four setups and 80 raw rows ...           OK
+task09 replacement has distinct theorem identity ...                         OK
+task09 snapshot fetch matches live DB behavior ...                           OK
+task09 unchanged inventory reuses derived data ...                           OK
+task09 selection fixture rankings and duplicate binding ...                  OK
+task09 rebound inventory rebuilds and resolves ...                           OK
+task09 selection fixture rejects rebound memo ...                            OK
+task09 warm capture preserves nonancestor dependency ...                     OK
+task09 nonancestor rebind invalidates warm capture ...                       OK
+task09 context restore recovers dependency binding ...                       OK
+Loading 4359 theorems
+TASK08_COST unchanged-first candidates=4359 capture=0.237 rank_resolve=0.016
+task08 reference parity: unchanged-first ...                                 OK
+task08 selected bindings are current: unchanged-first ...                    OK
+Loading 4359 theorems
+TASK08_COST unchanged-reuse candidates=4359 capture=0.001 rank_resolve=0.016
+task08 reference parity: unchanged-reuse ...                                 OK
+task08 selected bindings are current: unchanged-reuse ...                    OK
+task09 unchanged namespace reuses derived data ...                           OK
+Loading 4360 theorems
+TASK08_COST namespace-added-alias candidates=4360 capture=0.037 rank_resolve=0.016
+task08 reference parity: namespace-added-alias ...                           OK
+task08 selected bindings are current: namespace-added-alias ...              OK
+task08 namespace aliases admit one candidate ...                             OK
+task08 resolver preserves aliases and duplicates ...                         OK
+task09 checked resolver preserves empty and mixed slices ...                 OK
+task09 checked resolver preserves missing premise error ...                  OK
+task09 lazy resolver checks cached and empty selections ...                  OK
+task09 public selection preserves rankings and aliases ...                   OK
+task11 MePo ignores present in-memory learning data ...                      OK
+task11 direct MePo matches independent existing scorer ...                   OK
+task11 MePo preserves parent-first public pool order ...                     OK
+task11 direct MePo resolves aliases and duplicates ...                       OK
+task09 none filter ignores zero and negative count ...                       OK
+task09 selection rejects non-Boolean goal ...                                OK
+task09 selection rejects unsupported filter ...                              OK
+task09 selection rejects negative knn count ...                              OK
+task09 checked resolver rejects stale memo and misses ...                    OK
+task11 direct MePo rejects rebound view ...                                  OK
+task09 public selection rejects rebound view ...                             OK
+task08 namespace rebinding invalidates capture ...                           OK
+Loading 4360 theorems
+TASK08_COST namespace-rebound candidates=4360 capture=0.051 rank_resolve=0.016
+task08 reference parity: namespace-rebound ...                               OK
+task08 selected bindings are current: namespace-rebound ...                  OK
+task09 namespace rebind rebuilds derived data ...                            OK
+task08 unknown and removed names fail explicitly ...                         OK
+Loading 4360 theorems
+TASK08_COST valid-ancestor candidates=4360 capture=0.265 rank_resolve=0.016
+task08 reference parity: valid-ancestor ...                                  OK
+task08 selected bindings are current: valid-ancestor ...                     OK
+task08 restored signature makes theorem stale ...                            OK
+Loading 4359 theorems
+TASK08_COST stale-ancestor candidates=4359 capture=0.251 rank_resolve=0.016
+task08 reference parity: stale-ancestor ...                                  OK
+task08 selected bindings are current: stale-ancestor ...                     OK
+task08 stale ancestor omitted ...                                            OK
+Loading 4360 theorems
+TASK08_COST restored-valid-ancestor candidates=4360 capture=0.249 rank_resolve=0.016
+task08 reference parity: restored-valid-ancestor ...                         OK
+task08 selected bindings are current: restored-valid-ancestor ...            OK
+task08 restore readmits identical theorem binding ...                        OK
+Loading 4360 theorems
+TASK08_COST ancestor-bindl-replaced candidates=4360 capture=0.224 rank_resolve=0.016
+task08 reference parity: ancestor-bindl-replaced ...                         OK
+task08 selected bindings are current: ancestor-bindl-replaced ...            OK
+task08 bindl refreshes without theory hash change ...                        OK
+task08 rebound premise fails before prover handoff ...                       OK
+task08 restore removes later DB binding ...                                  OK
+Loading 4360 theorems
+TASK08_COST context-restored-binding candidates=4360 capture=0.258 rank_resolve=0.033
+task08 reference parity: context-restored-binding ...                        OK
+task08 selected bindings are current: context-restored-binding ...           OK
+Exporting theory "hhStatureTest" ... done.
+Theory "hhStatureTest" took 0.02194s to build
+<<HOL message: Created theory "task08Current">>
+task09 snapshot fetch normalizes current theory ...                          OK
+Saved theorem _______ "fact"
+Loading 4362 theorems
+TASK08_COST current-added candidates=4362 capture=0.226 rank_resolve=0.016
+task08 reference parity: current-added ...                                   OK
+task08 selected bindings are current: current-added ...                      OK
+task08 duplicate save fails ...                                              OK
+Saved theorem _______ "fact"
+Loading 4362 theorems
+TASK08_COST current-replaced-after-exception candidates=4362 capture=0.224 rank_resolve=0.016
+task08 reference parity: current-replaced-after-exception ...                OK
+task08 selected bindings are current: current-replaced-after-exception ...   OK
+Saved theorem _______ "refl"
+task08 redefinition rejects stale theorem ...                                OK
+Saved theorem _______ "refl"
+Loading 4363 theorems
+TASK08_COST redefined-replacement candidates=4363 capture=0.259 rank_resolve=0.015
+task08 reference parity: redefined-replacement ...                           OK
+task08 selected bindings are current: redefined-replacement ...              OK
+task08 replacement is ranked for public handoff ...                          OK
+  starting task08-current-handoff slice (4363 facts)
+  task08-current-handoff slice: Theorem (0.116198762 s)
+  proof found by task08-current-handoff:
+    metisTools.METIS_TAC [DB.fetch "task08Current" "refl"]
+  verified proof:  
+    metisTools.METIS_TAC [DB.fetch "task08Current" "refl"]
+task08 public handoff proves current replacement ...                         OK
+  starting task08-public-current slice (128 facts)
+  task08-public-current slice: Theorem (0.097460195997 s)
+  proof found by task08-public-current:
+    metisTools.METIS_TAC [arithmeticTheory.ADD1]
+  verified proof:  
+    metisTools.METIS_TAC [arithmeticTheory.ADD1]
+ordinary public direct kNN exports exact premises ...                        OK
+ordinary public direct kNN proves a kernel theorem ...                       OK
+task08 new theory starts unloaded ...                                        OK
+Loading 4364 theorems
+TASK08_COST new-theory-loaded candidates=4364 capture=0.786 rank_resolve=0.016
+task08 reference parity: new-theory-loaded ...                               OK
+task08 selected bindings are current: new-theory-loaded ...                  OK
+task08 loaded theory enters current ancestry ...                             OK
+task08 namespace survives context restore ...                                OK
+task08 reserved name has ambiguous live bindings ...                         OK
+task08 reserved DB collision fails safely ...                                OK
+Exporting theory "hhStatureTest" ... done.
+Theory "hhStatureTest" took 0.02233s to build
+<<HOL message: Created theory "namespace_tag">>
+task08 reserved namespace collision fails safely ...                         OK
+HolyHammer routine Phase4 smoke set is complete ...                          OK
+HolyHammer expensive integration set is explicitly disabled ...              OK
+HH18_READINESS_SUFFIX_COMPLETE 1
