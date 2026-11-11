@@ -56,3 +56,5 @@ Exact-blob installation recipe (INERT; root executes only after acceptance):
 
 No installation, staging of source, MAIN commit, native run, new worktree,
 heap copy or repeated runtime/source qualification occurred in this review.
+
+Stop-time reviewed update: final candidate is now 45250d08c6c06a40e3e3cfe998e046ce3721a40c. Only the seven-path 717e→45250 control-length delta was composed: four new codec fixtures/oracle plus D, run.sh and logical-controls-inject.py. No mode/type/deletion change. Final installation scope is 196 paths (125A/71M; 156 HolyHammer/40 qualified other; 185 regular/11 executable). Prior 717e assessment remains in Git history. This update does not repeat its source review. Unfinished subtree work is excluded. Task18 acceptance remains OPEN; this is a partial source landing recipe. The earlier clean/absent-additions preflight is historical: root MAIN installation was already in progress during this metadata update. No source files were changed by this agent.

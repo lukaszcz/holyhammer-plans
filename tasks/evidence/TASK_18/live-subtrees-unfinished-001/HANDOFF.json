@@ -1,0 +1,15 @@
+{
+  "status": "UNFINISHED \u2014 implementation stopped by user; excluded from A/main landing",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-subtrees",
+  "branch": "codex/task18-live-subtrees",
+  "base": "e4df8866830784e2c61ac0546b58f43fa9d3c86c",
+  "seam": "A717e48f591b2ea7b13b1e59efbcab7fc3f582483 source seam",
+  "patch_sha256": "12acdfcceda2c33337c6700ad00a40aa698012d81bb28b6c2fdc9bb70665676e",
+  "untracked": {
+    "src/holyhammer/delta-codec-test/live-subtree-inject.py": "65743075856ef2ca7766baa97019b52b4abd5d75f352e3d6b3677a64d55b76b5"
+  },
+  "native_or_build_processes_launched": false,
+  "owned_stage_created": false,
+  "review_blocker": "Optional temporary fixed allowance headroom is unresolved: proposed512, draft1024. It may consume space needed by the original64/node+arity mandatory peak. Need proved headroom admission or a design preserving old required peak before any fastpath native/merge.",
+  "cleanup": "Owned subtree WT, branch and temporary edit script removed after readback; no owned stage/process existed. A/main untouched."
+}

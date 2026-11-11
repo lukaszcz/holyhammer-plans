@@ -1,22 +1,22 @@
 {
   "base": "d64f90b20c689d0886dda98b36bb05b12bbc2763",
   "prior_assessed": "529b914593c02ec0f6d022e53e85a1820d8ca7f1",
-  "final": "717e48f591b2ea7b13b1e59efbcab7fc3f582483",
+  "final": "45250d08c6c06a40e3e3cfe998e046ce3721a40c",
   "summary": {
     "prior_count": 172,
-    "delta_count": 28,
-    "final_count": 192,
+    "delta_count": 33,
+    "final_count": 196,
     "status": {
       "M": 71,
-      "A": 121
+      "A": 125
     },
     "new_modes": {
-      "100644": 181,
+      "100644": 185,
       "100755": 11
     },
     "areas": {
       "qualified_core_AI_loader": 40,
-      "holyhammer": 152
+      "holyhammer": 156
     }
   },
   "paths": [
@@ -357,6 +357,30 @@
       "new_blob": "8a8c85b32c4616b9cca202e2a7069a742ae86b69"
     },
     {
+      "path": "src/holyhammer/delta-codec-test/control-length-fixture.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "0a5f55e6ec6b68434b3d132b65d0863f832037eb"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-inject.py",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "ea7a403d1997d661386a0c8c70e4a8107a948cca"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-selftest.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "86b294f763bf5ca44b91564c4bd8c1a746ab6e96"
+    },
+    {
       "path": "src/holyhammer/delta-codec-test/count-batch-fixture.sml",
       "status": "A",
       "old_mode": "000000",
@@ -578,7 +602,7 @@
       "old_mode": "000000",
       "new_mode": "100644",
       "old_blob": "0000000000000000000000000000000000000000",
-      "new_blob": "a5aa005343615c9c4eb8bdc8c645353795de8d71"
+      "new_blob": "c70afefc392ed8e10abb93c07f8f7f39a07203d0"
     },
     {
       "path": "src/holyhammer/delta-codec-test/nohint-fixture.sml",
@@ -693,6 +717,14 @@
       "new_blob": "4febc3b40d244c62333cbb878cea5aff277b781e"
     },
     {
+      "path": "src/holyhammer/delta-codec-test/reference/logical-size-717.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "427f58f1c65a0d9ed133e35f463987e86d96b6e5"
+    },
+    {
       "path": "src/holyhammer/delta-codec-test/reference/logical-size-fe1.sml",
       "status": "A",
       "old_mode": "000000",
@@ -754,7 +786,7 @@
       "old_mode": "100755",
       "new_mode": "100755",
       "old_blob": "14e636d132303cee1b24cbaac651bdbb63f4e58b",
-      "new_blob": "2108e9b9044e5575d540a9bb1560bd6ba72a031b"
+      "new_blob": "f58f0fb4f56cf4caaaac2de27497568d80ab9342"
     },
     {
       "path": "src/holyhammer/delta-codec-test/scalar-goal-fixture.sml",
@@ -970,7 +1002,7 @@
       "old_mode": "100644",
       "new_mode": "100644",
       "old_blob": "d91912df88def796bfc4a8dce568370fe53f513c",
-      "new_blob": "19a8e6111d4dd915f17beca28b2dfbbb6c7960e4"
+      "new_blob": "8598b2c39e18c528f426261faf84057c5e7ddc55"
     },
     {
       "path": "src/holyhammer/hhLocalWitness.sml",
@@ -1591,6 +1623,30 @@
       "new_blob": "baf25d015f8d2727bfd6cb626db1d1b99b02a114"
     },
     {
+      "path": "src/holyhammer/delta-codec-test/control-length-fixture.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "0a5f55e6ec6b68434b3d132b65d0863f832037eb"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-inject.py",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "ea7a403d1997d661386a0c8c70e4a8107a948cca"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-selftest.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "86b294f763bf5ca44b91564c4bd8c1a746ab6e96"
+    },
+    {
       "path": "src/holyhammer/delta-codec-test/feature-hash-set-fixture.sml",
       "status": "A",
       "old_mode": "000000",
@@ -1637,6 +1693,14 @@
       "new_mode": "100644",
       "old_blob": "0000000000000000000000000000000000000000",
       "new_blob": "9fbe2e1e4d4ed7e693a85a5ddcaaa7cc13bc3918"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/logical-controls-inject.py",
+      "status": "M",
+      "old_mode": "100644",
+      "new_mode": "100644",
+      "old_blob": "a5aa005343615c9c4eb8bdc8c645353795de8d71",
+      "new_blob": "c70afefc392ed8e10abb93c07f8f7f39a07203d0"
     },
     {
       "path": "src/holyhammer/delta-codec-test/owned-step-fixture.sml",
@@ -1695,6 +1759,14 @@
       "new_blob": "be121822240d199b74193701d727e41d6761e480"
     },
     {
+      "path": "src/holyhammer/delta-codec-test/reference/logical-size-717.sml",
+      "status": "A",
+      "old_mode": "000000",
+      "new_mode": "100644",
+      "old_blob": "0000000000000000000000000000000000000000",
+      "new_blob": "427f58f1c65a0d9ed133e35f463987e86d96b6e5"
+    },
+    {
       "path": "src/holyhammer/delta-codec-test/reference/parsed-terms-c424.sml",
       "status": "A",
       "old_mode": "000000",
@@ -1708,7 +1780,7 @@
       "old_mode": "100755",
       "new_mode": "100755",
       "old_blob": "15d30ac0c814af08ed7c85595760f7676f1c55ce",
-      "new_blob": "2108e9b9044e5575d540a9bb1560bd6ba72a031b"
+      "new_blob": "f58f0fb4f56cf4caaaac2de27497568d80ab9342"
     },
     {
       "path": "src/holyhammer/delta-codec-test/selftest.sml",
@@ -1748,7 +1820,7 @@
       "old_mode": "100644",
       "new_mode": "100644",
       "old_blob": "5d34b9e9a44fd8a3ba561265a102362eb7c9eae6",
-      "new_blob": "19a8e6111d4dd915f17beca28b2dfbbb6c7960e4"
+      "new_blob": "8598b2c39e18c528f426261faf84057c5e7ddc55"
     },
     {
       "path": "src/holyhammer/hhNBData.sml",
@@ -1788,11 +1860,76 @@
     "tracked_worktree_and_index_clean": true,
     "addition_collisions": [],
     "modified_raw_blob_mismatches": [],
-    "target_parent_symlinks": false
+    "target_parent_symlinks": false,
+    "status": "Historical read-only preflight before root partial installation; recheck at any future installation."
   },
   "unchanged_symlinks": {
     "AGENTS.md": "CLAUDE.md",
     "src/holyhammer/AGENTS.md": "CLAUDE.md"
   },
-  "role": "Source/mode scope and installation preparation only; no landing/commit, source inventory, new runtime, build or acceptance claim."
+  "role": "Source/mode scope and installation preparation only; no landing/commit, source inventory, new runtime, build or acceptance claim.",
+  "incremental_reviewed_update": {
+    "from": "717e48f591b2ea7b13b1e59efbcab7fc3f582483",
+    "to": "45250d08c6c06a40e3e3cfe998e046ce3721a40c",
+    "paths": [
+      {
+        "path": "src/holyhammer/delta-codec-test/control-length-fixture.sml",
+        "status": "A",
+        "old_mode": "000000",
+        "new_mode": "100644",
+        "old_blob": "0000000000000000000000000000000000000000",
+        "new_blob": "0a5f55e6ec6b68434b3d132b65d0863f832037eb"
+      },
+      {
+        "path": "src/holyhammer/delta-codec-test/control-length-inject.py",
+        "status": "A",
+        "old_mode": "000000",
+        "new_mode": "100644",
+        "old_blob": "0000000000000000000000000000000000000000",
+        "new_blob": "ea7a403d1997d661386a0c8c70e4a8107a948cca"
+      },
+      {
+        "path": "src/holyhammer/delta-codec-test/control-length-selftest.sml",
+        "status": "A",
+        "old_mode": "000000",
+        "new_mode": "100644",
+        "old_blob": "0000000000000000000000000000000000000000",
+        "new_blob": "86b294f763bf5ca44b91564c4bd8c1a746ab6e96"
+      },
+      {
+        "path": "src/holyhammer/delta-codec-test/logical-controls-inject.py",
+        "status": "M",
+        "old_mode": "100644",
+        "new_mode": "100644",
+        "old_blob": "a5aa005343615c9c4eb8bdc8c645353795de8d71",
+        "new_blob": "c70afefc392ed8e10abb93c07f8f7f39a07203d0"
+      },
+      {
+        "path": "src/holyhammer/delta-codec-test/reference/logical-size-717.sml",
+        "status": "A",
+        "old_mode": "000000",
+        "new_mode": "100644",
+        "old_blob": "0000000000000000000000000000000000000000",
+        "new_blob": "427f58f1c65a0d9ed133e35f463987e86d96b6e5"
+      },
+      {
+        "path": "src/holyhammer/delta-codec-test/run.sh",
+        "status": "M",
+        "old_mode": "100755",
+        "new_mode": "100755",
+        "old_blob": "2108e9b9044e5575d540a9bb1560bd6ba72a031b",
+        "new_blob": "f58f0fb4f56cf4caaaac2de27497568d80ab9342"
+      },
+      {
+        "path": "src/holyhammer/hhLearnDelta.sml",
+        "status": "M",
+        "old_mode": "100644",
+        "new_mode": "100644",
+        "old_blob": "19a8e6111d4dd915f17beca28b2dfbbb6c7960e4",
+        "new_blob": "8598b2c39e18c528f426261faf84057c5e7ddc55"
+      }
+    ],
+    "scope": "Reviewed control-length component only; four new fixtures/oracle, three existing paths. Unfinished subtree patch excluded."
+  },
+  "stop_time_note": "Root MAIN source installation already in progress; no source files changed by this agent. Task18 OPEN, partial reviewed source only."
 }
