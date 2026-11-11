@@ -1,0 +1,13 @@
+{
+  "started_ns": 1794400833572899942,
+  "argv": [
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/feature-hash-set-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+  "timeout_seconds": 600,
+  "expected_groups": 4,
+  "runtime_revision": "9f7495a17d704c205cfe72151781dd072ee62b4d",
+  "declared_heap": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+  "scope": "One existing codec harness preparation, four targeted groups; no full codec, child, core, runtime or cohort repetition."
+}
