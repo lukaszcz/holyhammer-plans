@@ -1,0 +1,66 @@
+{
+  "current48_module_evidence": null,
+  "kernel": {
+    "new-hol": {
+      "bytes": null,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "zero.state": {
+      "bytes": null,
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "module_binding_files": 48,
+  "module_declaration": {
+    "sha256": "8febf15258eee429451eff3f19ae7279a2571e52b98028391a55878395485eaf",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/module-declaration.json"
+  },
+  "ordinary_preload_calls": 0,
+  "parent_reference_source": {
+    "sha256": "3cc50871f2057a85895b54703f6ab6b02e93a1fad4174b8775383558dad420b3",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-008/reference.sml"
+  },
+  "qualified_semantics_receipts": {
+    "POSTRUN.json": {
+      "sha256": "a97aa28abf683474a9e2fc96d5c03ed270480c938a6b0fdc53b7209d667ccf91",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/POSTRUN.json"
+    },
+    "RESULT.json": {
+      "sha256": "66d89ffa8227f47f6ecba7df2c83da2284a64b851f849a2b658db2a501f0eb4b",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/RESULT.json"
+    },
+    "SOURCE.json": {
+      "sha256": "d53d7fb59a7db9ea7290107dc58a4644360c22e1dbf2a314bbd134f97c68f2db",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/SOURCE.json"
+    },
+    "semantic-inputs.json": {
+      "sha256": "2b5b99485da105666acc1ac2816bef715c5398618bc4f3628bfa259fe9335f4f",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/semantic-inputs.json"
+    },
+    "source-inputs.json": {
+      "sha256": "cbf44e872df83b2beda314783fd5da84f9e45d4800f61fd1d86191db77737d81",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/source-inputs.json"
+    },
+    "source-overlay.json": {
+      "sha256": "daade18cfa8f8e35b59d8436cd2251b61e409f1e50638fb5d7b9e8b673557bf1",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/source-overlay.json"
+    },
+    "source-style-overlay.json": {
+      "sha256": "b318849fcdd978652f46c6c4b21b2dd2d2ca9c998322c5a8bc85b45647e92f9a",
+      "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/source-style-overlay.json"
+    }
+  },
+  "reference_body_byte_identical": true,
+  "reference_body_change": "Only first loadPath header transports prefix003\u2192004; every remaining byte equals reference008.",
+  "reference_source": {
+    "sha256": "c8c2c9d77caa3bfb98f4b5b1a9625529a70cd14359f59a49e5b7cbf936d10c21",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/reference.sml"
+  },
+  "scope": "Natural reference algorithm unchanged; both roles share pending current SHA core and prefix004. Kernel hashes/bytes and current48 module metadata await actual closure. No reference image or native trial.",
+  "shared_candidate_readback": null,
+  "source_revision": null,
+  "status": "INERT_REFERENCE_METADATA_ONLY_PENDING_CURRENT_BINDING",
+  "reference_header_transport": "First loadPath prefix003\u2192004 only"
+}

@@ -1,0 +1,68 @@
+{
+  "status": "PASS_INERT_HEADER_TRANSPORT_ONLY",
+  "checks": [
+    "reference firstheaderpath only; all remaining bytes equal008",
+    "all3finitependingSOURCE maps pass; activeSOURCE absent",
+    "renderer/schedule byteexact011",
+    "finite19controls have no active003path; remaining uses intentional historical/negative/headerguard"
+  ],
+  "remaining_003_mentions": [
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/PREFIX-TRANSPORT.json",
+      "line": 18,
+      "text": "\"scope\": \"Both roles require actual reviewed prefix004 built from the current SHA core after normal026 integration; no prefix003 or prefix002 runtime reuse. All new runtime/result/review hashes remain zero until actual closure.\","
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/PLAN.txt",
+      "line": 1,
+      "text": "task18-final-candidate-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant. Both roles require the same fresh SHA core/prefix004. Normal026 includes integration plus four public-workflow phases; earlier core023/prefix003 do not certify the changed core."
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/PREPARATION.json",
+      "line": 18,
+      "text": "\"shared_core_scope\": \"Pending current normal026 five-phase core/workflow closure and common prefix004; Native SHA output-compatible repair shared by candidate/reference. Earlier core023 and prefix003 are historical only.\""
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/TRANSPORT.json",
+      "line": 56,
+      "text": "\"reference_body_change\": \"Only first loadPath header transports prefix003\\u2192004; every remaining byte equals reference008.\","
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/TRANSPORT.json",
+      "line": 65,
+      "text": "\"reference_header_transport\": \"First loadPath prefix003\\u2192004 only\""
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/PLAN.txt",
+      "line": 1,
+      "text": "task18-final-reference-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant. Both roles require the same fresh SHA core/prefix004. Normal026 includes integration plus four public-workflow phases; earlier core023/prefix003 do not certify the changed core."
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/PREPARATION.json",
+      "line": 18,
+      "text": "\"shared_core_scope\": \"Pending current normal026 five-phase core/workflow closure and common prefix004; Native SHA output-compatible repair shared by candidate/reference. Earlier core023 and prefix003 are historical only.\""
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-012/finalize-bindings.py.pending",
+      "line": 166,
+      "text": "assert header == old_header.replace(b'task18-coalesced-reader-runtime-003',"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-012/finalize-bindings.py.pending",
+      "line": 176,
+      "text": "reference_header_transport='First loadPath prefix003\u2192004 only',"
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-012/HANDOFF.md",
+      "line": 5,
+      "text": "Pending finalizer has REV=None and normal026closure/review/prefix004 result/review zero hashes. Both roles require the same fresh SHA core through prefix004; normal026 now includes integration plus the four existing workflow phases. Earlier core023/prefix003 remain historical, with no new runtime claim. Candidate/reference/renderer have onlySOURCE.json.pending, never activeSOURCE. After viable final source + actualnormal026PASS/review, fill those exact values/update finite control pins for ONEactivationreview. Then root alone authorizes the binder and exact2serialcandidatephases+onecompletedzeroHOLreadback, reference metadata-only finalizer, render/prepare, actualreadiness review, and a separate full57 grant."
+    },
+    {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-012/HANDOFF.md",
+      "line": 13,
+      "text": "Reference loader follow-up: only reference.sml first loadPath line transports prefix003\u2192004; all remaining reference bytes equal008. Finalizer verifies header transport and byteexact body separately. Evidence formal-012-sha-controls-002 preserves the previous inert preparation."
+    }
+  ],
+  "native_execution": false,
+  "actual_source_revision_bound": false
+}
