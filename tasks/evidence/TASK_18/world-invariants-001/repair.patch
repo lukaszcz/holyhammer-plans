@@ -1,0 +1,147 @@
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 7c85095a36..8798e54bc0 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -3507,6 +3507,13 @@ in first andalso retry andalso hit andalso miss andalso irq andalso
+ 
+ 
+ fun test_world_guard ctx other mode = let
++  fun altered environment generation = let
++    val Context {namespace,namespace_generation,compatibility,schema,
++      names,identities,background_oracles,...}=ctx
++  in Context {environment=environment,generation=generation,
++    namespace=namespace,namespace_generation=namespace_generation,
++    compatibility=compatibility,schema=schema,names=names,
++    identities=identities,background_oracles=background_oracles} end
+   fun capture live namespace = V2World.capture {context=ctx,
+     environment=Context.snapshot (),generation=Context.mutation_serial (),
+     namespace=namespace,live=live}
+@@ -3522,7 +3529,9 @@ in case mode of
+       val Context {compatibility=expected,...}=ctx
+       val Context {compatibility=actual,...}=owned
+       val Context {compatibility=foreign,...}=other
+-    in check (); actual=expected andalso actual<>foreign end
++      val _=hhAuthority.fixture_reset_checks ()
++    in check (); actual=expected andalso actual<>foreign andalso
++       hhAuthority.fixture_checks ()=1 end
+   | 1 => let val prior=Context.snapshot ()
+          in Context.restore prior; denied check end
+   | 2 => let
+@@ -3562,6 +3571,56 @@ in case mode of
+       val result=((check (); false) handle Interrupt => true | _ => false)
+       val _=hhAuthority.fixture_check_probe (fn () => ())
+     in result end
++  | 8 => let
++      val original=Context.snapshot ()
++      val _=Theory.new_constant ("world_invariant_private",
++        type_of(concl(DB.fetch "bool" "TRUTH")))
++      val foreign=Context.snapshot ()
++      val _=Context.restore original
++      val wrong=altered foreign (Context.mutation_serial ())
++      val valid=valOf(V2World.capture {
++        context=altered (Context.snapshot ()) (Context.mutation_serial ()),
++        environment=Context.snapshot (),generation=Context.mutation_serial (),
++        namespace=hhAuthority.capture_namespace_fence (),live=true})
++      val _=V2World.check valid
++      val _=hhAuthority.fixture_reset_checks ()
++      val absent=V2World.capture {context=wrong,environment=Context.snapshot (),
++        generation=Context.mutation_serial (),namespace=NONE,live=true}
++      val result=Exn.capture (fn()=>V2World.capture {context=wrong,
++        environment=Context.snapshot (),generation=Context.mutation_serial (),
++        namespace=hhAuthority.capture_namespace_fence (),live=false}) ()
++    in not(Option.isSome absent) andalso hhAuthority.fixture_checks ()=0
++      andalso (case result of
++        Exn.Exn(CodecFailure(Unauthorized "stale v2 capture"))=>true
++      | _=>false) end
++  | 9 => let
++      val environment=Context.snapshot ()
++      val generation=Context.mutation_serial ()
++      val wrong=altered environment (generation+1)
++      fun make live=V2World.capture {context=wrong,environment=environment,
++        generation=generation,namespace=hhAuthority.capture_namespace_fence (),
++        live=live}
++      val ordinary=valOf(make false)
++      val _=V2World.check ordinary
++      val exact=PolyML.pointerEq(V2World.context ordinary,wrong)
++      val result=Exn.capture make true
++    in exact andalso (case result of
++        Exn.Exn(CodecFailure(Unauthorized "stale v2 capture"))=>true
++      | _=>false) end
++  | 10 => let
++      val snapshot=Context.snapshot ()
++      val serial=Context.mutation_serial ()
++      val _=hhAuthority.fixture_reset_checks ()
++      val _=hhAuthority.fixture_check_probe (fn()=>Context.restore snapshot)
++      val result=Exn.capture check ()
++      val _=hhAuthority.fixture_check_probe (fn()=>())
++    in Context.snapshot_key snapshot=
++         Context.snapshot_key(Context.snapshot ()) andalso
++       Context.mutation_serial ()>serial andalso
++       hhAuthority.fixture_checks ()=1 andalso
++       (case result of
++         Exn.Exn(CodecFailure(Unauthorized "stale v2 capture"))=>true
++       | _=>false) end
+   | _ => false
+ end
+ 
+diff --git a/src/holyhammer/delta-codec-test/selftest.sml b/src/holyhammer/delta-codec-test/selftest.sml
+index 64ee6028ec..47c04646f3 100644
+--- a/src/holyhammer/delta-codec-test/selftest.sml
++++ b/src/holyhammer/delta-codec-test/selftest.sml
+@@ -5465,6 +5465,12 @@ val _=check "world fence: namespace check propagates Interrupt"
+   (world_case 7)
+ val _=check "world fence: shared checks deduplicate; standalone guards remain"
+   (D.test_world_certificates (v2c_context "world certificates") symbol_inner)
++val _=check "world fence: mismatched immutable environment rejects exactly"
++  (world_case 8)
++val _=check "world fence: only live captures require context generation"
++  (world_case 9)
++val _=check "world fence: namespace-time ABA reaches final generation guard"
++  (world_case 10)
+ 
+ val _=check "world fence: pending extension rejects dirty or unavailable"
+   (Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 2918bf9b67..f0d85e250a 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -1665,24 +1665,26 @@ sig
+     namespace:hhAuthority.namespace_fence option}
+ end =
+ struct
+-  datatype t = World of {context:context,environment:Context.t,key:unit ref,
+-    generation:IntInf.int,namespace:hhAuthority.namespace_fence,live:bool}
+-  fun check (World {context=ctx,environment,key,generation,namespace,
+-                   live}) =
+-    if current_context ctx andalso
+-      PolyML.pointerEq(environment,Context.snapshot ()) andalso
+-      PolyML.pointerEq(key,Context.snapshot_key (Context.snapshot ())) andalso
++  datatype t = World of {context:context,environment:Context.t,
++    generation:IntInf.int,namespace:hhAuthority.namespace_fence}
++  fun check (World {environment,generation,namespace,...}) =
++    if PolyML.pointerEq(environment,Context.snapshot ()) andalso
+       generation=Context.mutation_serial () andalso
+-      namespace_generation_matches (SOME namespace) andalso
+-      (not live orelse live_context ctx) andalso
++      hhAuthority.namespace_fence_current namespace andalso
+       PolyML.pointerEq(environment,Context.snapshot ()) andalso
+       generation=Context.mutation_serial () then ()
+     else raise CodecFailure (Unauthorized "stale v2 capture")
+-  fun capture {context,environment,generation,namespace,live} =
++  fun capture {context=ctx as Context {environment=captured,
++        generation=captured_generation,...},environment,generation,
++        namespace,live} =
+     case namespace of NONE => NONE | SOME fence => let
+-      val world = World {context=context,environment=environment,
+-        key=Context.snapshot_key environment,generation=generation,
+-        namespace=fence,live=live}
++      (* These fields cannot change after this opaque constructor. The key
++         is an immutable projection of environment, not another live fence. *)
++      val _ = if PolyML.pointerEq(captured,environment) andalso
++        (not live orelse captured_generation=generation) then ()
++        else raise CodecFailure (Unauthorized "stale v2 capture")
++      val world = World {context=ctx,environment=environment,
++        generation=generation,namespace=fence}
+       val _ = check world
+     in SOME world end
+   fun context (World {context,...}) = context

@@ -1,0 +1,15 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml:13551: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml:13563: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml:17031: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml:17034: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml:14413: error: Value or constructor (map_current_thy) has not been declared in structure Context
+Found near Context.map_current_thy I (Context.snapshot ())
+error in quse /tmp/hh-world-invariants._xqh5ru_/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-world-invariants._xqh5ru_/hhLearnDelta : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
