@@ -1,0 +1,27 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:13670: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:13682: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:17159: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:17162: warning: (before) has infix status but was not preceded by op.
+stream fusion: pure output and bytes exact, actual work reduced ...          OK
+stream fusion: foreign/replaced writer methods keep old path ...             OK
+stream fusion: probes retain full old callback/work/IRQ transcript ...       OK
+FUSION_QUOTA output=0 new=resource:expanded bytes old=resource:expanded bytes held=4256,4256
+FUSION_QUOTA output=1 new=resource:expanded bytes old=resource:expanded bytes held=4256,4256
+FUSION_QUOTA output=7 new=resource:expanded bytes old=resource:expanded bytes held=4256,4256
+FUSION_QUOTA output=100 new=resource:expanded bytes old=resource:expanded bytes held=4256,4256
+FUSION_QUOTA output=3915 new=resource:expanded bytes old=resource:expanded bytes held=15680,15680
+FUSION_QUOTA output=3916 new=ok old=ok held=0,0
+FUSION_QUOTA output=3917 new=ok old=ok held=0,0
+FUSION_QUOTA initial=ok work=371 new=ok old=resource:index work held=0,3392 outputs=true saturation=true later=true
+stream fusion: same quotas and failure classes, safe saturation ...          OK
+FUSION_IRQ kind=1 new=interrupt old=interrupt held=4256,4256
+FUSION_IRQ kind=2 new=interrupt old=interrupt held=4256,4256
+stream fusion: pure-path synchronous/pending IRQ refund and retry ...        OK
+stream fusion: public wire/counts/projection and malformed checks ...        [2CFAILED!
+failed
+

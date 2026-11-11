@@ -1,0 +1,22 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:13667: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:13679: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:17156: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:17159: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:19416: error: Value or constructor (baseline_hits) has not been declared
+Found near ! V.test_fusion_hits - baseline_hits
+/tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml:19498: error: Arguments of andalso must have type bool*bool.
+   Arguments: (hits > 0, FeatureHashSetFixture.malformed false) :
+      bool * string
+   Reason:
+      Can't unify string (*In Basis*) with bool (*In Basis*)
+         (Different type constructors)
+Found near hits > 0 andalso FeatureHashSetFixture.malformed false
+error in quse /tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-delta-codec-test.ITlptrVo/hhLearnDelta : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

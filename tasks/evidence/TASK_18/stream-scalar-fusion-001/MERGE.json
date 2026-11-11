@@ -1,0 +1,16 @@
+{
+  "integration_head": "717e48f591b2ea7b13b1e59efbcab7fc3f582483",
+  "integration_parent": "a79979ac4b115b3eed0d753e7ff293ecf93e369a",
+  "component": "8f43d5fad9446e0139f643aeedba59dc69c5ada4",
+  "D_hunks": "Exact component D patch reverse-check PASS against combined A source; preceding parsed-term-pack changes retained.",
+  "run_sh": "A run.sh minus the ONE stream-fusion injection line equals integration parent byte-for-byte; parsed-term-pack then stream-fusion adjacent.",
+  "three_fixture_blobs": "All three exact reviewed component blobs byte-identical in A.",
+  "sha256": {
+    "src/holyhammer/delta-codec-test/stream-fusion-inject.py": "c99ea30a9a25b15bb725cb0ea2916fac87190a8107409d5971f1c33d0c518212",
+    "src/holyhammer/delta-codec-test/stream-fusion-fixture.sml": "f925cdc03084d9596fb8bc178c3a583af9de798c5559fc2e4017912d87e75412",
+    "src/holyhammer/delta-codec-test/stream-fusion-selftest.sml": "800933209960332f3180b783231d604a63c9c9b3aeb0e134470b4550dec6668f",
+    "src/holyhammer/hhLearnDelta.sml": "8b63e8db4ad83aa960baa17d4040ceaab5e32b69b354b642fd8b336eb692e950",
+    "src/holyhammer/delta-codec-test/run.sh": "5f2095a33c6f2816e2b7c0e45e1af86d1713c4296ca3bb081242f4409958714a"
+  },
+  "owned_cleanup": "20 retained hashes reread; clean owned WT, stage and branch removed; A untouched"
+}
