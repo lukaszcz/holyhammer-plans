@@ -1,0 +1,417 @@
+{
+  "status": "PASS_CANDIDATE_DIAGNOSTIC_SEMANTICS_ONLY_RESIDUAL_PERFORMANCE_GAP",
+  "source_revision": "717e48f591b2ea7b13b1e59efbcab7fc3f582483",
+  "source_sha256": "e0179bffe9e4cc6a75b9e3f98a57c8343c1f84021f89d6f9ee90289ae2071980",
+  "all5phases_exit0": true,
+  "phases": {
+    "metadata": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 46081523695491,
+      "finished_ns": 46082416219971,
+      "max_rss_kib": 89136
+    },
+    "build-state": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 46100676638086,
+      "finished_ns": 46121999751272,
+      "max_rss_kib": 4371744
+    },
+    "export-image": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 46126436578313,
+      "finished_ns": 46127912217938,
+      "max_rss_kib": 309872
+    },
+    "M-diagnostic": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 46134764584201,
+      "finished_ns": 46244065516963,
+      "max_rss_kib": 4682928
+    },
+    "verify": {
+      "returncode": 0,
+      "timed_out": false,
+      "interrupted": false,
+      "oom": false,
+      "started_ns": 46248885413203,
+      "finished_ns": 46251227077176,
+      "max_rss_kib": 1357392
+    }
+  },
+  "semantics": {
+    "diagnostic_only": true,
+    "epoch": "task18-restore-cache-use-018",
+    "log_sha256": "4b46ec64218a6a7b327066051abcca10bc2fdff89979f278f893a5391c627ee5",
+    "oracle_sha256": "a1decd7b51260c7f8ec55db0a6104349ca34ddd2f13a04392dd49e1ac3fbd3c0",
+    "outputs": {},
+    "slot_id": "M-cache-use-018",
+    "source_sha256": "e0179bffe9e4cc6a75b9e3f98a57c8343c1f84021f89d6f9ee90289ae2071980",
+    "valid": true
+  },
+  "candidate": {
+    "raw_bytes": 273234304,
+    "raw_mtime_ns": 1794411946012302650,
+    "head_bytes": 4194304,
+    "head_sha256": "666d7bb7f5b47db49a4d82f89a8305860fdf17ab78ceb58265bd4fb31441f624",
+    "tail_bytes": 32768,
+    "tail_sha256": "fb9829a62d147fac699b8eeb442727198f4be3a3292a907ca14834625a397e46",
+    "first": {
+      "event": "public-first",
+      "epoch": "task18-restore-cache-use-018",
+      "row": "M-cache-use-018",
+      "method": "mesh",
+      "state": "M",
+      "rotation": 0,
+      "n": 128,
+      "goal": "integral/gauge'",
+      "active_expected": 8192,
+      "load_result": "loaded",
+      "setup_seconds": 0.077564,
+      "imports_seconds": 31.885274,
+      "preloaded_seconds": 0.073968,
+      "preloaded_calls": 14,
+      "import_charge_seconds": 2.581305,
+      "import_calls": 286,
+      "preimport_captures": 0,
+      "restore_seconds": 8.55061,
+      "rank_seconds": 0.259028,
+      "post_seconds": 8.81089,
+      "driver_charged_seconds": 11.543727
+    },
+    "cold_clock": {
+      "domain": "linux-clock-monotonic-polyml-foreign-v1",
+      "elapsed_seconds": 40.775276,
+      "excluded_seconds": 29.303969,
+      "ordinary_seconds": 31.685682,
+      "ordinary_begins": 279,
+      "ordinary_ends": 279,
+      "charge_begins": 1989094,
+      "charge_ends": 1989094,
+      "active": 0,
+      "threads_total": 2,
+      "signal_wait_threads": 1,
+      "main_thread": true,
+      "pools_empty": true,
+      "valid": true
+    },
+    "child_clock_net_post_seconds": "11.471307",
+    "complete": {
+      "event": "complete",
+      "epoch": "task18-restore-cache-use-018",
+      "row": "M-cache-use-018",
+      "method": "mesh",
+      "state": "M",
+      "rotation": 0,
+      "n": 128,
+      "warm_calls": 160,
+      "cold_calls": 1,
+      "nb_captures": 1,
+      "final_import_calls": 286,
+      "final_import_seconds": 7.835758
+    },
+    "coarse": [
+      {
+        "phase": "load-bytes",
+        "start_ns": 46166864673000,
+        "finish_ns": 46166993037000,
+        "wall_ns": 128364000,
+        "usr_ns": 17138000,
+        "sys_ns": 9056000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "fresh-capture",
+        "start_ns": 46166993058000,
+        "finish_ns": 46167421356000,
+        "wall_ns": 428298000,
+        "usr_ns": 427071000,
+        "sys_ns": 0,
+        "gc_ns": 0
+      },
+      {
+        "phase": "nb-eligibility",
+        "start_ns": 46167619400000,
+        "finish_ns": 46168011848000,
+        "wall_ns": 392448000,
+        "usr_ns": 540495000,
+        "sys_ns": 22294000,
+        "gc_ns": 196660000
+      },
+      {
+        "phase": "nb-preparation",
+        "start_ns": 46168011864000,
+        "finish_ns": 46168177718000,
+        "wall_ns": 165854000,
+        "usr_ns": 331619000,
+        "sys_ns": 43000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "nb-metadata",
+        "start_ns": 46168179143000,
+        "finish_ns": 46168669816000,
+        "wall_ns": 490673000,
+        "usr_ns": 896413000,
+        "sys_ns": 68000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "parse",
+        "start_ns": 46168721573000,
+        "finish_ns": 46170512091000,
+        "wall_ns": 1790518000,
+        "usr_ns": 1695967000,
+        "sys_ns": 431622000,
+        "gc_ns": 1078851000
+      },
+      {
+        "phase": "layout",
+        "start_ns": 46170512110000,
+        "finish_ns": 46170734891000,
+        "wall_ns": 222781000,
+        "usr_ns": 326567000,
+        "sys_ns": 105112000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "length-preflight",
+        "start_ns": 46170736156000,
+        "finish_ns": 46171169710000,
+        "wall_ns": 433554000,
+        "usr_ns": 659425000,
+        "sys_ns": 202080000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "logical-size",
+        "start_ns": 46171170069000,
+        "finish_ns": 46172054969000,
+        "wall_ns": 884900000,
+        "usr_ns": 1499062000,
+        "sys_ns": 170044000,
+        "gc_ns": 58970000
+      },
+      {
+        "phase": "canonical-ranks",
+        "start_ns": 46172055438000,
+        "finish_ns": 46172610862000,
+        "wall_ns": 555424000,
+        "usr_ns": 751983000,
+        "sys_ns": 282895000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "prepare",
+        "start_ns": 46170512107000,
+        "finish_ns": 46172610880000,
+        "wall_ns": 2098773000,
+        "usr_ns": 3238706000,
+        "sys_ns": 764511000,
+        "gc_ns": 58970000
+      },
+      {
+        "phase": "checked-rows",
+        "start_ns": 46172665915000,
+        "finish_ns": 46174155940000,
+        "wall_ns": 1490025000,
+        "usr_ns": 1380810000,
+        "sys_ns": 107985000,
+        "gc_ns": 206755000
+      },
+      {
+        "phase": "replay-publication",
+        "start_ns": 46174156016000,
+        "finish_ns": 46174990883000,
+        "wall_ns": 834867000,
+        "usr_ns": 834787000,
+        "sys_ns": 5000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "outer-decode",
+        "start_ns": 46168670839000,
+        "finish_ns": 46174991062000,
+        "wall_ns": 6320223000,
+        "usr_ns": 7294266000,
+        "sys_ns": 1316124000,
+        "gc_ns": 1344576000
+      },
+      {
+        "phase": "whole-acquisition",
+        "start_ns": 46167421371000,
+        "finish_ns": 46175009965000,
+        "wall_ns": 7588594000,
+        "usr_ns": 9478032000,
+        "sys_ns": 1339463000,
+        "gc_ns": 1541236000
+      },
+      {
+        "phase": "nb-model-projection",
+        "start_ns": 46175349389000,
+        "finish_ns": 46175388567000,
+        "wall_ns": 39178000,
+        "usr_ns": 145208000,
+        "sys_ns": 793000,
+        "gc_ns": 0
+      },
+      {
+        "phase": "public-restore",
+        "start_ns": 46166864546000,
+        "finish_ns": 46175414790000,
+        "wall_ns": 8550244000,
+        "usr_ns": 10537339000,
+        "sys_ns": 1352608000,
+        "gc_ns": 1541236000
+      }
+    ],
+    "counters": {
+      "symbols_proposed": 178123,
+      "symbols_namespace": 1,
+      "symbols_admitted": 1,
+      "symbols_cleared": 1,
+      "symbols_evicted": 0,
+      "arity_admitted": 1,
+      "arity_hits": 710656,
+      "arity_misses": 5873,
+      "arity_standard_eligible": 716529,
+      "arity_evicted": 0,
+      "scope_admitted": 1,
+      "scope_capacity": 178123,
+      "scope_queries": 425582,
+      "scope_hits": 67964,
+      "scope_misses": 357618,
+      "scope_collisions": 0,
+      "scope_published": 92630,
+      "scope_cap_fallback": 0,
+      "scope_standard_eligible": 16742,
+      "scope_evicted": 0,
+      "symbols_storage_denied": 0,
+      "symbols_registration_denied": 0,
+      "arity_denied": 0,
+      "scope_denied": 0,
+      "scope_logical_nodes_reused": 2974933,
+      "count_logical_numeric_updates": 9886402,
+      "count_hinted_hits": 0,
+      "count_hinted_misses": 0,
+      "count_core_tree": 0,
+      "count_core_buckets": 0,
+      "count_core_fixed": 0,
+      "count_core_uniform": 0,
+      "freq_freeze_flat_rows": 8546,
+      "freq_freeze_flat_cells": 1889054,
+      "freq_freeze_tree_rows": 4,
+      "freq_freeze_tree_cells": 84,
+      "count_direct_uncached": 0,
+      "scope_dense_admitted": 1,
+      "scope_sparse_admitted": 0,
+      "scope_dense_denied": 0,
+      "batch_admitted": 1,
+      "batch_denied": 0,
+      "count_core_batch": 8551,
+      "scope_packed_dense_admitted": 1,
+      "scope_admission_scratch_available": 3577424,
+      "symbols_byte_admitted": 1,
+      "symbols_marks_peak": 10543,
+      "live_symbol_calls": 8192,
+      "live_symbol_charged_nodes": 1952725,
+      "restore_direct_batch_groups": 85828
+    },
+    "reader": {
+      "prepare_before_ns": 68441000,
+      "prepare_after_ns": 7338158000,
+      "prepare_delta_ns": 7269717000,
+      "buffer_before_ns": 46000,
+      "buffer_after_ns": 875000,
+      "buffer_delta_ns": 829000,
+      "hashing_before_ns": 1773000,
+      "hashing_after_ns": 205260000,
+      "hashing_delta_ns": 203487000,
+      "ledger_before_ns": 260000,
+      "ledger_after_ns": 17326000,
+      "ledger_delta_ns": 17066000,
+      "dictionary_before_ns": 198000,
+      "dictionary_after_ns": 11444000,
+      "dictionary_delta_ns": 11246000,
+      "database_before_ns": 1325000,
+      "database_after_ns": 144898000,
+      "database_delta_ns": 143573000,
+      "wrapper_before_ns": 19000,
+      "wrapper_after_ns": 416000,
+      "wrapper_delta_ns": 397000,
+      "bootstrap_before_ns": 6842656413000,
+      "bootstrap_after_ns": 6842656413000,
+      "bootstrap_delta_ns": 0,
+      "before_valid": true,
+      "after_valid": true
+    }
+  },
+  "reference_reuse": {
+    "result": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-cache-use-017/RESULT.json",
+      "bytes": 18077,
+      "sha256": "7992a1c034673a27ded07c25c32d69d3fcf3258fffc262e99bc742e336ce767b"
+    },
+    "actual_review": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/restore-cache-use-017/ACTUAL-REVIEW.md",
+      "bytes": 3708,
+      "sha256": "d506d8ca1d4cc63168cdeb6ec531b7c3b0e00dccbb11d9a36fd265d7bad9d9ba"
+    },
+    "semantics": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-017/SEMANTICS-R.json",
+      "bytes": 466,
+      "sha256": "80b4df27407cb9018e6c53a46a24ccf456d7902c7c35705c4fd4d7fcabae82bf"
+    },
+    "child_clock_net_post_seconds": "9.820258",
+    "temporal_noise": true,
+    "no_reference_process_run": true
+  },
+  "diagnostic_comparison": {
+    "child_clock_ratio": "1.168126845547235113374821721",
+    "reference_times_1_10_seconds": "10.80228380",
+    "excess_seconds": "0.66902320",
+    "saved_preloaded_reader_seconds": 0.073968,
+    "interpretation": "Material improvement over M017 but matched child net remains above retained R017 times1.10 before adding saved preloaded reader time. Feasibility only; driver clock separate."
+  },
+  "all50_counters_equal_M017": true,
+  "reader_aggregate_count": 1,
+  "coarse_span_count": 17,
+  "images": {
+    "hh-role.state": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-018/hh-role.state",
+      "bytes": 36836007,
+      "sha256": "72e23a64c1445eb1dba78edb0fe749a1aacb49e6dfb2611acea7708853e5a636"
+    },
+    "hh-role.exe": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-018/hh-role.exe",
+      "bytes": 139741720,
+      "sha256": "47088194aa86a2a8e0b2bf98a62531a1bfbd829e8e6fdb2dddbddb72f2d6b4f7"
+    }
+  },
+  "raw_identity_reuse": {
+    "sha256": "4b46ec64218a6a7b327066051abcca10bc2fdff89979f278f893a5391c627ee5",
+    "authority": "Original fullraw semantic validator. Reviewer used bounded head/tail, no fullraw reparse/hash."
+  },
+  "retention": {
+    "map": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-restore-cache-use-018/STAGE-PATHMAP.json",
+      "bytes": 15496,
+      "sha256": "25838ba9596e698d970dc05db5a6b2dc8aac578ce52e5bf483d2138824bd5e21"
+    },
+    "retained_source_metadata_preimages": 46,
+    "owned_tmp_removed": "/tmp/task18-restore-cache-use-018",
+    "sole_raw_images": "Remain once in E; reference raw/corpus remain once in E017"
+  },
+  "scope": "One candidate diagnostic; no fullwarm reparse, reference rerun, public-workflow or formal57/performance acceptance."
+}
