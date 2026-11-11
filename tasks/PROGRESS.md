@@ -17,11 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): measured source `529b914593`;
-  M014 passes165events/160rankings/fullM. LIVE8192 calls/1952725 chargednodes;
-  Dense178123 retains caches without eviction. Restore8.889s/driver13.629s
-  still insufficient. NB eligibility/preparation/metadata=.169/.363/.490s;
-  warm transfer/HolSmt p9541.548/40.882ms diagnostic only. Components53+7 pass.
+- TASK_18 — unblocked (in progress): measured source `41a3dc09e2`;
+  M015 passes165events/160rankings/fullM, restore8.807s/driver13.507s still
+  insufficient. Memo121683hits/11443fetches leaves metadata.488s vs.490s;
+  measured rejection/pruning is authorized. Layout5/metadata57 components pass.
+  Warm transfer/HolSmt p9532.763/52.732ms are diagnostic only.
   Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
@@ -35,7 +35,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: use measured M014 metadata/canonical costs for bounded reviewed repairs,
+TASK18: prune measured-rejected M015 memo; use remaining canonical/Batch costs
+for bounded reviewed repairs,
 then final affected workflow and all512latency/66reference/semantic gates.
 No unchanged cohort retry or causal GC claim. Commit/update progress and STOP
 before TASK19.
