@@ -1,6 +1,6 @@
 # TASK18 current acceptance map — OPEN
 
-Integration source: `c424adaa3ade058985f76a3e50aef476c37f3757`.
+Integration source: `717e48f591b2ea7b13b1e59efbcab7fc3f582483`.
 This maps the six TASK18 criteria to retained evidence and the remaining
 current-source closure. It is not an acceptance report or final certification.
 Historical unavailable material need not be recovered. Existing failures stay
@@ -61,9 +61,9 @@ preserved and every fresh-reference threshold/coverage rule remains unchanged.
    reference with all57 semantic validators passing. Its42 latency failures
    remain failures; [the independent audit](../engineering-57-001/RESULT-REVIEW011.md)
    retains all578 decisions. M016 on older `b65fcfe5bb` is insufficient at
-   driver13.449726s. Paired M017's seven processes and semantics pass, but
-   matched child-clock net M13.084266s/R9.820258s leaves a gap;
-   M driver13.17586s is separate diagnostic evidence;
+   driver13.449726s. M018's five candidate processes and full semantics pass, but
+   child-clock net M11.471307s versus retained R0179.820258s leaves a gap
+   before saved.073968s reader work; M driver11.543727s is separate evidence;
    neither that diagnostic nor isolated SHA timing is gate credit.
    **Pending:** final frozen epoch012
    must pass **512/512 latency,66/66 reference and all semantics**, with the

@@ -17,11 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): source `c424adaa3a`; reviewed composed
-  kernel/library+HH functional coverage passes, original failed exits retained.
-  Public workflow/recovery-runtime closure pending. Paired M017 semantics pass;
-  matched child clocks M13.084266s/R9.820258s still leave a performance gap.
-  Formal011 remains FAIL470/512 latency+66/66 reference/all57 semantics.
+- TASK_18 — unblocked (in progress): source `717e48f591`; reviewed composed
+  kernel/library+HH functional coverage and two new focused codec repairs pass.
+  M018 full semantics pass; child clock11.471307s vs retained reference9.820258s
+  still exceeds the ceiling. Further restore optimization is in progress.
+  Public workflow/final runtime/full gate remain pending; formal011 FAIL470/512.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -34,8 +34,8 @@
 
 ## 2. Next unblocked task
 
-TASK18: close normal026 recovery/public workflow, resolve the measured gap,
-then require all512 latency/66 reference/semantic checks in the new full gate.
+TASK18: resolve the remaining measured restore gap, close normal026 public
+workflow, then require all512 latency/66 reference/semantic checks in the full gate.
 Commit/update progress only after acceptance; STOP before TASK19.
 
 ## 3. Completion log

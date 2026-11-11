@@ -5,7 +5,7 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 is open on integration source `c424adaa3a`.
+Current execution: TASK18 is open on integration source `717e48f591`.
 Reviewed dependency-index57, native SHA known-answer/differential and feature-
 hash4 repairs are integrated. The mandatory fresh-process training-view split
 preserves every original assertion. Their owned worktrees/stages are removed.
@@ -21,9 +21,13 @@ bindings remain pending. Prefix004 passed4/4 phases and5 clock checks/review.
 See the
 [current acceptance map](evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
 
-Paired M017's seven processes and semantics pass; matched child-clock net
-M13.084266s/R9.820258s leaves a gap. M driver13.17586s is a separate diagnostic,
-not gate credit. M016 remains older source-scoped history.
+M018's five candidate processes and original165/160/fullM validator pass.
+Reviewed parsed-term packing and owned-stream scalar fusion are integrated;
+all five and six focused groups pass and their owned worktrees are removed.
+Child-clock net M11.471307s versus retained unchanged R0179.820258s still
+leaves a gap, before the saved.073968s reader charge. Driver11.543727s is
+separate diagnostic evidence. No formal credit is claimed. See the
+[M018 actual review](evidence/TASK_18/restore-cache-use-018/ACTUAL-REVIEW.md).
 
 Latest full57 epoch011 remains a valid performance FAILURE on `a1a2cfe939`:
 470/512 latency and66/66 reference checks pass, with all57 semantic validators

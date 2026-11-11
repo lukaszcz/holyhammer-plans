@@ -1,9 +1,11 @@
 # TASK18 current status: IN PROGRESS
 
-Current integration source is `c424adaa3a`: reviewed bulk dependency indexes
+Current integration source is `717e48f591`: reviewed bulk dependency indexes
 `9f7495a17d` (57 checks), native SHA-256 `cec10aa9e2` (known-answer and
 differential checks), fixed-Int feature hash sets `ab48db9b27` (4 groups),
-and the mandatory fresh-process training-view fixture split `c424adaa3a`.
+the mandatory fresh-process training-view fixture split `c424adaa3a`,
+parsed-term packing `a79979ac4b` (5 groups), and owned stream scalar fusion
+`717e48f591` (6 groups).
 Their owned worktrees/stages are removed after retained readbacks. See the
 [six-criterion acceptance map](ACCEPTANCE-CURRENT.md).
 
@@ -26,11 +28,13 @@ reference bindings still need closure. Prefix004 already passed4/4 phases and
 once. Normal025's REPL28 (including real E) and restart33 remain earlier
 source-scoped evidence.
 
-Paired M017's seven processes and semantic validators pass on the new runtime.
-Matched child-clock net times M13.084266s/R9.820258s still leave a performance
-gap; M driver13.17586s is a separate diagnostic, not gate credit.
-Older M016 driver13.450s remains scoped to `b65fcfe5bb` and its retained audit.
-Full57 epoch012 has not launched or passed.
+M018's five candidate phases and original165/160/fullM validator pass.
+[Independent actual review](../restore-cache-use-018/ACTUAL-REVIEW.md) confirms
+child-clock net11.471307s versus retained unchanged R0179.820258s, still above
+the ceiling before saved.073968s reader work. Driver11.543727s is separate.
+All50 structural counters match M017. Older measurements remain source-scoped.
+Further bounded restore optimization is in progress; full57 epoch012 has not
+launched or passed.
 
 Latest complete full57 epoch011 stays validFAIL470/512 latency+66/66 reference,
 with all57 semantic validators passing. Its42 failures and all578 decisions

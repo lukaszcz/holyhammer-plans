@@ -1,8 +1,9 @@
 # TASK18 — current implementation in progress
 
-Current integration source is `c424adaa3a`: reviewed dependency-index57,
+Current integration source is `717e48f591`: reviewed dependency-index57,
 native SHA known-answer/differential, feature-hash4 and mandatory fresh-process
-training-view split. Their owned worktrees/stages are removed after retention.
+training-view split, parsed-term packing5 and owned-stream fusion6. Their
+owned worktrees/stages are removed after retention.
 See the [acceptance map](../evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
 
 Affected kernel/library+HH functional coverage has a reviewed composed PASS:
@@ -15,8 +16,11 @@ retains the exact source/runtime/coverage limits.
 
 Normal026 recovery/public workflow28/restart33 and final candidate/reference
 bindings remain pending. Prefix004 passed4/4 phases and5 clock checks/review.
-Paired M017's seven processes/semantics pass, but matched child-clock net
-M13.084266s/R9.820258s leaves a gap. M driver13.17586s is a separate diagnostic.
+M018's five candidate phases/fullM semantics pass, but child-clock net
+11.471307s versus retained R0179.820258s leaves a gap before the saved.073968s
+reader charge. Driver11.543727s is a separate diagnostic; see its
+[actual review](../evidence/TASK_18/restore-cache-use-018/ACTUAL-REVIEW.md).
+Further restore optimization is in progress.
 Full57 epoch012 has not launched or passed; complete epoch011 remains validFAIL
 470/512 latency+66/66 reference/all57 semantics. See the
 [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
