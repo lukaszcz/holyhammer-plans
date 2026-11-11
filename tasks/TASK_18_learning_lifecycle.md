@@ -1,11 +1,17 @@
 # TASK_18 — Integrate minimal restore, learning controls, and restart
 
+User requested a **partial commit and stop**. TASK18 remains open; the
+[checkpoint](evidence/TASK_18/partial-checkpoint-001/CHECKPOINT.md) records the main source correspondence, scoped tests,
+remaining work and excluded unfinished optimization. Last measured M018 is
+source717e48f591; current45250 also includes reviewed control-length bounds5,
+whose realistic timing remains unmeasured. No Task19 work is authorized.
+
 **Current status:** completion, unblocking and measurements quoted below are
 historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 is open on integration source `717e48f591`.
+Current execution: TASK18 is open on integration source `45250d08c6`.
 Reviewed dependency-index57, native SHA known-answer/differential and feature-
 hash4 repairs are integrated. The mandatory fresh-process training-view split
 preserves every original assertion. Their owned worktrees/stages are removed.
@@ -36,7 +42,8 @@ The [independent audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md)
 retains that outcome. Every512 latency and66 reference decision plus complete
 semantic coverage must pass for the new source. No unchanged retry, weaker
 threshold or historical acceptance substitutes for that result.
-User scope: finish TASK18, commit/update progress, STOP before TASK19.
+Original scope was finish TASK18; latest instruction explicitly authorizes
+this partial checkpoint and stop. Completion still requires all criteria.
 
 Milestone: M4. Depends on: TASK_17.
 

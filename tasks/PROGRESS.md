@@ -17,11 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): source `717e48f591`; reviewed composed
-  kernel/library+HH functional coverage and two new focused codec repairs pass.
-  M018 full semantics pass; child clock11.471307s vs retained reference9.820258s
-  still exceeds the ceiling. Further restore optimization is in progress.
-  Public workflow/final runtime/full gate remain pending; formal011 FAIL470/512.
+- TASK_18 — unblocked (in progress): user-requested partial checkpoint,
+  source `45250d08c6`; main partial commit `ceb76066e1`.
+  Reviewed focused repairs pass. Last measured M018 on `717e48f591` passes
+  semantics but11.471307s vs reference9.820258s leaves a performance gap.
+  Public workflow/runtime/full gate pending; formal011 FAIL470/512. Stopped.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -34,9 +34,9 @@
 
 ## 2. Next unblocked task
 
-TASK18: resolve the remaining measured restore gap, close normal026 public
-workflow, then require all512 latency/66 reference/semantic checks in the full gate.
-Commit/update progress only after acceptance; STOP before TASK19.
+Resume TASK18 only on request: resolve the restore gap, close the final public
+workflow/runtime and all512/66/semantic gates. Partial checkpoint is not done;
+see evidence/TASK_18/partial-checkpoint-001/CHECKPOINT.md. Do not start TASK19.
 
 ## 3. Completion log
 

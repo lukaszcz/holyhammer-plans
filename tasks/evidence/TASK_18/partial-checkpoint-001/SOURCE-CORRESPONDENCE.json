@@ -1,0 +1,988 @@
+{
+  "status": "PREPARED_PARTIAL_CHECKPOINT_NOT_TASK_ACCEPTANCE",
+  "old_main": "d64f90b20c689d0886dda98b36bb05b12bbc2763",
+  "reviewed_integration": "45250d08c6c06a40e3e3cfe998e046ce3721a40c",
+  "source_tree": "e0c091480c9ba3ee28b24b8dd576c15545f84f37",
+  "files": [
+    {
+      "path": "src/0/Holmakefile",
+      "before": "100644 blob cb7971c9cb5b22afb406484c6e1bba6ea1535e2c\tsrc/0/Holmakefile",
+      "after": "100644 blob ffb7689caac6cfde210a0a0074f9d3eeaf03639a\tsrc/0/Holmakefile"
+    },
+    {
+      "path": "src/0/Subst.sig",
+      "before": "100644 blob 17ee0f219fccf02c8800a8ebe4a5a3ef3c273832\tsrc/0/Subst.sig",
+      "after": "100644 blob 028fb15b12cc9d922cc8a367a536bd42c4c0dc35\tsrc/0/Subst.sig"
+    },
+    {
+      "path": "src/0/Subst.sml",
+      "before": "100644 blob 869eaa966c178575c155404d44811c5127c7c1d8\tsrc/0/Subst.sml",
+      "after": "100644 blob 23969b0b7b85b00daae42eeb93b3d86b4ac9603d\tsrc/0/Subst.sml"
+    },
+    {
+      "path": "src/0/Term.sml",
+      "before": "100644 blob b3f132be7caabf23fdc8a3929e414aaa5ea5e9d5\tsrc/0/Term.sml",
+      "after": "100644 blob 6f87ed435fb7cfd51e65f3a814e32716b8247bcc\tsrc/0/Term.sml"
+    },
+    {
+      "path": "src/0/selftest.sml",
+      "before": "",
+      "after": "100644 blob 32aa3e332183b60e6b10a8d818ce6bfbf78a7df5\tsrc/0/selftest.sml"
+    },
+    {
+      "path": "src/AI/aiLib.sml",
+      "before": "100644 blob 29e3a37250a384840e7d944cc79ec0ed1ca8303d\tsrc/AI/aiLib.sml",
+      "after": "100644 blob 7fd71f02cbb210dede2ad2077276c6bc2b1ceeb5\tsrc/AI/aiLib.sml"
+    },
+    {
+      "path": "src/AI/machine_learning/feature-cutoff-test/Holmakefile",
+      "before": "",
+      "after": "100644 blob e6ee313f5cd303c4948748927d8d506fd14c9473\tsrc/AI/machine_learning/feature-cutoff-test/Holmakefile"
+    },
+    {
+      "path": "src/AI/machine_learning/feature-cutoff-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob c1be8cda342a250cfe89f1dead2bc6d34b154bdc\tsrc/AI/machine_learning/feature-cutoff-test/selftest.sml"
+    },
+    {
+      "path": "src/AI/machine_learning/feature-snapshot-selftest.sml",
+      "before": "100644 blob 4c4088f4fb4a4d0912611726282e12f41718a94a\tsrc/AI/machine_learning/feature-snapshot-selftest.sml",
+      "after": "100644 blob 5e7d001f1f586fc7d18df89b0bbaa004a90c4e14\tsrc/AI/machine_learning/feature-snapshot-selftest.sml"
+    },
+    {
+      "path": "src/AI/machine_learning/mlFeature.sig",
+      "before": "100644 blob 0af80520e5a456374312329b85762f7f396144f6\tsrc/AI/machine_learning/mlFeature.sig",
+      "after": "100644 blob ab0e8c0719b596d77cbd2e09216f92689e595761\tsrc/AI/machine_learning/mlFeature.sig"
+    },
+    {
+      "path": "src/AI/machine_learning/mlFeature.sml",
+      "before": "100644 blob 712ee3f475e65d0fc5a2e2c0f857e19fb4f30af3\tsrc/AI/machine_learning/mlFeature.sml",
+      "after": "100644 blob ef4e31e5a74290f163951b7c3d5a26eecf95470a\tsrc/AI/machine_learning/mlFeature.sml"
+    },
+    {
+      "path": "src/AI/machine_learning/mlThmData.sig",
+      "before": "100644 blob 96c458223d2dc9661684eecd5b6e3cdd4b605b76\tsrc/AI/machine_learning/mlThmData.sig",
+      "after": "100644 blob 65e8ef15f7ee0c35586fb1dccd335e32b51cdc90\tsrc/AI/machine_learning/mlThmData.sig"
+    },
+    {
+      "path": "src/AI/machine_learning/mlThmData.sml",
+      "before": "100644 blob bea1266bf038249e5c02279c31f247fc7572ba5b\tsrc/AI/machine_learning/mlThmData.sml",
+      "after": "100644 blob 432fb86bc03cfc247995abe16dacd5040ef4d2e7\tsrc/AI/machine_learning/mlThmData.sml"
+    },
+    {
+      "path": "src/AI/machine_learning/selftest.sml",
+      "before": "100644 blob f3d0e91928adcf2d4e2eb72700f08b61eea50078\tsrc/AI/machine_learning/selftest.sml",
+      "after": "100644 blob 238b1ce35b26f2fa18884714d504629480323350\tsrc/AI/machine_learning/selftest.sml"
+    },
+    {
+      "path": "src/AI/sml_inspection/smlRedirect.sml",
+      "before": "100644 blob 25bbcafcf58884a3e2e32d13d8afd99149b5b2c4\tsrc/AI/sml_inspection/smlRedirect.sml",
+      "after": "100644 blob b35b14abd4d9b351a9432e8646b14bc491066bbb\tsrc/AI/sml_inspection/smlRedirect.sml"
+    },
+    {
+      "path": "src/experimental-kernel/Holmakefile",
+      "before": "100644 blob 316976d8b00f6755265f7ad70beffebf07fad27a\tsrc/experimental-kernel/Holmakefile",
+      "after": "100644 blob c4829b4672c2c16bc0c2ba6d18934f18978c88b2\tsrc/experimental-kernel/Holmakefile"
+    },
+    {
+      "path": "src/experimental-kernel/Term.sml",
+      "before": "100644 blob 89070542053ac6ea17ab86b1f6a244728b2b59e2\tsrc/experimental-kernel/Term.sml",
+      "after": "100644 blob 71a0281985965190531434cfee409a3db75c19ca\tsrc/experimental-kernel/Term.sml"
+    },
+    {
+      "path": "src/experimental-kernel/selftest.sml",
+      "before": "",
+      "after": "100644 blob 7cc4a046040d1479de244a8cd370164af00e9b55\tsrc/experimental-kernel/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/CLAUDE.md",
+      "before": "100644 blob 051a0cf4b0ebbccee4c56f9d5153edf857256041\tsrc/holyhammer/CLAUDE.md",
+      "after": "100644 blob b6c58b3eb14fcafb6b230de66d802a9a2f3bc72b\tsrc/holyhammer/CLAUDE.md"
+    },
+    {
+      "path": "src/holyhammer/Holmakefile",
+      "before": "100644 blob 5f7d3b42fc0a50d656c4cc15559dabcb158f43af\tsrc/holyhammer/Holmakefile",
+      "after": "100644 blob 106f54d1e168e69c57c19bd5e7c5b08de562d8ba\tsrc/holyhammer/Holmakefile"
+    },
+    {
+      "path": "src/holyhammer/README",
+      "before": "100644 blob 25067abcf2366a402120a56b64a17e05e6732174\tsrc/holyhammer/README",
+      "after": "100644 blob ae740bdbcab20e9e3613e51c757103141b6ca91e\tsrc/holyhammer/README"
+    },
+    {
+      "path": "src/holyhammer/README-nb.md",
+      "before": "100644 blob 103b76b9e769784f246f11c545b235bc47b58386\tsrc/holyhammer/README-nb.md",
+      "after": "100644 blob 7251b2b1e92e641a91640b0851e60716fb93c379\tsrc/holyhammer/README-nb.md"
+    },
+    {
+      "path": "src/holyhammer/README-observations.md",
+      "before": "100644 blob e36ba0fd59b97547c80226704c38aad69da403b2\tsrc/holyhammer/README-observations.md",
+      "after": "100644 blob 373726ccb24431f0c9a40c7bf839c725af12a9ae\tsrc/holyhammer/README-observations.md"
+    },
+    {
+      "path": "src/holyhammer/README-persistence-design.md",
+      "before": "100644 blob c58d5cfb6f851cb58b2382d334a9ad366d3478f8\tsrc/holyhammer/README-persistence-design.md",
+      "after": "100644 blob bc3763d1b8c40fc5fbcfd662058ffb7561ea6580\tsrc/holyhammer/README-persistence-design.md"
+    },
+    {
+      "path": "src/holyhammer/authority-namespace-test/Holmakefile",
+      "before": "",
+      "after": "100644 blob 708b8d88b057f260845ac3c4d268e05cd7a05ef3\tsrc/holyhammer/authority-namespace-test/Holmakefile"
+    },
+    {
+      "path": "src/holyhammer/authority-namespace-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob 419629a2557ff22f0ac67fb143c5821986786802\tsrc/holyhammer/authority-namespace-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/authority-replay-selftest.sml",
+      "before": "100644 blob f055e85038ef624086df5877f1bc647f72aa330f\tsrc/holyhammer/authority-replay-selftest.sml",
+      "after": "100644 blob 344bfd28a2f08e2aab801dd782710b5a2fd96b53\tsrc/holyhammer/authority-replay-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/captured-setup-test/reference/README.txt",
+      "before": "",
+      "after": "100644 blob efcd65165c9db863411359b263ae1e1798848599\tsrc/holyhammer/captured-setup-test/reference/README.txt"
+    },
+    {
+      "path": "src/holyhammer/captured-setup-test/reference/hhNBData.sml",
+      "before": "",
+      "after": "100644 blob b7b8bd1ceceade751f790b37e10b59a36c1fd694\tsrc/holyhammer/captured-setup-test/reference/hhNBData.sml"
+    },
+    {
+      "path": "src/holyhammer/captured-setup-test/run.sh",
+      "before": "",
+      "after": "100644 blob 46d262f4f9d8f3b95779d38d0c8f92f3dab96963\tsrc/holyhammer/captured-setup-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/captured-setup-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob baf25d015f8d2727bfd6cb626db1d1b99b02a114\tsrc/holyhammer/captured-setup-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/coalesced-cursor-selftest.sml",
+      "before": "",
+      "after": "100644 blob b562bcf3d4561dae6e1b24754904853262c344ea\tsrc/holyhammer/coalesced-cursor-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/coalesced-observer-failure-selftest.sml",
+      "before": "",
+      "after": "100644 blob ba96555c39b08f01a957d1ae14899f9a2c215c83\tsrc/holyhammer/coalesced-observer-failure-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/arity-proof-fixture.sml",
+      "before": "",
+      "after": "100644 blob ea438e36c0890d16a2bd4590e22fcbf302e5d26d\tsrc/holyhammer/delta-codec-test/arity-proof-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/arity-proof-inject.py",
+      "before": "",
+      "after": "100644 blob 6fff76c14d06eb8b49eb4662efe0f1485323128f\tsrc/holyhammer/delta-codec-test/arity-proof-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/balanced-scope-fixture.sml",
+      "before": "",
+      "after": "100644 blob 874e813f29fd7bc1f320c83a5973bcd8181ea26c\tsrc/holyhammer/delta-codec-test/balanced-scope-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/balanced-scope-inject.py",
+      "before": "",
+      "after": "100644 blob 6508c4be2b0801b74250aca139a3b70db65c2d2a\tsrc/holyhammer/delta-codec-test/balanced-scope-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/checked-identity-inject.py",
+      "before": "",
+      "after": "100644 blob cd27b9ace98ba34561e39758d8de2f240ab5d840\tsrc/holyhammer/delta-codec-test/checked-identity-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/compact-observation-fixture.sml",
+      "before": "",
+      "after": "100644 blob 552907f5aa502bc4651d40e0fb840c381326cbab\tsrc/holyhammer/delta-codec-test/compact-observation-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/compact-observation-inject.py",
+      "before": "",
+      "after": "100644 blob aebd5fbe70f9ed9f80a4128004b3ed57b71b11dc\tsrc/holyhammer/delta-codec-test/compact-observation-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/compact-scope-fixture.sml",
+      "before": "",
+      "after": "100644 blob 7576764735d256b64e0574f8ecb422340286235f\tsrc/holyhammer/delta-codec-test/compact-scope-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/compact-scope-inject.py",
+      "before": "",
+      "after": "100644 blob 8a8c85b32c4616b9cca202e2a7069a742ae86b69\tsrc/holyhammer/delta-codec-test/compact-scope-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-fixture.sml",
+      "before": "",
+      "after": "100644 blob 0a5f55e6ec6b68434b3d132b65d0863f832037eb\tsrc/holyhammer/delta-codec-test/control-length-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-inject.py",
+      "before": "",
+      "after": "100644 blob ea7a403d1997d661386a0c8c70e4a8107a948cca\tsrc/holyhammer/delta-codec-test/control-length-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/control-length-selftest.sml",
+      "before": "",
+      "after": "100644 blob 86b294f763bf5ca44b91564c4bd8c1a746ab6e96\tsrc/holyhammer/delta-codec-test/control-length-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/count-batch-fixture.sml",
+      "before": "",
+      "after": "100644 blob 410723d465f803f3a4c0bdb5aef37eacb8c246e1\tsrc/holyhammer/delta-codec-test/count-batch-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/count-batch-inject.py",
+      "before": "",
+      "after": "100644 blob f22ef35ee8310a65b7a398e17937347f3b4d131b\tsrc/holyhammer/delta-codec-test/count-batch-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/count-batch-selftest.sml",
+      "before": "",
+      "after": "100644 blob c9e2ecb610d3d8ba392e812dac5dd0cfed1fd5f8\tsrc/holyhammer/delta-codec-test/count-batch-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/count-frequency-fixture.sml",
+      "before": "",
+      "after": "100644 blob 924aa7c99ade9c4d3edf3c7f3f1d8ca0cb4d600f\tsrc/holyhammer/delta-codec-test/count-frequency-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/count-frequency-inject.py",
+      "before": "",
+      "after": "100644 blob 90df9dcc7345243ace3acee2aad1e694e14ab19a\tsrc/holyhammer/delta-codec-test/count-frequency-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/crc-restart-selftest.sml",
+      "before": "",
+      "after": "100644 blob 2dcc4627fd49827d1bcbf72de70b03c0556dcacf\tsrc/holyhammer/delta-codec-test/crc-restart-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/crc-save-selftest.sml",
+      "before": "",
+      "after": "100644 blob 242f177c0fedcda963a844aa9f95bc95339d205b\tsrc/holyhammer/delta-codec-test/crc-save-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/dense-scope-fixture.sml",
+      "before": "",
+      "after": "100644 blob a78673f0cc2747721f22ce7ebd5e488e71f46d79\tsrc/holyhammer/delta-codec-test/dense-scope-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/dense-scope-inject.py",
+      "before": "",
+      "after": "100644 blob 1435f351f10a3fa02b31fe9dd6f84ba3571d5ffb\tsrc/holyhammer/delta-codec-test/dense-scope-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/feature-hash-set-fixture.sml",
+      "before": "",
+      "after": "100644 blob 5a29b72dd34a16f069e401efb4667d580342d749\tsrc/holyhammer/delta-codec-test/feature-hash-set-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/feature-hash-set-inject.py",
+      "before": "",
+      "after": "100644 blob 2ca148d084ca420f4e767b16cd87a4ece44e5c96\tsrc/holyhammer/delta-codec-test/feature-hash-set-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/feature-hash-set-selftest.sml",
+      "before": "",
+      "after": "100644 blob aa1c63b95f8452c6295ae080fbf8b44f32d8ac03\tsrc/holyhammer/delta-codec-test/feature-hash-set-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/graph-nodes-fixture.sml",
+      "before": "",
+      "after": "100644 blob aa8114a0c1e07844198d4bba8cc8c413959875ef\tsrc/holyhammer/delta-codec-test/graph-nodes-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/graph-nodes-inject.py",
+      "before": "",
+      "after": "100644 blob f2525b4305116c02ee025ccc19dfcab711625afb\tsrc/holyhammer/delta-codec-test/graph-nodes-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/hhAuthority.sig",
+      "before": "100644 blob 163026125eceaf23b73490117c7c4ca89a704337\tsrc/holyhammer/delta-codec-test/hhAuthority.sig",
+      "after": "100644 blob eeb1854e2a08a927bbb21a7dfc7f01f08ae0b9ad\tsrc/holyhammer/delta-codec-test/hhAuthority.sig"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/hhAuthority.sml",
+      "before": "100644 blob 9eee2e3290eade175aa59e5604218be4dbaa6986\tsrc/holyhammer/delta-codec-test/hhAuthority.sml",
+      "after": "100644 blob e98b6ab0e4a6399e7cbc0b5e0de687053b5ce8bf\tsrc/holyhammer/delta-codec-test/hhAuthority.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/joint-scope-fixture.sml",
+      "before": "",
+      "after": "100644 blob 43ec5900749d693d2d8c7ff34c3cd0068d6b3949\tsrc/holyhammer/delta-codec-test/joint-scope-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/joint-scope-inject.py",
+      "before": "",
+      "after": "100644 blob 282301e022e76112fba728c07f1970f47763e5ac\tsrc/holyhammer/delta-codec-test/joint-scope-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/layout-visits-fixture.sml",
+      "before": "",
+      "after": "100644 blob 592ec0118c6053b5ba46f877d195b128b2d1b6e2\tsrc/holyhammer/delta-codec-test/layout-visits-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/layout-visits-inject.py",
+      "before": "",
+      "after": "100644 blob e0eb9b94d28e798b8ca7443be74b1ae259f4fbd6\tsrc/holyhammer/delta-codec-test/layout-visits-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/layout-visits-selftest.sml",
+      "before": "",
+      "after": "100644 blob 9fbe2e1e4d4ed7e693a85a5ddcaaa7cc13bc3918\tsrc/holyhammer/delta-codec-test/layout-visits-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/legacy-goal.sml",
+      "before": "",
+      "after": "100644 blob 1f2ad4ee3e266372cf74311d8abdf062e1c9e075\tsrc/holyhammer/delta-codec-test/legacy-goal.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/length-inject.py",
+      "before": "",
+      "after": "100644 blob 103a083eb37faa65d4f384419af5d08a8f69a75b\tsrc/holyhammer/delta-codec-test/length-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/live-symbol-fixture.sml",
+      "before": "",
+      "after": "100644 blob 0a6fadfe6281e9bb1c226ab05f4648c052b2d871\tsrc/holyhammer/delta-codec-test/live-symbol-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/live-symbol-inject.py",
+      "before": "",
+      "after": "100644 blob 023ffd96a1682e5d38bb11e37bbdd2a1cb26bbd5\tsrc/holyhammer/delta-codec-test/live-symbol-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/live-symbol-selftest.sml",
+      "before": "",
+      "after": "100644 blob a3a72b5d2f5f29baa87b5ee646510eafa16f1179\tsrc/holyhammer/delta-codec-test/live-symbol-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/logical-controls-fixture.sml",
+      "before": "",
+      "after": "100644 blob c2a7f153cd12076d51d4d48aefbfdb024863a8c8\tsrc/holyhammer/delta-codec-test/logical-controls-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/logical-controls-inject.py",
+      "before": "",
+      "after": "100644 blob c70afefc392ed8e10abb93c07f8f7f39a07203d0\tsrc/holyhammer/delta-codec-test/logical-controls-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/nohint-fixture.sml",
+      "before": "",
+      "after": "100644 blob 51f7c330665cb4ee8d9573d8b1bbae3d31b7f1ee\tsrc/holyhammer/delta-codec-test/nohint-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/nohint-inject.py",
+      "before": "",
+      "after": "100644 blob 0bfb873d909a5da7e8681266c76d006e364873e5\tsrc/holyhammer/delta-codec-test/nohint-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/nohint-original.sml",
+      "before": "",
+      "after": "100644 blob 7aa9da61c8a5d62dc5524b5665f813789a048fbf\tsrc/holyhammer/delta-codec-test/nohint-original.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/owned-step-fixture.sml",
+      "before": "",
+      "after": "100644 blob 8e38480febf68ec5b1815c52ab9bd58131f15ada\tsrc/holyhammer/delta-codec-test/owned-step-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/owned-step-inject.py",
+      "before": "",
+      "after": "100644 blob caeae7426a8a2643f6bfb5169556782e3b18d73e\tsrc/holyhammer/delta-codec-test/owned-step-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/owned-step-selftest.sml",
+      "before": "",
+      "after": "100644 blob ca57fdfcc0ab749ed6d3d7ac45ba51d8b567f10e\tsrc/holyhammer/delta-codec-test/owned-step-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/packed-dense-fixture.sml",
+      "before": "",
+      "after": "100644 blob b1bb39dd77e208f1cc96c61026707e78b8098914\tsrc/holyhammer/delta-codec-test/packed-dense-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/packed-dense-inject.py",
+      "before": "",
+      "after": "100644 blob caa83809bd2909563b5d2067abc3c2856ae79127\tsrc/holyhammer/delta-codec-test/packed-dense-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/parsed-term-pack-fixture.sml",
+      "before": "",
+      "after": "100644 blob 698206ee76ee1e14d4000e1b3462066cb2a1ebc3\tsrc/holyhammer/delta-codec-test/parsed-term-pack-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/parsed-term-pack-inject.py",
+      "before": "",
+      "after": "100644 blob b8a4d2f82f3d79b146ee9009be83e3b397995dec\tsrc/holyhammer/delta-codec-test/parsed-term-pack-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/parsed-term-pack-selftest.sml",
+      "before": "",
+      "after": "100644 blob 863333cd21ce8dc33300358a26f6da264fc18c0f\tsrc/holyhammer/delta-codec-test/parsed-term-pack-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/README.txt",
+      "before": "",
+      "after": "100644 blob 673a428fa854838d3cc69b44b887845881a22dec\tsrc/holyhammer/delta-codec-test/reference/README.txt"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/check-layout-529.sml",
+      "before": "",
+      "after": "100644 blob be121822240d199b74193701d727e41d6761e480\tsrc/holyhammer/delta-codec-test/reference/check-layout-529.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/graph-nodes-835.sml",
+      "before": "",
+      "after": "100644 blob 4febc3b40d244c62333cbb878cea5aff277b781e\tsrc/holyhammer/delta-codec-test/reference/graph-nodes-835.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/logical-size-717.sml",
+      "before": "",
+      "after": "100644 blob 427f58f1c65a0d9ed133e35f463987e86d96b6e5\tsrc/holyhammer/delta-codec-test/reference/logical-size-717.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/logical-size-fe1.sml",
+      "before": "",
+      "after": "100644 blob 2a1f7a8b821e823641c7f2b6a71c1d779068088a\tsrc/holyhammer/delta-codec-test/reference/logical-size-fe1.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/original-captured-writer.sml",
+      "before": "",
+      "after": "100644 blob cb66c754aa00f6d81b6c6f417862bafa7b3d868b\tsrc/holyhammer/delta-codec-test/reference/original-captured-writer.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/original-materializer.sml",
+      "before": "",
+      "after": "100644 blob e623e4eef120dcebc65f1ce308da9a6a0b68e547\tsrc/holyhammer/delta-codec-test/reference/original-materializer.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/parsed-terms-c424.sml",
+      "before": "",
+      "after": "100644 blob 4a0b16e9ff22abf224e6853c64836e5472aecd38\tsrc/holyhammer/delta-codec-test/reference/parsed-terms-c424.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml",
+      "before": "",
+      "after": "100644 blob f14fbf0c4330e07cf944b7587f54191b588f17d2\tsrc/holyhammer/delta-codec-test/reference/planned-materializer-75ae.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/planned-materializer-ecb.sml",
+      "before": "",
+      "after": "100644 blob 77c0f6f1fbbaff69c5dfeb4d022ceb77224de508\tsrc/holyhammer/delta-codec-test/reference/planned-materializer-ecb.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/reference/unit-index-step-200fa.sml",
+      "before": "",
+      "after": "100644 blob 994e76b590d47838d5d3542960cf555f897224c5\tsrc/holyhammer/delta-codec-test/reference/unit-index-step-200fa.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/run.sh",
+      "before": "100755 blob 14e636d132303cee1b24cbaac651bdbb63f4e58b\tsrc/holyhammer/delta-codec-test/run.sh",
+      "after": "100755 blob f58f0fb4f56cf4caaaac2de27497568d80ab9342\tsrc/holyhammer/delta-codec-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scalar-goal-fixture.sml",
+      "before": "",
+      "after": "100644 blob 630a90025f88f9f9b5e6657fc37c23746f61ca71\tsrc/holyhammer/delta-codec-test/scalar-goal-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scalar-goal-inject.py",
+      "before": "",
+      "after": "100644 blob 6cc1d97641d23a2e5c917ce51f23c8facf307580\tsrc/holyhammer/delta-codec-test/scalar-goal-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scalar-goal-selftest.sml",
+      "before": "",
+      "after": "100644 blob 2b2df0f65a439b9297fe6cea7f122dfe86e1829f\tsrc/holyhammer/delta-codec-test/scalar-goal-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scope-proof-fixture.sml",
+      "before": "",
+      "after": "100644 blob 9ed354f103d4e4386aed87d0e49d1a4209f2d415\tsrc/holyhammer/delta-codec-test/scope-proof-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/scope-proof-inject.py",
+      "before": "",
+      "after": "100644 blob 59f65391e98bb921286e507be11f1bf147040737\tsrc/holyhammer/delta-codec-test/scope-proof-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/selftest.sml",
+      "before": "100644 blob 52b8db962c9bbd74d33140ea89d4dcac70e4de02\tsrc/holyhammer/delta-codec-test/selftest.sml",
+      "after": "100644 blob 47c04646f3dbfc91f92ab3ec92a617568a8053c7\tsrc/holyhammer/delta-codec-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/stream-fusion-fixture.sml",
+      "before": "",
+      "after": "100644 blob f20be8f81485c089702d20e770b2704c3117a248\tsrc/holyhammer/delta-codec-test/stream-fusion-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/stream-fusion-inject.py",
+      "before": "",
+      "after": "100644 blob 852cc05044ac2d428806cdf5aa5d3e13de4efeb0\tsrc/holyhammer/delta-codec-test/stream-fusion-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/stream-fusion-selftest.sml",
+      "before": "",
+      "after": "100644 blob 647622ef2c297461e493f7b84df489c7b7e77bbf\tsrc/holyhammer/delta-codec-test/stream-fusion-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/stream-goal-fixture.sml",
+      "before": "",
+      "after": "100644 blob 2c7ba33c9eb619d22a8d5ca2e3ce1a98955040f6\tsrc/holyhammer/delta-codec-test/stream-goal-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/stream-goal-inject.py",
+      "before": "",
+      "after": "100644 blob 3920f64204db9b752c80d08d32bda7df0b7701b0\tsrc/holyhammer/delta-codec-test/stream-goal-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-fixture.sml",
+      "before": "",
+      "after": "100644 blob 499b554750a430802649b3cb923be43dd4774a9f\tsrc/holyhammer/delta-codec-test/symbol-byte-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-inject.py",
+      "before": "",
+      "after": "100644 blob fe0b4c63d7f616ae35504920315284a3fd9f5527\tsrc/holyhammer/delta-codec-test/symbol-byte-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/symbol-byte-selftest.sml",
+      "before": "",
+      "after": "100644 blob eec746de2d37171ee62cb1dad4ca58f59efda073\tsrc/holyhammer/delta-codec-test/symbol-byte-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/type-id-fixture.sml",
+      "before": "",
+      "after": "100644 blob f50acbcb9a79c5496baff37afd11e18df634cf95\tsrc/holyhammer/delta-codec-test/type-id-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/type-id-inject.py",
+      "before": "",
+      "after": "100644 blob 3bf80aae3d60107073c30d611ad4e8769ddbfb4a\tsrc/holyhammer/delta-codec-test/type-id-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/unit-index-step-fixture.sml",
+      "before": "",
+      "after": "100644 blob e9f9ea11117733215183506db2bf2121cebb8ce6\tsrc/holyhammer/delta-codec-test/unit-index-step-fixture.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-codec-test/unit-index-step-inject.py",
+      "before": "",
+      "after": "100644 blob a0e8d35e935c41b42fca27b3f1a09822fd781662\tsrc/holyhammer/delta-codec-test/unit-index-step-inject.py"
+    },
+    {
+      "path": "src/holyhammer/delta-integration-test/callbackFailureSelftest.sml",
+      "before": "100644 blob 5ff77852d996f39f2183bad15aeeba0c8ad75536\tsrc/holyhammer/delta-integration-test/callbackFailureSelftest.sml",
+      "after": "100644 blob 98180bcd5ab3763d15e707937b5e272ef2203ad8\tsrc/holyhammer/delta-integration-test/callbackFailureSelftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-integration-test/failedCommandSelftest.sml",
+      "before": "100644 blob 6da40ea7d49e46bb5226c9124956240e090a287d\tsrc/holyhammer/delta-integration-test/failedCommandSelftest.sml",
+      "after": "100644 blob fe911c3a48a6f65daf66df4487238256e907f2b8\tsrc/holyhammer/delta-integration-test/failedCommandSelftest.sml"
+    },
+    {
+      "path": "src/holyhammer/delta-integration-test/restartSelftest.sml",
+      "before": "100644 blob 294901ac08b595873ace002c16c3bda3b6337bee\tsrc/holyhammer/delta-integration-test/restartSelftest.sml",
+      "after": "100644 blob 69e28362ce4140999959f1774348933e6cc30afd\tsrc/holyhammer/delta-integration-test/restartSelftest.sml"
+    },
+    {
+      "path": "src/holyhammer/hhAuthority.sig",
+      "before": "100644 blob 741d24a82d9caa5e3815cb44b1a23ff629a8189e\tsrc/holyhammer/hhAuthority.sig",
+      "after": "100644 blob 69104c177ac205d28d0008af70f0142dfa69f5f1\tsrc/holyhammer/hhAuthority.sig"
+    },
+    {
+      "path": "src/holyhammer/hhAuthority.sml",
+      "before": "100644 blob 7cc63ed3d4099ba7e0e2b7ba569749c1728f5b86\tsrc/holyhammer/hhAuthority.sml",
+      "after": "100644 blob 6631cc0cdb9a6285902b61642b1ae8ee4c920044\tsrc/holyhammer/hhAuthority.sml"
+    },
+    {
+      "path": "src/holyhammer/hhDirectKnn.sml",
+      "before": "100644 blob ed8e2eb4fd042054d45c16e854c20aebaf3c9305\tsrc/holyhammer/hhDirectKnn.sml",
+      "after": "100644 blob b719f17ba86e77d9ddc1f9f38003417f5a6934f8\tsrc/holyhammer/hhDirectKnn.sml"
+    },
+    {
+      "path": "src/holyhammer/hhGlobalObserver.sml",
+      "before": "100644 blob 67a78ecc164fd03e3d801a32630012ae73d92ee1\tsrc/holyhammer/hhGlobalObserver.sml",
+      "after": "100644 blob 6a3a55a6723f7ecab141f280caa6c27243d2b2f0\tsrc/holyhammer/hhGlobalObserver.sml"
+    },
+    {
+      "path": "src/holyhammer/hhLearnDelta.sig",
+      "before": "100644 blob b2c5ef1fb91b3e2c5c4cdfe07f606c964cdf3b55\tsrc/holyhammer/hhLearnDelta.sig",
+      "after": "100644 blob 096f1af10120424ee1d64d89e3b7199b7ebf4115\tsrc/holyhammer/hhLearnDelta.sig"
+    },
+    {
+      "path": "src/holyhammer/hhLearnDelta.sml",
+      "before": "100644 blob d91912df88def796bfc4a8dce568370fe53f513c\tsrc/holyhammer/hhLearnDelta.sml",
+      "after": "100644 blob 8598b2c39e18c528f426261faf84057c5e7ddc55\tsrc/holyhammer/hhLearnDelta.sml"
+    },
+    {
+      "path": "src/holyhammer/hhLocalWitness.sml",
+      "before": "100644 blob cc75831181f135f31cc26a7ca276e7998b37b739\tsrc/holyhammer/hhLocalWitness.sml",
+      "after": "100644 blob 557c14f8e6cb050f4b41a420fdea0e999ae2f0f0\tsrc/holyhammer/hhLocalWitness.sml"
+    },
+    {
+      "path": "src/holyhammer/hhMash.sml",
+      "before": "100644 blob f8bf292c1aee55e32f76a4c4480fa2e1df95d6e9\tsrc/holyhammer/hhMash.sml",
+      "after": "100644 blob e855ebe3d60bb24d4a66bbec5d15ac8033a41c14\tsrc/holyhammer/hhMash.sml"
+    },
+    {
+      "path": "src/holyhammer/hhMePo.sml",
+      "before": "100644 blob 862d9830f422e2778a238d34c8ff12a6d3e98070\tsrc/holyhammer/hhMePo.sml",
+      "after": "100644 blob 5371a90da2dbc83e0cc4c4605b3090e96821b68c\tsrc/holyhammer/hhMePo.sml"
+    },
+    {
+      "path": "src/holyhammer/hhMesh.sig",
+      "before": "100644 blob 90a95fbf35921f2bca5ef595ca761eb6aa50eefc\tsrc/holyhammer/hhMesh.sig",
+      "after": "100644 blob 8138b0523592c86fb72a0275d353a6260f8fd0ec\tsrc/holyhammer/hhMesh.sig"
+    },
+    {
+      "path": "src/holyhammer/hhMesh.sml",
+      "before": "100644 blob 405fcf43ce4619f2f4fc62a25476d20062a87d59\tsrc/holyhammer/hhMesh.sml",
+      "after": "100644 blob 31e62cebe9afa5b79b65ff428453326326e0ab01\tsrc/holyhammer/hhMesh.sml"
+    },
+    {
+      "path": "src/holyhammer/hhMeshSelftest.sml",
+      "before": "100644 blob e02cc09225d3f390542bdd8f2518e141d8de914e\tsrc/holyhammer/hhMeshSelftest.sml",
+      "after": "100644 blob 3dd294fc9be1c7bcc46f8e24a376c553c4755111\tsrc/holyhammer/hhMeshSelftest.sml"
+    },
+    {
+      "path": "src/holyhammer/hhNB.sig",
+      "before": "100644 blob 82e354c7e45897f7efb9e656b3755b028f2930fa\tsrc/holyhammer/hhNB.sig",
+      "after": "100644 blob 8382aceef685292677085fe9947debcb5401b4ea\tsrc/holyhammer/hhNB.sig"
+    },
+    {
+      "path": "src/holyhammer/hhNB.sml",
+      "before": "100644 blob a1bb6ece59babf62530a7c6865e99fed049bd24a\tsrc/holyhammer/hhNB.sml",
+      "after": "100644 blob ffd43590073f47d56517db49dec663566ac01f85\tsrc/holyhammer/hhNB.sml"
+    },
+    {
+      "path": "src/holyhammer/hhNBData.sig",
+      "before": "100644 blob c8d3953dfadec3247454be50ce1f7840e41cb31c\tsrc/holyhammer/hhNBData.sig",
+      "after": "100644 blob 891be5c2cf94001d3398145ae76fd7ede4a5a196\tsrc/holyhammer/hhNBData.sig"
+    },
+    {
+      "path": "src/holyhammer/hhNBData.sml",
+      "before": "100644 blob 37b3cb344fe0fd95dbe52b26901ee03cb874b131\tsrc/holyhammer/hhNBData.sml",
+      "after": "100644 blob 224543b4d0a3eb3281cafadd528b03b67c0d4489\tsrc/holyhammer/hhNBData.sml"
+    },
+    {
+      "path": "src/holyhammer/hhNBSelftest.sml",
+      "before": "100644 blob b57f7a081db1a5a30cc86d3d029d5246f31ad20e\tsrc/holyhammer/hhNBSelftest.sml",
+      "after": "100644 blob 436748cfa36016165516aed32708b3a57e968070\tsrc/holyhammer/hhNBSelftest.sml"
+    },
+    {
+      "path": "src/holyhammer/hhReadinessMetrics.sig",
+      "before": "100644 blob 997c0fe382d9367ef2dedb59c177bfe0e17cca09\tsrc/holyhammer/hhReadinessMetrics.sig",
+      "after": "100644 blob 65fce06918ea5b03b5af4fd38f61fe1bde9bc046\tsrc/holyhammer/hhReadinessMetrics.sig"
+    },
+    {
+      "path": "src/holyhammer/hhReadinessMetrics.sml",
+      "before": "100644 blob bf011fd9a1bbca2e1a0b86be86eb9366e73c9daf\tsrc/holyhammer/hhReadinessMetrics.sml",
+      "after": "100644 blob 6ed9dbda1d60bc7fea62d7c7dcb43542c552945b\tsrc/holyhammer/hhReadinessMetrics.sml"
+    },
+    {
+      "path": "src/holyhammer/holyHammer.sig",
+      "before": "100644 blob 94d50ba8cc7ab9553fac02b6366ec1d777699760\tsrc/holyhammer/holyHammer.sig",
+      "after": "100644 blob c314dc4db3f788825201524cddb3ef937478c91c\tsrc/holyhammer/holyHammer.sig"
+    },
+    {
+      "path": "src/holyhammer/holyHammer.sml",
+      "before": "100644 blob 92ad781288a01a4817fcf7ccd825909595a43619\tsrc/holyhammer/holyHammer.sml",
+      "after": "100644 blob cf1137c76afe5ba9a4a707e464a63d6a49672ddc\tsrc/holyhammer/holyHammer.sml"
+    },
+    {
+      "path": "src/holyhammer/learning-heap/build.sh",
+      "before": "",
+      "after": "100755 blob c2ae6cbd6dc61ec3dfaf34c129ce7f19f13ad3a7\tsrc/holyhammer/learning-heap/build.sh"
+    },
+    {
+      "path": "src/holyhammer/learning-heap/repl.sh",
+      "before": "",
+      "after": "100755 blob 8e3dff0168877fd76db7ac42bf36152fe9dd90e3\tsrc/holyhammer/learning-heap/repl.sh"
+    },
+    {
+      "path": "src/holyhammer/lifecycle-repl-test/Holmakefile",
+      "before": "",
+      "after": "100644 blob 2f76a1dd8d448f4f18db13ca8e1b30f0c5f08e3e\tsrc/holyhammer/lifecycle-repl-test/Holmakefile"
+    },
+    {
+      "path": "src/holyhammer/lifecycle-repl-test/bridge.sml",
+      "before": "",
+      "after": "100644 blob 227f5dc7abc322666487abf2525507407e39aa15\tsrc/holyhammer/lifecycle-repl-test/bridge.sml"
+    },
+    {
+      "path": "src/holyhammer/lifecycle-repl-test/redirect-test.sml",
+      "before": "",
+      "after": "100644 blob a6433f03849936cfbd5e64dda916740611434a34\tsrc/holyhammer/lifecycle-repl-test/redirect-test.sml"
+    },
+    {
+      "path": "src/holyhammer/lifecycle-repl-test/run.sh",
+      "before": "",
+      "after": "100755 blob 5644c5d588ab2c1c78b72aaef43bf84daba47c1c\tsrc/holyhammer/lifecycle-repl-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/lifecycle-repl-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob ca88f5a7245c9fe824995760c1d303c3c45c4745\tsrc/holyhammer/lifecycle-repl-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/mepo-projection-test/run-transfer.sh",
+      "before": "",
+      "after": "100755 blob 82a9e36b1cb83b3b092bd28034216ec61bfe2823\tsrc/holyhammer/mepo-projection-test/run-transfer.sh"
+    },
+    {
+      "path": "src/holyhammer/mepo-projection-test/run.sh",
+      "before": "",
+      "after": "100755 blob cce25cdbe3c6228e16e7cb21d400f995af5a2209\tsrc/holyhammer/mepo-projection-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/mepo-projection-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob 90a099b2d90b2ffd8e407ec15b6e5c2e459de39c\tsrc/holyhammer/mepo-projection-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/mepo-projection-test/transfer-selftest.sml",
+      "before": "",
+      "after": "100644 blob b96cdcce21664014f36287246f51be144ffbc042\tsrc/holyhammer/mepo-projection-test/transfer-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/mepo-seed-test/run.sh",
+      "before": "",
+      "after": "100644 blob 019dca8a78b1124b71dbc67bb8ad7f95976bf243\tsrc/holyhammer/mepo-seed-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/mepo-seed-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob 5d93e96bff551f409c356fcc131751118f45f77b\tsrc/holyhammer/mepo-seed-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/nb-test/pre-mode-guard-query.sml",
+      "before": "",
+      "after": "100644 blob 15f30b503449fea42172dccb9cac3b1478a126b1\tsrc/holyhammer/nb-test/pre-mode-guard-query.sml"
+    },
+    {
+      "path": "src/holyhammer/nb-test/pre-prefix-query.sml",
+      "before": "",
+      "after": "100644 blob ba57409288728ad9e8e0558aca1c1768820fed56\tsrc/holyhammer/nb-test/pre-prefix-query.sml"
+    },
+    {
+      "path": "src/holyhammer/nb-test/selftest.sml",
+      "before": "100644 blob 78f1ca4f0f3afeb27411b1d6597c940d29a4fcfc\tsrc/holyhammer/nb-test/selftest.sml",
+      "after": "100644 blob b7e4ba9626c1a2341b0e05fbc021c18fe261d093\tsrc/holyhammer/nb-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/observer-chunk-selftest.sml",
+      "before": "",
+      "after": "100644 blob 3e046f4fc72ccf98b2286edae59780eb2bea257a\tsrc/holyhammer/observer-chunk-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/observer-limit-selftest.sml",
+      "before": "",
+      "after": "100644 blob c05d4450f17cbc89b6de5f6ddfc4534ce76f8c37\tsrc/holyhammer/observer-limit-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/persistence-test/run.sh",
+      "before": "100755 blob dc9cd242bdd6858b8671021ee8d511ad5c8c5faa\tsrc/holyhammer/persistence-test/run.sh",
+      "after": "100755 blob 80771b8d66029f6eca762939e83b649410b8c1e7\tsrc/holyhammer/persistence-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/persistence-test/signal-selftest.sh",
+      "before": "100755 blob 93ffc66755cc256e3806b46b077a663039eae0b1\tsrc/holyhammer/persistence-test/signal-selftest.sh",
+      "after": "100755 blob 4d2cf4b6798ec71f3b87bcb642c322479d09f780\tsrc/holyhammer/persistence-test/signal-selftest.sh"
+    },
+    {
+      "path": "src/holyhammer/quse-bulk-selftest.sml",
+      "before": "",
+      "after": "100644 blob 94d3dfe6cee50d023aabc81da09a94c1e2856707\tsrc/holyhammer/quse-bulk-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/quse-passive-selftest.sml",
+      "before": "",
+      "after": "100644 blob 7d40bbce9270962a9882266ef9646b728a9a1fd4\tsrc/holyhammer/quse-passive-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/rank-allocation-test/run.sh",
+      "before": "",
+      "after": "100755 blob d78816681cf5dde74193c997fe9457ba2b11acc6\tsrc/holyhammer/rank-allocation-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/rank-allocation-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob 6df380ace7044f5798aad87f8c6e710851257133\tsrc/holyhammer/rank-allocation-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/resolver-test/README.md",
+      "before": "",
+      "after": "100644 blob e8a4e14295a80871ba6d372a3681edfcfa8e9a1b\tsrc/holyhammer/resolver-test/README.md"
+    },
+    {
+      "path": "src/holyhammer/resolver-test/goal-reference.sml",
+      "before": "",
+      "after": "100644 blob 696460b3fa719f6490714e16cf0339a880464f67\tsrc/holyhammer/resolver-test/goal-reference.sml"
+    },
+    {
+      "path": "src/holyhammer/resolver-test/normalization-selftest.sml",
+      "before": "",
+      "after": "100644 blob 76dfc72b1869762759f2154df465a5ffae087c3a\tsrc/holyhammer/resolver-test/normalization-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/resolver-test/run.sh",
+      "before": "",
+      "after": "100644 blob 71c2a57fbc9437a451a353e75d0ea92c18e7711c\tsrc/holyhammer/resolver-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/resolver-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob fc3497f2dbc5122e05ced23d3f82f5ac746bcd8c\tsrc/holyhammer/resolver-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/selection-namespace-test/Holmakefile",
+      "before": "",
+      "after": "100644 blob 270f60997e706839ec0439db71dc0067f4f699da\tsrc/holyhammer/selection-namespace-test/Holmakefile"
+    },
+    {
+      "path": "src/holyhammer/selection-namespace-test/during-check.sml",
+      "before": "",
+      "after": "100644 blob 3a8a9cb74b1b37acd7906316863673dadd606a23\tsrc/holyhammer/selection-namespace-test/during-check.sml"
+    },
+    {
+      "path": "src/holyhammer/selection-namespace-test/run.sh",
+      "before": "",
+      "after": "100755 blob 3a5cc52bf58d0351ddfeca6648966d1c937c418d\tsrc/holyhammer/selection-namespace-test/run.sh"
+    },
+    {
+      "path": "src/holyhammer/selection-namespace-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob b9e26de2e5e4f541307d900f3d110733d0684dc0\tsrc/holyhammer/selection-namespace-test/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/selftest.sml",
+      "before": "100644 blob aebdc5016cf90aa0247a155f1ded72527fc535a0\tsrc/holyhammer/selftest.sml",
+      "after": "100644 blob 58b2249fcede19b4ab0f458c7be1d7616dd668bf\tsrc/holyhammer/selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/source-cursor-selftest.sml",
+      "before": "",
+      "after": "100644 blob fa0281369c97e070d5a7a314602ec094c089c5ee\tsrc/holyhammer/source-cursor-selftest.sml"
+    },
+    {
+      "path": "src/holyhammer/task07_direct_test/selftest.sml",
+      "before": "100644 blob 585b6a51b7375952fb20d8b538df72fca2109eca\tsrc/holyhammer/task07_direct_test/selftest.sml",
+      "after": "100644 blob f3ed249a624f130e4ba572158c65ee2a0401d47a\tsrc/holyhammer/task07_direct_test/selftest.sml"
+    },
+    {
+      "path": "src/postkernel/DB.sig",
+      "before": "100644 blob 876ba6d904fd0c2888e777aaa950c6a2b54b6c3d\tsrc/postkernel/DB.sig",
+      "after": "100644 blob 241ec727f306d605ed9132e3134c6f72ac2f43bc\tsrc/postkernel/DB.sig"
+    },
+    {
+      "path": "src/postkernel/DB.sml",
+      "before": "100644 blob d4f4439302f4ea45c9934602047f30d8f2fd99e9\tsrc/postkernel/DB.sml",
+      "after": "100644 blob cc8ed715223fa4dda7428664796ee9b3912d6655\tsrc/postkernel/DB.sml"
+    },
+    {
+      "path": "src/postkernel/Holmakefile",
+      "before": "100644 blob 6d3f1c340b48ee5b07fce3bc2e4f868ce5730bc0\tsrc/postkernel/Holmakefile",
+      "after": "100644 blob d0d0b6397836c540d705f85b869a4cf948582018\tsrc/postkernel/Holmakefile"
+    },
+    {
+      "path": "src/postkernel/TheoryReader.sig",
+      "before": "100644 blob 13082e2bca3b15ddd9c96f6c80fc4b16fa5dd560\tsrc/postkernel/TheoryReader.sig",
+      "after": "100644 blob 73adcce6163b3d8f2ddde24e7684f5542efc8d1f\tsrc/postkernel/TheoryReader.sig"
+    },
+    {
+      "path": "src/postkernel/TheoryReader.sml",
+      "before": "100644 blob 0c183d12a78bb61f44dc2460b249769635e1a1c4\tsrc/postkernel/TheoryReader.sml",
+      "after": "100644 blob 637dae5526d62e8932ec58b071e531b370e58b24\tsrc/postkernel/TheoryReader.sml"
+    },
+    {
+      "path": "src/postkernel/TheorySHA256.sml",
+      "before": "100644 blob 00ea11094a68c234dde717529b19d2302d64039b\tsrc/postkernel/TheorySHA256.sml",
+      "after": "100644 blob 7742bca34484a166d506ea110b5ec132a051957c\tsrc/postkernel/TheorySHA256.sml"
+    },
+    {
+      "path": "src/postkernel/selftest.sml",
+      "before": "100644 blob 3aec8cf25095833597a39cfe2021cbeae8624055\tsrc/postkernel/selftest.sml",
+      "after": "100644 blob 766a2eabe35b3f36a9c513cdb1f854d571a76ab1\tsrc/postkernel/selftest.sml"
+    },
+    {
+      "path": "src/prekernel/Context.sig",
+      "before": "100644 blob 397ce8ab6d97f1bbf65f00b9366b5d8d95f93e4e\tsrc/prekernel/Context.sig",
+      "after": "100644 blob 7affe1f3c9549857f500972a8fcdfd48734cbbfa\tsrc/prekernel/Context.sig"
+    },
+    {
+      "path": "src/prekernel/Context.sml",
+      "before": "100644 blob 34e2ed0a6969274784955a56f94619fbb3bfa214\tsrc/prekernel/Context.sml",
+      "after": "100644 blob 97fe3292415b83db1ba3eb65ada7088fefc0ce51\tsrc/prekernel/Context.sml"
+    },
+    {
+      "path": "src/prekernel/FinalContext-sig.sml",
+      "before": "100644 blob 078c8ad3090d14fcb74f1427380de0eb024155e5\tsrc/prekernel/FinalContext-sig.sml",
+      "after": "100644 blob 7619da5d72e06f7c3ae8200607c1488f821855e6\tsrc/prekernel/FinalContext-sig.sml"
+    },
+    {
+      "path": "src/prekernel/FinalTerm-sig.sml",
+      "before": "100644 blob 952dcf2b11775dbe7e93ca7c8d9dec3536ac3b58\tsrc/prekernel/FinalTerm-sig.sml",
+      "after": "100644 blob 4796567328992694529a5f4c9bd26deb52e9b1ff\tsrc/prekernel/FinalTerm-sig.sml"
+    },
+    {
+      "path": "tools-poly/hol.ML",
+      "before": "100644 blob 072f884e56c527d2fccba74e5f6fe417423595a5\ttools-poly/hol.ML",
+      "after": "100644 blob 7137045629001bf61dab8ad5292c6517b9ef37a7\ttools-poly/hol.ML"
+    },
+    {
+      "path": "tools-poly/holrepl.ML",
+      "before": "100644 blob e1697a49e13d6bd7a7e8e39e7846e45e445435fe\ttools-poly/holrepl.ML",
+      "after": "100644 blob 44275daecaeb5e4b71b91a85caedee9ac89b7a0e\ttools-poly/holrepl.ML"
+    },
+    {
+      "path": "tools-poly/observer-test/async-cases.sml",
+      "before": "",
+      "after": "100644 blob ada87f2ea8c2e23616e87e0c09cdf70367b62d5e\ttools-poly/observer-test/async-cases.sml"
+    },
+    {
+      "path": "tools-poly/observer-test/cases.sml",
+      "before": "",
+      "after": "100644 blob 7868a84207f54e10e1c932754bfd55ca4e7667c1\ttools-poly/observer-test/cases.sml"
+    },
+    {
+      "path": "tools-poly/observer-test/repl-child.sml",
+      "before": "",
+      "after": "100644 blob d0e68dd27b539da379c8d546bdb99c6b725a6027\ttools-poly/observer-test/repl-child.sml"
+    },
+    {
+      "path": "tools-poly/observer-test/run.sh",
+      "before": "",
+      "after": "100755 blob ec8eb965162a77796602991ad731e883a4df9ba5\ttools-poly/observer-test/run.sh"
+    },
+    {
+      "path": "tools-poly/observer-test/selftest.sml",
+      "before": "",
+      "after": "100644 blob 11c19485a94f3175e13582fe344eb7c2c0c935f6\ttools-poly/observer-test/selftest.sml"
+    },
+    {
+      "path": "tools-poly/poly/quse.sig",
+      "before": "100644 blob 3f2a39dbbb4b9db9697cdd023814ea28dc75a027\ttools-poly/poly/quse.sig",
+      "after": "100644 blob 8d0ed68132c47b0e84c0a53617b7ad3a6cdb9f47\ttools-poly/poly/quse.sig"
+    },
+    {
+      "path": "tools-poly/poly/quse.sml",
+      "before": "100644 blob bc531d0e5faaf4e30d245e2bc1eaf5b41b60f76f\ttools-poly/poly/quse.sml",
+      "after": "100644 blob 8a32478d47bb243d47e4939c7f38c9f00fe76ffa\ttools-poly/poly/quse.sml"
+    },
+    {
+      "path": "tools/parsing/HOLSource.sig",
+      "before": "100644 blob 68faac8c42fb65c0b2e18d2ab92e4655068916d3\ttools/parsing/HOLSource.sig",
+      "after": "100644 blob c03c5e005e1eba22410efc299ba84669630c234b\ttools/parsing/HOLSource.sig"
+    },
+    {
+      "path": "tools/parsing/HOLSource.sml",
+      "before": "100644 blob 99a20266ac7bb1a68aa44cef82e29c6541d8f924\ttools/parsing/HOLSource.sml",
+      "after": "100644 blob facf15538e4c5ff2469dfa84404adfa751c3b836\ttools/parsing/HOLSource.sml"
+    }
+  ]
+}

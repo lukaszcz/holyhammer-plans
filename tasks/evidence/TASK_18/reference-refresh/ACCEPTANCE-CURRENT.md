@@ -1,6 +1,12 @@
 # TASK18 current acceptance map — OPEN
 
-Integration source: `717e48f591b2ea7b13b1e59efbcab7fc3f582483`.
+User requested a **partial commit and stop**. TASK18 remains open; the
+[checkpoint](../partial-checkpoint-001/CHECKPOINT.md) records the main source correspondence, scoped tests,
+remaining work and excluded unfinished optimization. Last measured M018 is
+source717e48f591; current45250 also includes reviewed control-length bounds5,
+whose realistic timing remains unmeasured. No Task19 work is authorized.
+
+Integration source: `45250d08c6c06a40e3e3cfe998e046ce3721a40c`.
 This maps the six TASK18 criteria to retained evidence and the remaining
 current-source closure. It is not an acceptance report or final certification.
 Historical unavailable material need not be recovered. Existing failures stay

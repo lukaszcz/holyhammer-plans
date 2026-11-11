@@ -1,6 +1,12 @@
 # TASK18 — current implementation in progress
 
-Current integration source is `717e48f591`: reviewed dependency-index57,
+User requested a **partial commit and stop**. TASK18 remains open; the
+[checkpoint](../evidence/TASK_18/partial-checkpoint-001/CHECKPOINT.md) records the main source correspondence, scoped tests,
+remaining work and excluded unfinished optimization. Last measured M018 is
+source717e48f591; current45250 also includes reviewed control-length bounds5,
+whose realistic timing remains unmeasured. No Task19 work is authorized.
+
+Current integration source is `45250d08c6`: reviewed dependency-index57,
 native SHA known-answer/differential, feature-hash4 and mandatory fresh-process
 training-view split, parsed-term packing5 and owned-stream fusion6. Their
 owned worktrees/stages are removed after retention.
@@ -20,7 +26,7 @@ M018's five candidate phases/fullM semantics pass, but child-clock net
 11.471307s versus retained R0179.820258s leaves a gap before the saved.073968s
 reader charge. Driver11.543727s is a separate diagnostic; see its
 [actual review](../evidence/TASK_18/restore-cache-use-018/ACTUAL-REVIEW.md).
-Further restore optimization is in progress.
+Further restore optimization is pending; work stopped at the user request.
 Full57 epoch012 has not launched or passed; complete epoch011 remains validFAIL
 470/512 latency+66/66 reference/all57 semantics. See the
 [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
