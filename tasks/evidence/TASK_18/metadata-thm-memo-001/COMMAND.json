@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "timeout",
+    "600",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/metadata-thm-memo-001/run.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/captured-setup-test",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "scope": "ONE existing captured-setup57 harness; explicit A holdir/state/no_prereqs/GC1/max4096; retain stage"
+}

@@ -1,0 +1,17 @@
+{
+  "head": "be347d47e525d8f6799741f3d8788f9c1de619a4",
+  "base": "896f62960d623f8e7c77becdc78cb9c77fa73e1e",
+  "runtime_revision": "529b914593c02ec0f6d022e53e85a1820d8ca7f1",
+  "inputs": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/hhNBData.sml": "831d6a50a4bcafdc37d3ab5fa7fc1c461fa25b54e0798d1055a93154a5d654be",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/hhLearnDelta.sml": "e43737234add8879c2915b72dc93ba6464b3cbe5e0053ee2ac4b09a0b9e0de8a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/hhNB.sml": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/captured-setup-test/run.sh": "f532eea126dd77b91e23590cde0e9f99040578c74cccc54641206185fbdaec44",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/captured-setup-test/selftest.sml": "36327a082f04182b767106b8ded965c345a6c60797fde9c42d12d2aef49c5dee",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-metadata-thm-memo/src/holyhammer/captured-setup-test/reference/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/metadata-thm-memo-001/run.sh": "2c10b0df923d65f77ed60d82d69c40c3e30d826213c383ab9087d10386b97710"
+  },
+  "expected_checks": 57,
+  "patch_sha256": "d5cb78a0642d10cf5a24b0c00b3571abfc27a502130fa435bec81fad56d921e7",
+  "scope": "ONE original captured-setup harness53old+4new; no core/runtime inventory or fullcodec"
+}

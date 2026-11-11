@@ -1,0 +1,36 @@
+{
+  "status": "PASS_FOCUSED_ONLY",
+  "head": "091c6ecf15fc525ab531b85bc5f1eee8d6c16bd1",
+  "base": "896f62960d623f8e7c77becdc78cb9c77fa73e1e",
+  "runtime_revision": "529b914593c02ec0f6d022e53e85a1820d8ca7f1",
+  "owned_files": [
+    "src/holyhammer/hhNBData.sml",
+    "src/holyhammer/captured-setup-test/run.sh",
+    "src/holyhammer/captured-setup-test/selftest.sml"
+  ],
+  "checks": 57,
+  "existing": 53,
+  "new_groups": 4,
+  "actual002": {
+    "returncode": 0,
+    "wall_seconds": 7.285626173019409,
+    "user_seconds": 6.824728,
+    "system_seconds": 0.913418,
+    "max_rss_kib": 633124,
+    "all_frozen_inputs_unchanged": true
+  },
+  "actual001": {
+    "status": "FAILED_FIXTURE_SETUP",
+    "returncode": 1,
+    "existing_checks_passed": 53,
+    "new_groups_passed": 1,
+    "remaining_new_groups_unstarted": 3,
+    "failure": "save_thm duplicate memo_cell before ABA assertion; corrected with delete_binding then save_thm",
+    "source_changed": false,
+    "no_retry": true
+  },
+  "patch_sha256": "fcad73a754e953576e577221222a20a4a331c7970cb53bf74976492e8de99ed7",
+  "log_sha256": "87f62fb2cd76c01cb4340f5a445de406c1f88ef3ca959078f0e5dee001a60111",
+  "retained_mappings": 68,
+  "scope": "No product delta between actual001/002; one fixture delete-before-save fix. Distinct57, do not sum repeated54. No fullcodec/performance claim; actual default memo uptake awaits M015."
+}

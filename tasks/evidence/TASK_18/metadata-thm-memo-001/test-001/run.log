@@ -1,0 +1,97 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 4 directories
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:146: warning: A function value is being discarded.
+Found near #document old_info ["interrupt"]
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.public_paired) contains a free type variable. Setting
+   it to a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+/tmp/hh-captured-setup.prFwe9iM/selftest.sml:979: warning: The type of (selftest.memo_plan) contains a free type variable. Setting it to
+   a unique monotype.
+<<HOL message: Created theory "task18_captured_setup">>
+capture computes purity once per context binding ...                         [32m[1mOK[0m
+capture keeps original statements dormant ...                                [32m[1mOK[0m
+captured document leaves sorting and identity dormant ...                    [32m[1mOK[0m
+existing binding preserves eager feature normalization ...                   [32m[1mOK[0m
+metadata belongs to the exact winning theorem ...                            [32m[1mOK[0m
+captured document matches original exact frame ...                           [32m[1mOK[0m
+deferred normalization memoizes its original input ...                       [32m[1mOK[0m
+captured setup resolves each winning context binding once ...                [32m[1mOK[0m
+captured setup reuses context purity without traversal ...                   [32m[1mOK[0m
+captured setup does not sort unused document strings ...                     [32m[1mOK[0m
+original setup oracle performs both binding lookups ...                      [32m[1mOK[0m
+captured numeric rows and exact model match old setup ...                    [32m[1mOK[0m
+deferred saved documents preserve learned counts and scores ...              [32m[1mOK[0m
+aliases retain distinct full fact candidates ...                             [32m[1mOK[0m
+duplicate candidates preserve exact original rejection ...                   [32m[1mOK[0m
+fallback fixture has a distinct theorem pointer ...                          [32m[1mOK[0m
+equal-goal fallback retains original theorem and purity walk ...             [32m[1mOK[0m
+different captured statement still fails ...                                 [32m[1mOK[0m
+missing captured candidate still fails ...                                   [32m[1mOK[0m
+Supplied keeps original purity and eager feature demand ...                  [32m[1mOK[0m
+Supplied model matches original setup exactly ...                            [32m[1mOK[0m
+Supplied feature mismatch preserves exact original error ...                 [32m[1mOK[0m
+Supplied duplicate rows preserve original rejection ...                      [32m[1mOK[0m
+Supplied aliases preserve original counts and scores ...                     [32m[1mOK[0m
+empty Supplied rows preserve original model ...                              [32m[1mOK[0m
+Supplied normalization Resource preserves original demand ...                [32m[1mOK[0m
+normalization Interrupt follows each seam's demand ...                       [32m[1mOK[0m
+captured document retains force-time output bounds ...                       [32m[1mOK[0m
+capture rejects generation change with restored snapshot ...                 [32m[1mOK[0m
+frozen emitter keeps its original context after mutation ...                 [32m[1mOK[0m
+present captured metadata rejects stale context ...                          [32m[1mOK[0m
+existing binding still rejects stale context ...                             [32m[1mOK[0m
+missing captured metadata keeps original skip semantics ...                  [32m[1mOK[0m
+<<HOL message: Created theory "task18_frozen_restore">>
+FILE restore: exact old model rows and caller-only metadata ...              [32m[1mOK[0m
+FILE restore: nonidentical theorem uses original fallback ...                [32m[1mOK[0m
+FILE restore: prefix and feature errors precede metadata ...                 [32m[1mOK[0m
+FILE restore: purity proof numeric and decoder first causes ...              [32m[1mOK[0m
+FILE restore: startup nondemand and joined Interrupts ...                    [32m[1mOK[0m
+FILE restore: staged failures precede final ABA freshness fence ...          [32m[1mOK[0m
+FILE features: explicit-context binder cutoff and witness ...                [32m[1mOK[0m
+indexed attach: aliases corrections and exact DF union ...                   [32m[1mOK[0m
+indexed attach: complete premises and lazy inert proof fields ...            [32m[1mOK[0m
+indexed attach: exact document consistency and ID guards ...                 [32m[1mOK[0m
+indexed attach: fold failure Interrupt and baseline retry ...                [32m[1mOK[0m
+indexed metadata: old stale library retains ordinary purity ...              [32m[1mOK[0m
+<<HOL message: Created theory "task18_indexed_metadata">>
+indexed metadata: winners aliases and raw feature identity ...               [32m[1mOK[0m
+indexed metadata: shared domains and bounded fees ...                        [32m[1mOK[0m
+<<HOL message: Created theory "task18_indexed_view">>
+indexed view: checked model adds no canonical views after load ...           [32m[1mOK[0m
+indexed view: equal feature hashes keep distinct raw documents ...           [32m[1mOK[0m
+indexed view: Text updates keep old checked keys unforced ...                [32m[1mOK[0m
+indexed view: denial IRQ cleanup and namespace fence ...                     [32m[1mOK[0m
+Saved theorem _______ "single_fetch_premise"
+Saved theorem _______ "single_fetch_source"
+dependency fetch: real saved dependencies retain old result ...              [32m[1mOK[0m
+dependency fetch: removed live binding retains old fallback ...              [32m[1mOK[0m
+Saved theorem _______ "memo_cell"
+Saved theorem _______ "memo_other"
+Saved theorem _______ "memo_source"
+metadata memo: repeated real fetch missing and bounded miss ...              [32m[1mOK[0m
+error in quse /tmp/hh-captured-setup.prFwe9iM/selftest.sml : DUP "memo_cell"
+error in load selftest : DUP "memo_cell"
+Uncaught exception at /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:493: DUP "memo_cell"
+Retained stage: /tmp/hh-captured-setup.prFwe9iM
