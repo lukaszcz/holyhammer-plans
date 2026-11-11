@@ -1,0 +1,21 @@
+{
+  "status": "PASS_DIAGNOSTIC_ONLY",
+  "revision": "a1c94deab0f27d8f8eea52efa9331b041e560f27",
+  "phase_exits": {
+    "metadata": 0,
+    "build-state": 0,
+    "export-image": 0,
+    "M-diagnostic": 0,
+    "verify": 0
+  },
+  "semantic_events": 165,
+  "semantic_rankings": 160,
+  "full_M": true,
+  "source_pins_match": 24,
+  "counter_fields": 47,
+  "coarse_spans": 14,
+  "warm_calls": 160,
+  "performance_acceptance": false,
+  "TASK18_complete": false,
+  "original_verifier_raw_sha256": "081e22f7338f31fa689bec6c0f51eeacbb8d1d2bc1722199f0bf42f7cddf16e4"
+}

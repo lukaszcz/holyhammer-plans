@@ -17,11 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): measured source `0c5adcf182`;
-  M012 passes165events/160rankings/fullM. Byte marks10543 and Sparse49152
-  slots retain caches without eviction; restore8.988s/driver14.346s still
-  insufficient. Warm transfer/HolSmt p9534.518/57.756ms is diagnostic only.
-  Corrected codec main546+reused child6 pass; original271+6 failure retained.
+- TASK_18 — unblocked (in progress): measured source `a1c94deab0`;
+  M013 passes165events/160rankings/fullM. Byte marks10543/Dense178123 retain
+  caches without eviction; restore9.159s/driver13.917s remain insufficient.
+  Warm transfer/HolSmt p9543.194/64.302ms is diagnostic only. Fourteen spans
+  locate1.297s pre-D acquisition setup; codec546+reused6 and Joint29 scoped.
   Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
@@ -35,9 +35,9 @@
 
 ## 2. Next unblocked task
 
-TASK18: resolve measured remaining restore costs through bounded reviewed
-repairs, then final affected workflow and all
-512latency/66reference/semantic gates. No unchanged cohort retry/GC cause claim.
+TASK18: resolve M013's measured acquisition/remaining restore costs through
+bounded reviewed repairs, then final affected workflow and all512latency/
+66reference/semantic gates. No unchanged cohort retry or causal GC claim.
 Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log

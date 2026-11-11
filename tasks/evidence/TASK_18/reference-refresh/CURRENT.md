@@ -1,29 +1,26 @@
 # TASK18 current status: IN PROGRESS
 
-Current measured source is `0c5adcf182`. M012 passes original165events/
-160rankings/fullM, with actual metadata confirming privateNBData/MePo routing.
-Byte symbols admitted1/marks peak10543; Sparse49152 slots, queries1004544,
-hits54556/reused2395971; arity710656hits/5873misses. No shared cache eviction.
-Batch1/core8551/updates9886402. [Actual audit](../restore-cache-use-012/ACTUAL-REVIEW.md)
-retains47 counters,11 spans and bounded160warm records. Restore8.987639s/
-rank.405398s/post9.394326s/driver14.346299s remain insufficient. Prepare3.459784s,
-checkedrows1.716210s/replay.836529s/outer6.677688s leave2.309595s outsideD.
-Inclusive spans and bundled changes do not establish a causal saving.
+Current measured source is `a1c94deab0`. M013 passes original165events/
+160rankings/fullM, with actual compiled privateNBData/MePo dependency edges.
+PackedDense admitted178123 slots/Byte marks peak10543 with no shared eviction;
+scope queries425582/hits67964/collisions0/reused2974933; arity710656/5873.
+Batch1/core8551/updates9886402. [Actual audit](../restore-cache-use-013/ACTUAL-REVIEW.md)
+retains47 counters,14 spans and bounded160warm calls. Restore9.159186s/
+rank.272178s/post9.432694s/driver13.917478s remain insufficient. Prepare3.605739s,
+checkedrows2.046630s/replay.814956s/outer6.914034s leave2.244777s outsideD.
+Load.021766s/freshcapture.537602s identify1.296670s inside acquisition beforeD;
+afterD acquisition.019200s, then H tail.369492s. Inclusive/GC-shifting spans
+do not establish individual causal savings.
 
-Warm transfer/HolSmt p9534.518/57.756ms are instrumented M diagnostics,
-not performance acceptance. Integral round0 has544.071ms maximum; no GC cause
-claimed. Formal011 stays validFAIL470/512latency+66/66reference/all57semantics.
-Codec integration001's missing byte-hit stage observer is corrected. The
-unchanged546 main assertions pass at test revision820c; originalsave3/restart3
-are reused with exact child sources and unchanged product body. Original001
-271main+6child failure remains retained, with no later credit or relabeling.
-[Actual codec audit](../codec-integration-001/ACTUAL-REVIEW.md) records21 frozen
-bindings and71 versioned source/meta/control/child mappings; both owned codec
-stages were removed after retained readbacks. No routine child heap copies.
-Required final workflow/full gate stay open, STOP beforeTASK19.
-Thirty-four source/metadata paths and12 exact preimages were retained before
-only M012's owned/tmp stage was removed; sole raw/state/exe remain once.
-Earlier failures and component evidence retain their original scopes.
+Warm transfer/HolSmt p9543.194/64.302ms are instrumented M diagnostics,
+not gate credit. HolSmt max505.584ms has no established GC cause. Formal011
+stays validFAIL470/512latency+66/66reference/all57semantics. Corrected codec546
+main+reusedsave3/restart3 is source-scoped prior coverage; current Joint29
+focused and M013 real semantics supplement it, not a new549 full-main result.
+Original codec001271+6 failure remains preserved. Final affected public
+workflow/full gate stay open; STOP beforeTASK19. Thirty-four source/metadata
+paths and12 exact preimages were retained before only M013's owned/tmp stage
+was removed; sole raw/state/exe remain once. Earlier evidence keeps its scope.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.
