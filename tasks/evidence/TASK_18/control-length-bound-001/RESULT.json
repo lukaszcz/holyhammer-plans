@@ -1,0 +1,38 @@
+{
+  "status": "PASS_FUNCTIONAL_ONLY",
+  "actual": {
+    "returncode": 0,
+    "timeout": false,
+    "started_ns": 1794412927763779121,
+    "finished_ns": 1794412941515918357,
+    "wall_seconds": 13.752139036994777,
+    "user_seconds": 12.399874,
+    "system_seconds": 1.010209,
+    "max_rss_kib": 955700
+  },
+  "groups": 5,
+  "all_expected_labels": [
+    "control length: equal, above, below, empty, witness and origins ...          OK",
+    "control length: generic/custom calls and observer replacement ...            OK",
+    "control length: same scratch/bytes and actual bounded search work ...        OK",
+    "control length: validation/error/IRQ precedence and retry ...                OK",
+    "control length: exact public V1/V2 counts, wire and malformed parity ...     OK\n"
+  ],
+  "source_readbacks": 16,
+  "all_frozen_inputs_unchanged": true,
+  "retained_consumed_files": 6,
+  "runtime_revision": "717e48f591b2ea7b13b1e59efbcab7fc3f582483",
+  "coverage": [
+    "Strict > max impossible equality only; equal/below preserve search. Empty controls, binary text,10k witness, row-origin-only max, long noncontrol atom excluded. Mandatory private pure positive search reduction and exactly one length read for each of four fixture keys.",
+    "Actual generic wrapper preserves key_length/comparison callback order, including errors and Interrupt cuts. Custom byte/step hooks dynamically replace themselves; validation installs/restores observers before per-key eligibility.",
+    "Exact control array scratch/peak and byte outcomes; actual standard search work decreases; same index limit0 now succeeds when no search is performed while literal old search exhausts; custom budget failure identical.",
+    "Validation failure/Interrupt precedes length/search, exact custom error/IRQ transcripts and successful retry.",
+    "Actual public V1/V2 wire/count/projection and resealed malformed numeric parity versus literal717 compact-search oracle; no tiny public fastpath-uptake assertion."
+  ],
+  "memory": "No new array/ref/cache/SOME/fee. Fold returns one immediate bound, private pure flag and reused known length are scalars; conservative64B additional fixed/callee frontier fits existing936B common controller plus64<=1024. Existing8-byte control cells and admission/quota maxima unchanged.",
+  "native_log": {
+    "sha256": "b79107cc95c90ba1dcff0fa70ba4582fc9c86dca783b7b2fb5f640290b5eff0a",
+    "bytes": 1152
+  },
+  "scope": "One five-group codec-focused compile/run, no core/main/prefix/cohort retry or latency claim."
+}

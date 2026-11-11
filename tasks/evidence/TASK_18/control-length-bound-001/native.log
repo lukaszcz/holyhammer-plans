@@ -1,0 +1,15 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test._e0z2d3n/hhLearnDelta.sml:14054: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test._e0z2d3n/hhLearnDelta.sml:14066: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test._e0z2d3n/hhLearnDelta.sml:17543: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test._e0z2d3n/hhLearnDelta.sml:17546: warning: (before) has infix status but was not preceded by op.
+<<HOL message: Created theory "task18_control_length_fixture">>
+control length: equal, above, below, empty, witness and origins ...          OK
+control length: generic/custom calls and observer replacement ...            OK
+control length: same scratch/bytes and actual bounded search work ...        OK
+control length: validation/error/IRQ precedence and retry ...                OK
+control length: exact public V1/V2 counts, wire and malformed parity ...     OK
