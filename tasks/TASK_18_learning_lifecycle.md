@@ -5,41 +5,36 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 is open. Latest full57 epoch011 is an independently
-audited valid performance failure on `a1a2cfe939`:470/512 latency and66/66
-reference checks pass; all57 semantic validators pass, with no validity errors.
-Its 42 latency failures are 32 postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95.
-All 33 epoch010 failures remain and 9 more fail; no unchanged retry is authorized.
-Current reviewed repairs are integrated at `fe1ffd7251`, including bounded
-native Sparse proof storage. M009 passes165 events/160 rankings/fullM and
-confirms32768 Sparse slots admitted; queries+reused descendants remain3400515.
-Restore10.794s/rank.263s/driver15.542s remain insufficient. Prepare3.810s
-includes layout1.615s, length-preflight.493s, logical-size1.211s and canonical
-ranks.489s; nested spans and GC are descriptive, with no causal speedup or
-formal acceptance claim. M004–006 failures remain retained. The latest full
-gate remains epoch011; TASK18 is open and work stops before TASK19.
-[Outcome audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md);
-[M009 audit](evidence/TASK_18/restore-cache-use-009/ACTUAL-REVIEW.md).
+Current execution: TASK18 is open on integration source `ab48db9b27`.
+Reviewed bulk dependency indexes (`9f7495a17d`,57 focused checks), native
+SHA-256 (`cec10aa9e2`, known-answer/differential coverage), and fixed-Int
+feature hash sets (`ab48db9b27`,4 groups) are integrated. Their owned worktrees
+and scratch stages were removed after retained readbacks. These functional
+results do not establish current latency acceptance.
 
-Reviewed scalar validation and neutral-proof sharing `6da74741ce` pass the
-combined codec461+4 checks. Their one M diagnostic passes165 semantic events,
-160 rankings and full restored-state parity, but restore remains11.557s;
-NB scoring dominates the two warm-p95 cases with GC0 in both p95 calls.
-[Diagnostic review](evidence/TASK_18/current-M-001/ACTUAL-REVIEW.md).
+Normal026 is frozen to this source (SOURCE SHA256 `f82ab384f2ed33b4...`);
+its affected core/library integration is running. The final public workflow,
+fresh runtime/prefix004, M017 diagnostic and new full57 epoch012 remain
+pending. Native SHA changes a core dependency, so earlier normal023 core
+results are historical for that runtime; its four old heaps are retained once
+in normal026's predecessor-runtime archive. See the
+[current acceptance map](evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
 
-Final reviewed repairs are integrated as `a1a2cfe939`: exact NB negative
-prefixes with rounding-mode guards pass1553 checks plus5 mode groups; bounded
-goal lengths and second-walk streaming pass codec471+4. All review findings
-are resolved. Normal025 now has reviewed composed functional PASS: affected
-objects and fresh learning heap, corrected original REPL28 including real E,
-and restart33. The initial empty-filter4-of28 coverage failure stays retained;
-[closure review](evidence/TASK_18/normal-workflow-025/CLOSURE-REVIEW.md)
-confirms recovery without a rebuild. Its three owned temporary stages are
-removed after source/case-log retention. Engineering011 binds41 reused and3
-changed module files and completes all57 rows. Root run and exactly one
-completed zero-HOL verification both exit1; independent arithmetic matches.
-A bounded source repair and new full gate remain required. Earlier failures
-remain retained; unavailable historical material is not required for acceptance.
+Latest measured M016 is for older source `b65fcfe5bb`:165 semantic events,
+160 rankings and full restored-state parity pass, but restore8.761s and
+charged driver13.450s remain insufficient. Its
+[actual audit](evidence/TASK_18/restore-cache-use-016/ACTUAL-REVIEW.md)
+is diagnostic evidence, not gate credit. Normal025's reviewed original
+REPL28 (including real E) and restart33 remain source-scoped functional
+history; the initial empty-filter coverage failure stays retained.
+
+Latest full57 epoch011 remains a valid performance FAILURE on `a1a2cfe939`:
+470/512 latency and66/66 reference checks pass, with all57 semantic validators
+passing. Its42 failures are32 postload,6 MeSh/M parent and4 MeSh E/M warm-p95.
+The [independent audit](evidence/TASK_18/engineering-57-001/RESULT-REVIEW011.md)
+retains that outcome. Every512 latency and66 reference decision plus complete
+semantic coverage must pass for the new source. No unchanged retry, weaker
+threshold or historical acceptance substitutes for that result.
 User scope: finish TASK18, commit/update progress, STOP before TASK19.
 
 Milestone: M4. Depends on: TASK_17.

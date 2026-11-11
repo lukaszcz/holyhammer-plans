@@ -1,56 +1,40 @@
 # TASK18 current status: IN PROGRESS
 
-Current measured source is `b65fcfe5bb`. M016 passes original165events/
-160rankings/fullM with actual privateNBData/helper/D/NB and H/MePo routing.
-Actual default directBatch85828groups retains9886402logicalupdates; all49
-prior cache/count fields equal M014. World12 and directBatch5 focused cases
-pass independent review. The measured-rejected metadata memo was pruned to
-exact prior reviewed53 source blobs; its source/tests/M015 history remain.
-[Actual audit](../restore-cache-use-016/ACTUAL-REVIEW.md) retains50 counters,
-17 inclusive spans and160 bounded warm calls. Restore8.761351s/rank.256838s/
-post9.019496s/driver13.449726s remain insufficient. Replay.807571s versus
-M015.807335s has no material observed change. Prepare3.462524s(GC1.083944)/
-layout1.504742s(GC1.028553)/checkedrows1.905054s leave important costs.
-NBmetadata.479158s after memo pruning versus M015.488348s is descriptive;
-inclusive wall/GC shifts do not establish cause.
+Current integration source is `ab48db9b27`: reviewed bulk dependency indexes
+`9f7495a17d` (57 checks), native SHA-256 `cec10aa9e2` (known-answer and
+differential checks), and fixed-Int feature hash sets `ab48db9b27` (4 groups).
+Their owned worktrees/stages are removed; original source, actual receipts,
+independent reviews and cleanup maps remain retained. See the
+[six-criterion acceptance map](ACCEPTANCE-CURRENT.md) for current closure work.
 
-Warm transfer/HolSmt p9541.222/41.647ms are M diagnostics, not gate credit;
-divides max494.907ms has no established GC cause. M016 uses matching epoch/row016.
-Formal011 stays validFAIL470/512latency+66/66reference/all57semantics. Prior
-corrected codec546+reused6 stays source-scoped coverage; no new fullMAIN claimed.
-Original failures stay preserved. Final affected workflow/full gate stay open;
-STOP beforeTASK19. Thirty-four source/configuration/descriptor paths and12 exact
-preimages were retained before only M016's owned/tmp stage was removed; sole
-raw/state/exe remain once. M014/M015 and all measured history stay intact.
+Normal026 SOURCE SHA256
+`f82ab384f2ed33b44433ce12795ddb1253055de012680882c7ee91aea192659f`
+freezes the current49 inputs. Its core/library integration is running; final
+public workflow, fresh runtime/prefix004, M017 and full57 epoch012 remain
+pending. Because SHA changes a core dependency, no old whole-core runtime
+pass is claimed for the new source. Four predecessor normal023 heaps are
+retained once with exact readbacks before overwrite. Normal025's reviewed
+REPL28 (including real E) and restart33 remain earlier functional evidence.
 
-Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
-corrected original REPL28 including observed import/real E, and restart33.
-The initial native0/empty-filter4-of28 coverage failure remains retained;
-recovery changes only filter absence and its fresh temporary path, with no
-rebuild. [Actual review](../normal-workflow-025/REVIEW.md) and
-[composite review](../normal-workflow-025/CLOSURE-REVIEW.md) agree.
-All45 source/case-log pairs and11 initial filtered-attempt pins are retained;
-only its three owned stages were removed. The learning heap remains one copy.
-The reviewed streaming worktree/stages are also removed after full retention.
+Latest measured M016 belongs to older source `b65fcfe5bb`: original165 events,
+160 rankings/fullM pass. Restore8.761351s/rank.256838s/driver13.449726s remain
+insufficient. Its [actual audit](../restore-cache-use-016/ACTUAL-REVIEW.md)
+retains50 counters/17 spans, actual private dependency routing and warm calls.
+Direct batch uptake85,828 groups preserves9,886,402 logical updates; replay
+.807571s versus M015.807335s has no material observed change. These are
+source-scoped diagnostics, with no causal GC or current-source timing claim.
 
-Latest full57 epoch011 is a valid performance FAILURE on `a1a2cfe939`:
-470/512 latency and66/66 reference checks pass; all57 semantic validators pass,
-errors are empty and the deadline is met. Its 42 latency failures are 32
-postload, 6 MeSh/M parent and 4 MeSh E/M warm-p95; all 33 epoch010 failures remain
-and 9 additional decisions fail. [Independent audit](../engineering-57-001/RESULT-REVIEW011.md)
-reconstructs all578 decisions. Root run and exactly one completed zero-HOL
-verification both exit1; the verified report matches sealed analysis. The
-failed preverify-receipt writer produced no receipt and is not claimed as one.
+Latest complete full57 epoch011 stays validFAIL470/512 latency+66/66 reference,
+with all57 semantic validators passing. Its42 failures and all578 decisions
+are retained in the [independent audit](../engineering-57-001/RESULT-REVIEW011.md).
+All512 latency/66 reference decisions and complete semantic checks remain
+required for current acceptance. No unchanged cohort retry is authorized.
+TASK18 is open; finish, commit/update progress, STOP before TASK19.
 
-Actual runtime binding has41 reused and3 changed files across44; normal025
-functional PASS remains applicable. Unchanged core/prefix003 and MePo evidence
-are reused within their scopes. Epoch010 stays valid479/512 FAIL historically;
-a bounded source repair is required before another cohort. No current
-performance acceptance or unchanged retry is authorized. The one-M diagnostic
-supplies semantic evidence and measured costs, not performance credit.
-Historical failures and source-removal mappings remain preserved below.
-User scope: finish18, commit/update progress, STOP before TASK19.
+## Earlier source/runtime evidence (historical)
 
+The entries below retain their recorded sources, passing/failing outcomes and
+reuse limits. Their former uses of "current" do not supersede the status above.
 
 The repaired full57 cohort `task18-engineering-final-003` closed on
 `de95f9e463` as valid FAILURE:483/512 latency and66/66 reference checks pass.

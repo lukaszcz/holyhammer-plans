@@ -1,26 +1,41 @@
 # TASK18 — current implementation in progress
 
-Current source: lifecycle `de95f9e463`, combining independently reviewed restore,
-selector and snapshot-key repairs. Their402 codec/four child/51 setup,
-1319 semantic/ten public, and13 focused/28 workflow checks pass. Normal010's
-combined build, fresh heap, original REPL28 and public restart33 pass;
-current performance remains open.
-The preceding normal008 workflow at `c8bad7f912` passed all fifteen phases;
-unchanged component evidence remains reusable. See the
-[normal workflow review](../evidence/TASK_18/normal-workflow-008/EXECUTION-REVIEW.md).
+Current integration source is `ab48db9b27`. Reviewed dependency-index57,
+native SHA known-answer/differential, and feature-hash4 focused checks pass.
+Their source/result/review and cleanup records are linked from the
+[current acceptance map](../evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
+The latest latency sample remains M016 on older source `b65fcfe5bb`;
+charged driver13.450s is insufficient. No timing pass is inferred from the
+new source or its isolated hash timing.
 
-The full fresh-reference engineering cohort is retained at
-`artifacts/task31/reference-refresh/epochs/task18-engineering-final-002/`
-under `.agent-files/`. All57 processes/validators completed normally, but the
-recovered outcome is valid FAILURE:483/512 latency,66/66 reference checks pass.
-The original postprocessing serialization failure remains preserved; reviewed
-read-only recovery used the same57 rows without rerunning native processes.
+Normal026's core/library integration is running under its frozen49-file
+SOURCE manifest. Its final public workflow, fresh runtime/prefix004 and M017
+measurement remain pending. Normal025's original REPL28 including real E and
+restart33 are earlier source-scoped functional evidence. New full57 epoch012
+is not launched or accepted: the latest complete epoch011 is a valid failure,
+470/512 latency+66/66 reference with all57 semantic validators passing.
 See the [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
-Its
-[final binding review](../evidence/TASK_18/engineering-57-001/FINAL-BINDING-REVIEW.md)
-passes for its recorded predecessor source. Current combined workflow,
-new full57 and task acceptance remain pending.
-TASK19 remains dependent on current TASK18 acceptance.
+TASK18 stays open until the current workflow and every512/66/semantic gate
+pass, followed by the main commit. Stop before TASK19.
+
+The maintained public workflow is documented in
+[src/holyhammer/README-observations.md](../../../src/holyhammer/README-observations.md).
+From a configured writable checkout, build and start a new learning heap:
+
+```sh
+src/holyhammer/learning-heap/build.sh /path/to/learning.state
+src/holyhammer/learning-heap/repl.sh /path/to/learning.state
+```
+
+Start observation with `holyHammer.hh_learning_start ()` as the first clean
+command. Lifecycle calls run through `hh_learning_after_command`; load uses
+`{path, recorder, methods}` and save uses `{path, recorder}`. Ordinary kNN/MePo
+requests skip learned restoration. Only explicit `Saved` acknowledges durable
+publication; memory acceptance, `NotPublished` and `PublishedUncertain` are
+distinct outcomes. Serialize the owning caller's readers, writers, learning
+operations and HOL/namespace mutations; concurrent sharing is unsupported.
+Reset is volatile until explicitly saved. No migration, state discovery,
+automatic save or ranking-time persistence is introduced.
 
 ## Historical accepted epoch
 

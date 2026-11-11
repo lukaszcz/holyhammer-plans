@@ -17,12 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): measured source `b65fcfe5bb`;
-  M016 passes165events/160rankings/fullM, restore8.761s/driver13.450s still
-  insufficient. Actual directBatch85828groups retains9886402logicalupdates;
-  replay.808s unchanged. World12/directBatch5 pass; rejected memo pruned.
-  Warm transfer/HolSmt p9541.222/41.647ms are diagnostic only.
-  Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
+- TASK_18 — unblocked (in progress): source `ab48db9b27`; reviewed bulk
+  dependency57, native-SHA and feature-hash4 repairs pass focused checks.
+  Normal026 core integration is running; workflow/M017/new runtime pending.
+  Latest M016 driver13.450s is insufficient on its older `b65fcfe5bb` source.
+  Formal011 remains FAIL470/512 latency+66/66 reference/all57 semantics.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
 - TASK_21 — blocked: TASK_20; review affected changes.
@@ -35,10 +34,9 @@
 
 ## 2. Next unblocked task
 
-TASK18: use remaining measured M016 canonical/layout/checked-row costs for
-bounded reviewed repairs, then final affected workflow and all512latency/
-66reference/semantic gates. No unchanged cohort retry or causal GC claim.
-Commit/update progress and STOP before TASK19.
+TASK18: close normal026 core/public workflow, bind the fresh runtime and M017,
+then require all512 latency/66 reference/semantic checks in the new full gate.
+Commit/update progress only after acceptance; STOP before TASK19.
 
 ## 3. Completion log
 
