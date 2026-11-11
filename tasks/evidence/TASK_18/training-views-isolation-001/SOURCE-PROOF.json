@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_READY_BODY_REUSE_PASS_MAIN_AND_GRAPH_PENDING",
+  "component": "ee11b1425e672fa13308182c69c654ca9e96677e",
+  "base": "26a633e84bde42e0f82c76ea287254f2b2246c53",
+  "integration_parent": "ab48db9b27a0fbac0a491d8e2448d64f56b24e6f",
+  "files": {
+    "src/holyhammer/selftest.sml": "0f478bade404bed82d6b161099108d2a4af6228ed03eb265d81297d1e45d07f5",
+    "src/holyhammer/Holmakefile": "ed0e7691e2d2bd0d7c6d325a736c89bd320280550e33767ef9c23bd1b3106e0e",
+    "src/holyhammer/README": "ba1802bb145e9a499810b3f002dc410e3f970eb9b37bbe1e06f1c6983cfbfb3e",
+    "src/holyhammer/CLAUDE.md": "7fad452a1d7fa121504911c8c18d60748ff4e17408d77614095aba0e0dd8e65f"
+  },
+  "body_bytes": 185012,
+  "body_sha256": "6b3fcd5058d5e70e5d61de714e678fc1e03ac29211dfcf954c55245a11b36a91",
+  "all_other_primary_calls_equal": true,
+  "original_five_guard_unchanged": true,
+  "actual_reused_body": {
+    "EXIT.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/EXIT.json",
+      "sha256": "c06f1638237cf5e9b086c00f3a2bc6d4cca869c1d9d6bef21a2e93e306bcfa1f"
+    },
+    "native.log": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/native.log",
+      "sha256": "5b691035c74fbb0bd34618e4a5209b4d9c44939434e3ec314071153f757a722a"
+    },
+    "RESULT.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/RESULT.json",
+      "sha256": "dce01a8b6568dba49ee10d580408c7d43971463c2fe03b5e941ec6b860e01ce5"
+    },
+    "SOURCE.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/SOURCE.json",
+      "sha256": "2e821ef5c6a1d83ff18bba5c19285657d351aebb03fbf6fcc7761733a704ce5f"
+    },
+    "PATHMAP.json": {
+      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/PATHMAP.json",
+      "sha256": "2f4d8d1c9b8cbd5aa34e1f58ea4bfcb177276c9976c93cd95a45bc9fc64974d1"
+    }
+  },
+  "own_native_runs": 0,
+  "pending": "Independent source/body-reuse review, rootP4close beforeAmerge, actual new defaultmain and mandatory graph check root-owned",
+  "actual_reused_body_OK_labels": 62,
+  "preserved_symlink": {
+    "path": "src/holyhammer/AGENTS.md",
+    "mode": "120000",
+    "target": "CLAUDE.md",
+    "unchanged_from_integration_parent": true
+  },
+  "docpath_correction": "AGENTS was dereferenced in initial worktree seam. Corrected baseline preserves symlink and applies identical docbytes to local tracked CLAUDE.md; no test/body/README changes."
+}

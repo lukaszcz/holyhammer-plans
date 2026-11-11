@@ -1,0 +1,11 @@
+{
+  "status": "CLOSED_OWNED_WORKTREE_AND_BRANCHES_REMOVED",
+  "verified_retained_source_and_reuse_pins": 9,
+  "remove_owned_worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-training-views-isolation",
+  "remove_owned_branches": [
+    "codex/task18-training-views-isolation",
+    "codex/task18-training-views-isolation-corrected"
+  ],
+  "integration": "c424adaa3ade058985f76a3e50aef476c37f3757",
+  "remaining_main_and_graph": "root owns actual checks; no expensive unchanged body rerun"
+}

@@ -1,0 +1,155 @@
+diff --git a/src/holyhammer/CLAUDE.md b/src/holyhammer/CLAUDE.md
+index 051a0cf4b0..b6c58b3eb1 100644
+--- a/src/holyhammer/CLAUDE.md
++++ b/src/holyhammer/CLAUDE.md
+@@ -15,17 +15,23 @@ clearly marked as such.  Preserve this across any refactor.
+ 
+ From this directory (`src/holyhammer/`):
+ 
+-    ../../bin/Holmake selftest.exe && ./selftest.exe  # unit + integration
+-    ../../bin/Holmake smoke.exe    && ./smoke.exe      # e2e, needs provers
+-
+-`selftest.exe` runs every `test_*` section (each a top-level `fun`
+-called at the bottom of `selftest.sml`, using `testutils`).  There is
+-no per-test flag; comment out the top-level call to isolate a section.
+-Sections needing a real prover self-skip when `hhProver.probe` finds
+-none (they print `OK`), so a green run without provers installed does
+-**not** exercise proof search.  Some sections gate on env vars
+-(e.g. `HHEVAL_INTEGRATION_TEST`).  Under the whole-tree build the full
+-selftest runs only when `HOLSELFTESTLEVEL` is set (see `Holmakefile`).
++    HOLSELFTESTLEVEL=1 ../../bin/Holmake selftest.log  # unit + integration
++    ../../bin/Holmake smoke.exe && ./smoke.exe        # e2e, needs provers
++
++`selftest.log` is the authoritative ordinary gate: its mandatory
++`training-views-selftest.log` prerequisite runs the complete training-view
++fixture in a separate fresh process, then the main process runs the other
++ordinary sections. Both Poly/ML runs use one GC thread and a 4 GiB heap
++limit. Direct `./selftest.exe` runs only the main process; it does not replace
++the log target or the other standalone fixture targets in `Holmakefile`.
++Explicit extended selections keep their own groups. To run training views
++alone, request `Holmake training-views-selftest.log`.
++
++Sections needing a real prover self-skip when `hhProver.probe` finds none
++(they print `OK`), so a green run without provers installed does **not**
++exercise proof search. Some sections gate on env vars (for example,
++`HHEVAL_INTEGRATION_TEST`). The whole-tree build runs the ordinary gate when
++`HOLSELFTESTLEVEL` is set.
+ 
+ Prover-parsing tests are hermetic: they replay recorded prover stdout
+ from `test-data/` rather than invoking a binary.  When you change output
+diff --git a/src/holyhammer/Holmakefile b/src/holyhammer/Holmakefile
+index d3d862dda2..106f54d1e1 100644
+--- a/src/holyhammer/Holmakefile
++++ b/src/holyhammer/Holmakefile
+@@ -242,7 +242,8 @@ learning-user-bootstrap.uo: learning-user-bootstrap.sml \
+ EXTRA_CLEANS = readiness-process.exe readiness-lifecycle-selftest.exe \
+                phase4-process.exe \
+                readiness-native-selftest.exe \
+-               selftest.exe selftest.log scheduler-selftest.log \
++               selftest.exe selftest.log training-views-selftest.log \
++               training-views-selftest.log.failed scheduler-selftest.log \
+                nb-selftest.log scheduler-selftest.log.failed \
+                nb-selftest.log.failed observation-selftest.log \
+                observation-selftest.log.failed selection-namespace-selftest.log \
+@@ -251,7 +252,41 @@ EXTRA_CLEANS = readiness-process.exe readiness-lifecycle-selftest.exe \
+                store-process.exe learning-process.exe \
+                eval-restart-process.exe learn-base-process.exe
+ 
++# This owning fixture has its own fresh process, never a larger heap.
++# The explicit target always selects it, even inside an extended invocation.
++ifdef POLY
++training-views-selftest.log: selftest.exe $(dprot $(HOLDIR)/bin/hol) \
++                            $(dprot $(HOLDIR)/bin/hol.state)
++	@d=$$(mktemp -d) || exit $$?; \
++	  trap 's=$$?; trap - 0; rm -rf "$$d"; \
++	    if [ $$s -ne 0 ] && [ -f "$@" ]; then mv "$@" "$@.failed"; fi; \
++	    exit $$s' 0; \
++	  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM; \
++	  unset HHCONFIG_TEST_ROOT; \
++	  HOL4_HOLYHAMMER_EXTENDED_SELFTEST=training-views \
++	    HOL4_HAMMER_DIR="$$d" HOL4_SCRATCH="$$d/scratch" \
++	    $(protect $(HOLDIR)/bin/hol) --gcthreads=1 --maxheap=4096 run \
++	    --holstate=$(protect $(HOLDIR)/bin/hol.state) selftest > $@ 2>&1
++else
++training-views-selftest.log: selftest.exe
++	@d=$$(mktemp -d) || exit $$?; \
++	  trap 's=$$?; trap - 0; rm -rf "$$d"; \
++	    if [ $$s -ne 0 ] && [ -f "$@" ]; then mv "$@" "$@.failed"; fi; \
++	    exit $$s' 0; \
++	  trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM; \
++	  unset HHCONFIG_TEST_ROOT; \
++	  HOL4_HOLYHAMMER_EXTENDED_SELFTEST=training-views \
++	    HOL4_HAMMER_DIR="$$d" HOL4_SCRATCH="$$d/scratch" \
++	    ./selftest.exe > $@ 2>&1
++endif
++
+ ifdef HOLSELFTESTLEVEL
++# Ordinary selftests include both processes. Explicit extended groups retain
++# their own selection and do not implicitly run this mandatory ordinary part.
++ifeq ($(HOL4_HOLYHAMMER_EXTENDED_SELFTEST),)
++all: training-views-selftest.log
++selftest.log: training-views-selftest.log
++endif
+ all: selftest.log scheduler-selftest.log nb-selftest.log observation-selftest.log \
+      selection-namespace-selftest.log
+ all: persistence-selftest.log delta-codec-selftest.log
+diff --git a/src/holyhammer/README b/src/holyhammer/README
+index 25067abcf2..ae740bdbca 100644
+--- a/src/holyhammer/README
++++ b/src/holyhammer/README
+@@ -162,10 +162,13 @@ Sealed Phase 4 experiment preparation and commands for later measurements
+ are documented in README-phase4-preflight.md. Preparation executes no
+ measured query; readiness/effectiveness gates are assessed by later tasks.
+ 
+-The ordinary `selftest.sml` run is the minutes-scale deterministic gate used
+-by `bin/build -t`.  It compiles all extended fixture definitions, but does not
+-run real-process, crash/recovery, long concurrency, repeated base-generation,
+-or large-corpus tests.  Run that evidence explicitly instead:
++The ordinary `HOLSELFTESTLEVEL=1 Holmake selftest.log` gate used by
++`bin/build -t` runs training views in its mandatory
++`training-views-selftest.log` prerequisite, then the remaining main tests in
++a fresh process. Direct `./selftest.exe` runs only the main part. The gate
++compiles all extended fixture definitions; additional real-process,
++crash/recovery, long concurrency, repeated base-generation and large-corpus
++fixtures remain explicit extended selections. Run that evidence instead:
+ 
+     cd src/holyhammer
+     ./extended-selftest
+diff --git a/src/holyhammer/selftest.sml b/src/holyhammer/selftest.sml
+index 767ca7a360..58b2249fce 100644
+--- a/src/holyhammer/selftest.sml
++++ b/src/holyhammer/selftest.sml
+@@ -12,9 +12,9 @@ open testutils
+    inventory. *)
+ val holyhammer_public_namespace_fixture = boolTheory.TRUTH
+ 
+-(* Ordinary Holmake selftests must remain a minutes-scale gate.  The same
+-   compiled source contains the expensive process/crash/concurrency/corpus
+-   fixtures, selected only by the tracked extended-selftest harness. *)
++(* Ordinary Holmake selftests run training views in a separate mandatory
++   process to bound retained fixture state. The same compiled source also
++   serves the explicitly selected process/crash/concurrency/corpus groups. *)
+ val holyhammer_extended_part =
+   OS.Process.getEnv "HOL4_HOLYHAMMER_EXTENDED_SELFTEST"
+ 
+@@ -18837,7 +18837,7 @@ fun test_hhEval_training_views () =
+     Exn.release outcome
+   end
+ 
+-val _ = run_primary test_hhEval_training_views
++val _ = run_extended_part "training-views" test_hhEval_training_views
+ 
+ fun test_hhEvalCheckpoint_durable_units () =
+   let
+@@ -29607,7 +29607,10 @@ val _ = if primary_harness () andalso
+ 
+ val _ = if not (primary_harness ()) then ()
+   else case holyhammer_extended_part of
+-      SOME "streaming" =>
++      SOME "training-views" =>
++        expect "HolyHammer training-view fixtures are complete"
++          (!extended_phase4_tests = 1)
++    | SOME "streaming" =>
+         expect "HolyHammer canonical streaming fixtures are complete"
+           (!extended_phase4_tests = 1)
+     | SOME "streaming-constituent" =>
