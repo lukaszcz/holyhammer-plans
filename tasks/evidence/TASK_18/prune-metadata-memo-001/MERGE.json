@@ -1,0 +1,17 @@
+{
+  "status": "EXACT_PRE_MEMO_BLOBS_RESTORED",
+  "commit": "9b5b669316819c9cf7d8846e62125043ecf8ba01",
+  "parent": "41a3dc09e215d51c5654cb96387a092764799a1f",
+  "component": "f08b84b41c79429399bbfa3604d03eb06dee3b24",
+  "restored_revision": "e4b5f60631ccb9c620f396ff5460197bfa09f9af",
+  "files": {
+    "src/holyhammer/hhNBData.sml": "22a2338bdaedcfa8781044f1718b417d7be26c1e3adaec81c8945133b8ad4b0a",
+    "src/holyhammer/captured-setup-test/run.sh": "5274c687c91c26f822d71ead4c87be56923a2334be149e94fbe5af0422fe7477",
+    "src/holyhammer/captured-setup-test/selftest.sml": "508156bc4fb253d1b77326b2e87270d855e3b584cac45fcb02357a43e390b018"
+  },
+  "review_sha256": "49cddffca0e3e6139378a86531c503275f040b688cdc12311cb76d7be9ac4588",
+  "diff_check": 0,
+  "unchanged": "all other paths including D/Layout; unrelated untracked preserved",
+  "reused_checks": 53,
+  "new_native": false
+}
