@@ -1,0 +1,26 @@
+{
+  "status": "PASS_FOCUSED_ONLY",
+  "head": "2828966b4332b61b67638b7adff6acfb6d4943aa",
+  "base": "e140ce0b678c3efb0828e808a390a22784477eb6",
+  "runtime_revision": "a1c94deab0f27d8f8eea52efa9331b041e560f27",
+  "owned_files": [
+    "src/holyhammer/hhNBData.sml",
+    "src/holyhammer/captured-setup-test/selftest.sml"
+  ],
+  "checks": 53,
+  "existing": 51,
+  "new_ordinary_DB_groups": 2,
+  "actual": {
+    "returncode": 0,
+    "wall_seconds": 7.223090410232544,
+    "user_seconds": 6.818,
+    "system_seconds": 0.951893,
+    "max_rss_kib": 662980,
+    "all_frozen_inputs_unchanged": true
+  },
+  "patch_sha256": "aa6289b7fb07b5862033409e3fd8aa4001d7a73f4867fcb143a13bc2212a30a0",
+  "log_sha256": "c76d47d556b98bfde09e237cd15cef170f2cea4caa86d70e8e3fb0da9ef6f67b",
+  "retained_mappings": 33,
+  "stage": "/tmp/hh-captured-setup.lED0PtGl",
+  "scope": "One existing captured-setup harness; no full codec or performance claim; review pending."
+}

@@ -1,0 +1,16 @@
+{
+  "head": "2828966b4332b61b67638b7adff6acfb6d4943aa",
+  "base": "e140ce0b678c3efb0828e808a390a22784477eb6",
+  "runtime_revision": "a1c94deab0f27d8f8eea52efa9331b041e560f27",
+  "inputs": {
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/hhNBData.sml": "22a2338bdaedcfa8781044f1718b417d7be26c1e3adaec81c8945133b8ad4b0a",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/hhLearnDelta.sml": "e5050bcc2098e1e0236a82acfef1fbcb1e97d6e0d29a3e7481854c726e986338",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/hhNB.sml": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/captured-setup-test/selftest.sml": "508156bc4fb253d1b77326b2e87270d855e3b584cac45fcb02357a43e390b018",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/captured-setup-test/reference/hhNBData.sml": "28dbf9bea8c48a6014723dfb0a80dc6ec774b00e36b2a79aea26f6f765d8e619",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/dependency-fetch-001/run.sh": "b04ba6809e143183b31992ae935343c3c9a68859812e4e47f67d99f4568d2ca3"
+  },
+  "runtime": "Reuse existing A holdir/bin/hol.state under prior captured-setup route; no core/runtime changes",
+  "expected_checks": 53,
+  "patch_sha256": "aa6289b7fb07b5862033409e3fd8aa4001d7a73f4867fcb143a13bc2212a30a0"
+}

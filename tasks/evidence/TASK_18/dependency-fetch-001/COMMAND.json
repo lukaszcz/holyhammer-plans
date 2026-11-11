@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "timeout",
+    "600",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/dependency-fetch-001/run.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-dependency-fetch/src/holyhammer/captured-setup-test",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "scope": "ONE existing full captured-setup harness53 expected; explicit configured A holdir/state/no_prereqs; stage retained"
+}
