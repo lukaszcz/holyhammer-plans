@@ -21,5 +21,6 @@
     "interpretation": "Native helper is slower in this fixed micro; no performance improvement claimed."
   },
   "portability": "Literal old fallback forced in staged fixture; real narrow-Int host not executed. Product selects native only when Int.maxInt >= uint32 max. Invalid indices keep original arithmetic path including Overflow vs Subscript.",
-  "limitations": "Focused five groups, no full codec/core/formal cohort or prefix rebuild. Parent decides whether to integrate after review. Failed attempt001 syntax-only fixture inputs/raw preserved. Actual direct native flags are maxheap4096 and gcthreads1."
+  "limitations": "Focused five groups, no full codec/core/formal cohort or prefix rebuild. Parent decides whether to integrate after review. Failed attempt001 syntax-only fixture inputs/raw preserved. Actual direct native flags are maxheap4096 and gcthreads1.",
+  "integration_decision": "REJECTED by root: measured slower; no M018 for this candidate and A remains c424"
 }
