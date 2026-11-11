@@ -1,0 +1,19 @@
+{
+  "status": "EXACT_REVIEWED_COMPONENT_INTEGRATED",
+  "parent": "820c0fbe907f0e68f17ac25ec12672bed22d75f5",
+  "commit": "a1c94deab0f27d8f8eea52efa9331b041e560f27",
+  "component": "14fd907f39d8e28848b743bf73ffc319a71b09db",
+  "patch_sha256": "aa2fb7679999e7551759ef13d1ca3bfb35c8d4a142c73613ec333a8cea102411",
+  "review_sha256": "c92934e1301587a24ed46509baa51999a6877848fa8effc6a07e790505f29bdc",
+  "files": {
+    "src/holyhammer/delta-codec-test/joint-scope-fixture.sml": "28413518e866498993e6ce4e0f77b35e1b02bfb068591622d2bca0d9bc69bb56",
+    "src/holyhammer/delta-codec-test/joint-scope-inject.py": "189186fdacb85eb75294068f20efca3e2d30e8660af9af8fd7a890d2c94477dd",
+    "src/holyhammer/delta-codec-test/run.sh": "916e76180a3bda4e57f7b14083abed69a7ddd2fd0154f5fb64591ed62c4d760c",
+    "src/holyhammer/delta-codec-test/scope-proof-inject.py": "fbdbc33da1cfee41cef86274a5e39e10bfb6887367fb27aafbf5943ae791426f",
+    "src/holyhammer/hhLearnDelta.sml": "e5050bcc2098e1e0236a82acfef1fbcb1e97d6e0d29a3e7481854c726e986338"
+  },
+  "run_sh_mode": "100755 preserved",
+  "diff_check": 0,
+  "unrelated_untracked_files": "preserved",
+  "retained_mappings_verified": 44
+}

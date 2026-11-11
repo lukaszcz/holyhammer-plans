@@ -1,0 +1,292 @@
+diff --git a/src/holyhammer/delta-codec-test/joint-scope-fixture.sml b/src/holyhammer/delta-codec-test/joint-scope-fixture.sml
+new file mode 100644
+index 0000000000..43ec590074
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/joint-scope-fixture.sml
+@@ -0,0 +1,105 @@
++structure JointScopeFixture = struct
++open Codec
++structure V=V2Syntax
++fun owner ctx wire=let
++  fun one enabled shared custom expected=
++    SymbolByteFixture.with_scope enabled shared custom ctx wire
++      (fn(_,proof)=>let
++        val n= #test_count proof
++        val initial= #test_scope_credit proof()
++        val Context{compatibility,...}=ctx
++        val _= #neutral proof compatibility 0
++        val promoted= #test_scope_credit proof()=initial
++        val _= #close proof()
++      in n>=5 andalso initial=(if expected then 7*n-32 else 0)
++        andalso promoted andalso #test_scope_credit proof()=0 end)
++  val denied=let
++    val old= !test_joint_pressure
++    val _=test_joint_pressure:=true
++    val result=Exn.capture(fn()=>
++      SymbolByteFixture.with_scope true true false ctx wire
++        (fn(meter,proof)=>let
++          val paid= !test_joint_reserved
++          val _=V.release meter paid
++          val _=test_joint_reserved:=0
++        in paid>0 andalso #test_charge proof()=0 andalso
++          #test_scope_credit proof()=0 end))()
++    val _=test_joint_pressure:=old
++  in Exn.release result end
++in one true true false true andalso one false true false false
++  andalso one true false false false andalso one true true true false
++  andalso denied end
++fun parameters()=let val wide=PackedDenseFixture.supported()
++  val count=if wide then 100000 else 60000
++  val dense=2080+(if wide then 8 else 16)*count
++  val sparse=2080+96*8192
++in(count,dense,sparse,96+count,7*count-32)end
++fun kind(slot:closed_scope_data option ref)=case !slot of NONE=>"none"
++  | SOME{storage=DenseScopes _,...}=>"dense"
++  | SOME{storage=PackedDenseScopes _,...}=>"dense" | SOME _=>"sparse"
++fun capacity()=BalancedScopeFixture.with_mode true true(fn()=>let
++  val(count,dense,sparse,base,saving)=parameters()
++  val edge=dense-sparse
++  fun one credit room wrapper expected fee=let
++    val meter as V.Meter{scratch,...}=V.new_meter()
++    val slot=ref(NONE:closed_scope_data option)
++    val initial=V.scratch_limit-room
++    val _=V.reserve meter initial
++    val _=if wrapper then V.allocate_closed_scopes meter count slot else
++      V.allocate_closed_scopes_with_credit meter count credit slot
++    val held=case !slot of NONE=>0 | SOME{charge,...}=>charge
++    val good=kind slot=expected andalso held=fee andalso
++      !scratch=initial+held
++    val _=V.clear_closed_scopes meter slot
++  in good andalso !scratch=initial end
++in edge>0 andalso saving>=edge andalso
++  base+dense<=64+8*count+sparse andalso
++  one 0 V.scratch_limit true "sparse" sparse andalso
++  one (~1) V.scratch_limit false "sparse" sparse andalso
++  one (edge-1) V.scratch_limit false "sparse" sparse andalso
++  one edge V.scratch_limit false "dense" dense andalso
++  one saving dense false "dense" dense andalso
++  one saving sparse false "sparse" sparse andalso
++  one saving(sparse-1)false "none" 0 end)
++fun failures()=BalancedScopeFixture.with_mode true true(fn()=>let
++  val(count,dense,_,base,saving)=parameters()
++  fun one mode=let
++    val meter as V.Meter{scratch,evictions,...}=V.new_meter()
++    val slot=ref(NONE:closed_scope_data option)
++    val _=V.reserve meter base
++    val prior= !V.test_scope_probe
++    val _=V.test_scope_probe:=(fn event=>if event="paid" andalso mode<2
++      then(if mode=0 then raise Fail "joint allocation" else raise Interrupt)
++      else if event="installed" andalso mode=3 then
++        Thread.interrupt(Thread.self())else())
++    val completed=ref false
++    val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++      Thread_Attributes.no_interrupts(fn _=>let
++        val _=V.allocate_closed_scopes_with_credit meter count saving slot
++        val _=completed:=(kind slot="dense" andalso !scratch=base+dense)
++        val _=V.clear_closed_scopes meter slot
++        val _=V.release meter base
++      in if mode=3 then Thread_Attributes.expose_interrupt()else()end))()
++    val _=V.test_scope_probe:=prior
++    val rolled=kind slot="none" andalso
++      !scratch=(if mode<2 then base else 0)
++    val _=if mode<2 then V.release meter base else()
++    val _=V.allocate_closed_scopes_with_credit meter count saving slot
++    val retry=kind slot="dense" andalso !scratch=dense
++    val calls=ref 0
++    val old= !evictions
++    val cell=ref(SOME(fn()=>(calls:= !calls+1;
++      V.clear_closed_scopes meter slot)))
++    val _=evictions:=cell::old
++    val amount=V.scratch_limit- !scratch+1
++    val _=V.reserve meter amount val _=V.release meter amount
++    val _=cell:=NONE val _=evictions:=old
++    val expected=if mode=0 then "fail:joint allocation"
++      else if mode=1 orelse mode=3 then "interrupt" else "ok"
++  in ScopeProofFixture.result result=expected andalso rolled andalso retry
++    andalso(mode<2 orelse !completed)andalso !calls=1 andalso !scratch=0 end
++in List.all one[0,1,2,3]end)
++end
++fun test_joint_scope_owner ctx wire=JointScopeFixture.owner ctx wire
++fun test_joint_scope_capacity()=JointScopeFixture.capacity()
++fun test_joint_scope_failures()=JointScopeFixture.failures()
+diff --git a/src/holyhammer/delta-codec-test/joint-scope-inject.py b/src/holyhammer/delta-codec-test/joint-scope-inject.py
+new file mode 100644
+index 0000000000..282301e022
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/joint-scope-inject.py
+@@ -0,0 +1,58 @@
++"""Readonly same-owner credit and existing scope allocator regressions."""
++from pathlib import Path
++import sys
++
++
++def append(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++a = '  fun new_v2_certificates_source source prepared = let'
++assert s.count(a) == 1
++s = s.replace(a, '  val test_joint_pressure=ref false\n'
++              '  val test_joint_reserved=ref 0\n' + a)
++a = '      val symbol_base = if proposed=0 orelse'
++assert s.count(a) == 1
++s = s.replace(a, '''      val _=if not(!test_joint_pressure) then () else let
++        val V2Syntax.Meter{scratch,...}=meter
++        val amount=V2Syntax.scratch_limit- !scratch
++        val _=V2Syntax.reserve meter amount
++      in test_joint_reserved:=amount end
++''' + a)
++a = 'test_charge=fn () => !symbol_charge,'
++assert s.count(a) == 1
++s = s.replace(a, 'test_scope_credit=scope_credit,\n        ' + a)
++p.write_text(append(s, (here / 'joint-scope-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++p.write_text(append(p.read_text(), '''
++  val test_joint_scope_owner : context -> string -> bool
++  val test_joint_scope_capacity : unit -> bool
++  val test_joint_scope_failures : unit -> bool
++'''))
++p = stage / 'selftest.sml'
++p.write_text(append(p.read_text(), '''
++val joint_theorem=arithmeticTheory.ADD1
++val joint_context=D.context{environment=Context.snapshot(),
++  compatibility="joint envelope",schema="joint features",
++  facts=[("p",joint_theorem)]}
++val joint_observation=case D.human joint_context
++  {subject=D.Saved "p",theorem=joint_theorem,features=[],
++   dependencies=SOME["p"],original_count=1,definition=false,
++   provenance="joint envelope"}of D.Verified obs=>obs
++  | _=>raise Fail "joint fixture observation"
++val joint_state= #state(D.add{epoch=0,observation=joint_observation}
++  (D.empty joint_context))
++val joint_wire=hd(#1(v2c_unpack(PublicD.encode_snapshot
++  (SOME(hhAuthority.fixture "first"))joint_state)))
++val _=check "joint scopes: only paid live Byte owner supplies scalar saving"
++  (D.test_joint_scope_owner joint_context joint_wire)
++val _=check "joint scopes: zero wrapper exact envelope and scratch denial"
++  (D.test_joint_scope_capacity())
++val _=check "joint scopes: paid failure queued IRQ eviction and retry refund"
++  (D.test_joint_scope_failures())
++'''))
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 7f47a94ce4..ad4ca582b3 100644
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5443,6 +5443,7 @@ python3 "$here/unit-index-step-inject.py" "$stage"
+ python3 "$here/compact-observation-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+ python3 "$here/symbol-byte-inject.py" "$stage"
++python3 "$here/joint-scope-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/delta-codec-test/scope-proof-inject.py b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+index 5c9855dff7..59f65391e9 100644
+--- a/src/holyhammer/delta-codec-test/scope-proof-inject.py
++++ b/src/holyhammer/delta-codec-test/scope-proof-inject.py
+@@ -64,7 +64,7 @@ replace('''                (Array.update(values,at,0);
+                  (!test_scope_publish_probe)("height",id);
+                  Array.update(values,at,!nodes*packed_scope_radix+ !height);
+                  (!test_scope_publish_probe)("after",id))''')
+-replace('    fun allocate_closed_scopes meter count slot =',
++replace('    fun allocate_closed_scopes_with_credit meter count credit slot =',
+         '    val test_scope_enabled = ref true\n'
+         '    val test_scope_dense = ref true\n'
+         '    val test_scope_packed = ref false\n'
+@@ -73,7 +73,7 @@ replace('    fun allocate_closed_scopes meter count slot =',
+         '    val test_scope_override = ref\n'
+         '      (NONE : closed_scope_data option ref option)\n'
+         '    val test_scope_probe = ref (fn (_ : string) => ())\n'
+-        '    fun allocate_closed_scopes meter count slot =')
++        '    fun allocate_closed_scopes_with_credit meter count credit slot =')
+ replace('val capacity=Int.min(count,#observations limits)',
+         'val capacity=case !test_scope_capacity of SOME n=>n\n'
+         '          | NONE=>Int.min(count,#observations limits)')
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 400699cce4..1e02dae50e 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -2978,7 +2978,7 @@ struct
+        no record or SOME is allocated per dense node. Sparse denial fallback
+        retains its original total96-byte-per-old-slot allowance, with six
+        packed16-byte or four native24-byte slots, never alongside dense. *)
+-    fun allocate_closed_scopes meter count slot =
++    fun allocate_closed_scopes_with_credit meter count credit slot =
+       if Option.isSome(!slot) then () else let
+         fun allocate amount make = let
+           val paid=ref false
+@@ -3003,14 +3003,15 @@ struct
+           | SOME maximum=>IntInf.fromInt maximum>=17184067584
+         val dense_width=if packed_dense then 8 else 16
+         val dense_capacity=Int.min(count,#observations limits)
+-        (* Never displace other optional owners with more payload than the
+-           established Sparse envelope. All products are preflight-bounded. *)
++        val credit=Int.max(0,Int.min(credit,scratch_limit))
++        (* Credit is a paid same-owner saving, not a quota or refund. Both
++           products and their at-most2*scratch_limit sum are native-safe. *)
+         val dense_fits=dense_hooks andalso count>0 andalso
+           count<Array.maxLen andalso
+           count<=(scratch_limit-2080) div dense_width andalso
+           dense_capacity>0 andalso
+           dense_capacity<=(scratch_limit-2080) div 96 andalso
+-          dense_width*count<=96*dense_capacity
++          dense_width*count<=96*dense_capacity+credit
+         val dense=if not dense_fits then false else
+           allocate (2080+dense_width*count) (fn()=>
+             if packed_dense then PackedDenseScopes(Array.array(count,0))
+@@ -3030,6 +3031,8 @@ struct
+               PackedSparseScopes(Array.array(slots,0),Array.array(slots,0))
+             else SparseScopes(Array.array(slots,0),Array.array(slots,0),
+               Array.array(slots,0)))) end
++    fun allocate_closed_scopes meter count slot =
++      allocate_closed_scopes_with_credit meter count 0 slot
+     fun cells meter count bytes = let
+       val n = IntInf.fromInt count * IntInf.fromInt bytes + 32
+     in if count < 0 orelse n > IntInf.fromInt scratch_limit then
+@@ -5787,11 +5790,11 @@ fun native_crc32_try meter (span as {len,...}) =
+         (clear_closed_scopes();close_arities();
+          symbols := NoSymbols;symbol_generation := 1;
+          V2Syntax.release meter (!symbol_charge); symbol_charge := 0)
+-      val _ = if proposed=0 orelse
++      val symbol_base = if proposed=0 orelse
+         not (V2Syntax.optional_cells meter
+-          (proposed+symbol_padding) symbol_width) then () else let
+-          val _ = symbol_charge :=
+-            32+symbol_padding*symbol_width+symbol_width*proposed
++          (proposed+symbol_padding) symbol_width) then 0 else let
++          val paid=32+symbol_padding*symbol_width+symbol_width*proposed
++          val _ = symbol_charge := paid
+         in if V2Syntax.optional_cells meter 1 64 then let
+             val cell = ref (SOME clear_symbols)
+             val V2Syntax.Meter {evictions,...} = meter
+@@ -5800,13 +5803,22 @@ fun native_crc32_try meter (span as {len,...}) =
+               else Symbols
+                 (Array.array(proposed,NONE : symbol_certificate option))
+             val _ = symbol_registration := SOME cell
+-          in evictions := cell:: !evictions end
+-          else clear_symbols () end
++          in evictions := cell:: !evictions;paid end
++          else (clear_symbols ();0) end
++      (* Return only a scalar after the Byte holder borrower unwinds. Its
++         base fee is the actual successful admission above; promotion fees
++         cancel against the identical old shared-neutral representation. *)
++      fun scope_credit () = let
++        val byte_live=case !symbols of ByteSymbols _=>true
++          | SharedSymbols(ByteSymbols _,_)=>true | _=>false
++      in if !symbol_generation<>0 orelse not byte_live then 0 else
++        Int.max(0,64+8*proposed-symbol_base) end
+       (* Reuse the existing optional owner's registration and lifetime. *)
+       fun allocate_scopes () =
+         if proposed=0 orelse !symbol_generation<>0 orelse
+           (case !symbols of NoSymbols=>true | _=>false) then ()
+-        else V2Syntax.allocate_closed_scopes meter count closed_scopes
++        else V2Syntax.allocate_closed_scopes_with_credit
++          meter count (scope_credit ()) closed_scopes
+       fun allocate_arities ()=Thread_Attributes.with_attributes
+         Thread_Attributes.no_interrupts (fn _=>
+           if !symbol_generation<>0 orelse proposed=0 orelse

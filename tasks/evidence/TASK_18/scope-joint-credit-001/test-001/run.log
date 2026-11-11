@@ -1,0 +1,20 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml:13404: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml:13416: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml:16834: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml:16837: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml:18438: error: Arguments of andalso must have type bool*bool.
+   Arguments:
+      (completed := (kind slot = "dense"), ! scratch = (base + dense)) :
+      unit * bool
+   Reason: Can't unify bool to {} (Incompatible types)
+Found near
+  completed := (kind slot = "dense") andalso ! scratch = (base + dense)
+error in quse /tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta.sml : Fail "Static Errors"
+error in load /tmp/hh-delta-codec-test.jgMCa2nM/hhLearnDelta : Fail "Static Errors"
+error in load selftest : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"
