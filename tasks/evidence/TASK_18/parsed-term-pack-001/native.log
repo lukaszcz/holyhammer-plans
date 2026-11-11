@@ -1,0 +1,15 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.4ddjx3c3/hhLearnDelta.sml:13879: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.4ddjx3c3/hhLearnDelta.sml:13891: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.4ddjx3c3/hhLearnDelta.sml:17368: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.4ddjx3c3/hhLearnDelta.sml:17371: warning: (before) has infix status but was not preceded by op.
+<<HOL message: Created theory "task18_parsed_term_fixture">>
+parsed term pack: all tags, field widths and exact offset fallback ...       OK
+parsed term pack: dynamic observer callbacks, errors and interrupts ...      OK
+parsed term pack: actual indexed-read charges and work limits ...            OK
+parsed term pack: parse validation, debit and cancellation parity ...        OK
+parsed term pack: unchanged public wire, counts and malformed data ...       OK

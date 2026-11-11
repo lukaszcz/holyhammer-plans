@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "actual": {
+    "returncode": 0,
+    "timeout": false,
+    "started_ns": 1794411051252072535,
+    "finished_ns": 1794411062589173376,
+    "wall_seconds": 11.337100374999864,
+    "user_seconds": 10.907009,
+    "system_seconds": 0.8459949999999999,
+    "max_rss_kib": 803588
+  },
+  "groups": 5,
+  "all_expected_labels": [
+    "parsed term pack: all tags, field widths and exact offset fallback ...       OK",
+    "parsed term pack: dynamic observer callbacks, errors and interrupts ...      OK",
+    "parsed term pack: actual indexed-read charges and work limits ...            OK",
+    "parsed term pack: parse validation, debit and cancellation parity ...        OK",
+    "parsed term pack: unchanged public wire, counts and malformed data ...       OK\n"
+  ],
+  "source_readbacks": 15,
+  "all_frozen_inputs_unchanged": true,
+  "retained_consumed_files": 6,
+  "runtime_revision": "c424adaa3ade058985f76a3e50aef476c37f3757",
+  "coverage": [
+    "All5 tags/rawBound4294967295; atom/type count width transitions0/1/2/3/4/7/8/9/15/16/17/31/32/33; term counts through512; empty domains; native-fit boundary35/36; actual whole-table forced31 offset fallback.",
+    "Dynamic observer installation after parse and callback self-replacement, exact3/4tag+field calls; field-stop errors/Interrupts; bounds beforecallbacks.",
+    "Semantic and standard cursor native5 indexed reads versus literal wire16; forced31 still16; each tag preserves index work limit1 and fails nextlookup.",
+    "Literal pre-pack parser reference: all fields/invalidtags/refs/truncation and parse fuel/interrupt demand-point parity; same parse work, scratch and peak.",
+    "Actual public V1/V2 wire/count/tree parity and resealed malformed numeric feature parity versus old parser and denied packing."
+  ],
+  "memory": "Same charged8-byte cells and3-field view/64borrowed allowance. One immediate layout replaces old owner capture; static helper frame unwinds before constructor; no mask/width records/cache/array/quota changes.",
+  "native_log": {
+    "sha256": "9810dba674dae336f3d706726b7ecd885bddebc8544d9f2632f9b1ba2c61488e",
+    "bytes": 1149
+  },
+  "scope": "Five focused codec groups only; no core/main/prefix/cohort repetition or latency acceptance claim."
+}
