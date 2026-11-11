@@ -1,0 +1,31 @@
+{
+  "candidate_body_sha256": "8c6f110504f2ad6febc65da6cd8f620cc2ef5c63d7bccdd7e80e380b4941333d",
+  "expected_module_files": "len(modules)*4",
+  "files": {
+    "BINDING-PENDING.json": "d530248b077dbae98632122794f889722b1199d5b2d15d08d8840e149c5bd0b5",
+    "PLAN.txt": "e2ecf9418aacfc4b7b73648d57a0499661bb99addd1bd652104e61a98680ec62",
+    "PREFIX-TRANSPORT.json": "b6aa09245c1a627f27e52fdd679ce4b7d7ec4e74538e62005e5d5dfe855521cb",
+    "PREPARATION.json": "0dcca1ef2c9f103cfbc001f5f58bef9f5044d7c79748c40818b6088338ed6ebb",
+    "bind_runtime.py": "4bcb8bbd3af365c41641d70ed9bd74956d013a176107734ca0c3497f04a691c5",
+    "commands.json": "b0bbbc19229607688f8088d788a8d07fc743de1c61a599f9c28badb55d04863d",
+    "immutable-inputs.json": "22962dbc7759602dd8a35e206abe3539450044b50f6676dc736dc5e611d54116",
+    "materials/.hol/objs/hhScreenRoles.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "materials/.hol/objs/hhScreenRoles.uo": "b851d0041eb58860e0968ada27c8598aff9634889a664255af40f8219ccf8fc9",
+    "materials/.hol/objs/hhStartupBenchBridge.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "materials/.hol/objs/hhStartupBenchBridge.uo": "7ef9ec905dbc8e53e8152847d1828cd5887e7c615def6cd84378eaab610a975e",
+    "materials/hhScreenRoles.sml": "728c5e8ed43f1df9e4b7732bc9affab2d59f1cab6e41681ea62087f388762887",
+    "materials/hhStartupBenchBridge.sml": "e8caff1ad230c0dd91785f5b826203ff5f46b22779762a94c854c4b32fe28c4f",
+    "module-declaration.json": "8febf15258eee429451eff3f19ae7279a2571e52b98028391a55878395485eaf",
+    "run_phase.py": "8701965a808223630938193e782f98d7f620472236fc9c03f06aa3a8acebae2f"
+  },
+  "module_binding_files": 48,
+  "module_declaration": {
+    "sha256": "8febf15258eee429451eff3f19ae7279a2571e52b98028391a55878395485eaf",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/module-declaration.json"
+  },
+  "module_stems": 12,
+  "native_started": false,
+  "semantic_and_latency_acceptance": "PENDING fresh012full57; latestformal011 validFAIL470/512+66/66 retained",
+  "source_revision": null,
+  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026_PASS"
+}

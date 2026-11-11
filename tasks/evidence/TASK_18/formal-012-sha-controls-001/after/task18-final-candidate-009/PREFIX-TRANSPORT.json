@@ -1,0 +1,20 @@
+{
+  "normal026_closure": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-026/NORMAL-CLOSURE.json"
+  },
+  "normal_review": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/normal-workflow-026/REVIEW.md"
+  },
+  "prefix_actual_review": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/ACTUAL-REVIEW.md"
+  },
+  "prefix_result": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/RESULT.json"
+  },
+  "scope": "Both roles require actual reviewed prefix004 built from the current SHA core after normal026 integration; no prefix003 or prefix002 runtime reuse. All new runtime/result/review hashes remain zero until actual closure.",
+  "status": "INERT_PENDING_SHA_CORE_PREFIX004_AND_NORMAL026"
+}

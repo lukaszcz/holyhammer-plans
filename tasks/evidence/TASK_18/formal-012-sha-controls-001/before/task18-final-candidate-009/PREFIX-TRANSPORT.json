@@ -1,0 +1,20 @@
+{
+  "normal026_closure": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-026/NORMAL-CLOSURE.json"
+  },
+  "normal_review": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/normal-workflow-026/REVIEW.md"
+  },
+  "prefix_actual_review": {
+    "sha256": "fbcd4e0ac3092f9f35b62d0c043dc53fd11f05062319bc79a464fbd44f4b6929",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/ACTUAL-REVIEW.md"
+  },
+  "prefix_result": {
+    "sha256": "a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/RESULT.json"
+  },
+  "scope": "Both roles must use actual reviewed prefix003; no prefix002 runtime reuse. Prior transport and proofs remain historical.",
+  "status": "INERT_REUSE_REVIEWED_PREFIX003_PENDING_NORMAL026"
+}

@@ -1,0 +1,391 @@
+--- before/task18-final-candidate-009/commands.json
++++ after/task18-final-candidate-009/commands.json
+@@ -1,13 +1,13 @@
+ {
+   "build-state": {
+     "argv": [
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
+       "--minheap=4096",
+       "--maxheap=4096",
+       "--gcthreads=1",
+       "buildheap",
+       "-b",
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state",
+       "-o",
+       "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-009/materials/hh-role.state",
+       "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhReadinessMetrics.uo",
+@@ -27,7 +27,7 @@
+   },
+   "export-image": {
+     "argv": [
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
+       "--minheap=4096",
+       "--maxheap=4096",
+       "--gcthreads=1",
+--- before/task18-final-candidate-009/BINDING-PENDING.json
++++ after/task18-final-candidate-009/BINDING-PENDING.json
+@@ -10,9 +10,9 @@
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-026/NORMAL-CLOSURE.json"
+   },
+-  "prefix003_result": {
+-    "sha256": "a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b",
+-    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/RESULT.json"
++  "prefix004_result": {
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/RESULT.json"
+   },
+   "source_revision": null,
+   "status": "INERT_PENDING_FINAL_REV_NORMAL026_PASS_REVIEW_ROOT_GRANT"
+--- before/task18-final-candidate-009/PREFIX-TRANSPORT.json
++++ after/task18-final-candidate-009/PREFIX-TRANSPORT.json
+@@ -8,13 +8,13 @@
+     "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/normal-workflow-026/REVIEW.md"
+   },
+   "prefix_actual_review": {
+-    "sha256": "fbcd4e0ac3092f9f35b62d0c043dc53fd11f05062319bc79a464fbd44f4b6929",
+-    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/ACTUAL-REVIEW.md"
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/ACTUAL-REVIEW.md"
+   },
+   "prefix_result": {
+-    "sha256": "a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b",
+-    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/RESULT.json"
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/RESULT.json"
+   },
+-  "scope": "Both roles must use actual reviewed prefix003; no prefix002 runtime reuse. Prior transport and proofs remain historical.",
+-  "status": "INERT_REUSE_REVIEWED_PREFIX003_PENDING_NORMAL026"
++  "scope": "Both roles require actual reviewed prefix004 built from the current SHA core after normal026 integration; no prefix003 or prefix002 runtime reuse. All new runtime/result/review hashes remain zero until actual closure.",
++  "status": "INERT_PENDING_SHA_CORE_PREFIX004_AND_NORMAL026"
+ }
+--- before/task18-final-candidate-009/immutable-inputs.json
++++ after/task18-final-candidate-009/immutable-inputs.json
+@@ -24,42 +24,42 @@
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-001/boundary/thread-guard.sml": "a8991ccd1d86b34268d4afdd09844e5d6f184128a1adada41133c23faf59a83f",
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-001/boundary/validator.py": "2e96557077b0ce84378c7d76577bd0f8928db7bada80cdee27647331176c42b4",
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-002/boundary/ordinary-transport-qualified-002/manifest.json": "c1cfc528da70c5c668f92380608bf7c10d5e1bbb2e12e3212ed99ead2b39f081",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/ACTUAL-REVIEW.md": "fbcd4e0ac3092f9f35b62d0c043dc53fd11f05062319bc79a464fbd44f4b6929",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/CORE-PINS.json": "7b0c22ce1d08cc417841fe3b6fa1983dd10680b36c39b2334747eb650cb622a6",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/NATIVE-SOURCE-AFTER.json": "7f004f59747e4e68c086cf3f850cb9b7980eef126ee30f0ae3b57e96906c0156",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/NATIVE-SOURCE-BEFORE.json": "3a942e502d0eac0f75910f394413bbf6983c8e5b1fce790f48396c77358472fb",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/RESULT.json": "a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/SOURCE.json": "e2764c0e22aef655ddd7502fca5460c582e856c086be31a4f9ebe6007b9440a4",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/.hol/objs/hhPostColdOrdinary.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/.hol/objs/hhPostColdOrdinary.uo": "7dc0049a66d8acccd8ec77fa3c905d4500c69f8748134fa7fb086cf3fc7daf97",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/.hol/objs/hhPostColdReferenceOrdinary.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/.hol/objs/hhPostColdReferenceOrdinary.uo": "4637234df58b1ffb8ffbcf9260f57483739a88fbe8f151e22c5ca59e3f358653",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/accounting.py": "c610b5dcfc4ccab0fe607d7fcc080abf03575637e9b7629efef1bcf0d70da9c2",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/cursor_instrument.py": "607b99e7eb020dd713d79f93236e8bea5ef24eb8b6474ac19c8b0234c301b750",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/Event_Timer.sml": "4be84f7b0f51c3e2fdf202d2085f22fd4c94fce5b39f32bcea62ae8dc83d8658",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/Future.sml": "dacbb69ce44ea446e9245d95b8c0a0d6f3287ffe9485e785f34fbdc0a9204fbd",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/HOLSource.sig": "c97dd19ab8a8ff8dc7429eed68b3f8b4ecfa7df135784a7b1dd170142a4c94aa",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/HOLSource.sml": "b91e8deaf1972ef620e1bcf3c3580a748b3b5d5b577c9cf40fa654f028192634",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/Theory.sml": "b1e16350bf8554a5f4fc362659bd8f2f8346bbd994f8fd1cffef28700aaeab5b",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/TheoryReader.sig": "3229ed6384c135c283de758445c6b5898d5d59d56f309bb650f219bff08fe3b3",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/TheoryReader.sml": "8844ae0e4a81d8fc6d4892cc68553755076c5e5103ab9d9f8703de049e5d9b01",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/hhGlobalObserver.sml": "cef1f271e7208729a21858e0231c926029349d3143e8f49e1caddb07cadcf89e",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/hol.ML": "90e4d629861386cc2fe037d4a3e5f1b9cd14f4ad28a8bf4690cdcc24c064abd5",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/poly-init.ML": "60d904ae4cca74f9bf80508f9ada112968953ab175580a9d567a9c42f8565a58",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/poly-init2.ML": "5cee66b04b7fcf8104950c2a103f6f5203397d18c3e3700fc535a60dbd0e58fb",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/quse.sig": "6ddd676da4a9c43999e2bd53910b0f0efa94f30ecd925cf8252a0491fcf72643",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/generated-source/quse.sml": "a49db0fed2948a8d22dbb399ae9015d6cea4a1c9c842409bce5d155597b6173f",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/hhPostColdOrdinary.sml": "615781812103d36d7851ac30256549733a54cba296fa003d975a17c0be3cb3f6",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/hhPostColdReferenceOrdinary.sml": "2dce25403149bf53082d70109ebda417a1410d84bbe15a3dc78be54f2427c95d",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/instrumentation/clock.sml": "f4933bb80fccdfad16bd4266b1d436da29d68dd1c5d9be2a781bb2d7f11cbccd",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/instrumentation/instrument.py": "cb88c6129808c8d52c4856d7d9243e5321c93bfc050e3836c5079fbbefe96880",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/instrumentation/monotonic.sml": "e173274beb5582ca701b394af781c03909b6fee51fc0f87a6dd785069a892c35",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/instrumentation/prototype002_instrument.py": "1994249a3a1c2f7fdff1f2adcf4b8434441d135de6e9afcd5a04af967bf8d0f0",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/instrumentation/thread-guard.sml": "a8991ccd1d86b34268d4afdd09844e5d6f184128a1adada41133c23faf59a83f",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/launcher-build.sml": "76f8179141592908d3757a89fc65f79d0bfd03393dbcb21d6c054b1496b46d84",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol": "f109cf0c4d88aa40234172417ed970b9311422622b48d4a23f2406a86beb0495",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/ordinary-transport-qualified-002/transport.sml": "ce57d426198679c0ebac7c8c7c3a54f39fd8372d309d5b971abcbd8e33ab9b96",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state": "47171b5eac0213c6e76fac2624652a78b77246f60c7b584e538ef47147fc6419",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/ACTUAL-REVIEW.md": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/CORE-PINS.json": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/NATIVE-SOURCE-AFTER.json": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/NATIVE-SOURCE-BEFORE.json": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/RESULT.json": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/SOURCE.json": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/.hol/objs/hhPostColdOrdinary.ui": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/.hol/objs/hhPostColdOrdinary.uo": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/.hol/objs/hhPostColdReferenceOrdinary.ui": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/.hol/objs/hhPostColdReferenceOrdinary.uo": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/accounting.py": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/cursor_instrument.py": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/Event_Timer.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/Future.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/HOLSource.sig": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/HOLSource.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/Theory.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/TheoryReader.sig": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/TheoryReader.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/hhGlobalObserver.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/hol.ML": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/poly-init.ML": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/poly-init2.ML": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/quse.sig": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/generated-source/quse.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/hhPostColdOrdinary.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/hhPostColdReferenceOrdinary.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/instrumentation/clock.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/instrumentation/instrument.py": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/instrumentation/monotonic.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/instrumentation/prototype002_instrument.py": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/instrumentation/thread-guard.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/launcher-build.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/ordinary-transport-qualified-002/transport.sml": "0000000000000000000000000000000000000000000000000000000000000000",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state": "0000000000000000000000000000000000000000000000000000000000000000",
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-001/normal-closure-summary.json": "2a31765ad3a9f081c48047889130b9f1748837c680dd269cd1ba4602e7b5ac31",
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-003/prospective-source-001/SOURCE.json": "d44158db1fd5fa9e57f5824999c76c750077c4b58d2d9f92200bab2efe5eeb30",
+     "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-candidate-003/prospective-source-001/immutable-inputs.json": "331c4602fefec610727f91730e1e7f9973e0bbbbe33e45c52ed359a572f3fa5e",
+--- before/task18-final-candidate-009/SOURCE.json.pending
++++ after/task18-final-candidate-009/SOURCE.json.pending
+@@ -2,13 +2,13 @@
+   "candidate_body_sha256": "8c6f110504f2ad6febc65da6cd8f620cc2ef5c63d7bccdd7e80e380b4941333d",
+   "expected_module_files": "len(modules)*4",
+   "files": {
+-    "BINDING-PENDING.json": "d530248b077dbae98632122794f889722b1199d5b2d15d08d8840e149c5bd0b5",
+-    "PLAN.txt": "e2ecf9418aacfc4b7b73648d57a0499661bb99addd1bd652104e61a98680ec62",
+-    "PREFIX-TRANSPORT.json": "b6aa09245c1a627f27e52fdd679ce4b7d7ec4e74538e62005e5d5dfe855521cb",
+-    "PREPARATION.json": "0dcca1ef2c9f103cfbc001f5f58bef9f5044d7c79748c40818b6088338ed6ebb",
++    "BINDING-PENDING.json": "cec25f0e1e3e19279dc892b66f21b87d0dcaa9e8817cee1264995da4193a91ad",
++    "PLAN.txt": "a7b7b9567941172971d1625de47316cfa0de7387b6d95f490dc402ae194d0124",
++    "PREFIX-TRANSPORT.json": "50ad142f78332f0322d162c69652e7c9fce3911cc0516fd7ed99152affd58f76",
++    "PREPARATION.json": "78efe0c3ac261a0b1e3328051fff61d64178c4174aa2ca885021db9f4e1294ae",
+     "bind_runtime.py": "4bcb8bbd3af365c41641d70ed9bd74956d013a176107734ca0c3497f04a691c5",
+-    "commands.json": "b0bbbc19229607688f8088d788a8d07fc743de1c61a599f9c28badb55d04863d",
+-    "immutable-inputs.json": "22962dbc7759602dd8a35e206abe3539450044b50f6676dc736dc5e611d54116",
++    "commands.json": "6b094b8a8fff1184f64d1690dccb434b0cdd3c1349202d13c884cbb407b8e37c",
++    "immutable-inputs.json": "b246ad4d70c5b34c69af169a1327e0caf5ef8a08493d5e717be5447816e50d2c",
+     "materials/.hol/objs/hhScreenRoles.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "materials/.hol/objs/hhScreenRoles.uo": "b851d0041eb58860e0968ada27c8598aff9634889a664255af40f8219ccf8fc9",
+     "materials/.hol/objs/hhStartupBenchBridge.ui": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+@@ -27,5 +27,6 @@
+   "native_started": false,
+   "semantic_and_latency_acceptance": "PENDING fresh012full57; latestformal011 validFAIL470/512+66/66 retained",
+   "source_revision": null,
+-  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026_PASS"
++  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026_PASS",
++  "shared_core_runtime": "PENDING current SHA core/normal026 five-phase closure + common prefix004; source_revision remains null"
+ }
+--- before/task18-final-candidate-009/PLAN.txt
++++ after/task18-final-candidate-009/PLAN.txt
+@@ -1 +1 @@
+-task18-final-candidate-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant.
++task18-final-candidate-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant. Both roles require the same fresh SHA core/prefix004. Normal026 includes integration plus four public-workflow phases; earlier core023/prefix003 do not certify the changed core.
+--- before/task18-final-candidate-009/PREPARATION.json
++++ after/task18-final-candidate-009/PREPARATION.json
+@@ -14,5 +14,6 @@
+   },
+   "runtime_copies": false,
+   "source_revision": null,
+-  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026"
++  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026",
++  "shared_core_scope": "Pending current normal026 five-phase core/workflow closure and common prefix004; Native SHA output-compatible repair shared by candidate/reference. Earlier core023 and prefix003 are historical only."
+ }
+--- before/task18-final-reference-009/commands.json
++++ after/task18-final-reference-009/commands.json
+@@ -1,12 +1,12 @@
+ {
+   "R-diagnostic": {
+     "argv": [
+-      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
++      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
+       "--minheap=4096",
+       "--maxheap=4096",
+       "--gcthreads=1",
+       "run",
+-      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
++      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state",
+       "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/reference.sml"
+     ],
+     "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009",
+--- before/task18-final-reference-009/TRANSPORT.json
++++ after/task18-final-reference-009/TRANSPORT.json
+@@ -2,14 +2,14 @@
+   "current48_module_evidence": null,
+   "kernel": {
+     "new-hol": {
+-      "bytes": 74331560,
+-      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
+-      "sha256": "f109cf0c4d88aa40234172417ed970b9311422622b48d4a23f2406a86beb0495"
++      "bytes": null,
++      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
++      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     },
+     "zero.state": {
+-      "bytes": 791720,
+-      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state",
+-      "sha256": "47171b5eac0213c6e76fac2624652a78b77246f60c7b584e538ef47147fc6419"
++      "bytes": null,
++      "path": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state",
++      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+     }
+   },
+   "module_binding_files": 48,
+@@ -58,7 +58,7 @@
+     "sha256": "3cc50871f2057a85895b54703f6ab6b02e93a1fad4174b8775383558dad420b3",
+     "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/reference.sml"
+   },
+-  "scope": "Natural reference algorithm unchanged; common actual prefix003 and current44 metadata pending. No reference image or native trial.",
++  "scope": "Natural reference algorithm unchanged; both roles share pending current SHA core and prefix004. Kernel hashes/bytes and current48 module metadata await actual closure. No reference image or native trial.",
+   "shared_candidate_readback": null,
+   "source_revision": null,
+   "status": "INERT_REFERENCE_METADATA_ONLY_PENDING_CURRENT_BINDING"
+--- before/task18-final-reference-009/BINDING-PENDING.json
++++ after/task18-final-reference-009/BINDING-PENDING.json
+@@ -10,9 +10,9 @@
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+     "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-normal-workflow-026/NORMAL-CLOSURE.json"
+   },
+-  "prefix003_result": {
+-    "sha256": "a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b",
+-    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/RESULT.json"
++  "prefix004_result": {
++    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
++    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/RESULT.json"
+   },
+   "source_revision": null,
+   "status": "INERT_PENDING_FINAL_REV_NORMAL026_PASS_REVIEW_ROOT_GRANT"
+--- before/task18-final-reference-009/SOURCE.json.pending
++++ after/task18-final-reference-009/SOURCE.json.pending
+@@ -1,10 +1,10 @@
+ {
+   "files": {
+-    "BINDING-PENDING.json": "d530248b077dbae98632122794f889722b1199d5b2d15d08d8840e149c5bd0b5",
+-    "PLAN.txt": "8e49c54e376bb3484ca37779b2830d96cbb3a6f5eace9eaa525d47128e88b148",
+-    "PREPARATION.json": "329127d2869f393fb62f1cd2db147bdd8a1b0d2cb977b6df65ad808f20892eb7",
+-    "TRANSPORT.json": "98f1ea7b913bab23e94ce0d6542513587c9565967af206139fd676f5806b56a6",
+-    "commands.json": "abe0a3daece06aaad4fa473b68a4cb692fae00d5a071a4c450c0d78b7a4ba294",
++    "BINDING-PENDING.json": "cec25f0e1e3e19279dc892b66f21b87d0dcaa9e8817cee1264995da4193a91ad",
++    "PLAN.txt": "ddc3deb00c44bfdabae2a2460fbaae58a10e530550f0d519b25e97d36aef493a",
++    "PREPARATION.json": "72d83212f56904f286c01034ad35a4673a06fc6819079d3d947e6cc46aff9abd",
++    "TRANSPORT.json": "ff2f8a14373f66b9ee022ff666d53d080e1c27c8966332bb0cb646dc5d7d46ca",
++    "commands.json": "9edf69262c8c617ed7b2004804a66628d9e60bbeb52b3040cc79bed4e58c4a15",
+     "reference.sml": "3cc50871f2057a85895b54703f6ab6b02e93a1fad4174b8775383558dad420b3"
+   },
+   "module_binding_files": 48,
+@@ -21,5 +21,6 @@
+     "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-reference-diagnostic-002/SOURCE.json"
+   },
+   "source_revision": null,
+-  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026_PASS"
++  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026_PASS",
++  "shared_core_runtime": "PENDING current SHA core/normal026 five-phase closure + common prefix004; source_revision remains null"
+ }
+--- before/task18-final-reference-009/PLAN.txt
++++ after/task18-final-reference-009/PLAN.txt
+@@ -1 +1 @@
+-task18-final-reference-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant.
++task18-final-reference-009 INERT controls only. Final revision and normal026 closure/review are pending. No binding, source/runtime hashing, image, native, render or epoch preparation. Candidate has exactly two untimed phases; reference is metadata-only. Actual activation requires independent review and root grant. Both roles require the same fresh SHA core/prefix004. Normal026 includes integration plus four public-workflow phases; earlier core023/prefix003 do not certify the changed core.
+--- before/task18-final-reference-009/PREPARATION.json
++++ after/task18-final-reference-009/PREPARATION.json
+@@ -14,5 +14,6 @@
+   },
+   "runtime_copies": false,
+   "source_revision": null,
+-  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026"
++  "status": "INERT_PENDING_FINAL_SOURCE_NORMAL026",
++  "shared_core_scope": "Pending current normal026 five-phase core/workflow closure and common prefix004; Native SHA output-compatible repair shared by candidate/reference. Earlier core023 and prefix003 are historical only."
+ }
+--- before/task18-actual-engineering-012/finalize-bindings.py.pending
++++ after/task18-actual-engineering-012/finalize-bindings.py.pending
+@@ -6,15 +6,15 @@
+ HERE = Path(__file__).resolve().parent
+ A = HERE.parent.parent
+ MAIN = A.parent.parent
+-C = A / '.agent-files/task18-final-candidate-008'
+-R = A / '.agent-files/task18-final-reference-008'
++C = A / '.agent-files/task18-final-candidate-009'
++R = A / '.agent-files/task18-final-reference-009'
+ OLD_C = A / '.agent-files/task18-final-candidate-008'
+ OLD_R = A / '.agent-files/task18-final-reference-008'
+ NORMAL = A / '.agent-files/task18-normal-workflow-026'
+ REVIEW = MAIN / '.agent-files/tasks/evidence/TASK_18/normal-workflow-026/REVIEW.md'
+ REV = None
+ MODULE_FILES = 48
+-PREFIX = A / '.agent-files/task18-coalesced-reader-runtime-003'
++PREFIX = A / '.agent-files/task18-coalesced-reader-runtime-004'
+ 
+ 
+ def read(path):
+@@ -50,10 +50,10 @@
+ assert read(NORMAL / 'NORMAL-CLOSURE.json')['source_revision'] == REV
+ prefix_result = pin(PREFIX / 'RESULT.json')
+ assert prefix_result['sha256'] == (
+-    'a9a6732be49b97725f0cfd2d755945155d638062664756622a9d34f8dba8ab8b')
++    '0000000000000000000000000000000000000000000000000000000000000000')
+ prefix_review = pin(PREFIX / 'ACTUAL-REVIEW.md')
+ assert prefix_review['sha256'] == (
+-    'fbcd4e0ac3092f9f35b62d0c043dc53fd11f05062319bc79a464fbd44f4b6929')
++    '0000000000000000000000000000000000000000000000000000000000000000')
+ records = read(C / 'module-preimages.json')['files']
+ assert len(records) == MODULE_FILES
+ phases = {}
+--- before/task18-actual-engineering-012/source-001/FIXED.json
++++ after/task18-actual-engineering-012/source-001/FIXED.json
+@@ -12,8 +12,8 @@
+     }
+   },
+   "kernel_paths": [
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/new-hol",
+-    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-003/boundary/zero.state"
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
++    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state"
+   ],
+   "module_declaration": {
+     "sha256": "8febf15258eee429451eff3f19ae7279a2571e52b98028391a55878395485eaf",
+--- before/task18-actual-engineering-012/source-001/SOURCE.json.pending
++++ after/task18-actual-engineering-012/source-001/SOURCE.json.pending
+@@ -1,14 +1,15 @@
+ {
+   "actual_runtime_binding": null,
+   "files": {
+-    "FIXED.json": "b7851e4208dd66d6dbb6827d5a2f910dc14702b0751bf4cfb7fddd3db5c542c0",
++    "FIXED.json": "9729b165bb8aa6b26c58fa71414bb0b92422febc6c31b0545c3171aa960c3158",
+     "candidate-role-template.json": "3034b1f1b9091e41f6e5bda2087cc98d9a6cc4fb853ca82e0c7f0866f59f3ceb",
+     "generate-config.py": "63b125be4a062131a872312e9f2333e92eca2e7809ac77e826ed2ab49ef8e83e"
+   },
+   "fixed_changes_only": [
+     "expected_candidate_epoch",
+     "reference_epoch",
+-    "module_declaration"
++    "module_declaration",
++    "kernel_paths"
+   ],
+   "native_started": false,
+   "parent_fixed": {
+@@ -21,5 +22,6 @@
+   },
+   "renderer_logic_byte_identical": true,
+   "source_revision": null,
+-  "status": "INERT_RENDERER_PENDING_NORMAL026_AND_RUNTIME_READINESS"
++  "status": "INERT_RENDERER_PENDING_NORMAL026_AND_RUNTIME_READINESS",
++  "shared_core_runtime": "PENDING current SHA core/normal026 five-phase closure + common prefix004; source_revision remains null"
+ }
+--- before/task18-actual-engineering-012/HANDOFF.md
++++ after/task18-actual-engineering-012/HANDOFF.md
+@@ -1,9 +1,11 @@
+ INERT formal012 controls only. C009/R009 are new exclusive paths; priorC008/R008/E011 controls and all outputs remain unchanged.30text controls (prior29 plus installed corrected candidate-role template), no runtime/source binding or object reads.12stems/48files adds only changed actual dependencyhhReadinessMetrics; bounded source+existingdescriptor check found hhReadiness unchanged and unused by these legs.
+ 
+-Candidate build uses the valid pureMetrics→D→NB→H→role route. MePo remains an H dependency at its original position; no explicit MePo preload. Existing corrected011renderer and reference body are byte-identical. Only FIXED current role/declaration paths change; fixed57schedule,512latency/66reference checks,8GiBfloor, checkpoints/oracles/controllers remain. No changed-preimage count forecast.
++Candidate build uses the valid pureMetrics→D→NB→H→role route. MePo remains an H dependency at its original position; no explicit MePo preload. Existing corrected011renderer and reference body are byte-identical. Only FIXED current role/declaration and common prefix004 paths change; fixed57schedule,512latency/66reference checks,8GiBfloor, checkpoints/oracles/controllers remain. No changed-preimage count forecast.
+ 
+-Pending finalizer has REV=None and normal026closure/review zero hashes. Candidate/reference/renderer have onlySOURCE.json.pending, never activeSOURCE. After viable final source + actualnormal026PASS/review, fill those exact values/update finite control pins for ONEactivationreview. Then root alone authorizes the binder and exact2serialcandidatephases+onecompletedzeroHOLreadback, reference metadata-only finalizer, render/prepare, actualreadiness review, and a separate full57 grant.
++Pending finalizer has REV=None and normal026closure/review/prefix004 result/review zero hashes. Both roles require the same fresh SHA core through prefix004; normal026 now includes integration plus the four existing workflow phases. Earlier core023/prefix003 remain historical, with no new runtime claim. Candidate/reference/renderer have onlySOURCE.json.pending, never activeSOURCE. After viable final source + actualnormal026PASS/review, fill those exact values/update finite control pins for ONEactivationreview. Then root alone authorizes the binder and exact2serialcandidatephases+onecompletedzeroHOLreadback, reference metadata-only finalizer, render/prepare, actualreadiness review, and a separate full57 grant.
+ 
+ Existing entrypoints once qualified: C009 `python3 -B bind_runtime.py FINALREV E012/TWO-PHASE-ROOT-GRANT.json normal026/NORMAL-CLOSURE.json`; `python3 -B run_phase.py build-state`; `python3 -B run_phase.py export-image`; `python3 -B run_phase.py verify`. Finalizer remains.pending, not runnable. Renderer remains normal `python3 -B source-001/generate-config.py C009 NEW_materials012`, then existing controller prepare using thatconfig and NEW_epoch012; no command executor is introduced.
+ 
+ Static closure: all30before/after small-control hashes and three finite pendingSOURCE file maps match; PythonASTs pass; no activeSOURCE/runtime-binding/readiness/images created. CONTROLS-REVIEW-ONLY.patch is solely a before/after comparison, not an installable patch (already-created desired controls include both empty.ui files). No prospective extra review requested; actual activation review follows real prerequisites.
++
++SHA transport follow-up is recorded in tasks/evidence/TASK_18/formal-012-sha-controls-001. Current finalizer C/R targets009; OLD_C/OLD_R remain008. All new prefix004 pins are placeholders requiring actual activation binding, and all controls remain inert.
+--- before/task18-actual-engineering-012/PLAN.txt
++++ after/task18-actual-engineering-012/PLAN.txt
+@@ -1 +1 @@
+-INERT formal012 prospective controls. No active SOURCE, binding, runtime outputs, grant, native, renderer execution or controller preparation. Reuse fixed57 schedule,512latency/66reference gates and8GiB floor. Missing: viable finalsource; normal026 actualclosure/review; finite48binder; two candidateimages/readback; finalizer; render/prepare and actualreview; root full57 grant. Prior011 remains untouched.
++INERT formal012 prospective controls. No active SOURCE, binding, runtime outputs, grant, native, renderer execution or controller preparation. Reuse fixed57 schedule,512latency/66reference gates and8GiB floor. Missing: viable finalsource; normal026 actualclosure/review; finite48binder; two candidateimages/readback; finalizer; render/prepare and actualreview; root full57 grant. Prior011 remains untouched. Changed SHA core is shared by both roles via fresh prefix004 and normal026 integration+four workflow phases; all prefix004 identities remain pending actual closure.

@@ -1,0 +1,32 @@
+{
+  "R-diagnostic": {
+    "argv": [
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/new-hol",
+      "--minheap=4096",
+      "--maxheap=4096",
+      "--gcthreads=1",
+      "run",
+      "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-coalesced-reader-runtime-004/boundary/zero.state",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/reference.sml"
+    ],
+    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009",
+    "env": {
+      "HHREF_ADMITTED": "27672",
+      "HHREF_AUDIT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-final-reference-009/corpus.jsonl",
+      "HHREF_CHECKPOINT": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-005/materials/states/E.delta",
+      "HHREF_EPOCH": "final-engineering-reference-007",
+      "HHREF_GOALS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/goals.tsv",
+      "HHREF_METHOD": "knn",
+      "HHREF_MODULE_PATH": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-009/reference-overlay",
+      "HHREF_PATHS": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-next-screen-005/paths.txt",
+      "HHREF_ROTATION": "0",
+      "HHREF_ROW": "reference",
+      "HHREF_STATE": "E",
+      "HHREF_THEORIES": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/task18-reference-runtime-001/src/holyhammer/task18-bench/inputs-v3/theories.txt",
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "HOME": "/home/lukasz",
+      "LANG": "C.UTF-8",
+      "PATH": "/usr/bin:/bin"
+    }
+  }
+}

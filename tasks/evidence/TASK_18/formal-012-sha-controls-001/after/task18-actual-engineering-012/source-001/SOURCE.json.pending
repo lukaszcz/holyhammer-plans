@@ -1,0 +1,27 @@
+{
+  "actual_runtime_binding": null,
+  "files": {
+    "FIXED.json": "9729b165bb8aa6b26c58fa71414bb0b92422febc6c31b0545c3171aa960c3158",
+    "candidate-role-template.json": "3034b1f1b9091e41f6e5bda2087cc98d9a6cc4fb853ca82e0c7f0866f59f3ceb",
+    "generate-config.py": "63b125be4a062131a872312e9f2333e92eca2e7809ac77e826ed2ab49ef8e83e"
+  },
+  "fixed_changes_only": [
+    "expected_candidate_epoch",
+    "reference_epoch",
+    "module_declaration",
+    "kernel_paths"
+  ],
+  "native_started": false,
+  "parent_fixed": {
+    "sha256": "440493cb8b75547c066773019a719aa424dbac7b61e43706887a5894a63e4cce",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-011/source-001/FIXED.json"
+  },
+  "parent_renderer": {
+    "sha256": "63b125be4a062131a872312e9f2333e92eca2e7809ac77e826ed2ab49ef8e83e",
+    "source": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/.agent-files/task18-actual-engineering-011/source-001/generate-config.py"
+  },
+  "renderer_logic_byte_identical": true,
+  "source_revision": null,
+  "status": "INERT_RENDERER_PENDING_NORMAL026_AND_RUNTIME_READINESS",
+  "shared_core_runtime": "PENDING current SHA core/normal026 five-phase closure + common prefix004; source_revision remains null"
+}
