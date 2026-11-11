@@ -1,0 +1,34 @@
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:552: warning: Matches are not exhaustive.
+Found near
+  case (unmake m, unmake r) of
+     (Branch2 (ml, ...), Branch2 _) => make2 (make3 (...), q, ...) |
+     (Branch3 (...), _) => make3 (... ..., ...) |
+     (... ..., ...) => make3 (...)
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:564: warning: Matches are not exhaustive.
+Found near
+  case (unmake l, unmake r) of
+     (Branch2 (ll, ...), Branch2 _) => make2 (make3 (...), q, ...) |
+     (Branch3 (...), _) => make3 (... ..., ...) |
+     (_, ...) => make3 (...)
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:577: warning: Matches are not exhaustive.
+Found near
+  case (unmake l, unmake m) of
+     (Branch2 _, Branch2 (...)) => make2 (l, p, ...) |
+     (_, ... ...) => make3 (l, ...) |
+     (... ..., ...) => make3 (...)
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:532: warning: Matches are not exhaustive.
+Found near
+  case unmake r of
+     Branch2 (rl, rp, ...) => (true, make3 (...)) |
+     Branch3 (rl, ...) => (false, ... ...)
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/portableML/Table.sml:540: warning: Matches are not exhaustive.
+Found near
+  case unmake l of
+     Branch2 (ll, lp, ...) => (true, make3 (...)) |
+     Branch3 (ll, ...) => (false, ... ...)
+/tmp/task18-native-sha-001/TheorySHA256.sml:4: error: in expected but signature was found
+/tmp/task18-native-sha-001/TheorySHA256.sml:4: error: end expected but signature was found
+/tmp/task18-native-sha-001/TheorySHA256.sml:3: error: ; expected but in was found
+error in quse /tmp/task18-native-sha-001/TheorySHA256.sml : Fail "Static Errors"
+error in load TheorySHA256 : Fail "Static Errors"
+Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

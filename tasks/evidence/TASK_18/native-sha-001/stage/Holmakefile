@@ -1,0 +1,7 @@
+ifdef POLY
+CLINE_OPTIONS = --poly_not_hol
+endif
+selftest.exe: TheorySHA256.uo TheorySHA256ForcedLimb.uo \
+              TheorySHA256Legacy.uo selftest.uo
+	$(HOLMOSMLC) -o $@ TheorySHA256.uo TheorySHA256ForcedLimb.uo \
+                  TheorySHA256Legacy.uo selftest.uo

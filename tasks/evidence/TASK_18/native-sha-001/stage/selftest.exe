@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol --gcthreads=1 run --poly  TheorySHA256 TheorySHA256ForcedLimb TheorySHA256Legacy selftest
+exit 0

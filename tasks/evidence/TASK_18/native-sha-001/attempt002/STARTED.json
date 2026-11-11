@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "sh",
+    "-c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake --holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle --poly_not_hol --no_prereqs selftest.exe && ./selftest.exe --minheap=512 --maxheap=4096 --gcthreads=1"
+  ],
+  "cwd": "/tmp/task18-native-sha-001",
+  "env": {
+    "PATH": "/home/lukasz/.local/bin:/home/lukasz/.codex/packages/standalone/releases/0.167.1-aarch64-unknown-linux-musl/codex-path:/home/lukasz/.codex/tmp/arg0-linux/codex-arg0QCufeL:/home/lukasz/.opam/default/bin:/home/lukasz/work/HOL/worktrees/holyhammer/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.local/go/bin:/home/lukasz/HOL/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/work/HOL/repo/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.local/go/bin:/home/lukasz/HOL/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.local/go/bin:/home/lukasz/HOL/bin:/home/lukasz/.local/bin:/home/lukasz/.local/bin:/home/lukasz/.nvm/versions/node/v25.9.0/bin:/home/lukasz/.local/bin:/home/lukasz/.local/go/bin:/home/lukasz/HOL/bin:/home/lukasz/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/home/lukasz/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "HOME": "/home/lukasz",
+    "LANG": "C.UTF-8",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "HOL_SHA256_LONG_SELFTEST": "1"
+  },
+  "monotonic": 34942.983346567
+}

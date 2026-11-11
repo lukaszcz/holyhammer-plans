@@ -1,0 +1,14 @@
+{
+  "cwd": "/tmp/task18-native-sha-001",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "HOL_SHA256_LONG_SELFTEST": "1"
+  },
+  "argv": [
+    "sh",
+    "-c",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake --holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle --poly_not_hol --no_prereqs selftest.exe && ./selftest.exe --minheap=512 --maxheap=4096 --gcthreads=1"
+  ],
+  "timeout_seconds": 600,
+  "expected": "25 KATs on native, forced new limb, original limb; overbound on all3; 270 differential cases; one fixed1MiB original/native microtime"
+}
