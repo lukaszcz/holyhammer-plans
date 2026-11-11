@@ -1,22 +1,27 @@
 # TASK18 — current implementation in progress
 
-Current integration source is `ab48db9b27`. Reviewed dependency-index57,
-native SHA known-answer/differential, and feature-hash4 focused checks pass.
-Their source/result/review and cleanup records are linked from the
-[current acceptance map](../evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
-The latest latency sample remains M016 on older source `b65fcfe5bb`;
-charged driver13.450s is insufficient. No timing pass is inferred from the
-new source or its isolated hash timing.
+Current integration source is `c424adaa3a`: reviewed dependency-index57,
+native SHA known-answer/differential, feature-hash4 and mandatory fresh-process
+training-view split. Their owned worktrees/stages are removed after retention.
+See the [acceptance map](../evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
 
-Normal026's core/library integration is running under its frozen49-file
-SOURCE manifest. Its final public workflow, fresh runtime/prefix004 and M017
-measurement remain pending. Normal025's original REPL28 including real E and
-restart33 are earlier source-scoped functional evidence. New full57 epoch012
-is not launched or accepted: the latest complete epoch011 is a valid failure,
-470/512 latency+66/66 reference with all57 semantic validators passing.
-See the [current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
-TASK18 stays open until the current workflow and every512/66/semantic gate
-pass, followed by the main commit. Stop before TASK19.
+Affected kernel/library+HH functional coverage has a reviewed composed PASS:
+upstream components, unchanged whole training fixture62, completed ordinary
+functions before readiness, unchanged whole readiness/suffix145/Python48, and
+the original5/0 guards. Original failed process exits remain1; canonical E3.2.5 and
+PATH including configured Poly repair execution. No target log was fabricated.
+The [composed review](../evidence/TASK_18/installed-e-smoke-001/default-main-after-split/COMPOSED-REVIEW.md)
+retains the exact source/runtime/coverage limits.
+
+Normal026 recovery/public workflow28/restart33 and final candidate/reference
+bindings remain pending. Prefix004 passed4/4 phases and5 clock checks/review.
+Paired M017's seven processes/semantics pass, but matched child-clock net
+M13.084266s/R9.820258s leaves a gap. M driver13.17586s is a separate diagnostic.
+Full57 epoch012 has not launched or passed; complete epoch011 remains validFAIL
+470/512 latency+66/66 reference/all57 semantics. See the
+[current ledger](../evidence/TASK_18/reference-refresh/CURRENT.md).
+TASK18 stays open until the current public workflow and all512/66/semantic
+gates pass, followed by the main commit. Stop before TASK19.
 
 The maintained public workflow is documented in
 [src/holyhammer/README-observations.md](../../../src/holyhammer/README-observations.md).

@@ -1,35 +1,43 @@
 # TASK18 current status: IN PROGRESS
 
-Current integration source is `ab48db9b27`: reviewed bulk dependency indexes
+Current integration source is `c424adaa3a`: reviewed bulk dependency indexes
 `9f7495a17d` (57 checks), native SHA-256 `cec10aa9e2` (known-answer and
-differential checks), and fixed-Int feature hash sets `ab48db9b27` (4 groups).
-Their owned worktrees/stages are removed; original source, actual receipts,
-independent reviews and cleanup maps remain retained. See the
-[six-criterion acceptance map](ACCEPTANCE-CURRENT.md) for current closure work.
+differential checks), fixed-Int feature hash sets `ab48db9b27` (4 groups),
+and the mandatory fresh-process training-view fixture split `c424adaa3a`.
+Their owned worktrees/stages are removed after retained readbacks. See the
+[six-criterion acceptance map](ACCEPTANCE-CURRENT.md).
 
-Normal026 SOURCE SHA256
-`f82ab384f2ed33b44433ce12795ddb1253055de012680882c7ee91aea192659f`
-freezes the current49 inputs. Its core/library integration is running; final
-public workflow, fresh runtime/prefix004, M017 and full57 epoch012 remain
-pending. Because SHA changes a core dependency, no old whole-core runtime
-pass is claimed for the new source. Four predecessor normal023 heaps are
-retained once with exact readbacks before overwrite. Normal025's reviewed
-REPL28 (including real E) and restart33 remain earlier functional evidence.
+Affected kernel/library and HolyHammer functional coverage is now a reviewed
+[composed PASS](../installed-e-smoke-001/default-main-after-split/COMPOSED-REVIEW.md).
+Upstream components passed before the final HH directory. The unchanged
+whole training fixture passed62 checks in a fresh4GiB process; the ordinary
+main log has2093 OK labels, including partial readiness assertions; only
+completed functions before readiness are reused. The unchanged
+whole readiness function plus complete suffix passed145 checks/Python48 and
+the original5/0 guards. The actual mandatory build graph is verified. Original
+build1/broken debugE, full-HH1/OOS, and ordinary-main1/missing Poly PATH remain
+failures. Canonical pinned E3.2.5 and PATH including configured Poly correct
+execution. No target success log or original exit0 was fabricated.
 
-Latest measured M016 belongs to older source `b65fcfe5bb`: original165 events,
-160 rankings/fullM pass. Restore8.761351s/rank.256838s/driver13.449726s remain
-insufficient. Its [actual audit](../restore-cache-use-016/ACTUAL-REVIEW.md)
-retains50 counters/17 spans, actual private dependency routing and warm calls.
-Direct batch uptake85,828 groups preserves9,886,402 logical updates; replay
-.807571s versus M015.807335s has no material observed change. These are
-source-scoped diagnostics, with no causal GC or current-source timing claim.
+Normal026's original frozen49-input SOURCE remains historical to that attempt;
+its recovery manifest, final public workflow28/restart33 and final candidate/
+reference bindings still need closure. Prefix004 already passed4/4 phases and
+5 clock checks with independent review. Four predecessor normal023 heaps are retained
+once. Normal025's REPL28 (including real E) and restart33 remain earlier
+source-scoped evidence.
+
+Paired M017's seven processes and semantic validators pass on the new runtime.
+Matched child-clock net times M13.084266s/R9.820258s still leave a performance
+gap; M driver13.17586s is a separate diagnostic, not gate credit.
+Older M016 driver13.450s remains scoped to `b65fcfe5bb` and its retained audit.
+Full57 epoch012 has not launched or passed.
 
 Latest complete full57 epoch011 stays validFAIL470/512 latency+66/66 reference,
 with all57 semantic validators passing. Its42 failures and all578 decisions
-are retained in the [independent audit](../engineering-57-001/RESULT-REVIEW011.md).
-All512 latency/66 reference decisions and complete semantic checks remain
-required for current acceptance. No unchanged cohort retry is authorized.
-TASK18 is open; finish, commit/update progress, STOP before TASK19.
+remain in the [independent audit](../engineering-57-001/RESULT-REVIEW011.md).
+All512 latency/66 reference decisions and complete semantics remain required.
+No unchanged cohort retry is authorized. TASK18 stays open; finish, commit/
+update progress, STOP before TASK19.
 
 ## Earlier source/runtime evidence (historical)
 

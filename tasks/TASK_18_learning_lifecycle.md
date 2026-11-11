@@ -5,28 +5,25 @@ historical for their recorded source/runtime, not current-task acceptance.
 Unavailable historical artifacts need not be recovered; qualify any new inputs
 and evidence under the unchanged task and performance gates.
 
-Current execution: TASK18 is open on integration source `ab48db9b27`.
-Reviewed bulk dependency indexes (`9f7495a17d`,57 focused checks), native
-SHA-256 (`cec10aa9e2`, known-answer/differential coverage), and fixed-Int
-feature hash sets (`ab48db9b27`,4 groups) are integrated. Their owned worktrees
-and scratch stages were removed after retained readbacks. These functional
-results do not establish current latency acceptance.
+Current execution: TASK18 is open on integration source `c424adaa3a`.
+Reviewed dependency-index57, native SHA known-answer/differential and feature-
+hash4 repairs are integrated. The mandatory fresh-process training-view split
+preserves every original assertion. Their owned worktrees/stages are removed.
 
-Normal026 is frozen to this source (SOURCE SHA256 `f82ab384f2ed33b4...`);
-its affected core/library integration is running. The final public workflow,
-fresh runtime/prefix004, M017 diagnostic and new full57 epoch012 remain
-pending. Native SHA changes a core dependency, so earlier normal023 core
-results are historical for that runtime; its four old heaps are retained once
-in normal026's predecessor-runtime archive. See the
+Affected kernel/library+HH functional coverage has an independent
+[composed PASS](evidence/TASK_18/installed-e-smoke-001/default-main-after-split/COMPOSED-REVIEW.md):
+upstream components, whole training fixture62, completed pre-readiness functions,
+and whole readiness/suffix145 including Python48 and original5/0 guards.
+Original build1/debugE, full-HH1/OOS and main1/missing Poly PATH remain retained.
+Canonical E and corrected PATH repair execution; no original exit is relabeled.
+Normal026 recovery/public workflow28/restart33 and final candidate/reference
+bindings remain pending. Prefix004 passed4/4 phases and5 clock checks/review.
+See the
 [current acceptance map](evidence/TASK_18/reference-refresh/ACCEPTANCE-CURRENT.md).
 
-Latest measured M016 is for older source `b65fcfe5bb`:165 semantic events,
-160 rankings and full restored-state parity pass, but restore8.761s and
-charged driver13.450s remain insufficient. Its
-[actual audit](evidence/TASK_18/restore-cache-use-016/ACTUAL-REVIEW.md)
-is diagnostic evidence, not gate credit. Normal025's reviewed original
-REPL28 (including real E) and restart33 remain source-scoped functional
-history; the initial empty-filter coverage failure stays retained.
+Paired M017's seven processes and semantics pass; matched child-clock net
+M13.084266s/R9.820258s leaves a gap. M driver13.17586s is a separate diagnostic,
+not gate credit. M016 remains older source-scoped history.
 
 Latest full57 epoch011 remains a valid performance FAILURE on `a1a2cfe939`:
 470/512 latency and66/66 reference checks pass, with all57 semantic validators

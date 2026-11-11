@@ -1,6 +1,6 @@
 # TASK18 current acceptance map — OPEN
 
-Integration source: `ab48db9b27a0fbac0a491d8e2448d64f56b24e6f`.
+Integration source: `c424adaa3ade058985f76a3e50aef476c37f3757`.
 This maps the six TASK18 criteria to retained evidence and the remaining
 current-source closure. It is not an acceptance report or final certification.
 Historical unavailable material need not be recovered. Existing failures stay
@@ -16,9 +16,11 @@ preserved and every fresh-reference threshold/coverage rule remains unchanged.
    current feature-hash [review](../feature-hash-set-001/REVIEW.md) adds actual
    public V1/V2 byte/count parity and malformed-feature coverage; the current
    dependency-index [review](../dependency-index-bulk-001/REVIEW.md) preserves
-   first-binding/error-prefix/live-fetch behavior. **Pending:** normal026
-   affected integration, original documented workflow28 and restart33, with
-   exact final source/runtime closure and independent review.
+   first-binding/error-prefix/live-fetch behavior. The current
+   [composed functional review](../installed-e-smoke-001/default-main-after-split/COMPOSED-REVIEW.md)
+   closes affected kernel/library+all original HH assertions while preserving
+   original failed exits. **Pending:** normal026 recovery manifest, original
+   documented workflow28/restart33 and exact final source/runtime review.
 
 2. **kNN/MePo learning independence and complete learned restore charging.**
    The frozen [comparison contract](../../../REFERENCE_REFRESH.md) requires
@@ -28,7 +30,8 @@ preserved and every fresh-reference threshold/coverage rule remains unchanged.
    passes all57 semantic validators for that source; M016's
    [actual audit](../restore-cache-use-016/ACTUAL-REVIEW.md) verifies original
    165 events/160 rankings/full restored M parity and actual dependency routes.
-   **Pending:** bind the fresh runtime and prove the same complete boundaries,
+   Prefix004 passes4/4 phases and5 clock checks with review.
+   **Pending:** final runtime/recovery bindings and the same complete boundaries,
    ordinary isolation and semantic coverage in full57 epoch012. M017 supplies
    diagnostic evidence only and cannot replace that gate.
 
@@ -58,8 +61,11 @@ preserved and every fresh-reference threshold/coverage rule remains unchanged.
    reference with all57 semantic validators passing. Its42 latency failures
    remain failures; [the independent audit](../engineering-57-001/RESULT-REVIEW011.md)
    retains all578 decisions. M016 on older `b65fcfe5bb` is insufficient at
-   driver13.449726s. Native SHA's isolated timing is descriptive only, and the
-   newer source has no timing result yet. **Pending:** final frozen epoch012
+   driver13.449726s. Paired M017's seven processes and semantics pass, but
+   matched child-clock net M13.084266s/R9.820258s leaves a gap;
+   M driver13.17586s is separate diagnostic evidence;
+   neither that diagnostic nor isolated SHA timing is gate credit.
+   **Pending:** final frozen epoch012
    must pass **512/512 latency,66/66 reference and all semantics**, with the
    same four methods, E/R/G/M populations,57 serial processes,9,120 warm calls,
    actual file restore, resource limits and <=1.10 candidate ceilings. No
@@ -73,17 +79,22 @@ preserved and every fresh-reference threshold/coverage rule remains unchanged.
    [feature result](../feature-hash-set-001/RESULT.json) binds that archive.
    Earlier TASK11/R1–R6 coverage stays limited to its recorded unchanged
    components; the [normal023 review](../normal-workflow-023/REVIEW.md) records
-   applicable integration and real checked-proof coverage. **Pending:** close
-   the new SHA-affected core/runtime, final normal026 manifest/receipts, fresh
-   prefix004 and candidate/reference bindings, full57 raw/control/readback
+   applicable integration and real checked-proof coverage. Current composed
+   kernel/library+HH review binds unchanged whole-body reuse, actual returned
+   prefix/restart and mandatory graph; all failures remain retained and owned
+   scratch paths are removed. **Pending:** final normal026 recovery manifest,
+   receipts and final candidate/reference bindings (prefix004 already passed
+   4/4 phases and5 clock checks/review), full57 raw/control/readback
    evidence, and exact tested-to-main source correspondence. No acceptance or
    restart dependency may have its only copy in `/tmp`.
 
 ## Final closure fields (pending actual evidence)
 
 - Final source/main commit and exact source-blob correspondence: pending.
-- Normal026 core/integration, original workflow28/restart33 and review: pending.
-- Fresh runtime/prefix004 and candidate/reference bindings/review: pending.
+- Kernel/library+HH: reviewed composed functional PASS; original exits stay1.
+- Normal026 recovery manifest, original workflow28/restart33 and review: pending.
+- Prefix004: actual4/4 phases and5 clock checks PASS, independently reviewed.
+- Final candidate/reference/recovery runtime bindings/review: pending.
 - Full57 epoch012 report, all512/66/semantic PASS and independent review: pending.
 - Final retained raw/source/runtime/control readbacks and owned cleanup: pending.
 
