@@ -1,0 +1,17 @@
+{
+  "status": "CLOSED_OWNED_ONLY",
+  "component_A": "924ee79c655de4d167d0e8b98156c50a1a4a0ffc",
+  "current_composite_A_preserved": "b65fcfe5bba7787ba098210c4a6a47a8a5f24353",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-owned-restore-step",
+  "branch": "codex/task18-owned-restore-step",
+  "removed_stages": [
+    "/tmp/hh-owned-restore-step.sI4hygUb",
+    "/tmp/hh-owned-restore-step.0ch5JnXe",
+    "/tmp/hh-owned-restore-step.fgz724mN"
+  ],
+  "retained_bindings": 36,
+  "all_retained_hashes_match": true,
+  "reviewed_RESULT_sha256": "859f94f38ae84a4563db17422544751f20a28a4f4ea5eab1744fa6b0094c3693",
+  "reviewed_PATHMAP_sha256": "f31eec05757debea33026cb8dcd4cf1922283a8f4ee7b9df4f03625659acef1b",
+  "scope": "Clean WT removed without force; only owned branch/three private stages removed. One unfrozen source preparation has no acceptance/reuse dependency. All prelaunch frozen inputs and ONE actual5 inputs/control/raw retained. A/prefix/runtime/otherWTs unchanged."
+}

@@ -1,0 +1,254 @@
+diff --git a/src/holyhammer/delta-codec-test/owned-step-fixture.sml b/src/holyhammer/delta-codec-test/owned-step-fixture.sml
+new file mode 100644
+index 0000000000..8e38480feb
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/owned-step-fixture.sml
+@@ -0,0 +1,135 @@
++structure OwnedStepFixture = struct
++open Codec
++fun sample ctx theorem=let
++  val features=List.tabulate(48,fn i=>"owned-step-"^Int.toString i)
++  val observation=case human ctx{subject=Anonymous,theorem=theorem,
++    features=features,dependencies=SOME["p","alias"],original_count=2,
++    definition=false,provenance="owned step"}of Verified value=>value
++      | _=>raise Fail "owned step observation"
++  val state= #state(add{epoch=0,observation=observation}(empty ctx))
++in(observation,encode_snapshot(SOME(hhAuthority.fixture "first"))state)end
++fun normalized(Exn.Res stored)=let val state=snapshot_projection stored
++  in("ok",SOME(encode_retained stored,usage state,premise_counts state,
++       document_counts state,observation_entries state))end
++  | normalized(Exn.Exn Interrupt)=("interrupt",NONE)
++  | normalized(Exn.Exn(CodecFailure(Resource message)))=
++      ("resource:"^message,NONE)
++  | normalized(Exn.Exn(CodecFailure(Malformed message)))=
++      ("malformed:"^message,NONE)
++  | normalized(Exn.Exn error)=(General.exnMessage error,NONE)
++fun run legacy mode stop budget ctx wire=
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original=>let
++      val saved=(!test_owned_step_old,!test_active_enabled,
++        !test_disable_count_batches,!test_batch_trace,!test_batch_step_probe,
++        !test_batch_make_probe,!restore_limit,!test_active_balanced)
++      val live= !test_active_numeric_live
++      val _=test_owned_step_old:=legacy val _=test_active_enabled:=true
++      val _=test_disable_count_batches:=false
++      val _=test_active_balanced:=true val _=restore_limit:=budget
++      val trace=ref[] val hooks=ref([]:(int*int)list)
++      val ticks=ref 0 val fuel=ref(NONE:int ref option)
++      val _=test_batch_trace:=SOME trace
++      val _=test_owned_step_df:=0 val _=test_owned_step_counts:=0
++      val _=test_batch_admitted:=0
++      val _=test_batch_step_probe:=if stop<0 then test_batch_step_noop else
++        (fn()=>(ticks:= !ticks+1;if !ticks=stop then raise Interrupt else()))
++      val _=test_batch_make_probe:=(fn()=>let
++        val _=fuel:= !shared_restore
++        val owned= !codec_restore_step
++        fun second n=(hooks:=(2,n):: !hooks;
++          if mode=2 andalso length(!hooks)=3 then raise Fail "custom step"
++          else owned n)
++        fun first n=(hooks:=(1,n):: !hooks;codec_restore_step:=second;owned n)
++      in if mode=1 orelse mode=2 then codec_restore_step:=first
++         else if mode=3 then let val fired=ref false
++           in test_batch_step_probe:=(fn()=>if !fired then () else
++             (fired:=true;codec_restore_step:=second))end
++         else if mode=4 then Thread.interrupt(Thread.self())else()end)
++      val answer=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++        (fn _=> #1(test_checked_identity_mode true NONE(fn()=>
++          decode_snapshot{context=ctx,
++            authority=SOME(hhAuthority.fixture "second")}wire))))()
++      val final_fuel=case !fuel of NONE=> ~1|SOME value=> !value
++      val df= !test_owned_step_df val counts= !test_owned_step_counts
++      val admitted= !test_batch_admitted
++      val clean= !test_active_numeric_live=live andalso !test_active_balanced
++      val(old,active,disabled,oldtrace,probe,maker,limit,balanced)=saved
++      val _=test_owned_step_old:=old val _=test_active_enabled:=active
++      val _=test_disable_count_batches:=disabled
++      val _=test_batch_trace:=oldtrace val _=test_batch_step_probe:=probe
++      val _=test_batch_make_probe:=maker val _=restore_limit:=limit
++      val _=test_active_balanced:=balanced
++    in(normalized answer,rev(!trace),rev(!hooks),final_fuel,
++       df,counts,admitted,clean)end)
++fun same((value,trace,hooks,fuel,_,_,_,clean),
++         (other,oldtrace,oldhooks,oldfuel,_,_,_,oldclean))=
++  value=other andalso trace=oldtrace andalso hooks=oldhooks andalso
++  fuel=oldfuel andalso clean andalso oldclean
++fun pair mode stop budget ctx wire=
++  same(run false mode stop budget ctx wire,
++       run true mode stop budget ctx wire)
++fun default ctx theorem=let
++  val(obs,wire)=sample ctx theorem
++  val(actual,trace,_,fuel,df,counts,admitted,clean)=
++    run false 0 ~1 1000000000 ctx wire
++  val(_,_,_,_,old_df,old_counts,_,_)=run true 0 ~1 1000000000 ctx wire
++in #1 actual="ok" andalso not(null trace)andalso fuel>0 andalso
++  df=48 andalso counts=96 andalso admitted>0 andalso clean
++  andalso old_df=0 andalso old_counts=0
++  andalso pair 0 ~1 1000000000 ctx wire
++  andalso CountBatchFixture.merge obs end
++fun custom ctx theorem=let
++  val(_,wire)=sample ctx theorem
++  val(value,_,hooks,_,df,counts,admitted,clean)=
++    run false 1 ~1 1000000000 ctx wire
++  val failure=run false 2 ~1 1000000000 ctx wire
++in #1 value="ok" andalso length hooks>3 andalso hd hooks=(1,50)
++  andalso List.all(fn(tag,_)=>tag=2)(tl hooks)
++  andalso df=0 andalso counts=0 andalso admitted>0 andalso clean
++  andalso pair 1 ~1 1000000000 ctx wire
++  andalso #1(#1 failure)="malformed:custom step"
++  andalso pair 2 ~1 1000000000 ctx wire end
++fun limits ctx theorem=let
++  val(_,wire)=sample ctx theorem
++  val(_,trace,_,fuel,_,_,_,_)=run false 0 ~1 1000000000 ctx wire
++  fun one budget=pair 0 ~1 budget ctx wire
++  val exact=run false 0 ~1 fuel ctx wire
++  val short=run false 0 ~1(fuel-1)ctx wire
++in fuel=foldl op+ 0 trace andalso #1(#1 exact)="ok"
++  andalso #1(#1 short)="resource:restore work"
++  andalso List.all one[0,49,50,fuel-1,fuel] end
++fun interrupts ctx theorem=let
++  val(obs,wire)=sample ctx theorem
++  val(_,trace,_,_,_,_,_,_)=run false 0 ~1 1000000000 ctx wire
++  val cuts=Lib.mk_set[1,length trace div 2,length trace]
++  fun one at=let
++    val(value,_,_,_,df,counts,_,clean)=run false 0 at 1000000000 ctx wire
++  in #1 value="interrupt" andalso clean andalso df=0 andalso counts=0
++    andalso pair 0 at 1000000000 ctx wire end
++  fun queued legacy=let
++    val completed=ref false
++    val answer=Exn.capture(fn()=>Thread_Attributes.with_attributes
++      Thread_Attributes.no_interrupts(fn _=>let
++        val(value,_,_,_,df,counts,_,clean)=
++          run legacy 4 ~1 1000000000 ctx wire
++        val _=completed:=(#1 value="ok" andalso clean andalso
++          (legacy orelse(df=48 andalso counts=96)))
++      in Thread_Attributes.expose_interrupt()end))()
++  in !completed andalso(case answer of Exn.Exn Interrupt=>true|_=>false)end
++in List.all one cuts andalso queued false andalso queued true
++  andalso CountBatchFixture.faults obs end
++fun probe ctx theorem=let
++  val(_,wire)=sample ctx theorem
++  val(value,_,hooks,_,df,counts,admitted,clean)=
++    run false 3 ~1 1000000000 ctx wire
++in #1 value="ok" andalso not(null hooks)andalso
++  df=0 andalso counts=0 andalso admitted>0 andalso clean
++  andalso pair 3 ~1 1000000000 ctx wire end
++end
++fun test_owned_step_default ctx theorem=OwnedStepFixture.default ctx theorem
++fun test_owned_step_custom ctx theorem=OwnedStepFixture.custom ctx theorem
++fun test_owned_step_limits ctx theorem=OwnedStepFixture.limits ctx theorem
++fun test_owned_step_interrupts ctx theorem=
++  OwnedStepFixture.interrupts ctx theorem
++fun test_owned_step_probe ctx theorem=OwnedStepFixture.probe ctx theorem
+diff --git a/src/holyhammer/delta-codec-test/owned-step-inject.py b/src/holyhammer/delta-codec-test/owned-step-inject.py
+new file mode 100644
+index 0000000000..caeae7426a
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/owned-step-inject.py
+@@ -0,0 +1,47 @@
++"""Observe actual two Batch debit paths; preserve arbitrary probe fallback."""
++from pathlib import Path
++import sys
++stage=Path(sys.argv[1])
++here=Path(__file__).resolve().parent
++
++def append(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4]+extra+'\nend\n'
++
++p=stage/'hhLearnDelta.sml'
++s=p.read_text()
++a='  val test_batch_step_probe=ref(fn()=>())'
++assert s.count(a)==1
++s=s.replace(a, '  val test_batch_step_noop=fn()=>()\n'
++              '  val test_batch_step_probe=ref test_batch_step_noop\n'
++              '  val test_owned_step_old=ref false\n'
++              '  val test_owned_step_df=ref 0\n'
++              '  val test_owned_step_counts=ref 0')
++# Only instrumentation adds an arbitrary callback to pure restore_charge.
++# Keep that complete original dynamic contract whenever it is configured.
++for old in ['if PolyML.pointerEq(!codec_restore_step,restore_charge) then',
++            'if PolyML.pointerEq\n                        '
++            '(!codec_restore_step,restore_charge) then']:
++    assert s.count(old)==1
++    s=s.replace(old, 'if not(!test_owned_step_old) andalso\n'
++        '                     PolyML.pointerEq(!test_batch_step_probe,\n'
++        '                       test_batch_step_noop) andalso\n'
++        '                     PolyML.pointerEq(!codec_restore_step,\n'
++        '                       restore_charge) then')
++a='List.app (fn _=>restore_charge 50) fs'
++assert s.count(a)==2
++s=s.replace(a, 'List.app (fn _=>(test_owned_step_df:= !test_owned_step_df+1;'
++            'restore_charge 50)) fs', 1)
++s=s.replace(a, 'List.app (fn _=>(test_owned_step_counts:='
++            ' !test_owned_step_counts+1;restore_charge 50)) fs', 1)
++p.write_text(append(s,(here/'owned-step-fixture.sml').read_text()))
++p=stage/'hhLearnDelta.sig'
++p.write_text(append(p.read_text(), """
++  val test_owned_step_default : context -> Thm.thm -> bool
++  val test_owned_step_custom : context -> Thm.thm -> bool
++  val test_owned_step_limits : context -> Thm.thm -> bool
++  val test_owned_step_interrupts : context -> Thm.thm -> bool
++  val test_owned_step_probe : context -> Thm.thm -> bool
++"""))
++p=stage/'selftest.sml'
++p.write_text(append(p.read_text(),(here/'owned-step-selftest.sml').read_text()))
+diff --git a/src/holyhammer/delta-codec-test/owned-step-selftest.sml b/src/holyhammer/delta-codec-test/owned-step-selftest.sml
+new file mode 100644
+index 0000000000..ca57fdfcc0
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/owned-step-selftest.sml
+@@ -0,0 +1,15 @@
++val owned_step_thm=DB.fetch "bool" "TRUTH"
++val owned_step_fact=arithmeticTheory.ADD_CLAUSES
++val owned_step_ctx=D.context{environment=Context.snapshot(),
++  compatibility="owned step fixture",schema="owned step schema",
++  facts=[("p",owned_step_fact),("alias",owned_step_fact)]}
++val _=check "owned step: both default Batch paths keep exact counts and bytes"
++  (D.test_owned_step_default owned_step_ctx owned_step_thm)
++val _=check "owned step: custom replacement and failure remain dynamic"
++  (D.test_owned_step_custom owned_step_ctx owned_step_thm)
++val _=check "owned step: exact fuel boundary and partial failed write match"
++  (D.test_owned_step_limits owned_step_ctx owned_step_thm)
++val _=check "owned step: debit IRQ and queued cleanup retain callback counts"
++  (D.test_owned_step_interrupts owned_step_ctx owned_step_thm)
++val _=check "owned step: artificial owned-probe self replacement stays literal"
++  (D.test_owned_step_probe owned_step_ctx owned_step_thm)
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 7c85095a36..a5d87b1866 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5444,6 +5444,7 @@ python3 "$here/symbol-byte-inject.py" "$stage"
+ python3 "$here/joint-scope-inject.py" "$stage"
+ python3 "$here/live-symbol-inject.py" "$stage"
+ python3 "$here/layout-visits-inject.py" "$stage"
++python3 "$here/owned-step-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 2918bf9b67..8b64a1813c 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -7843,7 +7843,9 @@ fun native_crc32_try meter (span as {len,...}) =
+                       reclaim meter staged_df f) end
+               val batch=numeric_batch_df staged_df
+               val _ = if batch<0 then List.app document_feature fs else
+-                (List.app (fn _=>(!codec_restore_step) 50) fs;
++                ((if PolyML.pointerEq(!codec_restore_step,restore_charge) then
++                   List.app (fn _=>restore_charge 50) fs
++                 else List.app (fn _=>(!codec_restore_step) 50) fs);
+                  append_numeric_batch staged_df batch fs)
+             in unchanged end
+             (* A wire ID has one checked target binding throughout this
+@@ -7887,7 +7889,10 @@ fun native_crc32_try meter (span as {len,...}) =
+                 val prior_total = !total
+                 val _ = total := prior_total + 1
+                 val _ = case !cells of NumericDeferred id =>
+-                    (List.app (fn _=>(!codec_restore_step) 50) fs;
++                    ((if PolyML.pointerEq
++                        (!codec_restore_step,restore_charge) then
++                        List.app (fn _=>restore_charge 50) fs
++                      else List.app (fn _=>(!codec_restore_step) 50) fs);
+                      append_numeric_batch staged_df id fs)
+                   | _ => (case (pool,meter) of
+                       (SOME pool,SOME meter)=>increment_cached_features
