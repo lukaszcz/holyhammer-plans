@@ -1,0 +1,32 @@
+{
+  "started_ns": 1794403686144579719,
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol",
+    "--gcthreads=1",
+    "--maxheap=4096",
+    "run",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "selftest"
+  ],
+  "cwd": "/tmp/hh18-chronology-isolated.2z75mqm1",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/lukasz",
+    "TMPDIR": "/tmp",
+    "LANG": "C.UTF-8",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "HOLSELFTESTLEVEL": "1",
+    "HOLBUILD": "1",
+    "HOL4_EPROVER_EXECUTABLE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/provers/e-3.2/arm64-linux/eprover",
+    "HOL4_HAMMER_DIR": "/tmp/hh18-chronology-isolated.2z75mqm1/state",
+    "HOL4_SCRATCH": "/tmp/hh18-chronology-isolated.2z75mqm1/state/scratch"
+  },
+  "timeout_seconds": 1800,
+  "launch_mem_available_kib": 37578692,
+  "commit_headroom_kib": -1285052,
+  "overcommit_mode": 0,
+  "resource_policy": "MemAvailable>=8GiB; same4GiB heap. Commit headroom is advisory in modes0/1 and a strict4GiB floor only in mode2, per kernel overcommit accounting. Initial wrong mode0 hard guard preserved as no-child observation.",
+  "resource_policy_source": "https://www.kernel.org/doc/html/latest/mm/overcommit-accounting.html",
+  "source_manifest_sha256": "2e821ef5c6a1d83ff18bba5c19285657d351aebb03fbf6fcc7761733a704ce5f",
+  "scope": "One entire owning test_hhEval_training_views, exact body retained; not whole-suite acceptance. No GC/minheap/profiler/heap increase."
+}

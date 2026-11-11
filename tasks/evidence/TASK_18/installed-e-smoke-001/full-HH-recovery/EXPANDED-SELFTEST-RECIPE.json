@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake",
+    "--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state",
+    "--no_prereqs",
+    "--qof",
+    "--json"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer",
+  "env": {
+    "PATH": "/usr/bin:/bin",
+    "HOME": "/home/lukasz",
+    "TMPDIR": "/tmp",
+    "LANG": "C.UTF-8",
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+    "HOLSELFTESTLEVEL": "1",
+    "HOLBUILD": "1",
+    "HOL4_EPROVER_EXECUTABLE": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/artifacts/task31/provers/e-3.2/arm64-linux/eprover"
+  },
+  "returncode": 0,
+  "record": {
+    "node_id": 382,
+    "target": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/selftest.log",
+    "seqnum": 0,
+    "phony": false,
+    "dependencies": [
+      381,
+      20,
+      157
+    ],
+    "command": "@d=$(mktemp -d); HOL4_HAMMER_DIR=$d HOL4_SCRATCH=$d/scratch  \t  /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol --gcthreads=1 --maxheap=4096 run  \t  --holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state selftest > selftest.log 2>&1;  \t  s=$?; rm -rf $d; exit $s",
+    "dir": ".",
+    "mtime": 1794402534.798,
+    "needs_rebuild": false
+  }
+}

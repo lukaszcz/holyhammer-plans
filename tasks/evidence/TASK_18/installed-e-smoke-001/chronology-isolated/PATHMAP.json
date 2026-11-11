@@ -1,0 +1,38 @@
+[
+  {
+    "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/selftest.sml",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/original-inputs/selftest.sml",
+    "sha256": "ca8f6b220194631f3014fffcd0e296c48175586448f043c2588e2b6d4ce063bd",
+    "verified_against": "frozenSOURCEprelaunch; exactab48Gitblob"
+  },
+  {
+    "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/hhProver.sml",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/original-inputs/hhProver.sml",
+    "sha256": "9ee946232b15674fbd55d92cc84bfcf3355b5d15823dce6a0034080cb12317d5",
+    "verified_against": "frozenSOURCEprelaunch; exactab48Gitblob"
+  },
+  {
+    "original": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/Holmakefile",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/original-inputs/Holmakefile",
+    "sha256": "e6c8aa62cbf29d0ff7b76782a4932c5baff58d2c17ccaf64679122618940c0f0",
+    "verified_against": "frozenSOURCEprelaunch; exactab48Gitblob"
+  },
+  {
+    "original": "/tmp/hh18-chronology-isolated.2z75mqm1/selftest.sml",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/selftest.sml",
+    "sha256": "05c828cc0e59d12c7e5dc491440bf645136d809b675c23a5a10a2b20f3b487ee",
+    "verified_against": "consumedownedstage"
+  },
+  {
+    "original": "/tmp/hh18-chronology-isolated.2z75mqm1/.hol/objs/selftest.uo",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/selftest.uo",
+    "sha256": "b8fbb1fcaf4069316f38b673c98af1c7e9d230ce956c186f1d929d6569a8a45d",
+    "verified_against": "consumedownedstage"
+  },
+  {
+    "original": "/tmp/hh18-chronology-isolated.2z75mqm1/.hol/objs/selftest.ui",
+    "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/installed-e-smoke-001/chronology-isolated/selftest.ui",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verified_against": "consumedownedstage"
+  }
+]
