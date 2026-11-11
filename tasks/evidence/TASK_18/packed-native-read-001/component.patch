@@ -1,0 +1,308 @@
+commit 5a787fe831857fe5cf352981f78c485d11b96f0e
+Author:     Łukasz Czajka <lukaszcz@mimuw.edu.pl>
+AuthorDate: Wed Nov 11 14:59:37 2026 +0000
+Commit:     Łukasz Czajka <lukaszcz@mimuw.edu.pl>
+CommitDate: Wed Nov 11 14:59:37 2026 +0000
+
+    Read in-bounds packed unsigned words with native primitives
+
+diff --git a/src/holyhammer/delta-codec-test/packed-read-fixture.sml b/src/holyhammer/delta-codec-test/packed-read-fixture.sml
+new file mode 100644
+index 0000000000..a43adf8967
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/packed-read-fixture.sml
+@@ -0,0 +1,160 @@
++structure PackedReadFixture = struct
++structure V = Codec.V2Syntax
++fun with_mode old narrow action =
++  Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
++    (fn original => let
++      val saved=(!V.test_packed_read_old,!V.test_packed_read_narrow)
++      val _=V.test_packed_read_old:=old
++      val _=V.test_packed_read_narrow:=narrow
++      val result=Exn.capture(fn()=>Thread_Attributes.with_attributes original
++        (fn _=>action()))()
++      val _=V.test_packed_read_old:= #1 saved
++      val _=V.test_packed_read_narrow:= #2 saved
++    in Exn.release result end)
++fun outcome result = case result of Exn.Res n=>"value:"^Int.toString n
++  | Exn.Exn Overflow=>"overflow" | Exn.Exn Subscript=>"subscript"
++  | Exn.Exn Interrupt=>"interrupt"
++  | Exn.Exn(CodecFailure(Internal s))=>"internal:"^s
++  | Exn.Exn(CodecFailure(Resource s))=>"resource:"^s
++  | Exn.Exn e=>General.exnMessage e
++fun old_vector (program,at) = let
++  val offset=4*at
++  fun byte n=Word8.toInt(Word8Vector.sub(program,offset+n))
++in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++fun run_vector narrow pair=with_mode false narrow(fn()=>
++  outcome(Exn.capture V.packed_word pair))
++fun values () = let
++  val limits=List.mapPartial I [Int.minInt,Int.maxInt]
++  fun one size = let
++    val bytes=Word8Vector.tabulate(size,fn i=>Word8.fromInt((i*73+19)mod 256))
++    val indices=[~2,~1,0,1,2,size div 4-1,size div 4,size div 4+1]@limits
++  in List.all(fn at=>let val expected=outcome(Exn.capture old_vector(bytes,at))
++    in run_vector false(bytes,at)=expected andalso
++       run_vector true(bytes,at)=expected end) indices end
++  val all=Word8Vector.tabulate(4*256,fn i=>Word8.fromInt(i div 4))
++  val extremes=Word8Vector.fromList(List.concat(map (fn bytes=>
++    map Word8.fromInt bytes)
++    [[0,0,0,0],[0,0,0,1],[127,255,255,255],
++     [128,0,0,0],[255,255,255,255],[1,2,3,4]]))
++  fun every vector=List.all(fn at=>run_vector false(vector,at)=
++    outcome(Exn.capture old_vector(vector,at)))
++    (List.tabulate(Word8Vector.length vector div 4,fn i=>i))
++in List.all one (List.tabulate(68,fn i=>i)) andalso every all andalso
++   every extremes end
++fun stream old kind = with_mode old false(fn()=>let
++  val meter as V.Meter {scratch,...}=V.new_meter()
++  val builder=V.new_program_builder meter 1
++  val header={length=123,nodes_size=33,hyp_size=5,hypotheses=0,
++              conclusion=0,node_count=1,metadata=320}:V.program_header
++  val _= #remember(#stream builder) 0 header
++  val _= #summary(#capture builder)
++    {metadata=320,node_count=1,hypotheses=0}
++  val _= #enable builder ()
++  val maximum=if V.packed_native_word_read then
++      IntInf.toInt 4294967295 else 65535
++  val suffix=[0,255,65535,maximum]
++  val expected=[123,33,5,0,0,1]@suffix
++  val checks=ref true
++  fun check value=checks:=(!checks andalso value)
++  val saved=ref(NONE:(int->int)option)
++  val result=Exn.capture(fn()=>Thread_Attributes.with_attributes
++    Thread_Attributes.private_interrupts (fn _=>
++      #run(#stream builder) 0 (fn(_,writer)=>let
++        val early=Exn.capture (#filled writer) header
++        val _=check (
++          (case early of Exn.Exn(CodecFailure(Internal
++            "stream program header"))=>true | _=>false))
++        val _=List.app (#word writer) suffix
++        val read= #filled writer header
++        val _=saved:=SOME read
++        val _=check ( List.all(fn at=>
++          read at=List.nth(expected,at)) (List.tabulate(10,fn i=>i)))
++        val _=check ( List.all(fn at=>
++          outcome(Exn.capture read at)="internal:stream read bounds")
++          [~1,10,11])
++        val wrong={length=124,nodes_size=33,hyp_size=5,hypotheses=0,
++              conclusion=0,node_count=1,metadata=320}:V.program_header
++        val _=check (
++          (case Exn.capture (#filled writer) wrong of
++             Exn.Exn(CodecFailure(Internal "stream program header"))=>true
++           | _=>false))
++        val _=if kind=1 then raise Interrupt else if kind=2 then
++          Thread.interrupt(Thread.self()) else ()
++        val _= #complete writer ()
++        val _=check (
++          outcome(Exn.capture read 0)="internal:closed stream program")
++      in () end)))()
++  val stopped=case result of Exn.Res _=>kind=0
++    | Exn.Exn Interrupt=>kind<>0 | _=>false
++  val _=if kind=0 then ignore(#freeze builder()) else ()
++  val _= #close builder ()
++  val closed=case !saved of NONE=>false | SOME read=>
++    outcome(Exn.capture read ~1)="internal:closed stream program"
++in (!checks andalso stopped andalso closed andalso !scratch=0,
++    !V.test_packed_array_reads) end)
++fun fences ()=List.all(fn kind=> #1(stream true kind) andalso
++  #1(stream false kind)) [0,1,2] andalso
++  (not V.packed_native_word_read orelse #2(stream false 0)>0)
++fun ledgers ()=let
++  val data=ScalarGoalFixture.arena 99 9 3
++  fun run old budget stop=with_mode old false(fn()=>
++    StreamGoalFixture.recorded true false data budget stop)
++  val (_,_,trace,_,_)=run false NONE NONE
++  val events=length trace
++  val steps=length(List.filter(fn(name,_)=>name="step")trace)
++  fun one budget stop=run true budget stop=run false budget stop
++  val limits=[0,1,7,100,IntInf.fromInt(steps div 2),
++    IntInf.fromInt(Int.max(0,steps-1))]
++  val cuts=[1,2,9,31,events div 2,Int.max(1,events-1),events]
++in one NONE NONE andalso List.all(fn n=>one(SOME n)NONE)limits andalso
++   List.all(fn n=>one NONE(SOME n))cuts end
++fun fixture ()=let
++  val theorem=arithmeticTheory.ADD1
++  val facts=map(fn name=>(name,theorem))["p","alias","other"]
++  val ctx=context{environment=Context.snapshot(),compatibility="packed read",
++    schema="packed read features",facts=facts}
++  fun observation origin=case human ctx{subject=Saved "p",theorem=theorem,
++    features=["","a\000","ordinary"],dependencies=SOME["p","alias","other"],
++    original_count=3,definition=false,provenance=origin} of
++      Verified value=>value | _=>raise Fail "packed read input"
++  val state=foldl(fn(origin,s)=> #state(add{epoch=0,
++    observation=observation origin}s)) (empty ctx) ["z","a"]
++in (ctx,state) end
++fun public old=with_mode old false(fn()=>let
++  val(ctx,state)=fixture()
++  val wire=encode_snapshot(SOME(hhAuthority.fixture "first"))state
++  val (stored,_)=test_checked_identity_mode true NONE(fn()=>
++    decode_snapshot{context=ctx,authority=SOME(hhAuthority.fixture "second")}
++      wire)
++  val actual=snapshot_projection stored
++in (wire,encode_retained stored,usage actual,premise_counts actual,
++    document_counts actual,observation_entries actual) end)
++fun public_cases ()=public true=public false
++fun malformed_cases ()=with_mode true false(fn()=>
++  FeatureHashSetFixture.malformed false)=with_mode false false(fn()=>
++  FeatureHashSetFixture.malformed false)
++fun micro ()=if not V.packed_native_word_read then
++  print "PACKED_READ_MICRO portable fallback; native width unavailable\n"
++else let
++  val input=Word8Vector.tabulate(1048576,fn i=>Word8.fromInt((i*73+19)mod 256))
++  val count=2097152
++  fun run read=let
++    val clock=Timer.startRealTimer()
++    fun loop i sum=if i=count then sum else
++      loop(i+1)(sum+read(input,i mod 262144))
++    val sum=loop 0 (0:IntInf.int)
++  in (sum,Time.toReal(Timer.checkRealTimer clock)) end
++  val (old,old_seconds)=run(fn pair=>IntInf.fromInt(old_vector pair))
++  val (now,new_seconds)=run(fn pair=>
++    IntInf.fromInt(V.test_packed_vector_product pair))
++  val _=if old=now then () else raise Fail "packed reader micro parity"
++in print("PACKED_READ_MICRO reads="^Int.toString count^
++  " old_seconds="^Real.toString old_seconds^
++  " native_seconds="^Real.toString new_seconds^"\n") end
++end
++fun test_packed_read_values()=PackedReadFixture.values()
++fun test_packed_read_fences()=PackedReadFixture.fences()
++fun test_packed_read_ledgers()=PackedReadFixture.ledgers()
++fun test_packed_read_public()=PackedReadFixture.public_cases()
++fun test_packed_read_malformed()=PackedReadFixture.malformed_cases()
++fun test_packed_read_micro()=PackedReadFixture.micro()
+diff --git a/src/holyhammer/delta-codec-test/packed-read-inject.py b/src/holyhammer/delta-codec-test/packed-read-inject.py
+new file mode 100644
+index 0000000000..4199d4b3b8
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/packed-read-inject.py
+@@ -0,0 +1,46 @@
++"""Literal packed-reader oracle through the existing codec fixture only."""
++from pathlib import Path
++import sys
++stage=Path(sys.argv[1])
++here=Path(__file__).resolve().parent
++
++def append(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4]+extra+'\nend\n'
++
++p=stage/'hhLearnDelta.sml'
++s=p.read_text()
++a='    val packed_native_word_read = case Int.maxInt of'
++assert s.count(a)==1
++s=s.replace(a,'''    val test_packed_read_old=ref false
++    val test_packed_read_narrow=ref false
++    val test_packed_array_reads=ref 0
++'''+a)
++a='''                in if packed_native_word_read then
++                    LargeWord.toInt(PackWord32Big.subArr(array,at))'''
++b='''                in if not(!test_packed_read_old) andalso
++                    not(!test_packed_read_narrow) andalso
++                    packed_native_word_read then
++                    (test_packed_array_reads:= !test_packed_array_reads+1;
++                     LargeWord.toInt(PackWord32Big.subArr(array,at)))'''
++assert s.count(a)==1
++s=s.replace(a,b)
++a='    fun packed_frame_length n = decimal_width n+1+n'
++assert s.count(a)==1
++s=s.replace(a,'''    val test_packed_vector_product=packed_word
++    fun test_old_packed_word (program,at) = let
++      val offset=4*at
++      fun byte n=Word8.toInt(Word8Vector.sub(program,offset+n))
++    in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++    fun packed_word pair=if !test_packed_read_old orelse
++        !test_packed_read_narrow then test_old_packed_word pair
++      else test_packed_vector_product pair
++'''+a)
++p.write_text(append(s,(here/'packed-read-fixture.sml').read_text()))
++p=stage/'hhLearnDelta.sig'
++p.write_text(append(p.read_text(),''.join(
++  '  val test_packed_read_'+name+' : unit -> bool\n'
++  for name in ['values','fences','ledgers','public','malformed'])+
++  '  val test_packed_read_micro : unit -> unit\n'))
++p=stage/'selftest.sml'
++p.write_text(append(p.read_text(),(here/'packed-read-selftest.sml').read_text()))
+diff --git a/src/holyhammer/delta-codec-test/packed-read-selftest.sml b/src/holyhammer/delta-codec-test/packed-read-selftest.sml
+new file mode 100644
+index 0000000000..625631d62f
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/packed-read-selftest.sml
+@@ -0,0 +1,12 @@
++val _=check "packed reads: literal endian, all bytes and invalid index parity"
++  (D.test_packed_read_values())
++val _=check "packed reads: filled/closed fences and IRQ abort/refund"
++  (D.test_packed_read_fences())
++val _=check "packed reads: complete old decimal/work/output/IRQ ledgers"
++  (D.test_packed_read_ledgers())
++val _=check "packed reads: public V2 counts, projection and bytes stay exact"
++  (D.test_packed_read_public())
++val _=check "packed reads: malformed numeric payload keeps exact failure"
++  (D.test_packed_read_malformed())
++val _=if OS.Process.getEnv "HHDELTA_PACKED_READ_MICRO"=SOME "1" then
++  D.test_packed_read_micro() else ()
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index 6a6d0cfb23..7e7da98bd6 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -5505,6 +5505,7 @@ python3 "$here/live-symbol-inject.py" "$stage"
+ python3 "$here/layout-visits-inject.py" "$stage"
+ python3 "$here/owned-step-inject.py" "$stage"
+ python3 "$here/feature-hash-set-inject.py" "$stage"
++python3 "$here/packed-read-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index a62ab300cb..0b2e6ca8a8 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -3828,6 +3828,11 @@ fun native_crc32_try meter (span as {len,...}) =
+       Thread_Attributes.with_attributes Thread_Attributes.no_interrupts
+         (fn _=>let val amount=detach_stream_headers slot
+         in release meter amount end)
++    (* PackWord32 reads are unsigned. Preserve the original arithmetic on
++       narrow or unbounded Int implementations and on malformed indices. *)
++    val packed_native_word_read = case Int.maxInt of
++        SOME maximum => IntInf.fromInt maximum >= 4294967295
++      | NONE => false
+     fun new_program_builder meter count = let
+       val total=ref (0:IntInf.int)
+       val maximum=ref (0:IntInf.int)
+@@ -3922,9 +3927,13 @@ fun native_crc32_try meter (span as {len,...}) =
+                     raise CodecFailure (Internal "closed stream program")
+                   val _=if at>=0 andalso at<words then () else
+                     raise CodecFailure (Internal "stream read bounds")
+-                  val offset=4*at
+-                  fun byte n=Word8.toInt(Word8Array.sub(array,offset+n))
+-                in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++                in if packed_native_word_read then
++                    LargeWord.toInt(PackWord32Big.subArr(array,at))
++                  else let
++                    val offset=4*at
++                    fun byte n=Word8.toInt(Word8Array.sub(array,offset+n))
++                  in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++                end
+               in read end
+             in receive {word=word,hypothesis=hypothesis,
+                  begin_nodes=begin_nodes,filled=filled,complete=complete}
+@@ -4008,10 +4017,14 @@ fun native_crc32_try meter (span as {len,...}) =
+        documents:document vector,lengths:int vector,token:unit ref}
+ 
+     fun packed_length ({lengths,...}:packed_keys) i = Vector.sub(lengths,i)
+-    fun packed_word (program,at) = let
+-      val offset = 4*at
+-      fun byte n = Word8.toInt(Word8Vector.sub(program,offset+n))
+-    in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
++    fun packed_word (program,at) =
++      if packed_native_word_read andalso at>=0 andalso
++         at<Word8Vector.length program div 4 then
++        LargeWord.toInt(PackWord32Big.subVec(program,at))
++      else let
++        val offset = 4*at
++        fun byte n = Word8.toInt(Word8Vector.sub(program,offset+n))
++      in ((byte 0*256+byte 1)*256+byte 2)*256+byte 3 end
+     fun packed_frame_length n = decimal_width n+1+n
+     fun packed_unframe_length total = let
+       fun find width = if width>10 then

@@ -1,0 +1,25 @@
+{
+  "status": "functional PASS; micro descriptive and slower",
+  "component": "5a787fe831",
+  "base": "3769726aedd45026b497a2555cbece6c8ae690f7",
+  "integration_revision": "c424adaa3ade058985f76a3e50aef476c37f3757",
+  "actual": {
+    "returncode": 0,
+    "timed_out": false,
+    "elapsed_seconds": 11.654687510999793,
+    "max_rss_kib": 807356
+  },
+  "groups": 5,
+  "completion_count": 1,
+  "micro": {
+    "input_bytes": 1048576,
+    "reads": 2097152,
+    "old_seconds": 0.01968,
+    "native_seconds": 0.030081,
+    "checksum_equal": true,
+    "acceptance": false,
+    "interpretation": "Native helper is slower in this fixed micro; no performance improvement claimed."
+  },
+  "portability": "Literal old fallback forced in staged fixture; real narrow-Int host not executed. Product selects native only when Int.maxInt >= uint32 max. Invalid indices keep original arithmetic path including Overflow vs Subscript.",
+  "limitations": "Focused five groups, no full codec/core/formal cohort or prefix rebuild. Parent decides whether to integrate after review. Failed attempt001 syntax-only fixture inputs/raw preserved. Actual direct native flags are maxheap4096 and gcthreads1."
+}

@@ -1,0 +1,20 @@
+{
+  "command": {
+    "argv": [
+      "sh",
+      "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/packed-native-read-001/RUN-FOCUSED.sh"
+    ],
+    "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer",
+    "env": {
+      "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle",
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "HOME": "/home/lukasz",
+      "LANG": "C.UTF-8"
+    },
+    "timeout_seconds": 600,
+    "expected_groups": 5,
+    "actual_heap": "direct A/bin/hol --maxheap=4096 --gcthreads=1, matching A/bin/hol.state",
+    "micro": "one fixed1MiB vector/2097152 sequential cyclic word reads, literal old and exact captured product helper; descriptive only"
+  },
+  "started_monotonic": 43219.995771179
+}

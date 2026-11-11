@@ -1,0 +1,16 @@
+Scanning $(HOLDIR)/src/AI/machine_learning
+Scanning $(HOLDIR)/src/AI/machine_learning/reference
+Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
+Scanning $(HOLDIR)/src/holyhammer
+Scanned 5 directories
+/tmp/hh-delta-codec-test.xEQ7joWy/hhLearnDelta.sml:13618: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.xEQ7joWy/hhLearnDelta.sml:13630: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.xEQ7joWy/hhLearnDelta.sml:17107: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-delta-codec-test.xEQ7joWy/hhLearnDelta.sml:17110: warning: (before) has infix status but was not preceded by op.
+packed reads: literal endian, all bytes and invalid index parity ...         OK
+packed reads: filled/closed fences and IRQ abort/refund ...                  OK
+packed reads: complete old decimal/work/output/IRQ ledgers ...               OK
+packed reads: public V2 counts, projection and bytes stay exact ...          OK
+packed reads: malformed numeric payload keeps exact failure ...              OK
+PACKED_READ_MICRO reads=2097152 old_seconds=0.01968 native_seconds=0.030081
+PACKED_READ_COMPLETE 5
