@@ -1,25 +1,27 @@
 # TASK18 current status: IN PROGRESS
 
-Current measured source is `41a3dc09e2`. M015 passes original165events/
+Current measured source is `b65fcfe5bb`. M016 passes original165events/
 160rankings/fullM with actual privateNBData/helper/D/NB and H/MePo routing.
-Memo helper1/hits121683/fetches11443 changes metadata wall only.490262→.488348s;
-root rejects/prunes the added map/fences after this measurement. Layout5 and
-metadata57 focused suites passed; rejection has no acceptance dependency.
-[Actual audit](../restore-cache-use-015/ACTUAL-REVIEW.md) retains52 counters,
-17 inclusive spans and160 bounded warm calls. Restore8.806979s/rank.254433s/
-post9.062727s/driver13.506549s remain insufficient. Prepare3.521119s
-(GC1.118588)/layout1.546779s(GC1.061395)/checkedrows1.884356s/replay.807335s
-leave important costs. Cache uptake matches M014 without eviction; inclusive
-wall/GC shifts do not establish cause.
+Actual default directBatch85828groups retains9886402logicalupdates; all49
+prior cache/count fields equal M014. World12 and directBatch5 focused cases
+pass independent review. The measured-rejected metadata memo was pruned to
+exact prior reviewed53 source blobs; its source/tests/M015 history remain.
+[Actual audit](../restore-cache-use-016/ACTUAL-REVIEW.md) retains50 counters,
+17 inclusive spans and160 bounded warm calls. Restore8.761351s/rank.256838s/
+post9.019496s/driver13.449726s remain insufficient. Replay.807571s versus
+M015.807335s has no material observed change. Prepare3.462524s(GC1.083944)/
+layout1.504742s(GC1.028553)/checkedrows1.905054s leave important costs.
+NBmetadata.479158s after memo pruning versus M015.488348s is descriptive;
+inclusive wall/GC shifts do not establish cause.
 
-Warm transfer/HolSmt p9532.763/52.732ms are M diagnostics, not gate credit;
-divides max490.419ms has no established GC cause. M015 uses matching epoch/row015.
+Warm transfer/HolSmt p9541.222/41.647ms are M diagnostics, not gate credit;
+divides max494.907ms has no established GC cause. M016 uses matching epoch/row016.
 Formal011 stays validFAIL470/512latency+66/66reference/all57semantics. Prior
 corrected codec546+reused6 stays source-scoped coverage; no new fullMAIN claimed.
 Original failures stay preserved. Final affected workflow/full gate stay open;
 STOP beforeTASK19. Thirty-four source/configuration/descriptor paths and12 exact
-preimages were retained before only M015's owned/tmp stage was removed; sole
-raw/state/exe remain once. Earlier M014 and all measured history stay intact.
+preimages were retained before only M016's owned/tmp stage was removed; sole
+raw/state/exe remain once. M014/M015 and all measured history stay intact.
 
 Normal025 has reviewed composed functional PASS: objects0, fresh heap0,
 corrected original REPL28 including observed import/real E, and restart33.

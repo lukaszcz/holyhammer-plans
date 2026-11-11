@@ -17,11 +17,11 @@
 - TASK_15 — done: integrated engineering gate accepted.
 - TASK_16 — done: bounded persistence design and prototype accepted.
 - TASK_17 — done: atomic learned-delta persistence and focused integration accepted.
-- TASK_18 — unblocked (in progress): measured source `41a3dc09e2`;
-  M015 passes165events/160rankings/fullM, restore8.807s/driver13.507s still
-  insufficient. Memo121683hits/11443fetches leaves metadata.488s vs.490s;
-  measured rejection/pruning is authorized. Layout5/metadata57 components pass.
-  Warm transfer/HolSmt p9532.763/52.732ms are diagnostic only.
+- TASK_18 — unblocked (in progress): measured source `b65fcfe5bb`;
+  M016 passes165events/160rankings/fullM, restore8.761s/driver13.450s still
+  insufficient. Actual directBatch85828groups retains9886402logicalupdates;
+  replay.808s unchanged. World12/directBatch5 pass; rejected memo pruned.
+  Warm transfer/HolSmt p9541.222/41.647ms are diagnostic only.
   Formal011 stays FAIL470/512latency+66/66reference/all57semantics. STOP19.
 - TASK_19 — blocked: TASK_18; revalidate affected integration.
 - TASK_20 — blocked: TASK_19; revalidate affected integration.
@@ -35,11 +35,10 @@
 
 ## 2. Next unblocked task
 
-TASK18: prune measured-rejected M015 memo; use remaining canonical/Batch costs
-for bounded reviewed repairs,
-then final affected workflow and all512latency/66reference/semantic gates.
-No unchanged cohort retry or causal GC claim. Commit/update progress and STOP
-before TASK19.
+TASK18: use remaining measured M016 canonical/layout/checked-row costs for
+bounded reviewed repairs, then final affected workflow and all512latency/
+66reference/semantic gates. No unchanged cohort retry or causal GC claim.
+Commit/update progress and STOP before TASK19.
 
 ## 3. Completion log
 

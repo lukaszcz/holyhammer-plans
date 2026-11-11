@@ -1,0 +1,11 @@
+Independent actual audit PASS — diagnostic semantics only.
+
+Measured sourceb65fcfe5bba7787ba098210c4a6a47a8a5f24353; all five root phase receipts exit0 without timeout, interrupt or OOM. Native wall90.832953s/maxRSS4614664KiB. The original verifier reports165events/160rankings/fullM PASS, binding rawSHA68fb221cfe126ffce17d3624692c154c7e320b94947e018aed73c5e85943a78a. Reviewer read only first4MiB and last64KiB, retained160 warm timings/50aggregate fields/17inclusive spans and reused that full semantic/raw receipt. All24 source pins match; actual private NBData/helper/D/NB and H/MePo edges and image identities remain E016.
+
+Actual restore_direct_batch_groups85828 proves default direct arms execute. The premise-only successful logical updates remain9886402; all previous49 counter values equal M014. Byte1/10543marks, Dense178123/67964hits/2974933reused logical nodes, arity710656/5873, LIVE8192/1952725chargednodes and Batch1/core8551 remain; no cache evictions/denials. This complete M semantic result validates the composed World/OwnedStep behavior, not an isolated timing cause.
+
+Restore8.761351s/rank.256838s/post9.019496s/driver13.449726s is still insufficient. Replay.807571s versus M015.807335s has no material observed change. Checkedrows1.905054s, prepare3.462524s(GC1.083944), layout1.504742s(GC1.028553), logical-size1.081948s, outer6.617542s/whole-acquisition7.871282s/public8.760966s. NBmetadata.479158s after memo removal versus.488348s in M015 is a descriptive comparison only. Public-before/after-outer1.783667/.359757s; acquisition-before/after-outer1.234849/.018891s. Inclusive concurrent wall and GC times are not exclusive work attribution or a speed guarantee.
+
+Warm nearest-rank transfer/HolSmt p9541.222/41.647ms (median31.6505/38.34ms); all8 goals retained. Divides max494.907ms has no established GC cause. This single M run earns no E/M/formal latency gate.
+
+Retained/read back34 finite generated source/configuration/descriptors and12 exact source preimages via E016/PATHMAP before removing ONLY/tmp/task18-restore-cache-use-016. Sole raw/state/exe remain once E016, no full raw reparse/rehash, runtime copies or native by reviewer. TASK18 remains OPEN; last formal011470/512latency+66/66reference/all57semantics is unchanged. Final workflow/full gate remain pending; STOP beforeTASK19.
