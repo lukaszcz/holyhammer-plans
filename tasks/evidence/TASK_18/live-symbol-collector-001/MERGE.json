@@ -1,0 +1,15 @@
+{
+  "head": "529b914593c02ec0f6d022e53e85a1820d8ca7f1",
+  "parent": "e4b5f60631ccb9c620f396ff5460197bfa09f9af",
+  "component": "a9f299ebde6d4fb2146fe4675a4c6a5b36231a2a",
+  "method": "Exact seven-file patch; all preimages and final bytes matched; diff-check0",
+  "files": {
+    "src/holyhammer/delta-codec-test/graph-nodes-inject.py": "a235feccf00ff4b8919b50984e87304a24e8cee5d9533d08debd4bd340ab100b",
+    "src/holyhammer/delta-codec-test/length-inject.py": "fb96f2afdf784bae99c0b8e68c4207def610f4b40f9d3405d584c97ef67786ff",
+    "src/holyhammer/delta-codec-test/live-symbol-fixture.sml": "76ac6276aee148c2d6e85db98a8203249a13e3765917c38357a5326fb9a2daab",
+    "src/holyhammer/delta-codec-test/live-symbol-inject.py": "6368a9cbdbf827f47b80f9ed52f3f752ad03d800e00f97d97f6328fcc80be7da",
+    "src/holyhammer/delta-codec-test/live-symbol-selftest.sml": "56cdfa51949fe832b1d328d817aa4bcb9089bc128471f358a853512184c59467",
+    "src/holyhammer/delta-codec-test/run.sh": "bcf4583596e42e583804fa622a2257f8e14bbc485e024727be12c622ada9d088",
+    "src/holyhammer/hhLearnDelta.sml": "e43737234add8879c2915b72dc93ba6464b3cbe5e0053ee2ac4b09a0b9e0de8a"
+  }
+}

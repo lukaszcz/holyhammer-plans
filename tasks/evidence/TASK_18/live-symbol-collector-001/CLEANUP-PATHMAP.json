@@ -1,0 +1,354 @@
+{
+  "files": [
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/graph-nodes-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/graph-nodes-inject.py",
+      "sha256": "a235feccf00ff4b8919b50984e87304a24e8cee5d9533d08debd4bd340ab100b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/length-inject.py",
+      "sha256": "fb96f2afdf784bae99c0b8e68c4207def610f4b40f9d3405d584c97ef67786ff"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/live-symbol-fixture.sml",
+      "sha256": "76ac6276aee148c2d6e85db98a8203249a13e3765917c38357a5326fb9a2daab"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/live-symbol-inject.py",
+      "sha256": "6368a9cbdbf827f47b80f9ed52f3f752ad03d800e00f97d97f6328fcc80be7da"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/live-symbol-selftest.sml",
+      "sha256": "56cdfa51949fe832b1d328d817aa4bcb9089bc128471f358a853512184c59467"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/run.sh",
+      "sha256": "bcf4583596e42e583804fa622a2257f8e14bbc485e024727be12c622ada9d088"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/hhLearnDelta.sml",
+      "sha256": "e43737234add8879c2915b72dc93ba6464b3cbe5e0053ee2ac4b09a0b9e0de8a"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhLearnDelta.sml",
+      "sha256": "dd23a136b4c45525be47be2e8c5eb45b78947f59438aeab860f4d73caac9f8b7"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhLearnDelta.sig",
+      "sha256": "032cbce01fb3f4c444a79a05a8f2923c820eb8b281be84c4595923873c6c689d"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/hhNBData.sml",
+      "sha256": "22a2338bdaedcfa8781044f1718b417d7be26c1e3adaec81c8945133b8ad4b0a"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/selftest.sml",
+      "sha256": "7f5efc1ca930f749ae2c3b6de728b96b5c3f1905babc379ddea54b1631939774"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.PqHBMMZo/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/002/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/PROOF.md",
+      "sha256": "0251afaa0ba23581e73cc5364678569746dfee6363741bb0693f26dc5994488b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/RUN-FOCUSED.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/RUN-FOCUSED.sh",
+      "sha256": "db6db22ab1668717fff1a82a84a68815ae647f993c0f81037ae063e4db586248"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/COMMAND.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/COMMAND.json",
+      "sha256": "c0cdf8af6845f9879725da7f379a877c213b805e8c65995a9417898e9b975c04"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/graph-nodes-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/graph-nodes-inject.py",
+      "sha256": "a235feccf00ff4b8919b50984e87304a24e8cee5d9533d08debd4bd340ab100b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/length-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/length-inject.py",
+      "sha256": "82567ae07abb9bcb2b1a75c00c08c35f037f2666997b977c51186d37e4c7d37c"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-fixture.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/live-symbol-fixture.sml",
+      "sha256": "76ac6276aee148c2d6e85db98a8203249a13e3765917c38357a5326fb9a2daab"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-inject.py",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/live-symbol-inject.py",
+      "sha256": "6368a9cbdbf827f47b80f9ed52f3f752ad03d800e00f97d97f6328fcc80be7da"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/live-symbol-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/live-symbol-selftest.sml",
+      "sha256": "56cdfa51949fe832b1d328d817aa4bcb9089bc128471f358a853512184c59467"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/delta-codec-test/run.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/run.sh",
+      "sha256": "bcf4583596e42e583804fa622a2257f8e14bbc485e024727be12c622ada9d088"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/src/holyhammer/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/hhLearnDelta.sml",
+      "sha256": "e43737234add8879c2915b72dc93ba6464b3cbe5e0053ee2ac4b09a0b9e0de8a"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhLearnDelta.sml",
+      "sha256": "bda1763db71b996cfac78aeede158aa69fecf6acc430afc23d6e152a1335b711"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhLearnDelta.sig",
+      "sha256": "032cbce01fb3f4c444a79a05a8f2923c820eb8b281be84c4595923873c6c689d"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNBData.sml",
+      "sha256": "22a2338bdaedcfa8781044f1718b417d7be26c1e3adaec81c8945133b8ad4b0a"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/selftest.sml",
+      "sha256": "7f5efc1ca930f749ae2c3b6de728b96b5c3f1905babc379ddea54b1631939774"
+    },
+    {
+      "old": "/tmp/hh-live-symbol-collector.G6UjjTIi/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/PROOF.md",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/PROOF.md",
+      "sha256": "0251afaa0ba23581e73cc5364678569746dfee6363741bb0693f26dc5994488b"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/RUN-FOCUSED.sh",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/RUN-FOCUSED.sh",
+      "sha256": "29285db49670ab6d76a97190de05dc748332161b1e7c20a3e8ec3afff33a7ed9"
+    },
+    {
+      "old": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/COMMAND.json",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/inputs/COMMAND.json",
+      "sha256": "cb99cd6bd4901f2e040dd328e89733b2b337731b868839eebb4d70e88b87257b"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/hhLearnDelta.sml",
+      "sha256": "c9da12eb08ec538668e6887252e20026ccbc450bf65c5ffa48c21b68f678a5b6",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhLearnDelta.sig",
+      "sha256": "032cbce01fb3f4c444a79a05a8f2923c820eb8b281be84c4595923873c6c689d",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/hhNBData.sml",
+      "sha256": "8213916b7a2d40aa228cba557e4d524c54482e0053305a5df0dc94d5088f6629",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/selftest.sml",
+      "sha256": "7f5efc1ca930f749ae2c3b6de728b96b5c3f1905babc379ddea54b1631939774",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/crc-save-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/crc-save-selftest.sml",
+      "sha256": "a1061cd72823beed94fd1fdeae42fd3746b69a4080361da3c1bce6722b1eac18",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/crc-restart-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/crc-restart-selftest.sml",
+      "sha256": "8d2713142d58b95b5914dbee5b385f33b5a5d04f01efb7a1ada96d1530a8e6c2",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.32VLnofn/Holmakefile",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/Holmakefile",
+      "sha256": "c513e46cb6419d2cb5b2c9b03a7a1d5ecc876687a7836ab03102ca47f2e0a91b",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhLearnDelta.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/source/hhLearnDelta.sml",
+      "sha256": "e43737234add8879c2915b72dc93ba6464b3cbe5e0053ee2ac4b09a0b9e0de8a",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhLearnDelta.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-002/hhLearnDelta.sig",
+      "sha256": "6ae315e6ddc868c81739459037bdde74b1f61e37093a9d246ee1c3476738410e",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhAuthority.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sig",
+      "sha256": "9362fbad1efbb33ee045afa864f3f198339332303db109d11bae8dc900c4a8af",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhAuthority.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhAuthority.sml",
+      "sha256": "adb9305d8ab1961152c507f7f82195a0c66a99e65fb4d00062ded4522c64749b",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhNB.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sig",
+      "sha256": "ce925138a1cd2466eeeee41adae9b1c255b0d2920a03ac8ae03fcc8f0474fcfc",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhNB.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNB.sml",
+      "sha256": "0447499ea4eebff013882e82c9858741dd89c6628963cb12eb9dff47f8062ef5",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhNBData.sig",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNBData.sig",
+      "sha256": "223b8c8b6afc898e3ba3a25352cc10f4da45fb1b22416c6ca7211d9e05001ea8",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/hhNBData.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/owner/failed-001/stage/hhNBData.sml",
+      "sha256": "22a2338bdaedcfa8781044f1718b417d7be26c1e3adaec81c8945133b8ad4b0a",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-002/selftest.sml",
+      "sha256": "d0e4cb125c44fd8530991e280de9a942880b790d1bb17ee7e04bc3c880713190",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/legacy-goal.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-001/legacy-goal.sml",
+      "sha256": "e259eaac05f951bb9e17abe8cb57f5a31c214ae3f485ad924564979864772a36",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/crc-save-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-002/crc-save-selftest.sml",
+      "sha256": "8f2e91d024323bcdfaa0a4eb135a599db861b24add22ff73289e1bac3d16f671",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    },
+    {
+      "old": "/tmp/hh-delta-codec-test.qdDKCqr5/crc-restart-selftest.sml",
+      "retained": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/live-symbol-collector-001/stage/preflight-002/crc-restart-selftest.sml",
+      "sha256": "ff5326b7c92dcfb471bcd86464b388b994ff07ada90fd6e78864a41cbcb42264",
+      "scope": "unexecuted source preparation; no assertion credit/future dependency"
+    }
+  ]
+}

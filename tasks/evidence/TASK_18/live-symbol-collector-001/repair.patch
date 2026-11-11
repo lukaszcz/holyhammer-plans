@@ -1,0 +1,467 @@
+diff --git a/src/holyhammer/delta-codec-test/graph-nodes-inject.py b/src/holyhammer/delta-codec-test/graph-nodes-inject.py
+index b53d1e7db8..f2525b4305 100644
+--- a/src/holyhammer/delta-codec-test/graph-nodes-inject.py
++++ b/src/holyhammer/delta-codec-test/graph-nodes-inject.py
+@@ -16,8 +16,8 @@ a = '    fun materializer_with_stream '
+ assert s.count(a) == 1
+ s = s.replace(a, '    val test_graph_nodes_old = ref false\n' + a)
+ a = s.index('        fun begin_node offset bound d j = let\n')
+-start = s.rindex('      fun graph_nodes all_nodes i = let\n', 0, a)
+-end = s.index('      fun release_nodes nodes', a)
++start = s.rindex('      fun graph_node_collection ', 0, a)
++end = s.index('      fun descriptor i =', a)
+ old = (here / 'reference/graph-nodes-835.sml').read_text()
+ assert old.startswith('      fun graph_nodes all_nodes i = let\n')
+ # The existing length injector already adds this observer to current code.
+@@ -28,12 +28,19 @@ old = old.replace(a, a + '        val _ = (!test_length_event)\n'
+                   '          ("epoch",IntInf.fromInt generation)\n')
+ old = old.replace('fun graph_nodes all_nodes i',
+                   'fun graph_nodes_old all_nodes i', 1)
+-current = s[start:end].replace('fun graph_nodes all_nodes i',
+-                             'fun graph_nodes_current all_nodes i', 1)
++current = s[start:end] + '''      fun graph_nodes_current all i =
++        #1(graph_node_collection false all i)
++'''
+ s = s[:start] + old + current + '''      fun graph_nodes all_nodes i =
+         if !test_graph_nodes_old then graph_nodes_old all_nodes i
+         else graph_nodes_current all_nodes i
++      fun test_collection selected all i = if selected then
++        graph_node_collection true all i else let
++          val ids=graph_nodes all i
++        in(ids,64*length ids)end
+ ''' + s[end:]
++s = s.replace('collect_nodes=graph_node_collection,',
++              'collect_nodes=test_collection,')
+ p.write_text(before_end(s, (here / 'graph-nodes-fixture.sml').read_text()))
+ p = stage / 'hhLearnDelta.sig'
+ names = ['semantics', 'failures', 'interrupts']
+diff --git a/src/holyhammer/delta-codec-test/length-inject.py b/src/holyhammer/delta-codec-test/length-inject.py
+index 07faf10747..103a083eb3 100644
+--- a/src/holyhammer/delta-codec-test/length-inject.py
++++ b/src/holyhammer/delta-codec-test/length-inject.py
+@@ -29,6 +29,20 @@ def inject(source, reference, planner_reference, ecb_reference):
+     assert ecb.count('    fun materializer meter') == 1
+     ecb = ecb.replace('    fun materializer meter',
+                       '    fun test_ecb_materializer meter', 1)
++    # Adapt only legacy node collection in the frozen renderer factories.
++    # Their unimplemented live selection fails explicitly if ever requested.
++    import re
++    def legacy_collection(text):
++        pattern = r'(?<![A-Za-z0-9_])nodes=(.*?),\s*release_nodes=release_nodes,'
++        def field(match):
++            return ('collect_nodes=fn selected=>fn all=>fn i=>'
++                    'if selected then raise Fail "oracle live symbols" else '
++                    'let val get=(' + match[1] + ') '
++                    'val ids=get all i in(ids,64*length ids)end,')
++        result, count = re.subn(pattern, field, text, flags=re.S)
++        assert count == 1
++        return result
++    oracle, prior, ecb = map(legacy_collection, (oracle, prior, ecb))
+     anchor = '    fun vector_list values ='
+     assert source.count(anchor) == 1
+     source = source.replace(anchor,
+diff --git a/src/holyhammer/delta-codec-test/live-symbol-fixture.sml b/src/holyhammer/delta-codec-test/live-symbol-fixture.sml
+new file mode 100644
+index 0000000000..0a6fadfe62
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/live-symbol-fixture.sml
+@@ -0,0 +1,121 @@
++structure LiveSymbolFixture = struct
++structure V=Codec.V2Syntax
++fun arena() : V.arena=
++  {atoms=Vector.fromList["'a","thy","C","x"],
++   descriptors=Vector.fromList[],
++   types=Vector.fromList[V.Var 0,V.Oper(1,2,Vector.fromList[0,0])],
++   terms=V.owned_table(Vector.fromList[V.Free(3,0),V.Bound(0,0),
++     V.Const(1,2,1),V.Apply(2,0),V.Abs(0,3),V.Apply(4,1)]),
++   goals=Vector.fromList[{hypotheses=Vector.fromList[3,0,3],conclusion=5}],
++   bindings=Vector.fromList[],documents=Vector.fromList[],
++   rows=Vector.fromList[]}
++fun symbol(data:V.arena)i=i<Vector.length(#types data) orelse
++  (case V.table_sub(#terms data,i-Vector.length(#types data))of
++     V.Const _=>true|_=>false)
++fun result(Exn.Res text)=text
++  | result(Exn.Exn(CodecFailure(Resource message)))="resource:"^message
++  | result(Exn.Exn error)=General.exnMessage error
++fun run selected data stop budget room=codec_guard 1000000(fn()=>let
++  val meter as V.Meter{scratch,peak,work,...}=V.new_meter()
++  val view=V.materializer meter data
++  val prior= !V.test_length_event
++  val _=case budget of NONE=>()|SOME limit=>let
++    val Codec.Work{expansion,expansion_limit,...}= !work
++  in work:=Codec.Work{index=ref 0,index_limit=limit,
++       expansion=expansion,expansion_limit=expansion_limit}end
++  val fill=case room of NONE=>0
++    | SOME amount=>V.scratch_limit- !scratch-amount
++  val _=V.reserve meter fill
++  val events=ref([]:(string*IntInf.int)list)
++  val position=ref 0
++  fun event value=(events:=value:: !events;position:= !position+1;
++    if stop=SOME(!position)then raise Interrupt else())
++  val _=V.test_length_event:=event
++  fun consume()=let
++    val(ids,paid)=if selected then V.materialized_symbols view 0 else let
++      val all= V.materialized_nodes view true 0
++    in(List.filter(symbol data)all,64*length all)end
++    val answer=String.concatWith ","(map Int.toString ids)
++  in(answer,paid)end
++  fun action()=let val(answer,paid)=consume()
++    val _=V.release meter paid
++  in answer end
++  fun metrics()=let val Codec.Work{index,expansion,...}= !work
++    in(!scratch,!peak,!index,!expansion)end
++  val first=Exn.capture action()
++  val trace=rev(!events) val first_metrics=metrics()
++  val _=events:=[]
++  val _=V.test_length_event:=(fn value=>events:=value:: !events)
++  val retry=case first of Exn.Exn error=>if Exn.is_interrupt error then
++      SOME(result(Exn.capture action()))else NONE|_=>NONE
++  val retry_trace=rev(!events) val final_metrics=metrics()
++  val _=V.test_length_event:=prior
++  val _= #close view() val _=V.release meter fill
++in(result first,trace,first_metrics,retry,retry_trace,final_metrics,
++   !scratch=0)end)()
++fun pair data stop budget room=
++  run false data stop budget room=run true data stop budget room
++fun selection()=let
++  val data=arena()
++  val(answer,_,(_,_,spent,_),_,_,_,clean)=run true data NONE NONE NONE
++  val full=GraphNodesFixture.run false data true NONE NONE NONE
++in answer="0,1,4" andalso clean andalso spent>0 andalso
++  pair data NONE NONE NONE andalso
++  (case full of(text,_,_,_,_,_,_,_)=>text<>"ok:"^answer)end
++fun frontiers()=let
++  val data=arena()
++  val(_,_,(_,_,spent,_),_,_,_,_)=run true data NONE NONE NONE
++in List.all(fn room=>pair data NONE NONE(SOME room))[0,1,63,64,128,512]
++  andalso List.all(fn fuel=>pair data NONE(SOME fuel)NONE)
++    [0,spent-1,spent]
++  andalso pair(GraphNodesFixture.deep 3 true)NONE NONE NONE
++  andalso pair(GraphNodesFixture.deep 4096 false)NONE NONE NONE
++  andalso pair(GraphNodesFixture.deep 4097 false)NONE NONE NONE end
++fun interrupts()=let
++  val data=arena()
++  val(_,events,_,_,_,_,_)=run true data NONE NONE NONE
++  val positions=List.mapPartial(fn(i,(name,_))=>
++    if name="step" orelse name="reserve" then SOME(i+1)else NONE)
++    (ListPair.zip(List.tabulate(length events,I),events))
++  val cuts=Lib.mk_set[hd positions,List.nth(positions,length positions div 2),
++    List.last positions]
++  fun one cut=let
++    val(answer,_,_,retry,_,_,clean)=run true data(SOME cut)NONE NONE
++  in String.isSubstring "Interrupt" answer andalso clean andalso
++    Option.isSome retry andalso pair data(SOME cut)NONE NONE end
++in List.all one cuts end
++fun world ctx theorem=let
++  val prior= !test_live_symbol_old
++  val probe= !test_v2_probe
++  fun one old custom=let
++    val _=test_live_symbol_old:=old
++    val steps= !codec_compare_steps
++    val observation=case human ctx{subject=Anonymous,theorem=theorem,
++      features=["f"],dependencies=SOME["p","alias"],original_count=2,
++      definition=false,provenance="live symbols"}of
++        Verified value=>value|_=>raise Fail "live symbol observation"
++    val source= #state(add{epoch=0,observation=observation}(empty ctx))
++    val wire=encode_snapshot(SOME(hhAuthority.fixture "first"))source
++    val events=ref([]:string list)
++    val calls= !test_live_symbol_calls
++    val _=test_v2_probe:=(fn name=>(events:=name:: !events;
++      if custom andalso name="preflight" then let
++        val original= !codec_compare_steps
++      in codec_compare_steps:=(fn()=>original())end else()))
++    val loaded=decode_snapshot{context=ctx,
++      authority=SOME(hhAuthority.fixture "second")}wire
++    val _=codec_compare_steps:=steps
++  in(encode_retained loaded,usage(snapshot_projection loaded),
++     rev(!events),!test_live_symbol_calls-calls)end
++  val(a,u,events,calls)=one false false
++  val(b,v,old_events,old_calls)=one true false
++  val(c,w,custom_events,custom_calls)=one false true
++  val _=test_live_symbol_old:=prior val _=test_v2_probe:=probe
++in a=b andalso b=c andalso u=v andalso v=w andalso events=old_events
++  andalso old_events=custom_events andalso calls>0 andalso old_calls=0
++  andalso custom_calls=0 end
++end
++fun test_live_symbol_selection()=LiveSymbolFixture.selection()
++fun test_live_symbol_frontiers()=LiveSymbolFixture.frontiers()
++fun test_live_symbol_interrupts()=LiveSymbolFixture.interrupts()
++fun test_live_symbol_world ctx theorem=LiveSymbolFixture.world ctx theorem
+diff --git a/src/holyhammer/delta-codec-test/live-symbol-inject.py b/src/holyhammer/delta-codec-test/live-symbol-inject.py
+new file mode 100644
+index 0000000000..023ffd96a1
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/live-symbol-inject.py
+@@ -0,0 +1,53 @@
++"""Private old/new collector and exact-frontier regressions."""
++from pathlib import Path
++import sys
++stage = Path(sys.argv[1])
++here = Path(__file__).resolve().parent
++
++def append(text, extra):
++    assert text.endswith('end\n')
++    return text[:-4] + extra + '\nend\n'
++
++p = stage / 'hhLearnDelta.sml'
++s = p.read_text()
++a = 'val test_symbol_no_fill = ref false\n'
++assert s.count(a) == 1
++s = s.replace(a, a + 'val test_live_symbol_old=ref false\n'
++              'val test_live_symbol_calls=ref 0\n')
++a = 'if byte_symbols andalso standard_arity_hooks() then'
++assert s.count(a) == 1
++s = s.replace(a, 'if not(!test_live_symbol_old) andalso ' + a[3:])
++a = '          val (ids,paid)= V2Syntax.materialized_symbols view goal'
++assert s.count(a) == 1
++s = s.replace(a, '          val _=test_live_symbol_calls:=' +
++              ' !test_live_symbol_calls+1\n' + a)
++# This pre-existing fixture compares Byte marks against certificate storage;
++# retain its literal collector in both arms, preserving every assertion.
++a = 'fun parity ctx wire=let\n'
++assert s.count(a) == 1
++s = s.replace(a, a + '  val prior_collector= !test_live_symbol_old\n'
++              '  val _=test_live_symbol_old:=true\n')
++a = '  val(x,y,z,old_warm,old_shared,old_work,old_bytes,_)=one false\n'
++assert s.count(a) == 1
++s = s.replace(a, a + '  val _=test_live_symbol_old:=prior_collector\n')
++# Existing private fixture callers use static adapters with explicit meters.
++# This runs after all original injectors; frozen reference files stay literal.
++import re
++s = re.sub(r'#nodes (view|old)',
++           lambda m: 'Codec.V2Syntax.materialized_nodes ' + m[1], s)
++s = re.sub(r'#release_nodes (view|old)',
++           lambda m: 'Codec.V2Syntax.release_nodes ' +
++           ('old_meter' if m[1] == 'old' else 'meter'), s)
++s = s.replace('val old=V.test_original_materializer (V.new_meter ()) arena',
++              'val old_meter=V.new_meter ()\n'
++              '  val old=V.test_original_materializer old_meter arena')
++p.write_text(append(s, (here / 'live-symbol-fixture.sml').read_text()))
++p = stage / 'hhLearnDelta.sig'
++p.write_text(append(p.read_text(), """
++  val test_live_symbol_selection : unit -> bool
++  val test_live_symbol_frontiers : unit -> bool
++  val test_live_symbol_interrupts : unit -> bool
++  val test_live_symbol_world : context -> Thm.thm -> bool
++"""))
++p = stage / 'selftest.sml'
++p.write_text(append(p.read_text(), (here / 'live-symbol-selftest.sml').read_text()))
+diff --git a/src/holyhammer/delta-codec-test/live-symbol-selftest.sml b/src/holyhammer/delta-codec-test/live-symbol-selftest.sml
+new file mode 100644
+index 0000000000..a3a72b5d2f
+--- /dev/null
++++ b/src/holyhammer/delta-codec-test/live-symbol-selftest.sml
+@@ -0,0 +1,12 @@
++val _=check "live symbols: same postorder symbols and fewer returned cells"
++  (D.test_live_symbol_selection())
++val _=check "live symbols: exact work, scratch, depth and malformed frontiers"
++  (D.test_live_symbol_frontiers())
++val _=check "live symbols: exact IRQ cleanup and retry ledger"
++  (D.test_live_symbol_interrupts())
++val live_symbol_thm=DB.fetch "bool" "TRUTH"
++val live_symbol_ctx=D.context{environment=Context.snapshot(),
++  compatibility="live symbol fixture",schema="live symbol schema",
++  facts=[("p",live_symbol_thm),("alias",live_symbol_thm)]}
++val _=check "live symbols: public bytes and callbacks, literal custom fallback"
++  (D.test_live_symbol_world live_symbol_ctx live_symbol_thm)
+diff --git a/src/holyhammer/delta-codec-test/run.sh b/src/holyhammer/delta-codec-test/run.sh
+index ad4ca582b3..15d30ac0c8 100755
+--- a/src/holyhammer/delta-codec-test/run.sh
++++ b/src/holyhammer/delta-codec-test/run.sh
+@@ -474,22 +474,20 @@ replace_once('val proof = case cached of SOME proof => let',
+   'val proof = case cached of SOME proof => let\n'
+   '            val _ = test_neutral_hits := !test_neutral_hits+1')
+ replace_once('          | NONE => let\n'
+-  '            val ids = #nodes view false goal',
++  '            val ids = V2Syntax.materialized_nodes view false goal',
+   '          | NONE => let\n'
+   '            val _ = test_neutral_misses := !test_neutral_misses+1\n'
+   '            val _ = (!test_neutral_probe) "miss"\n'
+-  '            val ids = #nodes view false goal')
++  '            val ids = V2Syntax.materialized_nodes view false goal')
+ replace_once('fun live proof = let\n'
+   '        val (goal,_) = inspect proof',
+   'fun live proof = let\n'
+   '        val (goal,_) = inspect proof\n'
+   '        val _ = (!test_v2_probe) "live-before"\n'
+   '        val _ = check_current ()')
+-replace_once('val _ = List.app activate ids\n'
+-  '        val _ = #release_nodes view ids\n'
++replace_once('in V2Syntax.release_nodes meter ids end\n'
+   '        val _ = check_current ()',
+-  'val _ = List.app activate ids\n'
+-  '        val _ = #release_nodes view ids\n'
++  'in V2Syntax.release_nodes meter ids end\n'
+   '        val _ = (!test_v2_probe) "live-after"\n'
+   '        val _ = check_current ()')
+ replace_once('PolyML.pointerEq(saved,scope) andalso i=expected then\n'
+@@ -5444,6 +5442,7 @@ python3 "$here/compact-observation-inject.py" "$stage"
+ python3 "$here/graph-nodes-inject.py" "$stage"
+ python3 "$here/symbol-byte-inject.py" "$stage"
+ python3 "$here/joint-scope-inject.py" "$stage"
++python3 "$here/live-symbol-inject.py" "$stage"
+ cat > "$stage/Holmakefile" <<MAKE
+ INCLUDES = $HOLDIR/src/holyhammer $HOLDIR/src/AI/machine_learning/reference
+ hhLearnDelta.uo: hhAuthority.uo
+diff --git a/src/holyhammer/hhLearnDelta.sml b/src/holyhammer/hhLearnDelta.sml
+index 1e02dae50e..5d34b9e9a4 100644
+--- a/src/holyhammer/hhLearnDelta.sml
++++ b/src/holyhammer/hhLearnDelta.sml
+@@ -3697,10 +3697,16 @@ fun native_crc32_try meter (span as {len,...}) =
+     type materialized =
+       {goal:int -> string,binding:int -> string,document:int -> string,
+        goal_size:int -> int,binding_size:int -> int,document_size:int -> int,
+-       nodes:bool -> int -> int list,release_nodes:int list -> unit,
++       collect_nodes:bool -> bool -> int -> int list * int,
+        validate_goal:int -> unit,validate_binding:int -> unit,
+        validate_document:int -> unit,close:unit -> unit,
+        storage_fee:int,planning_peak:unit -> int,node_peak:unit -> int}
++    (* Static adapters retain no additional materializer environment. *)
++    fun materialized_nodes (view:materialized) all i =
++      #1(#collect_nodes view false all i)
++    fun materialized_symbols (view:materialized) i =
++      #collect_nodes view true true i
++    fun release_nodes meter nodes = release meter (64*length nodes)
+     type goal_summary =
+       {metadata:int,node_count:int,hypotheses:int}
+     type program_header =
+@@ -4835,7 +4841,9 @@ fun native_crc32_try meter (span as {len,...}) =
+         raise CodecFailure (Internal "v2 goal size") end)
+       (* Borrow the materializer's epoch marks instead of retaining another
+          global visited array or a list of nodes for every goal. *)
+-      fun graph_nodes all_nodes i = let
++      (* Modes share every traversal/debit/frontier. Symbol mode filters
++         only returned list cells, retaining the original scratch charge. *)
++      fun graph_node_collection symbols_only all_nodes i = let
+         val _ = reference (Vector.length goals) i
+         val _ = epoch := !epoch+1
+         val generation = !epoch
+@@ -4848,33 +4856,34 @@ fun native_crc32_try meter (span as {len,...}) =
+           val at = offset+reference bound j
+           val old = Array.sub(marks(),at)
+         in if old=generation then ~1 else at end
+-        fun finish_node at =
++        fun finish_node selected at =
+           (if all_nodes orelse at<type_count then
+              (reserve meter 64; charged := !charged+64;
+-              pending := at:: !pending) else ();
++              if not symbols_only orelse selected then
++                pending := at:: !pending else ()) else ();
+            Array.update(local_ids(),at,0);
+            Array.update(marks(),at,generation))
+         fun typ d j = let val at = begin_node 0 type_count d j
+         in if at<0 then () else
+           ((case Vector.sub(types,j) of Var _ => ()
+             | Oper (_,_,args) => Vector.app (typ (d+1)) args);
+-           finish_node at) end
++           finish_node true at) end
+         fun term d j = let val at = begin_node type_count term_count d j
+         in if at<0 then () else
+-          ((case table_sub(terms,j) of Free (_,t) => typ (d+1) t
+-            | Bound (_,t) => typ (d+1) t
+-            | Const (_,_,t) => typ (d+1) t
+-            | Apply (f,x) => (term (d+1) f; term (d+1) x)
+-            | Abs (t,b) => (typ (d+1) t; term (d+1) b));
+-           finish_node at) end
++          (let val selected=case table_sub(terms,j) of
++                Free (_,t) => (typ (d+1) t;false)
++              | Bound (_,t) => (typ (d+1) t;false)
++              | Const (_,_,t) => (typ (d+1) t;true)
++              | Apply (f,x) => (term (d+1) f;term (d+1) x;false)
++              | Abs (t,b) => (typ (d+1) t;term (d+1) b;false)
++           in finish_node selected at end) end
+         val result = Exn.capture (fn () => let
+           val {hypotheses,conclusion} = Vector.sub(goals,i)
+           val _ = Vector.app (term 0) hypotheses
+           val _ = term 0 conclusion
+-        in rev (!pending) end) ()
++        in (rev (!pending),!charged) end) ()
+       in case result of Exn.Res value => value | Exn.Exn error =>
+         (release meter (!charged); Exn.reraise error) end
+-      fun release_nodes nodes = release meter (64*length nodes)
+       fun descriptor i = Vector.sub
+         (descriptors,reference (Vector.length descriptors) i)
+       fun binding_size i =
+@@ -4937,8 +4946,8 @@ fun native_crc32_try meter (span as {len,...}) =
+         in output meter n end)
+     in {goal=goal_text,binding=binding_text,document=document_text,
+         goal_size=goal_size,binding_size=binding_size,
+-        document_size=document_size,nodes=graph_nodes,
+-        release_nodes=release_nodes,validate_goal=validate_goal,
++        document_size=document_size,collect_nodes=graph_node_collection,
++        validate_goal=validate_goal,
+         validate_binding=validate_binding,validate_document=validate_document,
+         close=close,storage_fee=128+16*node_count+16*cache_count,
+         planning_peak=fn()=> !planning_peak,
+@@ -5304,8 +5313,8 @@ fun native_crc32_try meter (span as {len,...}) =
+     in {goal=packed_goal_text keys,
+         binding=fn i=>packed_text keys (nd+i),document=packed_text keys,
+         goal_size= #goal_size view,binding_size= #binding_size view,
+-        document_size= #document_size view,nodes= #nodes view,
+-        release_nodes= #release_nodes view,validate_goal= #validate_goal view,
++        document_size= #document_size view,collect_nodes= #collect_nodes view,
++        validate_goal= #validate_goal view,
+         validate_binding= #validate_binding view,
+         validate_document= #validate_document view,close= #close view,
+         storage_fee= #storage_fee view,planning_peak= #planning_peak view,
+@@ -5893,7 +5902,7 @@ fun native_crc32_try meter (span as {len,...}) =
+             | _=>() end)
+       fun remember_symbol i = if byte_symbols then remember_byte i
+         else remember_certificate i
+-      fun activate i = if not (is_symbol i) then () else
++      fun activate_symbol i =
+         if cached_byte i then check_current() else case cached_symbol i of
+             SOME proof => check_certificate i proof
+           | NONE => let
+@@ -5901,6 +5910,7 @@ fun native_crc32_try meter (span as {len,...}) =
+               val _ = #activate graph i
+               val _ = check_current ()
+             in remember_symbol i end
++      fun activate i = if is_symbol i then activate_symbol i else ()
+       fun issue goal property = V2GoalCertificate
+         {scope=scope,goal=goal,property=property,context=ctx,
+          environment=environment,generation=generation}
+@@ -5958,14 +5968,14 @@ fun native_crc32_try meter (span as {len,...}) =
+                   (Internal "v2 shared neutral certificate")
+           in proof end
+           | NONE => let
+-            val ids = #nodes view false goal
++            val ids = V2Syntax.materialized_nodes view false goal
+             val _ = register_arities descriptor ids
+             val {hypotheses,conclusion} = Vector.sub(goals,goal)
+             val hs = values term_id hypotheses
+             val result = term_id conclusion
+             val _ = (#scope graph) (hs,result)
+             val _ = (#ordered graph) hs
+-            val _ = #release_nodes view ids
++            val _ = V2Syntax.release_nodes meter ids
+             val _ = check_current ()
+             val proof = issue goal (V2Neutral descriptor)
+             (* Reacquire after traversal and its final fence: required work
+@@ -5980,10 +5990,22 @@ fun native_crc32_try meter (span as {len,...}) =
+         val (goal,_) = inspect proof
+         val _ = if live_context ctx then () else
+           raise CodecFailure (Unauthorized "v2 stale live context")
+-        val ids = #nodes view true goal
+-        val _ = register_arities now ids
+-        val _ = List.app activate ids
+-        val _ = #release_nodes view ids
++        (* No selected list/receipt survives its consumer's unwind. Keep
++           original reservations even for omitted term-list cells, so all
++           required failure and eviction frontiers remain unchanged. *)
++        fun consume_symbols () = let
++          val (ids,paid)= V2Syntax.materialized_symbols view goal
++          val _=register_arities now ids
++          val _=List.app activate_symbol ids
++        in paid end
++        val _ = if byte_symbols andalso standard_arity_hooks() then
++            let val paid=consume_symbols()
++            in V2Syntax.release meter paid end
++          else let
++            val ids = V2Syntax.materialized_nodes view true goal
++            val _ = register_arities now ids
++            val _ = List.app activate ids
++          in V2Syntax.release_nodes meter ids end
+         val _ = check_current ()
+       in issue goal V2Live end
+       fun use_neutral descriptor expected proof = let

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "timeout",
+    "180",
+    "sh",
+    "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector/.agent-files/live-symbol-collector-001/RUN-FOCUSED.sh"
+  ],
+  "cwd": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-live-symbol-collector",
+  "env": {
+    "HOLDIR": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"
+  },
+  "head": "b09bc433e79dc81d148ec0866a5c03b29df5eea4",
+  "base": "0e9c3cbcfa335d7848217b97322b27ed85259867",
+  "borrowed_A": "e4b5f60631ccb9c620f396ff5460197bfa09f9af",
+  "expected": {
+    "main": 7,
+    "existing_graph": 3,
+    "new_live": 4,
+    "children": 0
+  },
+  "scope": "ONE focused compile+7 groups; no full MAIN or children repeat"
+}
