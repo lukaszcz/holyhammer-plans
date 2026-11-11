@@ -1,14 +1,13 @@
 # TASK_02 — specification reconciliation handoff
 
-**Current status:** TASK01 preservation is accepted; TASK02 is unblocked and
-in progress. See its acceptance evidence and current work below and
-[the current audit](../evidence/TASK_01/CURRENT_REAUDIT.md). The decisions
-below remain the historical adopted policies, not proof that current main has
-implemented them. TASK04 subsequently froze contract v1; its evidence and
-current-runtime applicability require requalification without changing its
-<=1.10x median/p95 ceiling. TASK03 is not currently unblocked. All later
-present-tense completion and provisional-status statements describe the 2026
-handoff, not the current checkout.
+**Current status:** TASK02 reconciliation is accepted in nested commit
+`5d309d49b` and main receipt commit `c1dcf4c37`; TASK03 is unblocked and in
+progress. See the [TASK01 audit](../evidence/TASK_01/CURRENT_REAUDIT.md).
+The adopted policies are not proof that current main has implemented them.
+TASK04 froze contract v1; its evidence and current-runtime applicability
+require requalification without changing the <=1.10x median/p95 ceiling.
+Later historical completion and provisional-status statements describe their
+recorded epoch, not current product acceptance.
 
 **Complete against the revised autonomous TASK_02 acceptance.** L1/D1–D5
 are explicit agent-made decisions, not missing owner approvals. A1 is not a
@@ -81,8 +80,9 @@ remain TASK_16 after TASK_15/M3 all-method performance success.
 
 ## Remaining TASK_04 choices
 
-The following passage records choices at initial TASK02 landing. TASK_04 subsequently froze contract v1; qualify its evidence for current
-inputs and runtime without weakening its numerical or coverage requirements.
+The passage below records choices at initial TASK02 landing. TASK_04
+subsequently froze contract v1; qualify its evidence for current inputs and
+runtime without weakening numerical or coverage requirements.
 
 The <=1.10x matched-kNN median **and** p95 proposal remains provisional until
 TASK_04's measured versioned contract adoption. The agent uses that ceiling

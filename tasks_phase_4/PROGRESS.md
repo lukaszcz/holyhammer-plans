@@ -35,8 +35,8 @@ correctness or performance evidence. Old TASK32 remains paused.
 - TASK_28 — done
 - TASK_29 — done
 - TASK_30 — done
-- TASK_31 — in progress: local TASK_01 is accepted; TASK_02 is unblocked
-  and in progress. Later tasks await their predecessors.
+- TASK_31 — in progress: local TASK_01 and TASK_02 are accepted; TASK_03 is
+  unblocked and in progress. Later tasks await their predecessors.
 - TASK_32 — old C7 paused; original runtime and state remain unlocated. A
   separately authorized new epoch may provide independently qualified evidence.
 - TASK_33 — blocked on qualified same-epoch evidence and experiment authority,
@@ -47,8 +47,9 @@ correctness or performance evidence. Old TASK32 remains paused.
 
 TASK01 preservation is accepted under the user-authorized historical-
 availability amendment. Missing historical bytes need not be recovered;
-new-task inputs and evidence must still be qualified. TASK02 is unblocked
-and in progress. See the [TASK01 audit](../tasks/evidence/TASK_01/CURRENT_REAUDIT.md).
+new-task inputs and evidence must still be qualified. TASK02 is accepted;
+TASK03 is unblocked and in progress. See the
+[TASK01 audit](../tasks/evidence/TASK_01/CURRENT_REAUDIT.md).
 [TASK02 decisions](../tasks/evidence/TASK_02/DECISIONS.md) record the adopted
 policies; no L1/D1–D5 approval or A1 resume receipt is needed. TASK04's
 numerical contract is already frozen and its evidence must be requalified.

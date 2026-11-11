@@ -57,3 +57,14 @@ retention and no active consumer. Do not remove the integration runtime while
 TASK06 is assessing its use. Its removal additionally requires TASK06 release,
 independent review of this preservation, and an immediate status/inventory
 recheck. Preserve both worktrees if any new or unexplained data appears.
+
+## Current cleanup status
+
+After the inventory and preservation described above, the runner worktree was
+removed; its path is absent and its `task05-runner-current` branch still points
+to the recorded commit. The only remaining registered or top-level
+`.agent-files/task05*` worktree is `task05-integration-002`. Its detached commit
+remains anchored by `task05-qualified-runtime`. TASK06 has released it for now
+but may need it for affected tests, so leave it intact until explicitly
+released for cleanup and after the preservation receives independent review.
+All earlier byte counts and inventories describe the state before removal.

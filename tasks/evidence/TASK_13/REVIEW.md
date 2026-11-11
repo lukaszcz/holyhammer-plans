@@ -96,3 +96,55 @@ Retain W/E/predecessors, raw failures, snapshots and generated fixtures. All
 owned processes finished; no other task's workers or scratch were cleaned.
 The old `check_review.py` checks the archived unaccepted prototype, not closure.
 TASK13 is complete; TASK14 unblocked. Old TASK32/effectiveness remains paused.
+
+## Independent re-verification at landing ec14e1fe7
+
+Inspected the current task/common contract, actual committed implementation and
+changes since rejected prototype ac75eaa4b. The prior rejection remains valid
+for that epoch: thirteen latest cold/warm failures and no passing final screen.
+It is superseded by algorithm changes and the sealed v19 screen, not a waiver.
+
+Executed the branch's supported read-only `verify_final.py`: PASS. Also ran
+local [check_review_final.py](check_review_final.py), through the native wrapper:
+
+```
+P=/tmp/holyhammer-task13-mesh/.agent-files/tasks/evidence/TASK_13
+R=/home/lukasz/dev/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_13
+bash "$P/run.sh" "python3 -B $R/check_review_final.py"
+```
+
+PASS: forty committed source/test/documentation files match the clean landing;
+158 closed seals, 4,950 distinct frozen identities, 747 archived source/interface
+entries (758 archive members total), all nineteen native stdout/event streams,
+11,128 directory / 26 dependency / three workflow assertions. Independently
+recomputed all 160 inequalities from receipts using Decimal50 and matched every
+recorded statistic/ratio. No build, proof, benchmark or observation was rerun or
+rewritten. Unchanged broad dependency evidence remains applicable.
+
+Three isolated source reviews examined NB's packed counts/DF/natural-run heap,
+MePo's incremental dirty scoring and freshness, and composite/dependency/public
+reuse. No supported-case implementation blocker was found. Evidence limits:
+
+- The mathematical MePo scorer shares iteration, supplemented by independent
+  literal iteration fixtures. NB's full-sort oracle shares production scores;
+  independent count/formula fixtures supply arithmetic coverage, not an
+  independent bit-exact whole-library floating-point certificate.
+- Actual ambient public singleton/batch equality and completed-leg assembly
+  are extensively tested. Explicit-data `select` MeSh batch coverage is weaker:
+  do not interpret the report as a dedicated test of every explicit-data route.
+  Its shared dispatch was inspected; the task's real general request API and
+  public MeSh acceptance are exercised, with no concrete mismatch found.
+- A shared live view removes duplicate warm cache checks. Cold NB rebuild and
+  MePo preparation can still capture views again; wording suggesting exactly
+  one physical Context/current/namespace read on every cold path is too strong.
+  The serialized/no-intervening-mutation contract remains necessary.
+- The workflow log ends with a separate erroneous pedant-directory invocation
+  after all three workflow assertions passed. Correct pedant/driver execution
+  is separately retained in style-driver-v19-checked.log; do not call the whole
+  earlier compound shell command successful.
+- Fresh arms share minheap4096 within maxheap4096/oneGC and charge reservation
+  inside parent time. Historical kNN24 is an additional comparison, not matched
+  new-runtime/bracketing evidence or final certification.
+
+These qualifications do not defer any TASK13 acceptance criterion. Every stated
+criterion is supported; TASK14 is the next unblocked task.

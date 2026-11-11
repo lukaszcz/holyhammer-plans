@@ -1,6 +1,6 @@
 # TASK_18 repair verification — incomplete
 
-Implementation `fc999e037`, evidence `a68889577`, branch
+Implementation `fc999e037`, evidence `a68889577`, recovery audit `e2f08bc24`, branch
 `task18-bounded-integration`, W=/tmp/holyhammer-task18-repair.
 New raw E=/tmp/holyhammer-task18-allocation-evidence.
 Original holyhammer source checkout and all failed/paused epochs are unchanged.
@@ -56,10 +56,31 @@ BOTH reference groups still must pass.
 python3 -B /tmp/holyhammer-task18-repair/.agent-files/tasks/evidence/TASK_18/allocation-followup/verify.py
 ```
 
-Exit0 explicitly reports NOT COMPLETE and26 missing files. It verifies596
-sealed files,3487 archived feasibility identities,476 archived final normal
-workflow identities, all raw receipts/charged-clock additions, zero-launch
-completed-driver restart, exact output parity and20 recovered hashes.
+Independently reran the read-only verifier: exit0 explicitly reports NOT
+COMPLETE and26 missing files. It verifies596 sealed files,3487 archived
+feasibility identities,476 archived final normal workflow identities, all raw
+receipts/charged-clock additions, zero-launch completed-driver restart, exact
+output parity and20 recovered hashes.
+
+Checked TASK_18 and its mandatory reopened return criteria against the current
+source diff and lifecycle seams: request validation precedes learned setup,
+ordinary-only load skips storage, save remains explicit, and caller serialization
+is documented. These implemented lifecycle requirements do not replace the
+still-missing passing engineering return. TASK_11/18 are blocked; there is no
+currently unblocked remaining task.
+
+Latest recovery follow-up changes documentation only; source/dependency checks
+and the read-only allocation verifier still pass, explicitly NOT COMPLETE.
+Independently verified all 43 sealed recovery artifacts, original manifest hash
+and all 26 missing path/hash pairs. The retained bounded search reports zero
+exact matches, not host-wide absence. Recovery is not an engineering pass.
+Recovery report/results: W/.agent-files/tasks/evidence/TASK_18/recovery-audit/.
+Exact original paths/hashes:
+`/tmp/holyhammer-task18-repair/.agent-files/tasks/evidence/TASK_18/repair/reference-recovery.json`.
+Latest unchanged-epoch recheck matched all 212 workflow source/signature hashes
+and confirmed the same 26 reference paths remain absent. Reused the applicable
+semantic/build/audit results above; no native trial, build or archival audit was
+repeated for an unchanged implementation. No completion entry added.
 
 Detailed report, commands, policy/reuse/errors/retention and coverage are in
 W/.agent-files/tasks/evidence/TASK_18/allocation-followup/{REPORT.md,coverage.json};

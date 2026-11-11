@@ -17,7 +17,9 @@ replacement specification. TASK_02 autonomously adopts L1/D1–D5 policies;
 local TASK_03–27 proceed when predecessor evidence passes, without owner
 approval or A1 resume receipt. TASK_04 previously froze contract v1; its
 supporting evidence and applicability to current source must be requalified
-without loosening that contract. The sandbox-scoped common contract retires host
+without loosening that contract. The prospective
+[population amendment](tasks/POPULATION_AMENDMENT.md) governs qualified current
+inputs when old exact material is unavailable. The sandbox-scoped common contract retires host
 ownership/worker-stop and exclusivity gates:
 manage only task-launched processes, with observable limits/noise and no
 privileged probes. No pre-existing worker cleanup is an acceptance duty.

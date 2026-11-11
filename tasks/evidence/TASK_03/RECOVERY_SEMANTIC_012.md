@@ -1,8 +1,14 @@
 # TASK03 recovered semantic evidence — preparatory
 
+**Resource correction:** the 012 invocation passed `--maxheap=1024` to the
+generated `selftest.exe` shell wrapper, which does not forward its arguments.
+The semantic results remain recorded, but this run does not establish a 1 GiB
+HOL heap cap and must not be reused as bounded-capacity evidence. The same
+limit applies to fixture-execution-002; see [the source audit](HEAP_BOUND_FINDING.md).
+
 This records the new independent runtime, not recovery of the historical
-runtime described in the old handoff. TASK01 is accepted and TASK02 is in
-progress; TASK03 is not accepted. No timed benchmark or
+runtime described in the old handoff. TASK01 and TASK02 are accepted; TASK03
+is unblocked and in progress, but not accepted. No timed benchmark or
 full-profile observation was
 made; no performance conclusion follows.
 

@@ -489,7 +489,9 @@ Full-corpus S30-v5 totals were not measured and cannot be claimed.
 
 Owner decision, 2026-10-21 supersedes the platform requirements below:
 remove the existing learning machinery and redesign lightweight learning.
-Every selector must meet matched `develop` kNN performance.
+Every selector must meet matched `develop` kNN performance. The adopted
+current-context reference rule in tasks/POPULATION_AMENDMENT.md applies when
+cross-revision bindings are unavailable in the candidate context.
 [PLAN_31_revised.md](PLAN_31_revised.md) defines the autonomous local replacement
 sequence; old TASK_32 and out-of-scope effectiveness runs stay paused.
 The older architecture remains here as historical context.

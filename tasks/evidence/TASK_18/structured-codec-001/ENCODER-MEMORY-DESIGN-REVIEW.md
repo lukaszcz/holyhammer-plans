@@ -82,3 +82,33 @@ arena/index peak fits. Counts is already deriving that estimate from actual R.
 The minimal product scope is the writer's representation/interner/cache
 ownership and any independently justified parser storage correction, leaving
 wire grammar, admission, exact identity, corpus and all existing quotas intact.
+
+## Review of root's selected compact implementation boundary
+
+The proposed authoritative typed chunk/random-access builder plus ID-only
+optional index is sound in scope. Applying the same helper to layout
+uniqueness removes that validator's duplicated numeric-list keys without a
+wire-backed parser rewrite. Initial parse charges and materializer wide-parent
+reservations stay unchanged pending the separate actual-R parser accounting.
+This is architecture approval only; concrete code and final bounds still need
+review before execution.
+
+Required invariants are a complete, monotone contiguous indexed prefix and
+exact scan of the unindexed suffix after a genuine index miss. If the lookup
+itself bypasses or is disabled, scan all required entries. Do not publish an
+ID as indexed before its index insertion succeeds. All hash, collision and
+fallback comparison/visit work remains metered. Saturation must not append
+duplicate required entries merely because a lookup accelerator is full.
+
+Typed equality retains each table's actual identity projection: descriptors
+compare compatibility/schema, ignoring witness; bindings compare compatibility
+atom/name/goal, excluding descriptor ID; documents exclude derived numeric
+features; goals retain ordered hypotheses. Parsed immutable records/vectors
+can be borrowed by the uniqueness helper without another key allocation.
+
+Required candidate vectors and chunk growth need checked count, physical and
+logical bounds before allocation, with explicit transient-to-required ownership
+transfer. Any growth/copy peak must be included in that account. The unchanged
+32 MiB optional index/source-cache and actual-transient budget is not a license
+to omit a temporary merely because its eventual record is required output.
+These constraints were sent to root and implementer before code freeze.

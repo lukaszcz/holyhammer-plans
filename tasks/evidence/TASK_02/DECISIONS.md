@@ -2,9 +2,9 @@
 
 **Current status:** these policies remain adopted; their prior acceptance and
 the implementation statements below concern their recorded historical epoch.
-TASK01 preservation is accepted; TASK02 is unblocked and in progress. The user
-waives recovery of unavailable
-historical artifacts as a local Task31 prerequisite; missing bytes are not
+TASK01 preservation and TASK02 reconciliation are accepted; TASK03 is
+unblocked and in progress. The user waives recovery of unavailable historical
+artifacts as a local Task31 prerequisite; missing bytes are not
 claimed recovered. New inputs and evidence must still meet the applicable
 representativeness and comparison rules; see the
 [current preservation audit](../TASK_01/CURRENT_REAUDIT.md).
