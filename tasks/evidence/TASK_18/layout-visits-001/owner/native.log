@@ -1,0 +1,14 @@
+Scanning [1m$(HOLDIR)/src/AI/machine_learning[0m
+Scanning [1m$(HOLDIR)/src/AI/machine_learning/reference[0m
+Scanning [1m$(HOLDIR)/src/holyhammer/learning-fixtures[0m
+Scanning [1m$(HOLDIR)/src/holyhammer[0m
+Scanned 5 directories
+/tmp/hh-layout-visits.BOuyOkSB/hhLearnDelta.sml:13549: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-layout-visits.BOuyOkSB/hhLearnDelta.sml:13561: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-layout-visits.BOuyOkSB/hhLearnDelta.sml:16979: warning: (before) has infix status but was not preceded by op.
+/tmp/hh-layout-visits.BOuyOkSB/hhLearnDelta.sml:16982: warning: (before) has infix status but was not preceded by op.
+layout visits: shared constructors retain exact callbacks and work ...       [32m[1mOK[0m
+layout visits: duplicate, unused and descriptor errors stay ordered ...      [32m[1mOK[0m
+layout visits: exact empty, scratch, fuel and depth boundaries ...           [32m[1mOK[0m
+layout visits: interruption frontier and same-meter retry match ...          [32m[1mOK[0m
+layout visits: public restore bytes, state and guard callbacks match ...     [32m[1mOK[0m

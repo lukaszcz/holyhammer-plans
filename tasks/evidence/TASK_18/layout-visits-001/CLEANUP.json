@@ -1,0 +1,17 @@
+{
+  "status": "CLOSED_OWNED_ONLY",
+  "merged_A": "41a3dc09e215d51c5654cb96387a092764799a1f",
+  "worktree": "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-layout-visits",
+  "branch": "codex/task18-layout-visits",
+  "removed_stages": [
+    "/tmp/hh-layout-visits.aT4feHek",
+    "/tmp/hh-layout-visits.LulTDIG5",
+    "/tmp/hh-layout-visits.RpFIJM7J",
+    "/tmp/hh-layout-visits.BOuyOkSB"
+  ],
+  "measured_retained_bindings": 38,
+  "all_retained_hashes_match": true,
+  "reviewed_RESULT_sha256": "b0bc38d02ca16616e0ce31eebf0ddd1d3bc9454ed58d4c1a31ddd12b10a7bbae",
+  "reviewed_PATHMAP_sha256": "393251a3b32a85b8237c96ed818ad5be00e2f352be8db3783dca2e0267ea5f60",
+  "scope": "Clean WT removed without force after exact6integration; only owned branch/four stages removed. Two source-only unfrozen preparation drafts were never native/accepted inputs and have no reuse dependency. All measured001+002 inputs/control/raw retained. A/prefix/runtime/otherWTs unchanged."
+}
