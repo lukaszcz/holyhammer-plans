@@ -6,6 +6,9 @@ first prover starts.  Every `hh` call pays this time on the calling thread,
 and the time-out clock only starts after it (`run_in`, `hhSchedule.sml:243`,
 `execution_started`).  So it is pure added user latency.
 
+Phases 1 and 2 make the export cheaper.  Phase 3 hides what remains: it
+starts prover runs while the later problems are still being exported.
+
 Source: the /simplify efficiency review of 2026-11-18, items 2, 4, 5, 7 and 9,
 plus one allocation hotspot found while planning (step 5).  Out of scope:
 
@@ -329,19 +332,194 @@ thread survives and the root is removed.
 Phase 2 ends here: run smoke, re-run the bench, and record
 `.agent-files/evidence/speedup/phase2/`.
 
-## Not in this plan; needs a decision from the user
+## Phase 3: start provers while later problems are still exported
 
-**Overlapping export with prover execution.**  Workers could start each
-slice as soon as its problem is written.  But today the time-out clock
-(`execution_started`) starts only after all exports.  Overlapping means
-either:
+### Step 8: pipeline export into `run_in`
 
-  - (a) starting the clock at the first slice, which changes the meaning
-    of `timeout`; or
-  - (b) giving later slices less than their budget.
+Today `run_in` (`hhSchedule.sml:230`) runs in this order:
 
-Decide this only if the phase 2 measurements still show export time as a
-significant share of a typical 30 s `hh` call.
+  1. `export_problems` for every slice;
+  2. `hhCache.prune`;
+  3. probing every config;
+  4. starting the clock (`execution_started`, `deadline`, `hard_deadline`);
+  5. launching `worker_count` slice workers, which pop `work` strictly in
+     schedule order (`get_work`, `:282`).
+
+The first prover therefore waits for the slowest export.  The default
+portfolio puts the 8 legacy-FOF anchors first, and those are the cheapest
+problems.  So once each slice waits only for its own problem, the first
+provers can start after a fraction of today's export time.  A proof found
+early also stops the whole schedule before the remaining problems are
+exported.
+
+#### Decision for the user: when does the clock start?
+
+The `timeout` option is the wall-clock budget, counted from
+`execution_started`.
+
+  - **(a) Recommended: start the clock when the slice workers launch**,
+    after rankings, fetches and probing, but before most of the export.
+    - `timeout` then bounds the proof-search phase including the export
+      that overlaps it, so the total latency of `hh` falls.
+    - A slice whose problem is ready late gets
+      `min(slice_budget, hard_deadline - now)`.  That is the same rule as a
+      slice that starts late today because cores were busy.
+    - This changes what `timeout` means.  Document it in
+      `release-notes/next-release.md` and in the `timeout` option's doc
+      string in `hhConfig`.
+  - **(b) No change in meaning: keep the clock at "all problems
+    exported".**  Slices still start early, but `deadline` is only fixed
+    once the last export finishes.
+    - Until then, a running slice is limited only by its own
+      `slice_budget`.
+    - The `get_work` deadline check counts as "not yet past the deadline".
+    - This helps only when a proof is found before the last export
+      finishes.  It needs a provisional deadline in `get_work` and `await`,
+      so it is somewhat more complex.
+
+The rest of this step is written for (a).  Under (b) only the deadline
+bookkeeping in sub-step 4 differs.
+
+#### Design
+
+  1. **Serial prefix, on the calling thread before any thread starts:**
+     - rankings are already checked (`ranking_for`, `:158`);
+     - all `named_for` fetches;
+     - `hhCache.prune`;
+     - probing every config.
+
+     Fetches run under `smlRedirect.hidef`, which redirects the
+     process-wide stdout.  Running them while slice workers emit progress
+     events would swallow those events.  So no fetch may overlap any
+     other thread.
+  2. **Export threads.**
+     - **One serial exporter thread** takes the distinct problems in
+       schedule order (`distinct_problems` already keeps first
+       occurrences in order).  For each one it either:
+       - runs the legacy-FOF export itself.  This is the only thread that
+         touches `hhTranslate.translate_cache_glob`, so that global needs
+         no lock; or
+       - runs `prepare_export` (step 7b), the only thread to touch the
+         lambda memo, and queues `finish_export` for the export pool.
+     - **An export pool** for `finish_export`, as in step 7b.  Its size is
+       derived from `#cores options` and measured, not hardcoded as an
+       invariant (see `src/holyhammer/CLAUDE.md`).
+       - Start with `max (1, cores div 4)`.
+       - Provers are separate processes, and slice worker threads mostly
+         block in `waitpid`.  The export threads are the CPU users on the
+         SML side, so they compete with the provers for cores.  Measure
+         the trade-off at 1, 2 and `cores div 4` threads.
+     - When a problem's file is complete, the 7a links to the other slices
+       with the same content key are made first.  Then every slice with
+       that problem key is marked ready.
+  3. **Readiness.**
+     - Add `ready : string list ref` (problem keys) under `state_mutex`,
+       plus an `exports_left` count.
+     - The exporter marks a problem ready and calls `signal ()`.
+     - `get_work` changes from "pop the head of `work`" to "take the
+       earliest slice in schedule order whose problem is ready".
+     - If none is ready but exports are pending, the worker waits on
+       `state_changed` with the same 100 ms / `hard_deadline` wake as
+       `await`.
+     - If `work` holds only slices whose export failed or was cancelled,
+       the worker exits.
+     - Schedule priority is kept among ready slices.  A typed slice that
+       is not ready yet doesn't block the FOF slices behind it.
+  4. **Clock (option a).**
+     - `execution_started`, `deadline` and `hard_deadline` are taken just
+       before launch, after the serial prefix.
+     - `await`'s completion condition gains `exports_left = 0` (or
+       stopping).  So the schedule isn't declared `Exhausted` while slices
+       are still waiting for problems.
+  5. **Early stop.**
+     - `kill_all` sets `stopping`.
+     - The exporter and the pool check `stopping` before each job, and
+       drop the jobs not yet started.
+     - Jobs already running finish; they are pure CPU work, bounded by one
+       problem.
+     - Or interrupt them, if step 7b's interrupt handling makes that safe.
+  6. **Export errors.**
+     - Today an export error raises from `run_in` before any prover runs.
+       Keep "an export error raises".
+     - On an error, call `kill_all Interrupted`, join everything, and
+       re-raise the error of the earliest failing problem in schedule
+       order.
+     - `stop_reason` is `MaxProofs | Timeout | Exhausted | Interrupted`
+       (`hhSchedule.sig:11`).  None of these means an error, but the
+       reason never escapes: `run_in` raises instead of calling `finish`,
+       so `ScheduleDone` is not emitted.  This is the path the
+       `| error => (interrupt (); raise error)` handler in `run_in`
+       already takes.  So no new constructor is needed, and hhEval's
+       journals are unaffected.
+     - A suggestion already verified before the error is lost, exactly as
+       it would be today, where none could exist.
+     - Record this choice in a comment.
+  7. **Joining.**
+     - `run` wraps `run_in` in `with_problem_dir`, whose `Portable.finally`
+       removes the root.
+     - `run_in` must therefore join the exporter and the pool on every
+       exit path (normal, interrupt, error) before it returns.  Mask
+       interrupts for the join, as `hhProver.start_process`' cleanup does.
+  8. **API.**
+     - `hhSchedule.export_problems` stays the "export everything, then
+       return" entry point that hhEval uses (`hhEval.sml:1969`, `:2057`).
+       Implement it on the same exporter and pool, and wait for completion.
+       That avoids duplicating the code.
+     - Pipelining lives only inside `run_in`.
+     - The events (`SliceStarted` and the rest) are unchanged.
+
+#### Global-state audit (before coding)
+
+The calling thread will now overlap with the reconstruction thread
+(`reconstruction_worker`), the slice workers and the export threads.
+Check each of these for process-global state that the export threads also
+use:
+
+  - Reconstruction compiles SML (`tactic_of_sml`).
+  - `hhReconstruct.TC_OFF` temporarily sets `show_typecheck_errors`
+    through `HOLFlags.with_bflags`.
+  - Error paths call `Parse.term_to_string`, for example in
+    `firstorderize`'s `fail` message.
+
+Anything shared must be read-only during export or made thread-local.
+Record the findings in the step's commit message.
+
+#### Tests (in `selftest.sml`, scheduler sections, using fixture configs)
+
+  - **A late problem is complete when its prover starts.**  Use a fixture
+    runner script that fails unless `atp_in` exists and ends with the
+    conjecture line.
+  - **Later slices still run.**  Give a typed slice a slow export (a large
+    generated problem, or a test hook on the exporter), and check that the
+    earlier FOF slices run before it is ready and the typed slice still
+    runs.
+  - **Early stop.**  The first slice proves.  The remaining exports are not
+    started (count them through a test hook), no prover process survives,
+    and the root is removed.
+  - **Export error after slices have started.**  The error is re-raised, no
+    process or thread survives, and the root is removed.
+  - The existing scheduler, interrupt and `max_proofs` tests pass
+    unchanged.
+
+#### Measurement (needs the real provers; smoke shows E, Vampire and Zipperposition are installed)
+
+For the same corpus as step 0, at the default timeout and at a short one
+(5 s), measure:
+
+  - the time from the `hh` call to the first `SliceStarted`;
+  - the time from the `hh` call to the first `Verified`;
+  - the total wall time;
+  - the number of goals proved.
+
+Under option (a), late slices can get less time than before.  So the count
+of goals proved, A vs B, is an acceptance criterion: no drop beyond the
+B/B control's noise.  Use the hhEval Sched engine on a sample if it is
+quicker than the bench.  Record the results in
+`.agent-files/evidence/speedup/phase3/`.  Run smoke once at the end.
+
+Run Phase 3 only after phase 2 has landed, and only if export time is
+still a noticeable share of a typical `hh` call.  The phase 2 measurement
+decides.
 
 ## Hazards
 
@@ -405,3 +583,6 @@ significant share of a typical 30 s `hh` call.
     typed exports over the cores.
   - Export latency should then be bounded by roughly the slowest single
     problem plus the serial fetch and legacy FOF work.
+  - Phase 3 hides most of what is left.  The first prover starts after the
+    serial prefix plus the first FOF anchor's export, and a goal proved
+    early skips the rest of the export.
