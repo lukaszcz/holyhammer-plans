@@ -1,3 +1,0 @@
-Narrow fixture correction PASS — 19dfb75ca4c076a0e6f98b449492e38877d03aab.
-
-The sole source delta sets successful tiny-arena scratch to6*96 and explains the six exact-index registration cells. Existing new_exact_index reserves96 per registration; close refunds buckets/entries and sets the registered callback to NONE but retains that cell's fee. All original old/current metric and trace comparisons remain. Product, five groups and bounds are unchanged. All19 refreshed frozen pins match SOURCEab5cf8cb. Original001 failure has zero assertion credit. Standing corrected five-group run is source/control-clear; actual result pending, reviewer native none.

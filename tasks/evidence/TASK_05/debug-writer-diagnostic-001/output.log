@@ -1,8 +1,0 @@
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/debug-output-test/selftest.sml:4: error: Can't unify string to {} (Incompatible types)
-Found near
-  case OS.Process.getEnv name of
-     SOME x => x |
-     NONE => die ("missing environment variable " ^ name)
-error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer/debug-output-test/selftest.sml : Fail "Static Errors"
-error in load selftest : Fail "Static Errors"
-Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

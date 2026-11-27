@@ -1,8 +1,0 @@
-reader recorded boot imports ...                                             OK
-interrupted seal can be retried ...                                          OK
-repeated seal returns a fresh receipt ...                                    OK
-bootstrap starts fresh ...                                                   OK
-bootstrap imports match graph and bindings ...                               OK
-bootstrap rejects replaced imported binding ...                              OK
-bootstrap freshness rejects restore ...                                      OK
-bootstrap rejects extra graph node ...                                       OK

@@ -1,7 +1,0 @@
-# Preparation40 four-expression fixture correction
-
-Source00345fcaa8382cea2bb7a44d0cbfc2b75f9c45d8ea68bcf552e54ee92d789340ca6 is APPROVED for source composition, reusing full40 and alias002 reviews. All14 source/three evidence hashes match; only fixture selftest and a driver comment change. Product seven, original reference and all test conditions remain unchanged.
-
-The exact selftest inverse consists of two parentheses around assignment RHS conjunctions and two old record patterns replaced by HOL_ERR error plus Feedback.top_function_of error. Actual Feedback.sig:14 exposes hol_error -> string; the new expressions still require the exact make_full_restoring origin and do not weaken rejection checks. Bounded review of the appended fixture found no further SML typing/scope issue. The shell comment now correctly states only that an old Feature binding was selected, without asserting base-heap origin. This closes the previously tracked nonfunctional wording issue.
-
-Native002e81d63f9 is preserved as actual zero-assertion compilation failure, distinct from native001's old-Feature-binding failure. Root has authorized immediate lightweight implement-test-review for this corrected existing harness; this source review does not impose another prelaunch gate. The actual corrected native003 must pass40 checks, unique Feature consumption and finite source/runtime/stage/cleanup readback before integration acceptance. Normal Feature/HH binding remains M017/normal006 coverage, not an alias-fixture claim. No native was launched by this reviewer.

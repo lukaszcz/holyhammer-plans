@@ -1,9 +1,0 @@
-<<HOL message: Created theory "suspCrossThm">>
-<<HOL message: Stashing suspended theorem th1 with pending subgoal: l1.>>
-<<HOL message: Stashing suspended theorem th2 with pending subgoal: l2.>>
-resume th1[l1] with MATCH_ACCEPT_TAC th2 (th2 suspended) ...                 (0.000s)      OK
-save_thm_attrs "foo" of a thm inheriting th2's slab ...                      (0.000s)      OK
-Saved theorem _______ "th1"
-Saved theorem _______ "th2"
-Exporting theory "suspCrossThm" ... done.
-Theory "suspCrossThm" took 0.03601s to build

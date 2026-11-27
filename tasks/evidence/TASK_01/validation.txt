@@ -1,7 +1,0 @@
-PASS: 20 commit/tree refs; 13 exact clean historical source worktrees.
-PASS: 8 retained roots; 2653 matching reports; 5 matching certificates.
-PASS: recorded hash/size checks and bounded cohort checks.
-PASS: 18 external/runtime resources; old store cursor sizes unchanged.
-PASS: audit Markdown whitespace; blocked status; no completion-log entry.
-BLOCKED: current host worker/run ownership not observable in private PID namespace.
-NOT RUN: build, selftest, benchmark, artifact production, Task32 restart/report.

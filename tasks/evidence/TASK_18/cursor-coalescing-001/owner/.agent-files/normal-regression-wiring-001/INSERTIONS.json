@@ -1,5 +1,0 @@
-{
-  "all": "all: captured-setup-selftest.log mepo-seed-selftest.log\n",
-  "rules": "captured-setup-selftest.log: persistence-selftest.log \\\n  captured-setup-test/run.sh captured-setup-test/selftest.sml \\\n  captured-setup-test/reference/hhNBData.sml \\\n  hhLearnDelta.sig hhLearnDelta.sml hhNBData.sig hhNBData.sml \\\n  hhNB.sig hhNB.sml\n\t@HOLDIR=\"$(HOLDIR)\" sh ./captured-setup-test/run.sh > $@ 2>&1; s=$$?; \\\n\t  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s\n\nmepo-seed-selftest.log: captured-setup-selftest.log \\\n  mepo-seed-test/run.sh mepo-seed-test/selftest.sml \\\n  holyHammer.sig holyHammer.sml hhLearnDelta.sig hhLearnDelta.sml \\\n  hhNBData.sig hhNBData.sml hhNB.sig hhNB.sml\n\t@HOLDIR=\"$(HOLDIR)\" sh ./mepo-seed-test/run.sh > $@ 2>&1; s=$$?; \\\n\t  if [ $$s -ne 0 ]; then mv $@ $@.failed; fi; exit $$s\n\n# Serialize the isolated fixtures before the decoder's existing checks.\ndelta-codec-selftest.log: mepo-seed-selftest.log\n\n",
-  "cleans": "EXTRA_CLEANS += captured-setup-selftest.log \\\n                captured-setup-selftest.log.failed \\\n                mepo-seed-selftest.log mepo-seed-selftest.log.failed\n\n"
-}

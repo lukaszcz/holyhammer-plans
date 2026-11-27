@@ -1,7 +1,0 @@
-Exception- Option raised
-Traceback (most recent call last):
-  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/grandchild-fix-test-002/run.py", line 13, in <module>
-    subprocess.run(['/usr/local/bin/poly','--script',str(script),str(child),str(os.getpid())],check=True,timeout=10)
-  File "/usr/lib/python3.12/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['/usr/local/bin/poly', '--script', '/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_05/grandchild-fix-test-002/fixture.sml', '10', '8']' returned non-zero exit status 1.

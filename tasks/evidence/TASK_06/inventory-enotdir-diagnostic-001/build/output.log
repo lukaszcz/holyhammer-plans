@@ -1,5 +1,0 @@
-Scanning /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/full-validation-002/stage/learning-fixtures
-
-
-Holmake died: Holmake failed with exception: Io {cause = SysErr ("Read-only file system", SOME EROFS), function = "TextIO.openOut", name = ".hol/make-deps/hhLearnUserRestartFixtureTheory.sml.d"}
-Raised from: ./basis/TextIO.sml: 258:0 - 258:0

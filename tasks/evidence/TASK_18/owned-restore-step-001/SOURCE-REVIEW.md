@@ -1,7 +1,0 @@
-Independent SOURCE/CONTROL PASS — F1 closed, no remaining findings.
-
-Frozen5b57a674ca757e311585d7b3505d9e87ab3c2fd7 has exactly two production inline identity branches. Exact owned restore_charge is pure bound/read/write/raise; selecting it once changes no per-feature50 debit, limit read, fuel write, append/total position or error. Custom hooks retain the literal dynamic reference loop and self-replacement behavior. No state, cache, quota, callback fusion or production probe is added.
-
-The test-only arbitrary probe conservatively forces the literal branch when configured, preserving existing every-debit fault behavior. Pure default trace refs and branch counters exercise both actual optimized DF/count paths48/96; five groups cover exact retained/public counts/DF/observations, custom replacement/Fail, exact/one-short/partial fuel, synchronous/queued IRQ cleanup and artificial-probe replacement. F1 was the queued completed assignment precedence; the sole frozen correction parenthesizes its full boolean RHS, without weakening any assertion or changing product. Original prelaunch packet remains never executed.
-
-All18 refreshed inputs match SOURCE14eb4058 and COMMAND5331bf7a. Runner uses the fixed fresh stage, explicit A heap/HOLDIR/no_prereqs, GC1/4GiB and timeout180 for five focused checks only, no children/full MAIN. Source-only preparation/style results are retained. This clears the root standing run; native result remains pending. Reviewer ran no native.

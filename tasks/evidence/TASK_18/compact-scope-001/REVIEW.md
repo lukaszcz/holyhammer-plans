@@ -1,7 +1,0 @@
-PASS — no remaining findings; focused component scope only.
-
-Final compact Sparse commit012ee120f3805d301b498cf1b6404cecafba3a28 versus exact693 seam fcc09e5df89bb025f7ec3b247866452d8f12e2f3 matches reviewed seven-file patch8f0c11c5…. Source correctness/accounting/fixtures and command reasoning are recorded in SOURCE-REVIEW.md and remain unchanged. Same old2080+96*base fee, guarded fourfold native capacity, fixed1720<=2080 allowance, scalar borrower lifetime, larger-proof collision policy and masked count0→key→height→positive commit are sound. Dense/fallback/quota/callback/logicalcap semantics remain. No product finding or required fix.
-
-R-only audit verified RESULT1497d94e…, patch/source/proof/command/runner, all27 retained source/descriptor hashes, seven component and ten consumed-stage source bindings. Actual raw log SHA8e88dafb… has exactly16 OK groups: Sparse8, Dense4 and newCompact4; primitive exit0,9.632650433s/maxRSS723184KiB. No failures/retries, full codec, or saved children were run in this focused check. Source/readback receipts agree with the frozen tested bytes.
-
-This permits the component integration decision within its scope. The ONE combined full codec/children milestone with Numeric Batch remains pending, as do any real M admission/performance measurement and TASK18 acceptance. No native, runtime qualification or inventory was performed by reviewer. No further WT/tmp reads are needed for this review.

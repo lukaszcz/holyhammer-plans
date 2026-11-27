@@ -1,5 +1,0 @@
-Cleaning ...                                                                 OK
-Default build produces foo.copy and bar.copy via pattern rule ...            OK
-Cross-directory pattern produces sub/baz.copy ...                            OK
-Touching pattern's deps-composition prereq rebuilds bar, not foo ...         OK
-Final clean ...                                                              OK

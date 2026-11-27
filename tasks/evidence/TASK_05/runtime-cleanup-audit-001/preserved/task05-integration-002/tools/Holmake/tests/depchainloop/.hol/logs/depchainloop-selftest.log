@@ -1,3 +1,0 @@
-Calling Holmake in loopingdirHolmake: $(HOLDIR)/tools/Holmake/tests/depchainloop/loopingdir/A.uo seems to depend on itself failing
- Loop is : /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/depchainloop/loopingdir/A.uo>/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/depchainloop/loopingdir/B.uo>$(HOLDIR)/tools/Holmake/tests/depchainloop/loopingdir/A.uo
-OK

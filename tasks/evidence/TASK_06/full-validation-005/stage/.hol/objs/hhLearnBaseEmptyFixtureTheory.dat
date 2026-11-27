@@ -1,6 +1,0 @@
-(theory
- ("hhLearnBaseEmptyFixture"
-  ("hhLearnBaseFixtureParent" . "485c5ff1c87f7ec9d7c8a835dcfc4315b7b648a7"))
- (core-data (tables (string-table) (id-table) (type-table) (term-table))
-  exports (nil) (nil) nil)
- (incorporate (incorporate-types) incorporate-consts) (loadable-thydata))

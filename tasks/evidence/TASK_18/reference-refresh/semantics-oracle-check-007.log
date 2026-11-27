@@ -1,9 +1,0 @@
-Traceback (most recent call last):
-  File "<stdin>", line 6, in <module>
-  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics.py", line 539, in check_oracle
-    compare_export(inputs / 'retained.audit.jsonl', directory / 'corpus.jsonl')
-  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics.py", line 524, in compare_export
-    require(a == b, 'export exact mismatch at row ' + str(i))
-  File "/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/reference-refresh/semantics.py", line 49, in require
-    raise ValueError(message)
-ValueError: export exact mismatch at row 56769

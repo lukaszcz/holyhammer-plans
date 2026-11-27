@@ -1,6 +1,0 @@
-<<HOL message: Created theory "bug">>
-error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/gh1353/testd/bugScript.sml : Fail "Static Errors"
-error in load /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/gh1353/testd/bugScript : Fail "Static Errors"
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/gh1353/testd/bugScript.sml:9:1-4: parse error: expected 'End'
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/tools/Holmake/tests/gh1353/testd/bugScript.sml:8: error: Value or constructor (cheat) has not been declared Found near cheat
-Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

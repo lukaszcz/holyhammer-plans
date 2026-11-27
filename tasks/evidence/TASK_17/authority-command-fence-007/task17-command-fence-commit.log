@@ -1,4 +1,0 @@
-in-command fence is pending then committed ...                               OK
-different active command cannot extend old fence ...                         OK
-committed fence survives read-only command ...                               OK
-later namespace write invalidates fence ...                                  OK

@@ -1,3 +1,0 @@
-git worktree remove --force .agent-files/task18-admission-lookup
-git branch -D task18-admission-lookup
-python3 -B .agent-files/tasks/evidence/TASK_18/admission-lookup-001/component-001/restore_paths.py --restore

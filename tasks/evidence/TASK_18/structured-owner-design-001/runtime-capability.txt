@@ -1,7 +1,0 @@
-Actual plain Poly/ML namespace query; no HOL process.
-Executable: /usr/local/bin/poly
-Version: Poly/ML 5.9.2 Release
-Command: poly --script /dev/stdin < runtime-capability.sml
-Word32Vector=false
-Word32Array=false
-Word8Vector=true

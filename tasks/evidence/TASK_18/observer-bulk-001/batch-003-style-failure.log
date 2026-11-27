@@ -1,5 +1,0 @@
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml:288: Line-length > 80: val _ = check "QUse real compiler lookup failure retains original callback cause"
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml:292: Line-length > 80: val _ = check "QUse multi-binding enter failure blocks later callbacks and writes"
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/quse-bulk-selftest.sml:294: Line-length > 80: val _ = check "QUse multi-binding enter Interrupt retains cause and blocks writes"
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/source-cursor-selftest.sml:204: Line-length > 80:   "\nval _ = CursorBusyFault.factory := SOME HOLSourceFault.stringToSourceReader;"
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer/source-cursor-selftest.sml:248: Line-length > 80: val _ = check "source cursor uncertain prefetch progress poisons with original cause"

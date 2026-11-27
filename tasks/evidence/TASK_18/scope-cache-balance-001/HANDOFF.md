@@ -1,5 +1,0 @@
-Final f206c54038cc3a66a06836faf84e6484764bc6b6 vs selective exactA6faf 0c28fe5520ba9a92ea2a030cc7872b3dea74d7ac. Eight owned files; one D production delta35+/9− (including corrected bound comment), oldfixtureconstructor adapters and five new wrappers. Existing source-only injector chain passed; SML/Python strict80+whitespace/diff0. Onefocused26 (Sparse8+Dense4+PackedDense5+Compact4+new5) pending independent source/controlclear and rootgrant; no fullcodec/children/native yet. No formal/performance admission claim.
-
-001compile-onlyfailure4.077827s beforeassertions preservedtest-001: missingparentheses aroundfixtureassignment boolean. Product unchanged. Finalb487d637014c32a73ceb3ccf09a27ea4faf4e36f fixesONLYparentheses; freshstage.sP1pqPfJ/20frozeninputs awaits narrowreview beforeONE26retry.
-
-Final002actual26PASS/primitive0,10.328306s/RSS760904KiB,all20pinsunchanged.001compile-only0assertions preserved;40actualinputversions+10descriptors mappedoutsideWT. No furthernative requested; finalreview/integrationpending, old/newownedstages remain.

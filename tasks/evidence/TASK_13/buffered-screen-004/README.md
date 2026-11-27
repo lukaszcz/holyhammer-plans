@@ -1,5 +1,0 @@
-# TASK13 buffered MeSh screen — failed at the 1024-state gate
-
-The archive retains fixed schedule and input/heap hashes, pre/post source checks, build and process logs, three reused natural reference outputs, six fresh candidate outputs, semantic fixtures, and per-state reports. Reference measurements precede candidates in time; their executable, heap, descriptor/source, workload and timing boundaries match retained receipts. The already-built empty checkpoint was reused after a verified interrupted diagnostic, but no interrupted observation was used. Disposable heaps were removed.
-
-Empty state passed 20/20 comparisons. The completed 1024 state passed 19/20 and failed transfer warm p95: candidate 0.061841 s versus reference 0.051393 s, ratio 1.203296 against the frozen 1.10 limit. The predeclared runner stopped at this failure, leaving 4096 and 8192 unmeasured. All six fresh processes passed public selection, sharing and blend checks. Earlier complete failures are retained in `../current-screen-001/` and `../paired-screen-002/`.

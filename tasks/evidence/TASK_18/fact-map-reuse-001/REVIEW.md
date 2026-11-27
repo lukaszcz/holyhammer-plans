@@ -1,7 +1,0 @@
-PASS — no findings.
-
-One-file7b2c5ff443b309777d0c512f6a7b5badf6f70454 versus exactA4df seam9b9697ed9284ef4169fda2aba5255f394d25ec85 matches patch527e2e1f… and product8213916b…. Source/control reasoning908dd3b1… remains applicable. Eligible restore reuses exactly this call's immutable winning-name map after the original eligibility/check fence; preparation still captures its own live snapshot/key+serial before map choice. Ordinary NONE retains capture-before-mapbuild and ineligible/generic paths build as before. Every theorem, namespace, context, callback/metadata/error and final fence remains. No public API, model bank or cross-request state added.
-
-Actual unchanged captured-setup harness passes exactly51 OK assertions plus CAPTURED_SETUP_CHECKS51, primitive0,7.230839729s/maxRSS578356KiB. RESULTb6868537…/rawad1751f6…/exit agree. Five original frozen inputs resolve to matching retained bytes and16 PATHMAP entries (13 generated source/config plus original runner/fixture/reference) match. Existing duplicate aliases, exact restore/nonidentical fallback, callback/error precedence, Context ABA/IRQ and attachment ownership checks are credited; no new mirror tests or runtime images.
-
-This is functional component evidence, not a performance or TASK18 acceptance claim. No additional tests/native, source inventory or runtime copy by reviewer. R packet is sufficient; no further WT/tmp reads required. Integration and cleanup await root decision.

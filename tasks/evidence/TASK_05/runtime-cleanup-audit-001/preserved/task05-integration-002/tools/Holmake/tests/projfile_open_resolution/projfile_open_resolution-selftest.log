@@ -1,7 +1,0 @@
-Open-resolution via holproject.toml (no INCLUDES) ...                        Scanning $(projfile_open_resolution_test)/dirA
-Scanning $(projfile_open_resolution_test)/dirB
-Scanned 3 directories
-Finished dirB                                                          (0.000s) 
-Finished dirA                                                          (0.000s) 
-OK
-Same setup with --no-project leaves Bar.uo unbuilt ...                       OK

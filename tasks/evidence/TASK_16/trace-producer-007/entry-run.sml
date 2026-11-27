@@ -1,1 +1,0 @@
-val _ = PublicMain.run ()

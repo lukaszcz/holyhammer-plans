@@ -1,5 +1,0 @@
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py --verify-only
-git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-active-builder
-git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-active-builder
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/active-builder-001/component-001/restore_paths.py --verify-only

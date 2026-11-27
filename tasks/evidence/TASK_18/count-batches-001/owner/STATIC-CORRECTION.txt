@@ -1,1 +1,0 @@
-Pre-native static scope correction: batch guard reuses existing global standard_arity_hooks; graph-local standard_type_hooks is not in scope. Exact single token changed in producer and the unconsumed generated stage; predicate bodies are identical. No native checks rerun/claimed.

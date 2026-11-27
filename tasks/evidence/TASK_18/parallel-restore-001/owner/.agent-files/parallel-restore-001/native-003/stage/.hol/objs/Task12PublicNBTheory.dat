@@ -1,7 +1,0 @@
-(theory
- ("Task12PublicNB" ("hol" . "8003d734baacea33e6e1089865875e75d17d9212"))
- (core-data
-  (tables (string-table "bool" "T" "min" "truth_alias" "Task12PublicNB")
-   (id-table (0 . 1) (2 . 0)) (type-table (1)) (term-table (0 0))) exports
-  (nil) (nil) ((3 (((4 0) (0 25)) "DISK_THM") (2 0) ("%0"))))
- (incorporate (incorporate-types) incorporate-consts) (loadable-thydata))

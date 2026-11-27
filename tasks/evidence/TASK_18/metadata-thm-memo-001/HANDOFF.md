@@ -1,1 +1,0 @@
-Frozen b8945899cd versus exact529b selective seam896f62960d. Source-only proof, original route with retained stage, source+command pins complete. Whole-file h4pedant/strict80/diff/sh-n0. Expected57; actual pending independent source/control and native lane grant. No performance claim.

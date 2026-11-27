@@ -1,5 +1,0 @@
-transient out-of-store failure is retried ...                                OK
-no retry without the option ...                                              OK
---retry-oos=0 is the same as not asking ...                                  OK
-retries are bounded by the count given ...                                   OK
-a failure without the message is not retried ...                             OK

@@ -1,3 +1,0 @@
-Frozen 2828966b4332b61b67638b7adff6acfb6d4943aa on exact Aa1c selective seam e140ce0b67. Two owned source files only: hhNBData.sml three-line single-fetch change, existing captured-setup selftest two real ordinary DB dependency cases. Expected53=51 existing+2 new; actual decides. Static whole-file h4pedant, strict80, diffcheck and sh-n passed.
-
-ONE existing captured-setup harness: COMMAND.json supplies timeout600, cwd at owned fixture directory, HOLDIR=A. Retained run.sh differs from the qualified fact-map runner only by the owned source path. Same configured A holdir/hol.state/no_prereqs and native GC1/max4096. No core/runtime inventory or rebuild. Native pending source/control review and lane release.

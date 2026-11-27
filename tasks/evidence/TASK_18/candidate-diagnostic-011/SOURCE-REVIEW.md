@@ -1,9 +1,0 @@
-# Candidate M011 unbound recipe review
-
-APPROVED as an unbound recipe only. SOURCE `d4fbf9d9823326e598daacafcf84357de64f58725c6e0c7c725077ea962c1ab4`, PREPARATION `cb5d1d20eb7417cd20d8374d7ce979c7ec19479f27f835bb9be1a94bf3951ba2`. No native execution, final product binding or timing acceptance is approved by this note.
-
-Read back all 17 declared local source/text pins. Inverting only candidate-diagnostic-011→010 and candidate-structured-v2-011→010 reproduces the reviewed M010 role, both nonempty module loader records, complete four-phase commands and verifier byte-exactly. The entire role below its first loadPath line is exact; this preserves candidate structure69940ca5079e4769ea220b486ec00c30f16a84aa65576d53143825bf7f25c738 and unchanged cold-clock/projection/oracle logic. The semantic manifest changes only the epoch-scoped feasibility description; fixed M path/hash and controls are unchanged.
-
-Runner, finite binder, bridge and immutable67 manifest are byte-exact M010. Commands build/export a new 011 image and execute only HH18_SCREEN_ROLE=candidate in a fresh process; unselected save/producer branches remain unselected. The verifier now derives the real preload ledger from 011/rows/build-state.log. Full8192 projection, 160 ranks, eight goals, 279 theories and preload14 requirements remain intact.
-
-The declared prior binder source is the approved M-resume actual24 ledger, which retains physical preimages; it does not assume M010 retained all24. Final source binding, current clean committed A identity, changed/reused module preimages and immutable seal still require their bounded final audit after the reviewed implementation batch and combined narrow PASS. Existing runner guards prevent treating this unbound preparation as a completed or runnable result. No new source inventory, input generation, prefix qualification or heap was performed for this review.

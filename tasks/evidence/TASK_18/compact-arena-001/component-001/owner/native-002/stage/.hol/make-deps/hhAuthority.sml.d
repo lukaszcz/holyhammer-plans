@@ -1,1 +1,0 @@
-hhAuthority.uo: hhAuthority.ui 

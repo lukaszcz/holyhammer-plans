@@ -1,7 +1,0 @@
-INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer
-hhReconstruct.uo: hhReconstruct.sml hhReconstruct.ui
-hhScheduleCore.uo: hhScheduleCore.sml hhReconstruct.uo
-hhSchedule.uo: hhSchedule.sml hhSchedule.ui hhScheduleCore.uo
-selftest.uo: selftest.sml hhSchedule.uo hhReconstruct.uo
-selftest.exe: selftest.uo
-	$(HOLMOSMLC) -o $@ $<

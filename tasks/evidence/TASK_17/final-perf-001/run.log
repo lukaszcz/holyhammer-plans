@@ -1,9 +1,0 @@
-TASK17_RUN_DIR=/tmp/task17-final-perf-001/hh17-persistence.GXPkRunL
-Scanning $(HOLDIR)/src/AI/machine_learning
-Scanning $(HOLDIR)/src/AI/machine_learning/reference
-Scanning $(HOLDIR)/src/holyhammer/learning-fixtures
-Scanning $(HOLDIR)/src/holyhammer
-Scanned 5 directories
-Failed to acquire build lock for Reference.uo in /tmp/task17-authority-fix-kernel/src/AI/machine_learning/reference: No such file or directory (proceeding without lock)
-Holmake: Exception: Fail "createDirIfNecessary: path /tmp/task17-authority-fix-kernel/src/AI/machine_learning/reference/.hol/objs already exists but is not a directory"
-TASK17_RUN_DIR=/tmp/task17-final-perf-001/hh17-persistence.GXPkRunL

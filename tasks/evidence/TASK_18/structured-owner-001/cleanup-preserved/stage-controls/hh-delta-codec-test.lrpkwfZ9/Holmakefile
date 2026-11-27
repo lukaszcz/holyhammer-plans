@@ -1,7 +1,0 @@
-INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/holyhammer /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/src/AI/machine_learning/reference
-hhLearnDelta.uo: hhAuthority.uo
-hhNBData.uo: hhLearnDelta.uo hhNB.uo
-selftest.uo: hhLearnDelta.uo hhAuthority.uo hhNB.uo hhNBData.uo
-CRCProviderRestart.uo: hhLearnDelta.uo hhAuthority.uo
-crc-save-selftest.uo: CRCProviderRestart.uo
-crc-restart-selftest.uo: CRCProviderRestart.uo

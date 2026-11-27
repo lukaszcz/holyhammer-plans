@@ -1,6 +1,0 @@
-CLINE_OPTIONS = --no_overlay
-
-all: $(patsubst %.sml,%.uo,$(wildcard *.sml)) \
-     $(patsubst %.sig,%.ui,$(wildcard *.sig))
-
-MLSYSPortable.uo: MLHeapLifecycle.ui

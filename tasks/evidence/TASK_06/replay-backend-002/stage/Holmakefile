@@ -1,5 +1,0 @@
-INCLUDES = /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task05-integration-002/src/holyhammer
-hhReconstruct.uo: hhReconstruct.sml hhReconstruct.ui hhReplayTrace.uo
-selftest.uo: selftest.sml hhReconstruct.uo hhReplayTrace.uo
-selftest.exe: selftest.uo
-	$(HOLMOSMLC) -o $@ $<

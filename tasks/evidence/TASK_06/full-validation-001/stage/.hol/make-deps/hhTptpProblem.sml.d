@@ -1,1 +1,0 @@
-hhTptpProblem.uo: hhTptpProblem.ui 

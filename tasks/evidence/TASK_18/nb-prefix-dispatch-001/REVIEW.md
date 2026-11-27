@@ -1,5 +1,0 @@
-PASS — no findings.
-
-Reviewed exact890743c02a32ac4b6ff623b59998bfb71596f908 against b71e1b403bd0df15c7cc4d4f76ec40bcb502146f. The only production delta moves the short-row choice of literal merge versus gaps to the first actual query match. This retains the existing validated same-rounding-mode prefix before that match and the no-match terminal prefix, then uses the literal old merge for short rows and gaps for longer rows. Pos/absent/negative operands and fold order are unchanged. Unknown/different projection rounding modes still use the unchanged old merge from zero. No model storage, public interface, dispatch-shard ownership or nonfinite policy changes.
-
-The unchanged frozen old-query and rounding-mode oracles remain meaningful. Actual retained full1574 checks pass with primitive0, including existing short/empty/no-match, gaps, attachment, alias, nonfinite, four-mode and finite cross-mode witness coverage. Patch and raw/exit/resource/freeze pins match RESULT;18 input readbacks are retained by the author. No reviewer native execution or new qualification was performed. This is correctness acceptance only, not a measured speed or TASK18 performance claim.

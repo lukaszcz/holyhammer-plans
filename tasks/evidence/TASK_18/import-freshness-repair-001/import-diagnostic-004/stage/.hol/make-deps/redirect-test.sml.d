@@ -1,1 +1,0 @@
-redirect-test.uo: /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/MLHeapLifecycle.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/smlRedirect.uo /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/sigobj/testutils.uo 

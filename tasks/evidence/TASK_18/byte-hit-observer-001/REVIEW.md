@@ -1,5 +1,0 @@
-Independent narrow source review: PASS; no findings.
-
-Exact182224db41 versus062e953f0b is only six added run.sh lines, patch6456ed8e; all five declared pins and committed diff match. Production D/signature and all original assertions remain unchanged. The existing certificate-hit tag is added exactly before the unchanged Byte-hit current guard, matching its old certificate-path position. The old probe and guarded operations remain. This repairs observability of the new representation; it does not suppress a failing assertion or production freshness check.
-
-Failed001 remains preserved with271main prefix and save3/restart3 passes, not full acceptance. Its three child source modules never configure test_v2_probe; the callback initializes to no-op, so the added observer has no child semantic/debit effect. Root-authorized unfiltered whole-main546 retry may reuse six child passes after source/child identity binding; no resume/filter framework or reviewer native. New main-only command/fresh-stage controls require the separate bounded review.

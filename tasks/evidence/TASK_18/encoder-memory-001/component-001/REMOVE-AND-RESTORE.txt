@@ -1,6 +1,0 @@
-# Root executes only after its explicit removal grant and approved A merge.
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/encoder-memory-001/component-001/restore_paths.py --verify-only
-git -C /home/lukasz/work/HOL/worktrees/holyhammer worktree remove --force /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-encoder-memory
-git -C /home/lukasz/work/HOL/worktrees/holyhammer branch -D task18-encoder-memory
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/encoder-memory-001/component-001/restore_paths.py
-python3 /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_18/encoder-memory-001/component-001/restore_paths.py --verify-only

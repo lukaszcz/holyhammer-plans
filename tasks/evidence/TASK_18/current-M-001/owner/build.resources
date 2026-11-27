@@ -1,9 +1,0 @@
-{"argv":["/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/Holmake","--holdir=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle","--holstate=/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle/bin/hol.state","--no_prereqs","WarmEntry.uo"],"cwd":"/tmp/task18-current-M-diagnostic-001","env":{"HOLDIR":"/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/task18-lifecycle"},"event":"before-launch"}
-{"event":"launch","ns":6786518167526725}
-{"event":"pid","pid":3}
-{"event":"bytes","length":43,"ns":6786518189335507,"offset":0}
-{"event":"bytes","length":53,"ns":6786518221210118,"offset":43}
-{"event":"bytes","length":52,"ns":6786518229651506,"offset":96}
-{"event":"bytes","length":34,"ns":6786518236172184,"offset":148}
-{"event":"bytes","length":22,"ns":6786518530334666,"offset":182}
-{"event":"exit","events":[{"end":43,"ns":6786518189335507},{"end":96,"ns":6786518221210118},{"end":148,"ns":6786518229651506},{"end":182,"ns":6786518236172184},{"end":204,"ns":6786518530334666}],"finished_ns":6786518679178292,"interrupted":false,"max_rss_kib":76164,"oom":false,"returncode":0,"started_ns":6786518167526725,"system_seconds":"0.176143","timed_out":false,"user_seconds":"0.5998629999999999"}

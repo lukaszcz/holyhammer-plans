@@ -1,3 +1,0 @@
-{"run":"fixture","thy":"list","thm":"nil","goal_id":"list.nil","cond":"deps-e","regime":"bushy","selector":"deps","ho":false,"fresh":false,"engine":"prover","prover":"e","prover_version":null,"nfacts":0,"timeout":5,"szs":"BrokenDeps","t_prover":0.0,"axioms_used":null,"recon_ok":null,"recon_method":null,"t_recon":null,"stac":null,"error":null}
-{"run":"fixture","thy":"list","thm":"cons","goal_id":"list.cons","cond":"knn-e","regime":"chainy","selector":"knn128","ho":true,"fresh":true,"engine":"prover","prover":"e","prover_version":"3.2.5","nfacts":128,"timeout":10,"szs":"Theorem","t_prover":1.25,"axioms_used":["list.nil","arithmetic.add"],"recon_ok":true,"recon_method":"metis","t_recon":0.5,"stac":"metis_tac [list_nil]","error":"fixture"}
-{interrupted-write

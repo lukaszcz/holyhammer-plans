@@ -1,5 +1,0 @@
-# TASK13 paired MeSh screen — failed
-
-`screen-and-fixtures.tar.gz` retains the fixed schedule, input and per-state heap hashes, commands, all 12 fresh candidate outputs and the three reused reference outputs, fixture sources, focused test logs, build logs, and numeric/resource reports. The natural references were recorded earlier in this session using the same corrected kernel, reference modules and descriptors, inputs, and timing boundaries; the reference and candidate observations are temporally separated. The frozen input pre/post checks passed, and disposable state heaps were deleted after each group.
-
-The screen failed 5 of 80 gates: 1024-state warm p95 bool 1.146837, transfer 1.215418, and HolSmt 1.223040; 4096-state warm p95 bool 1.102382 and transfer 1.144981, all against the frozen 1.10 limit. All cold and median gates passed. Every measured process completed public selection, sharing, singleton and independent blend checks. This failed result is retained as-is; the prior failed screen is in `../current-screen-001/`.

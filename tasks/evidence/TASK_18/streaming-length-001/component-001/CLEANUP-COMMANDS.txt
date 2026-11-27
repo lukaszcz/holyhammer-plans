@@ -1,9 +1,0 @@
-Root explicitly authorized own merged streaming-length cleanup.
-From MAIN workspace, verify then remove only the owned Git worktree/branch:
-python3 -B .agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py
-git worktree remove --force .agent-files/task18-streaming-length
-git branch -D task18-streaming-length
-python3 -B .agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py --restore
-python3 -B .agent-files/tasks/evidence/TASK_18/streaming-length-001/component-001/restore_paths.py
-Git metadata may require authorized escalated access outside workspace.
-No runtime, producer, candidate, qualification or native process is run.

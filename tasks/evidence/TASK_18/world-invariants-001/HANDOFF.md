@@ -1,1 +1,0 @@
-Finalc2d263 World private invariant fold. Source3/repair.patch/PROOF and owner frozen17 inputs+actual00212/0 retained; owner/failed-001 retains original compile failure0credit. PATHMAP covers both17input versions and finite generated descriptors. Both owned stages and WT remain until parent integration/cleanup grant. No more native.

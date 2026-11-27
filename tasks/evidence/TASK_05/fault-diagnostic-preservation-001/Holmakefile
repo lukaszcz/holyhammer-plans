@@ -1,8 +1,0 @@
-INCLUDES = ..
-
-all: selftest.exe
-.PHONY: all
-hhProver.uo: hhProver.sml hhProver.ui hhDebugFault.uo
-selftest.uo: selftest.sml hhProver.uo hhDebugFault.uo
-selftest.exe: selftest.uo
-	$(HOLMOSMLC) -o $@ $<

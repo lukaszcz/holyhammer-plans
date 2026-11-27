@@ -1,6 +1,0 @@
-hol --min can perform basic kernel operations ...                            > val v = ?: Term.term
-OK
-hol --min does not have boolTheory loaded ...                                > poly: : error: Structure (boolTheory) has not been declared
-Found near (boolTheory.TRUTH; OS.Process.exit OS.Process.failure)
-Static Errors
-> OK

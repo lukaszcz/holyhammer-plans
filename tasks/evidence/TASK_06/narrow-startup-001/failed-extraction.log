@@ -1,9 +1,0 @@
-<<HOL message: Created theory "task06_startup">>
-/tmp/task06-narrow-N2KcScAk/phase-004/selftest.sml:66: error: Value or constructor (fact_op) has not been declared Found near [fact_op]
-/tmp/task06-narrow-N2KcScAk/phase-004/selftest.sml:66: error: Value or constructor (no_cancel) has not been declared
-Found near
-  {epoch = 3, operations = [fact_op], cancelled = no_cancel, attempts = 1,
-    backoff = ...}
-error in quse /tmp/task06-narrow-N2KcScAk/phase-004/selftest.sml : Fail "Static Errors"
-error in load selftest : Fail "Static Errors"
-Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

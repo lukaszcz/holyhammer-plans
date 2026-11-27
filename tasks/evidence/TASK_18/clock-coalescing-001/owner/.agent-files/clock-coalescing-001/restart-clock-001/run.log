@@ -1,7 +1,0 @@
-OK restored shared base remains code-only with zero imports
-OK real restored clock retains all logical nested scope counts
-OK real restored clock union obeys unchanged duration bounds
-/tmp/hh-coalesced-zero-restart-001-zm3zrip1/selftest.sml:26: warning: The type of (interrupted) contains a free type variable. Setting it to a
-   unique monotype.
-OK restored clock Interrupt retains balanced cleanup and attrs
-OK clock-only restart qualification performed no dataset imports

@@ -1,9 +1,0 @@
-/home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/cleanup-targeted-001/stage/hhScheduleCore.sml:640: error: Value or constructor (with_attributes) has not been declared in structure hhPreparation
-Found near
-  hhPreparation.with_attributes Thread_Attributes.no_interrupts
-  (fn _ => (ignore (... ...); ... ...; ...))
-error in quse /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/cleanup-targeted-001/stage/hhScheduleCore.sml : Fail "Static Errors"
-error in load /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/cleanup-targeted-001/stage/hhScheduleCore : Fail "Static Errors"
-error in load /home/lukasz/work/HOL/worktrees/holyhammer/.agent-files/tasks/evidence/TASK_06/cleanup-targeted-001/stage/hhSchedule : Fail "Static Errors"
-error in load selftest : Fail "Static Errors"
-Uncaught exception at ./basis/FinalPolyML.sml:492: Fail "Static Errors"

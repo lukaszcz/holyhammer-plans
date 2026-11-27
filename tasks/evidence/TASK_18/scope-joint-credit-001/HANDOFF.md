@@ -1,5 +1,0 @@
-Final 8f5148eba9aa0dff536f875ec545c11d17a3f8b9 vs exact820c seam19136fdeed7eaf9cf452a2aa9a869f163a3e7646. Five files; D25+/9− plus retargeted fixture allocator hook and three meaningful groups. Source-only original producer0; SML/Python strict80, whitespace anddiffcheckPASS. Focused29 uses frozen Symbol prelude (no original assertions)+literal old26 calls+new3, original unpack/u32 helpers, explicitAholdir/heap/no_prereqs/GC1/4096, timeout180. Native pending independent source/controlclear/root standing lanegrant. No A edit/fullmatrix/performance claim.
-
-001compile-only4.190692s/0assertions preservedtest-001. Exactlyone fixtureRHSparentheses fix final14fd907f39d8e28848b743bf73ffc319a71b09db; allnewassignmentRHS checked. Productunchanged, freshuToxMxrA/17pins pendingnarrowreview/standingretry.
-
-Final002actual29PASS/primitive0,10.643968s/RSS773932KiB,17pinsunchanged.001compile-only0credit preserved;34actualsourceversions+10descriptors retained. Finalreview/integrationpending, bothownedstages/WTremain.

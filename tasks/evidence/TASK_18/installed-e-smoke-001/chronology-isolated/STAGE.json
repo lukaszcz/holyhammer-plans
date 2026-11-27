@@ -1,7 +1,0 @@
-{
-  "path": "/tmp/hh18-chronology-isolated.2z75mqm1",
-  "owning_body_sha256": "6b3fcd5058d5e70e5d61de714e678fc1e03ac29211dfcf954c55245a11b36a91",
-  "owning_body_bytes": 185012,
-  "source_delta": "Only primary_harness false and the single owning caller replaced with readonly stats/exception-preserving output cleanup wrapper. Body byte-identical; final original cleanup retained.",
-  "dependency_delta": "Exact current selftest.uo, only its own final module/source paths transported to owned stage; exact selftest.ui."
-}

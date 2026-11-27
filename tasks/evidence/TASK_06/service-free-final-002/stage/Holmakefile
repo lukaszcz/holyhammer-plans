@@ -1,5 +1,0 @@
-hhScheduleCore.uo: hhScheduleCore.sml hhReconstruct.uo
-hhSchedule.uo: hhSchedule.sml hhSchedule.ui hhScheduleCore.uo
-selftest.uo: selftest.sml hhSchedule.uo
-selftest.exe: selftest.uo
-	$(HOLMOSMLC) -o $@ $<
